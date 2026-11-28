@@ -169,9 +169,11 @@ webpackConfig.resolve.alias = {
 
 // Allow `.js` import requests to resolve to `.cjs` files. @nextcloud/vue ships
 // .cjs/.mjs; without this, `import './foo.js'` inside its ESM dist fails to
-// find `./foo.cjs`.
+// find `./foo.cjs`. The `.js` file comes FIRST: with `.cjs` first, a package
+// that ships both builds resolves to its CommonJS one, which webpack cannot
+// tree-shake (same fix as openregister#11378).
 webpackConfig.resolve.extensionAlias = {
-	'.js': ['.cjs', '.js'],
+	'.js': ['.js', '.cjs'],
 	...(webpackConfig.resolve.extensionAlias || {}),
 }
 
