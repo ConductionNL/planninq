@@ -885,7 +885,7 @@ export const useProjectsStore = defineStore('projects', {
 		 * @return {Promise<Array>} The entries (empty array on error)
 		 *
 		 * @spec openspec/changes/portfolio-finance/tasks.md#task-2.1
-		 * @spec openspec/changes/plannedtimeentry-reads-humaniqs-hours/specs/time-hours-owner/spec.md#requirement-planninq-pages-read-the-hours-from-humaniq
+		 * @spec openspec/changes/archive/2026-11-28-plannedtimeentry-reads-humaniqs-hours/specs/time-hours-owner/spec.md#requirement-planninq-pages-read-the-hours-from-humaniq
 		 */
 		async fetchProjectTimeEntries(projectId) {
 			try {

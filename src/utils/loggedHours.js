@@ -10,7 +10,7 @@
  * SPDX-FileCopyrightText: 2026 Conduction B.V. <info@conduction.nl>
  * SPDX-License-Identifier: EUPL-1.2
  *
- * @spec openspec/changes/plannedtimeentry-reads-humaniqs-hours/specs/time-hours-owner/spec.md#requirement-logged-hours-are-stored-once-on-humaniqs-time-entry
+ * @spec openspec/changes/archive/2026-11-28-plannedtimeentry-reads-humaniqs-hours/specs/time-hours-owner/spec.md#requirement-logged-hours-are-stored-once-on-humaniqs-time-entry
  */
 /** The app that owns the hours. */
 export const HOURS_APP = 'humaniq'
@@ -59,7 +59,7 @@ const PLANNED_FIELDS = ['hourlyRate', 'contractorRef', 'workType']
  * @param {object|undefined} oc The `OC` global.
  * @return {boolean}
  *
- * @spec openspec/changes/plannedtimeentry-reads-humaniqs-hours/specs/time-hours-owner/spec.md#requirement-time-widgets-hide-when-humaniq-is-absent
+ * @spec openspec/changes/archive/2026-11-28-plannedtimeentry-reads-humaniqs-hours/specs/time-hours-owner/spec.md#requirement-time-widgets-hide-when-humaniq-is-absent
  */
 export function hoursAppAvailable(oc = globalThis.OC) {
 	return Boolean(oc?.appswebroots && Object.hasOwn(oc.appswebroots, HOURS_APP))
@@ -71,7 +71,7 @@ export function hoursAppAvailable(oc = globalThis.OC) {
  * @param {number|string} minutes Logged minutes.
  * @return {number}
  *
- * @spec openspec/changes/plannedtimeentry-reads-humaniqs-hours/specs/time-hours-owner/spec.md#requirement-logged-hours-are-stored-once-on-humaniqs-time-entry
+ * @spec openspec/changes/archive/2026-11-28-plannedtimeentry-reads-humaniqs-hours/specs/time-hours-owner/spec.md#requirement-logged-hours-are-stored-once-on-humaniqs-time-entry
  */
 export function minutesToHours(minutes) {
 	const value = Number(minutes)
@@ -87,7 +87,7 @@ export function minutesToHours(minutes) {
  * @param {number|string} hours Hours on the owner's entry.
  * @return {number}
  *
- * @spec openspec/changes/plannedtimeentry-reads-humaniqs-hours/specs/time-hours-owner/spec.md#requirement-planninq-pages-read-the-hours-from-humaniq
+ * @spec openspec/changes/archive/2026-11-28-plannedtimeentry-reads-humaniqs-hours/specs/time-hours-owner/spec.md#requirement-planninq-pages-read-the-hours-from-humaniq
  */
 export function hoursToMinutes(hours) {
 	const value = Number(hours)
@@ -103,7 +103,7 @@ export function hoursToMinutes(hours) {
  * @param {{task?: string, project?: string, user: string, date: string, duration: number, description?: string}} entry The entry as a page gives it.
  * @return {object} The owner's object.
  *
- * @spec openspec/changes/plannedtimeentry-reads-humaniqs-hours/specs/time-hours-owner/spec.md#requirement-logged-hours-are-stored-once-on-humaniqs-time-entry
+ * @spec openspec/changes/archive/2026-11-28-plannedtimeentry-reads-humaniqs-hours/specs/time-hours-owner/spec.md#requirement-logged-hours-are-stored-once-on-humaniqs-time-entry
  */
 export function ownerEntryOf(entry) {
 	const owner = {
@@ -145,7 +145,7 @@ function ownerLinksOf(entry) {
  * @param {object} entry The entry as a page gives it.
  * @return {object}
  *
- * @spec openspec/changes/plannedtimeentry-reads-humaniqs-hours/specs/time-hours-owner/spec.md#requirement-logged-hours-are-stored-once-on-humaniqs-time-entry
+ * @spec openspec/changes/archive/2026-11-28-plannedtimeentry-reads-humaniqs-hours/specs/time-hours-owner/spec.md#requirement-logged-hours-are-stored-once-on-humaniqs-time-entry
  */
 export function plannedEntryOf(ownerId, entry) {
 	const planned = { timeEntry: String(ownerId), user: String(entry.user || '') }
@@ -166,7 +166,7 @@ export function plannedEntryOf(ownerId, entry) {
  * @param {object} patch The edited fields, `duration` in minutes.
  * @return {{owner: object, planned: object}}
  *
- * @spec openspec/changes/plannedtimeentry-reads-humaniqs-hours/specs/time-hours-owner/spec.md#scenario-a-rate-stays-in-planninq
+ * @spec openspec/changes/archive/2026-11-28-plannedtimeentry-reads-humaniqs-hours/specs/time-hours-owner/spec.md#scenario-a-rate-stays-in-planninq
  */
 /**
  * Whether a value is given: not undefined, null or empty text.
@@ -209,7 +209,7 @@ export function splitPatch(patch) {
  * @param {object} row An object.
  * @return {string}
  *
- * @spec openspec/changes/plannedtimeentry-reads-humaniqs-hours/specs/time-hours-owner/spec.md#requirement-planninq-pages-read-the-hours-from-humaniq
+ * @spec openspec/changes/archive/2026-11-28-plannedtimeentry-reads-humaniqs-hours/specs/time-hours-owner/spec.md#requirement-planninq-pages-read-the-hours-from-humaniq
  */
 export function idOf(row) {
 	return String(row?.id ?? row?.uuid ?? row?.['@self']?.id ?? '')
@@ -222,7 +222,7 @@ export function idOf(row) {
  * @param {object|null} planned The plannedTimeEntry referencing it, if any.
  * @return {object}
  *
- * @spec openspec/changes/plannedtimeentry-reads-humaniqs-hours/specs/time-hours-owner/spec.md#requirement-planninq-pages-read-the-hours-from-humaniq
+ * @spec openspec/changes/archive/2026-11-28-plannedtimeentry-reads-humaniqs-hours/specs/time-hours-owner/spec.md#requirement-planninq-pages-read-the-hours-from-humaniq
  */
 /**
  * The task an owner entry points at, or null.
@@ -286,7 +286,7 @@ export function viewEntryOf(owner, planned = null) {
  * @param {Array<object>} planned plannedTimeEntry objects.
  * @return {Array<object>} One page entry per humaniq entry.
  *
- * @spec openspec/changes/plannedtimeentry-reads-humaniqs-hours/specs/time-hours-owner/spec.md#requirement-planninq-pages-read-the-hours-from-humaniq
+ * @spec openspec/changes/archive/2026-11-28-plannedtimeentry-reads-humaniqs-hours/specs/time-hours-owner/spec.md#requirement-planninq-pages-read-the-hours-from-humaniq
  */
 export function joinEntries(owners, planned) {
 	const byOwner = new Map()
@@ -307,7 +307,7 @@ export function joinEntries(owners, planned) {
  * @param {string} register planninq's register slug.
  * @return {object} The same store.
  *
- * @spec openspec/changes/plannedtimeentry-reads-humaniqs-hours/tasks.md
+ * @spec openspec/changes/archive/2026-11-28-plannedtimeentry-reads-humaniqs-hours/tasks.md
  */
 export function registerHourTypes(store, register) {
 	if (!store.objectTypeRegistry?.[OWNER_TYPE]) {
@@ -329,7 +329,7 @@ export function registerHourTypes(store, register) {
  * @param {function(object, string, object): Promise<Array>} fetchAll Reads every row of a type for a filter.
  * @return {Promise<Array<object>>} The page entries.
  *
- * @spec openspec/changes/plannedtimeentry-reads-humaniqs-hours/specs/time-hours-owner/spec.md#requirement-planninq-pages-read-the-hours-from-humaniq
+ * @spec openspec/changes/archive/2026-11-28-plannedtimeentry-reads-humaniqs-hours/specs/time-hours-owner/spec.md#requirement-planninq-pages-read-the-hours-from-humaniq
  */
 export async function readEntries(store, ownerFilter, fetchAll) {
 	const owners = await fetchAll(store, OWNER_TYPE, ownerFilter)
