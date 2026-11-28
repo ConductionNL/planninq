@@ -22,7 +22,7 @@
  *
  * @link https://conduction.nl
  *
- * @spec openspec/changes/plannedtimeentry-reads-humaniqs-hours/tasks.md
+ * @spec openspec/changes/archive/2026-11-28-plannedtimeentry-reads-humaniqs-hours/tasks.md
  */
 
 declare(strict_types=1);
@@ -34,7 +34,7 @@ use OCA\OpenRegister\Contract\RegisterSchemaSlugs;
 /**
  * Reads search rows as uuid and data.
  *
- * @spec openspec/changes/plannedtimeentry-reads-humaniqs-hours/tasks.md
+ * @spec openspec/changes/archive/2026-11-28-plannedtimeentry-reads-humaniqs-hours/tasks.md
  */
 final class ObjectRows {
 	/**
@@ -51,7 +51,7 @@ final class ObjectRows {
 	 *
 	 * @return array<int, array{id: string, data: array<string,mixed>}> The rows found.
 	 *
-	 * @spec openspec/changes/plannedtimeentry-reads-humaniqs-hours/tasks.md
+	 * @spec openspec/changes/archive/2026-11-28-plannedtimeentry-reads-humaniqs-hours/tasks.md
 	 * @spec openspec/changes/archive/2026-11-24-adopt-cnapproot-manifest-shell/tasks.md#task-5.1
 	 */
 	public function search(object $objectService, string $register, string $schema, array $filters): array {
@@ -84,7 +84,7 @@ final class ObjectRows {
 	 *
 	 * @return string The uuid, or ''.
 	 *
-	 * @spec openspec/changes/plannedtimeentry-reads-humaniqs-hours/tasks.md
+	 * @spec openspec/changes/archive/2026-11-28-plannedtimeentry-reads-humaniqs-hours/tasks.md
 	 * @spec openspec/changes/archive/2026-11-24-adopt-cnapproot-manifest-shell/tasks.md#task-5.1
 	 */
 	public function rowId(mixed $row): string {
@@ -108,7 +108,7 @@ final class ObjectRows {
 	 *
 	 * @return array<string,mixed> The object data.
 	 *
-	 * @spec openspec/changes/plannedtimeentry-reads-humaniqs-hours/tasks.md
+	 * @spec openspec/changes/archive/2026-11-28-plannedtimeentry-reads-humaniqs-hours/tasks.md
 	 * @spec openspec/changes/archive/2026-11-24-adopt-cnapproot-manifest-shell/tasks.md#task-5.1
 	 */
 	public function data(mixed $row): array {

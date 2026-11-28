@@ -23,7 +23,7 @@ import { generateUrl } from '@nextcloud/router'
  * SPDX-License-Identifier: EUPL-1.2
  *
  * @spec openspec/specs/time-tracking/spec.md
- * @spec openspec/changes/plannedtimeentry-reads-humaniqs-hours/specs/time-hours-owner/spec.md
+ * @spec openspec/changes/archive/2026-11-28-plannedtimeentry-reads-humaniqs-hours/specs/time-hours-owner/spec.md
  */
 import { defineStore } from 'pinia'
 import { fetchEvery } from '../utils/fetchEvery.js'
@@ -59,7 +59,7 @@ const REGISTER = 'planninq'
  *
  * @return {string}
  *
- * @spec openspec/changes/plannedtimeentry-reads-humaniqs-hours/specs/time-hours-owner/spec.md#scenario-no-humaniq-logging-time-says-why
+ * @spec openspec/changes/archive/2026-11-28-plannedtimeentry-reads-humaniqs-hours/specs/time-hours-owner/spec.md#scenario-no-humaniq-logging-time-says-why
  */
 export function hoursAppMissingText() {
 	return t('planninq', 'Time logging needs the humaniq app')
@@ -74,7 +74,7 @@ export function hoursAppMissingText() {
  * @param {string} type The object type that was saved.
  * @return {string|null}
  *
- * @spec openspec/changes/plannedtimeentry-reads-humaniqs-hours/specs/time-hours-owner/spec.md#scenario-logging-time-writes-one-humaniq-time-entry
+ * @spec openspec/changes/archive/2026-11-28-plannedtimeentry-reads-humaniqs-hours/specs/time-hours-owner/spec.md#scenario-logging-time-writes-one-humaniq-time-entry
  */
 export function saveErrorOf(objectStore, type) {
 	const error = objectStore?.errors?.[type]
@@ -146,7 +146,7 @@ export const useTimeEntriesStore = defineStore('timeEntries', {
 		 * @param {object} ownerFilter The filter on humaniq's TimeEntry.
 		 * @return {Promise<Array>}
 		 *
-		 * @spec openspec/changes/plannedtimeentry-reads-humaniqs-hours/specs/time-hours-owner/spec.md#requirement-planninq-pages-read-the-hours-from-humaniq
+		 * @spec openspec/changes/archive/2026-11-28-plannedtimeentry-reads-humaniqs-hours/specs/time-hours-owner/spec.md#requirement-planninq-pages-read-the-hours-from-humaniq
 		 */
 		async _load(ownerFilter) {
 			this.loading = true
@@ -176,7 +176,7 @@ export const useTimeEntriesStore = defineStore('timeEntries', {
 		 * @param {string} taskId Task UUID.
 		 * @return {Promise<Array>}
 		 *
-		 * @spec openspec/changes/plannedtimeentry-reads-humaniqs-hours/specs/time-hours-owner/spec.md#requirement-planninq-pages-read-the-hours-from-humaniq
+		 * @spec openspec/changes/archive/2026-11-28-plannedtimeentry-reads-humaniqs-hours/specs/time-hours-owner/spec.md#requirement-planninq-pages-read-the-hours-from-humaniq
 		 */
 		async fetchForTask(taskId) {
 			return this._load({ domainObjectType: DOMAIN_OBJECT_TYPE, domainObjectRef: taskId })
@@ -189,7 +189,7 @@ export const useTimeEntriesStore = defineStore('timeEntries', {
 		 *
 		 * @return {Promise<Array>}
 		 *
-		 * @spec openspec/changes/plannedtimeentry-reads-humaniqs-hours/specs/time-hours-owner/spec.md#scenario-the-timesheet-shows-the-humaniq-hours
+		 * @spec openspec/changes/archive/2026-11-28-plannedtimeentry-reads-humaniqs-hours/specs/time-hours-owner/spec.md#scenario-the-timesheet-shows-the-humaniq-hours
 		 */
 		async fetchForCurrentUser() {
 			const uid = this._currentUid()
@@ -209,7 +209,7 @@ export const useTimeEntriesStore = defineStore('timeEntries', {
 		 * @param {{task: string, project?: string, duration: number, date?: string, description?: string, hourlyRate?: number, contractorRef?: string}} data Entry fields, `duration` in minutes.
 		 * @return {Promise<object|null>} The created entry, or null on failure.
 		 *
-		 * @spec openspec/changes/plannedtimeentry-reads-humaniqs-hours/specs/time-hours-owner/spec.md#scenario-logging-time-writes-one-humaniq-time-entry
+		 * @spec openspec/changes/archive/2026-11-28-plannedtimeentry-reads-humaniqs-hours/specs/time-hours-owner/spec.md#scenario-logging-time-writes-one-humaniq-time-entry
 		 */
 		async create(data) {
 			this.error = null
@@ -264,7 +264,7 @@ export const useTimeEntriesStore = defineStore('timeEntries', {
 		 * @param {object} patch Fields to change, `duration` in minutes.
 		 * @return {Promise<object|null>} Updated entry or null on failure.
 		 *
-		 * @spec openspec/changes/plannedtimeentry-reads-humaniqs-hours/specs/time-hours-owner/spec.md#scenario-a-rate-stays-in-planninq
+		 * @spec openspec/changes/archive/2026-11-28-plannedtimeentry-reads-humaniqs-hours/specs/time-hours-owner/spec.md#scenario-a-rate-stays-in-planninq
 		 */
 		async update(id, patch) {
 			const current = this.entries.find((e) => e.id === id) || null
@@ -411,7 +411,7 @@ export const useTimeEntriesStore = defineStore('timeEntries', {
 		 * @param {string} id The humaniq entry's UUID (the page entry's `id`).
 		 * @return {Promise<boolean>} True on success.
 		 *
-		 * @spec openspec/changes/plannedtimeentry-reads-humaniqs-hours/specs/time-hours-owner/spec.md#requirement-logged-hours-are-stored-once-on-humaniqs-time-entry
+		 * @spec openspec/changes/archive/2026-11-28-plannedtimeentry-reads-humaniqs-hours/specs/time-hours-owner/spec.md#requirement-logged-hours-are-stored-once-on-humaniqs-time-entry
 		 */
 		async delete(id) {
 			try {
@@ -440,7 +440,7 @@ export const useTimeEntriesStore = defineStore('timeEntries', {
 		 * @param {object} entry The planninq-shaped entry.
 		 * @return {Promise<object|null>} The joined entry, or null with `error` set.
 		 *
-		 * @spec openspec/changes/plannedtimeentry-reads-humaniqs-hours/specs/time-hours-owner/spec.md#scenario-logging-time-writes-one-humaniq-time-entry
+		 * @spec openspec/changes/archive/2026-11-28-plannedtimeentry-reads-humaniqs-hours/specs/time-hours-owner/spec.md#scenario-logging-time-writes-one-humaniq-time-entry
 		 */
 		async _createPair(objectStore, entry) {
 			const owner = await objectStore.saveObject(OWNER_TYPE, ownerEntryOf(entry))

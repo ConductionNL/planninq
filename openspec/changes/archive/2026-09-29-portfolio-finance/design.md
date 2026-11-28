@@ -8,7 +8,7 @@ What exists at `de35541`:
 - **Nothing sets them.** `src/dialogs/ProjectCreationDialog.vue` has title, description, colour and icon. The Details tab (`src/components/ProjectSettingsSidebar.vue:16-64`) has the same plus the read-only case reference.
 - **Display only.** `ProjectListItem.vue:38-48` shows a Billable badge and the budget when set, formatted in euro (`:120-142`). `CnProjectsWidget.vue:248-256` totals `budgetAmount` for the projects leaf that other apps render, through `budgetOf` in `src/integrations/projectScope.js:88`.
 - **Time and rates.** `plannedTimeEntry` has `duration` in minutes, `billable`, `hourlyRate` and a denormalised `project` (`planninq_register.json:905-1058`). `projectPhase` has `budgetHours` but no money. Nothing multiplies hours by a rate.
-- **Hours are moving.** The open change `plannedtimeentry-reads-humaniqs-hours` moves `date`, `duration`, `user` and the rest to humaniq's `TimeEntry`, and keeps `contractorRef` and `hourlyRate` on `plannedTimeEntry` (`openspec/changes/plannedtimeentry-reads-humaniqs-hours/tasks.md:8-15`).
+- **Hours are moving.** The open change `plannedtimeentry-reads-humaniqs-hours` moves `date`, `duration`, `user` and the rest to humaniq's `TimeEntry`, and keeps `contractorRef` and `hourlyRate` on `plannedTimeEntry` (`openspec/changes/archive/2026-11-28-plannedtimeentry-reads-humaniqs-hours/tasks.md:8-15`).
 - **Portfolio page.** `src/views/Portfolio.vue:29-69` has one row per project with members, open and overdue counts. No money.
 - **Project key.** `project.key` (`planninq_register.json:524`) is declared and unused. Lane A's `tasks-readable-keys` sets it on create.
 

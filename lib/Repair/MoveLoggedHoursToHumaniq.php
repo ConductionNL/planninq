@@ -20,7 +20,7 @@
  *
  * @link https://www.planninq.app
  *
- * @spec openspec/changes/plannedtimeentry-reads-humaniqs-hours/specs/time-hours-owner/spec.md#requirement-existing-entries-move-once-without-loss
+ * @spec openspec/changes/archive/2026-11-28-plannedtimeentry-reads-humaniqs-hours/specs/time-hours-owner/spec.md#requirement-existing-entries-move-once-without-loss
  */
 
 declare(strict_types=1);
@@ -39,7 +39,7 @@ use Throwable;
 /**
  * Moves the hours of every planninq time entry onto a humaniq `TimeEntry`.
  *
- * @spec openspec/changes/plannedtimeentry-reads-humaniqs-hours/specs/time-hours-owner/spec.md#requirement-existing-entries-move-once-without-loss
+ * @spec openspec/changes/archive/2026-11-28-plannedtimeentry-reads-humaniqs-hours/specs/time-hours-owner/spec.md#requirement-existing-entries-move-once-without-loss
  */
 class MoveLoggedHoursToHumaniq implements IRepairStep {
 
@@ -99,7 +99,7 @@ class MoveLoggedHoursToHumaniq implements IRepairStep {
 	 *
 	 * @return string
 	 *
-	 * @spec openspec/changes/plannedtimeentry-reads-humaniqs-hours/tasks.md
+	 * @spec openspec/changes/archive/2026-11-28-plannedtimeentry-reads-humaniqs-hours/tasks.md
 	 */
 	public function getName(): string {
 		return 'Move logged hours to humaniq';
@@ -116,7 +116,7 @@ class MoveLoggedHoursToHumaniq implements IRepairStep {
 	 *
 	 * @return void
 	 *
-	 * @spec openspec/changes/plannedtimeentry-reads-humaniqs-hours/specs/time-hours-owner/spec.md#requirement-existing-entries-move-once-without-loss
+	 * @spec openspec/changes/archive/2026-11-28-plannedtimeentry-reads-humaniqs-hours/specs/time-hours-owner/spec.md#requirement-existing-entries-move-once-without-loss
 	 */
 	public function run(IOutput $output): void {
 		if ($this->appManager->isInstalled('openregister') === false) {
@@ -163,7 +163,7 @@ class MoveLoggedHoursToHumaniq implements IRepairStep {
 	 *
 	 * @return array<string,mixed> The humaniq time entry.
 	 *
-	 * @spec openspec/changes/plannedtimeentry-reads-humaniqs-hours/specs/time-hours-owner/spec.md#requirement-logged-hours-are-stored-once-on-humaniqs-time-entry
+	 * @spec openspec/changes/archive/2026-11-28-plannedtimeentry-reads-humaniqs-hours/specs/time-hours-owner/spec.md#requirement-logged-hours-are-stored-once-on-humaniqs-time-entry
 	 */
 	public function ownerEntry(array $data): array {
 		return $this->mover()->ownerEntry(data: $data);
@@ -187,7 +187,7 @@ class MoveLoggedHoursToHumaniq implements IRepairStep {
 	 *
 	 * @return LoggedHoursMover
 	 *
-	 * @spec openspec/changes/plannedtimeentry-reads-humaniqs-hours/specs/time-hours-owner/spec.md#requirement-existing-entries-move-once-without-loss
+	 * @spec openspec/changes/archive/2026-11-28-plannedtimeentry-reads-humaniqs-hours/specs/time-hours-owner/spec.md#requirement-existing-entries-move-once-without-loss
 	 */
 	private function mover(): LoggedHoursMover {
 		return new LoggedHoursMover(container: $this->container, logger: $this->logger);
