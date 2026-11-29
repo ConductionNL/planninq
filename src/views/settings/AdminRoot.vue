@@ -22,6 +22,7 @@
 
 <script>
 import { CnAdminSettingsShell } from '@conduction/nextcloud-vue'
+import { loadState } from '@nextcloud/initial-state'
 /**
  * AdminRoot view.
  *
@@ -83,10 +84,14 @@ export default {
 	},
 
 	/**
-	 * @spec exclude Lifecycle bootstrap — awaits initializeStores() then flips storesReady, and loads the labels the Labels tab counts; store wiring is spec'd in app-shell-and-data-store.
+	 * Boots the stores from the settings the page carries in its initial
+	 * state (read only when it carries none), then flips storesReady and loads
+	 * the labels the Labels tab counts.
+	 *
+	 * @spec openspec/changes/admin-settings-tabs/tasks.md#task-3.3
 	 */
 	async created() {
-		await initializeStores()
+		await initializeStores({ settings: loadState('planninq', 'settings', null) })
 		this.storesReady = true
 		useLabelsStore().fetchLabels()
 	},

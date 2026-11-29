@@ -11,11 +11,15 @@ import { useObjectStore as useConductionObjectStore } from './objectStore.js'
  * Boot routine that configures both OpenRegister object stores against the
  * OpenRegister endpoints and primes settings before the UI renders.
  *
+ * @param {object} [options] Options
+ * @param {object|null} [options.settings] A settings payload the page already
+ *   carries (the admin page's initial state); the settings are read only without one.
  * @return {Promise<{settingsStore: object, objectStore: object}>}
  *
  * @spec openspec/changes/retrofit-2026-05-25-app-shell-and-data-store/tasks.md#task-3
+ * @spec openspec/changes/admin-settings-tabs/tasks.md#task-3.3
  */
-export async function initializeStores() {
+export async function initializeStores({ settings = null } = {}) {
 	const settingsStore = useSettingsStore()
 	const objectStore = useObjectStore()
 
@@ -30,7 +34,11 @@ export async function initializeStores() {
 		baseUrl: generateUrl('/apps/openregister/api/objects'),
 	})
 
-	await settingsStore.fetchSettings()
+	if (settings !== null && typeof settings === 'object') {
+		settingsStore.useSettings(settings)
+	} else {
+		await settingsStore.fetchSettings()
+	}
 
 	return { settingsStore, objectStore }
 }

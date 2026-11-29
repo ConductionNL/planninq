@@ -48,6 +48,21 @@ export const useSettingsStore = defineStore('settings', {
 
 	actions: {
 		/**
+		 * Hold a settings payload as GET /api/settings answers it, such as the
+		 * one the admin page carries in its initial state.
+		 *
+		 * @param {object} data The settings payload
+		 * @return {void}
+		 *
+		 * @spec openspec/changes/admin-settings-tabs/tasks.md#task-3.3
+		 */
+		useSettings(data) {
+			this.settings = data
+			this.hasOpenRegisters = !!data?.openregisters
+			this.isAdmin = !!data?.isAdmin
+		},
+
+		/**
 		 * Fetch settings from the backend.
 		 *
 		 * @return {Promise<object|null>}
@@ -62,9 +77,7 @@ export const useSettingsStore = defineStore('settings', {
 				})
 				if (response.ok) {
 					const data = await response.json()
-					this.settings = data
-					this.hasOpenRegisters = !!data?.openregisters
-					this.isAdmin = !!data?.isAdmin
+					this.useSettings(data)
 					return data
 				}
 			} catch (error) {
