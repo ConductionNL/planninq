@@ -207,6 +207,43 @@ Deleting a label MUST require a confirmation dialog stating the usage count. On 
 - WHEN the register import runs again (repair step / "Initialize register")
 - THEN the `Feature` label MUST NOT be recreated
 
+### Requirement: The admin page is drawn in tabs [MVP]
+The admin settings page MUST be one `CnAdminSettingsShell` in the board look with the tab strip board PlBeheer
+draws: Algemeen, Labels, Herinneringen, Werkdagen and Codeforges, drawn as underline tabs, with only the open
+tab's panel mounted. The open tab MUST be the URL fragment (`#<id>`), so a link opens it, a reload keeps it and
+a change of the fragment opens the tab it names.
+
+#### Scenario: The page opens on Algemeen
+- GIVEN a Nextcloud admin opens Administration → Planninq without naming a tab
+- THEN the Algemeen tab MUST be open, starting with the default project configuration and project creation
+- AND the version card MUST follow Algemeen's sections
+
+#### Scenario: The head follows the open tab
+- GIVEN a Nextcloud admin on the admin page
+- THEN the title MUST name the open tab ("Planninq administration: labels")
+- AND the line under it MUST be the path Administration settings / Planninq / the open tab, followed by
+  "visible to administrators · Planninq <version>"
+- AND the head MUST carry a Documentation button to the administrators' documentation
+- AND the sections MUST be drawn in one column
+
+#### Scenario: The open tab draws without waiting for the settings read
+- GIVEN a Nextcloud admin opens the admin page
+- THEN the page MUST carry the settings `GET /api/settings` answers in its initial state, and the open tab MUST
+  draw from it without reading them
+- AND when the page carries none, the page MUST read them before it draws the tab
+
+#### Scenario: A link opens the Labels tab
+- GIVEN a Nextcloud admin opens the admin page with the Labels tab named in the address
+- THEN the Labels tab MUST be open and show Label management
+- AND the tab MUST carry the number of labels
+- AND the sections of the other tabs MUST NOT be mounted
+
+#### Scenario: Each moved section has its own tab
+- GIVEN the admin page
+- THEN the due-date reminder section MUST be on Herinneringen, the working calendar on Werkdagen and the code
+  forges on Codeforges
+- AND every other section MUST stay on Algemeen
+
 ## User Stories
 
 - As an admin, I want to configure the default column set so that new projects start with our team's standard workflow
@@ -221,7 +258,7 @@ Deleting a label MUST require a confirmation dialog stating the usage count. On 
 
 - [ ] Admin settings page appears under Nextcloud Administration with link "Planninq"
 - [ ] Non-admin users cannot access the admin settings page (403 response; section not shown in navigation)
-- [ ] First section is CnVersionInfoCard showing app name, version, and update status
+- [ ] The first admin tab carries CnVersionInfoCard (after its sections) showing app name, version, and update status
 - [ ] CnVersionInfoCard shows an "Update available" indicator and App Store link when a newer version exists
 - [ ] Admin can configure default columns via an editable ordered list
 - [ ] Admin can trigger OpenRegister initialization from the settings page
@@ -234,7 +271,7 @@ Deleting a label MUST require a confirmation dialog stating the usage count. On 
 
 ## Notes
 
-- CnVersionInfoCard is the first component on every admin settings page (required by Conduction conventions).
+- CnVersionInfoCard sits on the first admin tab, after its sections; the version also stands in the head's path line (admin-settings-tabs, board PlBeheer).
 - CnSettingsSection wraps each logical settings group with an action slot, loading/error/empty states, and a footer.
 - The Procest bridge settings section (V1) adds a toggle and base URL field in a dedicated CnSettingsSection.
 - The `SUBJECT_SETTING_MAP` in NotificationService maps each notification subject key (e.g., `task_assigned`) to its corresponding user setting key (e.g., `notify_assigned`). Before sending any notification, the service checks the user's preference.

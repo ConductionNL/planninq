@@ -8,7 +8,7 @@
  * SPDX-FileCopyrightText: 2026 Conduction B.V.
  *
  * @spec openspec/changes/retrofit-2026-05-25-app-shell-and-data-store/tasks.md#task-3
- * @spec openspec/changes/admin-settings-tabs/tasks.md#task-3.3
+ * @spec openspec/changes/archive/2026-11-29-admin-settings-tabs/tasks.md#task-3.3
  */
 import { describe, expect, it, vi } from 'vitest'
 

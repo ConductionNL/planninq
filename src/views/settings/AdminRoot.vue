@@ -21,7 +21,7 @@
 		tabsVariant="underline"
 		tabInFragment
 		lazyTabs
-		@tab-change="openTab = $event">
+		@tabChange="openTab = $event">
 		<template v-for="panel in panels" :key="panel.tab" #[panel.slot]>
 			<Settings v-if="storesReady" :tab="panel.tab" />
 		</template>
@@ -39,7 +39,7 @@ import { generateUrl } from '@nextcloud/router'
  * form inside the shared CnAdminSettingsShell, one tab per panel.
  *
  * @spec openspec/changes/archive/2026-11-24-adopt-cnapproot-manifest-shell/tasks.md#task-3
- * @spec openspec/changes/admin-settings-tabs/tasks.md#task-1.1
+ * @spec openspec/changes/archive/2026-11-29-admin-settings-tabs/tasks.md#task-1.1
  */
 import Settings from './Settings.vue'
 import { useLabelsStore } from '../../store/labels.js'
@@ -72,7 +72,7 @@ export default {
 		 * Herinneringen, Werkdagen, Codeforges.
 		 *
 		 * @return {Array<{id: string, label: string, count?: number}>}
-		 * @spec openspec/changes/admin-settings-tabs/tasks.md#task-1.1
+		 * @spec openspec/changes/archive/2026-11-29-admin-settings-tabs/tasks.md#task-1.1
 		 */
 		tabs() {
 			const labels = useLabelsStore().labels
@@ -90,7 +90,7 @@ export default {
 		 * The label of the open tab.
 		 *
 		 * @return {string}
-		 * @spec openspec/changes/admin-settings-tabs/tasks.md#task-3.3
+		 * @spec openspec/changes/archive/2026-11-29-admin-settings-tabs/tasks.md#task-3.3
 		 */
 		openTabLabel() {
 			const tab = this.tabs.find((item) => item.id === this.openTab) || this.tabs[0]
@@ -101,7 +101,7 @@ export default {
 		 * The page title board PlBeheer draws: "Planninq administration: general".
 		 *
 		 * @return {string}
-		 * @spec openspec/changes/admin-settings-tabs/tasks.md#task-3.3
+		 * @spec openspec/changes/archive/2026-11-29-admin-settings-tabs/tasks.md#task-3.3
 		 */
 		title() {
 			return this.t('planninq', 'Planninq administration: {tab}', { tab: this.openTabLabel.toLocaleLowerCase() })
@@ -111,7 +111,7 @@ export default {
 		 * The path line under the title: Administration settings / Planninq / <tab>.
 		 *
 		 * @return {Array<{label: string, href?: string}>}
-		 * @spec openspec/changes/admin-settings-tabs/tasks.md#task-3.3
+		 * @spec openspec/changes/archive/2026-11-29-admin-settings-tabs/tasks.md#task-3.3
 		 */
 		breadcrumbs() {
 			return [
@@ -125,7 +125,7 @@ export default {
 		 * Who sees the page and the installed version, after the path line.
 		 *
 		 * @return {string}
-		 * @spec openspec/changes/admin-settings-tabs/tasks.md#task-3.3
+		 * @spec openspec/changes/archive/2026-11-29-admin-settings-tabs/tasks.md#task-3.3
 		 */
 		breadcrumbNote() {
 			const version = loadState('planninq', 'version', '')
@@ -138,7 +138,7 @@ export default {
 		 * One shell slot per tab, `tab-<id>`, each holding that tab's form.
 		 *
 		 * @return {Array<{tab: string, slot: string}>}
-		 * @spec openspec/changes/admin-settings-tabs/tasks.md#task-2.1
+		 * @spec openspec/changes/archive/2026-11-29-admin-settings-tabs/tasks.md#task-2.1
 		 */
 		panels() {
 			return ADMIN_TAB_IDS.map((tab) => ({ tab, slot: `tab-${tab}` }))
@@ -150,7 +150,7 @@ export default {
 	 * state (read only when it carries none), then flips storesReady and loads
 	 * the labels the Labels tab counts.
 	 *
-	 * @spec openspec/changes/admin-settings-tabs/tasks.md#task-3.3
+	 * @spec openspec/changes/archive/2026-11-29-admin-settings-tabs/tasks.md#task-3.3
 	 */
 	async created() {
 		await initializeStores({ settings: loadState('planninq', 'settings', null) })

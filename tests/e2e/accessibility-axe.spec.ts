@@ -103,7 +103,7 @@ test.describe('Accessibility of the main pages (REQ-PLB-001)', () => {
 		}
 	})
 
-	// @spec openspec/changes/admin-settings-tabs/tasks.md#task-3.2
+	// @spec openspec/changes/archive/2026-11-29-admin-settings-tabs/tasks.md#task-3.2
 	test('every tab of the admin page has no WCAG 2.1 A or AA violation', async ({ page }) => {
 		for (const tab of ['general', 'labels', 'reminders', 'working-days', 'code-forges']) {
 			await page.goto(`${new URL('/index.php/settings/admin/planninq', PLANNINQ_ROOT).toString()}#${tab}`)

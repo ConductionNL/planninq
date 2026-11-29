@@ -6,7 +6,7 @@
  * SPDX-FileCopyrightText: 2026 Conduction B.V. <info@conduction.nl>
  *
  * @spec openspec/changes/retrofit-2026-05-24-annotate-planix/tasks.md#task-4
- * @spec openspec/changes/admin-settings-tabs/tasks.md#task-3.3
+ * @spec openspec/changes/archive/2026-11-29-admin-settings-tabs/tasks.md#task-3.3
  */
 import { createPinia, setActivePinia } from 'pinia'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'

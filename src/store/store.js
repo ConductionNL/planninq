@@ -17,7 +17,7 @@ import { useObjectStore as useConductionObjectStore } from './objectStore.js'
  * @return {Promise<{settingsStore: object, objectStore: object}>}
  *
  * @spec openspec/changes/retrofit-2026-05-25-app-shell-and-data-store/tasks.md#task-3
- * @spec openspec/changes/admin-settings-tabs/tasks.md#task-3.3
+ * @spec openspec/changes/archive/2026-11-29-admin-settings-tabs/tasks.md#task-3.3
  */
 export async function initializeStores({ settings = null } = {}) {
 	const settingsStore = useSettingsStore()

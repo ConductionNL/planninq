@@ -54,7 +54,7 @@ export const useSettingsStore = defineStore('settings', {
 		 * @param {object} data The settings payload
 		 * @return {void}
 		 *
-		 * @spec openspec/changes/admin-settings-tabs/tasks.md#task-3.3
+		 * @spec openspec/changes/archive/2026-11-29-admin-settings-tabs/tasks.md#task-3.3
 		 */
 		useSettings(data) {
 			this.settings = data

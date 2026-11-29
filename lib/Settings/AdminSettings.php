@@ -58,7 +58,7 @@ class AdminSettings extends GenericAdminSettings {
 	 * @param AdminFormServices  $services        The engine's form services.
 	 * @param (\Closure():mixed)|null $settingsPayload Answers what GET /api/settings answers, or null.
 	 *
-	 * @spec openspec/changes/admin-settings-tabs/tasks.md#task-3.3
+	 * @spec openspec/changes/archive/2026-11-29-admin-settings-tabs/tasks.md#task-3.3
 	 */
 	public function __construct(
 		SettingsPlacement $placement,
@@ -75,7 +75,7 @@ class AdminSettings extends GenericAdminSettings {
 	 *
 	 * @return TemplateResponse
 	 *
-	 * @spec openspec/changes/admin-settings-tabs/tasks.md#task-3.3
+	 * @spec openspec/changes/archive/2026-11-29-admin-settings-tabs/tasks.md#task-3.3
 	 */
 	public function getForm(): TemplateResponse {
 		$response = parent::getForm();
@@ -93,7 +93,7 @@ class AdminSettings extends GenericAdminSettings {
 	 *
 	 * @return array<string, mixed>|null
 	 *
-	 * @spec openspec/changes/admin-settings-tabs/tasks.md#task-3.3
+	 * @spec openspec/changes/archive/2026-11-29-admin-settings-tabs/tasks.md#task-3.3
 	 */
 	private function preloadedSettings(): ?array {
 		if ($this->settingsPayload === null) {

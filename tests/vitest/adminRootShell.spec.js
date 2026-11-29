@@ -4,8 +4,8 @@
  * draws (admin-settings-tabs).
  *
  * @spec openspec/changes/archive/2026-11-24-adopt-cnapproot-manifest-shell/tasks.md#task-3
- * @spec openspec/changes/admin-settings-tabs/tasks.md#task-2.2
- * @spec openspec/changes/admin-settings-tabs/tasks.md#task-3.3
+ * @spec openspec/changes/archive/2026-11-29-admin-settings-tabs/tasks.md#task-2.2
+ * @spec openspec/changes/archive/2026-11-29-admin-settings-tabs/tasks.md#task-3.3
  *
  * SPDX-FileCopyrightText: 2026 Conduction B.V. <info@conduction.nl>
  * SPDX-License-Identifier: EUPL-1.2
@@ -116,7 +116,7 @@ describe('AdminRoot', () => {
 			tabs: 'tabs',
 		})
 		const on = root.props.find((prop) => prop.type === 7 && prop.name === 'on')
-		expect(on.arg.content).toBe('tab-change')
+		expect(on.arg.content).toBe('tabChange')
 	})
 
 	it('heads the page with the open tab, the path line and the version, as board PlBeheer draws', async () => {
