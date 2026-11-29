@@ -161,7 +161,7 @@ export default {
 		/**
 		 * The sentence shown instead of a save when humaniq is absent.
 		 *
-		 * @spec openspec/changes/plannedtimeentry-reads-humaniqs-hours/specs/time-hours-owner/spec.md#scenario-no-humaniq-logging-time-says-why
+		 * @spec openspec/changes/archive/2026-11-28-plannedtimeentry-reads-humaniqs-hours/specs/time-hours-owner/spec.md#scenario-no-humaniq-logging-time-says-why
 		 */
 		hoursAppMissing() {
 			return hoursAppMissingText()
