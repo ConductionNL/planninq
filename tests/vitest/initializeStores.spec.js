@@ -8,13 +8,14 @@
  * SPDX-FileCopyrightText: 2026 Conduction B.V.
  *
  * @spec openspec/changes/retrofit-2026-05-25-app-shell-and-data-store/tasks.md#task-3
+ * @spec openspec/changes/admin-settings-tabs/tasks.md#task-3.3
  */
 import { describe, expect, it, vi } from 'vitest'
 
 const calls = vi.hoisted(() => [])
 const conductionStore = vi.hoisted(() => ({ configure: vi.fn() }))
 const legacyStore = vi.hoisted(() => ({ configure: vi.fn() }))
-const settingsStore = vi.hoisted(() => ({ fetchSettings: vi.fn(async () => calls.push('fetchSettings')) }))
+const settingsStore = vi.hoisted(() => ({ fetchSettings: vi.fn(async () => calls.push('fetchSettings')), useSettings: vi.fn() }))
 
 vi.mock('@nextcloud/router', () => ({ generateUrl: (path) => '/index.php' + path }))
 vi.mock('@conduction/nextcloud-vue', () => ({
@@ -41,5 +42,27 @@ describe('initializeStores', () => {
 		expect(settingsStore.fetchSettings).toHaveBeenCalledTimes(1)
 		expect(result).toEqual({ settingsStore, objectStore: legacyStore })
 		expect(useSettingsStore()).toBe(settingsStore)
+		expect(settingsStore.useSettings).not.toHaveBeenCalled()
+	})
+
+	it('holds a settings payload the page carries instead of reading it', async () => {
+		settingsStore.fetchSettings.mockClear()
+		const payload = { isAdmin: true, openregisters: true }
+
+		const result = await initializeStores({ settings: payload })
+
+		expect(settingsStore.useSettings).toHaveBeenCalledWith(payload)
+		expect(settingsStore.fetchSettings).not.toHaveBeenCalled()
+		expect(result).toEqual({ settingsStore, objectStore: legacyStore })
+	})
+
+	it('reads the settings when the page carries none', async () => {
+		settingsStore.fetchSettings.mockClear()
+		settingsStore.useSettings.mockClear()
+
+		await initializeStores({ settings: null })
+
+		expect(settingsStore.fetchSettings).toHaveBeenCalledTimes(1)
+		expect(settingsStore.useSettings).not.toHaveBeenCalled()
 	})
 })

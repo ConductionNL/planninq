@@ -1570,7 +1570,11 @@ OC.L10N.register(
         "Planned hours": "Uaireanta pleanáilte",
         "Retention saved.": "Coinneáil sábháilte.",
         "Could not save the retention. Please try again.": "Níorbh fhéidir an choinneáil a shábháil. Bain triail eile as.",
-        "Could not load the retention settings.": "Níorbh fhéidir na socruithe coinneála a lódáil."
+        "Could not load the retention settings.": "Níorbh fhéidir na socruithe coinneála a lódáil.",
+        "Planninq administration: {tab}": "Riarachán Planninq: {tab}",
+        "Administration settings": "Socruithe riaracháin",
+        "visible to administrators · Planninq {version}": "infheicthe ag riarthóirí · Planninq {version}",
+        "visible to administrators": "infheicthe ag riarthóirí"
     },
     "nplurals=2; plural=(n != 1);"
 )

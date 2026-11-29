@@ -1570,7 +1570,11 @@ OC.L10N.register(
         "Planned hours": "Orë të planifikuara",
         "Retention saved.": "Ruajtja u ruajt.",
         "Could not save the retention. Please try again.": "Ruajtja nuk mund të ruhej. Provoni përsëri.",
-        "Could not load the retention settings.": "Cilësimet e ruajtjes nuk mund të ngarkoheshin."
+        "Could not load the retention settings.": "Cilësimet e ruajtjes nuk mund të ngarkoheshin.",
+        "Planninq administration: {tab}": "Administrimi i Planninq: {tab}",
+        "Administration settings": "Cilësimet e administrimit",
+        "visible to administrators · Planninq {version}": "e dukshme për administratorët · Planninq {version}",
+        "visible to administrators": "e dukshme për administratorët"
     },
     "nplurals=2; plural=(n != 1);"
 )

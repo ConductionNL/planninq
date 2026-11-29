@@ -1570,7 +1570,11 @@ OC.L10N.register(
         "Planned hours": "Áætlaðar klukkustundir",
         "Retention saved.": "Varðveisla vistuð.",
         "Could not save the retention. Please try again.": "Ekki tókst að vista varðveisluna. Reyndu aftur.",
-        "Could not load the retention settings.": "Ekki tókst að hlaða varðveislustillingunum."
+        "Could not load the retention settings.": "Ekki tókst að hlaða varðveislustillingunum.",
+        "Planninq administration: {tab}": "Stjórnun Planninq: {tab}",
+        "Administration settings": "Stjórnunarstillingar",
+        "visible to administrators · Planninq {version}": "sýnilegt stjórnendum · Planninq {version}",
+        "visible to administrators": "sýnilegt stjórnendum"
     },
     "nplurals=2; plural=(n != 1);"
 )

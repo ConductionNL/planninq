@@ -1570,7 +1570,11 @@ OC.L10N.register(
         "Planned hours": "Plánované hodiny",
         "Retention saved.": "Uchovávání uloženo.",
         "Could not save the retention. Please try again.": "Uchovávání se nepodařilo uložit. Zkuste to znovu.",
-        "Could not load the retention settings.": "Nastavení uchovávání se nepodařilo načíst."
+        "Could not load the retention settings.": "Nastavení uchovávání se nepodařilo načíst.",
+        "Planninq administration: {tab}": "Správa Planninq: {tab}",
+        "Administration settings": "Nastavení správy",
+        "visible to administrators · Planninq {version}": "viditelné pro správce · Planninq {version}",
+        "visible to administrators": "viditelné pro správce"
     },
     "nplurals=2; plural=(n != 1);"
 )

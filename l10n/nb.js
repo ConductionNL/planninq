@@ -1570,7 +1570,11 @@ OC.L10N.register(
         "Planned hours": "Planlagte timer",
         "Retention saved.": "Oppbevaring lagret.",
         "Could not save the retention. Please try again.": "Oppbevaringen kunne ikke lagres. Prøv igjen.",
-        "Could not load the retention settings.": "Oppbevaringsinnstillingene kunne ikke lastes inn."
+        "Could not load the retention settings.": "Oppbevaringsinnstillingene kunne ikke lastes inn.",
+        "Planninq administration: {tab}": "Planninq-administrasjon: {tab}",
+        "Administration settings": "Administrasjonsinnstillinger",
+        "visible to administrators · Planninq {version}": "synlig for administratorer · Planninq {version}",
+        "visible to administrators": "synlig for administratorer"
     },
     "nplurals=2; plural=(n != 1);"
 )

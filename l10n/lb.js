@@ -1570,7 +1570,11 @@ OC.L10N.register(
         "Planned hours": "Geplangte Stonnen",
         "Retention saved.": "Opbewaarung gespäichert.",
         "Could not save the retention. Please try again.": "D’Opbewaarung konnt net gespäichert ginn. Probéiert w.e.g. nach eng Kéier.",
-        "Could not load the retention settings.": "D’Astellunge fir d’Opbewaarung konnten net geluede ginn."
+        "Could not load the retention settings.": "D’Astellunge fir d’Opbewaarung konnten net geluede ginn.",
+        "Planninq administration: {tab}": "Planninq-Verwaltung: {tab}",
+        "Administration settings": "Verwaltungsastellungen",
+        "visible to administrators · Planninq {version}": "siichtbar fir Administrateuren · Planninq {version}",
+        "visible to administrators": "siichtbar fir Administrateuren"
     },
     "nplurals=2; plural=(n != 1);"
 )

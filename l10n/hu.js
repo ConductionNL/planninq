@@ -1570,7 +1570,11 @@ OC.L10N.register(
         "Planned hours": "Tervezett órák",
         "Retention saved.": "Megőrzés mentve.",
         "Could not save the retention. Please try again.": "A megőrzést nem sikerült menteni. Próbálja újra.",
-        "Could not load the retention settings.": "A megőrzési beállításokat nem sikerült betölteni."
+        "Could not load the retention settings.": "A megőrzési beállításokat nem sikerült betölteni.",
+        "Planninq administration: {tab}": "Planninq adminisztráció: {tab}",
+        "Administration settings": "Adminisztrációs beállítások",
+        "visible to administrators · Planninq {version}": "rendszergazdák számára látható · Planninq {version}",
+        "visible to administrators": "rendszergazdák számára látható"
     },
     "nplurals=2; plural=(n != 1);"
 )

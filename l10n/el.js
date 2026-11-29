@@ -1570,7 +1570,11 @@ OC.L10N.register(
         "Planned hours": "Προγραμματισμένες ώρες",
         "Retention saved.": "Η διατήρηση αποθηκεύτηκε.",
         "Could not save the retention. Please try again.": "Δεν ήταν δυνατή η αποθήκευση της διατήρησης. Δοκιμάστε ξανά.",
-        "Could not load the retention settings.": "Δεν ήταν δυνατή η φόρτωση των ρυθμίσεων διατήρησης."
+        "Could not load the retention settings.": "Δεν ήταν δυνατή η φόρτωση των ρυθμίσεων διατήρησης.",
+        "Planninq administration: {tab}": "Διαχείριση Planninq: {tab}",
+        "Administration settings": "Ρυθμίσεις διαχείρισης",
+        "visible to administrators · Planninq {version}": "ορατό στους διαχειριστές · Planninq {version}",
+        "visible to administrators": "ορατό στους διαχειριστές"
     },
     "nplurals=2; plural=(n != 1);"
 )

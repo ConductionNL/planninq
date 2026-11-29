@@ -1570,7 +1570,11 @@ OC.L10N.register(
         "Planned hours": "Hores planificades",
         "Retention saved.": "Conservació desada.",
         "Could not save the retention. Please try again.": "No s’ha pogut desar la conservació. Torneu-ho a provar.",
-        "Could not load the retention settings.": "No s’han pogut carregar els paràmetres de conservació."
+        "Could not load the retention settings.": "No s’han pogut carregar els paràmetres de conservació.",
+        "Planninq administration: {tab}": "Administració de Planninq: {tab}",
+        "Administration settings": "Configuració d'administració",
+        "visible to administrators · Planninq {version}": "visible per als administradors · Planninq {version}",
+        "visible to administrators": "visible per als administradors"
     },
     "nplurals=2; plural=(n != 1);"
 )
