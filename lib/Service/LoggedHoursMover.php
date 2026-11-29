@@ -23,7 +23,7 @@
  *
  * @link https://conduction.nl
  *
- * @spec openspec/changes/plannedtimeentry-reads-humaniqs-hours/specs/time-hours-owner/spec.md#requirement-logged-hours-are-stored-once-on-humaniqs-time-entry
+ * @spec openspec/changes/archive/2026-11-28-plannedtimeentry-reads-humaniqs-hours/specs/time-hours-owner/spec.md#requirement-logged-hours-are-stored-once-on-humaniqs-time-entry
  */
 
 declare(strict_types=1);
@@ -41,7 +41,7 @@ use Throwable;
 /**
  * Moves the hours of one planninq time entry onto a humaniq `TimeEntry`.
  *
- * @spec openspec/changes/plannedtimeentry-reads-humaniqs-hours/specs/time-hours-owner/spec.md#requirement-logged-hours-are-stored-once-on-humaniqs-time-entry
+ * @spec openspec/changes/archive/2026-11-28-plannedtimeentry-reads-humaniqs-hours/specs/time-hours-owner/spec.md#requirement-logged-hours-are-stored-once-on-humaniqs-time-entry
  */
 class LoggedHoursMover {
 
@@ -108,7 +108,7 @@ class LoggedHoursMover {
 	 *
 	 * @return bool True when the row now references its humaniq entry.
 	 *
-	 * @spec openspec/changes/plannedtimeentry-reads-humaniqs-hours/specs/time-hours-owner/spec.md#requirement-logged-hours-are-stored-once-on-humaniqs-time-entry
+	 * @spec openspec/changes/archive/2026-11-28-plannedtimeentry-reads-humaniqs-hours/specs/time-hours-owner/spec.md#requirement-logged-hours-are-stored-once-on-humaniqs-time-entry
 	 */
 	public function moveRow(array $row): bool {
 		try {
@@ -132,7 +132,7 @@ class LoggedHoursMover {
 	 *
 	 * @return bool
 	 *
-	 * @spec openspec/changes/plannedtimeentry-reads-humaniqs-hours/specs/time-hours-owner/spec.md#requirement-logged-hours-are-stored-once-on-humaniqs-time-entry
+	 * @spec openspec/changes/archive/2026-11-28-plannedtimeentry-reads-humaniqs-hours/specs/time-hours-owner/spec.md#requirement-logged-hours-are-stored-once-on-humaniqs-time-entry
 	 */
 	public function hasHoursToMove(array $data): bool {
 		if ($this->referenceId(value: ($data['timeEntry'] ?? null)) !== '') {
@@ -152,7 +152,7 @@ class LoggedHoursMover {
 	 *
 	 * @return array<string,mixed> The humaniq time entry.
 	 *
-	 * @spec openspec/changes/plannedtimeentry-reads-humaniqs-hours/specs/time-hours-owner/spec.md#requirement-logged-hours-are-stored-once-on-humaniqs-time-entry
+	 * @spec openspec/changes/archive/2026-11-28-plannedtimeentry-reads-humaniqs-hours/specs/time-hours-owner/spec.md#requirement-logged-hours-are-stored-once-on-humaniqs-time-entry
 	 */
 	public function ownerEntry(array $data): array {
 		$entry = [
@@ -185,7 +185,7 @@ class LoggedHoursMover {
 	 *
 	 * @return string A version 4 shaped uuid.
 	 *
-	 * @spec openspec/changes/plannedtimeentry-reads-humaniqs-hours/specs/time-hours-owner/spec.md#requirement-existing-entries-move-once-without-loss
+	 * @spec openspec/changes/archive/2026-11-28-plannedtimeentry-reads-humaniqs-hours/specs/time-hours-owner/spec.md#requirement-existing-entries-move-once-without-loss
 	 */
 	public static function ownerUuid(string $plannedId): string {
 		$hex = md5('planninq-hours:' . $plannedId);
@@ -215,7 +215,7 @@ class LoggedHoursMover {
 	 *
 	 * @return bool True when the row now references its humaniq entry.
 	 *
-	 * @spec openspec/changes/plannedtimeentry-reads-humaniqs-hours/specs/time-hours-owner/spec.md#requirement-existing-entries-move-once-without-loss
+	 * @spec openspec/changes/archive/2026-11-28-plannedtimeentry-reads-humaniqs-hours/specs/time-hours-owner/spec.md#requirement-existing-entries-move-once-without-loss
 	 */
 	public function move(object $objectService, array $row): bool {
 		try {
@@ -264,7 +264,7 @@ class LoggedHoursMover {
 	 *
 	 * @return string The uuid, or ''.
 	 *
-	 * @spec openspec/changes/plannedtimeentry-reads-humaniqs-hours/specs/time-hours-owner/spec.md#requirement-logged-hours-are-stored-once-on-humaniqs-time-entry
+	 * @spec openspec/changes/archive/2026-11-28-plannedtimeentry-reads-humaniqs-hours/specs/time-hours-owner/spec.md#requirement-logged-hours-are-stored-once-on-humaniqs-time-entry
 	 */
 	public function referenceId(mixed $value): string {
 		if (is_string($value) === true) {

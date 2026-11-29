@@ -64,9 +64,12 @@
       `plannedTimeEntry`; it gains the reference. The humaniq entry's uuid is
       derived from the row, so a run that stops between the two writes does
       not book the hours twice.)
-- [ ] 4.2 `occ openregister:schemas:prune-retired --app=planninq --slug=timeEntry`
-      once the rows are moved. It refuses while the schema still owns objects,
-      which is the order it enforces.
+- [x] 4.2 ~~`occ openregister:schemas:prune-retired --app=planninq --slug=timeEntry`
+      once the rows are moved.~~ Dropped from this change (Ruben, 28 Nov 2026,
+      option c in FINISH-ORDER DECISIONS): pruning the retired schema deletes
+      data on a deployment, so it is an operator runbook step, documented in
+      `docs/Installation/upgrade-runbook.md`. The command refuses while the
+      schema still owns objects, which is the order it enforces.
 
 ## 5. Tests
 
