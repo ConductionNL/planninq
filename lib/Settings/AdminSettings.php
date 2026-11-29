@@ -42,6 +42,7 @@ use OCA\OpenRegister\AppHost\Settings\SettingsPlacement;
 use OCP\AppFramework\Http;
 use OCP\AppFramework\Http\JSONResponse;
 use OCP\AppFramework\Http\TemplateResponse;
+use OCP\AppFramework\Services\IInitialState;
 
 /**
  * AppHost-backed admin settings panel for Planninq (ADR-040).
@@ -50,6 +51,13 @@ use OCP\AppFramework\Http\TemplateResponse;
  * @spec openspec/specs/platform-baseline/spec.md#requirement-security-risks-show-in-the-nextcloud-administration-overview-req-plb-007
  */
 class AdminSettings extends GenericAdminSettings {
+
+	/**
+	 * Where the settings payload goes: the initial state of this page.
+	 *
+	 * @var IInitialState
+	 */
+	private readonly IInitialState $pageState;
 
 	/**
 	 * Build the panel.
@@ -66,6 +74,7 @@ class AdminSettings extends GenericAdminSettings {
 		private readonly ?\Closure $settingsPayload=null
 	) {
 		parent::__construct(placement: $placement, services: $services);
+		$this->pageState = $services->initialState;
 	}//end __construct()
 
 	/**
@@ -81,7 +90,7 @@ class AdminSettings extends GenericAdminSettings {
 		$response = parent::getForm();
 		$payload  = $this->preloadedSettings();
 		if ($payload !== null) {
-			$this->initialState->provideInitialState('settings', $payload);
+			$this->pageState->provideInitialState('settings', $payload);
 		}
 
 		return $response;
