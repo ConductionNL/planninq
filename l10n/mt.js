@@ -1570,7 +1570,11 @@ OC.L10N.register(
         "Planned hours": "Sigħat ippjanati",
         "Retention saved.": "Iż-żamma ġiet salvata.",
         "Could not save the retention. Please try again.": "Iż-żamma ma setgħetx tiġi salvata. Erġa’ pprova.",
-        "Could not load the retention settings.": "L-issettjar taż-żamma ma setax jiġi mgħobbi."
+        "Could not load the retention settings.": "L-issettjar taż-żamma ma setax jiġi mgħobbi.",
+        "Planninq administration: {tab}": "Amministrazzjoni ta' Planninq: {tab}",
+        "Administration settings": "Settings tal-amministrazzjoni",
+        "visible to administrators · Planninq {version}": "viżibbli għall-amministraturi · Planninq {version}",
+        "visible to administrators": "viżibbli għall-amministraturi"
     },
     "nplurals=2; plural=(n != 1);"
 )

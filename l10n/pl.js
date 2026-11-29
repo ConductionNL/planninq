@@ -1570,7 +1570,11 @@ OC.L10N.register(
         "Planned hours": "Zaplanowane godziny",
         "Retention saved.": "Przechowywanie zapisane.",
         "Could not save the retention. Please try again.": "Nie udało się zapisać przechowywania. Spróbuj ponownie.",
-        "Could not load the retention settings.": "Nie udało się wczytać ustawień przechowywania."
+        "Could not load the retention settings.": "Nie udało się wczytać ustawień przechowywania.",
+        "Planninq administration: {tab}": "Administracja Planninq: {tab}",
+        "Administration settings": "Ustawienia administracyjne",
+        "visible to administrators · Planninq {version}": "widoczne dla administratorów · Planninq {version}",
+        "visible to administrators": "widoczne dla administratorów"
     },
     "nplurals=2; plural=(n != 1);"
 )

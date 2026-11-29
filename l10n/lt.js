@@ -1570,7 +1570,11 @@ OC.L10N.register(
         "Planned hours": "Suplanuotos valandos",
         "Retention saved.": "Saugojimas išsaugotas.",
         "Could not save the retention. Please try again.": "Nepavyko išsaugoti saugojimo. Bandykite dar kartą.",
-        "Could not load the retention settings.": "Nepavyko įkelti saugojimo nustatymų."
+        "Could not load the retention settings.": "Nepavyko įkelti saugojimo nustatymų.",
+        "Planninq administration: {tab}": "Planninq administravimas: {tab}",
+        "Administration settings": "Administravimo nustatymai",
+        "visible to administrators · Planninq {version}": "matoma administratoriams · Planninq {version}",
+        "visible to administrators": "matoma administratoriams"
     },
     "nplurals=2; plural=(n != 1);"
 )

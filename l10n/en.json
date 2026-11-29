@@ -1550,7 +1550,11 @@
         "Planned hours": "Planned hours",
         "Retention saved.": "Retention saved.",
         "Could not save the retention. Please try again.": "Could not save the retention. Please try again.",
-        "Could not load the retention settings.": "Could not load the retention settings."
+        "Could not load the retention settings.": "Could not load the retention settings.",
+        "Planninq administration: {tab}": "Planninq administration: {tab}",
+        "Administration settings": "Administration settings",
+        "visible to administrators · Planninq {version}": "visible to administrators · Planninq {version}",
+        "visible to administrators": "visible to administrators"
     },
     "plurals": {},
     "pluralForm": "nplurals=2; plural=(n != 1);"

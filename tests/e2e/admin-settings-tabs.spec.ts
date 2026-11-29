@@ -5,8 +5,8 @@
  * E2E coverage for the admin page in tabs (admin-settings-tabs, board
  * PlBeheer): Algemeen, Labels, Herinneringen, Werkdagen, Codeforges.
  *
- *   @spec openspec/changes/admin-settings-tabs/tasks.md#task-3.2
- *   @spec openspec/changes/admin-settings-tabs/tasks.md#task-3.1
+ *   @spec openspec/changes/archive/2026-11-29-admin-settings-tabs/tasks.md#task-3.2
+ *   @spec openspec/changes/archive/2026-11-29-admin-settings-tabs/tasks.md#task-3.1
  *
  * The admin settings page is admin-only, so this spec uses the admin session
  * the project's storage state carries. It changes nothing.

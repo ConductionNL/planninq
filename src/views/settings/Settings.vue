@@ -485,7 +485,7 @@ export default {
 		 * `reminders`, `working-days`, `code-forges`). Empty draws every
 		 * section, as one page.
 		 *
-		 * @spec openspec/changes/admin-settings-tabs/tasks.md#task-2.1
+		 * @spec openspec/changes/archive/2026-11-29-admin-settings-tabs/tasks.md#task-2.1
 		 */
 		tab: {
 			type: String,
@@ -608,7 +608,7 @@ export default {
 		 *
 		 * @param {string} id The tab the section belongs to.
 		 * @return {boolean}
-		 * @spec openspec/changes/admin-settings-tabs/tasks.md#task-2.1
+		 * @spec openspec/changes/archive/2026-11-29-admin-settings-tabs/tasks.md#task-2.1
 		 */
 		shows(id) {
 			return this.tab === '' || this.tab === id

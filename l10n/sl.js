@@ -1570,7 +1570,11 @@ OC.L10N.register(
         "Planned hours": "Načrtovane ure",
         "Retention saved.": "Hramba shranjena.",
         "Could not save the retention. Please try again.": "Hrambe ni bilo mogoče shraniti. Poskusite znova.",
-        "Could not load the retention settings.": "Nastavitev hrambe ni bilo mogoče naložiti."
+        "Could not load the retention settings.": "Nastavitev hrambe ni bilo mogoče naložiti.",
+        "Planninq administration: {tab}": "Upravljanje Planninq: {tab}",
+        "Administration settings": "Skrbniške nastavitve",
+        "visible to administrators · Planninq {version}": "vidno skrbnikom · Planninq {version}",
+        "visible to administrators": "vidno skrbnikom"
     },
     "nplurals=2; plural=(n != 1);"
 )

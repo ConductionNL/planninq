@@ -1569,7 +1569,11 @@
         "Planned hours": "Heures planifiées",
         "Retention saved.": "Conservation enregistrée.",
         "Could not save the retention. Please try again.": "Impossible d’enregistrer la conservation. Veuillez réessayer.",
-        "Could not load the retention settings.": "Impossible de charger les paramètres de conservation."
+        "Could not load the retention settings.": "Impossible de charger les paramètres de conservation.",
+        "Planninq administration: {tab}": "Administration de Planninq : {tab}",
+        "Administration settings": "Paramètres d'administration",
+        "visible to administrators · Planninq {version}": "visible par les administrateurs · Planninq {version}",
+        "visible to administrators": "visible par les administrateurs"
     },
     "plurals": null
 }

@@ -1584,7 +1584,11 @@ OC.L10N.register(
         "Planned hours": "Geplande uren",
         "Retention saved.": "Bewaring opgeslagen.",
         "Could not save the retention. Please try again.": "De bewaring kon niet worden opgeslagen. Probeer het opnieuw.",
-        "Could not load the retention settings.": "De bewaarinstellingen konden niet worden geladen."
+        "Could not load the retention settings.": "De bewaarinstellingen konden niet worden geladen.",
+        "Planninq administration: {tab}": "Planninq-beheer: {tab}",
+        "Administration settings": "Beheerinstellingen",
+        "visible to administrators · Planninq {version}": "zichtbaar voor beheerders · Planninq {version}",
+        "visible to administrators": "zichtbaar voor beheerders"
     },
     "nplurals=2; plural=(n != 1);"
 )

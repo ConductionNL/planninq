@@ -1570,7 +1570,11 @@ OC.L10N.register(
         "Planned hours": "Planeeritud tunnid",
         "Retention saved.": "Säilitamine salvestatud.",
         "Could not save the retention. Please try again.": "Säilitamist ei õnnestunud salvestada. Proovige uuesti.",
-        "Could not load the retention settings.": "Säilitamise seadeid ei õnnestunud laadida."
+        "Could not load the retention settings.": "Säilitamise seadeid ei õnnestunud laadida.",
+        "Planninq administration: {tab}": "Planninqi haldus: {tab}",
+        "Administration settings": "Haldusseaded",
+        "visible to administrators · Planninq {version}": "nähtav administraatoritele · Planninq {version}",
+        "visible to administrators": "nähtav administraatoritele"
     },
     "nplurals=2; plural=(n != 1);"
 )

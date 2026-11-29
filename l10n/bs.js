@@ -1570,7 +1570,11 @@ OC.L10N.register(
         "Planned hours": "Planirani sati",
         "Retention saved.": "Čuvanje sačuvano.",
         "Could not save the retention. Please try again.": "Čuvanje nije moguće sačuvati. Pokušajte ponovo.",
-        "Could not load the retention settings.": "Postavke čuvanja nije moguće učitati."
+        "Could not load the retention settings.": "Postavke čuvanja nije moguće učitati.",
+        "Planninq administration: {tab}": "Administracija Planninqa: {tab}",
+        "Administration settings": "Administratorske postavke",
+        "visible to administrators · Planninq {version}": "vidljivo administratorima · Planninq {version}",
+        "visible to administrators": "vidljivo administratorima"
     },
     "nplurals=2; plural=(n != 1);"
 )

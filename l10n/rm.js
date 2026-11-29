@@ -1570,7 +1570,11 @@ OC.L10N.register(
         "Planned hours": "Uras planisadas",
         "Retention saved.": "Conservaziun memorisada.",
         "Could not save the retention. Please try again.": "La conservaziun n’ha betg pudì vegnir memorisada. Empruvai anc ina giada.",
-        "Could not load the retention settings.": "Las configuraziuns da conservaziun n’han betg pudì vegnir chargiadas."
+        "Could not load the retention settings.": "Las configuraziuns da conservaziun n’han betg pudì vegnir chargiadas.",
+        "Planninq administration: {tab}": "Administraziun da Planninq: {tab}",
+        "Administration settings": "Parameters d'administraziun",
+        "visible to administrators · Planninq {version}": "visibel per administraturs · Planninq {version}",
+        "visible to administrators": "visibel per administraturs"
     },
     "nplurals=2; plural=(n != 1);"
 )

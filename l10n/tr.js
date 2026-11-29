@@ -1570,7 +1570,11 @@ OC.L10N.register(
         "Planned hours": "Planlanan saatler",
         "Retention saved.": "Saklama kaydedildi.",
         "Could not save the retention. Please try again.": "Saklama kaydedilemedi. Lütfen tekrar deneyin.",
-        "Could not load the retention settings.": "Saklama ayarları yüklenemedi."
+        "Could not load the retention settings.": "Saklama ayarları yüklenemedi.",
+        "Planninq administration: {tab}": "Planninq yönetimi: {tab}",
+        "Administration settings": "Yönetim ayarları",
+        "visible to administrators · Planninq {version}": "yöneticilere görünür · Planninq {version}",
+        "visible to administrators": "yöneticilere görünür"
     },
     "nplurals=2; plural=(n != 1);"
 )

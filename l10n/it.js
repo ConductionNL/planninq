@@ -1570,7 +1570,11 @@ OC.L10N.register(
         "Planned hours": "Ore pianificate",
         "Retention saved.": "Conservazione salvata.",
         "Could not save the retention. Please try again.": "Impossibile salvare la conservazione. Riprova.",
-        "Could not load the retention settings.": "Impossibile caricare le impostazioni di conservazione."
+        "Could not load the retention settings.": "Impossibile caricare le impostazioni di conservazione.",
+        "Planninq administration: {tab}": "Amministrazione di Planninq: {tab}",
+        "Administration settings": "Impostazioni di amministrazione",
+        "visible to administrators · Planninq {version}": "visibile agli amministratori · Planninq {version}",
+        "visible to administrators": "visibile agli amministratori"
     },
     "nplurals=2; plural=(n != 1);"
 )

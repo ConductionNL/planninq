@@ -4,7 +4,7 @@
  * Werkdagen the working calendar, Codeforges the code forges, and every other
  * section stays on Algemeen. Without a tab it draws every section.
  *
- * @spec openspec/changes/admin-settings-tabs/tasks.md#task-2.2
+ * @spec openspec/changes/archive/2026-11-29-admin-settings-tabs/tasks.md#task-2.2
  *
  * SPDX-FileCopyrightText: 2026 Conduction B.V. <info@conduction.nl>
  * SPDX-License-Identifier: EUPL-1.2

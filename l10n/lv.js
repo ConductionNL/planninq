@@ -1570,7 +1570,11 @@ OC.L10N.register(
         "Planned hours": "Plānotās stundas",
         "Retention saved.": "Glabāšana saglabāta.",
         "Could not save the retention. Please try again.": "Neizdevās saglabāt glabāšanu. Lūdzu, mēģiniet vēlreiz.",
-        "Could not load the retention settings.": "Neizdevās ielādēt glabāšanas iestatījumus."
+        "Could not load the retention settings.": "Neizdevās ielādēt glabāšanas iestatījumus.",
+        "Planninq administration: {tab}": "Planninq administrēšana: {tab}",
+        "Administration settings": "Administrēšanas iestatījumi",
+        "visible to administrators · Planninq {version}": "redzams administratoriem · Planninq {version}",
+        "visible to administrators": "redzams administratoriem"
     },
     "nplurals=2; plural=(n != 1);"
 )
