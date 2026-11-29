@@ -445,11 +445,12 @@
 </template>
 
 <script>
-import { CnObjectSidebar, CnRelatedFiles } from '@conduction/nextcloud-vue'
+import { CnRelatedFiles } from '@conduction/nextcloud-vue'
 import { getCurrentUser } from '@nextcloud/auth'
 import { showError } from '@nextcloud/dialogs'
 import { NcActionButton, NcActions, NcButton, NcCheckboxRadioSwitch, NcDateTimePickerNative, NcEmptyContent, NcLoadingIcon, NcRichText, NcSelect, NcTextField } from '@nextcloud/vue'
 import { mapState } from 'pinia'
+import { defineAsyncComponent } from 'vue'
 import AlertCircleOutline from 'vue-material-design-icons/AlertCircleOutline.vue'
 import ArrowDown from 'vue-material-design-icons/ArrowDown.vue'
 import ArrowLeft from 'vue-material-design-icons/ArrowLeft.vue'
@@ -485,6 +486,17 @@ import { idOf, timeLoggedElsewhere } from '../utils/taskMove.js'
 import { labelsPatch, memberOptions, PRIORITIES, priorityPatch, responsiblePatch, sharedWithPatch } from '../utils/taskPeople.js'
 import { displayNames } from '../utils/userNames.js'
 import { taskHeading } from '../utils/workItemKeys.js'
+
+/**
+ * The object sidebar, loaded the first time this page opens it: a static
+ * import from the library's index put the sidebar and its tabs (files with
+ * webdav, notes, audit trail) in the first bundle of every page. CnAppRoot
+ * loads this same module on demand, so both share one chunk.
+ *
+ * @spec openspec/specs/task-collaboration/spec.md
+ */
+const CnObjectSidebar = defineAsyncComponent(() => import('@conduction/nextcloud-vue/dist/esm/components/CnObjectSidebar/CnObjectSidebar.vue.js')
+	.then((m) => m.default))
 
 /**
  * Task detail view.
