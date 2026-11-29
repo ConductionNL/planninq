@@ -17,5 +17,9 @@
 
 - [x] 3.1 `tabInFragment` (nextcloud-vue#2487, released in 2.259.0; the dependency is raised to it), the e2e
       links open `#<id>`.
-- [ ] 3.2 Playwright on `?tab=labels`, axe and the pixel pass against PlBeheer, the settings-floor speed check
-      (live, own sandbox).
+- [x] 3.2 Live, own sandbox (NC 34 on PostgreSQL 16, OpenRegister main): `admin-settings-tabs.spec.ts` 3/3 on
+      `#labels` and a fragment change; label-management, working-calendar, admin-settings and the admin part of
+      forge-links green on their tabs; axe (WCAG 2.1 A/AA) clean on all five tabs (new test in
+      `accessibility-axe.spec.ts`). Inherited, same on development: the reminder toggle in the user settings dialog,
+      forge-links' task-page test, axe on the project board.
+- [ ] 3.3 The pixel pass against PlBeheer and the settings-floor speed check (sandbox reference stack).

@@ -16,7 +16,8 @@ decides, so the hydra proposal (General, Notifications, Categories and labels) i
 - `Settings.vue` takes a `tab` prop and draws only that tab's sections; empty draws every section (one page).
 - Algemeen keeps the version card first and the sections the board does not give a tab of their own.
 - The open tab is the URL fragment (`#labels`) through `tabInFragment` (nextcloud-vue#2487, released in 2.259.0;
-  the dependency is raised to `^2.259.0`), so a link opens it, a reload keeps it and Back opens the tab before.
+  the dependency is raised to `^2.259.0`), so a link opens it, a reload keeps it and a
+  change of the fragment opens the tab it names.
 
 ## Out of scope
 

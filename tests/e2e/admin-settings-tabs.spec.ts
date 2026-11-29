@@ -50,8 +50,11 @@ test.describe('Admin page in tabs', () => {
 		await page.reload()
 		await expect(page.getByTestId('working-calendar-settings')).toBeVisible({ timeout: 30_000 })
 
-		// Back opens the tab before it.
-		await page.goBack()
-		await expect(page.locator('#allow-project-creation')).toBeVisible()
+		// A link to another tab's fragment opens that tab in place.
+		await page.evaluate(() => {
+			window.location.hash = 'labels'
+		})
+		await expect(page.locator('.label-mgmt')).toBeVisible()
+		await expect(page.getByTestId('working-calendar-settings')).toHaveCount(0)
 	})
 })
