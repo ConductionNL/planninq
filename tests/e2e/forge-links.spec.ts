@@ -78,7 +78,7 @@ test.describe('Code links on the task page', () => {
 	})
 
 	test('the admin finds the setup steps and the file', async ({ page }) => {
-		await page.goto(new URL('/index.php/settings/admin/planninq', BASE_URL).toString())
+		await page.goto(new URL('/index.php/settings/admin/planninq#code-forges', BASE_URL).toString())
 		const section = page.getByTestId('code-forge-settings')
 		await expect(section).toContainText('Code forges')
 		await expect(section.locator('ol > li')).toHaveCount(3)

@@ -58,6 +58,8 @@ OC.L10N.register(
         "sample": "voorbeeld",
         "Documentation": "Documentatie",
         "General": "Algemeen",
+        "Reminders": "Herinneringen",
+        "Working days": "Werkdagen",
         "Install OpenRegister": "OpenRegister installeren",
         "No settings available yet": "Nog geen instellingen beschikbaar",
         "OpenRegister is required": "OpenRegister is vereist",
