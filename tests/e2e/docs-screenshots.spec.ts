@@ -294,7 +294,7 @@ test.describe('docs: admin track', () => {
 
 	test('AN manage-labels', async ({ page }) => {
 		// docs/tutorials/admin/02-manage-labels.md — the Labels tab.
-		await go(page, '/settings/admin/planninq?tab=labels')
+		await go(page, '/settings/admin/planninq#labels')
 		await shoot(page, 'admin', '02-manage-labels-01.png')
 		await shoot(page, 'admin', '02-manage-labels-02.png')
 		await shoot(page, 'admin', '02-manage-labels-03.png')

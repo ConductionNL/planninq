@@ -11,11 +11,11 @@
       due-date reminder section, Werkdagen the working calendar, Codeforges the code forges; every other section
       stays on Algemeen. Empty draws every section.
 - [x] 2.2 vitest on the tab list, the slots and the section split.
-- [x] 2.3 The e2e specs that open a moved section open its tab (`?tab=<id>`).
+- [x] 2.3 The e2e specs that open a moved section open its tab (`#<id>`).
 
 ## 3. Follow-ups
 
-- [ ] 3.1 Pass `tabInFragment` once a nextcloud-vue release carries it (nextcloud-vue#2487), and move the e2e
-      links to `#<id>`.
+- [x] 3.1 `tabInFragment` (nextcloud-vue#2487, released in 2.259.0; the dependency is raised to it), the e2e
+      links open `#<id>`.
 - [ ] 3.2 Playwright on `?tab=labels`, axe and the pixel pass against PlBeheer, the settings-floor speed check
       (live, own sandbox).

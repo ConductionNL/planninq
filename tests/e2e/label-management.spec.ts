@@ -45,7 +45,7 @@ import { FIXTURE } from './fixtures/seed.ts'
 import { openFixtureProjectBoard } from './nav.ts'
 
 // Label management is on the Labels tab (admin-settings-tabs, board PlBeheer).
-const SETTINGS_URL = `${NC}/index.php/settings/admin/planninq?tab=labels`
+const SETTINGS_URL = `${NC}/index.php/settings/admin/planninq#labels`
 
 /**
  * The open label dialog (NcDialog renders `role="dialog"`).

@@ -89,7 +89,7 @@ describe('AdminRoot', () => {
 		expect(options.components).toEqual({ CnAdminSettingsShell: SHELL, Settings: SETTINGS })
 	})
 
-	it('renders the shell in the board look with underline, lazily mounted tabs', () => {
+	it('renders the shell in the board look with underline, lazily mounted tabs, the open one in the fragment', () => {
 		const root = rootElement()
 		expect(root.tag).toBe('CnAdminSettingsShell')
 		expect(attributesOf(root)).toEqual({
@@ -98,6 +98,7 @@ describe('AdminRoot', () => {
 			look: 'board',
 			'v-bind': 'tabs',
 			tabsVariant: 'underline',
+			tabInFragment: undefined,
 			lazyTabs: undefined,
 		})
 	})

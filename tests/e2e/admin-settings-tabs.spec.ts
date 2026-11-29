@@ -6,6 +6,7 @@
  * PlBeheer): Algemeen, Labels, Herinneringen, Werkdagen, Codeforges.
  *
  *   @spec openspec/changes/admin-settings-tabs/tasks.md#task-3.2
+ *   @spec openspec/changes/admin-settings-tabs/tasks.md#task-3.1
  *
  * The admin settings page is admin-only, so this spec uses the admin session
  * the project's storage state carries. It changes nothing.
@@ -31,7 +32,7 @@ test.describe('Admin page in tabs', () => {
 	})
 
 	test('a link opens the Labels tab with its count', async ({ page }) => {
-		await page.goto(`${PAGE}?tab=labels`)
+		await page.goto(`${PAGE}#labels`)
 		const strip = page.getByTestId('cn-admin-settings-tabs')
 		await expect(strip).toBeVisible({ timeout: 30_000 })
 		await expect(strip.getByRole('tab').nth(1)).toHaveAttribute('aria-selected', 'true')
@@ -45,8 +46,12 @@ test.describe('Admin page in tabs', () => {
 		await expect(strip).toBeVisible({ timeout: 30_000 })
 		await strip.getByRole('tab').nth(3).click()
 		await expect(page.getByTestId('working-calendar-settings')).toBeVisible()
-		await expect(page).toHaveURL(/[?&]tab=working-days/)
+		await expect(page).toHaveURL(/#working-days$/)
 		await page.reload()
 		await expect(page.getByTestId('working-calendar-settings')).toBeVisible({ timeout: 30_000 })
+
+		// Back opens the tab before it.
+		await page.goBack()
+		await expect(page.locator('#allow-project-creation')).toBeVisible()
 	})
 })

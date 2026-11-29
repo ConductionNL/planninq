@@ -4,14 +4,15 @@
 	<!-- The shared admin settings shell (adopt-cnapproot-manifest-shell, task
 	     3.1) in the board look, with the tab strip board PlBeheer draws
 	     (admin-settings-tabs): the version card heads the first tab, each
-	     tab's sections render in its own slot, and only the open tab is
-	     mounted. -->
+	     tab's sections render in its own slot, only the open tab is
+	     mounted, and the open tab is the URL fragment (`#labels`). -->
 	<CnAdminSettingsShell
 		appId="planninq"
 		appName="Planninq"
 		look="board"
 		:tabs="tabs"
 		tabsVariant="underline"
+		tabInFragment
 		lazyTabs>
 		<template v-for="panel in panels" :key="panel.tab" #[panel.slot]>
 			<Settings v-if="storesReady" :tab="panel.tab" />

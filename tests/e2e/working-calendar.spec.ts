@@ -29,7 +29,7 @@ test.describe('Working days and holidays', () => {
 			await api.post(SETTINGS, { data: { non_working_days: '[]', working_weekdays: '[1,2,3,4,5]' } })
 
 			// The admin adds 25 December 2026 as Christmas Day and saves.
-			await page.goto(new URL('/index.php/settings/admin/planninq?tab=working-days', BASE_URL).toString())
+			await page.goto(new URL('/index.php/settings/admin/planninq#working-days', BASE_URL).toString())
 			const section = page.getByTestId('working-calendar-settings')
 			await expect(section).toBeVisible({ timeout: 30_000 })
 			await section.getByTestId('working-calendar-new-date').fill('2026-12-25')

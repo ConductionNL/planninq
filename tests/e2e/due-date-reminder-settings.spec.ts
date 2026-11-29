@@ -98,7 +98,7 @@ test.describe('Due-date reminder — admin lead time', () => {
 	test('Lead-time field default 24, save 48 persists, 0 shows a validation error', async ({
 		page,
 	}) => {
-		const res = await page.goto(`${NC}/index.php/settings/admin/planninq?tab=reminders`)
+		const res = await page.goto(`${NC}/index.php/settings/admin/planninq#reminders`)
 		test.skip(
 			res === null || res.status() >= 400,
 			'Planninq admin settings not reachable',

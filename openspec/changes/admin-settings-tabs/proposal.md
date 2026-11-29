@@ -15,9 +15,8 @@ decides, so the hydra proposal (General, Notifications, Categories and labels) i
   The Labels tab carries the label count, as the board draws it.
 - `Settings.vue` takes a `tab` prop and draws only that tab's sections; empty draws every section (one page).
 - Algemeen keeps the version card first and the sections the board does not give a tab of their own.
-- The open tab is in the address. The shell published today (nextcloud-vue 2.258.0) keeps it in `?tab=<id>`;
-  `tabInFragment` (nextcloud-vue#2487, merged, not yet released) moves it to the fragment and is passed once a
-  release carries it.
+- The open tab is the URL fragment (`#labels`) through `tabInFragment` (nextcloud-vue#2487, released in 2.259.0;
+  the dependency is raised to `^2.259.0`), so a link opens it, a reload keeps it and Back opens the tab before.
 
 ## Out of scope
 
