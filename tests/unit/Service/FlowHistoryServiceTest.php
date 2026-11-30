@@ -380,9 +380,9 @@ class FlowHistoryServiceTest extends TestCase {
 			'2026-11-03' => ['counts' => ['a' => 0], 'withoutHistory' => 5, 'finished' => []],
 		]);
 
-		$this->assertSame([['date' => '2026-11-02', 'counts' => ['a' => 1]], ['date' => '2026-11-03', 'counts' => ['a' => 0]]], $list);
-		$this->assertSame([['id' => 't1', 'finishedAt' => '1970-01-01T00:00:00+00:00']], $finished);
-		$this->assertSame(5, $without);
-		$this->assertSame([[], [], 0], FlowHistoryService::flattenDays(days: []));
+		$this->assertSame(expected: [['date' => '2026-11-02', 'counts' => ['a' => 1]], ['date' => '2026-11-03', 'counts' => ['a' => 0]]], actual: $list);
+		$this->assertSame(expected: [['id' => 't1', 'finishedAt' => '1970-01-01T00:00:00+00:00']], actual: $finished);
+		$this->assertSame(expected: 5, actual: $without);
+		$this->assertSame(expected: [[], [], 0], actual: FlowHistoryService::flattenDays(days: []));
 	}//end testFlattenDaysCollectsListFinishedAndWithoutHistory()
 }//end class

@@ -201,10 +201,10 @@ class BoardColumnServiceTest extends TestCase {
 	 * @return void
 	 */
 	public function testPositionKindFollowsThePosition(): void {
-		$this->assertSame(['type' => 'active', 'status' => 'open'], BoardColumnService::positionKind(index: 0, last: 2));
-		$this->assertSame(['type' => 'active', 'status' => 'in_progress'], BoardColumnService::positionKind(index: 1, last: 2));
-		$this->assertSame(['type' => 'done', 'status' => 'done'], BoardColumnService::positionKind(index: 2, last: 2));
-		$this->assertSame(['type' => 'done', 'status' => 'done'], BoardColumnService::positionKind(index: 0, last: 0));
+		$this->assertSame(expected: ['type' => 'active', 'status' => 'open'], actual: BoardColumnService::positionKind(index: 0, last: 2));
+		$this->assertSame(expected: ['type' => 'active', 'status' => 'in_progress'], actual: BoardColumnService::positionKind(index: 1, last: 2));
+		$this->assertSame(expected: ['type' => 'done', 'status' => 'done'], actual: BoardColumnService::positionKind(index: 2, last: 2));
+		$this->assertSame(expected: ['type' => 'done', 'status' => 'done'], actual: BoardColumnService::positionKind(index: 0, last: 0));
 	}//end testPositionKindFollowsThePosition()
 
 	/**
@@ -213,8 +213,8 @@ class BoardColumnServiceTest extends TestCase {
 	 * @return void
 	 */
 	public function testUsableTitlesTrimsAndFallsBack(): void {
-		$this->assertSame(['To do', 'Done'], BoardColumnService::usableTitles(titles: [' To do ', '', '  ', 'Done']));
-		$this->assertSame(BoardColumnService::usableTitles(titles: []), BoardColumnService::usableTitles(titles: ['', ' ']));
-		$this->assertNotSame([], BoardColumnService::usableTitles(titles: []));
+		$this->assertSame(expected: ['To do', 'Done'], actual: BoardColumnService::usableTitles(titles: [' To do ', '', '  ', 'Done']));
+		$this->assertSame(expected: BoardColumnService::usableTitles(titles: []), actual: BoardColumnService::usableTitles(titles: ['', ' ']));
+		$this->assertNotSame(expected: [], actual: BoardColumnService::usableTitles(titles: []));
 	}//end testUsableTitlesTrimsAndFallsBack()
 }//end class

@@ -494,8 +494,8 @@ class TaskScopeResolverTest extends TestCase {
 	public function testMembersOfAddsTheOwnerAndIgnoresJunk(): void {
 		$resolver = $this->resolver(services: []);
 
-		$this->assertSame(['alice', 'bob'], $resolver->membersOf(data: ['members' => ['alice'], 'owner' => 'bob']));
-		$this->assertSame(['bob'], $resolver->membersOf(data: ['members' => 'nope', 'owner' => 'bob']));
-		$this->assertSame([], $resolver->membersOf(data: ['owner' => '']));
+		$this->assertSame(expected: ['alice', 'bob'], actual: $resolver->membersOf(data: ['members' => ['alice'], 'owner' => 'bob']));
+		$this->assertSame(expected: ['bob'], actual: $resolver->membersOf(data: ['members' => 'nope', 'owner' => 'bob']));
+		$this->assertSame(expected: [], actual: $resolver->membersOf(data: ['owner' => '']));
 	}//end testMembersOfAddsTheOwnerAndIgnoresJunk()
 }//end class
