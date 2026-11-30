@@ -1574,7 +1574,9 @@ OC.L10N.register(
         "Planninq administration: {tab}": "Διαχείριση Planninq: {tab}",
         "Administration settings": "Ρυθμίσεις διαχείρισης",
         "visible to administrators · Planninq {version}": "ορατό στους διαχειριστές · Planninq {version}",
-        "visible to administrators": "ορατό στους διαχειριστές"
+        "visible to administrators": "ορατό στους διαχειριστές",
+        "Reminders": "Υπενθυμίσεις",
+        "Working days": "Εργάσιμες ημέρες"
     },
     "nplurals=2; plural=(n != 1);"
 )

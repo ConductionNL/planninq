@@ -1574,7 +1574,9 @@ OC.L10N.register(
         "Planninq administration: {tab}": "Administrimi i Planninq: {tab}",
         "Administration settings": "Cilësimet e administrimit",
         "visible to administrators · Planninq {version}": "e dukshme për administratorët · Planninq {version}",
-        "visible to administrators": "e dukshme për administratorët"
+        "visible to administrators": "e dukshme për administratorët",
+        "Reminders": "Kujtesa",
+        "Working days": "Ditë pune"
     },
     "nplurals=2; plural=(n != 1);"
 )

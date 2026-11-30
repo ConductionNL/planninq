@@ -1574,7 +1574,9 @@ OC.L10N.register(
         "Planninq administration: {tab}": "Planninq administravimas: {tab}",
         "Administration settings": "Administravimo nustatymai",
         "visible to administrators · Planninq {version}": "matoma administratoriams · Planninq {version}",
-        "visible to administrators": "matoma administratoriams"
+        "visible to administrators": "matoma administratoriams",
+        "Reminders": "Priminimai",
+        "Working days": "Darbo dienos"
     },
     "nplurals=2; plural=(n != 1);"
 )

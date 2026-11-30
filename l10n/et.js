@@ -1574,7 +1574,9 @@ OC.L10N.register(
         "Planninq administration: {tab}": "Planninqi haldus: {tab}",
         "Administration settings": "Haldusseaded",
         "visible to administrators · Planninq {version}": "nähtav administraatoritele · Planninq {version}",
-        "visible to administrators": "nähtav administraatoritele"
+        "visible to administrators": "nähtav administraatoritele",
+        "Reminders": "Meeldetuletused",
+        "Working days": "Tööpäevad"
     },
     "nplurals=2; plural=(n != 1);"
 )

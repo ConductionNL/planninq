@@ -1574,7 +1574,9 @@ OC.L10N.register(
         "Planninq administration: {tab}": "Planninq adminisztráció: {tab}",
         "Administration settings": "Adminisztrációs beállítások",
         "visible to administrators · Planninq {version}": "rendszergazdák számára látható · Planninq {version}",
-        "visible to administrators": "rendszergazdák számára látható"
+        "visible to administrators": "rendszergazdák számára látható",
+        "Reminders": "Emlékeztetők",
+        "Working days": "Munkanapok"
     },
     "nplurals=2; plural=(n != 1);"
 )

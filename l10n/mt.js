@@ -1574,7 +1574,9 @@ OC.L10N.register(
         "Planninq administration: {tab}": "Amministrazzjoni ta' Planninq: {tab}",
         "Administration settings": "Settings tal-amministrazzjoni",
         "visible to administrators · Planninq {version}": "viżibbli għall-amministraturi · Planninq {version}",
-        "visible to administrators": "viżibbli għall-amministraturi"
+        "visible to administrators": "viżibbli għall-amministraturi",
+        "Reminders": "Tfakkiriet",
+        "Working days": "Jiem tax-xogħol"
     },
     "nplurals=2; plural=(n != 1);"
 )
