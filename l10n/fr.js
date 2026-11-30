@@ -1574,7 +1574,9 @@ OC.L10N.register(
         "Planninq administration: {tab}": "Administration de Planninq : {tab}",
         "Administration settings": "Paramètres d'administration",
         "visible to administrators · Planninq {version}": "visible par les administrateurs · Planninq {version}",
-        "visible to administrators": "visible par les administrateurs"
+        "visible to administrators": "visible par les administrateurs",
+        "Reminders": "Rappels",
+        "Working days": "Jours ouvrés"
     },
     "nplurals=2; plural=(n != 1);"
 )

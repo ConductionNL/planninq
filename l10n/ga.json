@@ -1573,7 +1573,9 @@
         "Planninq administration: {tab}": "Riarachán Planninq: {tab}",
         "Administration settings": "Socruithe riaracháin",
         "visible to administrators · Planninq {version}": "infheicthe ag riarthóirí · Planninq {version}",
-        "visible to administrators": "infheicthe ag riarthóirí"
+        "visible to administrators": "infheicthe ag riarthóirí",
+        "Reminders": "Meabhrúcháin",
+        "Working days": "Laethanta oibre"
     },
     "plurals": null
 }

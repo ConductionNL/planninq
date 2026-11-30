@@ -1574,7 +1574,9 @@ OC.L10N.register(
         "Planninq administration: {tab}": "Planninq administrēšana: {tab}",
         "Administration settings": "Administrēšanas iestatījumi",
         "visible to administrators · Planninq {version}": "redzams administratoriem · Planninq {version}",
-        "visible to administrators": "redzams administratoriem"
+        "visible to administrators": "redzams administratoriem",
+        "Reminders": "Atgādinājumi",
+        "Working days": "Darba dienas"
     },
     "nplurals=2; plural=(n != 1);"
 )

@@ -1574,7 +1574,9 @@ OC.L10N.register(
         "Planninq administration: {tab}": "Riarachán Planninq: {tab}",
         "Administration settings": "Socruithe riaracháin",
         "visible to administrators · Planninq {version}": "infheicthe ag riarthóirí · Planninq {version}",
-        "visible to administrators": "infheicthe ag riarthóirí"
+        "visible to administrators": "infheicthe ag riarthóirí",
+        "Reminders": "Meabhrúcháin",
+        "Working days": "Laethanta oibre"
     },
     "nplurals=2; plural=(n != 1);"
 )
