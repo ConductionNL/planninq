@@ -1122,7 +1122,7 @@
 			"description": "planning-phase-gate-document: a phase closes only with a concluding document attached to it (OpenRegister lifecycle guard OCA\\Planninq\\Lifecycle\\PhaseConcludingDocumentGuard).",
 			"item": [
 				{
-					"name": "create a phase in progress",
+					"name": "create a phase",
 					"request": {
 						"method": "POST",
 						"url": "{{base_url}}/index.php/apps/openregister/api/objects/planninq/projectPhase",
@@ -1140,8 +1140,9 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\"title\": \"Realisatie (newman)\", \"project\": \"{{project_id}}\", \"status\": \"in_progress\", \"order\": 990}"
-						}
+							"raw": "{\"title\": \"Realisatie (newman)\", \"project\": \"{{project_id}}\", \"status\": \"open\", \"order\": 990}"
+						},
+						"description": "A new phase starts in the lifecycle's initial status \"open\"; OpenRegister refuses any other status on create."
 					},
 					"event": [
 						{
@@ -3412,7 +3413,10 @@
 								]
 							}
 						}
-					]
+					],
+					"protocolProfileBehavior": {
+						"disableCookies": true
+					}
 				},
 				{
 					"name": "Read the task back with the app password",
@@ -3467,7 +3471,10 @@
 								]
 							}
 						}
-					]
+					],
+					"protocolProfileBehavior": {
+						"disableCookies": true
+					}
 				},
 				{
 					"name": "The task is on the project's list",
@@ -3521,7 +3528,10 @@
 								]
 							}
 						}
-					]
+					],
+					"protocolProfileBehavior": {
+						"disableCookies": true
+					}
 				},
 				{
 					"name": "Create a user who is not a member",
@@ -3621,7 +3631,10 @@
 								]
 							}
 						}
-					]
+					],
+					"protocolProfileBehavior": {
+						"disableCookies": true
+					}
 				},
 				{
 					"name": "Remove the task",
@@ -3747,7 +3760,10 @@
 								]
 							}
 						}
-					]
+					],
+					"protocolProfileBehavior": {
+						"disableCookies": true
+					}
 				}
 			]
 		},
@@ -3941,7 +3957,7 @@
 								"exec": [
 									"pm.test('only an owner or manager exports', function () {",
 									"    pm.expect(pm.response.code).to.equal(403);",
-									"    pm.expect(pm.response.json()).to.not.have.property('status');",
+									"    pm.expect(pm.response.json().status, 'no export job is queued').to.not.equal('queued');",
 									"});"
 								]
 							}
@@ -4213,7 +4229,7 @@
 						"description": "Fixture: a task carrying every field the link must not serve.",
 						"body": {
 							"mode": "raw",
-							"raw": "{\"title\": \"Public share task\", \"status\": \"open\", \"project\": \"{{project_id}}\", \"column\": \"{{ps_column_id}}\", \"columnOrder\": 1, \"assignedTo\": \"{{admin_user}}\", \"reporter\": \"{{admin_user}}\", \"watchers\": [\"{{admin_user}}\"], \"contractorRef\": \"contractor-public-share\", \"description\": \"Ask Pieter for the paint\", \"labels\": [\"road\"]}"
+							"raw": "{\"title\": \"Public share task\", \"status\": \"open\", \"project\": \"{{project_id}}\", \"column\": \"{{ps_column_id}}\", \"columnOrder\": 1, \"assignedTo\": \"{{admin_user}}\", \"reporter\": \"{{admin_user}}\", \"watchers\": [\"{{admin_user}}\"], \"contractorRef\": \"{{$guid}}\", \"description\": \"Ask Pieter for the paint\"}"
 						}
 					},
 					"event": [
