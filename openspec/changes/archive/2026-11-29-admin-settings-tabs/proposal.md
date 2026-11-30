@@ -8,7 +8,7 @@ on one long page.
 
 ## What changes
 
-The drawn board PlBeheer already draws the strip: Algemeen, Labels, Herinneringen, Werkdagen, Codeforges. The board
+The drawn board PlAdmin already draws the strip: Algemeen, Labels, Herinneringen, Werkdagen, Codeforges. The board
 decides, so the hydra proposal (General, Notifications, Categories and labels) is not used.
 
 - `AdminRoot.vue` passes the five tabs to the shell with `look="board"`, `tabsVariant="underline"` and `lazyTabs`.
@@ -21,4 +21,4 @@ decides, so the hydra proposal (General, Notifications, Categories and labels) i
 
 ## Out of scope
 
-The board redraw of PlBeheer's sections, and the hydra gate (hydra admin-settings-tabs 1.6).
+The board redraw of PlAdmin's sections, and the hydra gate (hydra admin-settings-tabs 1.6).

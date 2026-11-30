@@ -1,3 +1,3 @@
 # Screens
 
-- PlTijdregistratie https://identity.conduction.nl/screens/board?id=planninq/PlTijdregistratie
+- PlTimeTracking https://identity.conduction.nl/screens/board?id=planninq/PlTimeTracking

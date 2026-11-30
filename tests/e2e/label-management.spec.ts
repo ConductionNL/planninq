@@ -44,7 +44,7 @@ import { BASE_URL as NC } from './base-url.ts'
 import { FIXTURE } from './fixtures/seed.ts'
 import { openFixtureProjectBoard } from './nav.ts'
 
-// Label management is on the Labels tab (admin-settings-tabs, board PlBeheer).
+// Label management is on the Labels tab (admin-settings-tabs, board PlAdmin).
 const SETTINGS_URL = `${NC}/index.php/settings/admin/planninq#labels`
 
 /**

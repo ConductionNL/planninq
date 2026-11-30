@@ -1,3 +1,3 @@
 # Screens
 
-- PlTaak https://identity.conduction.nl/screens/board?id=planninq/PlTaak
+- PlTask https://identity.conduction.nl/screens/board?id=planninq/PlTask

@@ -11,7 +11,7 @@ $appId = OCA\Planninq\AppInfo\Application::APP_ID;
 // The library stylesheet (css/nextcloud-vue.css, copied by webpack's
 // LibraryStylesheetCopy): the settings bundle does not inline it, so without
 // this link the shell's board look and the underline tab strip draw as
-// unstyled buttons (admin-settings-tabs, board PlBeheer).
+// unstyled buttons (admin-settings-tabs, board PlAdmin).
 Util::addStyle($appId, 'nextcloud-vue');
 Util::addScript($appId, $appId . '-settings');
 ?>

@@ -208,7 +208,7 @@ Deleting a label MUST require a confirmation dialog stating the usage count. On 
 - THEN the `Feature` label MUST NOT be recreated
 
 ### Requirement: The admin page is drawn in tabs [MVP]
-The admin settings page MUST be one `CnAdminSettingsShell` in the board look with the tab strip board PlBeheer
+The admin settings page MUST be one `CnAdminSettingsShell` in the board look with the tab strip board PlAdmin
 draws: Algemeen, Labels, Herinneringen, Werkdagen and Codeforges, drawn as underline tabs, with only the open
 tab's panel mounted. The open tab MUST be the URL fragment (`#<id>`), so a link opens it, a reload keeps it and
 a change of the fragment opens the tab it names.
@@ -271,7 +271,7 @@ a change of the fragment opens the tab it names.
 
 ## Notes
 
-- CnVersionInfoCard sits on the first admin tab, after its sections; the version also stands in the head's path line (admin-settings-tabs, board PlBeheer).
+- CnVersionInfoCard sits on the first admin tab, after its sections; the version also stands in the head's path line (admin-settings-tabs, board PlAdmin).
 - CnSettingsSection wraps each logical settings group with an action slot, loading/error/empty states, and a footer.
 - The Procest bridge settings section (V1) adds a toggle and base URL field in a dedicated CnSettingsSection.
 - The `SUBJECT_SETTING_MAP` in NotificationService maps each notification subject key (e.g., `task_assigned`) to its corresponding user setting key (e.g., `notify_assigned`). Before sending any notification, the service checks the user's preference.

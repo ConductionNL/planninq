@@ -1,4 +1,4 @@
 # Screens
 
-- PlTaak https://identity.conduction.nl/screens/board?id=planninq/PlTaak
-- PlBord https://identity.conduction.nl/screens/board?id=planninq/PlBord
+- PlTask https://identity.conduction.nl/screens/board?id=planninq/PlTask
+- PlBoard https://identity.conduction.nl/screens/board?id=planninq/PlBoard

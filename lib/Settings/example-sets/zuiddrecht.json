@@ -1,6 +1,6 @@
 {
 	"set": "zuiddrecht",
-	"$comment": "planninq's part of the Zuiddrecht example set: two projects delivered for pipelinq clients, as the client pages' Projecten en facturering card draws them (PqKlant, PqOrganisatie). Each finds its client by the master entity it shares with dossiq and pipelinq (masterEntityRef), so it runs after pipelinq.",
+	"$comment": "planninq's part of the Zuiddrecht example set: two projects delivered for pipelinq clients, as the client pages' Projecten en facturering card draws them (PqCustomer, PqOrganisation). Each finds its client by the master entity it shares with dossiq and pipelinq (masterEntityRef), so it runs after pipelinq.",
 	"after": [
 		"pipelinq"
 	],

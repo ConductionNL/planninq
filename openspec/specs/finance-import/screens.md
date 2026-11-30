@@ -1,3 +1,3 @@
 # Screens
 
-- PlFinancien https://identity.conduction.nl/screens/board?id=planninq/PlFinancien
+- PlFinance https://identity.conduction.nl/screens/board?id=planninq/PlFinance

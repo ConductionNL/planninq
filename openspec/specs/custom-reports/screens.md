@@ -1,3 +1,3 @@
 # Screens
 
-- PlRapporten https://identity.conduction.nl/screens/board?id=planninq/PlRapporten
+- PlReports https://identity.conduction.nl/screens/board?id=planninq/PlReports

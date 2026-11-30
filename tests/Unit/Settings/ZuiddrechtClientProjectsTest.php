@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Example data for PqKlant and PqOrganisatie: the two Zuiddrecht projects
+ * Example data for PqCustomer and PqOrganisation: the two Zuiddrecht projects
  * delivered for pipelinq clients.
  *
  * @category Test
