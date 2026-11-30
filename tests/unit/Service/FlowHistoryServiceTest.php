@@ -368,4 +368,21 @@ class FlowHistoryServiceTest extends TestCase {
 			}
 		};
 	}//end objectService()
+
+	/**
+	 * Days flatten into the day list, the finished rows with ISO dates, and the largest without-history count.
+	 *
+	 * @return void
+	 */
+	public function testFlattenDaysCollectsListFinishedAndWithoutHistory(): void {
+		[$list, $finished, $without] = FlowHistoryService::flattenDays(days: [
+			'2026-11-02' => ['counts' => ['a' => 1], 'withoutHistory' => 2, 'finished' => [['id' => 't1', 'finishedAt' => 0]]],
+			'2026-11-03' => ['counts' => ['a' => 0], 'withoutHistory' => 5, 'finished' => []],
+		]);
+
+		$this->assertSame([['date' => '2026-11-02', 'counts' => ['a' => 1]], ['date' => '2026-11-03', 'counts' => ['a' => 0]]], $list);
+		$this->assertSame([['id' => 't1', 'finishedAt' => '1970-01-01T00:00:00+00:00']], $finished);
+		$this->assertSame(5, $without);
+		$this->assertSame([[], [], 0], FlowHistoryService::flattenDays(days: []));
+	}//end testFlattenDaysCollectsListFinishedAndWithoutHistory()
 }//end class

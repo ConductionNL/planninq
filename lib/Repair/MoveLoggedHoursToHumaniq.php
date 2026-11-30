@@ -119,13 +119,7 @@ class MoveLoggedHoursToHumaniq implements IRepairStep {
 	 * @spec openspec/changes/archive/2026-11-28-plannedtimeentry-reads-humaniqs-hours/specs/time-hours-owner/spec.md#requirement-existing-entries-move-once-without-loss
 	 */
 	public function run(IOutput $output): void {
-		if ($this->appManager->isInstalled('openregister') === false) {
-			$output->info('OpenRegister is not installed; no logged hours to move.');
-			return;
-		}
-
-		if ($this->appManager->isEnabledForAnyone('humaniq') === false) {
-			$output->warning('humaniq is not enabled; logged hours stay in planninq until it is, and this step moves them then.');
+		if ($this->appsMissing(output: $output) === true) {
 			return;
 		}
 
@@ -137,8 +131,46 @@ class MoveLoggedHoursToHumaniq implements IRepairStep {
 			return;
 		}
 
-		$mover = $this->mover();
-		$moved = 0;
+		[$moved, $failed] = $this->moveAll(objectService: $objectService, rows: $rows);
+		$output->info(sprintf('Moved the hours of %d time entr(y/ies) to humaniq; %d could not be moved.', $moved, $failed));
+	}//end run()
+
+	/**
+	 * Whether OpenRegister or humaniq is missing, saying which on the output.
+	 *
+	 * @param IOutput $output Repair output.
+	 *
+	 * @return bool True when the step cannot move anything now.
+	 *
+	 * @spec openspec/changes/archive/2026-11-28-plannedtimeentry-reads-humaniqs-hours/specs/time-hours-owner/spec.md#requirement-existing-entries-move-once-without-loss
+	 */
+	private function appsMissing(IOutput $output): bool {
+		if ($this->appManager->isInstalled('openregister') === false) {
+			$output->info('OpenRegister is not installed; no logged hours to move.');
+			return true;
+		}
+
+		if ($this->appManager->isEnabledForAnyone('humaniq') === false) {
+			$output->warning('humaniq is not enabled; logged hours stay in planninq until it is, and this step moves them then.');
+			return true;
+		}
+
+		return false;
+	}//end appsMissing()
+
+	/**
+	 * Move every row that does not reference a humaniq entry yet.
+	 *
+	 * @param object                                                $objectService OpenRegister's ObjectService.
+	 * @param iterable<array{id: string, data: array<string,mixed>}> $rows          The planninq time entries.
+	 *
+	 * @return array{0:int,1:int} The rows moved and the rows that could not be moved.
+	 *
+	 * @spec openspec/changes/archive/2026-11-28-plannedtimeentry-reads-humaniqs-hours/specs/time-hours-owner/spec.md#requirement-existing-entries-move-once-without-loss
+	 */
+	private function moveAll(object $objectService, iterable $rows): array {
+		$mover  = $this->mover();
+		$moved  = 0;
 		$failed = 0;
 		foreach ($rows as $row) {
 			if ($mover->referenceId(value: ($row['data']['timeEntry'] ?? null)) !== '') {
@@ -153,8 +185,8 @@ class MoveLoggedHoursToHumaniq implements IRepairStep {
 			$failed++;
 		}
 
-		$output->info(sprintf('Moved the hours of %d time entr(y/ies) to humaniq; %d could not be moved.', $moved, $failed));
-	}//end run()
+		return [$moved, $failed];
+	}//end moveAll()
 
 	/**
 	 * The humaniq `TimeEntry` one planninq row becomes (LoggedHoursMover::ownerEntry()).

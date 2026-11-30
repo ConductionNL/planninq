@@ -151,6 +151,20 @@ class AppHostRegistration {
 	 * @spec openspec/specs/app-shell-and-data-store/spec.md
 	 */
 	public function registerSettings(IRegistrationContext $context): void {
+		$this->registerAdminPanel(context: $context);
+		$this->registerSettingsSection(context: $context);
+	}//end registerSettings()
+
+	/**
+	 * Alias the admin settings panel.
+	 *
+	 * @param IRegistrationContext $context The registration context.
+	 *
+	 * @return void
+	 *
+	 * @spec openspec/specs/app-shell-and-data-store/spec.md
+	 */
+	private function registerAdminPanel(IRegistrationContext $context): void {
 		$appId = AppIdentity::APP_ID;
 
 		// Admin settings panel (IDelegatedSettings, #299) — section id `planninq`,
@@ -178,6 +192,19 @@ class AppHostRegistration {
 				);
 			}
 		);
+	}//end registerAdminPanel()
+
+	/**
+	 * Alias the admin settings section.
+	 *
+	 * @param IRegistrationContext $context The registration context.
+	 *
+	 * @return void
+	 *
+	 * @spec openspec/specs/app-shell-and-data-store/spec.md
+	 */
+	private function registerSettingsSection(IRegistrationContext $context): void {
+		$appId = AppIdentity::APP_ID;
 
 		// Admin settings section (IIconSection) — name `Planninq`, priority 75.
 		$context->registerService(
@@ -193,7 +220,7 @@ class AppHostRegistration {
 				);
 			}
 		);
-	}//end registerSettings()
+	}//end registerSettingsSection()
 
 	/**
 	 * Alias and subscribe the manifest-driven deep-link registration listener.

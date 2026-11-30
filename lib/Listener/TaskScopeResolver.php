@@ -179,30 +179,12 @@ class TaskScopeResolver implements TaskScopeResolverInterface {
 		}
 
 		try {
-			$objectService = $this->container->get('OCA\\OpenRegister\\Service\\ObjectService');
-			$objectService->setRegister(self::REGISTER_SLUG);
-			$objectService->setSchema(self::PROJECT_SCHEMA_SLUG);
-			$entity = $objectService->find(
-				id: $projectId,
-				options: new ObjectFindOptions(register: self::REGISTER_SLUG, schema: self::PROJECT_SCHEMA_SLUG)
-			);
-			if ($entity === null || $this->isObjectOfSchema(entity: $entity, schema: self::PROJECT_SCHEMA_SLUG) === false) {
+			$entity = $this->projectEntity(projectId: $projectId);
+			if ($entity === null) {
 				return [];
 			}
 
-			$data = (array)$entity->getObject();
-
-			$members = ($data['members'] ?? []);
-			if (is_array($members) === false) {
-				$members = [];
-			}
-
-			$owner = ($data['owner'] ?? '');
-			if (is_string($owner) === true && $owner !== '') {
-				$members[] = $owner;
-			}
-
-			return array_map('strval', $members);
+			return $this->membersOf(data: (array)$entity->getObject());
 		} catch (\Throwable $e) {
 			$this->logger->debug(
 				'Planninq: could not resolve project members for task activity',
@@ -211,6 +193,53 @@ class TaskScopeResolver implements TaskScopeResolverInterface {
 			return [];
 		}//end try
 	}//end projectMembers()
+
+	/**
+	 * The project entity from OpenRegister, or null when it is not a project.
+	 *
+	 * @param string $projectId The project UUID.
+	 *
+	 * @return object|null
+	 *
+	 * @spec openspec/specs/task-collaboration/spec.md
+	 */
+	private function projectEntity(string $projectId): ?object {
+		$objectService = $this->container->get('OCA\\OpenRegister\\Service\\ObjectService');
+		$objectService->setRegister(self::REGISTER_SLUG);
+		$objectService->setSchema(self::PROJECT_SCHEMA_SLUG);
+		$entity = $objectService->find(
+			id: $projectId,
+			options: new ObjectFindOptions(register: self::REGISTER_SLUG, schema: self::PROJECT_SCHEMA_SLUG)
+		);
+		if ($entity === null || $this->isObjectOfSchema(entity: $entity, schema: self::PROJECT_SCHEMA_SLUG) === false) {
+			return null;
+		}
+
+		return $entity;
+	}//end projectEntity()
+
+	/**
+	 * The member ids of a project's data, its owner included.
+	 *
+	 * @param array<string,mixed> $data The project object's data.
+	 *
+	 * @return string[] The member ids.
+	 *
+	 * @spec openspec/specs/task-collaboration/spec.md
+	 */
+	public function membersOf(array $data): array {
+		$members = ($data['members'] ?? []);
+		if (is_array($members) === false) {
+			$members = [];
+		}
+
+		$owner = ($data['owner'] ?? '');
+		if (is_string($owner) === true && $owner !== '') {
+			$members[] = $owner;
+		}
+
+		return array_map('strval', $members);
+	}//end membersOf()
 
 	/**
 	 * Resolve an OpenRegister entity's slug via a mapper FQCN, by id.

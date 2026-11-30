@@ -460,6 +460,85 @@ import { creationGroupIds, creationGroupsSetting } from '../../utils/creationPol
 import { categoriesValid, categoryLines, parseCategories } from '../../utils/finance.js'
 import { defaultThresholds, parseRiskScale } from '../../utils/riskHelpers.js'
 
+/**
+ * Editor state of the default columns and the OpenRegister initialisation.
+ *
+ * @spec exclude Component state factory, split out of data() to keep it short.
+ * @return {object}
+ */
+function columnsAndInitState() {
+	return {
+		columnList: [],
+		savingColumns: false,
+		columnsSuccess: '',
+		columnsError: '',
+		initializing: false,
+		initSuccess: '',
+		initError: '',
+	}
+}
+
+/**
+ * Editor state of allow_project_creation.
+ *
+ * @spec exclude Component state factory, split out of data() to keep it short.
+ * @return {object}
+ */
+function creationPolicyState() {
+	return {
+		creationPolicy: 'all',
+		creationGroups: [],
+		projectRequests: false,
+		groupOptions: [],
+		missingCreationGroups: [],
+		savingCreationPolicy: false,
+		creationPolicySuccess: '',
+		creationPolicyError: '',
+	}
+}
+
+/**
+ * Editor state of due_reminder_lead_hours, status_report_period_days and finance_categories.
+ *
+ * @spec exclude Component state factory, split out of data() to keep it short.
+ * @return {object}
+ */
+function periodSettingsState() {
+	return {
+		leadHours: 24,
+		savingLeadHours: false,
+		leadHoursSuccess: '',
+		leadHoursError: '',
+		reportPeriod: 30,
+		reportPeriodMessage: '',
+		reportPeriodOk: false,
+		savingReportPeriod: false,
+		financeCategories: '',
+		financeCategoriesMessage: '',
+		financeCategoriesOk: false,
+		savingFinanceCategories: false,
+	}
+}
+
+/**
+ * Editor state of risk_scale and the label management dialogs.
+ *
+ * @spec exclude Component state factory, split out of data() to keep it short.
+ * @return {object}
+ */
+function riskAndLabelState() {
+	return {
+		riskScale: JSON.parse(JSON.stringify(parseRiskScale(''))),
+		savingRiskScale: false,
+		riskScaleSuccess: '',
+		riskScaleError: '',
+		showLabelEdit: false,
+		showLabelDelete: false,
+		editingLabel: null,
+		deletingLabel: null,
+	}
+}
+
 export default {
 	name: 'Settings',
 	components: {
@@ -498,52 +577,12 @@ export default {
 			form: {
 				register: '',
 			},
-
 			saving: false,
 			successMessage: '',
-			// Default columns editor
-			columnList: [],
-			savingColumns: false,
-			columnsSuccess: '',
-			columnsError: '',
-			// OpenRegister init
-			initializing: false,
-			initSuccess: '',
-			initError: '',
-			// allow_project_creation
-			creationPolicy: 'all',
-			creationGroups: [],
-			projectRequests: false,
-			groupOptions: [],
-			missingCreationGroups: [],
-			savingCreationPolicy: false,
-			creationPolicySuccess: '',
-			creationPolicyError: '',
-			// due_reminder_lead_hours
-			leadHours: 24,
-			savingLeadHours: false,
-			leadHoursSuccess: '',
-			leadHoursError: '',
-			// risk_scale
-			// status_report_period_days
-			reportPeriod: 30,
-			reportPeriodMessage: '',
-			reportPeriodOk: false,
-			savingReportPeriod: false,
-			// finance_categories
-			financeCategories: '',
-			financeCategoriesMessage: '',
-			financeCategoriesOk: false,
-			savingFinanceCategories: false,
-			riskScale: JSON.parse(JSON.stringify(parseRiskScale(''))),
-			savingRiskScale: false,
-			riskScaleSuccess: '',
-			riskScaleError: '',
-			// Label management
-			showLabelEdit: false,
-			showLabelDelete: false,
-			editingLabel: null,
-			deletingLabel: null,
+			...columnsAndInitState(),
+			...creationPolicyState(),
+			...periodSettingsState(),
+			...riskAndLabelState(),
 		}
 	},
 
