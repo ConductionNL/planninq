@@ -179,7 +179,8 @@ class TaskScopeResolver implements TaskScopeResolverInterface {
 		}
 
 		try {
-			$entity = $this->projectEntity(projectId: $projectId);
+			$objectService = $this->container->get('OCA\\OpenRegister\\Service\\ObjectService');
+			$entity        = $this->projectEntity(objectService: $objectService, projectId: $projectId);
 			if ($entity === null) {
 				return [];
 			}
@@ -197,14 +198,14 @@ class TaskScopeResolver implements TaskScopeResolverInterface {
 	/**
 	 * The project entity from OpenRegister, or null when it is not a project.
 	 *
-	 * @param string $projectId The project UUID.
+	 * @param object $objectService OpenRegister's ObjectService.
+	 * @param string $projectId     The project UUID.
 	 *
 	 * @return object|null
 	 *
 	 * @spec openspec/specs/task-collaboration/spec.md
 	 */
-	private function projectEntity(string $projectId): ?object {
-		$objectService = $this->container->get('OCA\\OpenRegister\\Service\\ObjectService');
+	private function projectEntity(object $objectService, string $projectId): ?object {
 		$objectService->setRegister(self::REGISTER_SLUG);
 		$objectService->setSchema(self::PROJECT_SCHEMA_SLUG);
 		$entity = $objectService->find(
