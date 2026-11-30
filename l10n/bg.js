@@ -1574,7 +1574,9 @@ OC.L10N.register(
         "Planninq administration: {tab}": "Администриране на Planninq: {tab}",
         "Administration settings": "Администраторски настройки",
         "visible to administrators · Planninq {version}": "видимо за администраторите · Planninq {version}",
-        "visible to administrators": "видимо за администраторите"
+        "visible to administrators": "видимо за администраторите",
+        "Reminders": "Напомняния",
+        "Working days": "Работни дни"
     },
     "nplurals=2; plural=(n != 1);"
 )

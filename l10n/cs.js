@@ -1574,7 +1574,9 @@ OC.L10N.register(
         "Planninq administration: {tab}": "Správa Planninq: {tab}",
         "Administration settings": "Nastavení správy",
         "visible to administrators · Planninq {version}": "viditelné pro správce · Planninq {version}",
-        "visible to administrators": "viditelné pro správce"
+        "visible to administrators": "viditelné pro správce",
+        "Reminders": "Připomínky",
+        "Working days": "Pracovní dny"
     },
     "nplurals=2; plural=(n != 1);"
 )
