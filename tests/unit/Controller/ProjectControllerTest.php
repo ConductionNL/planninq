@@ -343,6 +343,27 @@ class ProjectControllerTest extends TestCase {
 	}//end objectServiceExceptionProvider()
 
 	/**
+	 * Build an OpenRegister exception with the arguments its constructor takes.
+	 *
+	 * OpenRegister main requires an errors array for CustomValidationException and a
+	 * cause for ProviderUnavailableException; the standalone stubs in
+	 * tests/unit/Support/OpenRegisterObjectExceptions.php take the same arguments.
+	 *
+	 * @param string $class   The exception class.
+	 * @param string $message The exception message.
+	 *
+	 * @return \Exception
+	 */
+	private static function openRegisterException(string $class, string $message): \Exception {
+		return match ($class) {
+			'OCA\\OpenRegister\\Exception\\CustomValidationException'    => new $class($message, []),
+			'OCA\\OpenRegister\\Exception\\ProviderUnavailableException' => new $class($message, 'upstream-service-down'),
+			default                                                       => new $class($message),
+		};
+
+	}//end openRegisterException()
+
+	/**
 	 * Create maps OpenRegister's exception classes to a status, the error and the exception message as detail.
 	 *
 	 * @param string $class  The exception class thrown by saveObject().
@@ -361,7 +382,7 @@ class ProjectControllerTest extends TestCase {
 		$this->settingsService->method('canCurrentUserCreateProject')->willReturn(true);
 
 		$objectService = $this->createMock(originalClassName: ObjectServiceDouble::class);
-		$objectService->method('saveObject')->willThrowException(new $class('title is required'));
+		$objectService->method('saveObject')->willThrowException(self::openRegisterException(class: $class, message: 'title is required'));
 		$this->container->method('get')->willReturn($objectService);
 		$this->request->method('getParams')->willReturn(['title' => 'X']);
 
