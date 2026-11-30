@@ -52,6 +52,10 @@ use Psr\Log\AbstractLogger;
  * @uses   \OCA\Planninq\Service\FinanceLineService
  * @uses   \OCA\Planninq\Listener\TaskScopeResolver
  * @uses   \OCA\Planninq\Service\ObjectRows
+ * @uses \OCA\Planninq\Service\ObjectServiceCalls
+ * @uses \OCA\Planninq\Service\OpenRegisterObjects
+ * @uses \OCA\Planninq\Service\PortfolioReaderSync
+ * @uses \OCA\Planninq\Service\SystemObjectReader
  */
 class ProjectHierarchyGuardGoldenTest extends TestCase {
 	use MembershipFixture;
