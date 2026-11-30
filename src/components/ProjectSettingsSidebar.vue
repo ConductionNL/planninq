@@ -469,6 +469,28 @@ function closedDialogs() {
 	return { showLeaveDialog: false, showDeleteDialog: false, showCopyDialog: false, showExportDialog: false }
 }
 
+/**
+ * The details form of a project, filled from the project when there is one.
+ *
+ * @spec exclude Component state factory, split out of data() to keep it short.
+ * @param {object|null} project The project being edited.
+ * @return {object}
+ */
+function projectForm(project) {
+	return {
+		title: project?.title || '',
+		key: project?.key || '',
+		description: project?.description || '',
+		color: project?.color || '#0082c9',
+		icon: project?.icon || '',
+		portfolio: null,
+		parent: null,
+		autoSchedule: project?.autoSchedule === true,
+		caseReference: project?.caseReference || null,
+		isTemplate: project?.isTemplate === true,
+	}
+}
+
 export default {
 	name: 'ProjectSettingsSidebar',
 
@@ -523,18 +545,7 @@ export default {
 			movingWorkflow: null,
 			removalWarning: null,
 			pendingRemoveUid: null,
-			form: {
-				title: this.project?.title || '',
-				key: this.project?.key || '',
-				description: this.project?.description || '',
-				color: this.project?.color || '#0082c9',
-				icon: this.project?.icon || '',
-				portfolio: null,
-				parent: null,
-				autoSchedule: this.project?.autoSchedule === true,
-				caseReference: this.project?.caseReference || null,
-				isTemplate: this.project?.isTemplate === true,
-			},
+			form: projectForm(this.project),
 
 			projectFields: [],
 			fieldForm: {},

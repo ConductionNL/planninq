@@ -508,6 +508,26 @@ const CnObjectSidebar = defineAsyncComponent(() => import('@conduction/nextcloud
  *
  * @spec openspec/specs/task-collaboration/spec.md
  */
+/**
+ * Live-updates handle for the or-object-{uuid} subscription of the task being
+ * viewed. livePendingKey marks an in-flight subscribe so a concurrent same-key
+ * call doesn't double-subscribe; liveEpoch invalidates in-flight resolutions
+ * after a release (task switch / destroy). liveUnwatch tears down the
+ * cache→activeTask bridge.
+ *
+ * @spec exclude Component state factory, split out of data() to keep it short.
+ * @return {object}
+ */
+function liveSubscriptionState() {
+	return {
+		liveHandle: null,
+		liveKey: '',
+		livePendingKey: '',
+		liveEpoch: 0,
+		liveUnwatch: null,
+	}
+}
+
 export default {
 	name: 'TaskDetail',
 
@@ -570,16 +590,7 @@ export default {
 			newChecklistText: '',
 			dragItem: null,
 			duplicating: false,
-			// Live-updates handle for the or-object-{uuid} subscription of the
-			// task being viewed. livePendingKey marks an in-flight subscribe so
-			// a concurrent same-key call doesn't double-subscribe; liveEpoch
-			// invalidates in-flight resolutions after a release (task switch /
-			// destroy). liveUnwatch tears down the cache→activeTask bridge.
-			liveHandle: null,
-			liveKey: '',
-			livePendingKey: '',
-			liveEpoch: 0,
-			liveUnwatch: null,
+			...liveSubscriptionState(),
 			// Whether the case app is there; without it the task has no Case field.
 			caseAppInstalled: caseAppInstalled(),
 		}
