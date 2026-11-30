@@ -560,7 +560,7 @@ export default {
 
 	props: {
 		/**
-		 * The admin tab this form draws (board PlBeheer: `general`, `labels`,
+		 * The admin tab this form draws (board PlAdmin: `general`, `labels`,
 		 * `reminders`, `working-days`, `code-forges`). Empty draws every
 		 * section, as one page.
 		 *

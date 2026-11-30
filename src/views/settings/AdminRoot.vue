@@ -2,7 +2,7 @@
 <!-- SPDX-License-Identifier: EUPL-1.2 -->
 <template>
 	<!-- The shared admin settings shell (adopt-cnapproot-manifest-shell, task
-	     3.1) in the board look, with the tab strip board PlBeheer draws
+	     3.1) in the board look, with the tab strip board PlAdmin draws
 	     (admin-settings-tabs): the version card heads the first tab, each
 	     tab's sections render in its own slot, only the open tab is
 	     mounted, and the open tab is the URL fragment (`#labels`). The head
@@ -45,7 +45,7 @@ import Settings from './Settings.vue'
 import { useLabelsStore } from '../../store/labels.js'
 import { initializeStores } from '../../store/store.js'
 
-/** The tab ids, in board PlBeheer's order. Ids are the address; keep them once shipped. */
+/** The tab ids, in board PlAdmin's order. Ids are the address; keep them once shipped. */
 const ADMIN_TAB_IDS = ['general', 'labels', 'reminders', 'working-days', 'code-forges']
 
 /** The administrators' documentation (appinfo/info.xml `documentation/admin`). */
@@ -68,7 +68,7 @@ export default {
 
 	computed: {
 		/**
-		 * The strip of board PlBeheer: Algemeen, Labels (with its count),
+		 * The strip of board PlAdmin: Algemeen, Labels (with its count),
 		 * Herinneringen, Werkdagen, Codeforges.
 		 *
 		 * @return {Array<{id: string, label: string, count?: number}>}
@@ -98,7 +98,7 @@ export default {
 		},
 
 		/**
-		 * The page title board PlBeheer draws: "Planninq administration: general".
+		 * The page title board PlAdmin draws: "Planninq administration: general".
 		 *
 		 * @return {string}
 		 * @spec openspec/changes/archive/2026-11-29-admin-settings-tabs/tasks.md#task-3.3

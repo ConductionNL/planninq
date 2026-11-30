@@ -3,7 +3,7 @@
 ## 1. The tab list
 
 - [x] 1.1 `AdminRoot.vue`: the shell gets `tabs` (general, labels, reminders, working-days, code-forges, the board
-      PlBeheer strip), `look="board"`, `tabsVariant="underline"` and `lazyTabs`; Labels carries the label count.
+      PlAdmin strip), `look="board"`, `tabsVariant="underline"` and `lazyTabs`; Labels carries the label count.
 
 ## 2. One tab per panel
 
@@ -22,7 +22,7 @@
       forge-links green on their tabs; axe (WCAG 2.1 A/AA) clean on all five tabs (new test in
       `accessibility-axe.spec.ts`). Inherited, same on development: the reminder toggle in the user settings dialog,
       forge-links' task-page test, axe on the project board.
-- [x] 3.3 The pixel pass against PlBeheer and the settings-floor speed check (sandbox reference stack): the
+- [x] 3.3 The pixel pass against PlAdmin and the settings-floor speed check (sandbox reference stack): the
       head now draws the board (title per tab, path line with the version, Documentation, one column); General's
       first content waited for GET /api/settings queued behind the page, now carried in the initial state;
       every tab within the floor (core Sharing) + 150 ms, numbers in #1385. Sections themselves: out of scope.

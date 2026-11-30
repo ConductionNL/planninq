@@ -1,6 +1,6 @@
 /**
  * The admin settings page renders inside the shared CnAdminSettingsShell
- * (adopt-cnapproot-manifest-shell, task 3.1), in the tabs board PlBeheer
+ * (adopt-cnapproot-manifest-shell, task 3.1), in the tabs board PlAdmin
  * draws (admin-settings-tabs).
  *
  * @spec openspec/changes/archive/2026-11-24-adopt-cnapproot-manifest-shell/tasks.md#task-3
@@ -119,7 +119,7 @@ describe('AdminRoot', () => {
 		expect(on.arg.content).toBe('tabChange')
 	})
 
-	it('heads the page with the open tab, the path line and the version, as board PlBeheer draws', async () => {
+	it('heads the page with the open tab, the path line and the version, as board PlAdmin draws', async () => {
 		const loadState = vi.fn((_app, key, fallback) => (key === 'version' ? '0.2.48' : fallback))
 		const options = await load({ loadState })
 		const vm = { ...vmWithT(), ...options.data() }
@@ -167,7 +167,7 @@ describe('AdminRoot', () => {
 		expect(options.computed.panels.call(vmWithT())).toEqual(TAB_IDS.map((tab) => ({ tab, slot: `tab-${tab}` })))
 	})
 
-	it('draws the strip of board PlBeheer in its order', async () => {
+	it('draws the strip of board PlAdmin in its order', async () => {
 		const options = await load()
 		const tabs = options.computed.tabs.call(vmWithT())
 		expect(tabs.map((tab) => tab.id)).toEqual(TAB_IDS)

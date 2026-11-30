@@ -8,7 +8,7 @@ kind: code
 
 `openspec/specs/task-collaboration` says how a member uploads a file to a task. It does not
 say how a member attaches a file that is already in the organisation's Nextcloud Files. That
-is what the parity row asks, and what board PlTaakHistorie draws ("Bestand uit Bestanden
+is what the parity row asks, and what board PlTaskHistory draws ("Bestand uit Bestanden
 kiezen"). The Files tab (`CnFilesTab` in nextcloud-vue) has a Files browser, but no scenario
 or test pins that behaviour.
 

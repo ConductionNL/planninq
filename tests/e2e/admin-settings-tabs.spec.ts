@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: EUPL-1.2
  *
  * E2E coverage for the admin page in tabs (admin-settings-tabs, board
- * PlBeheer): Algemeen, Labels, Herinneringen, Werkdagen, Codeforges.
+ * PlAdmin): Algemeen, Labels, Herinneringen, Werkdagen, Codeforges.
  *
  *   @spec openspec/changes/archive/2026-11-29-admin-settings-tabs/tasks.md#task-3.2
  *   @spec openspec/changes/archive/2026-11-29-admin-settings-tabs/tasks.md#task-3.1

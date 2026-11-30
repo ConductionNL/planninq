@@ -1,3 +1,3 @@
 # Screens
 
-- PtOpdrachtnemerProjecten https://identity.conduction.nl/screens/board?id=portaliq/PtOpdrachtnemerProjecten
+- PtContractorProjects https://identity.conduction.nl/screens/board?id=portaliq/PtContractorProjects

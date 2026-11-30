@@ -1,3 +1,3 @@
 # Screens
 
-- PlLogboek https://identity.conduction.nl/screens/board?id=planninq/PlLogboek
+- PlLog https://identity.conduction.nl/screens/board?id=planninq/PlLog

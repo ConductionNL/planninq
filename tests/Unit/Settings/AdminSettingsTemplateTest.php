@@ -7,7 +7,7 @@
  * not inline the nextcloud-vue stylesheet; the page has to link the copy webpack
  * writes to css/nextcloud-vue.css, as templates/index.php does for the app.
  * Without it the shell's board look and the underline tab strip of board
- * PlBeheer draw as unstyled buttons.
+ * PlAdmin draw as unstyled buttons.
  *
  * @category Test
  * @package  OCA\Planninq\Tests\Unit\Settings

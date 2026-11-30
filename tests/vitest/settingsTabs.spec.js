@@ -39,7 +39,7 @@ describe('Settings tabs', () => {
 		expect(sections.filter((section) => section.tab === '')).toEqual([])
 	})
 
-	it('moves the sections board PlBeheer gives their own tab', () => {
+	it('moves the sections board PlAdmin gives their own tab', () => {
 		const byKey = Object.fromEntries(sectionsByTab().map((section) => [section.key, section.tab]))
 		expect(byKey['Label management']).toBe('labels')
 		expect(byKey.LabelEditDialog).toBe('labels')

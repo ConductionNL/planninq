@@ -1,4 +1,4 @@
 # Screens
 
-- PlBeheer https://identity.conduction.nl/screens/board?id=planninq/PlBeheer
-- PlMijnInstellingen https://identity.conduction.nl/screens/board?id=planninq/PlMijnInstellingen
+- PlAdmin https://identity.conduction.nl/screens/board?id=planninq/PlAdmin
+- PlMySettings https://identity.conduction.nl/screens/board?id=planninq/PlMySettings

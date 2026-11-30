@@ -1,4 +1,4 @@
 # Screens
 
-- DqZaak https://identity.conduction.nl/screens/board?id=dossiq/DqZaak
-- PqKlant https://identity.conduction.nl/screens/board?id=pipelinq/PqKlant
+- DqCase https://identity.conduction.nl/screens/board?id=dossiq/DqCase
+- PqCustomer https://identity.conduction.nl/screens/board?id=pipelinq/PqCustomer

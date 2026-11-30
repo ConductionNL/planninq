@@ -1,7 +1,7 @@
 ## ADDED Requirements
 
 ### Requirement: The admin page is drawn in tabs [MVP]
-The admin settings page MUST be one `CnAdminSettingsShell` in the board look with the tab strip board PlBeheer
+The admin settings page MUST be one `CnAdminSettingsShell` in the board look with the tab strip board PlAdmin
 draws: Algemeen, Labels, Herinneringen, Werkdagen and Codeforges, drawn as underline tabs, with only the open
 tab's panel mounted. The open tab MUST be the URL fragment (`#<id>`), so a link opens it, a reload keeps it and
 a change of the fragment opens the tab it names.

@@ -1,4 +1,4 @@
 # Screens
 
-- PlBeheer https://identity.conduction.nl/screens/board?id=planninq/PlBeheer
-- PlTijdlijn https://identity.conduction.nl/screens/board?id=planninq/PlTijdlijn
+- PlAdmin https://identity.conduction.nl/screens/board?id=planninq/PlAdmin
+- PlTimeline https://identity.conduction.nl/screens/board?id=planninq/PlTimeline
