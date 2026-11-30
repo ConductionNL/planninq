@@ -116,7 +116,7 @@ class MailboxCredentialStoreTest extends TestCase {
 				$this->assertSame('printer.jpg', $upload->fileName);
 				$this->assertSame('JPEGDATA', $upload->content);
 				$this->assertFalse($upload->share);
-				return $this->createMock(File::class);
+				return $this->createMock(originalClassName: File::class);
 			}
 		);
 
