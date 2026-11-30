@@ -5,7 +5,7 @@
 		"spdx-copyright": "2026 Conduction B.V."
 	},
 	"sites": {
-		"lib/Listener/RegisterProjectsLeafListener.php::handle::self::LABEL_SOURCE": {
+		"lib/Listener/RegisterProjectsLeafListener.php::descriptor::self::LABEL_SOURCE": {
 			"source": "tree",
 			"from": "the class constant LABEL_SOURCE"
 		}

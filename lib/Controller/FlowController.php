@@ -158,10 +158,12 @@ class FlowController extends Controller {
 
 		$projects = $this->portfolioProjects(objectService: $objectService, portfolioId: $portfolioId);
 		$flows    = array_map(
-			fn (array $project): array => array_merge($this->flow->forProject(new FlowProjectQuery(objectService: $objectService, projectId: $project['id'], from: $window[0], to: $window[1])), ['title' => $project['title']]),
+			fn (array $project): array => array_merge(
+				$this->flow->forProject(new FlowProjectQuery(objectService: $objectService, projectId: $project['id'], from: $window[0], to: $window[1])),
+				['title' => $project['title']]
+			),
 			array_slice($projects, 0, self::MAX_PROJECTS)
 		);
-		$finished = array_merge([], ...array_column($flows, 'finished'));
 
 		return new JSONResponse(
 			[
@@ -169,7 +171,7 @@ class FlowController extends Controller {
 				'window' => ['from' => $window[0]->format('Y-m-d'), 'to' => $window[1]->format('Y-m-d')],
 				'projects' => $flows,
 				'skipped' => max(0, count($projects) - self::MAX_PROJECTS),
-				'summary' => $this->flow->summarise(finished: $finished),
+				'summary' => $this->flow->summarise(finished: array_merge([], ...array_column($flows, 'finished'))),
 			]
 		);
 	}//end forPortfolio()

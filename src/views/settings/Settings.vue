@@ -577,6 +577,7 @@ export default {
 			form: {
 				register: '',
 			},
+
 			saving: false,
 			successMessage: '',
 			...columnsAndInitState(),

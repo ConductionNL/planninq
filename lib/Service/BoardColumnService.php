@@ -123,7 +123,11 @@ class BoardColumnService {
 			)
 		);
 
-		return ($titles === []) ? self::FALLBACK_TITLES : $titles;
+		if ($titles === []) {
+			return self::FALLBACK_TITLES;
+		}
+
+		return $titles;
 	}//end usableTitles()
 
 	/**
