@@ -48,10 +48,10 @@ use Symfony\Component\Console\Tester\CommandTester;
  * @uses   \OCA\Planninq\Listener\TaskScopeResolver
  * @uses   \OCA\Planninq\Service\ProjectMembershipService
  * @uses   \OCA\Planninq\Service\ObjectRows
+ * @uses   \OCA\Planninq\Service\OpenRegisterObjects
+ * @uses   \OCA\Planninq\Service\SystemObjectReader
  *
  * @spec openspec/changes/archive/2026-11-24-projects-templates-shared-workflow/specs/shared-workflow/spec.md#requirement-an-admin-defines-workflows-that-projects-share
- * @uses \OCA\Planninq\Service\OpenRegisterObjects
- * @uses \OCA\Planninq\Service\SystemObjectReader
  */
 class WorkflowColumnSyncTest extends TestCase {
 	use MembershipFixture;
