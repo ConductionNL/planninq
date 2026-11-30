@@ -52,6 +52,7 @@ use Psr\Log\LoggerInterface;
  * @uses \OCA\Planninq\Service\FinanceLineService
  * @uses \OCA\Planninq\Service\TaskReportReaderService
  * @uses \OCA\Planninq\Service\ObjectRows
+ * @uses \OCA\Planninq\Service\SystemObjectReader
  */
 class ProjectMembershipSyncListenerTest extends TestCase {
 	use MembershipFixture;

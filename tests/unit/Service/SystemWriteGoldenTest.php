@@ -65,6 +65,8 @@ use OCA\OpenRegister\Kernel\Contracts\Value\ObjectSaveOptions;
  * @uses   \OCA\Planninq\Service\ReadsObjectRowId
  * @uses   \OCA\Planninq\Listener\TaskScopeResolver
  * @uses   \OCA\Planninq\Service\ObjectRows
+ * @uses \OCA\Planninq\Service\ObjectServiceCalls
+ * @uses \OCA\Planninq\Service\SystemObjectReader
  */
 class SystemWriteGoldenTest extends TestCase {
 	use MembershipFixture;

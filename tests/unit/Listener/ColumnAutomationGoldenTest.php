@@ -43,6 +43,7 @@ use Psr\Log\AbstractLogger;
  * @uses   \OCA\Planninq\Service\ProjectMembershipService
  * @uses   \OCA\Planninq\Listener\TaskScopeResolver
  * @uses   \OCA\Planninq\Service\ObjectRows
+ * @uses \OCA\Planninq\Service\SystemObjectReader
  */
 class ColumnAutomationGoldenTest extends TestCase {
 	use MembershipFixture;

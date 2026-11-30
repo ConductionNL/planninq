@@ -49,6 +49,7 @@ use RuntimeException;
  * @covers \OCA\Planninq\Service\BoardExportImportService
  * @uses   \OCA\Planninq\Service\BoardExportMapper
  * @uses   \OCA\Planninq\Service\BoardColumnService
+ * @uses \OCA\Planninq\Service\OpenRegisterObjects
  */
 class BoardExportImportServiceTest extends TestCase {
 

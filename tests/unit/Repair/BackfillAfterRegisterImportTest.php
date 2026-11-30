@@ -59,6 +59,7 @@ use Psr\Log\LoggerInterface;
  * @uses \OCA\Planninq\Service\ProjectMembershipService
  * @uses   \OCA\Planninq\Listener\TaskScopeResolver
  * @uses   \OCA\Planninq\Service\ObjectRows
+ * @uses \OCA\Planninq\Service\SystemObjectReader
  */
 class BackfillAfterRegisterImportTest extends TestCase {
 
