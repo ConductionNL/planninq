@@ -48,6 +48,7 @@ use Psr\Log\AbstractLogger;
  * @uses   \OCA\Planninq\Service\FinanceLineService
  * @uses   \OCA\Planninq\Listener\TaskScopeResolver
  * @uses   \OCA\Planninq\Service\ObjectRows
+ * @uses \OCA\Planninq\Service\SystemObjectReader
  */
 class FinanceLineGuardGoldenTest extends TestCase {
 	use MembershipFixture;
