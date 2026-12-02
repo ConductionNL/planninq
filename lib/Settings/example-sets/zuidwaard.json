@@ -3,7 +3,7 @@
 	"after": [
 		"pipelinq"
 	],
-	"$comment": "planninq's part of the Zuidwaard example set: the field work of Zuidwaard Installatietechniek, planned by Ilse de Wit. Warmtepompen Havenkwartier (24 heat pumps for Woonstichting De Waard, crew Kees Rozendaal and apprentice Niek van Doorn, phases per block), the December maintenance round of Youssef Haddaoui, the solar panels on Garage Van Rijn's workshop roof (Bram Oosterhof) and the service project with an urgent fault at Schoolstraat 9. Each project has the columns Te plannen, Ingepland, Bezig and Klaar; the done work has its hours; the view Planning buitendienst shows all four. The customer projects find their pipelinq client by customer number, so this runs after pipelinq. Dates are offsets. planninq stamps completedAt itself when a task is done, so the set does not declare it.",
+	"$comment": "planninq's part of the Zuidwaard example set: the field work of Zuidwaard Installatietechniek, planned by Ilse de Wit. Warmtepompen Havenkwartier (24 heat pumps for Woonstichting De Waard, crew Kees Rozendaal and apprentice Niek van Doorn, phases per block), the December maintenance round of Youssef Haddaoui, the heat pump at Wilma Brands', Dijkweg 14 (crew 1 installed it in two days, commissioning today at 14.00, after the boards zuidwaard/PtOverview and PtProject), the solar panels on Garage Van Rijn's workshop roof (Bram Oosterhof) and the service project with an urgent fault at Schoolstraat 9. Each project has the columns Te plannen, Ingepland, Bezig and Klaar; the done work has its hours; the view Planning buitendienst shows all five. The customer projects find their pipelinq client by customer number, Wilma's by her e-mail address, so this runs after pipelinq. Dates are offsets. planninq stamps completedAt itself when a task is done, so the set does not declare it.",
 	"objects": [
 		{
 			"key": "zw-label-warmtepomp",
@@ -79,7 +79,7 @@
 				"billingModel": "fixedPrice",
 				"budgetAmount": 236400,
 				"budgetHours": 400,
-				"startDate": "{{date:-5}}",
+				"startDate": "{{date:-6}}",
 				"endDate": "{{date:40}}",
 				"owner": "{{cast:ilse.uid}}",
 				"managers": [
@@ -168,7 +168,7 @@
 				"project": "{{object:zw-project-havenkwartier.id}}",
 				"status": "in_progress",
 				"order": 2,
-				"startDate": "{{date:-5}}",
+				"startDate": "{{date:-6}}",
 				"endDate": "{{date:12}}"
 			}
 		},
@@ -210,11 +210,11 @@
 				"column": "{{object:zw-col-havenkwartier-klaar.id}}",
 				"columnOrder": 0,
 				"assignedTo": "{{cast:kees.uid}}",
-				"dueDate": "{{date:-3}}",
+				"dueDate": "{{date:-6}}",
 				"labels": [
 					"{{object:zw-label-warmtepomp.id}}"
 				],
-				"startDate": "{{date:-3}}",
+				"startDate": "{{date:-6}}",
 				"sharedWith": [
 					"{{cast:niek.uid}}"
 				],
@@ -235,11 +235,11 @@
 				"column": "{{object:zw-col-havenkwartier-klaar.id}}",
 				"columnOrder": 1,
 				"assignedTo": "{{cast:kees.uid}}",
-				"dueDate": "{{date:-2}}",
+				"dueDate": "{{date:-5}}",
 				"labels": [
 					"{{object:zw-label-warmtepomp.id}}"
 				],
-				"startDate": "{{date:-2}}",
+				"startDate": "{{date:-5}}",
 				"sharedWith": [
 					"{{cast:niek.uid}}"
 				],
@@ -254,17 +254,17 @@
 			"schema": "task",
 			"data": {
 				"title": "Havenkade 6: warmtepomp plaatsen",
-				"status": "in_progress",
+				"status": "open",
 				"priority": "normal",
 				"project": "{{object:zw-project-havenkwartier.id}}",
-				"column": "{{object:zw-col-havenkwartier-bezig.id}}",
+				"column": "{{object:zw-col-havenkwartier-ingepland.id}}",
 				"columnOrder": 0,
 				"assignedTo": "{{cast:kees.uid}}",
-				"dueDate": "{{date:0}}",
+				"dueDate": "{{date:1}}",
 				"labels": [
 					"{{object:zw-label-warmtepomp.id}}"
 				],
-				"startDate": "{{date:0}}",
+				"startDate": "{{date:1}}",
 				"sharedWith": [
 					"{{cast:niek.uid}}"
 				],
@@ -310,13 +310,13 @@
 				"priority": "normal",
 				"project": "{{object:zw-project-havenkwartier.id}}",
 				"column": "{{object:zw-col-havenkwartier-ingepland.id}}",
-				"columnOrder": 0,
+				"columnOrder": 1,
 				"assignedTo": "{{cast:kees.uid}}",
-				"dueDate": "{{date:1}}",
+				"dueDate": "{{date:2}}",
 				"labels": [
 					"{{object:zw-label-warmtepomp.id}}"
 				],
-				"startDate": "{{date:1}}",
+				"startDate": "{{date:2}}",
 				"sharedWith": [
 					"{{cast:niek.uid}}"
 				],
@@ -334,13 +334,13 @@
 				"priority": "normal",
 				"project": "{{object:zw-project-havenkwartier.id}}",
 				"column": "{{object:zw-col-havenkwartier-ingepland.id}}",
-				"columnOrder": 1,
+				"columnOrder": 2,
 				"assignedTo": "{{cast:kees.uid}}",
-				"dueDate": "{{date:2}}",
+				"dueDate": "{{date:5}}",
 				"labels": [
 					"{{object:zw-label-warmtepomp.id}}"
 				],
-				"startDate": "{{date:2}}",
+				"startDate": "{{date:5}}",
 				"sharedWith": [
 					"{{cast:niek.uid}}"
 				],
@@ -689,6 +689,298 @@
 			}
 		},
 		{
+			"key": "zw-project-brands",
+			"register": "planninq",
+			"schema": "project",
+			"lookups": {
+				"client": {
+					"register": "pipelinq",
+					"schema": "client",
+					"where": {
+						"email": "{{cast:wilma.email}}"
+					}
+				}
+			},
+			"data": {
+				"title": "Warmtepomp Dijkweg 14",
+				"key": "BRA",
+				"status": "active",
+				"color": "#C2410C",
+				"description": "Klusnummer ZI-2026-0917. Mevrouw Brands krijgt een lucht-water warmtepomp van 8 kW met een boilervat van 200 liter; de cv-ketel gaat eruit. Offerte OFF-2026-0146 is op 4 november getekend, met een machtiging voor de ISDE-subsidie. Ploeg 1 monteert in twee dagen, daarna de inbedrijfstelling en de oplevering.",
+				"client": "{{lookup:client}}",
+				"billable": true,
+				"billingModel": "fixedPrice",
+				"budgetAmount": 13553.72,
+				"budgetHours": 40,
+				"startDate": "{{date:-2}}",
+				"endDate": "{{date:3}}",
+				"owner": "{{cast:ilse.uid}}",
+				"managers": [
+					"{{cast:ilse.uid}}"
+				],
+				"members": [
+					"{{cast:kees.uid}}",
+					"{{cast:niek.uid}}",
+					"{{cast:youssef.uid}}",
+					"{{cast:ilse.uid}}"
+				],
+				"memberGroups": [
+					"{{cast:monteurs.gid}}"
+				],
+				"defaultAssignee": "{{cast:kees.uid}}"
+			}
+		},
+		{
+			"key": "zw-col-brands-te-plannen",
+			"register": "planninq",
+			"schema": "column",
+			"data": {
+				"title": "Te plannen",
+				"project": "{{object:zw-project-brands.id}}",
+				"order": 0,
+				"type": "active",
+				"status": "open"
+			}
+		},
+		{
+			"key": "zw-col-brands-ingepland",
+			"register": "planninq",
+			"schema": "column",
+			"data": {
+				"title": "Ingepland",
+				"project": "{{object:zw-project-brands.id}}",
+				"order": 1,
+				"type": "active",
+				"status": "open"
+			}
+		},
+		{
+			"key": "zw-col-brands-bezig",
+			"register": "planninq",
+			"schema": "column",
+			"data": {
+				"title": "Bezig",
+				"project": "{{object:zw-project-brands.id}}",
+				"order": 2,
+				"type": "active",
+				"status": "in_progress"
+			}
+		},
+		{
+			"key": "zw-col-brands-klaar",
+			"register": "planninq",
+			"schema": "column",
+			"data": {
+				"title": "Klaar",
+				"project": "{{object:zw-project-brands.id}}",
+				"order": 3,
+				"type": "done",
+				"status": "done"
+			}
+		},
+		{
+			"key": "zw-phase-brands-adviesgesprek",
+			"register": "planninq",
+			"schema": "projectPhase",
+			"data": {
+				"title": "Adviesgesprek bij de klant thuis",
+				"project": "{{object:zw-project-brands.id}}",
+				"status": "completed",
+				"order": 1,
+				"startDate": "{{date:-42}}",
+				"endDate": "{{date:-42}}"
+			}
+		},
+		{
+			"key": "zw-phase-brands-offerte",
+			"register": "planninq",
+			"schema": "projectPhase",
+			"data": {
+				"title": "Offerte geaccepteerd",
+				"project": "{{object:zw-project-brands.id}}",
+				"status": "completed",
+				"order": 2,
+				"startDate": "{{date:-28}}",
+				"endDate": "{{date:-28}}"
+			}
+		},
+		{
+			"key": "zw-phase-brands-aanbetaling",
+			"register": "planninq",
+			"schema": "projectPhase",
+			"data": {
+				"title": "Aanbetaling en bestelling",
+				"project": "{{object:zw-project-brands.id}}",
+				"status": "completed",
+				"order": 3,
+				"startDate": "{{date:-25}}",
+				"endDate": "{{date:-25}}"
+			}
+		},
+		{
+			"key": "zw-phase-brands-montage",
+			"register": "planninq",
+			"schema": "projectPhase",
+			"data": {
+				"title": "Montage",
+				"project": "{{object:zw-project-brands.id}}",
+				"status": "completed",
+				"order": 4,
+				"startDate": "{{date:-2}}",
+				"endDate": "{{date:-1}}"
+			}
+		},
+		{
+			"key": "zw-phase-brands-inbedrijfstelling",
+			"register": "planninq",
+			"schema": "projectPhase",
+			"data": {
+				"title": "Inbedrijfstelling en uitleg",
+				"project": "{{object:zw-project-brands.id}}",
+				"status": "in_progress",
+				"order": 5,
+				"startDate": "{{date:0}}",
+				"endDate": "{{date:0}}"
+			}
+		},
+		{
+			"key": "zw-phase-brands-oplevering",
+			"register": "planninq",
+			"schema": "projectPhase",
+			"data": {
+				"title": "Oplevering, slotfactuur en subsidie",
+				"project": "{{object:zw-project-brands.id}}",
+				"status": "open",
+				"order": 6,
+				"startDate": "{{date:1}}",
+				"endDate": "{{date:10}}"
+			}
+		},
+		{
+			"key": "zw-task-brands-schouw",
+			"register": "planninq",
+			"schema": "task",
+			"data": {
+				"title": "Dijkweg 14: schouw voor de buitenunit",
+				"status": "done",
+				"priority": "normal",
+				"project": "{{object:zw-project-brands.id}}",
+				"column": "{{object:zw-col-brands-klaar.id}}",
+				"columnOrder": 0,
+				"assignedTo": "{{cast:kees.uid}}",
+				"dueDate": "{{date:-39}}",
+				"labels": [
+					"{{object:zw-label-warmtepomp.id}}"
+				],
+				"startDate": "{{date:-39}}",
+				"description": "Voor de offerte: de buitenunit komt in de achtertuin op trillingdempers, de meterkast heeft ruimte voor een extra groep.",
+				"estimatedDuration": 60,
+				"phase": "{{object:zw-phase-brands-adviesgesprek.id}}",
+				"percentComplete": 100
+			}
+		},
+		{
+			"key": "zw-task-brands-dag-1",
+			"register": "planninq",
+			"schema": "task",
+			"data": {
+				"title": "Dijkweg 14 dag 1: cv-ketel eruit, boilervat en leidingwerk",
+				"status": "done",
+				"priority": "normal",
+				"project": "{{object:zw-project-brands.id}}",
+				"column": "{{object:zw-col-brands-klaar.id}}",
+				"columnOrder": 1,
+				"assignedTo": "{{cast:kees.uid}}",
+				"dueDate": "{{date:-2}}",
+				"labels": [
+					"{{object:zw-label-warmtepomp.id}}"
+				],
+				"startDate": "{{date:-2}}",
+				"sharedWith": [
+					"{{cast:niek.uid}}"
+				],
+				"description": "Ploeg 1. De cv-ketel gaat eruit, het boilervat komt in de berging, het leidingwerk naar de binnenunit.",
+				"estimatedDuration": 480,
+				"phase": "{{object:zw-phase-brands-montage.id}}",
+				"percentComplete": 100
+			}
+		},
+		{
+			"key": "zw-task-brands-dag-2",
+			"register": "planninq",
+			"schema": "task",
+			"data": {
+				"title": "Dijkweg 14 dag 2: buitenunit, binnenunit en elektra",
+				"status": "done",
+				"priority": "normal",
+				"project": "{{object:zw-project-brands.id}}",
+				"column": "{{object:zw-col-brands-klaar.id}}",
+				"columnOrder": 2,
+				"assignedTo": "{{cast:kees.uid}}",
+				"dueDate": "{{date:-1}}",
+				"labels": [
+					"{{object:zw-label-warmtepomp.id}}"
+				],
+				"startDate": "{{date:-1}}",
+				"sharedWith": [
+					"{{cast:niek.uid}}"
+				],
+				"description": "Ploeg 1. De buitenunit in de achtertuin, de binnenunit, een vrije groep in de meterkast en de thermostaat met een extra zone in de slaapkamer.",
+				"estimatedDuration": 480,
+				"phase": "{{object:zw-phase-brands-montage.id}}",
+				"percentComplete": 100
+			}
+		},
+		{
+			"key": "zw-task-brands-inbedrijfstelling",
+			"register": "planninq",
+			"schema": "task",
+			"data": {
+				"title": "Dijkweg 14: inbedrijfstelling en uitleg om 14.00 uur",
+				"status": "open",
+				"priority": "normal",
+				"project": "{{object:zw-project-brands.id}}",
+				"column": "{{object:zw-col-brands-ingepland.id}}",
+				"columnOrder": 0,
+				"assignedTo": "{{cast:kees.uid}}",
+				"dueDate": "{{date:0}}",
+				"labels": [
+					"{{object:zw-label-warmtepomp.id}}",
+					"{{object:zw-label-oplevering.id}}"
+				],
+				"startDate": "{{date:0}}",
+				"sharedWith": [
+					"{{cast:niek.uid}}",
+					"{{cast:youssef.uid}}"
+				],
+				"description": "Van 14.00 tot ongeveer 16.30 uur. Kees belt een half uur vooraf, vult het systeem, stelt de stooklijn in en legt de thermostaat en de app uit. Niek en Youssef komen mee.",
+				"estimatedDuration": 150,
+				"phase": "{{object:zw-phase-brands-inbedrijfstelling.id}}"
+			}
+		},
+		{
+			"key": "zw-task-brands-oplevering",
+			"register": "planninq",
+			"schema": "task",
+			"data": {
+				"title": "Dijkweg 14: opleverrapport en garantiebewijs",
+				"status": "open",
+				"priority": "normal",
+				"project": "{{object:zw-project-brands.id}}",
+				"column": "{{object:zw-col-brands-te-plannen.id}}",
+				"columnOrder": 0,
+				"assignedTo": "{{cast:kees.uid}}",
+				"dueDate": "{{date:1}}",
+				"labels": [
+					"{{object:zw-label-oplevering.id}}"
+				],
+				"startDate": "{{date:1}}",
+				"description": "Na de inbedrijfstelling: het opleverrapport en het garantiebewijs naar mevrouw Brands. Zij tekent de oplevering in Mijn Zuidwaard, daarna gaan de slotfactuur en de ISDE-aanvraag de deur uit.",
+				"estimatedDuration": 30,
+				"phase": "{{object:zw-phase-brands-oplevering.id}}"
+			}
+		},
+		{
 			"key": "zw-project-vanrijn",
 			"register": "planninq",
 			"schema": "project",
@@ -954,27 +1246,6 @@
 			}
 		},
 		{
-			"key": "zw-task-service-brands-schouw",
-			"register": "planninq",
-			"schema": "task",
-			"data": {
-				"title": "Dijkweg 14: schouw voor de buitenunit",
-				"status": "open",
-				"priority": "normal",
-				"project": "{{object:zw-project-service.id}}",
-				"column": "{{object:zw-col-service-ingepland.id}}",
-				"columnOrder": 0,
-				"assignedTo": "{{cast:kees.uid}}",
-				"dueDate": "{{date:2}}",
-				"labels": [
-					"{{object:zw-label-warmtepomp.id}}"
-				],
-				"startDate": "{{date:2}}",
-				"description": "Voor de offerte van mevrouw Brands: past de buitenunit aan de zijkant van het huis en hoe ver is het tot de meterkast.",
-				"estimatedDuration": 60
-			}
-		},
-		{
 			"key": "zw-hours-kees-hk2",
 			"register": "planninq",
 			"schema": "plannedTimeEntry",
@@ -982,7 +1253,7 @@
 				"task": "{{object:zw-task-havenkwartier-havenkade-2.id}}",
 				"user": "{{cast:kees.uid}}",
 				"duration": 480,
-				"date": "{{date:-3}}",
+				"date": "{{date:-6}}",
 				"project": "{{object:zw-project-havenkwartier.id}}",
 				"workType": "Installatie"
 			}
@@ -995,7 +1266,7 @@
 				"task": "{{object:zw-task-havenkwartier-havenkade-2.id}}",
 				"user": "{{cast:niek.uid}}",
 				"duration": 480,
-				"date": "{{date:-3}}",
+				"date": "{{date:-6}}",
 				"project": "{{object:zw-project-havenkwartier.id}}",
 				"workType": "Installatie"
 			}
@@ -1008,7 +1279,7 @@
 				"task": "{{object:zw-task-havenkwartier-havenkade-4.id}}",
 				"user": "{{cast:kees.uid}}",
 				"duration": 450,
-				"date": "{{date:-2}}",
+				"date": "{{date:-5}}",
 				"project": "{{object:zw-project-havenkwartier.id}}",
 				"workType": "Installatie"
 			}
@@ -1021,7 +1292,7 @@
 				"task": "{{object:zw-task-havenkwartier-havenkade-4.id}}",
 				"user": "{{cast:niek.uid}}",
 				"duration": 450,
-				"date": "{{date:-2}}",
+				"date": "{{date:-5}}",
 				"project": "{{object:zw-project-havenkwartier.id}}",
 				"workType": "Installatie"
 			}
@@ -1082,8 +1353,74 @@
 					"{{object:zw-project-havenkwartier.id}}",
 					"{{object:zw-project-onderhoudsronde.id}}",
 					"{{object:zw-project-vanrijn.id}}",
-					"{{object:zw-project-service.id}}"
+					"{{object:zw-project-service.id}}",
+					"{{object:zw-project-brands.id}}"
 				]
+			}
+		},
+		{
+			"key": "zw-hours-kees-brands-dag-1",
+			"register": "planninq",
+			"schema": "plannedTimeEntry",
+			"data": {
+				"task": "{{object:zw-task-brands-dag-1.id}}",
+				"user": "{{cast:kees.uid}}",
+				"duration": 480,
+				"date": "{{date:-2}}",
+				"project": "{{object:zw-project-brands.id}}",
+				"workType": "Installatie"
+			}
+		},
+		{
+			"key": "zw-hours-niek-brands-dag-1",
+			"register": "planninq",
+			"schema": "plannedTimeEntry",
+			"data": {
+				"task": "{{object:zw-task-brands-dag-1.id}}",
+				"user": "{{cast:niek.uid}}",
+				"duration": 480,
+				"date": "{{date:-2}}",
+				"project": "{{object:zw-project-brands.id}}",
+				"workType": "Installatie"
+			}
+		},
+		{
+			"key": "zw-hours-kees-brands-dag-2",
+			"register": "planninq",
+			"schema": "plannedTimeEntry",
+			"data": {
+				"task": "{{object:zw-task-brands-dag-2.id}}",
+				"user": "{{cast:kees.uid}}",
+				"duration": 480,
+				"date": "{{date:-1}}",
+				"project": "{{object:zw-project-brands.id}}",
+				"workType": "Installatie"
+			}
+		},
+		{
+			"key": "zw-hours-niek-brands-dag-2",
+			"register": "planninq",
+			"schema": "plannedTimeEntry",
+			"data": {
+				"task": "{{object:zw-task-brands-dag-2.id}}",
+				"user": "{{cast:niek.uid}}",
+				"duration": 480,
+				"date": "{{date:-1}}",
+				"project": "{{object:zw-project-brands.id}}",
+				"workType": "Installatie"
+			}
+		},
+		{
+			"key": "zw-hours-kees-brands-schouw",
+			"register": "planninq",
+			"schema": "plannedTimeEntry",
+			"data": {
+				"task": "{{object:zw-task-brands-schouw.id}}",
+				"user": "{{cast:kees.uid}}",
+				"duration": 60,
+				"date": "{{date:-39}}",
+				"project": "{{object:zw-project-brands.id}}",
+				"workType": "Schouw"
 			}
 		}
 	]
