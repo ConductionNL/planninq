@@ -110,4 +110,17 @@ class ZuidwaardFieldWorkTest extends TestCase {
 			);
 		}
 	}//end testHoursAreBookedOnFinishedWork()
+
+	/**
+	 * planninq stamps completedAt itself when a task is done; a declared value is not kept.
+	 *
+	 * @return void
+	 */
+	public function testCompletedAtIsLeftToPlanninq(): void {
+		foreach ($this->objects() as $key => $object) {
+			if ($object['schema'] === 'task') {
+				$this->assertArrayNotHasKey(key: 'completedAt', array: $object['data'], message: $key);
+			}
+		}
+	}//end testCompletedAtIsLeftToPlanninq()
 }//end class
