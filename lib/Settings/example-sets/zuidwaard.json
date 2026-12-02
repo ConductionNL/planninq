@@ -1,0 +1,1095 @@
+{
+	"set": "zuidwaard",
+	"after": [
+		"pipelinq"
+	],
+	"$comment": "planninq's part of the Zuidwaard example set: the field work of Zuidwaard Installatietechniek, planned by Ilse de Wit. Warmtepompen Havenkwartier (24 heat pumps for Woonstichting De Waard, crew Kees Rozendaal and apprentice Niek van Doorn, phases per block), the December maintenance round of Youssef Haddaoui, the solar panels on Garage Van Rijn's workshop roof (Bram Oosterhof) and the service project with an urgent fault at Schoolstraat 9. Each project has the columns Te plannen, Ingepland, Bezig and Klaar; the done work has its hours; the view Planning buitendienst shows all four. The customer projects find their pipelinq client by customer number, so this runs after pipelinq. Dates are offsets.",
+	"objects": [
+		{
+			"key": "zw-label-warmtepomp",
+			"register": "planninq",
+			"schema": "label",
+			"data": {
+				"title": "Warmtepomp",
+				"color": "#C2410C",
+				"description": "Plaatsen of vervangen van een warmtepomp."
+			}
+		},
+		{
+			"key": "zw-label-zonnepanelen",
+			"register": "planninq",
+			"schema": "label",
+			"data": {
+				"title": "Zonnepanelen",
+				"color": "#A16207",
+				"description": "Panelen, omvormer en aansluiting."
+			}
+		},
+		{
+			"key": "zw-label-onderhoud",
+			"register": "planninq",
+			"schema": "label",
+			"data": {
+				"title": "Onderhoud",
+				"color": "#15803D",
+				"description": "Een geplande onderhoudsbeurt uit een contract."
+			}
+		},
+		{
+			"key": "zw-label-storing",
+			"register": "planninq",
+			"schema": "label",
+			"data": {
+				"title": "Storing",
+				"color": "#B91C1C",
+				"description": "Een klant meldt dat iets het niet doet."
+			}
+		},
+		{
+			"key": "zw-label-oplevering",
+			"register": "planninq",
+			"schema": "label",
+			"data": {
+				"title": "Oplevering",
+				"color": "#1D4ED8",
+				"description": "Uitleg aan de klant en het opleverformulier."
+			}
+		},
+		{
+			"key": "zw-project-havenkwartier",
+			"register": "planninq",
+			"schema": "project",
+			"lookups": {
+				"client": {
+					"register": "pipelinq",
+					"schema": "client",
+					"where": {
+						"customerNumber": "KL-1001"
+					}
+				}
+			},
+			"data": {
+				"title": "Warmtepompen Havenkwartier",
+				"key": "HVK",
+				"status": "active",
+				"color": "#C2410C",
+				"description": "24 huurwoningen van Woonstichting De Waard krijgen een lucht-water warmtepomp en een boilervat. Blok A (Havenkade 2 tot 24) eerst, dan blok B. Elke woning kost een dag; de bewoner krijgt twee weken vooraf een brief.",
+				"client": "{{lookup:client}}",
+				"billable": true,
+				"billingModel": "fixedPrice",
+				"budgetAmount": 236400,
+				"budgetHours": 400,
+				"startDate": "{{date:-5}}",
+				"endDate": "{{date:40}}",
+				"owner": "{{cast:ilse.uid}}",
+				"managers": [
+					"{{cast:ilse.uid}}",
+					"{{cast:marloes.uid}}"
+				],
+				"members": [
+					"{{cast:kees.uid}}",
+					"{{cast:niek.uid}}",
+					"{{cast:bram.uid}}",
+					"{{cast:ilse.uid}}"
+				],
+				"memberGroups": [
+					"{{cast:monteurs.gid}}"
+				],
+				"defaultAssignee": "{{cast:kees.uid}}"
+			}
+		},
+		{
+			"key": "zw-col-havenkwartier-te-plannen",
+			"register": "planninq",
+			"schema": "column",
+			"data": {
+				"title": "Te plannen",
+				"project": "{{object:zw-project-havenkwartier.id}}",
+				"order": 0,
+				"type": "active",
+				"status": "open"
+			}
+		},
+		{
+			"key": "zw-col-havenkwartier-ingepland",
+			"register": "planninq",
+			"schema": "column",
+			"data": {
+				"title": "Ingepland",
+				"project": "{{object:zw-project-havenkwartier.id}}",
+				"order": 1,
+				"type": "active",
+				"status": "open"
+			}
+		},
+		{
+			"key": "zw-col-havenkwartier-bezig",
+			"register": "planninq",
+			"schema": "column",
+			"data": {
+				"title": "Bezig",
+				"project": "{{object:zw-project-havenkwartier.id}}",
+				"order": 2,
+				"type": "active",
+				"status": "in_progress"
+			}
+		},
+		{
+			"key": "zw-col-havenkwartier-klaar",
+			"register": "planninq",
+			"schema": "column",
+			"data": {
+				"title": "Klaar",
+				"project": "{{object:zw-project-havenkwartier.id}}",
+				"order": 3,
+				"type": "done",
+				"status": "done"
+			}
+		},
+		{
+			"key": "zw-phase-voorbereiding",
+			"register": "planninq",
+			"schema": "projectPhase",
+			"data": {
+				"title": "Werkvoorbereiding",
+				"project": "{{object:zw-project-havenkwartier.id}}",
+				"status": "completed",
+				"order": 1,
+				"startDate": "{{date:-20}}",
+				"endDate": "{{date:-6}}"
+			}
+		},
+		{
+			"key": "zw-phase-blok-a",
+			"register": "planninq",
+			"schema": "projectPhase",
+			"data": {
+				"title": "Installatie blok A",
+				"project": "{{object:zw-project-havenkwartier.id}}",
+				"status": "in_progress",
+				"order": 2,
+				"startDate": "{{date:-5}}",
+				"endDate": "{{date:12}}"
+			}
+		},
+		{
+			"key": "zw-phase-blok-b",
+			"register": "planninq",
+			"schema": "projectPhase",
+			"data": {
+				"title": "Installatie blok B",
+				"project": "{{object:zw-project-havenkwartier.id}}",
+				"status": "open",
+				"order": 3,
+				"startDate": "{{date:15}}",
+				"endDate": "{{date:33}}"
+			}
+		},
+		{
+			"key": "zw-phase-oplevering",
+			"register": "planninq",
+			"schema": "projectPhase",
+			"data": {
+				"title": "Oplevering aan De Waard",
+				"project": "{{object:zw-project-havenkwartier.id}}",
+				"status": "open",
+				"order": 4,
+				"startDate": "{{date:34}}",
+				"endDate": "{{date:40}}"
+			}
+		},
+		{
+			"key": "zw-task-havenkwartier-havenkade-2",
+			"register": "planninq",
+			"schema": "task",
+			"data": {
+				"title": "Havenkade 2: warmtepomp plaatsen",
+				"status": "done",
+				"priority": "normal",
+				"project": "{{object:zw-project-havenkwartier.id}}",
+				"column": "{{object:zw-col-havenkwartier-klaar.id}}",
+				"columnOrder": 0,
+				"assignedTo": "{{cast:kees.uid}}",
+				"dueDate": "{{date:-3}}",
+				"labels": [
+					"{{object:zw-label-warmtepomp.id}}"
+				],
+				"startDate": "{{date:-3}}",
+				"sharedWith": [
+					"{{cast:niek.uid}}"
+				],
+				"estimatedDuration": 480,
+				"phase": "{{object:zw-phase-blok-a.id}}",
+				"percentComplete": 100,
+				"completedAt": "{{datetime:-3 16:10}}"
+			}
+		},
+		{
+			"key": "zw-task-havenkwartier-havenkade-4",
+			"register": "planninq",
+			"schema": "task",
+			"data": {
+				"title": "Havenkade 4: warmtepomp plaatsen",
+				"status": "done",
+				"priority": "normal",
+				"project": "{{object:zw-project-havenkwartier.id}}",
+				"column": "{{object:zw-col-havenkwartier-klaar.id}}",
+				"columnOrder": 1,
+				"assignedTo": "{{cast:kees.uid}}",
+				"dueDate": "{{date:-2}}",
+				"labels": [
+					"{{object:zw-label-warmtepomp.id}}"
+				],
+				"startDate": "{{date:-2}}",
+				"sharedWith": [
+					"{{cast:niek.uid}}"
+				],
+				"estimatedDuration": 480,
+				"phase": "{{object:zw-phase-blok-a.id}}",
+				"percentComplete": 100,
+				"completedAt": "{{datetime:-2 15:40}}"
+			}
+		},
+		{
+			"key": "zw-task-havenkwartier-havenkade-6",
+			"register": "planninq",
+			"schema": "task",
+			"data": {
+				"title": "Havenkade 6: warmtepomp plaatsen",
+				"status": "in_progress",
+				"priority": "normal",
+				"project": "{{object:zw-project-havenkwartier.id}}",
+				"column": "{{object:zw-col-havenkwartier-bezig.id}}",
+				"columnOrder": 0,
+				"assignedTo": "{{cast:kees.uid}}",
+				"dueDate": "{{date:0}}",
+				"labels": [
+					"{{object:zw-label-warmtepomp.id}}"
+				],
+				"startDate": "{{date:0}}",
+				"sharedWith": [
+					"{{cast:niek.uid}}"
+				],
+				"description": "Bewoner werkt thuis, sleutel ligt niet bij de buren. Parkeren op de kade.",
+				"estimatedDuration": 480,
+				"checklist": [
+					{
+						"id": "havenkade-6-1",
+						"text": "Bewoner thuis en ruimte vrij",
+						"done": true
+					},
+					{
+						"id": "havenkade-6-2",
+						"text": "Buitenunit op de console",
+						"done": true
+					},
+					{
+						"id": "havenkade-6-3",
+						"text": "Binnenmodule en boilervat aangesloten",
+						"done": false
+					},
+					{
+						"id": "havenkade-6-4",
+						"text": "Systeem gevuld en ontlucht",
+						"done": false
+					},
+					{
+						"id": "havenkade-6-5",
+						"text": "Uitleg aan de bewoner",
+						"done": false
+					}
+				],
+				"phase": "{{object:zw-phase-blok-a.id}}"
+			}
+		},
+		{
+			"key": "zw-task-havenkwartier-havenkade-8",
+			"register": "planninq",
+			"schema": "task",
+			"data": {
+				"title": "Havenkade 8: warmtepomp plaatsen",
+				"status": "open",
+				"priority": "normal",
+				"project": "{{object:zw-project-havenkwartier.id}}",
+				"column": "{{object:zw-col-havenkwartier-ingepland.id}}",
+				"columnOrder": 0,
+				"assignedTo": "{{cast:kees.uid}}",
+				"dueDate": "{{date:1}}",
+				"labels": [
+					"{{object:zw-label-warmtepomp.id}}"
+				],
+				"startDate": "{{date:1}}",
+				"sharedWith": [
+					"{{cast:niek.uid}}"
+				],
+				"estimatedDuration": 480,
+				"phase": "{{object:zw-phase-blok-a.id}}"
+			}
+		},
+		{
+			"key": "zw-task-havenkwartier-havenkade-10",
+			"register": "planninq",
+			"schema": "task",
+			"data": {
+				"title": "Havenkade 10: warmtepomp plaatsen",
+				"status": "open",
+				"priority": "normal",
+				"project": "{{object:zw-project-havenkwartier.id}}",
+				"column": "{{object:zw-col-havenkwartier-ingepland.id}}",
+				"columnOrder": 1,
+				"assignedTo": "{{cast:kees.uid}}",
+				"dueDate": "{{date:2}}",
+				"labels": [
+					"{{object:zw-label-warmtepomp.id}}"
+				],
+				"startDate": "{{date:2}}",
+				"sharedWith": [
+					"{{cast:niek.uid}}"
+				],
+				"estimatedDuration": 480,
+				"phase": "{{object:zw-phase-blok-a.id}}"
+			}
+		},
+		{
+			"key": "zw-task-havenkwartier-havenkade-12",
+			"register": "planninq",
+			"schema": "task",
+			"data": {
+				"title": "Havenkade 12: bewoner vraagt een andere dag",
+				"status": "blocked",
+				"priority": "high",
+				"project": "{{object:zw-project-havenkwartier.id}}",
+				"column": "{{object:zw-col-havenkwartier-te-plannen.id}}",
+				"columnOrder": 0,
+				"assignedTo": "{{cast:ilse.uid}}",
+				"dueDate": "{{date:3}}",
+				"labels": [
+					"{{object:zw-label-warmtepomp.id}}"
+				],
+				"description": "De bewoner is de hele week weg. Een nieuwe dag afspreken en de brief opnieuw sturen.",
+				"phase": "{{object:zw-phase-blok-a.id}}"
+			}
+		},
+		{
+			"key": "zw-task-havenkwartier-materiaal-blok-b",
+			"register": "planninq",
+			"schema": "task",
+			"data": {
+				"title": "Materiaal blok B bestellen bij Warmtebron",
+				"status": "open",
+				"priority": "normal",
+				"project": "{{object:zw-project-havenkwartier.id}}",
+				"column": "{{object:zw-col-havenkwartier-te-plannen.id}}",
+				"columnOrder": 1,
+				"assignedTo": "{{cast:ilse.uid}}",
+				"dueDate": "{{date:8}}",
+				"labels": [
+					"{{object:zw-label-warmtepomp.id}}"
+				],
+				"description": "Twaalf warmtepompen en twaalf boilervaten, levering op de bouwplaats.",
+				"phase": "{{object:zw-phase-blok-b.id}}"
+			}
+		},
+		{
+			"key": "zw-project-onderhoudsronde",
+			"register": "planninq",
+			"schema": "project",
+			"data": {
+				"title": "Onderhoudsronde december",
+				"key": "OHR",
+				"status": "active",
+				"color": "#15803D",
+				"description": "De jaarlijkse beurten uit de onderhoudscontracten in Zuiddrecht en Westerdrecht. Youssef rijdt de ronde, vier tot vijf adressen per dag.",
+				"billable": true,
+				"billingModel": "hourly",
+				"hourlyRate": 72.5,
+				"startDate": "{{date:-7}}",
+				"endDate": "{{date:21}}",
+				"owner": "{{cast:ilse.uid}}",
+				"managers": [
+					"{{cast:ilse.uid}}"
+				],
+				"members": [
+					"{{cast:youssef.uid}}",
+					"{{cast:ilse.uid}}"
+				],
+				"memberGroups": [
+					"{{cast:monteurs.gid}}"
+				],
+				"defaultAssignee": "{{cast:youssef.uid}}"
+			}
+		},
+		{
+			"key": "zw-col-onderhoudsronde-te-plannen",
+			"register": "planninq",
+			"schema": "column",
+			"data": {
+				"title": "Te plannen",
+				"project": "{{object:zw-project-onderhoudsronde.id}}",
+				"order": 0,
+				"type": "active",
+				"status": "open"
+			}
+		},
+		{
+			"key": "zw-col-onderhoudsronde-ingepland",
+			"register": "planninq",
+			"schema": "column",
+			"data": {
+				"title": "Ingepland",
+				"project": "{{object:zw-project-onderhoudsronde.id}}",
+				"order": 1,
+				"type": "active",
+				"status": "open"
+			}
+		},
+		{
+			"key": "zw-col-onderhoudsronde-bezig",
+			"register": "planninq",
+			"schema": "column",
+			"data": {
+				"title": "Bezig",
+				"project": "{{object:zw-project-onderhoudsronde.id}}",
+				"order": 2,
+				"type": "active",
+				"status": "in_progress"
+			}
+		},
+		{
+			"key": "zw-col-onderhoudsronde-klaar",
+			"register": "planninq",
+			"schema": "column",
+			"data": {
+				"title": "Klaar",
+				"project": "{{object:zw-project-onderhoudsronde.id}}",
+				"order": 3,
+				"type": "done",
+				"status": "done"
+			}
+		},
+		{
+			"key": "zw-task-onderhoudsronde-kastanjelaan-21",
+			"register": "planninq",
+			"schema": "task",
+			"data": {
+				"title": "Kastanjelaan 21: jaarlijkse beurt hybride warmtepomp",
+				"status": "open",
+				"priority": "normal",
+				"project": "{{object:zw-project-onderhoudsronde.id}}",
+				"column": "{{object:zw-col-onderhoudsronde-ingepland.id}}",
+				"columnOrder": 0,
+				"assignedTo": "{{cast:youssef.uid}}",
+				"dueDate": "{{date:0}}",
+				"labels": [
+					"{{object:zw-label-onderhoud.id}}"
+				],
+				"startDate": "{{date:0}}",
+				"estimatedDuration": 60,
+				"checklist": [
+					{
+						"id": "kastanjelaan-21-1",
+						"text": "Filters gereinigd",
+						"done": false
+					},
+					{
+						"id": "kastanjelaan-21-2",
+						"text": "Druk en lekdichtheid gecontroleerd",
+						"done": false
+					},
+					{
+						"id": "kastanjelaan-21-3",
+						"text": "Werkbon getekend",
+						"done": false
+					}
+				]
+			}
+		},
+		{
+			"key": "zw-task-onderhoudsronde-vlietstraat-4",
+			"register": "planninq",
+			"schema": "task",
+			"data": {
+				"title": "Vlietstraat 4: jaarlijkse beurt warmtepomp",
+				"status": "open",
+				"priority": "normal",
+				"project": "{{object:zw-project-onderhoudsronde.id}}",
+				"column": "{{object:zw-col-onderhoudsronde-ingepland.id}}",
+				"columnOrder": 1,
+				"assignedTo": "{{cast:youssef.uid}}",
+				"dueDate": "{{date:0}}",
+				"labels": [
+					"{{object:zw-label-onderhoud.id}}"
+				],
+				"startDate": "{{date:0}}",
+				"estimatedDuration": 60,
+				"checklist": [
+					{
+						"id": "vlietstraat-4-1",
+						"text": "Filters gereinigd",
+						"done": false
+					},
+					{
+						"id": "vlietstraat-4-2",
+						"text": "Druk en lekdichtheid gecontroleerd",
+						"done": false
+					},
+					{
+						"id": "vlietstraat-4-3",
+						"text": "Werkbon getekend",
+						"done": false
+					}
+				]
+			}
+		},
+		{
+			"key": "zw-task-onderhoudsronde-industrieweg-30",
+			"register": "planninq",
+			"schema": "task",
+			"data": {
+				"title": "Industrieweg 30: onderhoud warmtepomp werkplaats",
+				"status": "open",
+				"priority": "normal",
+				"project": "{{object:zw-project-onderhoudsronde.id}}",
+				"column": "{{object:zw-col-onderhoudsronde-ingepland.id}}",
+				"columnOrder": 2,
+				"assignedTo": "{{cast:youssef.uid}}",
+				"dueDate": "{{date:1}}",
+				"labels": [
+					"{{object:zw-label-onderhoud.id}}"
+				],
+				"startDate": "{{date:1}}",
+				"estimatedDuration": 60,
+				"checklist": [
+					{
+						"id": "industrieweg-30-1",
+						"text": "Filters gereinigd",
+						"done": false
+					},
+					{
+						"id": "industrieweg-30-2",
+						"text": "Druk en lekdichtheid gecontroleerd",
+						"done": false
+					},
+					{
+						"id": "industrieweg-30-3",
+						"text": "Werkbon getekend",
+						"done": false
+					}
+				]
+			}
+		},
+		{
+			"key": "zw-task-onderhoudsronde-dijkstraat-5",
+			"register": "planninq",
+			"schema": "task",
+			"data": {
+				"title": "Dijkstraat 5: jaarlijkse beurt warmtepomp",
+				"status": "done",
+				"priority": "normal",
+				"project": "{{object:zw-project-onderhoudsronde.id}}",
+				"column": "{{object:zw-col-onderhoudsronde-klaar.id}}",
+				"columnOrder": 3,
+				"assignedTo": "{{cast:youssef.uid}}",
+				"dueDate": "{{date:-1}}",
+				"labels": [
+					"{{object:zw-label-onderhoud.id}}"
+				],
+				"startDate": "{{date:-1}}",
+				"estimatedDuration": 60,
+				"checklist": [
+					{
+						"id": "dijkstraat-5-1",
+						"text": "Filters gereinigd",
+						"done": true
+					},
+					{
+						"id": "dijkstraat-5-2",
+						"text": "Druk en lekdichtheid gecontroleerd",
+						"done": true
+					},
+					{
+						"id": "dijkstraat-5-3",
+						"text": "Werkbon getekend",
+						"done": true
+					}
+				],
+				"percentComplete": 100,
+				"completedAt": "{{datetime:-1 11:30}}"
+			}
+		},
+		{
+			"key": "zw-task-onderhoudsronde-lindeweg-12",
+			"register": "planninq",
+			"schema": "task",
+			"data": {
+				"title": "Lindeweg 12: jaarlijkse beurt warmtepomp",
+				"status": "done",
+				"priority": "normal",
+				"project": "{{object:zw-project-onderhoudsronde.id}}",
+				"column": "{{object:zw-col-onderhoudsronde-klaar.id}}",
+				"columnOrder": 4,
+				"assignedTo": "{{cast:youssef.uid}}",
+				"dueDate": "{{date:-1}}",
+				"labels": [
+					"{{object:zw-label-onderhoud.id}}"
+				],
+				"startDate": "{{date:-1}}",
+				"estimatedDuration": 60,
+				"checklist": [
+					{
+						"id": "lindeweg-12-1",
+						"text": "Filters gereinigd",
+						"done": true
+					},
+					{
+						"id": "lindeweg-12-2",
+						"text": "Druk en lekdichtheid gecontroleerd",
+						"done": true
+					},
+					{
+						"id": "lindeweg-12-3",
+						"text": "Werkbon getekend",
+						"done": true
+					}
+				],
+				"percentComplete": 100,
+				"completedAt": "{{datetime:-1 14:15}}"
+			}
+		},
+		{
+			"key": "zw-task-onderhoudsronde-polderweg-19",
+			"register": "planninq",
+			"schema": "task",
+			"data": {
+				"title": "Polderweg 19, Westerdrecht: jaarlijkse beurt",
+				"status": "open",
+				"priority": "normal",
+				"project": "{{object:zw-project-onderhoudsronde.id}}",
+				"column": "{{object:zw-col-onderhoudsronde-te-plannen.id}}",
+				"columnOrder": 5,
+				"assignedTo": "{{cast:youssef.uid}}",
+				"dueDate": "{{date:9}}",
+				"labels": [
+					"{{object:zw-label-onderhoud.id}}"
+				],
+				"estimatedDuration": 60,
+				"checklist": [
+					{
+						"id": "polderweg-19-1",
+						"text": "Filters gereinigd",
+						"done": false
+					},
+					{
+						"id": "polderweg-19-2",
+						"text": "Druk en lekdichtheid gecontroleerd",
+						"done": false
+					},
+					{
+						"id": "polderweg-19-3",
+						"text": "Werkbon getekend",
+						"done": false
+					}
+				]
+			}
+		},
+		{
+			"key": "zw-project-vanrijn",
+			"register": "planninq",
+			"schema": "project",
+			"lookups": {
+				"client": {
+					"register": "pipelinq",
+					"schema": "client",
+					"where": {
+						"customerNumber": "KL-1003"
+					}
+				}
+			},
+			"data": {
+				"title": "Zonnepanelen werkplaatsdak Garage Van Rijn",
+				"key": "GVR",
+				"status": "active",
+				"color": "#A16207",
+				"description": "28 panelen en twee omvormers op het platte dak van de werkplaats. Offerte OFF-2026-0139 is akkoord.",
+				"client": "{{lookup:client}}",
+				"billable": true,
+				"billingModel": "fixedPrice",
+				"budgetAmount": 10700,
+				"budgetHours": 32,
+				"startDate": "{{date:-1}}",
+				"endDate": "{{date:10}}",
+				"owner": "{{cast:ilse.uid}}",
+				"managers": [
+					"{{cast:ilse.uid}}"
+				],
+				"members": [
+					"{{cast:bram.uid}}",
+					"{{cast:ilse.uid}}"
+				],
+				"defaultAssignee": "{{cast:bram.uid}}"
+			}
+		},
+		{
+			"key": "zw-col-vanrijn-te-plannen",
+			"register": "planninq",
+			"schema": "column",
+			"data": {
+				"title": "Te plannen",
+				"project": "{{object:zw-project-vanrijn.id}}",
+				"order": 0,
+				"type": "active",
+				"status": "open"
+			}
+		},
+		{
+			"key": "zw-col-vanrijn-ingepland",
+			"register": "planninq",
+			"schema": "column",
+			"data": {
+				"title": "Ingepland",
+				"project": "{{object:zw-project-vanrijn.id}}",
+				"order": 1,
+				"type": "active",
+				"status": "open"
+			}
+		},
+		{
+			"key": "zw-col-vanrijn-bezig",
+			"register": "planninq",
+			"schema": "column",
+			"data": {
+				"title": "Bezig",
+				"project": "{{object:zw-project-vanrijn.id}}",
+				"order": 2,
+				"type": "active",
+				"status": "in_progress"
+			}
+		},
+		{
+			"key": "zw-col-vanrijn-klaar",
+			"register": "planninq",
+			"schema": "column",
+			"data": {
+				"title": "Klaar",
+				"project": "{{object:zw-project-vanrijn.id}}",
+				"order": 3,
+				"type": "done",
+				"status": "done"
+			}
+		},
+		{
+			"key": "zw-task-vanrijn-dakinspectie",
+			"register": "planninq",
+			"schema": "task",
+			"data": {
+				"title": "Dakinspectie en legplan",
+				"status": "done",
+				"priority": "normal",
+				"project": "{{object:zw-project-vanrijn.id}}",
+				"column": "{{object:zw-col-vanrijn-klaar.id}}",
+				"columnOrder": 0,
+				"assignedTo": "{{cast:bram.uid}}",
+				"dueDate": "{{date:-1}}",
+				"labels": [
+					"{{object:zw-label-zonnepanelen.id}}"
+				],
+				"startDate": "{{date:-1}}",
+				"estimatedDuration": 120,
+				"percentComplete": 100,
+				"completedAt": "{{datetime:-1 10:45}}"
+			}
+		},
+		{
+			"key": "zw-task-vanrijn-bestellen",
+			"register": "planninq",
+			"schema": "task",
+			"data": {
+				"title": "Panelen en omvormers bestellen bij Zonnehandel Delta",
+				"status": "in_progress",
+				"priority": "normal",
+				"project": "{{object:zw-project-vanrijn.id}}",
+				"column": "{{object:zw-col-vanrijn-bezig.id}}",
+				"columnOrder": 0,
+				"assignedTo": "{{cast:ilse.uid}}",
+				"dueDate": "{{date:1}}",
+				"labels": [
+					"{{object:zw-label-zonnepanelen.id}}"
+				]
+			}
+		},
+		{
+			"key": "zw-task-vanrijn-montage",
+			"register": "planninq",
+			"schema": "task",
+			"data": {
+				"title": "Montage panelen en omvormers",
+				"status": "open",
+				"priority": "normal",
+				"project": "{{object:zw-project-vanrijn.id}}",
+				"column": "{{object:zw-col-vanrijn-ingepland.id}}",
+				"columnOrder": 0,
+				"assignedTo": "{{cast:bram.uid}}",
+				"dueDate": "{{date:6}}",
+				"labels": [
+					"{{object:zw-label-zonnepanelen.id}}"
+				],
+				"startDate": "{{date:5}}",
+				"sharedWith": [
+					"{{cast:niek.uid}}"
+				],
+				"estimatedDuration": 960
+			}
+		},
+		{
+			"key": "zw-task-vanrijn-netbeheerder",
+			"register": "planninq",
+			"schema": "task",
+			"data": {
+				"title": "Aanmelden bij de netbeheerder en oplevering",
+				"status": "open",
+				"priority": "normal",
+				"project": "{{object:zw-project-vanrijn.id}}",
+				"column": "{{object:zw-col-vanrijn-te-plannen.id}}",
+				"columnOrder": 0,
+				"assignedTo": "{{cast:bram.uid}}",
+				"dueDate": "{{date:9}}",
+				"labels": [
+					"{{object:zw-label-zonnepanelen.id}}",
+					"{{object:zw-label-oplevering.id}}"
+				],
+				"estimatedDuration": 90
+			}
+		},
+		{
+			"key": "zw-project-service",
+			"register": "planninq",
+			"schema": "project",
+			"data": {
+				"title": "Storingen en service",
+				"key": "SRV",
+				"status": "active",
+				"color": "#B91C1C",
+				"description": "Storingen die klanten melden. Binnen een werkdag bellen we terug, binnen twee werkdagen staat er een monteur.",
+				"billable": true,
+				"billingModel": "hourly",
+				"hourlyRate": 72.5,
+				"startDate": "{{date:-60}}",
+				"owner": "{{cast:ilse.uid}}",
+				"managers": [
+					"{{cast:ilse.uid}}"
+				],
+				"members": [
+					"{{cast:youssef.uid}}",
+					"{{cast:kees.uid}}",
+					"{{cast:ilse.uid}}"
+				],
+				"memberGroups": [
+					"{{cast:monteurs.gid}}"
+				],
+				"defaultAssignee": "{{cast:youssef.uid}}"
+			}
+		},
+		{
+			"key": "zw-col-service-te-plannen",
+			"register": "planninq",
+			"schema": "column",
+			"data": {
+				"title": "Te plannen",
+				"project": "{{object:zw-project-service.id}}",
+				"order": 0,
+				"type": "active",
+				"status": "open"
+			}
+		},
+		{
+			"key": "zw-col-service-ingepland",
+			"register": "planninq",
+			"schema": "column",
+			"data": {
+				"title": "Ingepland",
+				"project": "{{object:zw-project-service.id}}",
+				"order": 1,
+				"type": "active",
+				"status": "open"
+			}
+		},
+		{
+			"key": "zw-col-service-bezig",
+			"register": "planninq",
+			"schema": "column",
+			"data": {
+				"title": "Bezig",
+				"project": "{{object:zw-project-service.id}}",
+				"order": 2,
+				"type": "active",
+				"status": "in_progress"
+			}
+		},
+		{
+			"key": "zw-col-service-klaar",
+			"register": "planninq",
+			"schema": "column",
+			"data": {
+				"title": "Klaar",
+				"project": "{{object:zw-project-service.id}}",
+				"order": 3,
+				"type": "done",
+				"status": "done"
+			}
+		},
+		{
+			"key": "zw-task-service-vanlaar-storing",
+			"register": "planninq",
+			"schema": "task",
+			"data": {
+				"title": "Schoolstraat 9: warmtepomp geeft foutcode E21",
+				"status": "in_progress",
+				"priority": "urgent",
+				"project": "{{object:zw-project-service.id}}",
+				"column": "{{object:zw-col-service-bezig.id}}",
+				"columnOrder": 0,
+				"assignedTo": "{{cast:youssef.uid}}",
+				"dueDate": "{{date:0}}",
+				"labels": [
+					"{{object:zw-label-storing.id}}"
+				],
+				"startDate": "{{date:0}}",
+				"description": "Mevrouw Van Laar meldde dat het huis niet warm wordt. Volgens de foutcode is de druk te laag. Ze heeft een contract, dus geen voorrijkosten.",
+				"estimatedDuration": 90
+			}
+		},
+		{
+			"key": "zw-task-service-brands-schouw",
+			"register": "planninq",
+			"schema": "task",
+			"data": {
+				"title": "Dijkweg 14: schouw voor de buitenunit",
+				"status": "open",
+				"priority": "normal",
+				"project": "{{object:zw-project-service.id}}",
+				"column": "{{object:zw-col-service-ingepland.id}}",
+				"columnOrder": 0,
+				"assignedTo": "{{cast:kees.uid}}",
+				"dueDate": "{{date:2}}",
+				"labels": [
+					"{{object:zw-label-warmtepomp.id}}"
+				],
+				"startDate": "{{date:2}}",
+				"description": "Voor de offerte van mevrouw Brands: past de buitenunit aan de zijkant van het huis en hoe ver is het tot de meterkast.",
+				"estimatedDuration": 60
+			}
+		},
+		{
+			"key": "zw-hours-kees-hk2",
+			"register": "planninq",
+			"schema": "plannedTimeEntry",
+			"data": {
+				"task": "{{object:zw-task-havenkwartier-havenkade-2.id}}",
+				"user": "{{cast:kees.uid}}",
+				"duration": 480,
+				"date": "{{date:-3}}",
+				"project": "{{object:zw-project-havenkwartier.id}}",
+				"workType": "Installatie"
+			}
+		},
+		{
+			"key": "zw-hours-niek-hk2",
+			"register": "planninq",
+			"schema": "plannedTimeEntry",
+			"data": {
+				"task": "{{object:zw-task-havenkwartier-havenkade-2.id}}",
+				"user": "{{cast:niek.uid}}",
+				"duration": 480,
+				"date": "{{date:-3}}",
+				"project": "{{object:zw-project-havenkwartier.id}}",
+				"workType": "Installatie"
+			}
+		},
+		{
+			"key": "zw-hours-kees-hk4",
+			"register": "planninq",
+			"schema": "plannedTimeEntry",
+			"data": {
+				"task": "{{object:zw-task-havenkwartier-havenkade-4.id}}",
+				"user": "{{cast:kees.uid}}",
+				"duration": 450,
+				"date": "{{date:-2}}",
+				"project": "{{object:zw-project-havenkwartier.id}}",
+				"workType": "Installatie"
+			}
+		},
+		{
+			"key": "zw-hours-niek-hk4",
+			"register": "planninq",
+			"schema": "plannedTimeEntry",
+			"data": {
+				"task": "{{object:zw-task-havenkwartier-havenkade-4.id}}",
+				"user": "{{cast:niek.uid}}",
+				"duration": 450,
+				"date": "{{date:-2}}",
+				"project": "{{object:zw-project-havenkwartier.id}}",
+				"workType": "Installatie"
+			}
+		},
+		{
+			"key": "zw-hours-youssef-dijk",
+			"register": "planninq",
+			"schema": "plannedTimeEntry",
+			"data": {
+				"task": "{{object:zw-task-onderhoudsronde-dijkstraat-5.id}}",
+				"user": "{{cast:youssef.uid}}",
+				"duration": 60,
+				"date": "{{date:-1}}",
+				"project": "{{object:zw-project-onderhoudsronde.id}}",
+				"workType": "Onderhoud"
+			}
+		},
+		{
+			"key": "zw-hours-youssef-linde",
+			"register": "planninq",
+			"schema": "plannedTimeEntry",
+			"data": {
+				"task": "{{object:zw-task-onderhoudsronde-lindeweg-12.id}}",
+				"user": "{{cast:youssef.uid}}",
+				"duration": 75,
+				"date": "{{date:-1}}",
+				"project": "{{object:zw-project-onderhoudsronde.id}}",
+				"workType": "Onderhoud"
+			}
+		},
+		{
+			"key": "zw-hours-bram-dak",
+			"register": "planninq",
+			"schema": "plannedTimeEntry",
+			"data": {
+				"task": "{{object:zw-task-vanrijn-dakinspectie.id}}",
+				"user": "{{cast:bram.uid}}",
+				"duration": 120,
+				"date": "{{date:-1}}",
+				"project": "{{object:zw-project-vanrijn.id}}",
+				"workType": "Installatie"
+			}
+		},
+		{
+			"key": "zw-view-week",
+			"register": "planninq",
+			"schema": "boardView",
+			"data": {
+				"title": "Planning buitendienst",
+				"owner": "{{cast:ilse.uid}}",
+				"members": [
+					"{{cast:marloes.uid}}",
+					"{{cast:kees.uid}}",
+					"{{cast:bram.uid}}",
+					"{{cast:youssef.uid}}"
+				],
+				"projects": [
+					"{{object:zw-project-havenkwartier.id}}",
+					"{{object:zw-project-onderhoudsronde.id}}",
+					"{{object:zw-project-vanrijn.id}}",
+					"{{object:zw-project-service.id}}"
+				]
+			}
+		}
+	]
+}
