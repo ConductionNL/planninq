@@ -487,7 +487,7 @@ final class PortalContributionProviderTest extends TestCase {
 		);
 		$this->assertFalse($visits['listable'], 'no page of its own: it is a part of the project page');
 
-		$blocks = array_values(array_filter($pages['clientProjects']['blocks'], static fn (array $block): bool => ($block['collection'] ?? '') === 'clientVisits'));
+		$blocks = array_values(array_filter($pages['clientProjects']['blocks'], static fn (array $block): bool => ($block['collection'] ?? '') === 'clientVisits' && ($block['label'] ?? '') === 'Who is coming'));
 		$this->assertCount(1, $blocks);
 		$block = $blocks[0];
 		$this->assertSame(1, $block['limit']);
@@ -502,6 +502,45 @@ final class PortalContributionProviderTest extends TestCase {
 		}
 
 	}//end testClientProjectPageSaysWhoComes()
+
+	/**
+	 * The project page lists what the client can get ready for the next
+	 * visit still to come: the visit's `clientPreparation` as a list under it.
+	 *
+	 * @return void
+	 *
+	 * @spec openspec/changes/client-sees-what-to-prepare/specs/portal-contribution/spec.md
+	 */
+	public function testClientProjectPageListsWhatToPrepare(): void {
+		$subject = self::CONTRACTOR_SUBJECT;
+		$subject['audience'] = 'customer';
+		$manifest    = $this->provider->getContribution(subject: $subject);
+		$pages       = array_column(array: $manifest['pages'], column_key: null, index_key: 'id');
+		$collections = array_column(array: $manifest['collections'], column_key: null, index_key: 'id');
+
+		$blocks = array_values(
+			array: array_filter(
+				array: $pages['clientProjects']['blocks'],
+				callback: static fn (array $block): bool => ($block['label'] ?? '') === 'What you can prepare'
+			)
+		);
+		$this->assertCount(expectedCount: 1, haystack: $blocks);
+		$block = $blocks[0];
+		$this->assertSame(expected: 'clientVisits', actual: $block['collection']);
+		$this->assertSame(expected: 'rows', actual: $block['display']);
+		$this->assertSame(expected: 'clientPreparation', actual: $block['listField']);
+		$this->assertSame(expected: 1, actual: $block['limit']);
+		$this->assertSame(expected: ['field' => 'startDate', 'direction' => 'asc'], actual: $block['sort']);
+		$this->assertSame(expected: ['field' => 'status', 'in' => ['open', 'in_progress']], actual: $block['rowsWhen']);
+		$this->assertTrue(condition: $block['hideWhenEmpty']);
+		$this->assertContains(needle: 'clientPreparation', haystack: $collections['clientVisits']['fields']);
+
+		$register    = json_decode(json: (string) file_get_contents(filename: __DIR__.'/../../../lib/Settings/planninq_register.json'), associative: true);
+		$preparation = $register['components']['schemas']['task']['properties']['clientPreparation'];
+		$this->assertSame(expected: 'array', actual: $preparation['type']);
+		$this->assertSame(expected: 'string', actual: $preparation['items']['type']);
+
+	}//end testClientProjectPageListsWhatToPrepare()
 
 	/**
 	 * The overview lists what was installed at the client's address, read on the client claim itself.

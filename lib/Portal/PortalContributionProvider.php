@@ -351,6 +351,28 @@ class PortalContributionProvider {
 							'completed' => 'success',
 						],
 					],
+					// What the client can get ready for the next visit (board
+					// zuidwaard/PtProject: "Vandaag 14.00 uur: wat je kunt
+					// voorbereiden"), as a list under the visit.
+					[
+						'type' => 'collection',
+						'collection' => 'clientVisits',
+						'label' => 'What you can prepare',
+						'display' => 'rows',
+						'limit' => 1,
+						'sort' => [
+							'field' => 'startDate',
+							'direction' => 'asc',
+						],
+						'rowsWhen' => [
+							'field' => 'status',
+							'in' => ['open', 'in_progress'],
+						],
+						'dateField' => 'startDate',
+						'titleFields' => ['title'],
+						'listField' => 'clientPreparation',
+						'hideWhenEmpty' => true,
+					],
 					// Who comes on the next visit, and how they announce
 					// themselves (board zuidwaard/PtProject: "Kees Rozendaal
 					// komt, met Niek en Youssef").
@@ -554,6 +576,7 @@ class PortalContributionProvider {
 					'assignedTo',
 					'sharedWith',
 					'clientNote',
+					'clientPreparation',
 				],
 				'columns' => [
 					['field' => 'assignedTo', 'render' => 'user'],

@@ -1767,7 +1767,12 @@ OC.L10N.register(
         "Who is coming": "Quién viene",
         "{assignedTo} is coming, with {sharedWith}": "{assignedTo} viene, con {sharedWith}",
         "Note for the client": "Nota para el cliente",
-        "What the client reads about this visit in their portal.": "Lo que el cliente lee sobre esta visita en su portal."
+        "What the client reads about this visit in their portal.": "Lo que el cliente lee sobre esta visita en su portal.",
+        "What you can prepare": "Lo que puedes preparar",
+        "Preparation for the client": "Preparación para el cliente",
+        "What the client can get ready before this visit, one point per entry.": "Lo que el cliente puede preparar antes de esta visita, un punto por entrada.",
+        "Client reference": "Referencia del cliente",
+        "The number the client knows this work by, as on the quote or the confirmation (for example a job number). With the postcode of the client's address it lets the client follow the project in the portal without signing in.": "El número con el que el cliente conoce este trabajo, como en el presupuesto o la confirmación (por ejemplo, un número de trabajo). Con el código postal de la dirección del cliente, permite al cliente seguir el proyecto en el portal sin iniciar sesión."
     },
     "nplurals=2; plural=(n != 1);"
 )

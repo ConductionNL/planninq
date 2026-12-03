@@ -1767,7 +1767,12 @@ OC.L10N.register(
         "Who is coming": "Kim geliyor",
         "{assignedTo} is coming, with {sharedWith}": "{assignedTo} geliyor, yanında: {sharedWith}",
         "Note for the client": "Müşteri için not",
-        "What the client reads about this visit in their portal.": "Müşterinin portalında bu ziyaret hakkında okuduğu bilgi."
+        "What the client reads about this visit in their portal.": "Müşterinin portalında bu ziyaret hakkında okuduğu bilgi.",
+        "What you can prepare": "Neler hazırlayabilirsin",
+        "Preparation for the client": "Müşteri için hazırlık",
+        "What the client can get ready before this visit, one point per entry.": "Müşterinin bu ziyaretten önce hazırlayabileceği şeyler, her satırda bir madde.",
+        "Client reference": "Müşteri referansı",
+        "The number the client knows this work by, as on the quote or the confirmation (for example a job number). With the postcode of the client's address it lets the client follow the project in the portal without signing in.": "Müşterinin bu işi bildiği numara, teklifte veya onayda olduğu gibi (örneğin bir iş numarası). Müşterinin adresinin posta koduyla birlikte, müşterinin projeyi portalda oturum açmadan takip etmesini sağlar."
     },
     "nplurals=2; plural=(n != 1);"
 )

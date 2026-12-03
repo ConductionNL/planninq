@@ -1766,7 +1766,12 @@
         "Who is coming": "Ko dolazi",
         "{assignedTo} is coming, with {sharedWith}": "{assignedTo} dolazi, zajedno sa: {sharedWith}",
         "Note for the client": "Napomena za klijenta",
-        "What the client reads about this visit in their portal.": "Šta klijent čita o ovoj posjeti na svom portalu."
+        "What the client reads about this visit in their portal.": "Šta klijent čita o ovoj posjeti na svom portalu.",
+        "What you can prepare": "Šta možeš pripremiti",
+        "Preparation for the client": "Priprema za klijenta",
+        "What the client can get ready before this visit, one point per entry.": "Šta klijent može pripremiti prije ove posjete, jedna stavka po redu.",
+        "Client reference": "Referenca klijenta",
+        "The number the client knows this work by, as on the quote or the confirmation (for example a job number). With the postcode of the client's address it lets the client follow the project in the portal without signing in.": "Broj pod kojim klijent zna ovaj posao, kao na ponudi ili potvrdi (na primjer broj naloga). Zajedno s poštanskim brojem adrese klijenta omogućava klijentu da prati projekat na portalu bez prijave."
     },
     "plurals": null
 }

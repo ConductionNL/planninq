@@ -1779,7 +1779,12 @@ OC.L10N.register(
         "Who is coming": "Wie er komt",
         "{assignedTo} is coming, with {sharedWith}": "{assignedTo} komt, met {sharedWith}",
         "Note for the client": "Notitie voor de klant",
-        "What the client reads about this visit in their portal.": "Wat de klant in het portaal over dit bezoek leest."
+        "What the client reads about this visit in their portal.": "Wat de klant in het portaal over dit bezoek leest.",
+        "What you can prepare": "Wat je kunt voorbereiden",
+        "Preparation for the client": "Voorbereiding voor de klant",
+        "What the client can get ready before this visit, one point per entry.": "Wat de klant voor dit bezoek klaar kan zetten, één punt per regel.",
+        "Client reference": "Referentie van de klant",
+        "The number the client knows this work by, as on the quote or the confirmation (for example a job number). With the postcode of the client's address it lets the client follow the project in the portal without signing in.": "Het nummer waaronder de klant dit werk kent, zoals op de offerte of de bevestiging (bijvoorbeeld een klusnummer). Met de postcode van het adres van de klant kan de klant het project zonder inloggen in het portaal volgen."
     },
     "nplurals=2; plural=(n != 1);"
 )

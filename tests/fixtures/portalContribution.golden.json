@@ -286,7 +286,7 @@
                         {
                             "type": "collection",
                             "collection": "clientVisits",
-                            "label": "Wie er komt",
+                            "label": "Wat je kunt voorbereiden",
                             "display": "rows",
                             "limit": 1,
                             "sort": {
@@ -300,367 +300,12 @@
                                     "in_progress"
                                 ]
                             },
-                            "avatarField": "assignedTo",
-                            "titleTemplate": "{assignedTo} komt, met {sharedWith}",
-                            "titleFields": [
-                                "assignedTo"
-                            ],
-                            "subtitleField": "clientNote",
-                            "hideWhenEmpty": true
-                        },
-                        {
-                            "type": "collection",
-                            "collection": "clientAppointments",
-                            "label": "Je afspraken",
-                            "display": "rows",
                             "dateField": "startDate",
                             "titleFields": [
                                 "title"
                             ],
-                            "subtitleField": "description",
-                            "statusField": "status",
-                            "statusTones": {
-                                "open": "neutral",
-                                "in_progress": "warning",
-                                "done": "success"
-                            },
+                            "listField": "clientPreparation",
                             "hideWhenEmpty": true
-                        }
-                    ]
-                },
-                {
-                    "id": "clientAppointments",
-                    "label": "Mijn afspraken",
-                    "group": "Mijn project",
-                    "icon": "Calendar",
-                    "blocks": [
-                        {
-                            "type": "collection",
-                            "collection": "clientAppointments"
-                        },
-                        {
-                            "type": "detail",
-                            "collection": "clientAppointments"
-                        }
-                    ]
-                }
-            ],
-            "collections": [
-                {
-                    "id": "clientProjects",
-                    "register": "planninq",
-                    "schema": "project",
-                    "scopeField": "client",
-                    "scopeClaim": "clientRef",
-                    "label": "Mijn project",
-                    "listable": true,
-                    "fields": [
-                        "title",
-                        "description",
-                        "status",
-                        "startDate",
-                        "endDate"
-                    ],
-                    "defaultSort": {
-                        "field": "startDate",
-                        "direction": "desc"
-                    },
-                    "fieldConfigs": {
-                        "status": {
-                            "valueLabels": {
-                                "requested": "Aangevraagd",
-                                "active": "Loopt",
-                                "completed": "Opgeleverd",
-                                "cancelled": "Vervallen",
-                                "archived": "Afgesloten",
-                                "rejected": "Afgewezen"
-                            }
-                        }
-                    }
-                },
-                {
-                    "id": "clientPhases",
-                    "register": "planninq",
-                    "schema": "projectPhase",
-                    "scopeField": "project",
-                    "scopeClaim": "clientRef",
-                    "via": {
-                        "register": "planninq",
-                        "schema": "project",
-                        "scopeField": "client",
-                        "targetField": "id",
-                        "match": "scopeField"
-                    },
-                    "label": "Stappen",
-                    "listable": true,
-                    "fields": [
-                        "title",
-                        "project",
-                        "status",
-                        "order",
-                        "startDate",
-                        "endDate"
-                    ],
-                    "defaultSort": {
-                        "field": "order",
-                        "direction": "asc"
-                    },
-                    "fieldConfigs": {
-                        "status": {
-                            "valueLabels": {
-                                "open": "Nog te doen",
-                                "in_progress": "Nu bezig",
-                                "completed": "Klaar",
-                                "cancelled": "Vervallen"
-                            }
-                        }
-                    }
-                },
-                {
-                    "id": "clientAppointments",
-                    "register": "planninq",
-                    "schema": "task",
-                    "scopeField": "project",
-                    "scopeClaim": "clientRef",
-                    "via": {
-                        "register": "planninq",
-                        "schema": "project",
-                        "scopeField": "client",
-                        "targetField": "id",
-                        "match": "scopeField"
-                    },
-                    "label": "Mijn afspraken",
-                    "listable": true,
-                    "fields": [
-                        "title",
-                        "description",
-                        "status",
-                        "project",
-                        "phase",
-                        "startDate",
-                        "dueDate",
-                        "completedAt"
-                    ],
-                    "defaultSort": {
-                        "field": "startDate",
-                        "direction": "asc"
-                    },
-                    "fieldConfigs": {
-                        "status": {
-                            "valueLabels": {
-                                "open": "Gepland",
-                                "in_progress": "Bezig",
-                                "blocked": "Wacht",
-                                "done": "Gedaan",
-                                "cancelled": "Vervallen"
-                            }
-                        }
-                    }
-                },
-                {
-                    "id": "clientInstallations",
-                    "register": "planninq",
-                    "schema": "installation",
-                    "scopeField": "client",
-                    "scopeClaim": "clientRef",
-                    "label": "Je installaties",
-                    "listable": true,
-                    "fields": [
-                        "title",
-                        "address",
-                        "status",
-                        "installedOn",
-                        "inServiceFrom",
-                        "warrantyYears",
-                        "note"
-                    ],
-                    "defaultSort": {
-                        "field": "installedOn",
-                        "direction": "desc"
-                    },
-                    "fieldConfigs": {
-                        "status": {
-                            "valueLabels": {
-                                "planned": "Gepland",
-                                "installing": "In aanbouw",
-                                "in_use": "In gebruik",
-                                "out_of_use": "Buiten gebruik"
-                            }
-                        }
-                    }
-                },
-                {
-                    "id": "clientVisits",
-                    "register": "planninq",
-                    "schema": "task",
-                    "scopeField": "project",
-                    "scopeClaim": "clientRef",
-                    "via": {
-                        "register": "planninq",
-                        "schema": "project",
-                        "scopeField": "client",
-                        "targetField": "id",
-                        "match": "scopeField"
-                    },
-                    "label": "Wie er komt",
-                    "listable": false,
-                    "fields": [
-                        "title",
-                        "status",
-                        "startDate",
-                        "assignedTo",
-                        "sharedWith",
-                        "clientNote"
-                    ],
-                    "columns": [
-                        {
-                            "field": "assignedTo",
-                            "render": "user"
-                        },
-                        {
-                            "field": "sharedWith",
-                            "render": "user"
-                        }
-                    ],
-                    "defaultSort": {
-                        "field": "startDate",
-                        "direction": "asc"
-                    }
-                }
-            ],
-            "actions": [],
-            "notifications": []
-        },
-        "customer": {
-            "label": "Mijn project",
-            "pages": [
-                {
-                    "id": "clientOverview",
-                    "label": "Overzicht",
-                    "group": "Mijn project",
-                    "icon": "ViewDashboardOutline",
-                    "home": true,
-                    "menu": false,
-                    "blocks": [
-                        {
-                            "type": "greeting"
-                        },
-                        {
-                            "type": "collection",
-                            "collection": "clientAppointments",
-                            "label": "Je afspraken",
-                            "limit": 3,
-                            "sort": {
-                                "field": "startDate",
-                                "direction": "desc"
-                            },
-                            "display": "rows",
-                            "dateField": "startDate",
-                            "titleFields": [
-                                "title"
-                            ],
-                            "subtitleField": "description",
-                            "statusField": "status",
-                            "statusTones": {
-                                "open": "neutral",
-                                "in_progress": "warning",
-                                "done": "success"
-                            },
-                            "hideWhenEmpty": true
-                        },
-                        {
-                            "type": "collection",
-                            "collection": "clientProjects",
-                            "label": "Mijn project",
-                            "limit": 1,
-                            "display": "cards",
-                            "titleFields": [
-                                "title"
-                            ],
-                            "subtitleFields": [
-                                "description"
-                            ],
-                            "statusField": "status",
-                            "statusTones": {
-                                "active": "warning",
-                                "completed": "success"
-                            }
-                        },
-                        {
-                            "type": "cta",
-                            "page": "clientProjects",
-                            "label": "Alles over je project"
-                        },
-                        {
-                            "type": "inbox",
-                            "label": "Berichten",
-                            "limit": 3
-                        },
-                        {
-                            "type": "collection",
-                            "collection": "clientInstallations",
-                            "label": "Je installaties",
-                            "display": "rows",
-                            "titleFields": [
-                                "title"
-                            ],
-                            "statusField": "status",
-                            "statusTones": {
-                                "planned": "neutral",
-                                "installing": "warning",
-                                "in_use": "success",
-                                "out_of_use": "neutral"
-                            },
-                            "subtitleTemplate": "{address} \u00b7 in bedrijf vanaf {inServiceFrom} \u00b7 garantie {warrantyYears} jaar",
-                            "subtitleTemplates": {
-                                "in_use": "{address} \u00b7 geplaatst {installedOn} \u00b7 {note}",
-                                "out_of_use": "{address} \u00b7 geplaatst {installedOn} \u00b7 {note}"
-                            },
-                            "hideWhenEmpty": true
-                        }
-                    ]
-                },
-                {
-                    "id": "clientProjects",
-                    "label": "Mijn project",
-                    "group": "Mijn project",
-                    "icon": "HomeOutline",
-                    "blocks": [
-                        {
-                            "type": "collection",
-                            "collection": "clientProjects",
-                            "display": "cards",
-                            "titleFields": [
-                                "title"
-                            ],
-                            "subtitleFields": [
-                                "description"
-                            ],
-                            "statusField": "status",
-                            "statusTones": {
-                                "active": "warning",
-                                "completed": "success"
-                            }
-                        },
-                        {
-                            "type": "detail",
-                            "collection": "clientProjects"
-                        },
-                        {
-                            "type": "collection",
-                            "collection": "clientPhases",
-                            "label": "Zo gaat het verder",
-                            "display": "rows",
-                            "dateField": "startDate",
-                            "titleFields": [
-                                "title"
-                            ],
-                            "statusField": "status",
-                            "statusTones": {
-                                "open": "neutral",
-                                "in_progress": "warning",
-                                "completed": "success"
-                            }
                         },
                         {
                             "type": "collection",
@@ -889,7 +534,412 @@
                         "startDate",
                         "assignedTo",
                         "sharedWith",
-                        "clientNote"
+                        "clientNote",
+                        "clientPreparation"
+                    ],
+                    "columns": [
+                        {
+                            "field": "assignedTo",
+                            "render": "user"
+                        },
+                        {
+                            "field": "sharedWith",
+                            "render": "user"
+                        }
+                    ],
+                    "defaultSort": {
+                        "field": "startDate",
+                        "direction": "asc"
+                    }
+                }
+            ],
+            "actions": [],
+            "notifications": []
+        },
+        "customer": {
+            "label": "Mijn project",
+            "pages": [
+                {
+                    "id": "clientOverview",
+                    "label": "Overzicht",
+                    "group": "Mijn project",
+                    "icon": "ViewDashboardOutline",
+                    "home": true,
+                    "menu": false,
+                    "blocks": [
+                        {
+                            "type": "greeting"
+                        },
+                        {
+                            "type": "collection",
+                            "collection": "clientAppointments",
+                            "label": "Je afspraken",
+                            "limit": 3,
+                            "sort": {
+                                "field": "startDate",
+                                "direction": "desc"
+                            },
+                            "display": "rows",
+                            "dateField": "startDate",
+                            "titleFields": [
+                                "title"
+                            ],
+                            "subtitleField": "description",
+                            "statusField": "status",
+                            "statusTones": {
+                                "open": "neutral",
+                                "in_progress": "warning",
+                                "done": "success"
+                            },
+                            "hideWhenEmpty": true
+                        },
+                        {
+                            "type": "collection",
+                            "collection": "clientProjects",
+                            "label": "Mijn project",
+                            "limit": 1,
+                            "display": "cards",
+                            "titleFields": [
+                                "title"
+                            ],
+                            "subtitleFields": [
+                                "description"
+                            ],
+                            "statusField": "status",
+                            "statusTones": {
+                                "active": "warning",
+                                "completed": "success"
+                            }
+                        },
+                        {
+                            "type": "cta",
+                            "page": "clientProjects",
+                            "label": "Alles over je project"
+                        },
+                        {
+                            "type": "inbox",
+                            "label": "Berichten",
+                            "limit": 3
+                        },
+                        {
+                            "type": "collection",
+                            "collection": "clientInstallations",
+                            "label": "Je installaties",
+                            "display": "rows",
+                            "titleFields": [
+                                "title"
+                            ],
+                            "statusField": "status",
+                            "statusTones": {
+                                "planned": "neutral",
+                                "installing": "warning",
+                                "in_use": "success",
+                                "out_of_use": "neutral"
+                            },
+                            "subtitleTemplate": "{address} \u00b7 in bedrijf vanaf {inServiceFrom} \u00b7 garantie {warrantyYears} jaar",
+                            "subtitleTemplates": {
+                                "in_use": "{address} \u00b7 geplaatst {installedOn} \u00b7 {note}",
+                                "out_of_use": "{address} \u00b7 geplaatst {installedOn} \u00b7 {note}"
+                            },
+                            "hideWhenEmpty": true
+                        }
+                    ]
+                },
+                {
+                    "id": "clientProjects",
+                    "label": "Mijn project",
+                    "group": "Mijn project",
+                    "icon": "HomeOutline",
+                    "blocks": [
+                        {
+                            "type": "collection",
+                            "collection": "clientProjects",
+                            "display": "cards",
+                            "titleFields": [
+                                "title"
+                            ],
+                            "subtitleFields": [
+                                "description"
+                            ],
+                            "statusField": "status",
+                            "statusTones": {
+                                "active": "warning",
+                                "completed": "success"
+                            }
+                        },
+                        {
+                            "type": "detail",
+                            "collection": "clientProjects"
+                        },
+                        {
+                            "type": "collection",
+                            "collection": "clientPhases",
+                            "label": "Zo gaat het verder",
+                            "display": "rows",
+                            "dateField": "startDate",
+                            "titleFields": [
+                                "title"
+                            ],
+                            "statusField": "status",
+                            "statusTones": {
+                                "open": "neutral",
+                                "in_progress": "warning",
+                                "completed": "success"
+                            }
+                        },
+                        {
+                            "type": "collection",
+                            "collection": "clientVisits",
+                            "label": "Wat je kunt voorbereiden",
+                            "display": "rows",
+                            "limit": 1,
+                            "sort": {
+                                "field": "startDate",
+                                "direction": "asc"
+                            },
+                            "rowsWhen": {
+                                "field": "status",
+                                "in": [
+                                    "open",
+                                    "in_progress"
+                                ]
+                            },
+                            "dateField": "startDate",
+                            "titleFields": [
+                                "title"
+                            ],
+                            "listField": "clientPreparation",
+                            "hideWhenEmpty": true
+                        },
+                        {
+                            "type": "collection",
+                            "collection": "clientVisits",
+                            "label": "Wie er komt",
+                            "display": "rows",
+                            "limit": 1,
+                            "sort": {
+                                "field": "startDate",
+                                "direction": "asc"
+                            },
+                            "rowsWhen": {
+                                "field": "status",
+                                "in": [
+                                    "open",
+                                    "in_progress"
+                                ]
+                            },
+                            "avatarField": "assignedTo",
+                            "titleTemplate": "{assignedTo} komt, met {sharedWith}",
+                            "titleFields": [
+                                "assignedTo"
+                            ],
+                            "subtitleField": "clientNote",
+                            "hideWhenEmpty": true
+                        },
+                        {
+                            "type": "collection",
+                            "collection": "clientAppointments",
+                            "label": "Je afspraken",
+                            "display": "rows",
+                            "dateField": "startDate",
+                            "titleFields": [
+                                "title"
+                            ],
+                            "subtitleField": "description",
+                            "statusField": "status",
+                            "statusTones": {
+                                "open": "neutral",
+                                "in_progress": "warning",
+                                "done": "success"
+                            },
+                            "hideWhenEmpty": true
+                        }
+                    ]
+                },
+                {
+                    "id": "clientAppointments",
+                    "label": "Mijn afspraken",
+                    "group": "Mijn project",
+                    "icon": "Calendar",
+                    "blocks": [
+                        {
+                            "type": "collection",
+                            "collection": "clientAppointments"
+                        },
+                        {
+                            "type": "detail",
+                            "collection": "clientAppointments"
+                        }
+                    ]
+                }
+            ],
+            "collections": [
+                {
+                    "id": "clientProjects",
+                    "register": "planninq",
+                    "schema": "project",
+                    "scopeField": "client",
+                    "scopeClaim": "clientRef",
+                    "label": "Mijn project",
+                    "listable": true,
+                    "fields": [
+                        "title",
+                        "description",
+                        "status",
+                        "startDate",
+                        "endDate"
+                    ],
+                    "defaultSort": {
+                        "field": "startDate",
+                        "direction": "desc"
+                    },
+                    "fieldConfigs": {
+                        "status": {
+                            "valueLabels": {
+                                "requested": "Aangevraagd",
+                                "active": "Loopt",
+                                "completed": "Opgeleverd",
+                                "cancelled": "Vervallen",
+                                "archived": "Afgesloten",
+                                "rejected": "Afgewezen"
+                            }
+                        }
+                    }
+                },
+                {
+                    "id": "clientPhases",
+                    "register": "planninq",
+                    "schema": "projectPhase",
+                    "scopeField": "project",
+                    "scopeClaim": "clientRef",
+                    "via": {
+                        "register": "planninq",
+                        "schema": "project",
+                        "scopeField": "client",
+                        "targetField": "id",
+                        "match": "scopeField"
+                    },
+                    "label": "Stappen",
+                    "listable": true,
+                    "fields": [
+                        "title",
+                        "project",
+                        "status",
+                        "order",
+                        "startDate",
+                        "endDate"
+                    ],
+                    "defaultSort": {
+                        "field": "order",
+                        "direction": "asc"
+                    },
+                    "fieldConfigs": {
+                        "status": {
+                            "valueLabels": {
+                                "open": "Nog te doen",
+                                "in_progress": "Nu bezig",
+                                "completed": "Klaar",
+                                "cancelled": "Vervallen"
+                            }
+                        }
+                    }
+                },
+                {
+                    "id": "clientAppointments",
+                    "register": "planninq",
+                    "schema": "task",
+                    "scopeField": "project",
+                    "scopeClaim": "clientRef",
+                    "via": {
+                        "register": "planninq",
+                        "schema": "project",
+                        "scopeField": "client",
+                        "targetField": "id",
+                        "match": "scopeField"
+                    },
+                    "label": "Mijn afspraken",
+                    "listable": true,
+                    "fields": [
+                        "title",
+                        "description",
+                        "status",
+                        "project",
+                        "phase",
+                        "startDate",
+                        "dueDate",
+                        "completedAt"
+                    ],
+                    "defaultSort": {
+                        "field": "startDate",
+                        "direction": "asc"
+                    },
+                    "fieldConfigs": {
+                        "status": {
+                            "valueLabels": {
+                                "open": "Gepland",
+                                "in_progress": "Bezig",
+                                "blocked": "Wacht",
+                                "done": "Gedaan",
+                                "cancelled": "Vervallen"
+                            }
+                        }
+                    }
+                },
+                {
+                    "id": "clientInstallations",
+                    "register": "planninq",
+                    "schema": "installation",
+                    "scopeField": "client",
+                    "scopeClaim": "clientRef",
+                    "label": "Je installaties",
+                    "listable": true,
+                    "fields": [
+                        "title",
+                        "address",
+                        "status",
+                        "installedOn",
+                        "inServiceFrom",
+                        "warrantyYears",
+                        "note"
+                    ],
+                    "defaultSort": {
+                        "field": "installedOn",
+                        "direction": "desc"
+                    },
+                    "fieldConfigs": {
+                        "status": {
+                            "valueLabels": {
+                                "planned": "Gepland",
+                                "installing": "In aanbouw",
+                                "in_use": "In gebruik",
+                                "out_of_use": "Buiten gebruik"
+                            }
+                        }
+                    }
+                },
+                {
+                    "id": "clientVisits",
+                    "register": "planninq",
+                    "schema": "task",
+                    "scopeField": "project",
+                    "scopeClaim": "clientRef",
+                    "via": {
+                        "register": "planninq",
+                        "schema": "project",
+                        "scopeField": "client",
+                        "targetField": "id",
+                        "match": "scopeField"
+                    },
+                    "label": "Wie er komt",
+                    "listable": false,
+                    "fields": [
+                        "title",
+                        "status",
+                        "startDate",
+                        "assignedTo",
+                        "sharedWith",
+                        "clientNote",
+                        "clientPreparation"
                     ],
                     "columns": [
                         {

@@ -1767,7 +1767,12 @@ OC.L10N.register(
         "Who is coming": "Ki érkezik",
         "{assignedTo} is coming, with {sharedWith}": "{assignedTo} érkezik, vele jön: {sharedWith}",
         "Note for the client": "Megjegyzés az ügyfélnek",
-        "What the client reads about this visit in their portal.": "Amit az ügyfél a portálján erről a látogatásról olvas."
+        "What the client reads about this visit in their portal.": "Amit az ügyfél a portálján erről a látogatásról olvas.",
+        "What you can prepare": "Mit készíthetsz elő",
+        "Preparation for the client": "Előkészület az ügyfélnek",
+        "What the client can get ready before this visit, one point per entry.": "Amit az ügyfél e látogatás előtt előkészíthet, soronként egy pont.",
+        "Client reference": "Ügyfél hivatkozási száma",
+        "The number the client knows this work by, as on the quote or the confirmation (for example a job number). With the postcode of the client's address it lets the client follow the project in the portal without signing in.": "Az a szám, amelyen az ügyfél ezt a munkát ismeri, például az árajánlaton vagy a visszaigazoláson (például munkaszám). Az ügyfél címének irányítószámával együtt az ügyfél bejelentkezés nélkül követheti a projektet a portálon."
     },
     "nplurals=2; plural=(n != 1);"
 )

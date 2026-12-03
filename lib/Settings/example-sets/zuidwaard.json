@@ -998,6 +998,13 @@
 				],
 				"description": "Van 14.00 tot ongeveer 16.30 uur. Kees belt een half uur vooraf, vult het systeem, stelt de stooklijn in en legt de thermostaat en de app uit. Niek en Youssef komen mee.",
 				"clientNote": "eerste monteur warmtepompen, F-gassen gecertificeerd · hij belt een half uur voor hij er is",
+				"clientPreparation": [
+					"De meterkast is bereikbaar en er is een vrije groep (dat hebben we op dag 2 al gedaan).",
+					"Iemand is thuis van 14.00 tot ongeveer 16.30 uur en wil de uitleg horen.",
+					"Je telefoon heeft de Thermoflux-app, dan koppelt Kees hem meteen.",
+					"De radiatoren staan open, zodat we de stooklijn goed kunnen instellen.",
+					"Vragen over de kosten of de instellingen? Schrijf ze op, Kees neemt ze door."
+				],
 				"estimatedDuration": 150,
 				"phase": "{{object:zw-phase-brands-inbedrijfstelling.id}}"
 			}
