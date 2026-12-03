@@ -1762,7 +1762,11 @@
         "A short line the client reads, such as this year's yield.": "Trumpa eilutė, kurią skaito klientas, pavyzdžiui, šių metų gamyba.",
         "Your installations": "Tavo įrenginiai",
         "{address} · in use from {inServiceFrom} · warranty {warrantyYears} years": "{address} · naudojamas nuo {inServiceFrom} · garantija {warrantyYears} m.",
-        "{address} · placed {installedOn} · {note}": "{address} · sumontuota {installedOn} · {note}"
+        "{address} · placed {installedOn} · {note}": "{address} · sumontuota {installedOn} · {note}",
+        "Who is coming": "Kas atvyks",
+        "{assignedTo} is coming, with {sharedWith}": "{assignedTo} atvyks kartu su: {sharedWith}",
+        "Note for the client": "Pastaba klientui",
+        "What the client reads about this visit in their portal.": "Ką klientas savo portale skaito apie šį apsilankymą."
     },
     "plurals": null
 }

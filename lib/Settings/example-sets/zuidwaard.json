@@ -997,6 +997,7 @@
 					"{{cast:youssef.uid}}"
 				],
 				"description": "Van 14.00 tot ongeveer 16.30 uur. Kees belt een half uur vooraf, vult het systeem, stelt de stooklijn in en legt de thermostaat en de app uit. Niek en Youssef komen mee.",
+				"clientNote": "eerste monteur warmtepompen, F-gassen gecertificeerd · hij belt een half uur voor hij er is",
 				"estimatedDuration": 150,
 				"phase": "{{object:zw-phase-brands-inbedrijfstelling.id}}"
 			}

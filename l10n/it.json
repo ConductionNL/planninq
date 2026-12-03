@@ -1762,7 +1762,11 @@
         "A short line the client reads, such as this year's yield.": "Una breve riga che il cliente legge, come la produzione di quest'anno.",
         "Your installations": "I tuoi impianti",
         "{address} · in use from {inServiceFrom} · warranty {warrantyYears} years": "{address} · in uso dal {inServiceFrom} · garanzia {warrantyYears} anni",
-        "{address} · placed {installedOn} · {note}": "{address} · installato {installedOn} · {note}"
+        "{address} · placed {installedOn} · {note}": "{address} · installato {installedOn} · {note}",
+        "Who is coming": "Chi viene",
+        "{assignedTo} is coming, with {sharedWith}": "{assignedTo} viene, con {sharedWith}",
+        "Note for the client": "Nota per il cliente",
+        "What the client reads about this visit in their portal.": "Ciò che il cliente legge su questa visita nel suo portale."
     },
     "plurals": null
 }

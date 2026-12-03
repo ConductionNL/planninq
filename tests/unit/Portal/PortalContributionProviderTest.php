@@ -352,7 +352,7 @@ final class PortalContributionProviderTest extends TestCase {
 		$this->assertIsArray($manifest);
 		$this->assertSame([], $manifest['actions'], 'a client only reads');
 		$collections = array_column($manifest['collections'], null, 'id');
-		$this->assertSame(['clientProjects', 'clientPhases', 'clientAppointments', 'clientInstallations'], array_keys($collections));
+		$this->assertSame(['clientProjects', 'clientPhases', 'clientAppointments', 'clientInstallations', 'clientVisits'], array_keys($collections));
 
 		$projects = $collections['clientProjects'];
 		$this->assertSame('project', $projects['schema']);
@@ -360,7 +360,7 @@ final class PortalContributionProviderTest extends TestCase {
 		$this->assertSame('clientRef', $projects['scopeClaim']);
 		$this->assertArrayNotHasKey('via', $projects);
 
-		foreach (['clientPhases' => 'projectPhase', 'clientAppointments' => 'task'] as $id => $schema) {
+		foreach (['clientPhases' => 'projectPhase', 'clientAppointments' => 'task', 'clientVisits' => 'task'] as $id => $schema) {
 			$collection = $collections[$id];
 			$this->assertSame($schema, $collection['schema']);
 			$this->assertSame('project', $collection['scopeField']);
@@ -458,9 +458,50 @@ final class PortalContributionProviderTest extends TestCase {
 			}
 		}
 
-		$this->assertSame(['clientProjects' => 'cards', 'clientPhases' => 'rows', 'clientAppointments' => 'rows'], $displays);
+		$this->assertSame(['clientProjects' => 'cards', 'clientPhases' => 'rows', 'clientVisits' => 'rows', 'clientAppointments' => 'rows'], $displays);
 
 	}//end testClientProjectPageReadsAsSteps()
+
+	/**
+	 * The project page says who comes on the next visit: the technician and
+	 * their crew by name (portaliq's `render: user` columns), the visits still
+	 * to come only, and the note the planner wrote for the client.
+	 *
+	 * @return void
+	 *
+	 * @spec openspec/changes/client-sees-who-comes/specs/portal-contribution/spec.md
+	 */
+	public function testClientProjectPageSaysWhoComes(): void {
+		$subject = self::CONTRACTOR_SUBJECT;
+		$subject['audience'] = 'customer';
+		$manifest    = $this->provider->getContribution($subject);
+		$pages       = array_column($manifest['pages'], null, 'id');
+		$collections = array_column($manifest['collections'], null, 'id');
+
+		$visits = $collections['clientVisits'];
+		$this->assertSame('task', $visits['schema']);
+		$this->assertSame(
+			[['field' => 'assignedTo', 'render' => 'user'], ['field' => 'sharedWith', 'render' => 'user']],
+			$visits['columns'],
+			'the people who come answer with their names'
+		);
+		$this->assertFalse($visits['listable'], 'no page of its own: it is a part of the project page');
+
+		$blocks = array_values(array_filter($pages['clientProjects']['blocks'], static fn (array $block): bool => ($block['collection'] ?? '') === 'clientVisits'));
+		$this->assertCount(1, $blocks);
+		$block = $blocks[0];
+		$this->assertSame(1, $block['limit']);
+		$this->assertSame(['field' => 'startDate', 'direction' => 'asc'], $block['sort']);
+		$this->assertSame(['field' => 'status', 'in' => ['open', 'in_progress']], $block['rowsWhen']);
+		$this->assertSame('assignedTo', $block['avatarField']);
+		$this->assertSame('{assignedTo} is coming, with {sharedWith}', $block['titleTemplate']);
+		$this->assertSame('clientNote', $block['subtitleField']);
+		$this->assertTrue($block['hideWhenEmpty']);
+		foreach (['assignedTo', 'sharedWith', 'clientNote', 'status', 'startDate'] as $field) {
+			$this->assertContains($field, $visits['fields']);
+		}
+
+	}//end testClientProjectPageSaysWhoComes()
 
 	/**
 	 * The overview lists what was installed at the client's address, read on the client claim itself.
@@ -542,9 +583,15 @@ final class PortalContributionProviderTest extends TestCase {
 			$properties = $schemas[$collection['schema']]['properties'];
 			$this->assertArrayHasKey($collection['scopeField'], $properties);
 			$this->assertArrayHasKey($collection['via']['scopeField'] ?? $collection['scopeField'], $schemas[$collection['via']['schema'] ?? $collection['schema']]['properties']);
+			// A uid field may be projected only as a `render: user` column:
+			// portaliq answers it as the person's name and never sends the uid.
+			$names = array_column(array_filter(($collection['columns'] ?? []), static fn (array $column): bool => ($column['render'] ?? '') === 'user'), 'field');
 			foreach ($collection['fields'] as $field) {
 				$this->assertArrayHasKey($field, $properties, "projected field '{$field}' must exist on '{$collection['schema']}'");
-				$this->assertNotContains($field, self::NC_UID_FIELDS, "'{$field}' is a Nextcloud-uid field (A4)");
+				if (in_array($field, $names, true) === false) {
+					$this->assertNotContains($field, self::NC_UID_FIELDS, "'{$field}' is a Nextcloud-uid field (A4)");
+				}
+
 				$this->assertNotContains($field, $internal, "'{$field}' stays with the office");
 			}
 		}

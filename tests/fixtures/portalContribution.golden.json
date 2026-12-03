@@ -285,6 +285,31 @@
                         },
                         {
                             "type": "collection",
+                            "collection": "clientVisits",
+                            "label": "Wie er komt",
+                            "display": "rows",
+                            "limit": 1,
+                            "sort": {
+                                "field": "startDate",
+                                "direction": "asc"
+                            },
+                            "rowsWhen": {
+                                "field": "status",
+                                "in": [
+                                    "open",
+                                    "in_progress"
+                                ]
+                            },
+                            "avatarField": "assignedTo",
+                            "titleTemplate": "{assignedTo} komt, met {sharedWith}",
+                            "titleFields": [
+                                "assignedTo"
+                            ],
+                            "subtitleField": "clientNote",
+                            "hideWhenEmpty": true
+                        },
+                        {
+                            "type": "collection",
                             "collection": "clientAppointments",
                             "label": "Je afspraken",
                             "display": "rows",
@@ -462,6 +487,44 @@
                                 "out_of_use": "Buiten gebruik"
                             }
                         }
+                    }
+                },
+                {
+                    "id": "clientVisits",
+                    "register": "planninq",
+                    "schema": "task",
+                    "scopeField": "project",
+                    "scopeClaim": "clientRef",
+                    "via": {
+                        "register": "planninq",
+                        "schema": "project",
+                        "scopeField": "client",
+                        "targetField": "id",
+                        "match": "scopeField"
+                    },
+                    "label": "Wie er komt",
+                    "listable": false,
+                    "fields": [
+                        "title",
+                        "status",
+                        "startDate",
+                        "assignedTo",
+                        "sharedWith",
+                        "clientNote"
+                    ],
+                    "columns": [
+                        {
+                            "field": "assignedTo",
+                            "render": "user"
+                        },
+                        {
+                            "field": "sharedWith",
+                            "render": "user"
+                        }
+                    ],
+                    "defaultSort": {
+                        "field": "startDate",
+                        "direction": "asc"
                     }
                 }
             ],
@@ -601,6 +664,31 @@
                         },
                         {
                             "type": "collection",
+                            "collection": "clientVisits",
+                            "label": "Wie er komt",
+                            "display": "rows",
+                            "limit": 1,
+                            "sort": {
+                                "field": "startDate",
+                                "direction": "asc"
+                            },
+                            "rowsWhen": {
+                                "field": "status",
+                                "in": [
+                                    "open",
+                                    "in_progress"
+                                ]
+                            },
+                            "avatarField": "assignedTo",
+                            "titleTemplate": "{assignedTo} komt, met {sharedWith}",
+                            "titleFields": [
+                                "assignedTo"
+                            ],
+                            "subtitleField": "clientNote",
+                            "hideWhenEmpty": true
+                        },
+                        {
+                            "type": "collection",
                             "collection": "clientAppointments",
                             "label": "Je afspraken",
                             "display": "rows",
@@ -778,6 +866,44 @@
                                 "out_of_use": "Buiten gebruik"
                             }
                         }
+                    }
+                },
+                {
+                    "id": "clientVisits",
+                    "register": "planninq",
+                    "schema": "task",
+                    "scopeField": "project",
+                    "scopeClaim": "clientRef",
+                    "via": {
+                        "register": "planninq",
+                        "schema": "project",
+                        "scopeField": "client",
+                        "targetField": "id",
+                        "match": "scopeField"
+                    },
+                    "label": "Wie er komt",
+                    "listable": false,
+                    "fields": [
+                        "title",
+                        "status",
+                        "startDate",
+                        "assignedTo",
+                        "sharedWith",
+                        "clientNote"
+                    ],
+                    "columns": [
+                        {
+                            "field": "assignedTo",
+                            "render": "user"
+                        },
+                        {
+                            "field": "sharedWith",
+                            "render": "user"
+                        }
+                    ],
+                    "defaultSort": {
+                        "field": "startDate",
+                        "direction": "asc"
                     }
                 }
             ],

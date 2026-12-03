@@ -1763,7 +1763,11 @@ OC.L10N.register(
         "A short line the client reads, such as this year's yield.": "Krótki wiersz, który czyta klient, na przykład tegoroczny uzysk.",
         "Your installations": "Twoje instalacje",
         "{address} · in use from {inServiceFrom} · warranty {warrantyYears} years": "{address} · w użyciu od {inServiceFrom} · gwarancja {warrantyYears} lat",
-        "{address} · placed {installedOn} · {note}": "{address} · zamontowano {installedOn} · {note}"
+        "{address} · placed {installedOn} · {note}": "{address} · zamontowano {installedOn} · {note}",
+        "Who is coming": "Kto przyjdzie",
+        "{assignedTo} is coming, with {sharedWith}": "{assignedTo} przyjdzie, razem z: {sharedWith}",
+        "Note for the client": "Uwaga dla klienta",
+        "What the client reads about this visit in their portal.": "Co klient czyta o tej wizycie w swoim portalu."
     },
     "nplurals=2; plural=(n != 1);"
 )

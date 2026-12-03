@@ -1741,7 +1741,11 @@
         "A short line the client reads, such as this year's yield.": "A short line the client reads, such as this year's yield.",
         "Your installations": "Your installations",
         "{address} · in use from {inServiceFrom} · warranty {warrantyYears} years": "{address} · in use from {inServiceFrom} · warranty {warrantyYears} years",
-        "{address} · placed {installedOn} · {note}": "{address} · placed {installedOn} · {note}"
+        "{address} · placed {installedOn} · {note}": "{address} · placed {installedOn} · {note}",
+        "Who is coming": "Who is coming",
+        "{assignedTo} is coming, with {sharedWith}": "{assignedTo} is coming, with {sharedWith}",
+        "Note for the client": "Note for the client",
+        "What the client reads about this visit in their portal.": "What the client reads about this visit in their portal."
     },
     "plurals": {},
     "pluralForm": "nplurals=2; plural=(n != 1);"

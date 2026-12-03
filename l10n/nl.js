@@ -1775,7 +1775,11 @@ OC.L10N.register(
         "A short line the client reads, such as this year's yield.": "Een korte regel die de klant leest, zoals de opbrengst van dit jaar.",
         "Your installations": "Je installaties",
         "{address} · in use from {inServiceFrom} · warranty {warrantyYears} years": "{address} · in bedrijf vanaf {inServiceFrom} · garantie {warrantyYears} jaar",
-        "{address} · placed {installedOn} · {note}": "{address} · geplaatst {installedOn} · {note}"
+        "{address} · placed {installedOn} · {note}": "{address} · geplaatst {installedOn} · {note}",
+        "Who is coming": "Wie er komt",
+        "{assignedTo} is coming, with {sharedWith}": "{assignedTo} komt, met {sharedWith}",
+        "Note for the client": "Notitie voor de klant",
+        "What the client reads about this visit in their portal.": "Wat de klant in het portaal over dit bezoek leest."
     },
     "nplurals=2; plural=(n != 1);"
 )

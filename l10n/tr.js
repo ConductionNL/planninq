@@ -1763,7 +1763,11 @@ OC.L10N.register(
         "A short line the client reads, such as this year's yield.": "Müşterinin okuduğu kısa bir satır, örneğin bu yılki üretim.",
         "Your installations": "Tesisatların",
         "{address} · in use from {inServiceFrom} · warranty {warrantyYears} years": "{address} · {inServiceFrom} tarihinden itibaren kullanımda · {warrantyYears} yıl garanti",
-        "{address} · placed {installedOn} · {note}": "{address} · kuruldu {installedOn} · {note}"
+        "{address} · placed {installedOn} · {note}": "{address} · kuruldu {installedOn} · {note}",
+        "Who is coming": "Kim geliyor",
+        "{assignedTo} is coming, with {sharedWith}": "{assignedTo} geliyor, yanında: {sharedWith}",
+        "Note for the client": "Müşteri için not",
+        "What the client reads about this visit in their portal.": "Müşterinin portalında bu ziyaret hakkında okuduğu bilgi."
     },
     "nplurals=2; plural=(n != 1);"
 )

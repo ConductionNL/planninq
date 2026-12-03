@@ -1763,7 +1763,11 @@ OC.L10N.register(
         "A short line the client reads, such as this year's yield.": "Un rând scurt pe care îl citește clientul, de exemplu producția de anul acesta.",
         "Your installations": "Instalațiile tale",
         "{address} · in use from {inServiceFrom} · warranty {warrantyYears} years": "{address} · în folosință din {inServiceFrom} · garanție {warrantyYears} ani",
-        "{address} · placed {installedOn} · {note}": "{address} · montat {installedOn} · {note}"
+        "{address} · placed {installedOn} · {note}": "{address} · montat {installedOn} · {note}",
+        "Who is coming": "Cine vine",
+        "{assignedTo} is coming, with {sharedWith}": "{assignedTo} vine, împreună cu {sharedWith}",
+        "Note for the client": "Notă pentru client",
+        "What the client reads about this visit in their portal.": "Ce citește clientul despre această vizită în portalul său."
     },
     "nplurals=2; plural=(n != 1);"
 )

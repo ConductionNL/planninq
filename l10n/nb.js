@@ -1763,7 +1763,11 @@ OC.L10N.register(
         "A short line the client reads, such as this year's yield.": "En kort linje kunden leser, for eksempel årets produksjon.",
         "Your installations": "Dine installasjoner",
         "{address} · in use from {inServiceFrom} · warranty {warrantyYears} years": "{address} · i bruk fra {inServiceFrom} · garanti {warrantyYears} år",
-        "{address} · placed {installedOn} · {note}": "{address} · montert {installedOn} · {note}"
+        "{address} · placed {installedOn} · {note}": "{address} · montert {installedOn} · {note}",
+        "Who is coming": "Hvem som kommer",
+        "{assignedTo} is coming, with {sharedWith}": "{assignedTo} kommer, med {sharedWith}",
+        "Note for the client": "Merknad til kunden",
+        "What the client reads about this visit in their portal.": "Det kunden leser om dette besøket i sin portal."
     },
     "nplurals=2; plural=(n != 1);"
 )

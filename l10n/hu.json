@@ -1762,7 +1762,11 @@
         "A short line the client reads, such as this year's yield.": "Egy rövid sor, amelyet az ügyfél olvas, például az idei termelés.",
         "Your installations": "A berendezéseid",
         "{address} · in use from {inServiceFrom} · warranty {warrantyYears} years": "{address} · használatban ettől: {inServiceFrom} · garancia {warrantyYears} év",
-        "{address} · placed {installedOn} · {note}": "{address} · telepítve {installedOn} · {note}"
+        "{address} · placed {installedOn} · {note}": "{address} · telepítve {installedOn} · {note}",
+        "Who is coming": "Ki érkezik",
+        "{assignedTo} is coming, with {sharedWith}": "{assignedTo} érkezik, vele jön: {sharedWith}",
+        "Note for the client": "Megjegyzés az ügyfélnek",
+        "What the client reads about this visit in their portal.": "Amit az ügyfél a portálján erről a látogatásról olvas."
     },
     "plurals": null
 }

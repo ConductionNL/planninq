@@ -1763,7 +1763,11 @@ OC.L10N.register(
         "A short line the client reads, such as this year's yield.": "Krátky riadok, ktorý zákazník číta, napríklad tohtoročný výnos.",
         "Your installations": "Tvoje zariadenia",
         "{address} · in use from {inServiceFrom} · warranty {warrantyYears} years": "{address} · v prevádzke od {inServiceFrom} · záruka {warrantyYears} rokov",
-        "{address} · placed {installedOn} · {note}": "{address} · nainštalované {installedOn} · {note}"
+        "{address} · placed {installedOn} · {note}": "{address} · nainštalované {installedOn} · {note}",
+        "Who is coming": "Kto príde",
+        "{assignedTo} is coming, with {sharedWith}": "{assignedTo} príde, spolu s: {sharedWith}",
+        "Note for the client": "Poznámka pre zákazníka",
+        "What the client reads about this visit in their portal.": "Čo zákazník číta o tejto návšteve vo svojom portáli."
     },
     "nplurals=2; plural=(n != 1);"
 )
