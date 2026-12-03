@@ -1732,7 +1732,24 @@ OC.L10N.register(
         "Work-item type (e.g. task, story, bug, epic, subtask, incident). Free string so imported vocabularies survive.": "Тип работен елемент (напр. task, story, bug, epic, subtask, incident). Свободен текст, за да се запазят импортираните речници.",
         "Workflow column": "Колона на работния процес",
         "active, or done for a column whose tasks count as finished.": "active или done за колона, чиито задачи се считат за завършени.",
-        "node scripts/check-schema-l10n.js --list": "node scripts/check-schema-l10n.js --list"
+        "node scripts/check-schema-l10n.js --list": "node scripts/check-schema-l10n.js --list",
+        "Your appointments": "Вашите часове",
+        "My project": "Моят проект",
+        "Everything about your project": "Всичко за вашия проект",
+        "What happens next": "Какво следва",
+        "My appointments": "Моите часове",
+        "Steps": "Стъпки",
+        "Under way": "Тече",
+        "Handed over": "Предаден",
+        "No longer going ahead": "Няма да се осъществи",
+        "Wrapped up": "Приключен",
+        "Rejected": "Отхвърлен",
+        "Still to do": "Предстои",
+        "Happening now": "Тече в момента",
+        "Finished": "Готово",
+        "On hold": "Изчаква",
+        "Taken care of": "Свършено",
+        "Busy": "Заето"
     },
     "nplurals=2; plural=(n != 1);"
 )

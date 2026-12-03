@@ -1731,7 +1731,24 @@
         "Work-item type (e.g. task, story, bug, epic, subtask, incident). Free string so imported vocabularies survive.": "Darba vienuma tips (piem., task, story, bug, epic, subtask, incident). Brīvs teksts, lai importētās vārdnīcas saglabātos.",
         "Workflow column": "Darbplūsmas kolonna",
         "active, or done for a column whose tasks count as finished.": "active vai done kolonnai, kuras uzdevumi tiek uzskatīti par pabeigtiem.",
-        "node scripts/check-schema-l10n.js --list": "node scripts/check-schema-l10n.js --list"
+        "node scripts/check-schema-l10n.js --list": "node scripts/check-schema-l10n.js --list",
+        "Your appointments": "Tavas vizītes",
+        "My project": "Mans projekts",
+        "Everything about your project": "Viss par tavu projektu",
+        "What happens next": "Kā turpināsies",
+        "My appointments": "Manas vizītes",
+        "Steps": "Soļi",
+        "Under way": "Notiek",
+        "Handed over": "Nodots",
+        "No longer going ahead": "Vairs nenotiks",
+        "Wrapped up": "Noslēgts",
+        "Rejected": "Noraidīts",
+        "Still to do": "Vēl jādara",
+        "Happening now": "Notiek tagad",
+        "Finished": "Gatavs",
+        "On hold": "Gaida",
+        "Taken care of": "Paveikts",
+        "Busy": "Aizņemts"
     },
     "plurals": null
 }

@@ -1732,7 +1732,24 @@ OC.L10N.register(
         "Work-item type (e.g. task, story, bug, epic, subtask, incident). Free string so imported vocabularies survive.": "Työkohteen tyyppi (esim. task, story, bug, epic, subtask, incident). Vapaa merkkijono, jotta tuodut sanastot säilyvät.",
         "Workflow column": "Työnkulun sarake",
         "active, or done for a column whose tasks count as finished.": "active, tai done sarakkeelle, jonka tehtävät lasketaan valmiiksi.",
-        "node scripts/check-schema-l10n.js --list": "node scripts/check-schema-l10n.js --list"
+        "node scripts/check-schema-l10n.js --list": "node scripts/check-schema-l10n.js --list",
+        "Your appointments": "Sinun käyntisi",
+        "My project": "Oma projekti",
+        "Everything about your project": "Kaikki projektistasi",
+        "What happens next": "Näin jatketaan",
+        "My appointments": "Omat käynnit",
+        "Steps": "Vaiheet",
+        "Under way": "Käynnissä",
+        "Handed over": "Luovutettu",
+        "No longer going ahead": "Ei toteudu",
+        "Wrapped up": "Päätetty",
+        "Rejected": "Hylätty",
+        "Still to do": "Vielä tekemättä",
+        "Happening now": "Nyt meneillään",
+        "Finished": "Valmis",
+        "On hold": "Odottaa",
+        "Taken care of": "Hoidettu",
+        "Busy": "Varattu"
     },
     "nplurals=2; plural=(n != 1);"
 )

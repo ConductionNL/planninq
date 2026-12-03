@@ -1731,7 +1731,24 @@
         "Work-item type (e.g. task, story, bug, epic, subtask, incident). Free string so imported vocabularies survive.": "Тип на работна ставка (на пр. task, story, bug, epic, subtask, incident). Слободен низ за увезените речници да се зачуваат.",
         "Workflow column": "Колона на работен тек",
         "active, or done for a column whose tasks count as finished.": "active, или done за колона чии задачи се сметаат за завршени.",
-        "node scripts/check-schema-l10n.js --list": "node scripts/check-schema-l10n.js --list"
+        "node scripts/check-schema-l10n.js --list": "node scripts/check-schema-l10n.js --list",
+        "Your appointments": "Вашите термини",
+        "My project": "Мој проект",
+        "Everything about your project": "Сè за вашиот проект",
+        "What happens next": "Како понатаму",
+        "My appointments": "Моите термини",
+        "Steps": "Чекори",
+        "Under way": "Во тек",
+        "Handed over": "Предадено",
+        "No longer going ahead": "Нема да се спроведе",
+        "Wrapped up": "Затворено",
+        "Rejected": "Одбиено",
+        "Still to do": "Уште за правење",
+        "Happening now": "Сега во тек",
+        "Finished": "Готово",
+        "On hold": "Чека",
+        "Taken care of": "Завршено",
+        "Busy": "Зафатено"
     },
     "plurals": null
 }

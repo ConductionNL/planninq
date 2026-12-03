@@ -1731,7 +1731,24 @@
         "Work-item type (e.g. task, story, bug, epic, subtask, incident). Free string so imported vocabularies survive.": "Tip radne stavke (npr. task, story, bug, epic, subtask, incident). Slobodan niz kako bi uvezeni rječnici opstali.",
         "Workflow column": "Kolona toka rada",
         "active, or done for a column whose tasks count as finished.": "active, ili done za kolonu čiji se zadaci smatraju završenim.",
-        "node scripts/check-schema-l10n.js --list": "node scripts/check-schema-l10n.js --list"
+        "node scripts/check-schema-l10n.js --list": "node scripts/check-schema-l10n.js --list",
+        "Your appointments": "Vaši termini",
+        "My project": "Moj projekat",
+        "Everything about your project": "Sve o vašem projektu",
+        "What happens next": "Kako dalje",
+        "My appointments": "Moji termini",
+        "Steps": "Koraci",
+        "Under way": "U toku",
+        "Handed over": "Predano",
+        "No longer going ahead": "Neće se provesti",
+        "Wrapped up": "Zaključeno",
+        "Rejected": "Odbijeno",
+        "Still to do": "Još za uraditi",
+        "Happening now": "Upravo u toku",
+        "Finished": "Gotovo",
+        "On hold": "Čeka",
+        "Taken care of": "Obavljeno",
+        "Busy": "Zauzeto"
     },
     "plurals": null
 }

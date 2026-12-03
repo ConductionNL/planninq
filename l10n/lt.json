@@ -1731,7 +1731,24 @@
         "Work-item type (e.g. task, story, bug, epic, subtask, incident). Free string so imported vocabularies survive.": "Darbo elemento tipas (pvz., task, story, bug, epic, subtask, incident). Laisvas tekstas, kad importuoti žodynai išliktų.",
         "Workflow column": "Darbo eigos stulpelis",
         "active, or done for a column whose tasks count as finished.": "active arba done stulpeliui, kurio užduotys laikomos užbaigtomis.",
-        "node scripts/check-schema-l10n.js --list": "node scripts/check-schema-l10n.js --list"
+        "node scripts/check-schema-l10n.js --list": "node scripts/check-schema-l10n.js --list",
+        "Your appointments": "Jūsų vizitai",
+        "My project": "Mano projektas",
+        "Everything about your project": "Viskas apie jūsų projektą",
+        "What happens next": "Kas bus toliau",
+        "My appointments": "Mano vizitai",
+        "Steps": "Žingsniai",
+        "Under way": "Vyksta",
+        "Handed over": "Perduota",
+        "No longer going ahead": "Nebevyks",
+        "Wrapped up": "Užbaigta",
+        "Rejected": "Atmesta",
+        "Still to do": "Dar reikia atlikti",
+        "Happening now": "Vyksta dabar",
+        "Finished": "Baigta",
+        "On hold": "Laukia",
+        "Taken care of": "Atlikta",
+        "Busy": "Užimta"
     },
     "plurals": null
 }

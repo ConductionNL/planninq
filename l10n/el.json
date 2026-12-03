@@ -1731,7 +1731,24 @@
         "Work-item type (e.g. task, story, bug, epic, subtask, incident). Free string so imported vocabularies survive.": "Τύπος στοιχείου εργασίας (π.χ. task, story, bug, epic, subtask, incident). Ελεύθερο κείμενο ώστε να διατηρούνται τα εισαγόμενα λεξιλόγια.",
         "Workflow column": "Στήλη ροής εργασιών",
         "active, or done for a column whose tasks count as finished.": "active, ή done για στήλη της οποίας οι εργασίες θεωρούνται ολοκληρωμένες.",
-        "node scripts/check-schema-l10n.js --list": "node scripts/check-schema-l10n.js --list"
+        "node scripts/check-schema-l10n.js --list": "node scripts/check-schema-l10n.js --list",
+        "Your appointments": "Τα ραντεβού σας",
+        "My project": "Το έργο μου",
+        "Everything about your project": "Όλα για το έργο σας",
+        "What happens next": "Τι ακολουθεί",
+        "My appointments": "Τα ραντεβού μου",
+        "Steps": "Βήματα",
+        "Under way": "Σε εξέλιξη",
+        "Handed over": "Παραδόθηκε",
+        "No longer going ahead": "Δεν θα γίνει",
+        "Wrapped up": "Έκλεισε",
+        "Rejected": "Απορρίφθηκε",
+        "Still to do": "Μένει να γίνει",
+        "Happening now": "Γίνεται τώρα",
+        "Finished": "Τελείωσε",
+        "On hold": "Σε αναμονή",
+        "Taken care of": "Έγινε",
+        "Busy": "Απασχολημένο"
     },
     "plurals": null
 }

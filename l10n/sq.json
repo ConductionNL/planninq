@@ -1731,7 +1731,24 @@
         "Work-item type (e.g. task, story, bug, epic, subtask, incident). Free string so imported vocabularies survive.": "Lloji i elementit të punës (p.sh. task, story, bug, epic, subtask, incident). Tekst i lirë që fjalorët e importuar të ruhen.",
         "Workflow column": "Kolona e rrjedhës së punës",
         "active, or done for a column whose tasks count as finished.": "active, ose done për një kolonë, detyrat e së cilës konsiderohen të përfunduara.",
-        "node scripts/check-schema-l10n.js --list": "node scripts/check-schema-l10n.js --list"
+        "node scripts/check-schema-l10n.js --list": "node scripts/check-schema-l10n.js --list",
+        "Your appointments": "Takimet tuaja",
+        "My project": "Projekti im",
+        "Everything about your project": "Gjithçka për projektin tuaj",
+        "What happens next": "Si vazhdon",
+        "My appointments": "Takimet e mia",
+        "Steps": "Hapat",
+        "Under way": "Në vazhdim",
+        "Handed over": "Dorëzuar",
+        "No longer going ahead": "Nuk do të bëhet më",
+        "Wrapped up": "Mbyllur",
+        "Rejected": "Refuzuar",
+        "Still to do": "Për t'u bërë",
+        "Happening now": "Po bëhet tani",
+        "Finished": "Mbaroi",
+        "On hold": "Në pritje",
+        "Taken care of": "Kryer",
+        "Busy": "I zënë"
     },
     "plurals": {}
 }

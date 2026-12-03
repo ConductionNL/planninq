@@ -1731,7 +1731,24 @@
         "Work-item type (e.g. task, story, bug, epic, subtask, incident). Free string so imported vocabularies survive.": "Cineál míre oibre (m.sh. task, story, bug, epic, subtask, incident). Teaghrán saor ionas go maireann stórtha focal iompórtáilte.",
         "Workflow column": "Colún sreafa oibre",
         "active, or done for a column whose tasks count as finished.": "active, nó done do cholún a meastar a thascanna a bheith críochnaithe.",
-        "node scripts/check-schema-l10n.js --list": "node scripts/check-schema-l10n.js --list"
+        "node scripts/check-schema-l10n.js --list": "node scripts/check-schema-l10n.js --list",
+        "Your appointments": "Do choinní",
+        "My project": "Mo thionscadal",
+        "Everything about your project": "Gach rud faoi do thionscadal",
+        "What happens next": "Cad atá romhainn",
+        "My appointments": "Mo choinní",
+        "Steps": "Céimeanna",
+        "Under way": "Ar siúl",
+        "Handed over": "Tugtha ar láimh",
+        "No longer going ahead": "Ní bheidh sé ar siúl",
+        "Wrapped up": "Dúnta",
+        "Rejected": "Diúltaithe",
+        "Still to do": "Le déanamh fós",
+        "Happening now": "Ar siúl anois",
+        "Finished": "Críochnaithe",
+        "On hold": "Ar fionraí",
+        "Taken care of": "Déanta",
+        "Busy": "Gnóthach"
     },
     "plurals": null
 }

@@ -1731,7 +1731,24 @@
         "Work-item type (e.g. task, story, bug, epic, subtask, incident). Free string so imported vocabularies survive.": "Tip ta' element tax-xogħol (eż. task, story, bug, epic, subtask, incident). Test liberu biex il-vokabularji importati jinżammu.",
         "Workflow column": "Kolonna tal-fluss tax-xogħol",
         "active, or done for a column whose tasks count as finished.": "active, jew done għal kolonna li l-kompiti tagħha jitqiesu lesti.",
-        "node scripts/check-schema-l10n.js --list": "node scripts/check-schema-l10n.js --list"
+        "node scripts/check-schema-l10n.js --list": "node scripts/check-schema-l10n.js --list",
+        "Your appointments": "L-appuntamenti tiegħek",
+        "My project": "Il-proġett tiegħi",
+        "Everything about your project": "Kollox dwar il-proġett tiegħek",
+        "What happens next": "X'jiġri issa",
+        "My appointments": "L-appuntamenti tiegħi",
+        "Steps": "Passi",
+        "Under way": "Għaddej",
+        "Handed over": "Mgħoddi",
+        "No longer going ahead": "Mhux se jsir aktar",
+        "Wrapped up": "Magħluq",
+        "Rejected": "Miċħud",
+        "Still to do": "Għad irid isir",
+        "Happening now": "Għaddej issa",
+        "Finished": "Lest",
+        "On hold": "Jistenna",
+        "Taken care of": "Sar",
+        "Busy": "Okkupat"
     },
     "plurals": {}
 }
