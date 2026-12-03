@@ -1731,7 +1731,24 @@
         "Work-item type (e.g. task, story, bug, epic, subtask, incident). Free string so imported vocabularies survive.": "Munkaelem típusa (pl. task, story, bug, epic, subtask, incident). Szabad szöveg, hogy az importált szókészletek megmaradjanak.",
         "Workflow column": "Munkafolyamat-oszlop",
         "active, or done for a column whose tasks count as finished.": "active, vagy done egy olyan oszlopnál, amelynek feladatai befejezettnek számítanak.",
-        "node scripts/check-schema-l10n.js --list": "node scripts/check-schema-l10n.js --list"
+        "node scripts/check-schema-l10n.js --list": "node scripts/check-schema-l10n.js --list",
+        "Your appointments": "Az időpontjaid",
+        "My project": "A projektem",
+        "Everything about your project": "Minden a projektedről",
+        "What happens next": "Így folytatódik",
+        "My appointments": "Az időpontjaim",
+        "Steps": "Lépések",
+        "Under way": "Folyamatban",
+        "Handed over": "Átadva",
+        "No longer going ahead": "Elmarad",
+        "Wrapped up": "Lezárva",
+        "Rejected": "Elutasítva",
+        "Still to do": "Még hátra van",
+        "Happening now": "Most zajlik",
+        "Finished": "Kész",
+        "On hold": "Várakozik",
+        "Taken care of": "Elintézve",
+        "Busy": "Foglalt"
     },
     "plurals": null
 }

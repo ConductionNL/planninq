@@ -1731,7 +1731,24 @@
         "Work-item type (e.g. task, story, bug, epic, subtask, incident). Free string so imported vocabularies survive.": "Tegund vinnuatriðis (t.d. task, story, bug, epic, subtask, incident). Frjáls texti svo að innflutt hugtakasöfn haldist.",
         "Workflow column": "Verkferilsdálkur",
         "active, or done for a column whose tasks count as finished.": "active, eða done fyrir dálk þar sem verk teljast lokið.",
-        "node scripts/check-schema-l10n.js --list": "node scripts/check-schema-l10n.js --list"
+        "node scripts/check-schema-l10n.js --list": "node scripts/check-schema-l10n.js --list",
+        "Your appointments": "Tímarnir þínir",
+        "My project": "Verkefnið mitt",
+        "Everything about your project": "Allt um verkefnið þitt",
+        "What happens next": "Svona heldur það áfram",
+        "My appointments": "Tímarnir mínir",
+        "Steps": "Skref",
+        "Under way": "Í gangi",
+        "Handed over": "Afhent",
+        "No longer going ahead": "Fellur niður",
+        "Wrapped up": "Lokað",
+        "Rejected": "Hafnað",
+        "Still to do": "Eftir að gera",
+        "Happening now": "Í gangi núna",
+        "Finished": "Búið",
+        "On hold": "Í bið",
+        "Taken care of": "Afgreitt",
+        "Busy": "Upptekið"
     },
     "plurals": {}
 }

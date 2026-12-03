@@ -1732,7 +1732,24 @@ OC.L10N.register(
         "Work-item type (e.g. task, story, bug, epic, subtask, incident). Free string so imported vocabularies survive.": "Type arbeidselement (f.eks. task, story, bug, epic, subtask, incident). Fri tekst slik at importerte vokabularer bevares.",
         "Workflow column": "Arbeidsflytkolonne",
         "active, or done for a column whose tasks count as finished.": "active, eller done for en kolonne der oppgavene regnes som ferdige.",
-        "node scripts/check-schema-l10n.js --list": "node scripts/check-schema-l10n.js --list"
+        "node scripts/check-schema-l10n.js --list": "node scripts/check-schema-l10n.js --list",
+        "Your appointments": "Avtalene dine",
+        "My project": "Mitt prosjekt",
+        "Everything about your project": "Alt om prosjektet ditt",
+        "What happens next": "Slik går det videre",
+        "My appointments": "Mine avtaler",
+        "Steps": "Trinn",
+        "Under way": "Pågår",
+        "Handed over": "Overlevert",
+        "No longer going ahead": "Blir ikke noe av",
+        "Wrapped up": "Avsluttet",
+        "Rejected": "Avvist",
+        "Still to do": "Gjenstår",
+        "Happening now": "Skjer nå",
+        "Finished": "Ferdig",
+        "On hold": "Venter",
+        "Taken care of": "Ordnet",
+        "Busy": "Opptatt"
     },
     "nplurals=2; plural=(n != 1);"
 )

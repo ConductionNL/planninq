@@ -1744,7 +1744,24 @@ OC.L10N.register(
         "Work-item type (e.g. task, story, bug, epic, subtask, incident). Free string so imported vocabularies survive.": "Type werkitem (bijv. task, story, bug, epic, subtask, incident). Vrije tekst zodat geïmporteerde woordenlijsten behouden blijven.",
         "Workflow column": "Workflowkolom",
         "active, or done for a column whose tasks count as finished.": "active, of done voor een kolom waarvan de taken als afgerond gelden.",
-        "node scripts/check-schema-l10n.js --list": "node scripts/check-schema-l10n.js --list"
+        "node scripts/check-schema-l10n.js --list": "node scripts/check-schema-l10n.js --list",
+        "Your appointments": "Je afspraken",
+        "My project": "Mijn project",
+        "Everything about your project": "Alles over je project",
+        "What happens next": "Zo gaat het verder",
+        "My appointments": "Mijn afspraken",
+        "Steps": "Stappen",
+        "Under way": "Loopt",
+        "Handed over": "Opgeleverd",
+        "No longer going ahead": "Vervallen",
+        "Wrapped up": "Afgesloten",
+        "Rejected": "Afgewezen",
+        "Still to do": "Nog te doen",
+        "Happening now": "Nu bezig",
+        "Finished": "Klaar",
+        "On hold": "Wacht",
+        "Taken care of": "Gedaan",
+        "Busy": "Bezig"
     },
     "nplurals=2; plural=(n != 1);"
 )

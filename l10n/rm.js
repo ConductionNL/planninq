@@ -1732,7 +1732,24 @@ OC.L10N.register(
         "Work-item type (e.g. task, story, bug, epic, subtask, incident). Free string so imported vocabularies survive.": "Tip d'element da lavur (p.ex. task, story, bug, epic, subtask, incident). Text liber, uschia che vocabularis importads vegnan mantegnids.",
         "Workflow column": "Colonna dal process da lavur",
         "active, or done for a column whose tasks count as finished.": "active, u done per ina colonna da la quala las incumbensas valan sco terminadas.",
-        "node scripts/check-schema-l10n.js --list": "node scripts/check-schema-l10n.js --list"
+        "node scripts/check-schema-l10n.js --list": "node scripts/check-schema-l10n.js --list",
+        "Your appointments": "Voss termins",
+        "My project": "Mes project",
+        "Everything about your project": "Tut davart voss project",
+        "What happens next": "Uschia vai ei vinavant",
+        "My appointments": "Mes termins",
+        "Steps": "Pass",
+        "Under way": "Cuort",
+        "Handed over": "Surdà",
+        "No longer going ahead": "Na vegn betg realisà",
+        "Wrapped up": "Terminà",
+        "Rejected": "Refusà",
+        "Still to do": "Anc da far",
+        "Happening now": "Ussa en lavur",
+        "Finished": "Finì",
+        "On hold": "Spetga",
+        "Taken care of": "Fatg",
+        "Busy": "Occupà"
     },
     "nplurals=2; plural=(n != 1);"
 )

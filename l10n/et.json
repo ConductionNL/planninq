@@ -1731,7 +1731,24 @@
         "Work-item type (e.g. task, story, bug, epic, subtask, incident). Free string so imported vocabularies survive.": "Tööüksuse tüüp (nt task, story, bug, epic, subtask, incident). Vaba tekst, et imporditud sõnavarad säiliksid.",
         "Workflow column": "Töövoo veerg",
         "active, or done for a column whose tasks count as finished.": "active või done veeru puhul, mille ülesandeid loetakse lõpetatuks.",
-        "node scripts/check-schema-l10n.js --list": "node scripts/check-schema-l10n.js --list"
+        "node scripts/check-schema-l10n.js --list": "node scripts/check-schema-l10n.js --list",
+        "Your appointments": "Sinu kohtumised",
+        "My project": "Minu projekt",
+        "Everything about your project": "Kõik sinu projektist",
+        "What happens next": "Nii läheb edasi",
+        "My appointments": "Minu kohtumised",
+        "Steps": "Sammud",
+        "Under way": "Käib",
+        "Handed over": "Üle antud",
+        "No longer going ahead": "Ei toimu",
+        "Wrapped up": "Lõpetatud",
+        "Rejected": "Tagasi lükatud",
+        "Still to do": "Veel teha",
+        "Happening now": "Praegu käsil",
+        "Finished": "Valmis",
+        "On hold": "Ootel",
+        "Taken care of": "Tehtud",
+        "Busy": "Hõivatud"
     },
     "plurals": null
 }

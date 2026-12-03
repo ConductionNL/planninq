@@ -1732,7 +1732,24 @@ OC.L10N.register(
         "Work-item type (e.g. task, story, bug, epic, subtask, incident). Free string so imported vocabularies survive.": "İş öğesi türü (ör. task, story, bug, epic, subtask, incident). İçe aktarılan sözlüklerin korunması için serbest metindir.",
         "Workflow column": "İş akışı sütunu",
         "active, or done for a column whose tasks count as finished.": "active veya görevleri tamamlanmış sayılan bir sütun için done.",
-        "node scripts/check-schema-l10n.js --list": "node scripts/check-schema-l10n.js --list"
+        "node scripts/check-schema-l10n.js --list": "node scripts/check-schema-l10n.js --list",
+        "Your appointments": "Randevularınız",
+        "My project": "Projem",
+        "Everything about your project": "Projeniz hakkında her şey",
+        "What happens next": "Bundan sonrası",
+        "My appointments": "Randevularım",
+        "Steps": "Adımlar",
+        "Under way": "Sürüyor",
+        "Handed over": "Teslim edildi",
+        "No longer going ahead": "Artık yapılmayacak",
+        "Wrapped up": "Kapatıldı",
+        "Rejected": "Reddedildi",
+        "Still to do": "Yapılacak",
+        "Happening now": "Şu an sürüyor",
+        "Finished": "Bitti",
+        "On hold": "Beklemede",
+        "Taken care of": "Halledildi",
+        "Busy": "Meşgul"
     },
     "nplurals=2; plural=(n != 1);"
 )

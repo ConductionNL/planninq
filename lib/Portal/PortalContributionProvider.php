@@ -45,6 +45,8 @@ declare(strict_types=1);
 namespace OCA\Planninq\Portal;
 
 use OCA\Planninq\Service\ProjectReferenceLookup;
+use OCP\IL10N;
+use OCP\L10N\IFactory;
 use Psr\Container\ContainerInterface;
 use Throwable;
 
@@ -211,7 +213,7 @@ class PortalContributionProvider {
 	 *
 	 * @var string
 	 */
-	public const GROUP_CLIENT = 'Mijn project';
+	public const GROUP_CLIENT = 'My project';
 
 	/**
 	 * The `client` manifest, as clientContribution() returns it.
@@ -223,7 +225,7 @@ class PortalContributionProvider {
 		'pages' => [
 			[
 				'id' => 'clientOverview',
-				'label' => 'Overzicht',
+				'label' => 'Overview',
 				'group' => self::GROUP_CLIENT,
 				'icon' => 'ViewDashboardOutline',
 				'home' => true,
@@ -233,7 +235,7 @@ class PortalContributionProvider {
 					[
 						'type' => 'collection',
 						'collection' => 'clientAppointments',
-						'label' => 'Je afspraken',
+						'label' => 'Your appointments',
 						'limit' => 3,
 						'sort' => [
 							'field' => 'startDate',
@@ -254,7 +256,7 @@ class PortalContributionProvider {
 					[
 						'type' => 'collection',
 						'collection' => 'clientProjects',
-						'label' => 'Mijn project',
+						'label' => 'My project',
 						'limit' => 1,
 						'display' => 'cards',
 						'titleFields' => ['title'],
@@ -268,13 +270,13 @@ class PortalContributionProvider {
 					[
 						'type' => 'cta',
 						'page' => 'clientProjects',
-						'label' => 'Alles over je project',
+						'label' => 'Everything about your project',
 					],
 				],
 			],
 			[
 				'id' => 'clientProjects',
-				'label' => 'Mijn project',
+				'label' => 'My project',
 				'group' => self::GROUP_CLIENT,
 				'icon' => 'HomeOutline',
 				'blocks' => [
@@ -294,7 +296,7 @@ class PortalContributionProvider {
 					[
 						'type' => 'collection',
 						'collection' => 'clientPhases',
-						'label' => 'Zo gaat het verder',
+						'label' => 'What happens next',
 						'display' => 'rows',
 						'dateField' => 'startDate',
 						'titleFields' => ['title'],
@@ -308,7 +310,7 @@ class PortalContributionProvider {
 					[
 						'type' => 'collection',
 						'collection' => 'clientAppointments',
-						'label' => 'Je afspraken',
+						'label' => 'Your appointments',
 						'display' => 'rows',
 						'dateField' => 'startDate',
 						'titleFields' => ['title'],
@@ -325,7 +327,7 @@ class PortalContributionProvider {
 			],
 			[
 				'id' => 'clientAppointments',
-				'label' => 'Mijn afspraken',
+				'label' => 'My appointments',
 				'group' => self::GROUP_CLIENT,
 				'icon' => 'Calendar',
 				'blocks' => [
@@ -341,7 +343,7 @@ class PortalContributionProvider {
 				'schema' => 'project',
 				'scopeField' => 'client',
 				'scopeClaim' => self::CLIENT_CLAIM,
-				'label' => 'Mijn project',
+				'label' => 'My project',
 				'listable' => true,
 				'fields' => [
 					'title',
@@ -357,12 +359,12 @@ class PortalContributionProvider {
 				'fieldConfigs' => [
 					'status' => [
 						'valueLabels' => [
-							'requested' => 'Aangevraagd',
-							'active' => 'Loopt',
-							'completed' => 'Opgeleverd',
-							'cancelled' => 'Vervallen',
-							'archived' => 'Afgesloten',
-							'rejected' => 'Afgewezen',
+							'requested' => 'Requested',
+							'active' => 'Under way',
+							'completed' => 'Handed over',
+							'cancelled' => 'No longer going ahead',
+							'archived' => 'Wrapped up',
+							'rejected' => 'Rejected',
 						],
 					],
 				],
@@ -374,7 +376,7 @@ class PortalContributionProvider {
 				'scopeField' => 'project',
 				'scopeClaim' => self::CLIENT_CLAIM,
 				'via' => self::VIA_CLIENT_PROJECTS,
-				'label' => 'Stappen',
+				'label' => 'Steps',
 				'listable' => true,
 				'fields' => [
 					'title',
@@ -391,10 +393,10 @@ class PortalContributionProvider {
 				'fieldConfigs' => [
 					'status' => [
 						'valueLabels' => [
-							'open' => 'Nog te doen',
-							'in_progress' => 'Nu bezig',
-							'completed' => 'Klaar',
-							'cancelled' => 'Vervallen',
+							'open' => 'Still to do',
+							'in_progress' => 'Happening now',
+							'completed' => 'Finished',
+							'cancelled' => 'No longer going ahead',
 						],
 					],
 				],
@@ -406,7 +408,7 @@ class PortalContributionProvider {
 				'scopeField' => 'project',
 				'scopeClaim' => self::CLIENT_CLAIM,
 				'via' => self::VIA_CLIENT_PROJECTS,
-				'label' => 'Mijn afspraken',
+				'label' => 'My appointments',
 				'listable' => true,
 				'fields' => [
 					'title',
@@ -425,11 +427,11 @@ class PortalContributionProvider {
 				'fieldConfigs' => [
 					'status' => [
 						'valueLabels' => [
-							'open' => 'Gepland',
-							'in_progress' => 'Bezig',
-							'blocked' => 'Wacht',
-							'done' => 'Gedaan',
-							'cancelled' => 'Vervallen',
+							'open' => 'Planned',
+							'in_progress' => 'Busy',
+							'blocked' => 'On hold',
+							'done' => 'Taken care of',
+							'cancelled' => 'No longer going ahead',
 						],
 					],
 				],
@@ -532,13 +534,46 @@ class PortalContributionProvider {
 	 * reach the client. A task shows as an appointment: what happens, when, and
 	 * whether it is done.
 	 *
+	 * The words are written in English and read in the reader's language:
+	 * portaliq forces the portal's language for this call, and planninq's own
+	 * catalogue translates them (PortalManifestWords). Without a container
+	 * the manifest stays in English.
+	 *
 	 * @return array<string, mixed> The client manifest.
 	 *
 	 * @spec openspec/changes/client-follows-their-project/specs/portal-contribution/spec.md
+	 * @spec openspec/changes/portal-words-in-the-readers-language/specs/portal-contribution/spec.md
 	 */
 	private function clientContribution(): array {
-		return self::CLIENT_MANIFEST;
+		$l10n = $this->translator();
+		if ($l10n === null) {
+			return self::CLIENT_MANIFEST;
+		}
+
+		return (new PortalManifestWords(l10n: $l10n))->translate(manifest: self::CLIENT_MANIFEST);
 	}//end clientContribution()
+
+	/**
+	 * Planninq's translator in the language of this request, or null without one.
+	 *
+	 * Resolved per call, never in the constructor: the language portaliq
+	 * forces holds only for the duration of the provider call.
+	 *
+	 * @return IL10N|null The translator.
+	 *
+	 * @spec openspec/changes/portal-words-in-the-readers-language/specs/portal-contribution/spec.md
+	 */
+	private function translator(): ?IL10N {
+		if ($this->container === null) {
+			return null;
+		}
+
+		try {
+			return $this->container->get(IFactory::class)->get('planninq');
+		} catch (Throwable) {
+			return null;
+		}
+	}//end translator()
 
 	/**
 	 * What a client sees of their project without signing in: the number they

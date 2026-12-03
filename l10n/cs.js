@@ -1732,7 +1732,24 @@ OC.L10N.register(
         "Work-item type (e.g. task, story, bug, epic, subtask, incident). Free string so imported vocabularies survive.": "Typ pracovní položky (např. task, story, bug, epic, subtask, incident). Volný text, aby se zachovaly importované slovníky.",
         "Workflow column": "Sloupec pracovního postupu",
         "active, or done for a column whose tasks count as finished.": "active, nebo done pro sloupec, jehož úkoly se počítají jako dokončené.",
-        "node scripts/check-schema-l10n.js --list": "node scripts/check-schema-l10n.js --list"
+        "node scripts/check-schema-l10n.js --list": "node scripts/check-schema-l10n.js --list",
+        "Your appointments": "Vaše schůzky",
+        "My project": "Můj projekt",
+        "Everything about your project": "Vše o vašem projektu",
+        "What happens next": "Co bude dál",
+        "My appointments": "Moje schůzky",
+        "Steps": "Kroky",
+        "Under way": "Probíhá",
+        "Handed over": "Předáno",
+        "No longer going ahead": "Už se nekoná",
+        "Wrapped up": "Uzavřeno",
+        "Rejected": "Zamítnuto",
+        "Still to do": "Ještě udělat",
+        "Happening now": "Právě probíhá",
+        "Finished": "Hotovo",
+        "On hold": "Čeká",
+        "Taken care of": "Vyřízeno",
+        "Busy": "Zaneprázdněno"
     },
     "nplurals=2; plural=(n != 1);"
 )

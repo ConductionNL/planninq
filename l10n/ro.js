@@ -1732,7 +1732,24 @@ OC.L10N.register(
         "Work-item type (e.g. task, story, bug, epic, subtask, incident). Free string so imported vocabularies survive.": "Tipul elementului de lucru (de ex. task, story, bug, epic, subtask, incident). Text liber, pentru ca vocabularele importate să se păstreze.",
         "Workflow column": "Coloană flux de lucru",
         "active, or done for a column whose tasks count as finished.": "active, sau done pentru o coloană ale cărei sarcini sunt considerate finalizate.",
-        "node scripts/check-schema-l10n.js --list": "node scripts/check-schema-l10n.js --list"
+        "node scripts/check-schema-l10n.js --list": "node scripts/check-schema-l10n.js --list",
+        "Your appointments": "Programările tale",
+        "My project": "Proiectul meu",
+        "Everything about your project": "Totul despre proiectul tău",
+        "What happens next": "Ce urmează",
+        "My appointments": "Programările mele",
+        "Steps": "Pași",
+        "Under way": "În desfășurare",
+        "Handed over": "Predat",
+        "No longer going ahead": "Nu mai are loc",
+        "Wrapped up": "Închis",
+        "Rejected": "Respins",
+        "Still to do": "De făcut",
+        "Happening now": "Acum în lucru",
+        "Finished": "Gata",
+        "On hold": "În așteptare",
+        "Taken care of": "Rezolvat",
+        "Busy": "Ocupat"
     },
     "nplurals=2; plural=(n != 1);"
 )

@@ -1731,7 +1731,24 @@
         "Work-item type (e.g. task, story, bug, epic, subtask, incident). Free string so imported vocabularies survive.": "Typ elementu pracy (np. task, story, bug, epic, subtask, incident). Dowolny tekst, aby zaimportowane słowniki zostały zachowane.",
         "Workflow column": "Kolumna przepływu pracy",
         "active, or done for a column whose tasks count as finished.": "active lub done dla kolumny, której zadania liczą się jako ukończone.",
-        "node scripts/check-schema-l10n.js --list": "node scripts/check-schema-l10n.js --list"
+        "node scripts/check-schema-l10n.js --list": "node scripts/check-schema-l10n.js --list",
+        "Your appointments": "Twoje wizyty",
+        "My project": "Mój projekt",
+        "Everything about your project": "Wszystko o Twoim projekcie",
+        "What happens next": "Co dalej",
+        "My appointments": "Moje wizyty",
+        "Steps": "Kroki",
+        "Under way": "W toku",
+        "Handed over": "Przekazany",
+        "No longer going ahead": "Nie dojdzie do skutku",
+        "Wrapped up": "Zamknięty",
+        "Rejected": "Odrzucony",
+        "Still to do": "Do zrobienia",
+        "Happening now": "Teraz w toku",
+        "Finished": "Gotowe",
+        "On hold": "Wstrzymane",
+        "Taken care of": "Załatwione",
+        "Busy": "Zajęte"
     },
     "plurals": {}
 }
