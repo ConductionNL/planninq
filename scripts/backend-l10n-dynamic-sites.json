@@ -8,6 +8,14 @@
 		"lib/Listener/RegisterProjectsLeafListener.php::descriptor::self::LABEL_SOURCE": {
 			"source": "tree",
 			"from": "the class constant LABEL_SOURCE"
+		},
+		"lib/Portal/PortalManifestWords.php::translate::$value": {
+			"source": "tree",
+			"from": "the label and group literals of PortalContributionProvider's CLIENT_MANIFEST"
+		},
+		"lib/Portal/PortalManifestWords.php::translateValues::$name": {
+			"source": "tree",
+			"from": "the valueLabels literals of PortalContributionProvider's CLIENT_MANIFEST"
 		}
 	}
 }
