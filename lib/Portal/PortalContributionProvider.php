@@ -304,16 +304,16 @@ class PortalContributionProvider {
 	 * The audiences this provider contributes to (contract v2, preferred).
 	 *
 	 * The registry probes for this method first. Planninq serves external
-	 * contractors (`external-employee`) and the clients its projects are for
-	 * (`client`, through `project.client`, the pipelinq client a project is
-	 * done for).
+	 * contractors (`external-employee`) and the clients its projects are for:
+	 * an organisation (`client`) or a household (`customer`), both found
+	 * through `project.client`, the pipelinq client a project is done for.
 	 *
 	 * @return array<int, string> The audience identifiers.
 	 *
 	 * @spec openspec/changes/portal-contribution/specs/portal-contribution/spec.md
 	 */
 	public function getAudiences(): array {
-		return ['external-employee', 'client'];
+		return ['external-employee', 'client', 'customer'];
 	}//end getAudiences()
 
 	/**
@@ -353,7 +353,7 @@ class PortalContributionProvider {
 			return $this->externalEmployeeContribution();
 		}
 
-		if ($audience === 'client') {
+		if ($audience === 'client' || $audience === 'customer') {
 			return $this->clientContribution();
 		}
 
@@ -383,7 +383,7 @@ class PortalContributionProvider {
 	}//end externalEmployeeContribution()
 
 	/**
-	 * Manifest for the `client` audience (the client a project is done for).
+	 * Manifest for the `client` and `customer` audiences (the client a project is done for).
 	 *
 	 * Read-only. The client's projects are those whose `client` equals the
 	 * account's `clientRef` claim; their phases and tasks follow through the

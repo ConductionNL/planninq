@@ -11,7 +11,8 @@ nothing from Planninq.
 
 ## What changes
 
-- The provider also serves the `client` audience, read-only.
+- The provider also serves the `client` (organisation) and `customer`
+  (household) audiences, read-only, with one manifest.
 - The client's projects: `project.client` equals the account's claim
   `planninq.clientRef`. Phases and tasks follow through their project (one-hop
   reverse join), so no client field is copied onto them.

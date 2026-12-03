@@ -146,7 +146,7 @@ final class PortalContributionProviderTest extends TestCase {
 	 * @spec openspec/changes/portal-contribution/specs/portal-contribution/spec.md
 	 */
 	public function testAudienceMethodsDeclareExternalEmployee(): void {
-		$this->assertSame(['external-employee', 'client'], $this->provider->getAudiences());
+		$this->assertSame(['external-employee', 'client', 'customer'], $this->provider->getAudiences());
 		$this->assertSame('external-employee', $this->provider->getAudience());
 		$this->assertContains(
 			$this->provider->getAudience(),
@@ -164,7 +164,7 @@ final class PortalContributionProviderTest extends TestCase {
 	 * @spec openspec/changes/portal-contribution/specs/portal-contribution/spec.md
 	 */
 	public function testGetContributionIsFailClosedForOtherAudiences(): void {
-		foreach (['customer', 'supplier', 'citizen', ''] as $audience) {
+		foreach (['supplier', 'citizen', 'student', ''] as $audience) {
 			$subject = self::CONTRACTOR_SUBJECT;
 			$subject['audience'] = $audience;
 			$this->assertNull(
@@ -341,6 +341,8 @@ final class PortalContributionProviderTest extends TestCase {
 		$subject = self::CONTRACTOR_SUBJECT;
 		$subject['audience'] = 'client';
 		$manifest = $this->provider->getContribution($subject);
+		$subject['audience'] = 'customer';
+		$this->assertSame($manifest, $this->provider->getContribution($subject), 'a household reads what an organisation reads');
 
 		$this->assertIsArray($manifest);
 		$this->assertSame([], $manifest['actions'], 'a client only reads');
