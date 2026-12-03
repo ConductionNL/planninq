@@ -1749,7 +1749,20 @@
         "On hold": "Venter",
         "Taken care of": "Klaret",
         "Busy": "Optaget",
-        "Messages": "Beskeder"
+        "Messages": "Beskeder",
+        "Installation": "Installation",
+        "Something installed at a client's address that the team looks after, such as a heat pump or solar panels.": "Noget, der er installeret hos en kunde, og som teamet passer på, fx en varmepumpe eller solpaneler.",
+        "Address": "Adresse",
+        "Being installed": "Under installation",
+        "In use": "I brug",
+        "Out of use": "Ude af brug",
+        "Installed on": "Installeret den",
+        "In use from": "I brug fra",
+        "Warranty in years": "Garanti i år",
+        "A short line the client reads, such as this year's yield.": "En kort linje, som kunden læser, fx årets produktion.",
+        "Your installations": "Dine installationer",
+        "{address} · in use from {inServiceFrom} · warranty {warrantyYears} years": "{address} · i brug fra {inServiceFrom} · garanti {warrantyYears} år",
+        "{address} · placed {installedOn} · {note}": "{address} · monteret {installedOn} · {note}"
     },
     "plurals": null
 }

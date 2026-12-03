@@ -1749,7 +1749,20 @@
         "On hold": "Wartet",
         "Taken care of": "Erledigt",
         "Busy": "In Arbeit",
-        "Messages": "Nachrichten"
+        "Messages": "Nachrichten",
+        "Installation": "Anlage",
+        "Something installed at a client's address that the team looks after, such as a heat pump or solar panels.": "Etwas, das bei einem Kunden installiert ist und vom Team betreut wird, etwa eine Wärmepumpe oder Solarmodule.",
+        "Address": "Adresse",
+        "Being installed": "Wird installiert",
+        "In use": "In Betrieb",
+        "Out of use": "Außer Betrieb",
+        "Installed on": "Installiert am",
+        "In use from": "In Betrieb seit",
+        "Warranty in years": "Garantie in Jahren",
+        "A short line the client reads, such as this year's yield.": "Eine kurze Zeile, die der Kunde liest, etwa der Ertrag dieses Jahres.",
+        "Your installations": "Deine Anlagen",
+        "{address} · in use from {inServiceFrom} · warranty {warrantyYears} years": "{address} · in Betrieb ab {inServiceFrom} · Garantie {warrantyYears} Jahre",
+        "{address} · placed {installedOn} · {note}": "{address} · installiert {installedOn} · {note}"
     },
     "plurals": null
 }

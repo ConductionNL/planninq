@@ -3,7 +3,7 @@
 	"after": [
 		"pipelinq"
 	],
-	"$comment": "planninq's part of the Zuidwaard example set: the field work of Zuidwaard Installatietechniek, planned by Ilse de Wit. Warmtepompen Havenkwartier (24 heat pumps for Woonstichting De Waard, crew Kees Rozendaal and apprentice Niek van Doorn, phases per block; today Niek prepares Havenkade 6 on his own, so the technicians' start page lists a job of his), the December maintenance round of Youssef Haddaoui, the heat pump at Wilma Brands', Dijkweg 14 (crew 1 installed it in two days, commissioning today at 14.00, after the boards zuidwaard/PtOverview and PtProject), the solar panels on Garage Van Rijn's workshop roof (Bram Oosterhof) and the service project with an urgent fault at Schoolstraat 9. Each project has the columns Te plannen, Ingepland, Bezig and Klaar; the done work has its hours; the view Planning buitendienst shows all five. The customer projects find their pipelinq client by customer number, Wilma's by her e-mail address, so this runs after pipelinq. Dates are offsets. planninq stamps completedAt itself when a task is done, so the set does not declare it.",
+	"$comment": "planninq's part of the Zuidwaard example set: the field work of Zuidwaard Installatietechniek, planned by Ilse de Wit. Warmtepompen Havenkwartier (24 heat pumps for Woonstichting De Waard, crew Kees Rozendaal and apprentice Niek van Doorn, phases per block; today Niek prepares Havenkade 6 on his own, so the technicians' start page lists a job of his), the December maintenance round of Youssef Haddaoui, the heat pump at Wilma Brands', Dijkweg 14 (crew 1 installed it in two days, commissioning today at 14.00, after the boards zuidwaard/PtOverview and PtProject), the solar panels on Garage Van Rijn's workshop roof (Bram Oosterhof) and the service project with an urgent fault at Schoolstraat 9. Installations: Wilma's new heat pump (being installed, in use from today) and the solar panels Zuidwaard placed in June 2024 show on her portal overview; Garage Van Rijn's roof panels are planned. Each project has the columns Te plannen, Ingepland, Bezig and Klaar; the done work has its hours; the view Planning buitendienst shows all five. The customer projects find their pipelinq client by customer number, Wilma's by her e-mail address, so this runs after pipelinq. Dates are offsets. planninq stamps completedAt itself when a task is done, so the set does not declare it.",
 	"objects": [
 		{
 			"key": "zw-label-warmtepomp",
@@ -1464,6 +1464,77 @@
 				"date": "{{date:-39}}",
 				"project": "{{object:zw-project-brands.id}}",
 				"workType": "Schouw"
+			}
+		},
+		{
+			"key": "zw-installation-brands-warmtepomp",
+			"register": "planninq",
+			"schema": "installation",
+			"lookups": {
+				"client": {
+					"register": "pipelinq",
+					"schema": "client",
+					"where": {
+						"email": "{{cast:wilma.email}}"
+					}
+				}
+			},
+			"data": {
+				"title": "Warmtepomp Thermoflux 8 kW, buffervat 200 l",
+				"client": "{{lookup:client}}",
+				"project": "{{object:zw-project-brands.id}}",
+				"address": "{{cast:wilma.address.street}} {{cast:wilma.address.number}}",
+				"status": "installing",
+				"installedOn": "{{date:-1}}",
+				"inServiceFrom": "{{date:0}}",
+				"warrantyYears": 5
+			}
+		},
+		{
+			"key": "zw-installation-brands-zonnepanelen",
+			"register": "planninq",
+			"schema": "installation",
+			"lookups": {
+				"client": {
+					"register": "pipelinq",
+					"schema": "client",
+					"where": {
+						"email": "{{cast:wilma.email}}"
+					}
+				}
+			},
+			"data": {
+				"title": "Zonnepanelen, 12 stuks 430 Wp",
+				"client": "{{lookup:client}}",
+				"address": "{{cast:wilma.address.street}} {{cast:wilma.address.number}}",
+				"status": "in_use",
+				"installedOn": "2024-06-12",
+				"inServiceFrom": "2024-06-12",
+				"warrantyYears": 10,
+				"note": "opbrengst dit jaar 4.620 kWh"
+			}
+		},
+		{
+			"key": "zw-installation-vanrijn-zonnepanelen",
+			"register": "planninq",
+			"schema": "installation",
+			"lookups": {
+				"client": {
+					"register": "pipelinq",
+					"schema": "client",
+					"where": {
+						"customerNumber": "KL-1003"
+					}
+				}
+			},
+			"data": {
+				"title": "Zonnepanelen werkplaatsdak, 28 stuks 430 Wp en twee omvormers",
+				"client": "{{lookup:client}}",
+				"project": "{{object:zw-project-vanrijn.id}}",
+				"address": "{{cast:garagevanrijn.address.street}} {{cast:garagevanrijn.address.number}}",
+				"status": "planned",
+				"inServiceFrom": "{{date:10}}",
+				"warrantyYears": 10
 			}
 		}
 	]

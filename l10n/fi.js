@@ -1750,7 +1750,20 @@ OC.L10N.register(
         "On hold": "Odottaa",
         "Taken care of": "Hoidettu",
         "Busy": "Varattu",
-        "Messages": "Viestit"
+        "Messages": "Viestit",
+        "Installation": "Laitteisto",
+        "Something installed at a client's address that the team looks after, such as a heat pump or solar panels.": "Asiakkaan osoitteeseen asennettu laitteisto, josta tiimi huolehtii, kuten lämpöpumppu tai aurinkopaneelit.",
+        "Address": "Osoite",
+        "Being installed": "Asennuksessa",
+        "In use": "Käytössä",
+        "Out of use": "Poissa käytöstä",
+        "Installed on": "Asennettu",
+        "In use from": "Käytössä alkaen",
+        "Warranty in years": "Takuu vuosina",
+        "A short line the client reads, such as this year's yield.": "Lyhyt rivi, jonka asiakas lukee, kuten tämän vuoden tuotto.",
+        "Your installations": "Laitteistosi",
+        "{address} · in use from {inServiceFrom} · warranty {warrantyYears} years": "{address} · käytössä alkaen {inServiceFrom} · takuu {warrantyYears} vuotta",
+        "{address} · placed {installedOn} · {note}": "{address} · asennettu {installedOn} · {note}"
     },
     "nplurals=2; plural=(n != 1);"
 )

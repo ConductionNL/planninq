@@ -1749,7 +1749,20 @@
         "On hold": "Në pritje",
         "Taken care of": "Kryer",
         "Busy": "I zënë",
-        "Messages": "Mesazhe"
+        "Messages": "Mesazhe",
+        "Installation": "Instalim",
+        "Something installed at a client's address that the team looks after, such as a heat pump or solar panels.": "Diçka e instaluar në adresën e një klienti për të cilën kujdeset ekipi, si një pompë nxehtësie ose panele diellore.",
+        "Address": "Adresa",
+        "Being installed": "Në instalim",
+        "In use": "Në përdorim",
+        "Out of use": "Jashtë përdorimit",
+        "Installed on": "Instaluar më",
+        "In use from": "Në përdorim nga",
+        "Warranty in years": "Garancia në vite",
+        "A short line the client reads, such as this year's yield.": "Një rresht i shkurtër që lexon klienti, si prodhimi i këtij viti.",
+        "Your installations": "Instalimet e tua",
+        "{address} · in use from {inServiceFrom} · warranty {warrantyYears} years": "{address} · në përdorim nga {inServiceFrom} · garanci {warrantyYears} vjet",
+        "{address} · placed {installedOn} · {note}": "{address} · vendosur {installedOn} · {note}"
     },
     "plurals": {}
 }

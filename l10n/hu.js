@@ -1750,7 +1750,20 @@ OC.L10N.register(
         "On hold": "Várakozik",
         "Taken care of": "Elintézve",
         "Busy": "Foglalt",
-        "Messages": "Üzenetek"
+        "Messages": "Üzenetek",
+        "Installation": "Berendezés",
+        "Something installed at a client's address that the team looks after, such as a heat pump or solar panels.": "Az ügyfél címén felszerelt berendezés, amelyről a csapat gondoskodik, például hőszivattyú vagy napelemek.",
+        "Address": "Cím",
+        "Being installed": "Telepítés alatt",
+        "In use": "Használatban",
+        "Out of use": "Nincs használatban",
+        "Installed on": "Telepítve",
+        "In use from": "Használatban ettől",
+        "Warranty in years": "Garancia években",
+        "A short line the client reads, such as this year's yield.": "Egy rövid sor, amelyet az ügyfél olvas, például az idei termelés.",
+        "Your installations": "A berendezéseid",
+        "{address} · in use from {inServiceFrom} · warranty {warrantyYears} years": "{address} · használatban ettől: {inServiceFrom} · garancia {warrantyYears} év",
+        "{address} · placed {installedOn} · {note}": "{address} · telepítve {installedOn} · {note}"
     },
     "nplurals=2; plural=(n != 1);"
 )

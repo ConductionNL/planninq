@@ -209,6 +209,21 @@ class PortalContributionProvider {
 	];
 
 	/**
+	 * An installation's sub line while it is planned or being installed
+	 * (portaliq's rows `subtitleTemplate`; a part whose fields are empty is left out).
+	 *
+	 * @var string
+	 */
+	private const INSTALLATION_LINE_NEW = '{address} · in use from {inServiceFrom} · warranty {warrantyYears} years';
+
+	/**
+	 * An installation's sub line once it is in use: when it was placed and its note.
+	 *
+	 * @var string
+	 */
+	private const INSTALLATION_LINE_IN_USE = '{address} · placed {installedOn} · {note}';
+
+	/**
 	 * The page group the client's project pages sit in.
 	 *
 	 * @var string
@@ -278,6 +293,28 @@ class PortalContributionProvider {
 						'type' => 'inbox',
 						'label' => 'Messages',
 						'limit' => 3,
+					],
+					// What the company installed at the client's address and
+					// looks after (board zuidwaard/PtOverview, 'Je installaties').
+					[
+						'type' => 'collection',
+						'collection' => 'clientInstallations',
+						'label' => 'Your installations',
+						'display' => 'rows',
+						'titleFields' => ['title'],
+						'statusField' => 'status',
+						'statusTones' => [
+							'planned' => 'neutral',
+							'installing' => 'warning',
+							'in_use' => 'success',
+							'out_of_use' => 'neutral',
+						],
+						'subtitleTemplate' => self::INSTALLATION_LINE_NEW,
+						'subtitleTemplates' => [
+							'in_use' => self::INSTALLATION_LINE_IN_USE,
+							'out_of_use' => self::INSTALLATION_LINE_IN_USE,
+						],
+						'hideWhenEmpty' => true,
 					],
 				],
 			],
@@ -439,6 +476,38 @@ class PortalContributionProvider {
 							'blocked' => 'On hold',
 							'done' => 'Taken care of',
 							'cancelled' => 'No longer going ahead',
+						],
+					],
+				],
+			],
+			[
+				'id' => 'clientInstallations',
+				'register' => self::REGISTER,
+				'schema' => 'installation',
+				'scopeField' => 'client',
+				'scopeClaim' => self::CLIENT_CLAIM,
+				'label' => 'Your installations',
+				'listable' => true,
+				'fields' => [
+					'title',
+					'address',
+					'status',
+					'installedOn',
+					'inServiceFrom',
+					'warrantyYears',
+					'note',
+				],
+				'defaultSort' => [
+					'field' => 'installedOn',
+					'direction' => 'desc',
+				],
+				'fieldConfigs' => [
+					'status' => [
+						'valueLabels' => [
+							'planned' => 'Planned',
+							'installing' => 'Being installed',
+							'in_use' => 'In use',
+							'out_of_use' => 'Out of use',
 						],
 					],
 				],

@@ -1749,7 +1749,20 @@
         "On hold": "Jistenna",
         "Taken care of": "Sar",
         "Busy": "Okkupat",
-        "Messages": "Messaġġi"
+        "Messages": "Messaġġi",
+        "Installation": "Installazzjoni",
+        "Something installed at a client's address that the team looks after, such as a heat pump or solar panels.": "Xi ħaġa installata fl-indirizz ta' klijent li t-tim jieħu ħsiebha, bħal pompa tas-sħana jew pannelli solari.",
+        "Address": "Indirizz",
+        "Being installed": "Qed tiġi installata",
+        "In use": "Qed tintuża",
+        "Out of use": "Mhux qed tintuża",
+        "Installed on": "Installata fil-",
+        "In use from": "Qed tintuża minn",
+        "Warranty in years": "Garanzija fi snin",
+        "A short line the client reads, such as this year's yield.": "Linja qasira li jaqra l-klijent, bħall-produzzjoni ta' din is-sena.",
+        "Your installations": "L-installazzjonijiet tiegħek",
+        "{address} · in use from {inServiceFrom} · warranty {warrantyYears} years": "{address} · tintuża minn {inServiceFrom} · garanzija ta' {warrantyYears} snin",
+        "{address} · placed {installedOn} · {note}": "{address} · installata {installedOn} · {note}"
     },
     "plurals": {}
 }

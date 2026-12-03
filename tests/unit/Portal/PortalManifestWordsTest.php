@@ -47,12 +47,18 @@ final class PortalManifestWordsTest extends TestCase {
 		$manifest = $this->client(language: 'nl');
 
 		self::assertSame(
-			['Mijn project', 'Overzicht', 'Je afspraken', 'Mijn project', 'Alles over je project', 'Berichten'],
+			['Mijn project', 'Overzicht', 'Je afspraken', 'Mijn project', 'Alles over je project', 'Berichten', 'Je installaties'],
 			$this->overviewWords(manifest: $manifest)
 		);
 		self::assertSame('Loopt', $manifest['collections'][0]['fieldConfigs']['status']['valueLabels']['active']);
 		self::assertSame('Nu bezig', $manifest['collections'][1]['fieldConfigs']['status']['valueLabels']['in_progress']);
 		self::assertSame('Gedaan', $manifest['collections'][2]['fieldConfigs']['status']['valueLabels']['done']);
+		self::assertSame('In aanbouw', $manifest['collections'][3]['fieldConfigs']['status']['valueLabels']['installing']);
+		self::assertSame(
+			'{address} · in bedrijf vanaf {inServiceFrom} · garantie {warrantyYears} jaar',
+			$this->installationsBlock(manifest: $manifest)['subtitleTemplate']
+		);
+		self::assertSame('{address} · geplaatst {installedOn} · {note}', $this->installationsBlock(manifest: $manifest)['subtitleTemplates']['in_use']);
 	}//end testDutchPortalReadsDutch()
 
 	/**
@@ -64,12 +70,13 @@ final class PortalManifestWordsTest extends TestCase {
 		$manifest = $this->client(language: 'en');
 
 		self::assertSame(
-			['My project', 'Overview', 'Your appointments', 'My project', 'Everything about your project', 'Messages'],
+			['My project', 'Overview', 'Your appointments', 'My project', 'Everything about your project', 'Messages', 'Your installations'],
 			$this->overviewWords(manifest: $manifest)
 		);
 		self::assertSame('Under way', $manifest['collections'][0]['fieldConfigs']['status']['valueLabels']['active']);
 		self::assertSame('Happening now', $manifest['collections'][1]['fieldConfigs']['status']['valueLabels']['in_progress']);
 		self::assertSame('Taken care of', $manifest['collections'][2]['fieldConfigs']['status']['valueLabels']['done']);
+		self::assertSame('In use', $manifest['collections'][3]['fieldConfigs']['status']['valueLabels']['in_use']);
 	}//end testEnglishPortalReadsEnglish()
 
 	/**
@@ -107,6 +114,9 @@ final class PortalManifestWordsTest extends TestCase {
 				'pages' => [['id' => 'steps', 'group' => 'My project', 'blocks' => [['type' => 'cta', 'page' => 'steps', 'label' => 'Go']]]],
 				'fieldConfigs' => ['status' => ['valueLabels' => ['open' => 'Planned', 'n' => 3]]],
 				'statusTones' => ['open' => 'neutral'],
+				'subtitleTemplate' => '{a} · from {b}',
+				'subtitleTemplates' => ['in_use' => 'placed {c}'],
+				'subtitleField' => 'description',
 			]
 		);
 
@@ -116,6 +126,9 @@ final class PortalManifestWordsTest extends TestCase {
 				'pages' => [['id' => 'steps', 'group' => 'MY PROJECT', 'blocks' => [['type' => 'cta', 'page' => 'steps', 'label' => 'GO']]]],
 				'fieldConfigs' => ['status' => ['valueLabels' => ['open' => 'PLANNED', 'n' => 3]]],
 				'statusTones' => ['open' => 'neutral'],
+				'subtitleTemplate' => '{A} · FROM {B}',
+				'subtitleTemplates' => ['in_use' => 'PLACED {C}'],
+				'subtitleField' => 'description',
 			],
 			$manifest
 		);
@@ -167,7 +180,24 @@ final class PortalManifestWordsTest extends TestCase {
 	}//end overviewWords()
 
 	/**
-	 * Every label, group and value name in a manifest.
+	 * The overview's installations block.
+	 *
+	 * @param array<string, mixed> $manifest The manifest.
+	 *
+	 * @return array<string, mixed> The block.
+	 */
+	private function installationsBlock(array $manifest): array {
+		foreach ($manifest['pages'][0]['blocks'] as $block) {
+			if (($block['collection'] ?? '') === 'clientInstallations') {
+				return $block;
+			}
+		}
+
+		self::fail('the overview lists the installations');
+	}//end installationsBlock()
+
+	/**
+	 * Every label, group, value name and sub line in a manifest.
 	 *
 	 * @param mixed              $node  A manifest node.
 	 * @param array<int, string> $words Collected so far.
@@ -180,12 +210,12 @@ final class PortalManifestWordsTest extends TestCase {
 		}
 
 		foreach ($node as $key => $value) {
-			if ($key === 'valueLabels' && is_array($value) === true) {
+			if (in_array($key, ['valueLabels', 'subtitleTemplates'], true) === true && is_array($value) === true) {
 				array_push($words, ...array_values($value));
 				continue;
 			}
 
-			if (($key === 'label' || $key === 'group') && is_string($value) === true) {
+			if (in_array($key, ['label', 'group', 'subtitleTemplate'], true) === true && is_string($value) === true) {
 				$words[] = $value;
 				continue;
 			}

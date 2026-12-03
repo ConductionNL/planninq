@@ -1750,7 +1750,20 @@ OC.L10N.register(
         "On hold": "Í bið",
         "Taken care of": "Afgreitt",
         "Busy": "Upptekið",
-        "Messages": "Skilaboð"
+        "Messages": "Skilaboð",
+        "Installation": "Uppsetning",
+        "Something installed at a client's address that the team looks after, such as a heat pump or solar panels.": "Búnaður sem er settur upp hjá viðskiptavini og teymið sér um, til dæmis varmadæla eða sólarsellur.",
+        "Address": "Heimilisfang",
+        "Being installed": "Í uppsetningu",
+        "In use": "Í notkun",
+        "Out of use": "Ekki í notkun",
+        "Installed on": "Sett upp",
+        "In use from": "Í notkun frá",
+        "Warranty in years": "Ábyrgð í árum",
+        "A short line the client reads, such as this year's yield.": "Stutt lína sem viðskiptavinurinn les, til dæmis framleiðsla ársins.",
+        "Your installations": "Búnaðurinn þinn",
+        "{address} · in use from {inServiceFrom} · warranty {warrantyYears} years": "{address} · í notkun frá {inServiceFrom} · ábyrgð {warrantyYears} ár",
+        "{address} · placed {installedOn} · {note}": "{address} · sett upp {installedOn} · {note}"
     },
     "nplurals=2; plural=(n != 1);"
 )

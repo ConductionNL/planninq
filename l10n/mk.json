@@ -1749,7 +1749,20 @@
         "On hold": "Чека",
         "Taken care of": "Завршено",
         "Busy": "Зафатено",
-        "Messages": "Пораки"
+        "Messages": "Пораки",
+        "Installation": "Инсталација",
+        "Something installed at a client's address that the team looks after, such as a heat pump or solar panels.": "Нешто инсталирано кај клиентот за кое се грижи тимот, на пример топлинска пумпа или соларни панели.",
+        "Address": "Адреса",
+        "Being installed": "Во инсталација",
+        "In use": "Во употреба",
+        "Out of use": "Надвор од употреба",
+        "Installed on": "Инсталирано на",
+        "In use from": "Во употреба од",
+        "Warranty in years": "Гаранција во години",
+        "A short line the client reads, such as this year's yield.": "Краток ред што го чита клиентот, на пример овогодинешното производство.",
+        "Your installations": "Твоите инсталации",
+        "{address} · in use from {inServiceFrom} · warranty {warrantyYears} years": "{address} · во употреба од {inServiceFrom} · гаранција {warrantyYears} години",
+        "{address} · placed {installedOn} · {note}": "{address} · поставено {installedOn} · {note}"
     },
     "plurals": null
 }

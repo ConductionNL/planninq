@@ -352,7 +352,7 @@ final class PortalContributionProviderTest extends TestCase {
 		$this->assertIsArray($manifest);
 		$this->assertSame([], $manifest['actions'], 'a client only reads');
 		$collections = array_column($manifest['collections'], null, 'id');
-		$this->assertSame(['clientProjects', 'clientPhases', 'clientAppointments'], array_keys($collections));
+		$this->assertSame(['clientProjects', 'clientPhases', 'clientAppointments', 'clientInstallations'], array_keys($collections));
 
 		$projects = $collections['clientProjects'];
 		$this->assertSame('project', $projects['schema']);
@@ -416,7 +416,7 @@ final class PortalContributionProviderTest extends TestCase {
 		$this->assertSame(3, $visits['limit']);
 
 		$collections = array_column($manifest['collections'], null, 'id');
-		foreach (['clientProjects', 'clientPhases', 'clientAppointments'] as $id) {
+		foreach (['clientProjects', 'clientPhases', 'clientAppointments', 'clientInstallations'] as $id) {
 			$labels = $collections[$id]['fieldConfigs']['status']['valueLabels'];
 			$enum   = $this->register['components']['schemas'][$collections[$id]['schema']]['properties']['status']['enum'];
 			$this->assertEqualsCanonicalizing($enum, array_keys($labels), "{$id}: every status reads in words");
@@ -461,6 +461,53 @@ final class PortalContributionProviderTest extends TestCase {
 		$this->assertSame(['clientProjects' => 'cards', 'clientPhases' => 'rows', 'clientAppointments' => 'rows'], $displays);
 
 	}//end testClientProjectPageReadsAsSteps()
+
+	/**
+	 * The overview lists what was installed at the client's address, read on the client claim itself.
+	 *
+	 * @return void
+	 *
+	 * @spec openspec/changes/client-sees-their-installations/specs/portal-contribution/spec.md
+	 */
+	public function testClientOverviewListsTheirInstallations(): void {
+		$subject = self::CONTRACTOR_SUBJECT;
+		$subject['audience'] = 'customer';
+		$manifest    = $this->provider->getContribution($subject);
+		$collections = array_column($manifest['collections'], null, 'id');
+
+		$installations = $collections['clientInstallations'];
+		$this->assertSame('installation', $installations['schema']);
+		$this->assertSame('client', $installations['scopeField']);
+		$this->assertSame('clientRef', $installations['scopeClaim']);
+		$this->assertArrayNotHasKey('via', $installations, 'an installation names its client itself');
+
+		$blocks = array_values(
+			array_filter(
+				$manifest['pages'][0]['blocks'],
+				static fn (array $block): bool => ($block['collection'] ?? '') === 'clientInstallations'
+			)
+		);
+		$this->assertCount(1, $blocks);
+		$block = $blocks[0];
+		$this->assertSame('rows', $block['display']);
+		$this->assertSame('status', $block['statusField']);
+		$this->assertSame('warning', $block['statusTones']['installing'], 'being installed reads as under way');
+		$this->assertSame('success', $block['statusTones']['in_use']);
+
+		$enum = $this->register['components']['schemas']['installation']['properties']['status']['enum'];
+		$this->assertEqualsCanonicalizing($enum, array_keys($block['statusTones']));
+		foreach (array_keys($block['subtitleTemplates']) as $status) {
+			$this->assertContains($status, $enum);
+		}
+
+		foreach (array_merge([$block['subtitleTemplate']], array_values($block['subtitleTemplates'])) as $template) {
+			preg_match_all('/\\{(\\w+)\\}/', $template, $parts);
+			foreach ($parts[1] as $field) {
+				$this->assertContains($field, $installations['fields'], "the sub line's {{$field}} is a projected field");
+			}
+		}
+
+	}//end testClientOverviewListsTheirInstallations()
 
 	/**
 	 * Drift pin: the client's collections name real properties and keep staff, budget and board fields back.

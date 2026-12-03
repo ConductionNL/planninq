@@ -1750,7 +1750,20 @@ OC.L10N.register(
         "On hold": "Ar fionraí",
         "Taken care of": "Déanta",
         "Busy": "Gnóthach",
-        "Messages": "Teachtaireachtaí"
+        "Messages": "Teachtaireachtaí",
+        "Installation": "Suiteáil",
+        "Something installed at a client's address that the team looks after, such as a heat pump or solar panels.": "Rud atá suiteáilte ag seoladh cliaint a bhfuil an fhoireann ag tabhairt aire dó, mar shampla teaschaidéal nó painéil ghréine.",
+        "Address": "Seoladh",
+        "Being installed": "Á shuiteáil",
+        "In use": "In úsáid",
+        "Out of use": "As úsáid",
+        "Installed on": "Suiteáilte ar",
+        "In use from": "In úsáid ó",
+        "Warranty in years": "Baránta i mblianta",
+        "A short line the client reads, such as this year's yield.": "Líne ghearr a léann an cliant, mar shampla táirgeacht na bliana seo.",
+        "Your installations": "Do shuiteálacha",
+        "{address} · in use from {inServiceFrom} · warranty {warrantyYears} years": "{address} · in úsáid ó {inServiceFrom} · baránta {warrantyYears} bliain",
+        "{address} · placed {installedOn} · {note}": "{address} · curtha isteach {installedOn} · {note}"
     },
     "nplurals=2; plural=(n != 1);"
 )

@@ -3,7 +3,7 @@
   "info": {
     "title": "Planninq Register",
     "description": "Register containing all schemas for the Planninq application.",
-    "version": "0.43.0"
+    "version": "0.44.0"
   },
   "x-openregister": {
     "type": "application",
@@ -41,6 +41,7 @@
           "boardView",
           "forgeLink",
           "taskReport",
+          "installation",
           "wikiPage",
           "workflow"
         ],
@@ -5469,6 +5470,112 @@
               "bar": "Bar",
               "donut": "Donut"
             }
+          }
+        }
+      },
+      "installation": {
+        "slug": "installation",
+        "icon": "Home",
+        "version": "0.1.0",
+        "title": "Installation",
+        "description": "Something installed at a client's address that the team looks after, such as a heat pump or solar panels.",
+        "x-schema-org": "schema:Product",
+        "type": "object",
+        "required": [
+          "title"
+        ],
+        "authorization": {
+          "read": [
+            {
+              "group": "authenticated"
+            },
+            {
+              "group": "admin"
+            }
+          ],
+          "create": [
+            {
+              "group": "authenticated"
+            },
+            {
+              "group": "admin"
+            }
+          ],
+          "update": [
+            {
+              "group": "authenticated"
+            },
+            {
+              "group": "admin"
+            }
+          ],
+          "delete": [
+            "admin"
+          ]
+        },
+        "properties": {
+          "title": {
+            "title": "Name",
+            "type": "string"
+          },
+          "client": {
+            "title": "Client",
+            "type": "string",
+            "format": "uuid",
+            "nullable": true,
+            "x-external-register": "pipelinq"
+          },
+          "project": {
+            "title": "Project",
+            "type": "string",
+            "format": "uuid",
+            "nullable": true,
+            "$ref": "project"
+          },
+          "address": {
+            "title": "Address",
+            "type": "string"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string",
+            "enum": [
+              "planned",
+              "installing",
+              "in_use",
+              "out_of_use"
+            ],
+            "x-enum-labels": {
+              "planned": "Planned",
+              "installing": "Being installed",
+              "in_use": "In use",
+              "out_of_use": "Out of use"
+            },
+            "default": "planned"
+          },
+          "installedOn": {
+            "title": "Installed on",
+            "type": "string",
+            "format": "date",
+            "nullable": true
+          },
+          "inServiceFrom": {
+            "title": "In use from",
+            "type": "string",
+            "format": "date",
+            "nullable": true
+          },
+          "warrantyYears": {
+            "title": "Warranty in years",
+            "type": "integer",
+            "minimum": 0,
+            "nullable": true
+          },
+          "note": {
+            "title": "Note",
+            "type": "string",
+            "nullable": true,
+            "description": "A short line the client reads, such as this year's yield."
           }
         }
       },

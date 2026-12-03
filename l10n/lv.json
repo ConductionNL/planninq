@@ -1749,7 +1749,20 @@
         "On hold": "Gaida",
         "Taken care of": "Paveikts",
         "Busy": "Aizņemts",
-        "Messages": "Ziņojumi"
+        "Messages": "Ziņojumi",
+        "Installation": "Iekārta",
+        "Something installed at a client's address that the team looks after, such as a heat pump or solar panels.": "Kaut kas, kas uzstādīts pie klienta un par ko rūpējas komanda, piemēram, siltumsūknis vai saules paneļi.",
+        "Address": "Adrese",
+        "Being installed": "Tiek uzstādīta",
+        "In use": "Lietošanā",
+        "Out of use": "Netiek lietota",
+        "Installed on": "Uzstādīta",
+        "In use from": "Lietošanā no",
+        "Warranty in years": "Garantija gados",
+        "A short line the client reads, such as this year's yield.": "Īsa rinda, ko lasa klients, piemēram, šī gada izstrāde.",
+        "Your installations": "Tavas iekārtas",
+        "{address} · in use from {inServiceFrom} · warranty {warrantyYears} years": "{address} · lietošanā no {inServiceFrom} · garantija {warrantyYears} gadi",
+        "{address} · placed {installedOn} · {note}": "{address} · uzstādīta {installedOn} · {note}"
     },
     "plurals": null
 }

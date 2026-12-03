@@ -60,6 +60,37 @@ class ZuidwaardFieldWorkTest extends TestCase {
 	}//end testTheCustomerProjectsNameTheirClients()
 
 	/**
+	 * Wilma's portal lists her heat pump (being installed, in use from today) and her solar panels;
+	 * every installation names its client and has a status the register knows.
+	 *
+	 * @return void
+	 */
+	public function testInstallationsBelongToTheirClients(): void {
+		$objects  = $this->objects();
+		$register = json_decode((string) file_get_contents(__DIR__.'/../../../lib/Settings/planninq_register.json'), true);
+		$enum     = $register['components']['schemas']['installation']['properties']['status']['enum'];
+
+		$installations = array_filter($objects, static fn (array $object): bool => $object['schema'] === 'installation');
+		$this->assertCount(3, $installations);
+		foreach ($installations as $key => $installation) {
+			$this->assertSame(expected: '{{lookup:client}}', actual: $installation['data']['client'], message: $key);
+			$this->assertSame(expected: 'pipelinq', actual: $installation['lookups']['client']['register'], message: $key);
+			$this->assertContains(needle: $installation['data']['status'], haystack: $enum, message: $key);
+		}
+
+		$heatPump = $objects['zw-installation-brands-warmtepomp']['data'];
+		$this->assertSame(expected: 'installing', actual: $heatPump['status']);
+		$this->assertSame(expected: '{{date:0}}', actual: $heatPump['inServiceFrom']);
+		$this->assertSame(expected: '{{object:zw-project-brands.id}}', actual: $heatPump['project']);
+		$this->assertSame(expected: 'in_use', actual: $objects['zw-installation-brands-zonnepanelen']['data']['status']);
+		$this->assertSame(
+			expected: $objects['zw-project-brands']['lookups']['client'],
+			actual: $objects['zw-installation-brands-warmtepomp']['lookups']['client'],
+			message: 'the heat pump is Wilma\'s, found the way her project is'
+		);
+	}//end testInstallationsBelongToTheirClients()
+
+	/**
 	 * Every task sits in a column of its own project, and its status is the one that column gives.
 	 *
 	 * @return void

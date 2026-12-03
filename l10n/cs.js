@@ -1750,7 +1750,20 @@ OC.L10N.register(
         "On hold": "Čeká",
         "Taken care of": "Vyřízeno",
         "Busy": "Zaneprázdněno",
-        "Messages": "Zprávy"
+        "Messages": "Zprávy",
+        "Installation": "Zařízení",
+        "Something installed at a client's address that the team looks after, such as a heat pump or solar panels.": "Něco nainstalovaného u zákazníka, o co se tým stará, například tepelné čerpadlo nebo solární panely.",
+        "Address": "Adresa",
+        "Being installed": "Probíhá instalace",
+        "In use": "V provozu",
+        "Out of use": "Mimo provoz",
+        "Installed on": "Instalováno dne",
+        "In use from": "V provozu od",
+        "Warranty in years": "Záruka v letech",
+        "A short line the client reads, such as this year's yield.": "Krátký řádek, který zákazník čte, například letošní výnos.",
+        "Your installations": "Tvá zařízení",
+        "{address} · in use from {inServiceFrom} · warranty {warrantyYears} years": "{address} · v provozu od {inServiceFrom} · záruka {warrantyYears} let",
+        "{address} · placed {installedOn} · {note}": "{address} · instalováno {installedOn} · {note}"
     },
     "nplurals=2; plural=(n != 1);"
 )
