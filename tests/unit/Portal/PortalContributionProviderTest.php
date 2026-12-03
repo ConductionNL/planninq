@@ -372,13 +372,65 @@ final class PortalContributionProviderTest extends TestCase {
 			);
 		}
 
+		$pageIds = array_column($manifest['pages'], 'id');
 		foreach ($manifest['pages'] as $page) {
 			foreach ($page['blocks'] as $block) {
-				$this->assertArrayHasKey($block['collection'], $collections, 'a page block names a collection of this manifest');
+				if (isset($block['collection']) === true) {
+					$this->assertArrayHasKey($block['collection'], $collections, 'a page block names a collection of this manifest');
+				}
+
+				if (isset($block['page']) === true) {
+					$this->assertContains($block['page'], $pageIds, 'a cta opens a page of this manifest');
+				}
 			}
 		}
 
 	}//end testClientReadsTheirProjectsAndFollowsThemThroughTheProject()
+
+	/**
+	 * The client's /mijn opens on their own overview: a greeting, the latest visits and the project.
+	 *
+	 * @return void
+	 *
+	 * @spec openspec/changes/client-overview-on-the-portal/specs/portal-contribution/spec.md
+	 */
+	public function testClientOverviewIsTheHomePage(): void {
+		$subject = self::CONTRACTOR_SUBJECT;
+		$subject['audience'] = 'customer';
+		$manifest = $this->provider->getContribution($subject);
+		$this->assertIsArray($manifest);
+
+		$home = array_values(array_filter($manifest['pages'], static fn (array $page): bool => ($page['home'] ?? false) === true));
+		$this->assertCount(1, $home, 'exactly one home page, so its greeting heads /mijn');
+		$overview = $home[0];
+		$this->assertSame('clientOverview', $overview['id']);
+		$this->assertFalse($overview['menu'], 'the menu already opens /mijn as Overzicht');
+
+		$types = array_column($overview['blocks'], 'type');
+		$this->assertSame('greeting', $types[0], 'the overview opens with the greeting');
+		$this->assertArrayNotHasKey('action', $overview['blocks'][0], 'the portal places its own buttons beside a bare greeting');
+
+		$visits = $overview['blocks'][1];
+		$this->assertSame('clientAppointments', $visits['collection']);
+		$this->assertSame(['field' => 'startDate', 'direction' => 'desc'], $visits['sort']);
+		$this->assertSame(3, $visits['limit']);
+
+		$collections = array_column($manifest['collections'], null, 'id');
+		foreach (['clientProjects', 'clientAppointments'] as $id) {
+			$labels = $collections[$id]['fieldConfigs']['status']['valueLabels'];
+			$enum   = $this->register['components']['schemas'][$collections[$id]['schema']]['properties']['status']['enum'];
+			$this->assertEqualsCanonicalizing($enum, array_keys($labels), "{$id}: every status reads in words");
+		}
+
+		foreach ($overview['blocks'] as $block) {
+			foreach (['dateField', 'subtitleField', 'statusField'] as $key) {
+				if (isset($block[$key]) === true) {
+					$this->assertContains($block[$key], $collections[$block['collection']]['fields'], "{$key} is a projected field");
+				}
+			}
+		}
+
+	}//end testClientOverviewIsTheHomePage()
 
 	/**
 	 * Drift pin: the client's collections name real properties and keep staff, budget and board fields back.

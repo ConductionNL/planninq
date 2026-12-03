@@ -222,6 +222,57 @@ class PortalContributionProvider {
 		'label' => self::GROUP_CLIENT,
 		'pages' => [
 			[
+				'id' => 'clientOverview',
+				'label' => 'Overzicht',
+				'group' => self::GROUP_CLIENT,
+				'icon' => 'ViewDashboardOutline',
+				'home' => true,
+				'menu' => false,
+				'blocks' => [
+					['type' => 'greeting'],
+					[
+						'type' => 'collection',
+						'collection' => 'clientAppointments',
+						'label' => 'Je afspraken',
+						'limit' => 3,
+						'sort' => [
+							'field' => 'startDate',
+							'direction' => 'desc',
+						],
+						'display' => 'rows',
+						'dateField' => 'startDate',
+						'titleFields' => ['title'],
+						'subtitleField' => 'description',
+						'statusField' => 'status',
+						'statusTones' => [
+							'open' => 'neutral',
+							'in_progress' => 'warning',
+							'done' => 'success',
+						],
+						'hideWhenEmpty' => true,
+					],
+					[
+						'type' => 'collection',
+						'collection' => 'clientProjects',
+						'label' => 'Mijn project',
+						'limit' => 1,
+						'display' => 'cards',
+						'titleFields' => ['title'],
+						'subtitleFields' => ['description'],
+						'statusField' => 'status',
+						'statusTones' => [
+							'active' => 'warning',
+							'completed' => 'success',
+						],
+					],
+					[
+						'type' => 'cta',
+						'page' => 'clientProjects',
+						'label' => 'Alles over je project',
+					],
+				],
+			],
+			[
 				'id' => 'clientProjects',
 				'label' => 'Mijn project',
 				'group' => self::GROUP_CLIENT,
@@ -262,6 +313,18 @@ class PortalContributionProvider {
 				'defaultSort' => [
 					'field' => 'startDate',
 					'direction' => 'desc',
+				],
+				'fieldConfigs' => [
+					'status' => [
+						'valueLabels' => [
+							'requested' => 'Aangevraagd',
+							'active' => 'Loopt',
+							'completed' => 'Opgeleverd',
+							'cancelled' => 'Vervallen',
+							'archived' => 'Afgesloten',
+							'rejected' => 'Afgewezen',
+						],
+					],
 				],
 			],
 			[
@@ -308,6 +371,17 @@ class PortalContributionProvider {
 				'defaultSort' => [
 					'field' => 'startDate',
 					'direction' => 'asc',
+				],
+				'fieldConfigs' => [
+					'status' => [
+						'valueLabels' => [
+							'open' => 'Gepland',
+							'in_progress' => 'Bezig',
+							'blocked' => 'Wacht',
+							'done' => 'Gedaan',
+							'cancelled' => 'Vervallen',
+						],
+					],
 				],
 			],
 		],
