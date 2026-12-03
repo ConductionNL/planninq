@@ -12,7 +12,7 @@
  * (`OCA\{Namespace}\Portal\PortalContributionProvider`) and duck-types it via
  * method_exists(), never instanceof. This class is therefore deliberately
  * PLAIN: no portaliq imports, no `implements` clause, no info.xml dependency,
- * no constructor dependencies. Without portaliq installed it is inert and
+ * no required constructor dependencies. Without portaliq installed it is inert and
  * Planninq behaves exactly as before.
  *
  * It declares — for the single `external-employee` (contractor) audience — the
@@ -44,6 +44,10 @@ declare(strict_types=1);
 
 namespace OCA\Planninq\Portal;
 
+use OCA\Planninq\Service\ProjectReferenceLookup;
+use Psr\Container\ContainerInterface;
+use Throwable;
+
 /**
  * Declares what an external portal subject may see and do in Planninq.
  *
@@ -69,6 +73,17 @@ namespace OCA\Planninq\Portal;
  * @spec openspec/changes/portal-contribution/specs/portal-contribution/spec.md
  */
 class PortalContributionProvider {
+	/**
+	 * Constructor. The container is optional, so `new PortalContributionProvider()`
+	 * stays plain data for every caller that only asks for the contribution.
+	 *
+	 * @param ContainerInterface|null $container For the reference lookup.
+	 */
+	public function __construct(
+		private readonly ?ContainerInterface $container=null,
+	) {
+	}//end __construct()
+
 	/**
 	 * The OpenRegister register slug every collection below lives in.
 	 *
@@ -400,4 +415,34 @@ class PortalContributionProvider {
 	private function clientContribution(): array {
 		return self::CLIENT_MANIFEST;
 	}//end clientContribution()
+
+	/**
+	 * What a client sees of their project without signing in: the number they
+	 * know it by and the postcode of their address must belong together
+	 * (portaliq's reference lookup). Null for anything else.
+	 *
+	 * @param string $portal    The portal slug (unused: one answer for every portal).
+	 * @param string $reference The reference, upper case.
+	 * @param string $postcode  The postcode as `1234AB`.
+	 * @param string $locale    `nl` or `en`.
+	 *
+	 * @return array<string, mixed>|null `{title, facts, sections}`.
+	 *
+	 * @spec openspec/changes/a-client-follows-their-project-by-reference-and-postcode/tasks.md#task-2
+	 *
+	 * @SuppressWarnings(PHPMD.UnusedFormalParameter) -- the contract passes the portal.
+	 */
+	public function lookupByReference(string $portal, string $reference, string $postcode, string $locale): ?array {
+		if ($this->container === null) {
+			return null;
+		}
+
+		try {
+			$lookup = $this->container->get(ProjectReferenceLookup::class);
+		} catch (Throwable) {
+			return null;
+		}
+
+		return $lookup->answer(reference: $reference, postcode: $postcode, locale: $locale);
+	}//end lookupByReference()
 }//end class
