@@ -278,9 +278,49 @@ class PortalContributionProvider {
 				'group' => self::GROUP_CLIENT,
 				'icon' => 'HomeOutline',
 				'blocks' => [
-					['type' => 'collection', 'collection' => 'clientProjects'],
+					[
+						'type' => 'collection',
+						'collection' => 'clientProjects',
+						'display' => 'cards',
+						'titleFields' => ['title'],
+						'subtitleFields' => ['description'],
+						'statusField' => 'status',
+						'statusTones' => [
+							'active' => 'warning',
+							'completed' => 'success',
+						],
+					],
 					['type' => 'detail', 'collection' => 'clientProjects'],
-					['type' => 'collection', 'collection' => 'clientPhases'],
+					[
+						'type' => 'collection',
+						'collection' => 'clientPhases',
+						'label' => 'Zo gaat het verder',
+						'display' => 'rows',
+						'dateField' => 'startDate',
+						'titleFields' => ['title'],
+						'statusField' => 'status',
+						'statusTones' => [
+							'open' => 'neutral',
+							'in_progress' => 'warning',
+							'completed' => 'success',
+						],
+					],
+					[
+						'type' => 'collection',
+						'collection' => 'clientAppointments',
+						'label' => 'Je afspraken',
+						'display' => 'rows',
+						'dateField' => 'startDate',
+						'titleFields' => ['title'],
+						'subtitleField' => 'description',
+						'statusField' => 'status',
+						'statusTones' => [
+							'open' => 'neutral',
+							'in_progress' => 'warning',
+							'done' => 'success',
+						],
+						'hideWhenEmpty' => true,
+					],
 				],
 			],
 			[
@@ -347,6 +387,16 @@ class PortalContributionProvider {
 				'defaultSort' => [
 					'field' => 'order',
 					'direction' => 'asc',
+				],
+				'fieldConfigs' => [
+					'status' => [
+						'valueLabels' => [
+							'open' => 'Nog te doen',
+							'in_progress' => 'Nu bezig',
+							'completed' => 'Klaar',
+							'cancelled' => 'Vervallen',
+						],
+					],
 				],
 			],
 			[

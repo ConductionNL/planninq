@@ -416,7 +416,7 @@ final class PortalContributionProviderTest extends TestCase {
 		$this->assertSame(3, $visits['limit']);
 
 		$collections = array_column($manifest['collections'], null, 'id');
-		foreach (['clientProjects', 'clientAppointments'] as $id) {
+		foreach (['clientProjects', 'clientPhases', 'clientAppointments'] as $id) {
 			$labels = $collections[$id]['fieldConfigs']['status']['valueLabels'];
 			$enum   = $this->register['components']['schemas'][$collections[$id]['schema']]['properties']['status']['enum'];
 			$this->assertEqualsCanonicalizing($enum, array_keys($labels), "{$id}: every status reads in words");
@@ -431,6 +431,36 @@ final class PortalContributionProviderTest extends TestCase {
 		}
 
 	}//end testClientOverviewIsTheHomePage()
+
+	/**
+	 * The project page reads as the board's steps: the project as a card, its phases and visits as dated rows.
+	 *
+	 * @return void
+	 *
+	 * @spec openspec/changes/client-overview-on-the-portal/specs/portal-contribution/spec.md
+	 */
+	public function testClientProjectPageReadsAsSteps(): void {
+		$subject = self::CONTRACTOR_SUBJECT;
+		$subject['audience'] = 'customer';
+		$manifest    = $this->provider->getContribution($subject);
+		$pages       = array_column($manifest['pages'], null, 'id');
+		$collections = array_column($manifest['collections'], null, 'id');
+
+		$displays = [];
+		foreach ($pages['clientProjects']['blocks'] as $block) {
+			if ($block['type'] === 'collection') {
+				$displays[$block['collection']] = $block['display'];
+				foreach (['dateField', 'subtitleField', 'statusField'] as $key) {
+					if (isset($block[$key]) === true) {
+						$this->assertContains($block[$key], $collections[$block['collection']]['fields'], "{$key} is a projected field");
+					}
+				}
+			}
+		}
+
+		$this->assertSame(['clientProjects' => 'cards', 'clientPhases' => 'rows', 'clientAppointments' => 'rows'], $displays);
+
+	}//end testClientProjectPageReadsAsSteps()
 
 	/**
 	 * Drift pin: the client's collections name real properties and keep staff, budget and board fields back.
