@@ -30,8 +30,9 @@ use OCP\IL10N;
  * Puts the words of a portal manifest in the reader's language.
  *
  * A manifest is data: the words a visitor reads are its page and block
- * `label`s, a page's `group` (the menu heading) and the `valueLabels` that name
- * a field's values. They are written in English, the catalogue's source
+ * `label`s, a page's `group` (the menu heading), the `valueLabels` that name
+ * a field's values and a rows block's `subtitleTemplate(s)` (the sub line, its
+ * `{field}` parts left as they are). They are written in English, the catalogue's source
  * language, and translated here through planninq's own IL10N. portaliq asks
  * for a contribution with the portal's language forced for that one call, so
  * a Dutch portal reads Dutch and an English one English. Everything else
@@ -45,7 +46,7 @@ final class PortalManifestWords {
 	 *
 	 * @var array<int, string>
 	 */
-	private const TEXT_KEYS = ['label', 'group'];
+	private const TEXT_KEYS = ['label', 'group', 'subtitleTemplate'];
 
 	/**
 	 * Constructor.
@@ -68,7 +69,7 @@ final class PortalManifestWords {
 	 */
 	public function translate(array $manifest): array {
 		foreach ($manifest as $key => $value) {
-			if ($key === 'valueLabels' && is_array($value) === true) {
+			if (in_array($key, ['valueLabels', 'subtitleTemplates'], true) === true && is_array($value) === true) {
 				$manifest[$key] = $this->translateValues(values: $value);
 				continue;
 			}

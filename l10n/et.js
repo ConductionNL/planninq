@@ -1750,7 +1750,20 @@ OC.L10N.register(
         "On hold": "Ootel",
         "Taken care of": "Tehtud",
         "Busy": "Hõivatud",
-        "Messages": "Sõnumid"
+        "Messages": "Sõnumid",
+        "Installation": "Paigaldis",
+        "Something installed at a client's address that the team looks after, such as a heat pump or solar panels.": "Kliendi aadressil paigaldatud seade, mille eest meeskond hoolitseb, näiteks soojuspump või päikesepaneelid.",
+        "Address": "Aadress",
+        "Being installed": "Paigaldamisel",
+        "In use": "Kasutusel",
+        "Out of use": "Kasutusest väljas",
+        "Installed on": "Paigaldatud",
+        "In use from": "Kasutusel alates",
+        "Warranty in years": "Garantii aastates",
+        "A short line the client reads, such as this year's yield.": "Lühike rida, mida klient loeb, näiteks selle aasta toodang.",
+        "Your installations": "Sinu paigaldised",
+        "{address} · in use from {inServiceFrom} · warranty {warrantyYears} years": "{address} · kasutusel alates {inServiceFrom} · garantii {warrantyYears} aastat",
+        "{address} · placed {installedOn} · {note}": "{address} · paigaldatud {installedOn} · {note}"
     },
     "nplurals=2; plural=(n != 1);"
 )

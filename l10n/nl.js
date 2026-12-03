@@ -1762,7 +1762,20 @@ OC.L10N.register(
         "On hold": "Wacht",
         "Taken care of": "Gedaan",
         "Busy": "Bezig",
-        "Messages": "Berichten"
+        "Messages": "Berichten",
+        "Installation": "Installatie",
+        "Something installed at a client's address that the team looks after, such as a heat pump or solar panels.": "Iets dat bij een klant is geïnstalleerd en dat het team onderhoudt, zoals een warmtepomp of zonnepanelen.",
+        "Address": "Adres",
+        "Being installed": "In aanbouw",
+        "In use": "In gebruik",
+        "Out of use": "Buiten gebruik",
+        "Installed on": "Geplaatst op",
+        "In use from": "In bedrijf vanaf",
+        "Warranty in years": "Garantie in jaren",
+        "A short line the client reads, such as this year's yield.": "Een korte regel die de klant leest, zoals de opbrengst van dit jaar.",
+        "Your installations": "Je installaties",
+        "{address} · in use from {inServiceFrom} · warranty {warrantyYears} years": "{address} · in bedrijf vanaf {inServiceFrom} · garantie {warrantyYears} jaar",
+        "{address} · placed {installedOn} · {note}": "{address} · geplaatst {installedOn} · {note}"
     },
     "nplurals=2; plural=(n != 1);"
 )

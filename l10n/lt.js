@@ -1750,7 +1750,20 @@ OC.L10N.register(
         "On hold": "Laukia",
         "Taken care of": "Atlikta",
         "Busy": "Užimta",
-        "Messages": "Žinutės"
+        "Messages": "Žinutės",
+        "Installation": "Įrenginys",
+        "Something installed at a client's address that the team looks after, such as a heat pump or solar panels.": "Kas nors, sumontuota kliento adresu ir prižiūrima komandos, pavyzdžiui, šilumos siurblys ar saulės moduliai.",
+        "Address": "Adresas",
+        "Being installed": "Montuojamas",
+        "In use": "Naudojamas",
+        "Out of use": "Nenaudojamas",
+        "Installed on": "Sumontuota",
+        "In use from": "Naudojamas nuo",
+        "Warranty in years": "Garantija metais",
+        "A short line the client reads, such as this year's yield.": "Trumpa eilutė, kurią skaito klientas, pavyzdžiui, šių metų gamyba.",
+        "Your installations": "Tavo įrenginiai",
+        "{address} · in use from {inServiceFrom} · warranty {warrantyYears} years": "{address} · naudojamas nuo {inServiceFrom} · garantija {warrantyYears} m.",
+        "{address} · placed {installedOn} · {note}": "{address} · sumontuota {installedOn} · {note}"
     },
     "nplurals=2; plural=(n != 1);"
 )

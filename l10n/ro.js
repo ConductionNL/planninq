@@ -1750,7 +1750,20 @@ OC.L10N.register(
         "On hold": "În așteptare",
         "Taken care of": "Rezolvat",
         "Busy": "Ocupat",
-        "Messages": "Mesaje"
+        "Messages": "Mesaje",
+        "Installation": "Instalație",
+        "Something installed at a client's address that the team looks after, such as a heat pump or solar panels.": "Ceva instalat la adresa unui client de care se ocupă echipa, de exemplu o pompă de căldură sau panouri solare.",
+        "Address": "Adresă",
+        "Being installed": "În curs de montaj",
+        "In use": "În folosință",
+        "Out of use": "Scoasă din folosință",
+        "Installed on": "Instalat la",
+        "In use from": "În folosință din",
+        "Warranty in years": "Garanție în ani",
+        "A short line the client reads, such as this year's yield.": "Un rând scurt pe care îl citește clientul, de exemplu producția de anul acesta.",
+        "Your installations": "Instalațiile tale",
+        "{address} · in use from {inServiceFrom} · warranty {warrantyYears} years": "{address} · în folosință din {inServiceFrom} · garanție {warrantyYears} ani",
+        "{address} · placed {installedOn} · {note}": "{address} · montat {installedOn} · {note}"
     },
     "nplurals=2; plural=(n != 1);"
 )

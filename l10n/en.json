@@ -1728,7 +1728,20 @@
         "On hold": "On hold",
         "Taken care of": "Taken care of",
         "Busy": "Busy",
-        "Messages": "Messages"
+        "Messages": "Messages",
+        "Installation": "Installation",
+        "Something installed at a client's address that the team looks after, such as a heat pump or solar panels.": "Something installed at a client's address that the team looks after, such as a heat pump or solar panels.",
+        "Address": "Address",
+        "Being installed": "Being installed",
+        "In use": "In use",
+        "Out of use": "Out of use",
+        "Installed on": "Installed on",
+        "In use from": "In use from",
+        "Warranty in years": "Warranty in years",
+        "A short line the client reads, such as this year's yield.": "A short line the client reads, such as this year's yield.",
+        "Your installations": "Your installations",
+        "{address} · in use from {inServiceFrom} · warranty {warrantyYears} years": "{address} · in use from {inServiceFrom} · warranty {warrantyYears} years",
+        "{address} · placed {installedOn} · {note}": "{address} · placed {installedOn} · {note}"
     },
     "plurals": {},
     "pluralForm": "nplurals=2; plural=(n != 1);"

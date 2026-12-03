@@ -1749,7 +1749,20 @@
         "On hold": "En espera",
         "Taken care of": "Fet",
         "Busy": "Ocupat",
-        "Messages": "Missatges"
+        "Messages": "Missatges",
+        "Installation": "Instal·lació",
+        "Something installed at a client's address that the team looks after, such as a heat pump or solar panels.": "Quelcom instal·lat a l'adreça d'un client que l'equip manté, com una bomba de calor o plaques solars.",
+        "Address": "Adreça",
+        "Being installed": "En instal·lació",
+        "In use": "En ús",
+        "Out of use": "Fora d'ús",
+        "Installed on": "Instal·lat el",
+        "In use from": "En ús des de",
+        "Warranty in years": "Garantia en anys",
+        "A short line the client reads, such as this year's yield.": "Una línia curta que llegeix el client, com la producció d'aquest any.",
+        "Your installations": "Les teves instal·lacions",
+        "{address} · in use from {inServiceFrom} · warranty {warrantyYears} years": "{address} · en ús des de {inServiceFrom} · garantia de {warrantyYears} anys",
+        "{address} · placed {installedOn} · {note}": "{address} · instal·lat {installedOn} · {note}"
     },
     "plurals": null
 }

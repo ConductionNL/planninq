@@ -1749,7 +1749,20 @@
         "On hold": "Ожидает",
         "Taken care of": "Сделано",
         "Busy": "Занято",
-        "Messages": "Сообщения"
+        "Messages": "Сообщения",
+        "Installation": "Установка",
+        "Something installed at a client's address that the team looks after, such as a heat pump or solar panels.": "Оборудование, установленное у клиента, за которым следит команда, например тепловой насос или солнечные панели.",
+        "Address": "Адрес",
+        "Being installed": "Монтируется",
+        "In use": "В работе",
+        "Out of use": "Не используется",
+        "Installed on": "Установлено",
+        "In use from": "В работе с",
+        "Warranty in years": "Гарантия в годах",
+        "A short line the client reads, such as this year's yield.": "Короткая строка, которую читает клиент, например выработка за этот год.",
+        "Your installations": "Твоё оборудование",
+        "{address} · in use from {inServiceFrom} · warranty {warrantyYears} years": "{address} · в работе с {inServiceFrom} · гарантия {warrantyYears} лет",
+        "{address} · placed {installedOn} · {note}": "{address} · установлено {installedOn} · {note}"
     },
     "plurals": {}
 }

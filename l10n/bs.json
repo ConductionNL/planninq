@@ -1749,7 +1749,20 @@
         "On hold": "Čeka",
         "Taken care of": "Obavljeno",
         "Busy": "Zauzeto",
-        "Messages": "Poruke"
+        "Messages": "Poruke",
+        "Installation": "Instalacija",
+        "Something installed at a client's address that the team looks after, such as a heat pump or solar panels.": "Nešto ugrađeno kod klijenta o čemu tim brine, na primjer toplotna pumpa ili solarni paneli.",
+        "Address": "Adresa",
+        "Being installed": "U ugradnji",
+        "In use": "U upotrebi",
+        "Out of use": "Van upotrebe",
+        "Installed on": "Ugrađeno",
+        "In use from": "U upotrebi od",
+        "Warranty in years": "Garancija u godinama",
+        "A short line the client reads, such as this year's yield.": "Kratak red koji klijent čita, na primjer ovogodišnji prinos.",
+        "Your installations": "Tvoje instalacije",
+        "{address} · in use from {inServiceFrom} · warranty {warrantyYears} years": "{address} · u upotrebi od {inServiceFrom} · garancija {warrantyYears} godina",
+        "{address} · placed {installedOn} · {note}": "{address} · ugrađeno {installedOn} · {note}"
     },
     "plurals": null
 }

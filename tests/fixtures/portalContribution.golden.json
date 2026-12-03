@@ -216,6 +216,28 @@
                             "type": "inbox",
                             "label": "Berichten",
                             "limit": 3
+                        },
+                        {
+                            "type": "collection",
+                            "collection": "clientInstallations",
+                            "label": "Je installaties",
+                            "display": "rows",
+                            "titleFields": [
+                                "title"
+                            ],
+                            "statusField": "status",
+                            "statusTones": {
+                                "planned": "neutral",
+                                "installing": "warning",
+                                "in_use": "success",
+                                "out_of_use": "neutral"
+                            },
+                            "subtitleTemplate": "{address} \u00b7 in bedrijf vanaf {inServiceFrom} \u00b7 garantie {warrantyYears} jaar",
+                            "subtitleTemplates": {
+                                "in_use": "{address} \u00b7 geplaatst {installedOn} \u00b7 {note}",
+                                "out_of_use": "{address} \u00b7 geplaatst {installedOn} \u00b7 {note}"
+                            },
+                            "hideWhenEmpty": true
                         }
                     ]
                 },
@@ -406,6 +428,38 @@
                                 "blocked": "Wacht",
                                 "done": "Gedaan",
                                 "cancelled": "Vervallen"
+                            }
+                        }
+                    }
+                },
+                {
+                    "id": "clientInstallations",
+                    "register": "planninq",
+                    "schema": "installation",
+                    "scopeField": "client",
+                    "scopeClaim": "clientRef",
+                    "label": "Je installaties",
+                    "listable": true,
+                    "fields": [
+                        "title",
+                        "address",
+                        "status",
+                        "installedOn",
+                        "inServiceFrom",
+                        "warrantyYears",
+                        "note"
+                    ],
+                    "defaultSort": {
+                        "field": "installedOn",
+                        "direction": "desc"
+                    },
+                    "fieldConfigs": {
+                        "status": {
+                            "valueLabels": {
+                                "planned": "Gepland",
+                                "installing": "In aanbouw",
+                                "in_use": "In gebruik",
+                                "out_of_use": "Buiten gebruik"
                             }
                         }
                     }
@@ -478,6 +532,28 @@
                             "type": "inbox",
                             "label": "Berichten",
                             "limit": 3
+                        },
+                        {
+                            "type": "collection",
+                            "collection": "clientInstallations",
+                            "label": "Je installaties",
+                            "display": "rows",
+                            "titleFields": [
+                                "title"
+                            ],
+                            "statusField": "status",
+                            "statusTones": {
+                                "planned": "neutral",
+                                "installing": "warning",
+                                "in_use": "success",
+                                "out_of_use": "neutral"
+                            },
+                            "subtitleTemplate": "{address} \u00b7 in bedrijf vanaf {inServiceFrom} \u00b7 garantie {warrantyYears} jaar",
+                            "subtitleTemplates": {
+                                "in_use": "{address} \u00b7 geplaatst {installedOn} \u00b7 {note}",
+                                "out_of_use": "{address} \u00b7 geplaatst {installedOn} \u00b7 {note}"
+                            },
+                            "hideWhenEmpty": true
                         }
                     ]
                 },
@@ -668,6 +744,38 @@
                                 "blocked": "Wacht",
                                 "done": "Gedaan",
                                 "cancelled": "Vervallen"
+                            }
+                        }
+                    }
+                },
+                {
+                    "id": "clientInstallations",
+                    "register": "planninq",
+                    "schema": "installation",
+                    "scopeField": "client",
+                    "scopeClaim": "clientRef",
+                    "label": "Je installaties",
+                    "listable": true,
+                    "fields": [
+                        "title",
+                        "address",
+                        "status",
+                        "installedOn",
+                        "inServiceFrom",
+                        "warrantyYears",
+                        "note"
+                    ],
+                    "defaultSort": {
+                        "field": "installedOn",
+                        "direction": "desc"
+                    },
+                    "fieldConfigs": {
+                        "status": {
+                            "valueLabels": {
+                                "planned": "Gepland",
+                                "installing": "In aanbouw",
+                                "in_use": "In gebruik",
+                                "out_of_use": "Buiten gebruik"
                             }
                         }
                     }

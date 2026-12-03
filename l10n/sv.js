@@ -1750,7 +1750,20 @@ OC.L10N.register(
         "On hold": "Väntar",
         "Taken care of": "Fixat",
         "Busy": "Upptagen",
-        "Messages": "Meddelanden"
+        "Messages": "Meddelanden",
+        "Installation": "Installation",
+        "Something installed at a client's address that the team looks after, such as a heat pump or solar panels.": "Något som är installerat hos en kund och som teamet sköter, till exempel en värmepump eller solpaneler.",
+        "Address": "Adress",
+        "Being installed": "Installeras",
+        "In use": "I bruk",
+        "Out of use": "Ur bruk",
+        "Installed on": "Installerad den",
+        "In use from": "I bruk från",
+        "Warranty in years": "Garanti i år",
+        "A short line the client reads, such as this year's yield.": "En kort rad som kunden läser, till exempel årets produktion.",
+        "Your installations": "Dina installationer",
+        "{address} · in use from {inServiceFrom} · warranty {warrantyYears} years": "{address} · i bruk från {inServiceFrom} · garanti {warrantyYears} år",
+        "{address} · placed {installedOn} · {note}": "{address} · monterad {installedOn} · {note}"
     },
     "nplurals=2; plural=(n != 1);"
 )

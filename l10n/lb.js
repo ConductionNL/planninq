@@ -1750,7 +1750,20 @@ OC.L10N.register(
         "On hold": "Waart",
         "Taken care of": "Erleedegt",
         "Busy": "Beschäftegt",
-        "Messages": "Messagen"
+        "Messages": "Messagen",
+        "Installation": "Installatioun",
+        "Something installed at a client's address that the team looks after, such as a heat pump or solar panels.": "Eppes, dat bei engem Client installéiert ass an ëm dat d'Team sech këmmert, zum Beispill eng Wäermepompel oder Solarpanneauen.",
+        "Address": "Adress",
+        "Being installed": "Gëtt installéiert",
+        "In use": "Am Asaz",
+        "Out of use": "Net méi am Asaz",
+        "Installed on": "Installéiert den",
+        "In use from": "Am Asaz zënter",
+        "Warranty in years": "Garantie a Joren",
+        "A short line the client reads, such as this year's yield.": "Eng kuerz Zeil, déi de Client liest, zum Beispill de Rendement vun dësem Joer.",
+        "Your installations": "Deng Installatiounen",
+        "{address} · in use from {inServiceFrom} · warranty {warrantyYears} years": "{address} · am Asaz vum {inServiceFrom} un · Garantie {warrantyYears} Joer",
+        "{address} · placed {installedOn} · {note}": "{address} · installéiert {installedOn} · {note}"
     },
     "nplurals=2; plural=(n != 1);"
 )

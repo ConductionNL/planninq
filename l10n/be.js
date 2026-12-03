@@ -1750,7 +1750,20 @@ OC.L10N.register(
         "On hold": "Чакае",
         "Taken care of": "Зроблена",
         "Busy": "Заняты",
-        "Messages": "Паведамленні"
+        "Messages": "Паведамленні",
+        "Installation": "Устаноўка",
+        "Something installed at a client's address that the team looks after, such as a heat pump or solar panels.": "Абсталяванне, усталяванае ў кліента, пра якое клапоціцца каманда, напрыклад цеплавая помпа або сонечныя панэлі.",
+        "Address": "Адрас",
+        "Being installed": "Мантуецца",
+        "In use": "У працы",
+        "Out of use": "Не выкарыстоўваецца",
+        "Installed on": "Усталявана",
+        "In use from": "У працы з",
+        "Warranty in years": "Гарантыя ў гадах",
+        "A short line the client reads, such as this year's yield.": "Кароткі радок, які чытае кліент, напрыклад выпрацоўка за гэты год.",
+        "Your installations": "Тваё абсталяванне",
+        "{address} · in use from {inServiceFrom} · warranty {warrantyYears} years": "{address} · у працы з {inServiceFrom} · гарантыя {warrantyYears} гадоў",
+        "{address} · placed {installedOn} · {note}": "{address} · усталявана {installedOn} · {note}"
     },
     "nplurals=2; plural=(n != 1);"
 )

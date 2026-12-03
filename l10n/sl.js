@@ -1750,7 +1750,20 @@ OC.L10N.register(
         "On hold": "Čaka",
         "Taken care of": "Opravljeno",
         "Busy": "Zasedeno",
-        "Messages": "Sporočila"
+        "Messages": "Sporočila",
+        "Installation": "Naprava",
+        "Something installed at a client's address that the team looks after, such as a heat pump or solar panels.": "Nekaj, kar je nameščeno pri stranki in za kar skrbi ekipa, na primer toplotna črpalka ali sončne celice.",
+        "Address": "Naslov",
+        "Being installed": "V namestitvi",
+        "In use": "V uporabi",
+        "Out of use": "Ni v uporabi",
+        "Installed on": "Nameščeno dne",
+        "In use from": "V uporabi od",
+        "Warranty in years": "Garancija v letih",
+        "A short line the client reads, such as this year's yield.": "Kratka vrstica, ki jo prebere stranka, na primer letošnji donos.",
+        "Your installations": "Tvoje naprave",
+        "{address} · in use from {inServiceFrom} · warranty {warrantyYears} years": "{address} · v uporabi od {inServiceFrom} · garancija {warrantyYears} let",
+        "{address} · placed {installedOn} · {note}": "{address} · nameščeno {installedOn} · {note}"
     },
     "nplurals=2; plural=(n != 1);"
 )

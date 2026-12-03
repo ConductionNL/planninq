@@ -1749,7 +1749,20 @@
         "On hold": "Σε αναμονή",
         "Taken care of": "Έγινε",
         "Busy": "Απασχολημένο",
-        "Messages": "Μηνύματα"
+        "Messages": "Μηνύματα",
+        "Installation": "Εγκατάσταση",
+        "Something installed at a client's address that the team looks after, such as a heat pump or solar panels.": "Κάτι εγκατεστημένο στη διεύθυνση ενός πελάτη που φροντίζει η ομάδα, όπως μια αντλία θερμότητας ή ηλιακά πάνελ.",
+        "Address": "Διεύθυνση",
+        "Being installed": "Σε εγκατάσταση",
+        "In use": "Σε χρήση",
+        "Out of use": "Εκτός χρήσης",
+        "Installed on": "Εγκαταστάθηκε στις",
+        "In use from": "Σε χρήση από",
+        "Warranty in years": "Εγγύηση σε έτη",
+        "A short line the client reads, such as this year's yield.": "Μια σύντομη γραμμή που διαβάζει ο πελάτης, όπως η φετινή παραγωγή.",
+        "Your installations": "Οι εγκαταστάσεις σου",
+        "{address} · in use from {inServiceFrom} · warranty {warrantyYears} years": "{address} · σε χρήση από {inServiceFrom} · εγγύηση {warrantyYears} έτη",
+        "{address} · placed {installedOn} · {note}": "{address} · τοποθετήθηκε {installedOn} · {note}"
     },
     "plurals": null
 }

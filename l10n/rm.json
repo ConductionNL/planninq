@@ -1749,7 +1749,20 @@
         "On hold": "Spetga",
         "Taken care of": "Fatg",
         "Busy": "Occupà",
-        "Messages": "Messadis"
+        "Messages": "Messadis",
+        "Installation": "Installaziun",
+        "Something installed at a client's address that the team looks after, such as a heat pump or solar panels.": "Insatge installà tar in client, dal qual il team sa fa quità, sco ina pumpa da chalur u panels solars.",
+        "Address": "Adressa",
+        "Being installed": "Vegn installà",
+        "In use": "En funcziun",
+        "Out of use": "Betg pli en funcziun",
+        "Installed on": "Installà ils",
+        "In use from": "En funcziun dapi",
+        "Warranty in years": "Garanzia en onns",
+        "A short line the client reads, such as this year's yield.": "Ina curta lingia che il client legia, sco la producziun da quest onn.",
+        "Your installations": "Tias installaziuns",
+        "{address} · in use from {inServiceFrom} · warranty {warrantyYears} years": "{address} · en funcziun dapi {inServiceFrom} · garanzia {warrantyYears} onns",
+        "{address} · placed {installedOn} · {note}": "{address} · installà {installedOn} · {note}"
     },
     "plurals": null
 }

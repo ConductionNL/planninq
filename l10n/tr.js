@@ -1750,7 +1750,20 @@ OC.L10N.register(
         "On hold": "Beklemede",
         "Taken care of": "Halledildi",
         "Busy": "Meşgul",
-        "Messages": "Mesajlar"
+        "Messages": "Mesajlar",
+        "Installation": "Tesisat",
+        "Something installed at a client's address that the team looks after, such as a heat pump or solar panels.": "Bir müşterinin adresine kurulan ve ekibin baktığı bir şey, örneğin bir ısı pompası veya güneş panelleri.",
+        "Address": "Adres",
+        "Being installed": "Kuruluyor",
+        "In use": "Kullanımda",
+        "Out of use": "Kullanım dışı",
+        "Installed on": "Kurulum tarihi",
+        "In use from": "Kullanım başlangıcı",
+        "Warranty in years": "Garanti (yıl)",
+        "A short line the client reads, such as this year's yield.": "Müşterinin okuduğu kısa bir satır, örneğin bu yılki üretim.",
+        "Your installations": "Tesisatların",
+        "{address} · in use from {inServiceFrom} · warranty {warrantyYears} years": "{address} · {inServiceFrom} tarihinden itibaren kullanımda · {warrantyYears} yıl garanti",
+        "{address} · placed {installedOn} · {note}": "{address} · kuruldu {installedOn} · {note}"
     },
     "nplurals=2; plural=(n != 1);"
 )

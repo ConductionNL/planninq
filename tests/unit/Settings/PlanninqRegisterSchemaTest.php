@@ -845,14 +845,15 @@ class PlanninqRegisterSchemaTest extends TestCase {
 	 * (projects-grouping-hierarchy-fields) and `projectRelease`
 	 * (backlog-releases-roadmap), `timetableWish` and `timetableScenario`
 	 * (timetabling-generator), `boardFilter` (boards-filters), `boardView`
-	 * (boards-cross-project-board), `taskReport` (portfolio-flow-reports). `example` must not be present.
+	 * (boards-cross-project-board), `taskReport` (portfolio-flow-reports), `installation`
+	 * (client-sees-their-installations). `example` must not be present.
 	 *
 	 * @return void
 	 *
 	 * @spec openspec/changes/archive/2026-09-30-timetabling-generator/tasks.md#task-1.1
 	 */
-	public function testRegisterDeclaresExactlyTwentyTwoSchemas(): void {
-		$expected = ['task', 'project', 'projectPhase', 'column', 'plannedTimeEntry', 'label', 'dependency', 'timetableSession', 'projectLogEntry', 'risk', 'projectStatusReport', 'projectPortfolio', 'financeLine', 'projectField', 'projectRelease', 'timetableWish', 'timetableScenario', 'boardFilter', 'boardView', 'forgeLink', 'taskReport', 'wikiPage', 'workflow'];
+	public function testRegisterDeclaresExactlyTwentyThreeSchemas(): void {
+		$expected = ['task', 'project', 'projectPhase', 'column', 'plannedTimeEntry', 'label', 'dependency', 'timetableSession', 'projectLogEntry', 'risk', 'projectStatusReport', 'projectPortfolio', 'financeLine', 'projectField', 'projectRelease', 'timetableWish', 'timetableScenario', 'boardFilter', 'boardView', 'forgeLink', 'taskReport', 'wikiPage', 'workflow', 'installation'];
 
 		$listed = $this->register['components']['registers']['planninq']['schemas'];
 		sort($listed);
@@ -861,7 +862,7 @@ class PlanninqRegisterSchemaTest extends TestCase {
 		self::assertSame(
 			expected: $sortedExpected,
 			actual: $listed,
-			message: 'register schema list must be exactly the twenty-two expected schemas'
+			message: 'register schema list must be exactly the twenty-three expected schemas'
 		);
 
 		$defined = array_keys($this->register['components']['schemas']);
@@ -869,7 +870,7 @@ class PlanninqRegisterSchemaTest extends TestCase {
 		self::assertSame(
 			expected: $sortedExpected,
 			actual: $defined,
-			message: 'components.schemas must define exactly the twenty-two expected schemas'
+			message: 'components.schemas must define exactly the twenty-three expected schemas'
 		);
 
 		self::assertArrayNotHasKey(
@@ -878,7 +879,7 @@ class PlanninqRegisterSchemaTest extends TestCase {
 			message: 'placeholder example schema must not be present'
 		);
 
-	}//end testRegisterDeclaresExactlyTwentyTwoSchemas()
+	}//end testRegisterDeclaresExactlyTwentyThreeSchemas()
 
 	/**
 	 * A workflow shares columns and an estimate scale; a project may follow one, and its columns keep `project` required.
