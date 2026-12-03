@@ -12,4 +12,4 @@
 ## 3. Verify
 
 - [x] 3.1 Unit tests: provider, golden, register version
-- [ ] 3.2 Live: Wilma's project page on Mijn Zuidwaard shows the list, nl and en
+- [x] 3.2 Live: Wilma's project page on Mijn Zuidwaard shows the list, nl and en
