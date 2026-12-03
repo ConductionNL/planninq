@@ -16,3 +16,16 @@ projects.
 - THEN it greets her by her first name
 - AND lists tomorrow's, today's and yesterday's visit with their dates and status ("Gepland", "Gedaan")
 - AND shows "Warmtepomp Dijkweg 14" as "Loopt", with a link to "Mijn project"
+
+### Requirement: The client's project page reads as steps (REQ-PC-012)
+
+The client's project page MUST show the project as a card with its status in
+words, its phases under "Zo gaat het verder" as dated rows in their order with
+their status in words ("Klaar", "Nu bezig", "Nog te doen"), and its visits
+under "Je afspraken" as dated rows.
+
+#### Scenario: Wilma opens Mijn project
+
+- GIVEN Wilma's heat pump project with six phases, four done and the commissioning today
+- WHEN she opens "Mijn project"
+- THEN she reads the phases from "Adviesgesprek bij de klant thuis" (Klaar) to "Oplevering, slotfactuur en subsidie" (Nog te doen), "Inbedrijfstelling en uitleg" as "Nu bezig"
