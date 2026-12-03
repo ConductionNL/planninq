@@ -1727,7 +1727,8 @@
         "Finished": "Finished",
         "On hold": "On hold",
         "Taken care of": "Taken care of",
-        "Busy": "Busy"
+        "Busy": "Busy",
+        "Messages": "Messages"
     },
     "plurals": {},
     "pluralForm": "nplurals=2; plural=(n != 1);"

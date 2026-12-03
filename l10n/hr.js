@@ -1749,7 +1749,8 @@ OC.L10N.register(
         "Finished": "Gotovo",
         "On hold": "Čeka",
         "Taken care of": "Obavljeno",
-        "Busy": "Zauzeto"
+        "Busy": "Zauzeto",
+        "Messages": "Poruke"
     },
     "nplurals=2; plural=(n != 1);"
 )

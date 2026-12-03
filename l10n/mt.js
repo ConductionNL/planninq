@@ -1749,7 +1749,8 @@ OC.L10N.register(
         "Finished": "Lest",
         "On hold": "Jistenna",
         "Taken care of": "Sar",
-        "Busy": "Okkupat"
+        "Busy": "Okkupat",
+        "Messages": "Messaġġi"
     },
     "nplurals=2; plural=(n != 1);"
 )

@@ -1748,7 +1748,8 @@
         "Finished": "Ferdig",
         "On hold": "Venter",
         "Taken care of": "Ordnet",
-        "Busy": "Opptatt"
+        "Busy": "Opptatt",
+        "Messages": "Meldinger"
     },
     "plurals": {}
 }

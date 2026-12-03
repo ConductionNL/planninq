@@ -1749,7 +1749,8 @@ OC.L10N.register(
         "Finished": "Valmis",
         "On hold": "Odottaa",
         "Taken care of": "Hoidettu",
-        "Busy": "Varattu"
+        "Busy": "Varattu",
+        "Messages": "Viestit"
     },
     "nplurals=2; plural=(n != 1);"
 )

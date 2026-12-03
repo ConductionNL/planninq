@@ -1749,7 +1749,8 @@ OC.L10N.register(
         "Finished": "Gatavs",
         "On hold": "Gaida",
         "Taken care of": "Paveikts",
-        "Busy": "Aizņemts"
+        "Busy": "Aizņemts",
+        "Messages": "Ziņojumi"
     },
     "nplurals=2; plural=(n != 1);"
 )

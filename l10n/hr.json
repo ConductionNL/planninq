@@ -1748,7 +1748,8 @@
         "Finished": "Gotovo",
         "On hold": "Čeka",
         "Taken care of": "Obavljeno",
-        "Busy": "Zauzeto"
+        "Busy": "Zauzeto",
+        "Messages": "Poruke"
     },
     "plurals": null
 }

@@ -1748,7 +1748,8 @@
         "Finished": "Críochnaithe",
         "On hold": "Ar fionraí",
         "Taken care of": "Déanta",
-        "Busy": "Gnóthach"
+        "Busy": "Gnóthach",
+        "Messages": "Teachtaireachtaí"
     },
     "plurals": null
 }

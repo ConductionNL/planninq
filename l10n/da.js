@@ -1749,7 +1749,8 @@ OC.L10N.register(
         "Finished": "Færdig",
         "On hold": "Venter",
         "Taken care of": "Klaret",
-        "Busy": "Optaget"
+        "Busy": "Optaget",
+        "Messages": "Beskeder"
     },
     "nplurals=2; plural=(n != 1);"
 )

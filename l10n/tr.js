@@ -1749,7 +1749,8 @@ OC.L10N.register(
         "Finished": "Bitti",
         "On hold": "Beklemede",
         "Taken care of": "Halledildi",
-        "Busy": "Meşgul"
+        "Busy": "Meşgul",
+        "Messages": "Mesajlar"
     },
     "nplurals=2; plural=(n != 1);"
 )

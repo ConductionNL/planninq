@@ -1749,7 +1749,8 @@ OC.L10N.register(
         "Finished": "Terminado",
         "On hold": "En espera",
         "Taken care of": "Hecho",
-        "Busy": "Ocupado"
+        "Busy": "Ocupado",
+        "Messages": "Mensajes"
     },
     "nplurals=2; plural=(n != 1);"
 )

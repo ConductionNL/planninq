@@ -1748,7 +1748,8 @@
         "Finished": "Gotowe",
         "On hold": "Wstrzymane",
         "Taken care of": "Załatwione",
-        "Busy": "Zajęte"
+        "Busy": "Zajęte",
+        "Messages": "Wiadomości"
     },
     "plurals": {}
 }

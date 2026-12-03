@@ -1749,7 +1749,8 @@ OC.L10N.register(
         "Finished": "Búið",
         "On hold": "Í bið",
         "Taken care of": "Afgreitt",
-        "Busy": "Upptekið"
+        "Busy": "Upptekið",
+        "Messages": "Skilaboð"
     },
     "nplurals=2; plural=(n != 1);"
 )

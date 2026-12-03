@@ -1748,7 +1748,8 @@
         "Finished": "Lest",
         "On hold": "Jistenna",
         "Taken care of": "Sar",
-        "Busy": "Okkupat"
+        "Busy": "Okkupat",
+        "Messages": "Messaġġi"
     },
     "plurals": {}
 }

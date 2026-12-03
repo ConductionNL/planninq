@@ -1749,7 +1749,8 @@ OC.L10N.register(
         "Finished": "Kész",
         "On hold": "Várakozik",
         "Taken care of": "Elintézve",
-        "Busy": "Foglalt"
+        "Busy": "Foglalt",
+        "Messages": "Üzenetek"
     },
     "nplurals=2; plural=(n != 1);"
 )
