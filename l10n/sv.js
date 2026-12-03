@@ -1767,7 +1767,12 @@ OC.L10N.register(
         "Who is coming": "Vem som kommer",
         "{assignedTo} is coming, with {sharedWith}": "{assignedTo} kommer, med {sharedWith}",
         "Note for the client": "Anteckning till kunden",
-        "What the client reads about this visit in their portal.": "Det kunden läser om besöket i sin portal."
+        "What the client reads about this visit in their portal.": "Det kunden läser om besöket i sin portal.",
+        "What you can prepare": "Vad du kan förbereda",
+        "Preparation for the client": "Förberedelse för kunden",
+        "What the client can get ready before this visit, one point per entry.": "Vad kunden kan göra i ordning före det här besöket, en punkt per rad.",
+        "Client reference": "Kundens referens",
+        "The number the client knows this work by, as on the quote or the confirmation (for example a job number). With the postcode of the client's address it lets the client follow the project in the portal without signing in.": "Numret som kunden känner det här arbetet under, som på offerten eller bekräftelsen (till exempel ett uppdragsnummer). Tillsammans med postnumret för kundens adress kan kunden följa projektet i portalen utan att logga in."
     },
     "nplurals=2; plural=(n != 1);"
 )

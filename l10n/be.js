@@ -1767,7 +1767,12 @@ OC.L10N.register(
         "Who is coming": "Хто прыйдзе",
         "{assignedTo} is coming, with {sharedWith}": "{assignedTo} прыйдзе, разам з: {sharedWith}",
         "Note for the client": "Нататка для кліента",
-        "What the client reads about this visit in their portal.": "Што кліент чытае пра гэты візіт на сваім партале."
+        "What the client reads about this visit in their portal.": "Што кліент чытае пра гэты візіт на сваім партале.",
+        "What you can prepare": "Што ты можаш падрыхтаваць",
+        "Preparation for the client": "Падрыхтоўка для кліента",
+        "What the client can get ready before this visit, one point per entry.": "Што кліент можа падрыхтаваць перад гэтым візітам, па адным пункце ў радку.",
+        "Client reference": "Нумар кліента",
+        "The number the client knows this work by, as on the quote or the confirmation (for example a job number). With the postcode of the client's address it lets the client follow the project in the portal without signing in.": "Нумар, пад якім кліент ведае гэтую працу, як у прапанове ці пацвярджэнні (напрыклад, нумар заказу). Разам з паштовым індэксам адраса кліента ён дазваляе кліенту сачыць за праектам на партале без уваходу."
     },
     "nplurals=2; plural=(n != 1);"
 )

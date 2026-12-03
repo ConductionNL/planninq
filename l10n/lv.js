@@ -1767,7 +1767,12 @@ OC.L10N.register(
         "Who is coming": "Kurš ieradīsies",
         "{assignedTo} is coming, with {sharedWith}": "{assignedTo} ieradīsies kopā ar: {sharedWith}",
         "Note for the client": "Piezīme klientam",
-        "What the client reads about this visit in their portal.": "Ko klients savā portālā lasa par šo apmeklējumu."
+        "What the client reads about this visit in their portal.": "Ko klients savā portālā lasa par šo apmeklējumu.",
+        "What you can prepare": "Ko tu vari sagatavot",
+        "Preparation for the client": "Sagatavošanās klientam",
+        "What the client can get ready before this visit, one point per entry.": "Ko klients var sagatavot pirms šīs vizītes, viens punkts katrā rindā.",
+        "Client reference": "Klienta atsauce",
+        "The number the client knows this work by, as on the quote or the confirmation (for example a job number). With the postcode of the client's address it lets the client follow the project in the portal without signing in.": "Numurs, ar kuru klients zina šo darbu, kā piedāvājumā vai apstiprinājumā (piemēram, darba numurs). Kopā ar klienta adreses pasta indeksu tas ļauj klientam sekot projektam portālā bez pieteikšanās."
     },
     "nplurals=2; plural=(n != 1);"
 )

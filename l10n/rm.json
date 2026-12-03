@@ -1766,7 +1766,12 @@
         "Who is coming": "Tgi che vegn",
         "{assignedTo} is coming, with {sharedWith}": "{assignedTo} vegn, cun {sharedWith}",
         "Note for the client": "Notizia per il client",
-        "What the client reads about this visit in their portal.": "Quai che il client legia en ses portal davart questa visita."
+        "What the client reads about this visit in their portal.": "Quai che il client legia en ses portal davart questa visita.",
+        "What you can prepare": "Tge che ti pos preparar",
+        "Preparation for the client": "Preparaziun per il client",
+        "What the client can get ready before this visit, one point per entry.": "Tge ch'il client po preparar avant questa visita, in punct per endataziun.",
+        "Client reference": "Referenza dal client",
+        "The number the client knows this work by, as on the quote or the confirmation (for example a job number). With the postcode of the client's address it lets the client follow the project in the portal without signing in.": "Il numer sut il qual il client enconuscha questa lavur, sco sin l'offerta u la confermaziun (per exempel in numer da lavur). Cun il numer postal da l'adressa dal client po il client suandar il project en il portal senza s'annunziar."
     },
     "plurals": null
 }

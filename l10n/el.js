@@ -1767,7 +1767,12 @@ OC.L10N.register(
         "Who is coming": "Ποιος έρχεται",
         "{assignedTo} is coming, with {sharedWith}": "Έρχεται ο/η {assignedTo}, μαζί με: {sharedWith}",
         "Note for the client": "Σημείωση για τον πελάτη",
-        "What the client reads about this visit in their portal.": "Τι διαβάζει ο πελάτης για αυτή την επίσκεψη στην πύλη του."
+        "What the client reads about this visit in their portal.": "Τι διαβάζει ο πελάτης για αυτή την επίσκεψη στην πύλη του.",
+        "What you can prepare": "Τι μπορείς να προετοιμάσεις",
+        "Preparation for the client": "Προετοιμασία για τον πελάτη",
+        "What the client can get ready before this visit, one point per entry.": "Τι μπορεί να ετοιμάσει ο πελάτης πριν από αυτή την επίσκεψη, ένα σημείο ανά γραμμή.",
+        "Client reference": "Αναφορά πελάτη",
+        "The number the client knows this work by, as on the quote or the confirmation (for example a job number). With the postcode of the client's address it lets the client follow the project in the portal without signing in.": "Ο αριθμός με τον οποίο ο πελάτης γνωρίζει αυτή την εργασία, όπως στην προσφορά ή την επιβεβαίωση (για παράδειγμα αριθμός εργασίας). Μαζί με τον ταχυδρομικό κώδικα της διεύθυνσης του πελάτη, επιτρέπει στον πελάτη να παρακολουθεί το έργο στην πύλη χωρίς σύνδεση."
     },
     "nplurals=2; plural=(n != 1);"
 )

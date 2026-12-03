@@ -1767,7 +1767,12 @@ OC.L10N.register(
         "Who is coming": "Wien kënnt",
         "{assignedTo} is coming, with {sharedWith}": "{assignedTo} kënnt, mat {sharedWith}",
         "Note for the client": "Notiz fir de Client",
-        "What the client reads about this visit in their portal.": "Wat de Client a sengem Portal iwwer dëse Besuch liest."
+        "What the client reads about this visit in their portal.": "Wat de Client a sengem Portal iwwer dëse Besuch liest.",
+        "What you can prepare": "Wat s du virbereede kanns",
+        "Preparation for the client": "Virbereedung fir de Client",
+        "What the client can get ready before this visit, one point per entry.": "Wat de Client virun dëser Visite virbereede kann, ee Punkt pro Zeil.",
+        "Client reference": "Referenz vum Client",
+        "The number the client knows this work by, as on the quote or the confirmation (for example a job number). With the postcode of the client's address it lets the client follow the project in the portal without signing in.": "D'Nummer, ënner där de Client dës Aarbecht kennt, wéi op der Offer oder der Bestätegung (zum Beispill eng Optragsnummer). Mat der Postleitzuel vun der Adress vum Client kann de Client de Projet am Portal verfollegen, ouni sech unzemellen."
     },
     "nplurals=2; plural=(n != 1);"
 )
