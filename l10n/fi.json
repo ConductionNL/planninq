@@ -1771,7 +1771,16 @@
         "Preparation for the client": "Valmistelu asiakkaalle",
         "What the client can get ready before this visit, one point per entry.": "Mitä asiakas voi valmistella ennen tätä käyntiä, yksi kohta riviä kohden.",
         "Client reference": "Asiakkaan viite",
-        "The number the client knows this work by, as on the quote or the confirmation (for example a job number). With the postcode of the client's address it lets the client follow the project in the portal without signing in.": "Numero, jolla asiakas tuntee tämän työn, kuten tarjouksessa tai vahvistuksessa (esimerkiksi työnumero). Asiakkaan osoitteen postinumeron kanssa asiakas voi seurata projektia portaalissa kirjautumatta sisään."
+        "The number the client knows this work by, as on the quote or the confirmation (for example a job number). With the postcode of the client's address it lets the client follow the project in the portal without signing in.": "Numero, jolla asiakas tuntee tämän työn, kuten tarjouksessa tai vahvistuksessa (esimerkiksi työnumero). Asiakkaan osoitteen postinumeron kanssa asiakas voi seurata projektia portaalissa kirjautumatta sisään.",
+        "Documents": "Asiakirjat",
+        "There are no documents on your project yet.": "Projektissasi ei ole vielä asiakirjoja.",
+        "Signed": "Allekirjoitettu",
+        "Final": "Lopullinen",
+        "To read": "Luettavaksi",
+        "version %s": "versio %s",
+        "%s pages": "%s s.",
+        "Documents for the client": "Asiakirjat asiakkaalle",
+        "The papers the client finds on their project page in the portal. Each entry names a file attached to this project; a file not named here stays with the team.": "Asiakirjat, jotka asiakas löytää portaalin projektisivultaan. Jokainen merkintä nimeää tähän projektiin liitetyn tiedoston; tiedosto, jota ei nimetä tässä, jää tiimille."
     },
     "plurals": null
 }

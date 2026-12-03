@@ -412,6 +412,14 @@ class PortalContributionProvider {
 						],
 						'hideWhenEmpty' => true,
 					],
+					// The papers of the project: quote, mandate, drawings,
+					// manuals (board zuidwaard/PtProject "Documenten").
+					[
+						'type' => 'documents',
+						'collection' => 'clientProjects',
+						'label' => 'Documents',
+						'emptyLabel' => 'There are no documents on your project yet.',
+					],
 				],
 			],
 			[
@@ -456,6 +464,12 @@ class PortalContributionProvider {
 							'rejected' => 'Rejected',
 						],
 					],
+				],
+				// The papers the project's clientDocuments list names
+				// (clientProjectDocuments()).
+				'documents' => [
+					'provider' => 'clientProjectDocuments',
+					'label' => 'Documents',
 				],
 			],
 			[
@@ -725,6 +739,26 @@ class PortalContributionProvider {
 			return null;
 		}
 	}//end translator()
+
+	/**
+	 * The documents a client may open on their project (portaliq's documents
+	 * provider for collection `clientProjects`). Portaliq has proven
+	 * the project is the subject's before it asks.
+	 *
+	 * @param string $projectId The project's uuid.
+	 *
+	 * @return array<int, array<string, mixed>> The entries, none without a container.
+	 *
+	 * @spec openspec/changes/client-sees-project-documents/tasks.md#task-1
+	 */
+	public function clientProjectDocuments(string $projectId): array {
+		$l10n = $this->translator();
+		if ($this->container === null || $l10n === null) {
+			return [];
+		}
+
+		return (new ClientProjectDocuments(container: $this->container, l10n: $l10n))->forProject(projectId: $projectId);
+	}//end clientProjectDocuments()
 
 	/**
 	 * What a client sees of their project without signing in: the number they

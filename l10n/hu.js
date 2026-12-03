@@ -1772,7 +1772,16 @@ OC.L10N.register(
         "Preparation for the client": "Előkészület az ügyfélnek",
         "What the client can get ready before this visit, one point per entry.": "Amit az ügyfél e látogatás előtt előkészíthet, soronként egy pont.",
         "Client reference": "Ügyfél hivatkozási száma",
-        "The number the client knows this work by, as on the quote or the confirmation (for example a job number). With the postcode of the client's address it lets the client follow the project in the portal without signing in.": "Az a szám, amelyen az ügyfél ezt a munkát ismeri, például az árajánlaton vagy a visszaigazoláson (például munkaszám). Az ügyfél címének irányítószámával együtt az ügyfél bejelentkezés nélkül követheti a projektet a portálon."
+        "The number the client knows this work by, as on the quote or the confirmation (for example a job number). With the postcode of the client's address it lets the client follow the project in the portal without signing in.": "Az a szám, amelyen az ügyfél ezt a munkát ismeri, például az árajánlaton vagy a visszaigazoláson (például munkaszám). Az ügyfél címének irányítószámával együtt az ügyfél bejelentkezés nélkül követheti a projektet a portálon.",
+        "Documents": "Dokumentumok",
+        "There are no documents on your project yet.": "A projektedhez még nincsenek dokumentumok.",
+        "Signed": "Aláírva",
+        "Final": "Végleges",
+        "To read": "Elolvasandó",
+        "version %s": "%s. verzió",
+        "%s pages": "%s old.",
+        "Documents for the client": "Dokumentumok az ügyfélnek",
+        "The papers the client finds on their project page in the portal. Each entry names a file attached to this project; a file not named here stays with the team.": "Az iratok, amelyeket az ügyfél a portálon a projektje oldalán talál. Minden tétel egy ehhez a projekthez csatolt fájlt nevez meg; az itt meg nem nevezett fájl a csapatnál marad."
     },
     "nplurals=2; plural=(n != 1);"
 )

@@ -1772,7 +1772,16 @@ OC.L10N.register(
         "Preparation for the client": "Προετοιμασία για τον πελάτη",
         "What the client can get ready before this visit, one point per entry.": "Τι μπορεί να ετοιμάσει ο πελάτης πριν από αυτή την επίσκεψη, ένα σημείο ανά γραμμή.",
         "Client reference": "Αναφορά πελάτη",
-        "The number the client knows this work by, as on the quote or the confirmation (for example a job number). With the postcode of the client's address it lets the client follow the project in the portal without signing in.": "Ο αριθμός με τον οποίο ο πελάτης γνωρίζει αυτή την εργασία, όπως στην προσφορά ή την επιβεβαίωση (για παράδειγμα αριθμός εργασίας). Μαζί με τον ταχυδρομικό κώδικα της διεύθυνσης του πελάτη, επιτρέπει στον πελάτη να παρακολουθεί το έργο στην πύλη χωρίς σύνδεση."
+        "The number the client knows this work by, as on the quote or the confirmation (for example a job number). With the postcode of the client's address it lets the client follow the project in the portal without signing in.": "Ο αριθμός με τον οποίο ο πελάτης γνωρίζει αυτή την εργασία, όπως στην προσφορά ή την επιβεβαίωση (για παράδειγμα αριθμός εργασίας). Μαζί με τον ταχυδρομικό κώδικα της διεύθυνσης του πελάτη, επιτρέπει στον πελάτη να παρακολουθεί το έργο στην πύλη χωρίς σύνδεση.",
+        "Documents": "Έγγραφα",
+        "There are no documents on your project yet.": "Δεν υπάρχουν ακόμη έγγραφα στο έργο σου.",
+        "Signed": "Υπογεγραμμένο",
+        "Final": "Οριστικό",
+        "To read": "Για ανάγνωση",
+        "version %s": "έκδοση %s",
+        "%s pages": "%s σελ.",
+        "Documents for the client": "Έγγραφα για τον πελάτη",
+        "The papers the client finds on their project page in the portal. Each entry names a file attached to this project; a file not named here stays with the team.": "Τα έγγραφα που βρίσκει ο πελάτης στη σελίδα του έργου του στην πύλη. Κάθε καταχώριση ονομάζει ένα αρχείο συνημμένο σε αυτό το έργο· ένα αρχείο που δεν αναφέρεται εδώ μένει στην ομάδα."
     },
     "nplurals=2; plural=(n != 1);"
 )

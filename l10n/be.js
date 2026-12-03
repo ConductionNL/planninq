@@ -1772,7 +1772,16 @@ OC.L10N.register(
         "Preparation for the client": "Падрыхтоўка для кліента",
         "What the client can get ready before this visit, one point per entry.": "Што кліент можа падрыхтаваць перад гэтым візітам, па адным пункце ў радку.",
         "Client reference": "Нумар кліента",
-        "The number the client knows this work by, as on the quote or the confirmation (for example a job number). With the postcode of the client's address it lets the client follow the project in the portal without signing in.": "Нумар, пад якім кліент ведае гэтую працу, як у прапанове ці пацвярджэнні (напрыклад, нумар заказу). Разам з паштовым індэксам адраса кліента ён дазваляе кліенту сачыць за праектам на партале без уваходу."
+        "The number the client knows this work by, as on the quote or the confirmation (for example a job number). With the postcode of the client's address it lets the client follow the project in the portal without signing in.": "Нумар, пад якім кліент ведае гэтую працу, як у прапанове ці пацвярджэнні (напрыклад, нумар заказу). Разам з паштовым індэксам адраса кліента ён дазваляе кліенту сачыць за праектам на партале без уваходу.",
+        "Documents": "Дакументы",
+        "There are no documents on your project yet.": "У вашым праекце пакуль няма дакументаў.",
+        "Signed": "Падпісаны",
+        "Final": "Канчатковы",
+        "To read": "Прачытаць",
+        "version %s": "версія %s",
+        "%s pages": "%s с.",
+        "Documents for the client": "Дакументы для кліента",
+        "The papers the client finds on their project page in the portal. Each entry names a file attached to this project; a file not named here stays with the team.": "Дакументы, якія кліент бачыць на старонцы свайго праекта на партале. Кожны запіс называе файл, прымацаваны да гэтага праекта; файл, не названы тут, застаецца ў каманды."
     },
     "nplurals=2; plural=(n != 1);"
 )

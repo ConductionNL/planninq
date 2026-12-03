@@ -1772,7 +1772,16 @@ OC.L10N.register(
         "Preparation for the client": "Припрема за клијента",
         "What the client can get ready before this visit, one point per entry.": "Шта клијент може да припреми пре ове посете, једна ставка по реду.",
         "Client reference": "Референца клијента",
-        "The number the client knows this work by, as on the quote or the confirmation (for example a job number). With the postcode of the client's address it lets the client follow the project in the portal without signing in.": "Број под којим клијент зна овај посао, као на понуди или потврди (на пример број налога). Заједно са поштанским бројем адресе клијента омогућава клијенту да прати пројекат на порталу без пријаве."
+        "The number the client knows this work by, as on the quote or the confirmation (for example a job number). With the postcode of the client's address it lets the client follow the project in the portal without signing in.": "Број под којим клијент зна овај посао, као на понуди или потврди (на пример број налога). Заједно са поштанским бројем адресе клијента омогућава клијенту да прати пројекат на порталу без пријаве.",
+        "Documents": "Документи",
+        "There are no documents on your project yet.": "Уз твој пројекат још нема докумената.",
+        "Signed": "Потписано",
+        "Final": "Коначно",
+        "To read": "За читање",
+        "version %s": "верзија %s",
+        "%s pages": "%s стр.",
+        "Documents for the client": "Документи за клијента",
+        "The papers the client finds on their project page in the portal. Each entry names a file attached to this project; a file not named here stays with the team.": "Документи које клијент проналази на страници свог пројекта на порталу. Сваки унос наводи датотеку приложену овом пројекту; датотека која овде није наведена остаје тиму."
     },
     "nplurals=2; plural=(n != 1);"
 )

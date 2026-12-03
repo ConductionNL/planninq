@@ -1772,7 +1772,16 @@ OC.L10N.register(
         "Preparation for the client": "Ullmhúchán don chliant",
         "What the client can get ready before this visit, one point per entry.": "An méid is féidir leis an gcliant a ullmhú roimh an gcuairt seo, pointe amháin in aghaidh an líne.",
         "Client reference": "Tagairt an chliaint",
-        "The number the client knows this work by, as on the quote or the confirmation (for example a job number). With the postcode of the client's address it lets the client follow the project in the portal without signing in.": "An uimhir lena n-aithníonn an cliant an obair seo, mar atá ar an meastachán nó ar an deimhniú (mar shampla uimhir jab). In éineacht le cód poist sheoladh an chliaint, ligeann sí don chliant an tionscadal a leanúint sa tairseach gan logáil isteach."
+        "The number the client knows this work by, as on the quote or the confirmation (for example a job number). With the postcode of the client's address it lets the client follow the project in the portal without signing in.": "An uimhir lena n-aithníonn an cliant an obair seo, mar atá ar an meastachán nó ar an deimhniú (mar shampla uimhir jab). In éineacht le cód poist sheoladh an chliaint, ligeann sí don chliant an tionscadal a leanúint sa tairseach gan logáil isteach.",
+        "Documents": "Doiciméid",
+        "There are no documents on your project yet.": "Níl aon doiciméid ar do thionscadal fós.",
+        "Signed": "Sínithe",
+        "Final": "Críochnaitheach",
+        "To read": "Le léamh",
+        "version %s": "leagan %s",
+        "%s pages": "%s lch.",
+        "Documents for the client": "Doiciméid don chliant",
+        "The papers the client finds on their project page in the portal. Each entry names a file attached to this project; a file not named here stays with the team.": "Na páipéir a aimsíonn an cliant ar leathanach a thionscadail sa tairseach. Ainmníonn gach iontráil comhad atá ceangailte leis an tionscadal seo; fanann comhad nach n-ainmnítear anseo leis an bhfoireann."
     },
     "nplurals=2; plural=(n != 1);"
 )

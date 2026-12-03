@@ -1772,7 +1772,16 @@ OC.L10N.register(
         "Preparation for the client": "Preparación para el cliente",
         "What the client can get ready before this visit, one point per entry.": "Lo que el cliente puede preparar antes de esta visita, un punto por entrada.",
         "Client reference": "Referencia del cliente",
-        "The number the client knows this work by, as on the quote or the confirmation (for example a job number). With the postcode of the client's address it lets the client follow the project in the portal without signing in.": "El número con el que el cliente conoce este trabajo, como en el presupuesto o la confirmación (por ejemplo, un número de trabajo). Con el código postal de la dirección del cliente, permite al cliente seguir el proyecto en el portal sin iniciar sesión."
+        "The number the client knows this work by, as on the quote or the confirmation (for example a job number). With the postcode of the client's address it lets the client follow the project in the portal without signing in.": "El número con el que el cliente conoce este trabajo, como en el presupuesto o la confirmación (por ejemplo, un número de trabajo). Con el código postal de la dirección del cliente, permite al cliente seguir el proyecto en el portal sin iniciar sesión.",
+        "Documents": "Documentos",
+        "There are no documents on your project yet.": "Todavía no hay documentos en tu proyecto.",
+        "Signed": "Firmado",
+        "Final": "Definitivo",
+        "To read": "Para leer",
+        "version %s": "versión %s",
+        "%s pages": "%s págs.",
+        "Documents for the client": "Documentos para el cliente",
+        "The papers the client finds on their project page in the portal. Each entry names a file attached to this project; a file not named here stays with the team.": "Los documentos que el cliente encuentra en la página de su proyecto en el portal. Cada entrada nombra un archivo adjunto a este proyecto; un archivo que no se nombra aquí se queda con el equipo."
     },
     "nplurals=2; plural=(n != 1);"
 )

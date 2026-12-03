@@ -1772,7 +1772,16 @@ OC.L10N.register(
         "Preparation for the client": "Virbereedung fir de Client",
         "What the client can get ready before this visit, one point per entry.": "Wat de Client virun dëser Visite virbereede kann, ee Punkt pro Zeil.",
         "Client reference": "Referenz vum Client",
-        "The number the client knows this work by, as on the quote or the confirmation (for example a job number). With the postcode of the client's address it lets the client follow the project in the portal without signing in.": "D'Nummer, ënner där de Client dës Aarbecht kennt, wéi op der Offer oder der Bestätegung (zum Beispill eng Optragsnummer). Mat der Postleitzuel vun der Adress vum Client kann de Client de Projet am Portal verfollegen, ouni sech unzemellen."
+        "The number the client knows this work by, as on the quote or the confirmation (for example a job number). With the postcode of the client's address it lets the client follow the project in the portal without signing in.": "D'Nummer, ënner där de Client dës Aarbecht kennt, wéi op der Offer oder der Bestätegung (zum Beispill eng Optragsnummer). Mat der Postleitzuel vun der Adress vum Client kann de Client de Projet am Portal verfollegen, ouni sech unzemellen.",
+        "Documents": "Dokumenter",
+        "There are no documents on your project yet.": "Bei dengem Projet ginn et nach keng Dokumenter.",
+        "Signed": "Ënnerschriwwen",
+        "Final": "Definitiv",
+        "To read": "Ze liesen",
+        "version %s": "Versioun %s",
+        "%s pages": "%s S.",
+        "Documents for the client": "Dokumenter fir de Client",
+        "The papers the client finds on their project page in the portal. Each entry names a file attached to this project; a file not named here stays with the team.": "D'Dokumenter, déi de Client am Portal op senger Projetssäit fënnt. All Entrée nennt e Fichier, deen un dëse Projet ugehaang ass; e Fichier, deen hei net genannt gëtt, bleift beim Team."
     },
     "nplurals=2; plural=(n != 1);"
 )

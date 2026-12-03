@@ -1772,7 +1772,16 @@ OC.L10N.register(
         "Preparation for the client": "Przygotowanie dla klienta",
         "What the client can get ready before this visit, one point per entry.": "Co klient może przygotować przed tą wizytą, jeden punkt na wiersz.",
         "Client reference": "Numer referencyjny klienta",
-        "The number the client knows this work by, as on the quote or the confirmation (for example a job number). With the postcode of the client's address it lets the client follow the project in the portal without signing in.": "Numer, pod którym klient zna tę pracę, jak na ofercie lub potwierdzeniu (na przykład numer zlecenia). Razem z kodem pocztowym adresu klienta pozwala klientowi śledzić projekt w portalu bez logowania."
+        "The number the client knows this work by, as on the quote or the confirmation (for example a job number). With the postcode of the client's address it lets the client follow the project in the portal without signing in.": "Numer, pod którym klient zna tę pracę, jak na ofercie lub potwierdzeniu (na przykład numer zlecenia). Razem z kodem pocztowym adresu klienta pozwala klientowi śledzić projekt w portalu bez logowania.",
+        "Documents": "Dokumenty",
+        "There are no documents on your project yet.": "W twoim projekcie nie ma jeszcze dokumentów.",
+        "Signed": "Podpisany",
+        "Final": "Ostateczny",
+        "To read": "Do przeczytania",
+        "version %s": "wersja %s",
+        "%s pages": "%s s.",
+        "Documents for the client": "Dokumenty dla klienta",
+        "The papers the client finds on their project page in the portal. Each entry names a file attached to this project; a file not named here stays with the team.": "Dokumenty, które klient znajduje na stronie swojego projektu w portalu. Każdy wpis wskazuje plik dołączony do tego projektu; plik, którego tu nie wskazano, zostaje w zespole."
     },
     "nplurals=2; plural=(n != 1);"
 )

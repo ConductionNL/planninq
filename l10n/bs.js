@@ -1772,7 +1772,16 @@ OC.L10N.register(
         "Preparation for the client": "Priprema za klijenta",
         "What the client can get ready before this visit, one point per entry.": "Šta klijent može pripremiti prije ove posjete, jedna stavka po redu.",
         "Client reference": "Referenca klijenta",
-        "The number the client knows this work by, as on the quote or the confirmation (for example a job number). With the postcode of the client's address it lets the client follow the project in the portal without signing in.": "Broj pod kojim klijent zna ovaj posao, kao na ponudi ili potvrdi (na primjer broj naloga). Zajedno s poštanskim brojem adrese klijenta omogućava klijentu da prati projekat na portalu bez prijave."
+        "The number the client knows this work by, as on the quote or the confirmation (for example a job number). With the postcode of the client's address it lets the client follow the project in the portal without signing in.": "Broj pod kojim klijent zna ovaj posao, kao na ponudi ili potvrdi (na primjer broj naloga). Zajedno s poštanskim brojem adrese klijenta omogućava klijentu da prati projekat na portalu bez prijave.",
+        "Documents": "Dokumenti",
+        "There are no documents on your project yet.": "Uz tvoj projekat još nema dokumenata.",
+        "Signed": "Potpisano",
+        "Final": "Konačno",
+        "To read": "Za čitanje",
+        "version %s": "verzija %s",
+        "%s pages": "%s str.",
+        "Documents for the client": "Dokumenti za klijenta",
+        "The papers the client finds on their project page in the portal. Each entry names a file attached to this project; a file not named here stays with the team.": "Dokumenti koje klijent pronalazi na stranici svog projekta na portalu. Svaki unos navodi datoteku priloženu ovom projektu; datoteka koja ovdje nije navedena ostaje timu."
     },
     "nplurals=2; plural=(n != 1);"
 )

@@ -1772,7 +1772,16 @@ OC.L10N.register(
         "Preparation for the client": "Sagatavošanās klientam",
         "What the client can get ready before this visit, one point per entry.": "Ko klients var sagatavot pirms šīs vizītes, viens punkts katrā rindā.",
         "Client reference": "Klienta atsauce",
-        "The number the client knows this work by, as on the quote or the confirmation (for example a job number). With the postcode of the client's address it lets the client follow the project in the portal without signing in.": "Numurs, ar kuru klients zina šo darbu, kā piedāvājumā vai apstiprinājumā (piemēram, darba numurs). Kopā ar klienta adreses pasta indeksu tas ļauj klientam sekot projektam portālā bez pieteikšanās."
+        "The number the client knows this work by, as on the quote or the confirmation (for example a job number). With the postcode of the client's address it lets the client follow the project in the portal without signing in.": "Numurs, ar kuru klients zina šo darbu, kā piedāvājumā vai apstiprinājumā (piemēram, darba numurs). Kopā ar klienta adreses pasta indeksu tas ļauj klientam sekot projektam portālā bez pieteikšanās.",
+        "Documents": "Dokumenti",
+        "There are no documents on your project yet.": "Tavam projektam vēl nav dokumentu.",
+        "Signed": "Parakstīts",
+        "Final": "Galīgs",
+        "To read": "Izlasīt",
+        "version %s": "versija %s",
+        "%s pages": "%s lpp.",
+        "Documents for the client": "Dokumenti klientam",
+        "The papers the client finds on their project page in the portal. Each entry names a file attached to this project; a file not named here stays with the team.": "Dokumenti, ko klients atrod sava projekta lapā portālā. Katrs ieraksts nosauc šim projektam pievienotu failu; fails, kas šeit nav nosaukts, paliek komandai."
     },
     "nplurals=2; plural=(n != 1);"
 )

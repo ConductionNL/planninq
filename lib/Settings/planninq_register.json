@@ -3,7 +3,7 @@
   "info": {
     "title": "Planninq Register",
     "description": "Register containing all schemas for the Planninq application.",
-    "version": "0.46.0"
+    "version": "0.47.0"
   },
   "x-openregister": {
     "type": "application",
@@ -692,7 +692,7 @@
       "project": {
         "slug": "project",
         "icon": "FolderOutline",
-        "version": "0.19.0",
+        "version": "0.20.0",
         "title": "Project",
         "description": "A container grouping related tasks and kanban columns, optionally delivered for a client against a budget. Maps to schema:CreativeWork.",
         "x-schema-org": "schema:CreativeWork",
@@ -1046,6 +1046,25 @@
             "description": "The number the client knows this work by, as on the quote or the confirmation (for example a job number). With the postcode of the client's address it lets the client follow the project in the portal without signing in.",
             "nullable": true,
             "maxLength": 40
+          },
+          "clientDocuments": {
+            "title": "Documents for the client",
+            "type": "array",
+            "description": "The papers the client finds on their project page in the portal. Each entry names a file attached to this project; a file not named here stays with the team.",
+            "default": [],
+            "maxItems": 50,
+            "items": {
+              "type": "object",
+              "required": ["file", "title"],
+              "properties": {
+                "file": { "type": "string", "minLength": 1, "maxLength": 255 },
+                "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+                "date": { "type": "string", "format": "date" },
+                "status": { "type": "string", "enum": ["signed", "final", "read"] },
+                "pages": { "type": "integer", "minimum": 1 },
+                "version": { "type": "integer", "minimum": 1 }
+              }
+            }
           },
           "billable": {
             "title": "Billable",

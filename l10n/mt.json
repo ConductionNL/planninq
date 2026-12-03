@@ -1771,7 +1771,16 @@
         "Preparation for the client": "Preparazzjoni għall-klijent",
         "What the client can get ready before this visit, one point per entry.": "X'jista' jipprepara l-klijent qabel din iż-żjara, punt wieħed għal kull linja.",
         "Client reference": "Referenza tal-klijent",
-        "The number the client knows this work by, as on the quote or the confirmation (for example a job number). With the postcode of the client's address it lets the client follow the project in the portal without signing in.": "In-numru li bih il-klijent jaf dan ix-xogħol, bħal fuq il-kwotazzjoni jew il-konferma (pereżempju numru tax-xogħol). Flimkien mal-kodiċi postali tal-indirizz tal-klijent, jippermetti lill-klijent isegwi l-proġett fil-portal mingħajr ma jidħol."
+        "The number the client knows this work by, as on the quote or the confirmation (for example a job number). With the postcode of the client's address it lets the client follow the project in the portal without signing in.": "In-numru li bih il-klijent jaf dan ix-xogħol, bħal fuq il-kwotazzjoni jew il-konferma (pereżempju numru tax-xogħol). Flimkien mal-kodiċi postali tal-indirizz tal-klijent, jippermetti lill-klijent isegwi l-proġett fil-portal mingħajr ma jidħol.",
+        "Documents": "Dokumenti",
+        "There are no documents on your project yet.": "Għad m'hemm l-ebda dokument fuq il-proġett tiegħek.",
+        "Signed": "Iffirmat",
+        "Final": "Finali",
+        "To read": "Biex jinqara",
+        "version %s": "verżjoni %s",
+        "%s pages": "%s paġ.",
+        "Documents for the client": "Dokumenti għall-klijent",
+        "The papers the client finds on their project page in the portal. Each entry names a file attached to this project; a file not named here stays with the team.": "Id-dokumenti li l-klijent isib fuq il-paġna tal-proġett tiegħu fil-portal. Kull entrata ssemmi fajl mehmuż ma' dan il-proġett; fajl li ma jissemmiex hawn jibqa' għand it-tim."
     },
     "plurals": {}
 }

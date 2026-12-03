@@ -349,6 +349,12 @@
                                 "done": "success"
                             },
                             "hideWhenEmpty": true
+                        },
+                        {
+                            "type": "documents",
+                            "collection": "clientProjects",
+                            "label": "Documenten",
+                            "emptyLabel": "Er staan nog geen documenten bij je project."
                         }
                     ]
                 },
@@ -400,6 +406,10 @@
                                 "rejected": "Afgewezen"
                             }
                         }
+                    },
+                    "documents": {
+                        "provider": "clientProjectDocuments",
+                        "label": "Documenten"
                     }
                 },
                 {
@@ -753,6 +763,12 @@
                                 "done": "success"
                             },
                             "hideWhenEmpty": true
+                        },
+                        {
+                            "type": "documents",
+                            "collection": "clientProjects",
+                            "label": "Documenten",
+                            "emptyLabel": "Er staan nog geen documenten bij je project."
                         }
                     ]
                 },
@@ -804,6 +820,10 @@
                                 "rejected": "Afgewezen"
                             }
                         }
+                    },
+                    "documents": {
+                        "provider": "clientProjectDocuments",
+                        "label": "Documenten"
                     }
                 },
                 {

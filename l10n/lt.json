@@ -1771,7 +1771,16 @@
         "Preparation for the client": "Pasiruošimas klientui",
         "What the client can get ready before this visit, one point per entry.": "Ką klientas gali paruošti prieš šį apsilankymą, po vieną punktą eilutėje.",
         "Client reference": "Kliento nuoroda",
-        "The number the client knows this work by, as on the quote or the confirmation (for example a job number). With the postcode of the client's address it lets the client follow the project in the portal without signing in.": "Numeris, kuriuo klientas žino šį darbą, kaip pasiūlyme ar patvirtinime (pavyzdžiui, darbo numeris). Kartu su kliento adreso pašto kodu jis leidžia klientui sekti projektą portale neprisijungus."
+        "The number the client knows this work by, as on the quote or the confirmation (for example a job number). With the postcode of the client's address it lets the client follow the project in the portal without signing in.": "Numeris, kuriuo klientas žino šį darbą, kaip pasiūlyme ar patvirtinime (pavyzdžiui, darbo numeris). Kartu su kliento adreso pašto kodu jis leidžia klientui sekti projektą portale neprisijungus.",
+        "Documents": "Dokumentai",
+        "There are no documents on your project yet.": "Tavo projekte dar nėra dokumentų.",
+        "Signed": "Pasirašyta",
+        "Final": "Galutinis",
+        "To read": "Perskaityti",
+        "version %s": "versija %s",
+        "%s pages": "%s psl.",
+        "Documents for the client": "Dokumentai klientui",
+        "The papers the client finds on their project page in the portal. Each entry names a file attached to this project; a file not named here stays with the team.": "Dokumentai, kuriuos klientas randa savo projekto puslapyje portale. Kiekvienas įrašas nurodo prie šio projekto pridėtą failą; čia nenurodytas failas lieka komandai."
     },
     "plurals": null
 }

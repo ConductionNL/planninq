@@ -1772,7 +1772,16 @@ OC.L10N.register(
         "Preparation for the client": "Ettevalmistus kliendile",
         "What the client can get ready before this visit, one point per entry.": "Mida klient saab enne seda külastust valmis panna, üks punkt rea kohta.",
         "Client reference": "Kliendi viide",
-        "The number the client knows this work by, as on the quote or the confirmation (for example a job number). With the postcode of the client's address it lets the client follow the project in the portal without signing in.": "Number, mille järgi klient seda tööd tunneb, nagu pakkumisel või kinnitusel (näiteks töö number). Koos kliendi aadressi postiindeksiga saab klient projekti portaalis jälgida ilma sisse logimata."
+        "The number the client knows this work by, as on the quote or the confirmation (for example a job number). With the postcode of the client's address it lets the client follow the project in the portal without signing in.": "Number, mille järgi klient seda tööd tunneb, nagu pakkumisel või kinnitusel (näiteks töö number). Koos kliendi aadressi postiindeksiga saab klient projekti portaalis jälgida ilma sisse logimata.",
+        "Documents": "Dokumendid",
+        "There are no documents on your project yet.": "Sinu projektil pole veel dokumente.",
+        "Signed": "Allkirjastatud",
+        "Final": "Lõplik",
+        "To read": "Lugeda",
+        "version %s": "versioon %s",
+        "%s pages": "%s lk",
+        "Documents for the client": "Dokumendid kliendile",
+        "The papers the client finds on their project page in the portal. Each entry names a file attached to this project; a file not named here stays with the team.": "Dokumendid, mille klient leiab portaalis oma projekti lehelt. Iga kirje nimetab sellele projektile lisatud faili; siin nimetamata fail jääb meeskonnale."
     },
     "nplurals=2; plural=(n != 1);"
 )
