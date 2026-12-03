@@ -1,0 +1,157 @@
+<?php
+
+/**
+ * The zuidwaard example set: the field work of a fictitious installer hangs together.
+ *
+ * @category Test
+ * @package  OCA\Planninq\Tests\Unit\Settings
+ *
+ * @author    Conduction Development Team <info@conduction.nl>
+ * @copyright 2026 Conduction B.V.
+ * @license   EUPL-1.2 https://joinup.ec.europa.eu/collection/eupl/eupl-text-eupl-12
+ *
+ * SPDX-License-Identifier: EUPL-1.2
+ * SPDX-FileCopyrightText: 2026 Conduction B.V. <info@conduction.nl>
+ *
+ * @link https://conduction.nl
+ *
+ * @spec exclude example-set data integrity; no requirement covers the demo fragment
+ */
+
+declare(strict_types=1);
+
+namespace OCA\Planninq\Tests\Unit\Settings;
+
+use PHPUnit\Framework\TestCase;
+
+/**
+ * Reads lib/Settings/example-sets/zuidwaard.json.
+ */
+class ZuidwaardFieldWorkTest extends TestCase {
+
+	/**
+	 * The set's objects by key.
+	 *
+	 * @return array<string, array<string, mixed>>
+	 */
+	private function objects(): array {
+		$set = json_decode((string) file_get_contents(__DIR__.'/../../../lib/Settings/example-sets/zuidwaard.json'), true);
+		$this->assertSame(expected: 'zuidwaard', actual: $set['set']);
+		$this->assertSame(expected: ['pipelinq'], actual: $set['after']);
+
+		return array_column($set['objects'], null, 'key');
+	}//end objects()
+
+	/**
+	 * The two customer projects find their pipelinq client by customer number.
+	 *
+	 * @return void
+	 */
+	public function testTheCustomerProjectsNameTheirClients(): void {
+		$objects = $this->objects();
+		foreach (['zw-project-havenkwartier' => 'KL-1001', 'zw-project-vanrijn' => 'KL-1003'] as $key => $number) {
+			$this->assertSame(expected: '{{lookup:client}}', actual: $objects[$key]['data']['client'], message: $key);
+			$this->assertSame(
+				expected: ['register' => 'pipelinq', 'schema' => 'client', 'where' => ['customerNumber' => $number]],
+				actual: $objects[$key]['lookups']['client'],
+				message: $key
+			);
+		}
+	}//end testTheCustomerProjectsNameTheirClients()
+
+	/**
+	 * Wilma's portal lists her heat pump (being installed, in use from today) and her solar panels;
+	 * every installation names its client and has a status the register knows.
+	 *
+	 * @return void
+	 */
+	public function testInstallationsBelongToTheirClients(): void {
+		$objects  = $this->objects();
+		$register = json_decode((string) file_get_contents(__DIR__.'/../../../lib/Settings/planninq_register.json'), true);
+		$enum     = $register['components']['schemas']['installation']['properties']['status']['enum'];
+
+		$installations = array_filter($objects, static fn (array $object): bool => $object['schema'] === 'installation');
+		$this->assertCount(3, $installations);
+		foreach ($installations as $key => $installation) {
+			$this->assertSame(expected: '{{lookup:client}}', actual: $installation['data']['client'], message: $key);
+			$this->assertSame(expected: 'pipelinq', actual: $installation['lookups']['client']['register'], message: $key);
+			$this->assertContains(needle: $installation['data']['status'], haystack: $enum, message: $key);
+		}
+
+		$heatPump = $objects['zw-installation-brands-warmtepomp']['data'];
+		$this->assertSame(expected: 'installing', actual: $heatPump['status']);
+		$this->assertSame(expected: '{{date:0}}', actual: $heatPump['inServiceFrom']);
+		$this->assertSame(expected: '{{object:zw-project-brands.id}}', actual: $heatPump['project']);
+		$this->assertSame(expected: 'in_use', actual: $objects['zw-installation-brands-zonnepanelen']['data']['status']);
+		$this->assertSame(
+			expected: $objects['zw-project-brands']['lookups']['client'],
+			actual: $objects['zw-installation-brands-warmtepomp']['lookups']['client'],
+			message: 'the heat pump is Wilma\'s, found the way her project is'
+		);
+	}//end testInstallationsBelongToTheirClients()
+
+	/**
+	 * Every task sits in a column of its own project, and its status is the one that column gives.
+	 *
+	 * @return void
+	 */
+	public function testEveryTaskSitsInAColumnOfItsProject(): void {
+		$objects = $this->objects();
+		$columns = array_filter($objects, static fn (array $o): bool => $o['schema'] === 'column');
+		$byRef   = [];
+		foreach ($columns as $key => $column) {
+			$byRef['{{object:'.$key.'.id}}'] = $column['data'];
+		}
+
+		foreach ($objects as $key => $object) {
+			if ($object['schema'] !== 'task') {
+				continue;
+			}
+
+			$task   = $object['data'];
+			$column = $byRef[$task['column']] ?? null;
+			$this->assertNotNull(actual: $column, message: $key);
+			$this->assertSame(expected: $task['project'], actual: $column['project'], message: $key);
+			if ($task['status'] !== 'blocked') {
+				$this->assertSame(expected: $column['status'], actual: $task['status'], message: $key);
+			}
+		}
+	}//end testEveryTaskSitsInAColumnOfItsProject()
+
+	/**
+	 * Hours are booked only on finished work, by someone who did it.
+	 *
+	 * @return void
+	 */
+	public function testHoursAreBookedOnFinishedWork(): void {
+		$objects = $this->objects();
+		foreach ($objects as $key => $object) {
+			if ($object['schema'] !== 'plannedTimeEntry') {
+				continue;
+			}
+
+			$taskKey = substr($object['data']['task'], strlen('{{object:'), -strlen('.id}}'));
+			$task    = $objects[$taskKey]['data'];
+			$this->assertSame(expected: 'done', actual: $task['status'], message: $key);
+			$this->assertSame(expected: $task['project'], actual: $object['data']['project'], message: $key);
+			$this->assertContains(
+				needle: $object['data']['user'],
+				haystack: array_merge([$task['assignedTo']], ($task['sharedWith'] ?? [])),
+				message: $key
+			);
+		}
+	}//end testHoursAreBookedOnFinishedWork()
+
+	/**
+	 * planninq stamps completedAt itself when a task is done; a declared value is not kept.
+	 *
+	 * @return void
+	 */
+	public function testCompletedAtIsLeftToPlanninq(): void {
+		foreach ($this->objects() as $key => $object) {
+			if ($object['schema'] === 'task') {
+				$this->assertArrayNotHasKey(key: 'completedAt', array: $object['data'], message: $key);
+			}
+		}
+	}//end testCompletedAtIsLeftToPlanninq()
+}//end class
