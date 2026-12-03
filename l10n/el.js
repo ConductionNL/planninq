@@ -1763,7 +1763,11 @@ OC.L10N.register(
         "A short line the client reads, such as this year's yield.": "Μια σύντομη γραμμή που διαβάζει ο πελάτης, όπως η φετινή παραγωγή.",
         "Your installations": "Οι εγκαταστάσεις σου",
         "{address} · in use from {inServiceFrom} · warranty {warrantyYears} years": "{address} · σε χρήση από {inServiceFrom} · εγγύηση {warrantyYears} έτη",
-        "{address} · placed {installedOn} · {note}": "{address} · τοποθετήθηκε {installedOn} · {note}"
+        "{address} · placed {installedOn} · {note}": "{address} · τοποθετήθηκε {installedOn} · {note}",
+        "Who is coming": "Ποιος έρχεται",
+        "{assignedTo} is coming, with {sharedWith}": "Έρχεται ο/η {assignedTo}, μαζί με: {sharedWith}",
+        "Note for the client": "Σημείωση για τον πελάτη",
+        "What the client reads about this visit in their portal.": "Τι διαβάζει ο πελάτης για αυτή την επίσκεψη στην πύλη του."
     },
     "nplurals=2; plural=(n != 1);"
 )

@@ -1763,7 +1763,11 @@ OC.L10N.register(
         "A short line the client reads, such as this year's yield.": "Líne ghearr a léann an cliant, mar shampla táirgeacht na bliana seo.",
         "Your installations": "Do shuiteálacha",
         "{address} · in use from {inServiceFrom} · warranty {warrantyYears} years": "{address} · in úsáid ó {inServiceFrom} · baránta {warrantyYears} bliain",
-        "{address} · placed {installedOn} · {note}": "{address} · curtha isteach {installedOn} · {note}"
+        "{address} · placed {installedOn} · {note}": "{address} · curtha isteach {installedOn} · {note}",
+        "Who is coming": "Cé atá ag teacht",
+        "{assignedTo} is coming, with {sharedWith}": "Tá {assignedTo} ag teacht, in éineacht le {sharedWith}",
+        "Note for the client": "Nóta don chliant",
+        "What the client reads about this visit in their portal.": "A léann an cliant faoin gcuairt seo ina thairseach."
     },
     "nplurals=2; plural=(n != 1);"
 )

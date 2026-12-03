@@ -3,7 +3,7 @@
   "info": {
     "title": "Planninq Register",
     "description": "Register containing all schemas for the Planninq application.",
-    "version": "0.44.0"
+    "version": "0.45.0"
   },
   "x-openregister": {
     "type": "application",
@@ -56,7 +56,7 @@
       "task": {
         "slug": "task",
         "icon": "CheckboxMarkedCircleOutline",
-        "version": "0.14.0",
+        "version": "0.15.0",
         "title": "Task",
         "description": "A discrete unit of work. Maps to iCalendar VTODO (RFC 5545) and schema:PlanAction.",
         "x-schema-org": "schema:PlanAction",
@@ -435,6 +435,12 @@
               "type": "string"
             },
             "default": []
+          },
+          "clientNote": {
+            "title": "Note for the client",
+            "type": "string",
+            "description": "What the client reads about this visit in their portal.",
+            "maxLength": 300
           },
           "contractorRef": {
             "title": "Contractor",

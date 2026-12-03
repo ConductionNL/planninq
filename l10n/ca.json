@@ -1762,7 +1762,11 @@
         "A short line the client reads, such as this year's yield.": "Una línia curta que llegeix el client, com la producció d'aquest any.",
         "Your installations": "Les teves instal·lacions",
         "{address} · in use from {inServiceFrom} · warranty {warrantyYears} years": "{address} · en ús des de {inServiceFrom} · garantia de {warrantyYears} anys",
-        "{address} · placed {installedOn} · {note}": "{address} · instal·lat {installedOn} · {note}"
+        "{address} · placed {installedOn} · {note}": "{address} · instal·lat {installedOn} · {note}",
+        "Who is coming": "Qui ve",
+        "{assignedTo} is coming, with {sharedWith}": "{assignedTo} ve, amb {sharedWith}",
+        "Note for the client": "Nota per al client",
+        "What the client reads about this visit in their portal.": "El que el client llegeix sobre aquesta visita al seu portal."
     },
     "plurals": null
 }

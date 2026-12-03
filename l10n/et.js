@@ -1763,7 +1763,11 @@ OC.L10N.register(
         "A short line the client reads, such as this year's yield.": "Lühike rida, mida klient loeb, näiteks selle aasta toodang.",
         "Your installations": "Sinu paigaldised",
         "{address} · in use from {inServiceFrom} · warranty {warrantyYears} years": "{address} · kasutusel alates {inServiceFrom} · garantii {warrantyYears} aastat",
-        "{address} · placed {installedOn} · {note}": "{address} · paigaldatud {installedOn} · {note}"
+        "{address} · placed {installedOn} · {note}": "{address} · paigaldatud {installedOn} · {note}",
+        "Who is coming": "Kes tuleb",
+        "{assignedTo} is coming, with {sharedWith}": "{assignedTo} tuleb, koos: {sharedWith}",
+        "Note for the client": "Märkus kliendile",
+        "What the client reads about this visit in their portal.": "Mida klient selle külastuse kohta oma portaalis loeb."
     },
     "nplurals=2; plural=(n != 1);"
 )

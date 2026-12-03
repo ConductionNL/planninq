@@ -1763,7 +1763,11 @@ OC.L10N.register(
         "A short line the client reads, such as this year's yield.": "Një rresht i shkurtër që lexon klienti, si prodhimi i këtij viti.",
         "Your installations": "Instalimet e tua",
         "{address} · in use from {inServiceFrom} · warranty {warrantyYears} years": "{address} · në përdorim nga {inServiceFrom} · garanci {warrantyYears} vjet",
-        "{address} · placed {installedOn} · {note}": "{address} · vendosur {installedOn} · {note}"
+        "{address} · placed {installedOn} · {note}": "{address} · vendosur {installedOn} · {note}",
+        "Who is coming": "Kush vjen",
+        "{assignedTo} is coming, with {sharedWith}": "{assignedTo} vjen, bashkë me {sharedWith}",
+        "Note for the client": "Shënim për klientin",
+        "What the client reads about this visit in their portal.": "Çfarë lexon klienti për këtë vizitë në portalin e vet."
     },
     "nplurals=2; plural=(n != 1);"
 )

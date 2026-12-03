@@ -1763,7 +1763,11 @@ OC.L10N.register(
         "A short line the client reads, such as this year's yield.": "Īsa rinda, ko lasa klients, piemēram, šī gada izstrāde.",
         "Your installations": "Tavas iekārtas",
         "{address} · in use from {inServiceFrom} · warranty {warrantyYears} years": "{address} · lietošanā no {inServiceFrom} · garantija {warrantyYears} gadi",
-        "{address} · placed {installedOn} · {note}": "{address} · uzstādīta {installedOn} · {note}"
+        "{address} · placed {installedOn} · {note}": "{address} · uzstādīta {installedOn} · {note}",
+        "Who is coming": "Kurš ieradīsies",
+        "{assignedTo} is coming, with {sharedWith}": "{assignedTo} ieradīsies kopā ar: {sharedWith}",
+        "Note for the client": "Piezīme klientam",
+        "What the client reads about this visit in their portal.": "Ko klients savā portālā lasa par šo apmeklējumu."
     },
     "nplurals=2; plural=(n != 1);"
 )

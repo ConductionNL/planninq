@@ -1762,7 +1762,11 @@
         "A short line the client reads, such as this year's yield.": "En kort linje, som kunden læser, fx årets produktion.",
         "Your installations": "Dine installationer",
         "{address} · in use from {inServiceFrom} · warranty {warrantyYears} years": "{address} · i brug fra {inServiceFrom} · garanti {warrantyYears} år",
-        "{address} · placed {installedOn} · {note}": "{address} · monteret {installedOn} · {note}"
+        "{address} · placed {installedOn} · {note}": "{address} · monteret {installedOn} · {note}",
+        "Who is coming": "Hvem kommer",
+        "{assignedTo} is coming, with {sharedWith}": "{assignedTo} kommer, med {sharedWith}",
+        "Note for the client": "Note til kunden",
+        "What the client reads about this visit in their portal.": "Det, kunden læser om dette besøg i sin portal."
     },
     "plurals": null
 }

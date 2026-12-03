@@ -1762,7 +1762,11 @@
         "A short line the client reads, such as this year's yield.": "Stutt lína sem viðskiptavinurinn les, til dæmis framleiðsla ársins.",
         "Your installations": "Búnaðurinn þinn",
         "{address} · in use from {inServiceFrom} · warranty {warrantyYears} years": "{address} · í notkun frá {inServiceFrom} · ábyrgð {warrantyYears} ár",
-        "{address} · placed {installedOn} · {note}": "{address} · sett upp {installedOn} · {note}"
+        "{address} · placed {installedOn} · {note}": "{address} · sett upp {installedOn} · {note}",
+        "Who is coming": "Hver kemur",
+        "{assignedTo} is coming, with {sharedWith}": "{assignedTo} kemur, með {sharedWith}",
+        "Note for the client": "Athugasemd til viðskiptavinar",
+        "What the client reads about this visit in their portal.": "Það sem viðskiptavinurinn les um þessa heimsókn á sinni gátt."
     },
     "plurals": {}
 }

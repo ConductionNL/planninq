@@ -351,6 +351,29 @@ class PortalContributionProvider {
 							'completed' => 'success',
 						],
 					],
+					// Who comes on the next visit, and how they announce
+					// themselves (board zuidwaard/PtProject: "Kees Rozendaal
+					// komt, met Niek en Youssef").
+					[
+						'type' => 'collection',
+						'collection' => 'clientVisits',
+						'label' => 'Who is coming',
+						'display' => 'rows',
+						'limit' => 1,
+						'sort' => [
+							'field' => 'startDate',
+							'direction' => 'asc',
+						],
+						'rowsWhen' => [
+							'field' => 'status',
+							'in' => ['open', 'in_progress'],
+						],
+						'avatarField' => 'assignedTo',
+						'titleTemplate' => '{assignedTo} is coming, with {sharedWith}',
+						'titleFields' => ['assignedTo'],
+						'subtitleField' => 'clientNote',
+						'hideWhenEmpty' => true,
+					],
 					[
 						'type' => 'collection',
 						'collection' => 'clientAppointments',
@@ -510,6 +533,35 @@ class PortalContributionProvider {
 							'out_of_use' => 'Out of use',
 						],
 					],
+				],
+			],
+			// The same appointments as the people who come: the technician
+			// and their crew answer with their names, never their account ids
+			// (portaliq's `render: user` columns).
+			[
+				'id' => 'clientVisits',
+				'register' => self::REGISTER,
+				'schema' => 'task',
+				'scopeField' => 'project',
+				'scopeClaim' => self::CLIENT_CLAIM,
+				'via' => self::VIA_CLIENT_PROJECTS,
+				'label' => 'Who is coming',
+				'listable' => false,
+				'fields' => [
+					'title',
+					'status',
+					'startDate',
+					'assignedTo',
+					'sharedWith',
+					'clientNote',
+				],
+				'columns' => [
+					['field' => 'assignedTo', 'render' => 'user'],
+					['field' => 'sharedWith', 'render' => 'user'],
+				],
+				'defaultSort' => [
+					'field' => 'startDate',
+					'direction' => 'asc',
 				],
 			],
 		],

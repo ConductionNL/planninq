@@ -1763,7 +1763,11 @@ OC.L10N.register(
         "A short line the client reads, such as this year's yield.": "Linja qasira li jaqra l-klijent, bħall-produzzjoni ta' din is-sena.",
         "Your installations": "L-installazzjonijiet tiegħek",
         "{address} · in use from {inServiceFrom} · warranty {warrantyYears} years": "{address} · tintuża minn {inServiceFrom} · garanzija ta' {warrantyYears} snin",
-        "{address} · placed {installedOn} · {note}": "{address} · installata {installedOn} · {note}"
+        "{address} · placed {installedOn} · {note}": "{address} · installata {installedOn} · {note}",
+        "Who is coming": "Min ġej",
+        "{assignedTo} is coming, with {sharedWith}": "{assignedTo} ġej, flimkien ma' {sharedWith}",
+        "Note for the client": "Nota għall-klijent",
+        "What the client reads about this visit in their portal.": "Dak li l-klijent jaqra dwar din iż-żjara fil-portal tiegħu."
     },
     "nplurals=2; plural=(n != 1);"
 )

@@ -1763,7 +1763,11 @@ OC.L10N.register(
         "A short line the client reads, such as this year's yield.": "Ina curta lingia che il client legia, sco la producziun da quest onn.",
         "Your installations": "Tias installaziuns",
         "{address} · in use from {inServiceFrom} · warranty {warrantyYears} years": "{address} · en funcziun dapi {inServiceFrom} · garanzia {warrantyYears} onns",
-        "{address} · placed {installedOn} · {note}": "{address} · installà {installedOn} · {note}"
+        "{address} · placed {installedOn} · {note}": "{address} · installà {installedOn} · {note}",
+        "Who is coming": "Tgi che vegn",
+        "{assignedTo} is coming, with {sharedWith}": "{assignedTo} vegn, cun {sharedWith}",
+        "Note for the client": "Notizia per il client",
+        "What the client reads about this visit in their portal.": "Quai che il client legia en ses portal davart questa visita."
     },
     "nplurals=2; plural=(n != 1);"
 )

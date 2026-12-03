@@ -1763,7 +1763,11 @@ OC.L10N.register(
         "A short line the client reads, such as this year's yield.": "Lyhyt rivi, jonka asiakas lukee, kuten tämän vuoden tuotto.",
         "Your installations": "Laitteistosi",
         "{address} · in use from {inServiceFrom} · warranty {warrantyYears} years": "{address} · käytössä alkaen {inServiceFrom} · takuu {warrantyYears} vuotta",
-        "{address} · placed {installedOn} · {note}": "{address} · asennettu {installedOn} · {note}"
+        "{address} · placed {installedOn} · {note}": "{address} · asennettu {installedOn} · {note}",
+        "Who is coming": "Kuka tulee",
+        "{assignedTo} is coming, with {sharedWith}": "{assignedTo} tulee, mukana {sharedWith}",
+        "Note for the client": "Huomautus asiakkaalle",
+        "What the client reads about this visit in their portal.": "Mitä asiakas lukee tästä käynnistä portaalissaan."
     },
     "nplurals=2; plural=(n != 1);"
 )
