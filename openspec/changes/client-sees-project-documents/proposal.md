@@ -10,7 +10,7 @@ portaliq already draws such a card: a collection may declare `documents` with a 
 
 - `project.clientDocuments` (project 0.20.0, register 0.47.0): the papers the client sees, each naming a file attached to the project by its name, with title, date, status (`signed`, `final`, `read`), pages and version. A file attached to the project but not named in the list stays internal.
 - `clientProjects` declares `documents` with provider `clientProjectDocuments`; `PortalContributionProvider::clientProjectDocuments()` answers through `ClientProjectDocuments`, which reads the project and its files and returns entries with a line in the reader's language ("pdf · 4 november · 6 blz.", "pdf · November 4 · 6 pages") and a translated status.
-- The project page gets a `documents` block "Documents" after the appointments.
+- The project page gets a `documents` block "Documents" after the appointments, per record (`eachRecord`): portaliq keeps a documents block off a page that is not a record page unless it is per record.
 - `PortalManifestWords` translates `emptyLabel` like the other visible words.
 - The zuidwaard set attaches five PDFs to Wilma Brands' project and lists them.
 

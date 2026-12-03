@@ -12,4 +12,4 @@
 ## 3. Verify
 
 - [x] 3.1 Unit tests: ClientProjectDocumentsTest, provider and register goldens, register version
-- [ ] 3.2 Live: Wilma's project page on Mijn Zuidwaard shows the five documents and one opens, nl and en
+- [x] 3.2 Live: Wilma's project page on Mijn Zuidwaard shows the five documents and one opens, nl and en (NC 34 + PostgreSQL 16, OpenRegister main ebb14b81, portaliq development 9d61e9dd, pipelinq 6e4bf97, shillinq development)

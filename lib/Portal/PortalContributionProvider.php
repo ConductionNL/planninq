@@ -417,6 +417,10 @@ class PortalContributionProvider {
 					[
 						'type' => 'documents',
 						'collection' => 'clientProjects',
+						// One group per project the client has: this page is
+						// no record page, and portaliq keeps a documents block
+						// off any other page unless it is per record.
+						'eachRecord' => true,
 						'label' => 'Documents',
 						'emptyLabel' => 'There are no documents on your project yet.',
 					],

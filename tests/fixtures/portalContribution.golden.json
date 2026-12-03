@@ -353,6 +353,7 @@
                         {
                             "type": "documents",
                             "collection": "clientProjects",
+                            "eachRecord": true,
                             "label": "Documenten",
                             "emptyLabel": "Er staan nog geen documenten bij je project."
                         }
@@ -767,6 +768,7 @@
                         {
                             "type": "documents",
                             "collection": "clientProjects",
+                            "eachRecord": true,
                             "label": "Documenten",
                             "emptyLabel": "Er staan nog geen documenten bij je project."
                         }
