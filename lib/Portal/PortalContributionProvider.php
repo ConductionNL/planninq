@@ -12,7 +12,7 @@
  * (`OCA\{Namespace}\Portal\PortalContributionProvider`) and duck-types it via
  * method_exists(), never instanceof. This class is therefore deliberately
  * PLAIN: no portaliq imports, no `implements` clause, no info.xml dependency,
- * no constructor dependencies. Without portaliq installed it is inert and
+ * no required constructor dependencies. Without portaliq installed it is inert and
  * Planninq behaves exactly as before.
  *
  * It declares — for the single `external-employee` (contractor) audience — the
@@ -44,6 +44,12 @@ declare(strict_types=1);
 
 namespace OCA\Planninq\Portal;
 
+use OCA\Planninq\Service\ProjectReferenceLookup;
+use OCP\IL10N;
+use OCP\L10N\IFactory;
+use Psr\Container\ContainerInterface;
+use Throwable;
+
 /**
  * Declares what an external portal subject may see and do in Planninq.
  *
@@ -69,6 +75,17 @@ namespace OCA\Planninq\Portal;
  * @spec openspec/changes/portal-contribution/specs/portal-contribution/spec.md
  */
 class PortalContributionProvider {
+	/**
+	 * Constructor. The container is optional, so `new PortalContributionProvider()`
+	 * stays plain data for every caller that only asks for the contribution.
+	 *
+	 * @param ContainerInterface|null $container For the reference lookup.
+	 */
+	public function __construct(
+		private readonly ?ContainerInterface $container=null,
+	) {
+	}//end __construct()
+
 	/**
 	 * The OpenRegister register slug every collection below lives in.
 	 *
@@ -162,19 +179,410 @@ class PortalContributionProvider {
 	];
 
 	/**
+	 * The client claim every `client` read scopes on.
+	 *
+	 * Planninq's own claim (`claims.planninq.clientRef` on the portal account),
+	 * holding the uuid of the pipelinq client a project names in `client`. Its
+	 * own namespace, so a household that only follows its installation is not
+	 * also given the organisation pages another app serves on a client id.
+	 *
+	 * @var string
+	 */
+	private const CLIENT_CLAIM = 'clientRef';
+
+	/**
+	 * The one-hop join from a project's rows to the client's projects.
+	 *
+	 * A phase or a task names its project, not its client: portaliq first finds
+	 * the client's own projects (`project.client` equals the claim) and then
+	 * keeps the rows whose `project` is one of them (reverse join, `match:
+	 * scopeField`). An empty project set yields no rows.
+	 *
+	 * @var array<string, string>
+	 */
+	private const VIA_CLIENT_PROJECTS = [
+		'register' => self::REGISTER,
+		'schema' => 'project',
+		'scopeField' => 'client',
+		'targetField' => 'id',
+		'match' => 'scopeField',
+	];
+
+	/**
+	 * An installation's sub line while it is planned or being installed
+	 * (portaliq's rows `subtitleTemplate`; a part whose fields are empty is left out).
+	 *
+	 * @var string
+	 */
+	private const INSTALLATION_LINE_NEW = '{address} · in use from {inServiceFrom} · warranty {warrantyYears} years';
+
+	/**
+	 * An installation's sub line once it is in use: when it was placed and its note.
+	 *
+	 * @var string
+	 */
+	private const INSTALLATION_LINE_IN_USE = '{address} · placed {installedOn} · {note}';
+
+	/**
+	 * The page group the client's project pages sit in.
+	 *
+	 * @var string
+	 */
+	public const GROUP_CLIENT = 'My project';
+
+	/**
+	 * The `client` manifest, as clientContribution() returns it.
+	 *
+	 * @var array<string, mixed>
+	 */
+	private const CLIENT_MANIFEST = [
+		'label' => self::GROUP_CLIENT,
+		'pages' => [
+			[
+				'id' => 'clientOverview',
+				'label' => 'Overview',
+				'group' => self::GROUP_CLIENT,
+				'icon' => 'ViewDashboardOutline',
+				'home' => true,
+				'menu' => false,
+				'blocks' => [
+					['type' => 'greeting'],
+					[
+						'type' => 'collection',
+						'collection' => 'clientAppointments',
+						'label' => 'Your appointments',
+						'limit' => 3,
+						'sort' => [
+							'field' => 'startDate',
+							'direction' => 'desc',
+						],
+						'display' => 'rows',
+						'dateField' => 'startDate',
+						'titleFields' => ['title'],
+						'subtitleField' => 'description',
+						'statusField' => 'status',
+						'statusTones' => [
+							'open' => 'neutral',
+							'in_progress' => 'warning',
+							'done' => 'success',
+						],
+						'hideWhenEmpty' => true,
+					],
+					[
+						'type' => 'collection',
+						'collection' => 'clientProjects',
+						'label' => 'My project',
+						'limit' => 1,
+						'display' => 'cards',
+						'titleFields' => ['title'],
+						'subtitleFields' => ['description'],
+						'statusField' => 'status',
+						'statusTones' => [
+							'active' => 'warning',
+							'completed' => 'success',
+						],
+					],
+					[
+						'type' => 'cta',
+						'page' => 'clientProjects',
+						'label' => 'Everything about your project',
+					],
+					// The newest messages of every inbox (portaliq's `inbox`
+					// block), so the overview shows what the client was sent.
+					[
+						'type' => 'inbox',
+						'label' => 'Messages',
+						'limit' => 3,
+					],
+					// What the company installed at the client's address and
+					// looks after (board zuidwaard/PtOverview, 'Je installaties').
+					[
+						'type' => 'collection',
+						'collection' => 'clientInstallations',
+						'label' => 'Your installations',
+						'display' => 'rows',
+						'titleFields' => ['title'],
+						'statusField' => 'status',
+						'statusTones' => [
+							'planned' => 'neutral',
+							'installing' => 'warning',
+							'in_use' => 'success',
+							'out_of_use' => 'neutral',
+						],
+						'subtitleTemplate' => self::INSTALLATION_LINE_NEW,
+						'subtitleTemplates' => [
+							'in_use' => self::INSTALLATION_LINE_IN_USE,
+							'out_of_use' => self::INSTALLATION_LINE_IN_USE,
+						],
+						'hideWhenEmpty' => true,
+					],
+				],
+			],
+			[
+				'id' => 'clientProjects',
+				'label' => 'My project',
+				'group' => self::GROUP_CLIENT,
+				'icon' => 'HomeOutline',
+				'blocks' => [
+					[
+						'type' => 'collection',
+						'collection' => 'clientProjects',
+						'display' => 'cards',
+						'titleFields' => ['title'],
+						'subtitleFields' => ['description'],
+						'statusField' => 'status',
+						'statusTones' => [
+							'active' => 'warning',
+							'completed' => 'success',
+						],
+					],
+					['type' => 'detail', 'collection' => 'clientProjects'],
+					[
+						'type' => 'collection',
+						'collection' => 'clientPhases',
+						'label' => 'What happens next',
+						'display' => 'rows',
+						'dateField' => 'startDate',
+						'titleFields' => ['title'],
+						'statusField' => 'status',
+						'statusTones' => [
+							'open' => 'neutral',
+							'in_progress' => 'warning',
+							'completed' => 'success',
+						],
+					],
+					// Who comes on the next visit, and how they announce
+					// themselves (board zuidwaard/PtProject: "Kees Rozendaal
+					// komt, met Niek en Youssef").
+					[
+						'type' => 'collection',
+						'collection' => 'clientVisits',
+						'label' => 'Who is coming',
+						'display' => 'rows',
+						'limit' => 1,
+						'sort' => [
+							'field' => 'startDate',
+							'direction' => 'asc',
+						],
+						'rowsWhen' => [
+							'field' => 'status',
+							'in' => ['open', 'in_progress'],
+						],
+						'avatarField' => 'assignedTo',
+						'titleTemplate' => '{assignedTo} is coming, with {sharedWith}',
+						'titleFields' => ['assignedTo'],
+						'subtitleField' => 'clientNote',
+						'hideWhenEmpty' => true,
+					],
+					[
+						'type' => 'collection',
+						'collection' => 'clientAppointments',
+						'label' => 'Your appointments',
+						'display' => 'rows',
+						'dateField' => 'startDate',
+						'titleFields' => ['title'],
+						'subtitleField' => 'description',
+						'statusField' => 'status',
+						'statusTones' => [
+							'open' => 'neutral',
+							'in_progress' => 'warning',
+							'done' => 'success',
+						],
+						'hideWhenEmpty' => true,
+					],
+				],
+			],
+			[
+				'id' => 'clientAppointments',
+				'label' => 'My appointments',
+				'group' => self::GROUP_CLIENT,
+				'icon' => 'Calendar',
+				'blocks' => [
+					['type' => 'collection', 'collection' => 'clientAppointments'],
+					['type' => 'detail', 'collection' => 'clientAppointments'],
+				],
+			],
+		],
+		'collections' => [
+			[
+				'id' => 'clientProjects',
+				'register' => self::REGISTER,
+				'schema' => 'project',
+				'scopeField' => 'client',
+				'scopeClaim' => self::CLIENT_CLAIM,
+				'label' => 'My project',
+				'listable' => true,
+				'fields' => [
+					'title',
+					'description',
+					'status',
+					'startDate',
+					'endDate',
+				],
+				'defaultSort' => [
+					'field' => 'startDate',
+					'direction' => 'desc',
+				],
+				'fieldConfigs' => [
+					'status' => [
+						'valueLabels' => [
+							'requested' => 'Requested',
+							'active' => 'Under way',
+							'completed' => 'Handed over',
+							'cancelled' => 'No longer going ahead',
+							'archived' => 'Wrapped up',
+							'rejected' => 'Rejected',
+						],
+					],
+				],
+			],
+			[
+				'id' => 'clientPhases',
+				'register' => self::REGISTER,
+				'schema' => 'projectPhase',
+				'scopeField' => 'project',
+				'scopeClaim' => self::CLIENT_CLAIM,
+				'via' => self::VIA_CLIENT_PROJECTS,
+				'label' => 'Steps',
+				'listable' => true,
+				'fields' => [
+					'title',
+					'project',
+					'status',
+					'order',
+					'startDate',
+					'endDate',
+				],
+				'defaultSort' => [
+					'field' => 'order',
+					'direction' => 'asc',
+				],
+				'fieldConfigs' => [
+					'status' => [
+						'valueLabels' => [
+							'open' => 'Still to do',
+							'in_progress' => 'Happening now',
+							'completed' => 'Finished',
+							'cancelled' => 'No longer going ahead',
+						],
+					],
+				],
+			],
+			[
+				'id' => 'clientAppointments',
+				'register' => self::REGISTER,
+				'schema' => 'task',
+				'scopeField' => 'project',
+				'scopeClaim' => self::CLIENT_CLAIM,
+				'via' => self::VIA_CLIENT_PROJECTS,
+				'label' => 'My appointments',
+				'listable' => true,
+				'fields' => [
+					'title',
+					'description',
+					'status',
+					'project',
+					'phase',
+					'startDate',
+					'dueDate',
+					'completedAt',
+				],
+				'defaultSort' => [
+					'field' => 'startDate',
+					'direction' => 'asc',
+				],
+				'fieldConfigs' => [
+					'status' => [
+						'valueLabels' => [
+							'open' => 'Planned',
+							'in_progress' => 'Busy',
+							'blocked' => 'On hold',
+							'done' => 'Taken care of',
+							'cancelled' => 'No longer going ahead',
+						],
+					],
+				],
+			],
+			[
+				'id' => 'clientInstallations',
+				'register' => self::REGISTER,
+				'schema' => 'installation',
+				'scopeField' => 'client',
+				'scopeClaim' => self::CLIENT_CLAIM,
+				'label' => 'Your installations',
+				'listable' => true,
+				'fields' => [
+					'title',
+					'address',
+					'status',
+					'installedOn',
+					'inServiceFrom',
+					'warrantyYears',
+					'note',
+				],
+				'defaultSort' => [
+					'field' => 'installedOn',
+					'direction' => 'desc',
+				],
+				'fieldConfigs' => [
+					'status' => [
+						'valueLabels' => [
+							'planned' => 'Planned',
+							'installing' => 'Being installed',
+							'in_use' => 'In use',
+							'out_of_use' => 'Out of use',
+						],
+					],
+				],
+			],
+			// The same appointments as the people who come: the technician
+			// and their crew answer with their names, never their account ids
+			// (portaliq's `render: user` columns).
+			[
+				'id' => 'clientVisits',
+				'register' => self::REGISTER,
+				'schema' => 'task',
+				'scopeField' => 'project',
+				'scopeClaim' => self::CLIENT_CLAIM,
+				'via' => self::VIA_CLIENT_PROJECTS,
+				'label' => 'Who is coming',
+				'listable' => false,
+				'fields' => [
+					'title',
+					'status',
+					'startDate',
+					'assignedTo',
+					'sharedWith',
+					'clientNote',
+				],
+				'columns' => [
+					['field' => 'assignedTo', 'render' => 'user'],
+					['field' => 'sharedWith', 'render' => 'user'],
+				],
+				'defaultSort' => [
+					'field' => 'startDate',
+					'direction' => 'asc',
+				],
+			],
+		],
+		'actions' => [],
+		'notifications' => [],
+	];
+
+	/**
 	 * The audiences this provider contributes to (contract v2, preferred).
 	 *
 	 * The registry probes for this method first. Planninq serves external
-	 * contractors (`external-employee`) only — the client project-view is
-	 * deliberately out of scope (no client reference exists in the Planninq
-	 * data model).
+	 * contractors (`external-employee`) and the clients its projects are for:
+	 * an organisation (`client`) or a household (`customer`), both found
+	 * through `project.client`, the pipelinq client a project is done for.
 	 *
 	 * @return array<int, string> The audience identifiers.
 	 *
 	 * @spec openspec/changes/portal-contribution/specs/portal-contribution/spec.md
 	 */
 	public function getAudiences(): array {
-		return ['external-employee'];
+		return ['external-employee', 'client', 'customer'];
 	}//end getAudiences()
 
 	/**
@@ -214,6 +622,10 @@ class PortalContributionProvider {
 			return $this->externalEmployeeContribution();
 		}
 
+		if ($audience === 'client' || $audience === 'customer') {
+			return $this->clientContribution();
+		}
+
 		return null;
 	}//end getContribution()
 
@@ -238,4 +650,86 @@ class PortalContributionProvider {
 	private function externalEmployeeContribution(): array {
 		return self::EXTERNAL_EMPLOYEE_MANIFEST;
 	}//end externalEmployeeContribution()
+
+	/**
+	 * Manifest for the `client` and `customer` audiences (the client a project is done for).
+	 *
+	 * Read-only. The client's projects are those whose `client` equals the
+	 * account's `clientRef` claim; their phases and tasks follow through the
+	 * project (one-hop reverse join). An account without the claim reads
+	 * nothing (fail-closed). Every collection is field-projected: the staff
+	 * identity, board structure, budget, billing, health and case fields never
+	 * reach the client. A task shows as an appointment: what happens, when, and
+	 * whether it is done.
+	 *
+	 * The words are written in English and read in the reader's language:
+	 * portaliq forces the portal's language for this call, and planninq's own
+	 * catalogue translates them (PortalManifestWords). Without a container
+	 * the manifest stays in English.
+	 *
+	 * @return array<string, mixed> The client manifest.
+	 *
+	 * @spec openspec/changes/client-follows-their-project/specs/portal-contribution/spec.md
+	 * @spec openspec/changes/portal-words-in-the-readers-language/specs/portal-contribution/spec.md
+	 */
+	private function clientContribution(): array {
+		$l10n = $this->translator();
+		if ($l10n === null) {
+			return self::CLIENT_MANIFEST;
+		}
+
+		return (new PortalManifestWords(l10n: $l10n))->translate(manifest: self::CLIENT_MANIFEST);
+	}//end clientContribution()
+
+	/**
+	 * Planninq's translator in the language of this request, or null without one.
+	 *
+	 * Resolved per call, never in the constructor: the language portaliq
+	 * forces holds only for the duration of the provider call.
+	 *
+	 * @return IL10N|null The translator.
+	 *
+	 * @spec openspec/changes/portal-words-in-the-readers-language/specs/portal-contribution/spec.md
+	 */
+	private function translator(): ?IL10N {
+		if ($this->container === null) {
+			return null;
+		}
+
+		try {
+			return $this->container->get(IFactory::class)->get('planninq');
+		} catch (Throwable) {
+			return null;
+		}
+	}//end translator()
+
+	/**
+	 * What a client sees of their project without signing in: the number they
+	 * know it by and the postcode of their address must belong together
+	 * (portaliq's reference lookup). Null for anything else.
+	 *
+	 * @param string $portal    The portal slug (unused: one answer for every portal).
+	 * @param string $reference The reference, upper case.
+	 * @param string $postcode  The postcode as `1234AB`.
+	 * @param string $locale    `nl` or `en`.
+	 *
+	 * @return array<string, mixed>|null `{title, facts, sections}`.
+	 *
+	 * @spec openspec/changes/a-client-follows-their-project-by-reference-and-postcode/tasks.md#task-2
+	 *
+	 * @SuppressWarnings(PHPMD.UnusedFormalParameter) -- the contract passes the portal.
+	 */
+	public function lookupByReference(string $portal, string $reference, string $postcode, string $locale): ?array {
+		if ($this->container === null) {
+			return null;
+		}
+
+		try {
+			$lookup = $this->container->get(ProjectReferenceLookup::class);
+		} catch (Throwable) {
+			return null;
+		}
+
+		return $lookup->answer(reference: $reference, postcode: $postcode, locale: $locale);
+	}//end lookupByReference()
 }//end class
