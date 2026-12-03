@@ -1772,7 +1772,16 @@ OC.L10N.register(
         "Preparation for the client": "Préparation pour le client",
         "What the client can get ready before this visit, one point per entry.": "Ce que le client peut préparer avant cette visite, un point par entrée.",
         "Client reference": "Référence du client",
-        "The number the client knows this work by, as on the quote or the confirmation (for example a job number). With the postcode of the client's address it lets the client follow the project in the portal without signing in.": "Le numéro sous lequel le client connaît ce travail, comme sur le devis ou la confirmation (par exemple un numéro de chantier). Avec le code postal de l'adresse du client, il permet au client de suivre le projet sur le portail sans se connecter."
+        "The number the client knows this work by, as on the quote or the confirmation (for example a job number). With the postcode of the client's address it lets the client follow the project in the portal without signing in.": "Le numéro sous lequel le client connaît ce travail, comme sur le devis ou la confirmation (par exemple un numéro de chantier). Avec le code postal de l'adresse du client, il permet au client de suivre le projet sur le portail sans se connecter.",
+        "Documents": "Documents",
+        "There are no documents on your project yet.": "Il n'y a pas encore de documents pour votre projet.",
+        "Signed": "Signé",
+        "Final": "Définitif",
+        "To read": "À lire",
+        "version %s": "version %s",
+        "%s pages": "%s p.",
+        "Documents for the client": "Documents pour le client",
+        "The papers the client finds on their project page in the portal. Each entry names a file attached to this project; a file not named here stays with the team.": "Les pièces que le client trouve sur la page de son projet dans le portail. Chaque entrée désigne un fichier joint à ce projet ; un fichier qui n'est pas cité ici reste auprès de l'équipe."
     },
     "nplurals=2; plural=(n != 1);"
 )

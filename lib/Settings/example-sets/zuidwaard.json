@@ -743,6 +743,13 @@
 					}
 				}
 			},
+			"files": [
+				{ "path": "zuidwaard/offerte-OFF-2026-0146.pdf" },
+				{ "path": "zuidwaard/machtiging-isde.pdf" },
+				{ "path": "zuidwaard/tekening-opstelling-v2.pdf" },
+				{ "path": "zuidwaard/warmteverliesberekening.pdf" },
+				{ "path": "zuidwaard/handleiding-thermoflux.pdf" }
+			],
 			"data": {
 				"title": "Warmtepomp Dijkweg 14",
 				"key": "BRA",
@@ -770,7 +777,14 @@
 				"memberGroups": [
 					"{{cast:monteurs.gid}}"
 				],
-				"defaultAssignee": "{{cast:kees.uid}}"
+				"defaultAssignee": "{{cast:kees.uid}}",
+				"clientDocuments": [
+					{ "file": "offerte-OFF-2026-0146.pdf", "title": "Offerte OFF-2026-0146, getekend", "date": "{{date:-29}}", "status": "signed", "pages": 6 },
+					{ "file": "machtiging-isde.pdf", "title": "Machtiging subsidieaanvraag ISDE", "date": "{{date:-29}}", "status": "signed" },
+					{ "file": "tekening-opstelling-v2.pdf", "title": "Tekening opstelling en leidingloop", "date": "{{date:-36}}", "status": "final", "version": 2 },
+					{ "file": "warmteverliesberekening.pdf", "title": "Warmteverliesberekening", "date": "{{date:-40}}", "status": "final" },
+					{ "file": "handleiding-thermoflux.pdf", "title": "Handleiding Thermoflux Aria en Touch", "date": "{{date:0}}", "status": "read" }
+				]
 			}
 		},
 		{

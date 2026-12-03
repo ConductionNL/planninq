@@ -1772,7 +1772,16 @@ OC.L10N.register(
         "Preparation for the client": "Përgatitja për klientin",
         "What the client can get ready before this visit, one point per entry.": "Çfarë mund të përgatisë klienti para kësaj vizite, një pikë për rresht.",
         "Client reference": "Referenca e klientit",
-        "The number the client knows this work by, as on the quote or the confirmation (for example a job number). With the postcode of the client's address it lets the client follow the project in the portal without signing in.": "Numri me të cilin klienti e njeh këtë punë, si në ofertë ose në konfirmim (për shembull një numër pune). Bashkë me kodin postar të adresës së klientit, i lejon klientit ta ndjekë projektin në portal pa u identifikuar."
+        "The number the client knows this work by, as on the quote or the confirmation (for example a job number). With the postcode of the client's address it lets the client follow the project in the portal without signing in.": "Numri me të cilin klienti e njeh këtë punë, si në ofertë ose në konfirmim (për shembull një numër pune). Bashkë me kodin postar të adresës së klientit, i lejon klientit ta ndjekë projektin në portal pa u identifikuar.",
+        "Documents": "Dokumente",
+        "There are no documents on your project yet.": "Projekti yt nuk ka ende dokumente.",
+        "Signed": "I nënshkruar",
+        "Final": "Përfundimtar",
+        "To read": "Për t'u lexuar",
+        "version %s": "versioni %s",
+        "%s pages": "%s fq.",
+        "Documents for the client": "Dokumente për klientin",
+        "The papers the client finds on their project page in the portal. Each entry names a file attached to this project; a file not named here stays with the team.": "Dokumentet që klienti gjen në faqen e projektit të tij në portal. Çdo zë emërton një skedar të bashkëngjitur këtij projekti; një skedar që nuk emërtohet këtu mbetet te ekipi."
     },
     "nplurals=2; plural=(n != 1);"
 )

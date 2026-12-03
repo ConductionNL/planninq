@@ -658,7 +658,7 @@ class PlanninqRegisterSchemaTest extends TestCase {
 			expected: ['enabled' => true, 'afleidingswijze' => 'ander_datumkenmerk', 'sourceDateProperty' => 'closedAt'],
 			actual: $project['archive']
 		);
-		self::assertSame(expected: '0.19.0', actual: $project['version']);
+		self::assertSame(expected: '0.20.0', actual: $project['version']);
 	}//end testAProjectDatesItsRetentionFromItsClosure()
 
 	/**

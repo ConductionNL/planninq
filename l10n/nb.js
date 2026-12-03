@@ -1772,7 +1772,16 @@ OC.L10N.register(
         "Preparation for the client": "Forberedelse for kunden",
         "What the client can get ready before this visit, one point per entry.": "Hva kunden kan gjøre klart før dette besøket, ett punkt per linje.",
         "Client reference": "Kundens referanse",
-        "The number the client knows this work by, as on the quote or the confirmation (for example a job number). With the postcode of the client's address it lets the client follow the project in the portal without signing in.": "Nummeret kunden kjenner dette arbeidet under, som på tilbudet eller bekreftelsen (for eksempel et oppdragsnummer). Sammen med postnummeret til kundens adresse kan kunden følge prosjektet i portalen uten å logge inn."
+        "The number the client knows this work by, as on the quote or the confirmation (for example a job number). With the postcode of the client's address it lets the client follow the project in the portal without signing in.": "Nummeret kunden kjenner dette arbeidet under, som på tilbudet eller bekreftelsen (for eksempel et oppdragsnummer). Sammen med postnummeret til kundens adresse kan kunden følge prosjektet i portalen uten å logge inn.",
+        "Documents": "Dokumenter",
+        "There are no documents on your project yet.": "Det er ingen dokumenter på prosjektet ditt ennå.",
+        "Signed": "Signert",
+        "Final": "Endelig",
+        "To read": "Til lesing",
+        "version %s": "versjon %s",
+        "%s pages": "%s s.",
+        "Documents for the client": "Dokumenter for kunden",
+        "The papers the client finds on their project page in the portal. Each entry names a file attached to this project; a file not named here stays with the team.": "Dokumentene kunden finner på prosjektsiden sin i portalen. Hver oppføring nevner en fil som er knyttet til dette prosjektet; en fil som ikke nevnes her, blir hos teamet."
     },
     "nplurals=2; plural=(n != 1);"
 )

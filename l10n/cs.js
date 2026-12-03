@@ -1772,7 +1772,16 @@ OC.L10N.register(
         "Preparation for the client": "Příprava pro klienta",
         "What the client can get ready before this visit, one point per entry.": "Co může klient připravit před touto návštěvou, jeden bod na řádek.",
         "Client reference": "Reference klienta",
-        "The number the client knows this work by, as on the quote or the confirmation (for example a job number). With the postcode of the client's address it lets the client follow the project in the portal without signing in.": "Číslo, pod kterým klient tuto práci zná, jako na nabídce nebo potvrzení (například číslo zakázky). Spolu s PSČ adresy klienta umožňuje klientovi sledovat projekt na portálu bez přihlášení."
+        "The number the client knows this work by, as on the quote or the confirmation (for example a job number). With the postcode of the client's address it lets the client follow the project in the portal without signing in.": "Číslo, pod kterým klient tuto práci zná, jako na nabídce nebo potvrzení (například číslo zakázky). Spolu s PSČ adresy klienta umožňuje klientovi sledovat projekt na portálu bez přihlášení.",
+        "Documents": "Dokumenty",
+        "There are no documents on your project yet.": "U tvého projektu zatím nejsou žádné dokumenty.",
+        "Signed": "Podepsáno",
+        "Final": "Konečné",
+        "To read": "K přečtení",
+        "version %s": "verze %s",
+        "%s pages": "%s s.",
+        "Documents for the client": "Dokumenty pro zákazníka",
+        "The papers the client finds on their project page in the portal. Each entry names a file attached to this project; a file not named here stays with the team.": "Dokumenty, které zákazník najde na stránce svého projektu na portálu. Každá položka uvádí soubor připojený k tomuto projektu; soubor, který zde není uveden, zůstává týmu."
     },
     "nplurals=2; plural=(n != 1);"
 )

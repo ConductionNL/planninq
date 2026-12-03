@@ -1772,7 +1772,16 @@ OC.L10N.register(
         "Preparation for the client": "Pregătire pentru client",
         "What the client can get ready before this visit, one point per entry.": "Ce poate pregăti clientul înainte de această vizită, câte un punct pe rând.",
         "Client reference": "Referința clientului",
-        "The number the client knows this work by, as on the quote or the confirmation (for example a job number). With the postcode of the client's address it lets the client follow the project in the portal without signing in.": "Numărul sub care clientul cunoaște această lucrare, ca pe ofertă sau pe confirmare (de exemplu un număr de lucrare). Împreună cu codul poștal al adresei clientului, îi permite clientului să urmărească proiectul în portal fără autentificare."
+        "The number the client knows this work by, as on the quote or the confirmation (for example a job number). With the postcode of the client's address it lets the client follow the project in the portal without signing in.": "Numărul sub care clientul cunoaște această lucrare, ca pe ofertă sau pe confirmare (de exemplu un număr de lucrare). Împreună cu codul poștal al adresei clientului, îi permite clientului să urmărească proiectul în portal fără autentificare.",
+        "Documents": "Documente",
+        "There are no documents on your project yet.": "Proiectul tău nu are încă documente.",
+        "Signed": "Semnat",
+        "Final": "Definitiv",
+        "To read": "De citit",
+        "version %s": "versiunea %s",
+        "%s pages": "%s pag.",
+        "Documents for the client": "Documente pentru client",
+        "The papers the client finds on their project page in the portal. Each entry names a file attached to this project; a file not named here stays with the team.": "Documentele pe care clientul le găsește pe pagina proiectului său în portal. Fiecare intrare numește un fișier atașat acestui proiect; un fișier care nu este numit aici rămâne la echipă."
     },
     "nplurals=2; plural=(n != 1);"
 )
