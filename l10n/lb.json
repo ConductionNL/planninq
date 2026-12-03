@@ -1748,7 +1748,8 @@
         "Finished": "Fäerdeg",
         "On hold": "Waart",
         "Taken care of": "Erleedegt",
-        "Busy": "Beschäftegt"
+        "Busy": "Beschäftegt",
+        "Messages": "Messagen"
     },
     "plurals": null
 }

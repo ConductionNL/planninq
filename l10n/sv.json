@@ -1748,7 +1748,8 @@
         "Finished": "Klart",
         "On hold": "Väntar",
         "Taken care of": "Fixat",
-        "Busy": "Upptagen"
+        "Busy": "Upptagen",
+        "Messages": "Meddelanden"
     },
     "plurals": null
 }

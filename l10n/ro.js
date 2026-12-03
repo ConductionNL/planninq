@@ -1749,7 +1749,8 @@ OC.L10N.register(
         "Finished": "Gata",
         "On hold": "În așteptare",
         "Taken care of": "Rezolvat",
-        "Busy": "Ocupat"
+        "Busy": "Ocupat",
+        "Messages": "Mesaje"
     },
     "nplurals=2; plural=(n != 1);"
 )

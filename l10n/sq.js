@@ -1749,7 +1749,8 @@ OC.L10N.register(
         "Finished": "Mbaroi",
         "On hold": "Në pritje",
         "Taken care of": "Kryer",
-        "Busy": "I zënë"
+        "Busy": "I zënë",
+        "Messages": "Mesazhe"
     },
     "nplurals=2; plural=(n != 1);"
 )

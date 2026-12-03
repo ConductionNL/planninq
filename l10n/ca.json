@@ -1748,7 +1748,8 @@
         "Finished": "Acabat",
         "On hold": "En espera",
         "Taken care of": "Fet",
-        "Busy": "Ocupat"
+        "Busy": "Ocupat",
+        "Messages": "Missatges"
     },
     "plurals": null
 }

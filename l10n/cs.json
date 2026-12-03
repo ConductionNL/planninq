@@ -1748,7 +1748,8 @@
         "Finished": "Hotovo",
         "On hold": "Čeká",
         "Taken care of": "Vyřízeno",
-        "Busy": "Zaneprázdněno"
+        "Busy": "Zaneprázdněno",
+        "Messages": "Zprávy"
     },
     "plurals": null
 }

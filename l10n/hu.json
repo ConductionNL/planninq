@@ -1748,7 +1748,8 @@
         "Finished": "Kész",
         "On hold": "Várakozik",
         "Taken care of": "Elintézve",
-        "Busy": "Foglalt"
+        "Busy": "Foglalt",
+        "Messages": "Üzenetek"
     },
     "plurals": null
 }

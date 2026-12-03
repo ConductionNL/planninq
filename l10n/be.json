@@ -1748,7 +1748,8 @@
         "Finished": "Гатова",
         "On hold": "Чакае",
         "Taken care of": "Зроблена",
-        "Busy": "Заняты"
+        "Busy": "Заняты",
+        "Messages": "Паведамленні"
     },
     "plurals": {}
 }

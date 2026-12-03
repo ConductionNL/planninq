@@ -1748,7 +1748,8 @@
         "Finished": "Terminé",
         "On hold": "En attente",
         "Taken care of": "Fait",
-        "Busy": "Occupé"
+        "Busy": "Occupé",
+        "Messages": "Messages"
     },
     "plurals": null
 }

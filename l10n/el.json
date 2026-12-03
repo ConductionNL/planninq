@@ -1748,7 +1748,8 @@
         "Finished": "Τελείωσε",
         "On hold": "Σε αναμονή",
         "Taken care of": "Έγινε",
-        "Busy": "Απασχολημένο"
+        "Busy": "Απασχολημένο",
+        "Messages": "Μηνύματα"
     },
     "plurals": null
 }

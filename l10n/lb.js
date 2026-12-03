@@ -1749,7 +1749,8 @@ OC.L10N.register(
         "Finished": "Fäerdeg",
         "On hold": "Waart",
         "Taken care of": "Erleedegt",
-        "Busy": "Beschäftegt"
+        "Busy": "Beschäftegt",
+        "Messages": "Messagen"
     },
     "nplurals=2; plural=(n != 1);"
 )

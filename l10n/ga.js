@@ -1749,7 +1749,8 @@ OC.L10N.register(
         "Finished": "Críochnaithe",
         "On hold": "Ar fionraí",
         "Taken care of": "Déanta",
-        "Busy": "Gnóthach"
+        "Busy": "Gnóthach",
+        "Messages": "Teachtaireachtaí"
     },
     "nplurals=2; plural=(n != 1);"
 )

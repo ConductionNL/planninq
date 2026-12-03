@@ -211,6 +211,11 @@
                             "type": "cta",
                             "page": "clientProjects",
                             "label": "Alles over je project"
+                        },
+                        {
+                            "type": "inbox",
+                            "label": "Berichten",
+                            "limit": 3
                         }
                     ]
                 },
@@ -468,6 +473,11 @@
                             "type": "cta",
                             "page": "clientProjects",
                             "label": "Alles over je project"
+                        },
+                        {
+                            "type": "inbox",
+                            "label": "Berichten",
+                            "limit": 3
                         }
                     ]
                 },

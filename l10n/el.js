@@ -1749,7 +1749,8 @@ OC.L10N.register(
         "Finished": "Τελείωσε",
         "On hold": "Σε αναμονή",
         "Taken care of": "Έγινε",
-        "Busy": "Απασχολημένο"
+        "Busy": "Απασχολημένο",
+        "Messages": "Μηνύματα"
     },
     "nplurals=2; plural=(n != 1);"
 )

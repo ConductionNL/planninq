@@ -1748,7 +1748,8 @@
         "Finished": "Gatavs",
         "On hold": "Gaida",
         "Taken care of": "Paveikts",
-        "Busy": "Aizņemts"
+        "Busy": "Aizņemts",
+        "Messages": "Ziņojumi"
     },
     "plurals": null
 }

@@ -1761,7 +1761,8 @@ OC.L10N.register(
         "Finished": "Klaar",
         "On hold": "Wacht",
         "Taken care of": "Gedaan",
-        "Busy": "Bezig"
+        "Busy": "Bezig",
+        "Messages": "Berichten"
     },
     "nplurals=2; plural=(n != 1);"
 )

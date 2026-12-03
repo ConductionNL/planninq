@@ -1760,7 +1760,8 @@
         "Finished": "Klaar",
         "On hold": "Wacht",
         "Taken care of": "Gedaan",
-        "Busy": "Bezig"
+        "Busy": "Bezig",
+        "Messages": "Berichten"
     },
     "plurals": {},
     "pluralForm": "nplurals=2; plural=(n != 1);"

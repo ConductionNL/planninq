@@ -1749,7 +1749,8 @@ OC.L10N.register(
         "Finished": "Valmis",
         "On hold": "Ootel",
         "Taken care of": "Tehtud",
-        "Busy": "Hõivatud"
+        "Busy": "Hõivatud",
+        "Messages": "Sõnumid"
     },
     "nplurals=2; plural=(n != 1);"
 )

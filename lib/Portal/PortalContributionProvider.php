@@ -272,6 +272,13 @@ class PortalContributionProvider {
 						'page' => 'clientProjects',
 						'label' => 'Everything about your project',
 					],
+					// The newest messages of every inbox (portaliq's `inbox`
+					// block), so the overview shows what the client was sent.
+					[
+						'type' => 'inbox',
+						'label' => 'Messages',
+						'limit' => 3,
+					],
 				],
 			],
 			[

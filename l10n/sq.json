@@ -1748,7 +1748,8 @@
         "Finished": "Mbaroi",
         "On hold": "Në pritje",
         "Taken care of": "Kryer",
-        "Busy": "I zënë"
+        "Busy": "I zënë",
+        "Messages": "Mesazhe"
     },
     "plurals": {}
 }

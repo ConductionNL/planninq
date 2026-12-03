@@ -1749,7 +1749,8 @@ OC.L10N.register(
         "Finished": "Fertig",
         "On hold": "Wartet",
         "Taken care of": "Erledigt",
-        "Busy": "In Arbeit"
+        "Busy": "In Arbeit",
+        "Messages": "Nachrichten"
     },
     "nplurals=2; plural=(n != 1);"
 )

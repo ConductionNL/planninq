@@ -1748,7 +1748,8 @@
         "Finished": "Готово",
         "On hold": "Чека",
         "Taken care of": "Завршено",
-        "Busy": "Зафатено"
+        "Busy": "Зафатено",
+        "Messages": "Пораки"
     },
     "plurals": null
 }

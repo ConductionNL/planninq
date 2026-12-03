@@ -1748,7 +1748,8 @@
         "Finished": "Valmis",
         "On hold": "Odottaa",
         "Taken care of": "Hoidettu",
-        "Busy": "Varattu"
+        "Busy": "Varattu",
+        "Messages": "Viestit"
     },
     "plurals": null
 }

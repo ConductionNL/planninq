@@ -1748,7 +1748,8 @@
         "Finished": "Færdig",
         "On hold": "Venter",
         "Taken care of": "Klaret",
-        "Busy": "Optaget"
+        "Busy": "Optaget",
+        "Messages": "Beskeder"
     },
     "plurals": null
 }

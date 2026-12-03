@@ -47,7 +47,7 @@ final class PortalManifestWordsTest extends TestCase {
 		$manifest = $this->client(language: 'nl');
 
 		self::assertSame(
-			['Mijn project', 'Overzicht', 'Je afspraken', 'Mijn project', 'Alles over je project'],
+			['Mijn project', 'Overzicht', 'Je afspraken', 'Mijn project', 'Alles over je project', 'Berichten'],
 			$this->overviewWords(manifest: $manifest)
 		);
 		self::assertSame('Loopt', $manifest['collections'][0]['fieldConfigs']['status']['valueLabels']['active']);
@@ -64,7 +64,7 @@ final class PortalManifestWordsTest extends TestCase {
 		$manifest = $this->client(language: 'en');
 
 		self::assertSame(
-			['My project', 'Overview', 'Your appointments', 'My project', 'Everything about your project'],
+			['My project', 'Overview', 'Your appointments', 'My project', 'Everything about your project', 'Messages'],
 			$this->overviewWords(manifest: $manifest)
 		);
 		self::assertSame('Under way', $manifest['collections'][0]['fieldConfigs']['status']['valueLabels']['active']);
