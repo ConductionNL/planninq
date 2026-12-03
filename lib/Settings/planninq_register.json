@@ -3,7 +3,7 @@
   "info": {
     "title": "Planninq Register",
     "description": "Register containing all schemas for the Planninq application.",
-    "version": "0.42.2"
+    "version": "0.43.0"
   },
   "x-openregister": {
     "type": "application",
@@ -674,7 +674,7 @@
       "project": {
         "slug": "project",
         "icon": "FolderOutline",
-        "version": "0.18.0",
+        "version": "0.19.0",
         "title": "Project",
         "description": "A container grouping related tasks and kanban columns, optionally delivered for a client against a budget. Maps to schema:CreativeWork.",
         "x-schema-org": "schema:CreativeWork",
@@ -1021,6 +1021,13 @@
             "format": "uuid",
             "nullable": true,
             "x-external-register": "pipelinq"
+          },
+          "clientReference": {
+            "title": "Client reference",
+            "type": "string",
+            "description": "The number the client knows this work by, as on the quote or the confirmation (for example a job number). With the postcode of the client's address it lets the client follow the project in the portal without signing in.",
+            "nullable": true,
+            "maxLength": 40
           },
           "billable": {
             "title": "Billable",

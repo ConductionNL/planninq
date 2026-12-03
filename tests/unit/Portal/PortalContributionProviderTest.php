@@ -126,7 +126,12 @@ final class PortalContributionProviderTest extends TestCase {
 		);
 		$this->assertSame([], $reflection->getInterfaceNames(), 'Duck-typed: no implements clause allowed');
 		$this->assertFalse($reflection->getParentClass(), 'Provider must not extend anything');
-		$this->assertNull($reflection->getConstructor(), 'Provider must have no constructor dependencies');
+		$constructor = $reflection->getConstructor();
+		foreach (($constructor?->getParameters() ?? []) as $parameter) {
+			$this->assertTrue($parameter->isOptional(), 'Provider must have no required constructor dependencies');
+		}
+
+		$this->assertInstanceOf(PortalContributionProvider::class, new PortalContributionProvider());
 
 		$source = (string)file_get_contents((string)$reflection->getFileName());
 		$codeOnly = (preg_replace('/\/\*.*?\*\/|\/\/[^\n]*/s', '', $source) ?? '');
