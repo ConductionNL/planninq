@@ -3,7 +3,7 @@
 	"after": [
 		"pipelinq"
 	],
-	"$comment": "planninq's part of the Zuidwaard example set: the field work of Zuidwaard Installatietechniek, planned by Ilse de Wit. Warmtepompen Havenkwartier (24 heat pumps for Woonstichting De Waard, crew Kees Rozendaal and apprentice Niek van Doorn, phases per block), the December maintenance round of Youssef Haddaoui, the heat pump at Wilma Brands', Dijkweg 14 (crew 1 installed it in two days, commissioning today at 14.00, after the boards zuidwaard/PtOverview and PtProject), the solar panels on Garage Van Rijn's workshop roof (Bram Oosterhof) and the service project with an urgent fault at Schoolstraat 9. Each project has the columns Te plannen, Ingepland, Bezig and Klaar; the done work has its hours; the view Planning buitendienst shows all five. The customer projects find their pipelinq client by customer number, Wilma's by her e-mail address, so this runs after pipelinq. Dates are offsets. planninq stamps completedAt itself when a task is done, so the set does not declare it.",
+	"$comment": "planninq's part of the Zuidwaard example set: the field work of Zuidwaard Installatietechniek, planned by Ilse de Wit. Warmtepompen Havenkwartier (24 heat pumps for Woonstichting De Waard, crew Kees Rozendaal and apprentice Niek van Doorn, phases per block; today Niek prepares Havenkade 6 on his own, so the technicians' start page lists a job of his), the December maintenance round of Youssef Haddaoui, the heat pump at Wilma Brands', Dijkweg 14 (crew 1 installed it in two days, commissioning today at 14.00, after the boards zuidwaard/PtOverview and PtProject), the solar panels on Garage Van Rijn's workshop roof (Bram Oosterhof) and the service project with an urgent fault at Schoolstraat 9. Each project has the columns Te plannen, Ingepland, Bezig and Klaar; the done work has its hours; the view Planning buitendienst shows all five. The customer projects find their pipelinq client by customer number, Wilma's by her e-mail address, so this runs after pipelinq. Dates are offsets. planninq stamps completedAt itself when a task is done, so the set does not declare it.",
 	"objects": [
 		{
 			"key": "zw-label-warmtepomp",
@@ -258,7 +258,7 @@
 				"priority": "normal",
 				"project": "{{object:zw-project-havenkwartier.id}}",
 				"column": "{{object:zw-col-havenkwartier-ingepland.id}}",
-				"columnOrder": 0,
+				"columnOrder": 1,
 				"assignedTo": "{{cast:kees.uid}}",
 				"dueDate": "{{date:1}}",
 				"labels": [
@@ -301,6 +301,48 @@
 			}
 		},
 		{
+			"key": "zw-task-havenkwartier-havenkade-6-voorbereiden",
+			"register": "planninq",
+			"schema": "task",
+			"data": {
+				"title": "Havenkade 6: leidingwerk en boilervat voorbereiden",
+				"status": "open",
+				"priority": "normal",
+				"project": "{{object:zw-project-havenkwartier.id}}",
+				"column": "{{object:zw-col-havenkwartier-ingepland.id}}",
+				"columnOrder": 0,
+				"assignedTo": "{{cast:niek.uid}}",
+				"dueDate": "{{date:0}}",
+				"labels": [
+					"{{object:zw-label-warmtepomp.id}}"
+				],
+				"startDate": "{{date:0}}",
+				"sharedWith": [
+					"{{cast:kees.uid}}"
+				],
+				"description": "Niek legt vanmiddag de leidingen naar de binnenmodule klaar en zet het boilervat op zijn plek, zodat Kees morgen meteen kan aansluiten. Sleutel ophalen bij de bewoner, die werkt thuis.",
+				"estimatedDuration": 180,
+				"checklist": [
+					{
+						"id": "havenkade-6-voor-1",
+						"text": "Sleutel opgehaald bij de bewoner",
+						"done": false
+					},
+					{
+						"id": "havenkade-6-voor-2",
+						"text": "Leidingen naar de binnenmodule gelegd",
+						"done": false
+					},
+					{
+						"id": "havenkade-6-voor-3",
+						"text": "Boilervat op zijn plek",
+						"done": false
+					}
+				],
+				"phase": "{{object:zw-phase-blok-a.id}}"
+			}
+		},
+		{
 			"key": "zw-task-havenkwartier-havenkade-8",
 			"register": "planninq",
 			"schema": "task",
@@ -310,7 +352,7 @@
 				"priority": "normal",
 				"project": "{{object:zw-project-havenkwartier.id}}",
 				"column": "{{object:zw-col-havenkwartier-ingepland.id}}",
-				"columnOrder": 1,
+				"columnOrder": 2,
 				"assignedTo": "{{cast:kees.uid}}",
 				"dueDate": "{{date:2}}",
 				"labels": [
@@ -334,7 +376,7 @@
 				"priority": "normal",
 				"project": "{{object:zw-project-havenkwartier.id}}",
 				"column": "{{object:zw-col-havenkwartier-ingepland.id}}",
-				"columnOrder": 2,
+				"columnOrder": 3,
 				"assignedTo": "{{cast:kees.uid}}",
 				"dueDate": "{{date:5}}",
 				"labels": [
