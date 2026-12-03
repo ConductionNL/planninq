@@ -146,7 +146,7 @@ final class PortalContributionProviderTest extends TestCase {
 	 * @spec openspec/changes/portal-contribution/specs/portal-contribution/spec.md
 	 */
 	public function testAudienceMethodsDeclareExternalEmployee(): void {
-		$this->assertSame(['external-employee'], $this->provider->getAudiences());
+		$this->assertSame(['external-employee', 'client', 'customer'], $this->provider->getAudiences());
 		$this->assertSame('external-employee', $this->provider->getAudience());
 		$this->assertContains(
 			$this->provider->getAudience(),
@@ -164,7 +164,7 @@ final class PortalContributionProviderTest extends TestCase {
 	 * @spec openspec/changes/portal-contribution/specs/portal-contribution/spec.md
 	 */
 	public function testGetContributionIsFailClosedForOtherAudiences(): void {
-		foreach (['client', 'customer', 'supplier', ''] as $audience) {
+		foreach (['supplier', 'citizen', 'student', ''] as $audience) {
 			$subject = self::CONTRACTOR_SUBJECT;
 			$subject['audience'] = $audience;
 			$this->assertNull(
@@ -329,6 +329,93 @@ final class PortalContributionProviderTest extends TestCase {
 		}
 
 	}//end testManifestReferencesOnlyRealNonLeakingProperties()
+
+	/**
+	 * Scenario: a client reads their own projects, and the phases and tasks of those projects through the project.
+	 *
+	 * @return void
+	 *
+	 * @spec openspec/changes/client-follows-their-project/specs/portal-contribution/spec.md
+	 */
+	public function testClientReadsTheirProjectsAndFollowsThemThroughTheProject(): void {
+		$subject = self::CONTRACTOR_SUBJECT;
+		$subject['audience'] = 'client';
+		$manifest = $this->provider->getContribution($subject);
+		$subject['audience'] = 'customer';
+		$this->assertSame($manifest, $this->provider->getContribution($subject), 'a household reads what an organisation reads');
+
+		$this->assertIsArray($manifest);
+		$this->assertSame([], $manifest['actions'], 'a client only reads');
+		$collections = array_column($manifest['collections'], null, 'id');
+		$this->assertSame(['clientProjects', 'clientPhases', 'clientAppointments'], array_keys($collections));
+
+		$projects = $collections['clientProjects'];
+		$this->assertSame('project', $projects['schema']);
+		$this->assertSame('client', $projects['scopeField']);
+		$this->assertSame('clientRef', $projects['scopeClaim']);
+		$this->assertArrayNotHasKey('via', $projects);
+
+		foreach (['clientPhases' => 'projectPhase', 'clientAppointments' => 'task'] as $id => $schema) {
+			$collection = $collections[$id];
+			$this->assertSame($schema, $collection['schema']);
+			$this->assertSame('project', $collection['scopeField']);
+			$this->assertSame('clientRef', $collection['scopeClaim']);
+			$this->assertSame(
+				['register' => 'planninq', 'schema' => 'project', 'scopeField' => 'client', 'targetField' => 'id', 'match' => 'scopeField'],
+				$collection['via'],
+				"{$id} follows the client's own projects, one hop"
+			);
+		}
+
+		foreach ($manifest['pages'] as $page) {
+			foreach ($page['blocks'] as $block) {
+				$this->assertArrayHasKey($block['collection'], $collections, 'a page block names a collection of this manifest');
+			}
+		}
+
+	}//end testClientReadsTheirProjectsAndFollowsThemThroughTheProject()
+
+	/**
+	 * Drift pin: the client's collections name real properties and keep staff, budget and board fields back.
+	 *
+	 * @return void
+	 *
+	 * @spec openspec/changes/client-follows-their-project/specs/portal-contribution/spec.md
+	 */
+	public function testClientManifestReferencesOnlyRealNonLeakingProperties(): void {
+		$schemas = $this->register['components']['schemas'];
+		$subject = self::CONTRACTOR_SUBJECT;
+		$subject['audience'] = 'client';
+		$manifest = $this->provider->getContribution($subject);
+		$internal = [
+			'budgetAmount',
+			'budgetHours',
+			'hourlyRate',
+			'billingModel',
+			'billable',
+			'healthOverall',
+			'column',
+			'columnOrder',
+			'estimatedDuration',
+			'percentComplete',
+			'zaakUuid',
+			'caseReference',
+			'calendarEventUid',
+			'client',
+		];
+
+		foreach ($manifest['collections'] as $collection) {
+			$properties = $schemas[$collection['schema']]['properties'];
+			$this->assertArrayHasKey($collection['scopeField'], $properties);
+			$this->assertArrayHasKey($collection['via']['scopeField'] ?? $collection['scopeField'], $schemas[$collection['via']['schema'] ?? $collection['schema']]['properties']);
+			foreach ($collection['fields'] as $field) {
+				$this->assertArrayHasKey($field, $properties, "projected field '{$field}' must exist on '{$collection['schema']}'");
+				$this->assertNotContains($field, self::NC_UID_FIELDS, "'{$field}' is a Nextcloud-uid field (A4)");
+				$this->assertNotContains($field, $internal, "'{$field}' stays with the office");
+			}
+		}
+
+	}//end testClientManifestReferencesOnlyRealNonLeakingProperties()
 
 	/**
 	 * The register slug every portal collection reads from.

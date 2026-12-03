@@ -162,19 +162,158 @@ class PortalContributionProvider {
 	];
 
 	/**
+	 * The client claim every `client` read scopes on.
+	 *
+	 * Planninq's own claim (`claims.planninq.clientRef` on the portal account),
+	 * holding the uuid of the pipelinq client a project names in `client`. Its
+	 * own namespace, so a household that only follows its installation is not
+	 * also given the organisation pages another app serves on a client id.
+	 *
+	 * @var string
+	 */
+	private const CLIENT_CLAIM = 'clientRef';
+
+	/**
+	 * The one-hop join from a project's rows to the client's projects.
+	 *
+	 * A phase or a task names its project, not its client: portaliq first finds
+	 * the client's own projects (`project.client` equals the claim) and then
+	 * keeps the rows whose `project` is one of them (reverse join, `match:
+	 * scopeField`). An empty project set yields no rows.
+	 *
+	 * @var array<string, string>
+	 */
+	private const VIA_CLIENT_PROJECTS = [
+		'register' => self::REGISTER,
+		'schema' => 'project',
+		'scopeField' => 'client',
+		'targetField' => 'id',
+		'match' => 'scopeField',
+	];
+
+	/**
+	 * The page group the client's project pages sit in.
+	 *
+	 * @var string
+	 */
+	public const GROUP_CLIENT = 'Mijn project';
+
+	/**
+	 * The `client` manifest, as clientContribution() returns it.
+	 *
+	 * @var array<string, mixed>
+	 */
+	private const CLIENT_MANIFEST = [
+		'label' => self::GROUP_CLIENT,
+		'pages' => [
+			[
+				'id' => 'clientProjects',
+				'label' => 'Mijn project',
+				'group' => self::GROUP_CLIENT,
+				'icon' => 'HomeOutline',
+				'blocks' => [
+					['type' => 'collection', 'collection' => 'clientProjects'],
+					['type' => 'detail', 'collection' => 'clientProjects'],
+					['type' => 'collection', 'collection' => 'clientPhases'],
+				],
+			],
+			[
+				'id' => 'clientAppointments',
+				'label' => 'Mijn afspraken',
+				'group' => self::GROUP_CLIENT,
+				'icon' => 'Calendar',
+				'blocks' => [
+					['type' => 'collection', 'collection' => 'clientAppointments'],
+					['type' => 'detail', 'collection' => 'clientAppointments'],
+				],
+			],
+		],
+		'collections' => [
+			[
+				'id' => 'clientProjects',
+				'register' => self::REGISTER,
+				'schema' => 'project',
+				'scopeField' => 'client',
+				'scopeClaim' => self::CLIENT_CLAIM,
+				'label' => 'Mijn project',
+				'listable' => true,
+				'fields' => [
+					'title',
+					'description',
+					'status',
+					'startDate',
+					'endDate',
+				],
+				'defaultSort' => [
+					'field' => 'startDate',
+					'direction' => 'desc',
+				],
+			],
+			[
+				'id' => 'clientPhases',
+				'register' => self::REGISTER,
+				'schema' => 'projectPhase',
+				'scopeField' => 'project',
+				'scopeClaim' => self::CLIENT_CLAIM,
+				'via' => self::VIA_CLIENT_PROJECTS,
+				'label' => 'Stappen',
+				'listable' => true,
+				'fields' => [
+					'title',
+					'project',
+					'status',
+					'order',
+					'startDate',
+					'endDate',
+				],
+				'defaultSort' => [
+					'field' => 'order',
+					'direction' => 'asc',
+				],
+			],
+			[
+				'id' => 'clientAppointments',
+				'register' => self::REGISTER,
+				'schema' => 'task',
+				'scopeField' => 'project',
+				'scopeClaim' => self::CLIENT_CLAIM,
+				'via' => self::VIA_CLIENT_PROJECTS,
+				'label' => 'Mijn afspraken',
+				'listable' => true,
+				'fields' => [
+					'title',
+					'description',
+					'status',
+					'project',
+					'phase',
+					'startDate',
+					'dueDate',
+					'completedAt',
+				],
+				'defaultSort' => [
+					'field' => 'startDate',
+					'direction' => 'asc',
+				],
+			],
+		],
+		'actions' => [],
+		'notifications' => [],
+	];
+
+	/**
 	 * The audiences this provider contributes to (contract v2, preferred).
 	 *
 	 * The registry probes for this method first. Planninq serves external
-	 * contractors (`external-employee`) only — the client project-view is
-	 * deliberately out of scope (no client reference exists in the Planninq
-	 * data model).
+	 * contractors (`external-employee`) and the clients its projects are for:
+	 * an organisation (`client`) or a household (`customer`), both found
+	 * through `project.client`, the pipelinq client a project is done for.
 	 *
 	 * @return array<int, string> The audience identifiers.
 	 *
 	 * @spec openspec/changes/portal-contribution/specs/portal-contribution/spec.md
 	 */
 	public function getAudiences(): array {
-		return ['external-employee'];
+		return ['external-employee', 'client', 'customer'];
 	}//end getAudiences()
 
 	/**
@@ -214,6 +353,10 @@ class PortalContributionProvider {
 			return $this->externalEmployeeContribution();
 		}
 
+		if ($audience === 'client' || $audience === 'customer') {
+			return $this->clientContribution();
+		}
+
 		return null;
 	}//end getContribution()
 
@@ -238,4 +381,23 @@ class PortalContributionProvider {
 	private function externalEmployeeContribution(): array {
 		return self::EXTERNAL_EMPLOYEE_MANIFEST;
 	}//end externalEmployeeContribution()
+
+	/**
+	 * Manifest for the `client` and `customer` audiences (the client a project is done for).
+	 *
+	 * Read-only. The client's projects are those whose `client` equals the
+	 * account's `clientRef` claim; their phases and tasks follow through the
+	 * project (one-hop reverse join). An account without the claim reads
+	 * nothing (fail-closed). Every collection is field-projected: the staff
+	 * identity, board structure, budget, billing, health and case fields never
+	 * reach the client. A task shows as an appointment: what happens, when, and
+	 * whether it is done.
+	 *
+	 * @return array<string, mixed> The client manifest.
+	 *
+	 * @spec openspec/changes/client-follows-their-project/specs/portal-contribution/spec.md
+	 */
+	private function clientContribution(): array {
+		return self::CLIENT_MANIFEST;
+	}//end clientContribution()
 }//end class

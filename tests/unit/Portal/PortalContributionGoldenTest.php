@@ -46,6 +46,8 @@ final class PortalContributionGoldenTest extends TestCase {
 		$subjects = [
 			'external employee' => ['audience' => 'external-employee', 'subjectRef' => '00000000-0000-0000-0000-000000000001'],
 			'external employee, high' => ['audience' => 'external-employee', 'trustLevel' => 'high'],
+			'client' => ['audience' => 'client', 'subjectRef' => '00000000-0000-0000-0000-000000000002'],
+			'customer' => ['audience' => 'customer'],
 			'citizen' => ['audience' => 'citizen'],
 			'no audience' => [],
 			'audience in other case' => ['audience' => 'External-Employee'],

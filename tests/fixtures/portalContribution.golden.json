@@ -1,6 +1,8 @@
 {
     "audiences": [
-        "external-employee"
+        "external-employee",
+        "client",
+        "customer"
     ],
     "audience": "external-employee",
     "contribution": {
@@ -148,6 +150,252 @@
                     ]
                 }
             ],
+            "notifications": []
+        },
+        "client": {
+            "label": "Mijn project",
+            "pages": [
+                {
+                    "id": "clientProjects",
+                    "label": "Mijn project",
+                    "group": "Mijn project",
+                    "icon": "HomeOutline",
+                    "blocks": [
+                        {
+                            "type": "collection",
+                            "collection": "clientProjects"
+                        },
+                        {
+                            "type": "detail",
+                            "collection": "clientProjects"
+                        },
+                        {
+                            "type": "collection",
+                            "collection": "clientPhases"
+                        }
+                    ]
+                },
+                {
+                    "id": "clientAppointments",
+                    "label": "Mijn afspraken",
+                    "group": "Mijn project",
+                    "icon": "Calendar",
+                    "blocks": [
+                        {
+                            "type": "collection",
+                            "collection": "clientAppointments"
+                        },
+                        {
+                            "type": "detail",
+                            "collection": "clientAppointments"
+                        }
+                    ]
+                }
+            ],
+            "collections": [
+                {
+                    "id": "clientProjects",
+                    "register": "planninq",
+                    "schema": "project",
+                    "scopeField": "client",
+                    "scopeClaim": "clientRef",
+                    "label": "Mijn project",
+                    "listable": true,
+                    "fields": [
+                        "title",
+                        "description",
+                        "status",
+                        "startDate",
+                        "endDate"
+                    ],
+                    "defaultSort": {
+                        "field": "startDate",
+                        "direction": "desc"
+                    }
+                },
+                {
+                    "id": "clientPhases",
+                    "register": "planninq",
+                    "schema": "projectPhase",
+                    "scopeField": "project",
+                    "scopeClaim": "clientRef",
+                    "via": {
+                        "register": "planninq",
+                        "schema": "project",
+                        "scopeField": "client",
+                        "targetField": "id",
+                        "match": "scopeField"
+                    },
+                    "label": "Stappen",
+                    "listable": true,
+                    "fields": [
+                        "title",
+                        "project",
+                        "status",
+                        "order",
+                        "startDate",
+                        "endDate"
+                    ],
+                    "defaultSort": {
+                        "field": "order",
+                        "direction": "asc"
+                    }
+                },
+                {
+                    "id": "clientAppointments",
+                    "register": "planninq",
+                    "schema": "task",
+                    "scopeField": "project",
+                    "scopeClaim": "clientRef",
+                    "via": {
+                        "register": "planninq",
+                        "schema": "project",
+                        "scopeField": "client",
+                        "targetField": "id",
+                        "match": "scopeField"
+                    },
+                    "label": "Mijn afspraken",
+                    "listable": true,
+                    "fields": [
+                        "title",
+                        "description",
+                        "status",
+                        "project",
+                        "phase",
+                        "startDate",
+                        "dueDate",
+                        "completedAt"
+                    ],
+                    "defaultSort": {
+                        "field": "startDate",
+                        "direction": "asc"
+                    }
+                }
+            ],
+            "actions": [],
+            "notifications": []
+        },
+        "customer": {
+            "label": "Mijn project",
+            "pages": [
+                {
+                    "id": "clientProjects",
+                    "label": "Mijn project",
+                    "group": "Mijn project",
+                    "icon": "HomeOutline",
+                    "blocks": [
+                        {
+                            "type": "collection",
+                            "collection": "clientProjects"
+                        },
+                        {
+                            "type": "detail",
+                            "collection": "clientProjects"
+                        },
+                        {
+                            "type": "collection",
+                            "collection": "clientPhases"
+                        }
+                    ]
+                },
+                {
+                    "id": "clientAppointments",
+                    "label": "Mijn afspraken",
+                    "group": "Mijn project",
+                    "icon": "Calendar",
+                    "blocks": [
+                        {
+                            "type": "collection",
+                            "collection": "clientAppointments"
+                        },
+                        {
+                            "type": "detail",
+                            "collection": "clientAppointments"
+                        }
+                    ]
+                }
+            ],
+            "collections": [
+                {
+                    "id": "clientProjects",
+                    "register": "planninq",
+                    "schema": "project",
+                    "scopeField": "client",
+                    "scopeClaim": "clientRef",
+                    "label": "Mijn project",
+                    "listable": true,
+                    "fields": [
+                        "title",
+                        "description",
+                        "status",
+                        "startDate",
+                        "endDate"
+                    ],
+                    "defaultSort": {
+                        "field": "startDate",
+                        "direction": "desc"
+                    }
+                },
+                {
+                    "id": "clientPhases",
+                    "register": "planninq",
+                    "schema": "projectPhase",
+                    "scopeField": "project",
+                    "scopeClaim": "clientRef",
+                    "via": {
+                        "register": "planninq",
+                        "schema": "project",
+                        "scopeField": "client",
+                        "targetField": "id",
+                        "match": "scopeField"
+                    },
+                    "label": "Stappen",
+                    "listable": true,
+                    "fields": [
+                        "title",
+                        "project",
+                        "status",
+                        "order",
+                        "startDate",
+                        "endDate"
+                    ],
+                    "defaultSort": {
+                        "field": "order",
+                        "direction": "asc"
+                    }
+                },
+                {
+                    "id": "clientAppointments",
+                    "register": "planninq",
+                    "schema": "task",
+                    "scopeField": "project",
+                    "scopeClaim": "clientRef",
+                    "via": {
+                        "register": "planninq",
+                        "schema": "project",
+                        "scopeField": "client",
+                        "targetField": "id",
+                        "match": "scopeField"
+                    },
+                    "label": "Mijn afspraken",
+                    "listable": true,
+                    "fields": [
+                        "title",
+                        "description",
+                        "status",
+                        "project",
+                        "phase",
+                        "startDate",
+                        "dueDate",
+                        "completedAt"
+                    ],
+                    "defaultSort": {
+                        "field": "startDate",
+                        "direction": "asc"
+                    }
+                }
+            ],
+            "actions": [],
             "notifications": []
         },
         "citizen": null,
