@@ -1783,6 +1783,7 @@ OC.L10N.register(
         "Documents for the client": "Documentos para o cliente",
         "The papers the client finds on their project page in the portal. Each entry names a file attached to this project; a file not named here stays with the team.": "Os documentos que o cliente encontra na página do seu projeto no portal. Cada entrada indica um ficheiro anexado a este projeto; um ficheiro não indicado aqui fica com a equipa.",
         "Money and subsidy": "Dinheiro e subsídio",
+        "Invoices": "Faturas",
         "Money line for the client": "Linha financeira para o cliente",
         "What the client reads": "O que o cliente lê",
         "The amount or the arrangement, written the way the client reads it.": "O valor ou o acordo, tal como o cliente o lê."

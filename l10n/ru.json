@@ -1782,6 +1782,7 @@
         "Documents for the client": "Документы для клиента",
         "The papers the client finds on their project page in the portal. Each entry names a file attached to this project; a file not named here stays with the team.": "Документы, которые клиент видит на странице своего проекта на портале. Каждая запись указывает файл, прикреплённый к этому проекту; файл, не указанный здесь, остаётся у команды.",
         "Money and subsidy": "Деньги и субсидия",
+        "Invoices": "Счета",
         "Money line for the client": "Денежная строка для клиента",
         "What the client reads": "Что читает клиент",
         "The amount or the arrangement, written the way the client reads it.": "Сумма или договорённость в том виде, в каком их читает клиент."

@@ -1783,6 +1783,7 @@ OC.L10N.register(
         "Documents for the client": "Dokumendid kliendile",
         "The papers the client finds on their project page in the portal. Each entry names a file attached to this project; a file not named here stays with the team.": "Dokumendid, mille klient leiab portaalis oma projekti lehelt. Iga kirje nimetab sellele projektile lisatud faili; siin nimetamata fail jääb meeskonnale.",
         "Money and subsidy": "Raha ja toetus",
+        "Invoices": "Arved",
         "Money line for the client": "Raharida kliendile",
         "What the client reads": "Mida klient loeb",
         "The amount or the arrangement, written the way the client reads it.": "Summa või kokkulepe nii, nagu klient seda loeb."

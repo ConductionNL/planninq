@@ -1782,6 +1782,7 @@
         "Documents for the client": "Asiakirjat asiakkaalle",
         "The papers the client finds on their project page in the portal. Each entry names a file attached to this project; a file not named here stays with the team.": "Asiakirjat, jotka asiakas löytää portaalin projektisivultaan. Jokainen merkintä nimeää tähän projektiin liitetyn tiedoston; tiedosto, jota ei nimetä tässä, jää tiimille.",
         "Money and subsidy": "Raha ja tuki",
+        "Invoices": "Laskut",
         "Money line for the client": "Asiakkaan rahatieto",
         "What the client reads": "Mitä asiakas lukee",
         "The amount or the arrangement, written the way the client reads it.": "Summa tai sopimus siinä muodossa kuin asiakas sen lukee."

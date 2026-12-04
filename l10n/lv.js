@@ -1783,6 +1783,7 @@ OC.L10N.register(
         "Documents for the client": "Dokumenti klientam",
         "The papers the client finds on their project page in the portal. Each entry names a file attached to this project; a file not named here stays with the team.": "Dokumenti, ko klients atrod sava projekta lapā portālā. Katrs ieraksts nosauc šim projektam pievienotu failu; fails, kas šeit nav nosaukts, paliek komandai.",
         "Money and subsidy": "Nauda un subsīdija",
+        "Invoices": "Rēķini",
         "Money line for the client": "Naudas rinda klientam",
         "What the client reads": "Ko lasa klients",
         "The amount or the arrangement, written the way the client reads it.": "Summa vai vienošanās tā, kā to lasa klients."

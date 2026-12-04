@@ -361,6 +361,11 @@
                             "type": "collection",
                             "collection": "clientMoney",
                             "label": "Geld en subsidie",
+                            "headLink": {
+                                "label": "Facturen",
+                                "app": "shillinq",
+                                "page": "salesInvoices"
+                            },
                             "display": "rows",
                             "sort": {
                                 "field": "order",
@@ -819,6 +824,11 @@
                             "type": "collection",
                             "collection": "clientMoney",
                             "label": "Geld en subsidie",
+                            "headLink": {
+                                "label": "Facturen",
+                                "app": "shillinq",
+                                "page": "salesInvoices"
+                            },
                             "display": "rows",
                             "sort": {
                                 "field": "order",

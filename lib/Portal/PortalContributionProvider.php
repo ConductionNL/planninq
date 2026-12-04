@@ -432,6 +432,13 @@ class PortalContributionProvider {
 						'type' => 'collection',
 						'collection' => 'clientMoney',
 						'label' => 'Money and subsidy',
+						// The board's "Facturen" beside the heading: the
+						// client's invoices, a page of the invoicing app.
+						'headLink' => [
+							'label' => 'Invoices',
+							'app' => 'shillinq',
+							'page' => 'salesInvoices',
+						],
 						'display' => 'rows',
 						'sort' => [
 							'field' => 'order',

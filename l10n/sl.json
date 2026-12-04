@@ -1782,6 +1782,7 @@
         "Documents for the client": "Dokumenti za stranko",
         "The papers the client finds on their project page in the portal. Each entry names a file attached to this project; a file not named here stays with the team.": "Dokumenti, ki jih stranka najde na strani svojega projekta na portalu. Vsak vnos navaja datoteko, pripeto k temu projektu; datoteka, ki tu ni navedena, ostane pri ekipi.",
         "Money and subsidy": "Denar in subvencija",
+        "Invoices": "Računi",
         "Money line for the client": "Denarna vrstica za stranko",
         "What the client reads": "Kaj prebere stranka",
         "The amount or the arrangement, written the way the client reads it.": "Znesek ali dogovor, kot ga prebere stranka."
