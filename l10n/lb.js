@@ -1787,7 +1787,8 @@ OC.L10N.register(
         "Money line for the client": "Suenzeil fir de Client",
         "What the client reads": "Wat de Client liest",
         "The amount or the arrangement, written the way the client reads it.": "De Betrag oder d'Ofmaachung, sou wéi de Client se liest.",
-        "Note under the money lines": "Notiz ënner de Suenzeilen"
+        "Note under the money lines": "Notiz ënner de Suenzeilen",
+        "Photos": "Fotoen"
     },
     "nplurals=2; plural=(n != 1);"
 )

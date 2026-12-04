@@ -1799,7 +1799,8 @@ OC.L10N.register(
         "Money line for the client": "Geldregel voor de klant",
         "What the client reads": "Wat de klant leest",
         "The amount or the arrangement, written the way the client reads it.": "Het bedrag of de afspraak, zoals de klant het leest.",
-        "Note under the money lines": "Toelichting onder de geldregels"
+        "Note under the money lines": "Toelichting onder de geldregels",
+        "Photos": "Foto's"
     },
     "nplurals=2; plural=(n != 1);"
 )

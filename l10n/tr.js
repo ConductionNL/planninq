@@ -1787,7 +1787,8 @@ OC.L10N.register(
         "Money line for the client": "Müşteri için para satırı",
         "What the client reads": "Müşterinin okuduğu",
         "The amount or the arrangement, written the way the client reads it.": "Tutar ya da anlaşma, müşterinin okuduğu biçimde.",
-        "Note under the money lines": "Para satırlarının altındaki not"
+        "Note under the money lines": "Para satırlarının altındaki not",
+        "Photos": "Fotoğraflar"
     },
     "nplurals=2; plural=(n != 1);"
 )

@@ -1787,7 +1787,8 @@ OC.L10N.register(
         "Money line for the client": "Lingia da daners per il client",
         "What the client reads": "Quai che il client legia",
         "The amount or the arrangement, written the way the client reads it.": "L'import u la cunvegna, sco ch'il client la legia.",
-        "Note under the money lines": "Remartga sut las lingias da daners"
+        "Note under the money lines": "Remartga sut las lingias da daners",
+        "Photos": "Fotografias"
     },
     "nplurals=2; plural=(n != 1);"
 )

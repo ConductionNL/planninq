@@ -681,7 +681,7 @@ class PlanninqRegisterSchemaTest extends TestCase {
 			self::assertSame(expected: 'project', actual: ($schema['properties']['project']['$ref'] ?? null), message: $slug.' points at a project');
 		}
 
-		self::assertSame(expected: '0.16.0', actual: $this->register['components']['schemas']['task']['version']);
+		self::assertSame(expected: '0.17.0', actual: $this->register['components']['schemas']['task']['version']);
 	}//end testTasksAndTimeEntriesDateTheirRetentionFromTheirProject()
 
 	/**
@@ -1233,14 +1233,41 @@ class PlanninqRegisterSchemaTest extends TestCase {
 	 */
 	public function testProjectScopedCreateIsGatedByTheListenerNotByAMatch(): void {
 		foreach (['task', 'column', 'projectPhase', 'projectLogEntry', 'risk', 'projectStatusReport', 'projectRelease'] as $slug) {
+			// A task also takes a client's fault report from the portal, written
+			// as the app portaliq without a user; the listener then stamps the
+			// project's members onto it like any other create.
+			$expected = [['group' => 'authenticated'], ['group' => 'admin']];
+			if ($slug === 'task') {
+				$expected[] = ['group' => 'app:portaliq'];
+			}
+
 			self::assertSame(
-				expected: [['group' => 'authenticated'], ['group' => 'admin']],
+				expected: $expected,
 				actual: $this->register['components']['schemas'][$slug]['authorization']['create'],
 				message: "{$slug}.create"
 			);
 		}
 
 	}//end testProjectScopedCreateIsGatedByTheListenerNotByAMatch()
+
+	/**
+	 * A task may name the installation it is about and keep photos as files,
+	 * so a client's fault report from the portal lands on one task with its
+	 * photo (board zuidwaard/PtFault).
+	 *
+	 * @return void
+	 *
+	 * @spec openspec/specs/task-from-the-client-portal/spec.md
+	 */
+	public function testATaskNamesItsInstallationAndKeepsPhotosAsFiles(): void {
+		$properties = $this->register['components']['schemas']['task']['properties'];
+
+		self::assertSame(expected: 'installation', actual: $properties['installation']['$ref']);
+		self::assertSame(expected: 'uuid', actual: $properties['installation']['format']);
+		self::assertSame(expected: 'array', actual: $properties['photos']['type']);
+		self::assertSame(expected: ['type' => 'file'], actual: $properties['photos']['items']);
+		self::assertSame(expected: 5, actual: $properties['photos']['maxItems']);
+	}//end testATaskNamesItsInstallationAndKeepsPhotosAsFiles()
 	/**
 	 * A project log entry has its type, title, date, body, status, attendees and actions.
 	 *

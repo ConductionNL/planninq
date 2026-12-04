@@ -1787,7 +1787,8 @@ OC.L10N.register(
         "Money line for the client": "Pengelinje for kunden",
         "What the client reads": "Det kunden leser",
         "The amount or the arrangement, written the way the client reads it.": "Beløpet eller avtalen, slik kunden leser det.",
-        "Note under the money lines": "Merknad under pengelinjene"
+        "Note under the money lines": "Merknad under pengelinjene",
+        "Photos": "Bilder"
     },
     "nplurals=2; plural=(n != 1);"
 )

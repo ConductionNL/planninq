@@ -1787,7 +1787,8 @@ OC.L10N.register(
         "Money line for the client": "Rresht financiar për klientin",
         "What the client reads": "Çfarë lexon klienti",
         "The amount or the arrangement, written the way the client reads it.": "Shuma ose marrëveshja, ashtu siç e lexon klienti.",
-        "Note under the money lines": "Shënim nën rreshtat e parave"
+        "Note under the money lines": "Shënim nën rreshtat e parave",
+        "Photos": "Fotografi"
     },
     "nplurals=2; plural=(n != 1);"
 )

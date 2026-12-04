@@ -1787,7 +1787,8 @@ OC.L10N.register(
         "Money line for the client": "Pénzügyi sor az ügyfélnek",
         "What the client reads": "Amit az ügyfél olvas",
         "The amount or the arrangement, written the way the client reads it.": "Az összeg vagy a megállapodás úgy, ahogy az ügyfél olvassa.",
-        "Note under the money lines": "Megjegyzés a pénzügyi sorok alatt"
+        "Note under the money lines": "Megjegyzés a pénzügyi sorok alatt",
+        "Photos": "Fényképek"
     },
     "nplurals=2; plural=(n != 1);"
 )
