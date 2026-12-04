@@ -1782,6 +1782,7 @@
         "Documents for the client": "Dokumente për klientin",
         "The papers the client finds on their project page in the portal. Each entry names a file attached to this project; a file not named here stays with the team.": "Dokumentet që klienti gjen në faqen e projektit të tij në portal. Çdo zë emërton një skedar të bashkëngjitur këtij projekti; një skedar që nuk emërtohet këtu mbetet te ekipi.",
         "Money and subsidy": "Para dhe subvencion",
+        "Invoices": "Faturat",
         "Money line for the client": "Rresht financiar për klientin",
         "What the client reads": "Çfarë lexon klienti",
         "The amount or the arrangement, written the way the client reads it.": "Shuma ose marrëveshja, ashtu siç e lexon klienti."

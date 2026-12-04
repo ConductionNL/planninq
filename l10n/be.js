@@ -1783,6 +1783,7 @@ OC.L10N.register(
         "Documents for the client": "Дакументы для кліента",
         "The papers the client finds on their project page in the portal. Each entry names a file attached to this project; a file not named here stays with the team.": "Дакументы, якія кліент бачыць на старонцы свайго праекта на партале. Кожны запіс называе файл, прымацаваны да гэтага праекта; файл, не названы тут, застаецца ў каманды.",
         "Money and subsidy": "Грошы і субсідыя",
+        "Invoices": "Рахункі",
         "Money line for the client": "Грашовы радок для кліента",
         "What the client reads": "Што чытае кліент",
         "The amount or the arrangement, written the way the client reads it.": "Сума або дамоўленасць у тым выглядзе, у якім іх чытае кліент."

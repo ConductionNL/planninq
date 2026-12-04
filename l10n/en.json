@@ -1761,6 +1761,7 @@
         "Documents for the client": "Documents for the client",
         "The papers the client finds on their project page in the portal. Each entry names a file attached to this project; a file not named here stays with the team.": "The papers the client finds on their project page in the portal. Each entry names a file attached to this project; a file not named here stays with the team.",
         "Money and subsidy": "Money and subsidy",
+        "Invoices": "Invoices",
         "Money line for the client": "Money line for the client",
         "What the client reads": "What the client reads",
         "The amount or the arrangement, written the way the client reads it.": "The amount or the arrangement, written the way the client reads it."

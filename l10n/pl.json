@@ -1782,6 +1782,7 @@
         "Documents for the client": "Dokumenty dla klienta",
         "The papers the client finds on their project page in the portal. Each entry names a file attached to this project; a file not named here stays with the team.": "Dokumenty, które klient znajduje na stronie swojego projektu w portalu. Każdy wpis wskazuje plik dołączony do tego projektu; plik, którego tu nie wskazano, zostaje w zespole.",
         "Money and subsidy": "Pieniądze i dotacja",
+        "Invoices": "Faktury",
         "Money line for the client": "Pozycja finansowa dla klienta",
         "What the client reads": "Co czyta klient",
         "The amount or the arrangement, written the way the client reads it.": "Kwota lub ustalenie w takiej formie, w jakiej czyta je klient."

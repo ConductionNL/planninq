@@ -1783,6 +1783,7 @@ OC.L10N.register(
         "Documents for the client": "Müşteri için belgeler",
         "The papers the client finds on their project page in the portal. Each entry names a file attached to this project; a file not named here stays with the team.": "Müşterinin portaldaki proje sayfasında bulduğu belgeler. Her kayıt bu projeye eklenmiş bir dosyayı adlandırır; burada adı geçmeyen bir dosya ekipte kalır.",
         "Money and subsidy": "Para ve sübvansiyon",
+        "Invoices": "Faturalar",
         "Money line for the client": "Müşteri için para satırı",
         "What the client reads": "Müşterinin okuduğu",
         "The amount or the arrangement, written the way the client reads it.": "Tutar ya da anlaşma, müşterinin okuduğu biçimde."

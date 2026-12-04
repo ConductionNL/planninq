@@ -1783,6 +1783,7 @@ OC.L10N.register(
         "Documents for the client": "Skjöl fyrir viðskiptavininn",
         "The papers the client finds on their project page in the portal. Each entry names a file attached to this project; a file not named here stays with the team.": "Skjölin sem viðskiptavinurinn finnur á verkefnasíðu sinni í gáttinni. Hver færsla nefnir skrá sem fylgir þessu verkefni; skrá sem ekki er nefnd hér verður áfram hjá teyminu.",
         "Money and subsidy": "Peningar og styrkur",
+        "Invoices": "Reikningar",
         "Money line for the client": "Peningalína fyrir viðskiptavininn",
         "What the client reads": "Það sem viðskiptavinurinn les",
         "The amount or the arrangement, written the way the client reads it.": "Upphæðin eða samkomulagið, eins og viðskiptavinurinn les það."

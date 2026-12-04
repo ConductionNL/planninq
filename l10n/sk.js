@@ -1783,6 +1783,7 @@ OC.L10N.register(
         "Documents for the client": "Dokumenty pre zákazníka",
         "The papers the client finds on their project page in the portal. Each entry names a file attached to this project; a file not named here stays with the team.": "Dokumenty, ktoré zákazník nájde na stránke svojho projektu na portáli. Každá položka uvádza súbor pripojený k tomuto projektu; súbor, ktorý tu nie je uvedený, zostáva tímu.",
         "Money and subsidy": "Peniaze a dotácia",
+        "Invoices": "Faktúry",
         "Money line for the client": "Finančný riadok pre klienta",
         "What the client reads": "Čo klient číta",
         "The amount or the arrangement, written the way the client reads it.": "Suma alebo dohoda tak, ako ju klient číta."
