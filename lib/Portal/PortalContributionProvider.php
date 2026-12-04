@@ -447,6 +447,9 @@ class PortalContributionProvider {
 						'titleFields' => ['title'],
 						'subtitleField' => 'note',
 						'statusNoteField' => 'value',
+						// The board's info callout under the lines ("De
+						// subsidie wordt op jouw rekening gestort ...").
+						'calloutField' => 'callout',
 						'hideWhenEmpty' => true,
 					],
 				],
@@ -646,6 +649,7 @@ class PortalContributionProvider {
 					'title',
 					'value',
 					'note',
+					'callout',
 					'order',
 					'project',
 				],

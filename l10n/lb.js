@@ -1786,7 +1786,8 @@ OC.L10N.register(
         "Invoices": "Rechnungen",
         "Money line for the client": "Suenzeil fir de Client",
         "What the client reads": "Wat de Client liest",
-        "The amount or the arrangement, written the way the client reads it.": "De Betrag oder d'Ofmaachung, sou wéi de Client se liest."
+        "The amount or the arrangement, written the way the client reads it.": "De Betrag oder d'Ofmaachung, sou wéi de Client se liest.",
+        "Note under the money lines": "Notiz ënner de Suenzeilen"
     },
     "nplurals=2; plural=(n != 1);"
 )

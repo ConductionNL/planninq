@@ -125,7 +125,7 @@ class ZuidwaardFieldWorkTest extends TestCase {
 			actual: $lines[1]['data']['amount'] + $lines[2]['data']['amount'],
 			message: 'deposit and final invoice make the quote'
 		);
-		$this->assertStringContainsString(needle: 'binnen acht weken', haystack: $lines[4]['data']['note']);
+		$this->assertStringContainsString(needle: 'binnen acht weken', haystack: $lines[4]['data']['callout']);
 	}//end testWilmasProjectListsHerMoneyInOrder()
 
 	/**

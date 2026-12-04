@@ -1786,7 +1786,8 @@ OC.L10N.register(
         "Invoices": "Fatturi",
         "Money line for the client": "Linja tal-flus għall-klijent",
         "What the client reads": "Dak li jaqra l-klijent",
-        "The amount or the arrangement, written the way the client reads it.": "L-ammont jew il-ftehim, kif jaqrah il-klijent."
+        "The amount or the arrangement, written the way the client reads it.": "L-ammont jew il-ftehim, kif jaqrah il-klijent.",
+        "Note under the money lines": "Nota taħt il-linji tal-flus"
     },
     "nplurals=2; plural=(n != 1);"
 )

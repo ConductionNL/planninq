@@ -1786,7 +1786,8 @@ OC.L10N.register(
         "Invoices": "Laskut",
         "Money line for the client": "Asiakkaan rahatieto",
         "What the client reads": "Mitä asiakas lukee",
-        "The amount or the arrangement, written the way the client reads it.": "Summa tai sopimus siinä muodossa kuin asiakas sen lukee."
+        "The amount or the arrangement, written the way the client reads it.": "Summa tai sopimus siinä muodossa kuin asiakas sen lukee.",
+        "Note under the money lines": "Huomautus raharivien alla"
     },
     "nplurals=2; plural=(n != 1);"
 )

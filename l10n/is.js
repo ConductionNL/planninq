@@ -1786,7 +1786,8 @@ OC.L10N.register(
         "Invoices": "Reikningar",
         "Money line for the client": "Peningalína fyrir viðskiptavininn",
         "What the client reads": "Það sem viðskiptavinurinn les",
-        "The amount or the arrangement, written the way the client reads it.": "Upphæðin eða samkomulagið, eins og viðskiptavinurinn les það."
+        "The amount or the arrangement, written the way the client reads it.": "Upphæðin eða samkomulagið, eins og viðskiptavinurinn les það.",
+        "Note under the money lines": "Athugasemd undir peningalínunum"
     },
     "nplurals=2; plural=(n != 1);"
 )

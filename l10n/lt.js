@@ -1786,7 +1786,8 @@ OC.L10N.register(
         "Invoices": "Sąskaitos",
         "Money line for the client": "Pinigų eilutė klientui",
         "What the client reads": "Ką skaito klientas",
-        "The amount or the arrangement, written the way the client reads it.": "Suma arba susitarimas taip, kaip jį skaito klientas."
+        "The amount or the arrangement, written the way the client reads it.": "Suma arba susitarimas taip, kaip jį skaito klientas.",
+        "Note under the money lines": "Pastaba po pinigų eilutėmis"
     },
     "nplurals=2; plural=(n != 1);"
 )
