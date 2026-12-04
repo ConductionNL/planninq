@@ -846,14 +846,14 @@ class PlanninqRegisterSchemaTest extends TestCase {
 	 * (backlog-releases-roadmap), `timetableWish` and `timetableScenario`
 	 * (timetabling-generator), `boardFilter` (boards-filters), `boardView`
 	 * (boards-cross-project-board), `taskReport` (portfolio-flow-reports), `installation`
-	 * (client-sees-their-installations). `example` must not be present.
+	 * (client-sees-their-installations), `clientMoneyLine` (client-sees-money-and-subsidy). `example` must not be present.
 	 *
 	 * @return void
 	 *
 	 * @spec openspec/changes/archive/2026-09-30-timetabling-generator/tasks.md#task-1.1
 	 */
 	public function testRegisterDeclaresExactlyTwentyThreeSchemas(): void {
-		$expected = ['task', 'project', 'projectPhase', 'column', 'plannedTimeEntry', 'label', 'dependency', 'timetableSession', 'projectLogEntry', 'risk', 'projectStatusReport', 'projectPortfolio', 'financeLine', 'projectField', 'projectRelease', 'timetableWish', 'timetableScenario', 'boardFilter', 'boardView', 'forgeLink', 'taskReport', 'wikiPage', 'workflow', 'installation'];
+		$expected = ['task', 'project', 'projectPhase', 'column', 'plannedTimeEntry', 'label', 'dependency', 'timetableSession', 'projectLogEntry', 'risk', 'projectStatusReport', 'projectPortfolio', 'financeLine', 'projectField', 'projectRelease', 'timetableWish', 'timetableScenario', 'boardFilter', 'boardView', 'forgeLink', 'taskReport', 'wikiPage', 'workflow', 'installation', 'clientMoneyLine'];
 
 		$listed = $this->register['components']['registers']['planninq']['schemas'];
 		sort($listed);

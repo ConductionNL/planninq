@@ -1780,7 +1780,11 @@
         "version %s": "%s. verzió",
         "%s pages": "%s old.",
         "Documents for the client": "Dokumentumok az ügyfélnek",
-        "The papers the client finds on their project page in the portal. Each entry names a file attached to this project; a file not named here stays with the team.": "Az iratok, amelyeket az ügyfél a portálon a projektje oldalán talál. Minden tétel egy ehhez a projekthez csatolt fájlt nevez meg; az itt meg nem nevezett fájl a csapatnál marad."
+        "The papers the client finds on their project page in the portal. Each entry names a file attached to this project; a file not named here stays with the team.": "Az iratok, amelyeket az ügyfél a portálon a projektje oldalán talál. Minden tétel egy ehhez a projekthez csatolt fájlt nevez meg; az itt meg nem nevezett fájl a csapatnál marad.",
+        "Money and subsidy": "Pénz és támogatás",
+        "Money line for the client": "Pénzügyi sor az ügyfélnek",
+        "What the client reads": "Amit az ügyfél olvas",
+        "The amount or the arrangement, written the way the client reads it.": "Az összeg vagy a megállapodás úgy, ahogy az ügyfél olvassa."
     },
     "plurals": null
 }

@@ -1781,7 +1781,11 @@ OC.L10N.register(
         "version %s": "verżjoni %s",
         "%s pages": "%s paġ.",
         "Documents for the client": "Dokumenti għall-klijent",
-        "The papers the client finds on their project page in the portal. Each entry names a file attached to this project; a file not named here stays with the team.": "Id-dokumenti li l-klijent isib fuq il-paġna tal-proġett tiegħu fil-portal. Kull entrata ssemmi fajl mehmuż ma' dan il-proġett; fajl li ma jissemmiex hawn jibqa' għand it-tim."
+        "The papers the client finds on their project page in the portal. Each entry names a file attached to this project; a file not named here stays with the team.": "Id-dokumenti li l-klijent isib fuq il-paġna tal-proġett tiegħu fil-portal. Kull entrata ssemmi fajl mehmuż ma' dan il-proġett; fajl li ma jissemmiex hawn jibqa' għand it-tim.",
+        "Money and subsidy": "Flus u sussidju",
+        "Money line for the client": "Linja tal-flus għall-klijent",
+        "What the client reads": "Dak li jaqra l-klijent",
+        "The amount or the arrangement, written the way the client reads it.": "L-ammont jew il-ftehim, kif jaqrah il-klijent."
     },
     "nplurals=2; plural=(n != 1);"
 )

@@ -352,7 +352,10 @@ final class PortalContributionProviderTest extends TestCase {
 		$this->assertIsArray($manifest);
 		$this->assertSame([], $manifest['actions'], 'a client only reads');
 		$collections = array_column($manifest['collections'], null, 'id');
-		$this->assertSame(['clientProjects', 'clientPhases', 'clientAppointments', 'clientInstallations', 'clientVisits'], array_keys($collections));
+		$this->assertSame(
+			expected: ['clientProjects', 'clientPhases', 'clientAppointments', 'clientInstallations', 'clientVisits', 'clientMoney'],
+			actual: array_keys(array: $collections)
+		);
 
 		$projects = $collections['clientProjects'];
 		$this->assertSame('project', $projects['schema']);
@@ -458,9 +461,57 @@ final class PortalContributionProviderTest extends TestCase {
 			}
 		}
 
-		$this->assertSame(['clientProjects' => 'cards', 'clientPhases' => 'rows', 'clientVisits' => 'rows', 'clientAppointments' => 'rows'], $displays);
+		$this->assertSame(
+			expected: ['clientProjects' => 'cards', 'clientPhases' => 'rows', 'clientVisits' => 'rows', 'clientAppointments' => 'rows', 'clientMoney' => 'rows'],
+			actual: $displays
+		);
 
 	}//end testClientProjectPageReadsAsSteps()
+
+	/**
+	 * The project page ends with the money: each line's name, what the client
+	 * reads beside it and a note under it, in the office's order (board
+	 * zuidwaard/PtProject "Geld en subsidie"). The lines are read through the
+	 * client's own projects and never carry the project's internal finance.
+	 *
+	 * @return void
+	 *
+	 * @spec openspec/changes/client-sees-money-and-subsidy/specs/portal-contribution/spec.md
+	 */
+	public function testClientProjectPageShowsMoneyAndSubsidy(): void {
+		$subject = self::CONTRACTOR_SUBJECT;
+		$subject['audience'] = 'customer';
+		$manifest    = $this->provider->getContribution($subject);
+		$pages       = array_column($manifest['pages'], null, 'id');
+		$collections = array_column($manifest['collections'], null, 'id');
+
+		$money = $collections['clientMoney'];
+		$this->assertSame(expected: 'clientMoneyLine', actual: $money['schema']);
+		$this->assertSame(expected: 'project', actual: $money['scopeField']);
+		$this->assertSame(expected: 'client', actual: $money['via']['scopeField'], message: 'read through the client\'s own projects');
+		$this->assertFalse(condition: $money['listable'], message: 'no menu page of its own');
+		$properties = array_keys($this->register['components']['schemas']['clientMoneyLine']['properties']);
+		foreach ($money['fields'] as $field) {
+			$this->assertContains(needle: $field, haystack: $properties);
+		}
+
+		$blocks = array_values(
+			array: array_filter(
+				array: $pages['clientProjects']['blocks'],
+				callback: static fn (array $block): bool => ($block['collection'] ?? '') === 'clientMoney'
+			)
+		);
+		$this->assertCount(expectedCount: 1, haystack: $blocks);
+		$block = $blocks[0];
+		$this->assertSame(expected: 'Money and subsidy', actual: $block['label']);
+		$this->assertSame(expected: ['field' => 'order', 'direction' => 'asc'], actual: $block['sort']);
+		$this->assertSame(expected: 'value', actual: $block['statusNoteField']);
+		$this->assertSame(expected: 'note', actual: $block['subtitleField']);
+		$this->assertTrue(condition: $block['hideWhenEmpty']);
+		$last = $pages['clientProjects']['blocks'][array_key_last(array: $pages['clientProjects']['blocks'])];
+		$this->assertSame(expected: 'clientMoney', actual: $last['collection'], message: 'the money closes the page, after the documents');
+
+	}//end testClientProjectPageShowsMoneyAndSubsidy()
 
 	/**
 	 * The project page says who comes on the next visit: the technician and

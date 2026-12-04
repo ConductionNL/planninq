@@ -1781,7 +1781,11 @@ OC.L10N.register(
         "version %s": "versiunea %s",
         "%s pages": "%s pag.",
         "Documents for the client": "Documente pentru client",
-        "The papers the client finds on their project page in the portal. Each entry names a file attached to this project; a file not named here stays with the team.": "Documentele pe care clientul le găsește pe pagina proiectului său în portal. Fiecare intrare numește un fișier atașat acestui proiect; un fișier care nu este numit aici rămâne la echipă."
+        "The papers the client finds on their project page in the portal. Each entry names a file attached to this project; a file not named here stays with the team.": "Documentele pe care clientul le găsește pe pagina proiectului său în portal. Fiecare intrare numește un fișier atașat acestui proiect; un fișier care nu este numit aici rămâne la echipă.",
+        "Money and subsidy": "Bani și subvenție",
+        "Money line for the client": "Rând financiar pentru client",
+        "What the client reads": "Ce citește clientul",
+        "The amount or the arrangement, written the way the client reads it.": "Suma sau înțelegerea, așa cum o citește clientul."
     },
     "nplurals=2; plural=(n != 1);"
 )

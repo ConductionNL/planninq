@@ -1781,7 +1781,11 @@ OC.L10N.register(
         "version %s": "versione %s",
         "%s pages": "%s pp.",
         "Documents for the client": "Documenti per il cliente",
-        "The papers the client finds on their project page in the portal. Each entry names a file attached to this project; a file not named here stays with the team.": "I documenti che il cliente trova sulla pagina del suo progetto nel portale. Ogni voce indica un file allegato a questo progetto; un file non indicato qui resta al team."
+        "The papers the client finds on their project page in the portal. Each entry names a file attached to this project; a file not named here stays with the team.": "I documenti che il cliente trova sulla pagina del suo progetto nel portale. Ogni voce indica un file allegato a questo progetto; un file non indicato qui resta al team.",
+        "Money and subsidy": "Denaro e sovvenzione",
+        "Money line for the client": "Riga economica per il cliente",
+        "What the client reads": "Cosa legge il cliente",
+        "The amount or the arrangement, written the way the client reads it.": "L'importo o l'accordo, come lo legge il cliente."
     },
     "nplurals=2; plural=(n != 1);"
 )

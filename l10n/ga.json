@@ -1780,7 +1780,11 @@
         "version %s": "leagan %s",
         "%s pages": "%s lch.",
         "Documents for the client": "Doiciméid don chliant",
-        "The papers the client finds on their project page in the portal. Each entry names a file attached to this project; a file not named here stays with the team.": "Na páipéir a aimsíonn an cliant ar leathanach a thionscadail sa tairseach. Ainmníonn gach iontráil comhad atá ceangailte leis an tionscadal seo; fanann comhad nach n-ainmnítear anseo leis an bhfoireann."
+        "The papers the client finds on their project page in the portal. Each entry names a file attached to this project; a file not named here stays with the team.": "Na páipéir a aimsíonn an cliant ar leathanach a thionscadail sa tairseach. Ainmníonn gach iontráil comhad atá ceangailte leis an tionscadal seo; fanann comhad nach n-ainmnítear anseo leis an bhfoireann.",
+        "Money and subsidy": "Airgead agus deontas",
+        "Money line for the client": "Líne airgid don chliant",
+        "What the client reads": "An méid a léann an cliant",
+        "The amount or the arrangement, written the way the client reads it.": "An tsuim nó an socrú, mar a léann an cliant é."
     },
     "plurals": null
 }

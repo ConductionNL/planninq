@@ -1781,7 +1781,11 @@ OC.L10N.register(
         "version %s": "версия %s",
         "%s pages": "%s стр.",
         "Documents for the client": "Документи за клиента",
-        "The papers the client finds on their project page in the portal. Each entry names a file attached to this project; a file not named here stays with the team.": "Документите, които клиентът намира на страницата на своя проект в портала. Всеки запис посочва файл, прикачен към този проект; файл, който не е посочен тук, остава в екипа."
+        "The papers the client finds on their project page in the portal. Each entry names a file attached to this project; a file not named here stays with the team.": "Документите, които клиентът намира на страницата на своя проект в портала. Всеки запис посочва файл, прикачен към този проект; файл, който не е посочен тук, остава в екипа.",
+        "Money and subsidy": "Пари и субсидия",
+        "Money line for the client": "Парично перо за клиента",
+        "What the client reads": "Какво чете клиентът",
+        "The amount or the arrangement, written the way the client reads it.": "Сумата или договорката, така както ги чете клиентът."
     },
     "nplurals=2; plural=(n != 1);"
 )

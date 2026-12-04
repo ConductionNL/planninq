@@ -1781,7 +1781,11 @@ OC.L10N.register(
         "version %s": "version %s",
         "%s pages": "%s s.",
         "Documents for the client": "Dokumenter til kunden",
-        "The papers the client finds on their project page in the portal. Each entry names a file attached to this project; a file not named here stays with the team.": "De papirer, kunden finder på sin projektside i portalen. Hver post nævner en fil, der er knyttet til dette projekt; en fil, der ikke nævnes her, bliver hos teamet."
+        "The papers the client finds on their project page in the portal. Each entry names a file attached to this project; a file not named here stays with the team.": "De papirer, kunden finder på sin projektside i portalen. Hver post nævner en fil, der er knyttet til dette projekt; en fil, der ikke nævnes her, bliver hos teamet.",
+        "Money and subsidy": "Penge og tilskud",
+        "Money line for the client": "Pengelinje til kunden",
+        "What the client reads": "Det kunden læser",
+        "The amount or the arrangement, written the way the client reads it.": "Beløbet eller aftalen, som kunden læser det."
     },
     "nplurals=2; plural=(n != 1);"
 )

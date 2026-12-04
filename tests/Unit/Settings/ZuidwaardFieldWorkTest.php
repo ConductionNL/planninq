@@ -91,6 +91,44 @@ class ZuidwaardFieldWorkTest extends TestCase {
 	}//end testInstallationsBelongToTheirClients()
 
 	/**
+	 * Wilma's project page lists the money as board zuidwaard/PtProject draws it: the quote,
+	 * the deposit, the final invoice, the extra, the ISDE subsidy with its note, and who applies.
+	 *
+	 * @return void
+	 */
+	public function testWilmasProjectListsHerMoneyInOrder(): void {
+		$objects = $this->objects();
+		$lines   = array_values(
+			array: array_filter(array: $objects, callback: static fn (array $object): bool => $object['schema'] === 'clientMoneyLine')
+		);
+		usort(array: $lines, callback: static fn (array $a, array $b): int => $a['data']['order'] <=> $b['data']['order']);
+
+		$this->assertSame(
+			expected: [
+				'Offerte, geaccepteerd 4 november',
+				'Aanbetaling 40%, betaald 7 november',
+				'Slotfactuur 60%, na oplevering',
+				'Extra: thermostaat slaapkamer',
+				'Subsidie ISDE 2026',
+				'Wie vraagt aan',
+			],
+			actual: array_map(callback: static fn (array $line): string => $line['data']['title'], array: $lines)
+		);
+		foreach ($lines as $line) {
+			$this->assertSame(expected: '{{object:zw-project-brands.id}}', actual: $line['data']['project']);
+			$this->assertNotEmpty(actual: $line['data']['value']);
+		}
+
+		$this->assertSame(expected: 6560, actual: $lines[1]['data']['amount']);
+		$this->assertSame(
+			expected: 16400,
+			actual: $lines[1]['data']['amount'] + $lines[2]['data']['amount'],
+			message: 'deposit and final invoice make the quote'
+		);
+		$this->assertStringContainsString(needle: 'binnen acht weken', haystack: $lines[4]['data']['note']);
+	}//end testWilmasProjectListsHerMoneyInOrder()
+
+	/**
 	 * Every task sits in a column of its own project, and its status is the one that column gives.
 	 *
 	 * @return void

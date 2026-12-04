@@ -1780,7 +1780,11 @@
         "version %s": "έκδοση %s",
         "%s pages": "%s σελ.",
         "Documents for the client": "Έγγραφα για τον πελάτη",
-        "The papers the client finds on their project page in the portal. Each entry names a file attached to this project; a file not named here stays with the team.": "Τα έγγραφα που βρίσκει ο πελάτης στη σελίδα του έργου του στην πύλη. Κάθε καταχώριση ονομάζει ένα αρχείο συνημμένο σε αυτό το έργο· ένα αρχείο που δεν αναφέρεται εδώ μένει στην ομάδα."
+        "The papers the client finds on their project page in the portal. Each entry names a file attached to this project; a file not named here stays with the team.": "Τα έγγραφα που βρίσκει ο πελάτης στη σελίδα του έργου του στην πύλη. Κάθε καταχώριση ονομάζει ένα αρχείο συνημμένο σε αυτό το έργο· ένα αρχείο που δεν αναφέρεται εδώ μένει στην ομάδα.",
+        "Money and subsidy": "Χρήματα και επιδότηση",
+        "Money line for the client": "Γραμμή χρημάτων για τον πελάτη",
+        "What the client reads": "Τι διαβάζει ο πελάτης",
+        "The amount or the arrangement, written the way the client reads it.": "Το ποσό ή η συμφωνία, όπως τα διαβάζει ο πελάτης."
     },
     "plurals": null
 }

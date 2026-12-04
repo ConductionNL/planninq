@@ -1781,7 +1781,11 @@ OC.L10N.register(
         "version %s": "verze %s",
         "%s pages": "%s s.",
         "Documents for the client": "Dokumenty pro zákazníka",
-        "The papers the client finds on their project page in the portal. Each entry names a file attached to this project; a file not named here stays with the team.": "Dokumenty, které zákazník najde na stránce svého projektu na portálu. Každá položka uvádí soubor připojený k tomuto projektu; soubor, který zde není uveden, zůstává týmu."
+        "The papers the client finds on their project page in the portal. Each entry names a file attached to this project; a file not named here stays with the team.": "Dokumenty, které zákazník najde na stránce svého projektu na portálu. Každá položka uvádí soubor připojený k tomuto projektu; soubor, který zde není uveden, zůstává týmu.",
+        "Money and subsidy": "Peníze a dotace",
+        "Money line for the client": "Finanční řádek pro klienta",
+        "What the client reads": "Co klient čte",
+        "The amount or the arrangement, written the way the client reads it.": "Částka nebo dohoda tak, jak ji klient čte."
     },
     "nplurals=2; plural=(n != 1);"
 )
