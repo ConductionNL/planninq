@@ -1787,7 +1787,8 @@ OC.L10N.register(
         "Money line for the client": "Raharida kliendile",
         "What the client reads": "Mida klient loeb",
         "The amount or the arrangement, written the way the client reads it.": "Summa või kokkulepe nii, nagu klient seda loeb.",
-        "Note under the money lines": "Märkus raharidade all"
+        "Note under the money lines": "Märkus raharidade all",
+        "Photos": "Fotod"
     },
     "nplurals=2; plural=(n != 1);"
 )

@@ -1787,7 +1787,8 @@ OC.L10N.register(
         "Money line for the client": "Finanční řádek pro klienta",
         "What the client reads": "Co klient čte",
         "The amount or the arrangement, written the way the client reads it.": "Částka nebo dohoda tak, jak ji klient čte.",
-        "Note under the money lines": "Poznámka pod řádky o penězích"
+        "Note under the money lines": "Poznámka pod řádky o penězích",
+        "Photos": "Fotky"
     },
     "nplurals=2; plural=(n != 1);"
 )

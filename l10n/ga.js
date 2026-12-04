@@ -1787,7 +1787,8 @@ OC.L10N.register(
         "Money line for the client": "Líne airgid don chliant",
         "What the client reads": "An méid a léann an cliant",
         "The amount or the arrangement, written the way the client reads it.": "An tsuim nó an socrú, mar a léann an cliant é.",
-        "Note under the money lines": "Nóta faoi na línte airgid"
+        "Note under the money lines": "Nóta faoi na línte airgid",
+        "Photos": "Grianghraif"
     },
     "nplurals=2; plural=(n != 1);"
 )

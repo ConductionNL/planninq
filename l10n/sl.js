@@ -1787,7 +1787,8 @@ OC.L10N.register(
         "Money line for the client": "Denarna vrstica za stranko",
         "What the client reads": "Kaj prebere stranka",
         "The amount or the arrangement, written the way the client reads it.": "Znesek ali dogovor, kot ga prebere stranka.",
-        "Note under the money lines": "Opomba pod vrsticami o denarju"
+        "Note under the money lines": "Opomba pod vrsticami o denarju",
+        "Photos": "Fotografije"
     },
     "nplurals=2; plural=(n != 1);"
 )

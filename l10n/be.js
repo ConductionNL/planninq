@@ -1787,7 +1787,8 @@ OC.L10N.register(
         "Money line for the client": "Грашовы радок для кліента",
         "What the client reads": "Што чытае кліент",
         "The amount or the arrangement, written the way the client reads it.": "Сума або дамоўленасць у тым выглядзе, у якім іх чытае кліент.",
-        "Note under the money lines": "Заўвага пад радкамі пра грошы"
+        "Note under the money lines": "Заўвага пад радкамі пра грошы",
+        "Photos": "Фотаздымкі"
     },
     "nplurals=2; plural=(n != 1);"
 )

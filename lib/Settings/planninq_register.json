@@ -3,7 +3,7 @@
   "info": {
     "title": "Planninq Register",
     "description": "Register containing all schemas for the Planninq application.",
-    "version": "0.49.0"
+    "version": "0.50.0"
   },
   "x-openregister": {
     "type": "application",
@@ -57,7 +57,7 @@
       "task": {
         "slug": "task",
         "icon": "CheckboxMarkedCircleOutline",
-        "version": "0.16.0",
+        "version": "0.17.0",
         "title": "Task",
         "description": "A discrete unit of work. Maps to iCalendar VTODO (RFC 5545) and schema:PlanAction.",
         "x-schema-org": "schema:PlanAction",
@@ -118,6 +118,9 @@
             },
             {
               "group": "admin"
+            },
+            {
+              "group": "app:portaliq"
             }
           ],
           "update": [
@@ -453,6 +456,24 @@
             },
             "maxItems": 20,
             "default": []
+          },
+          "installation": {
+            "title": "Installation",
+            "type": "string",
+            "format": "uuid",
+            "nullable": true,
+            "$ref": "installation",
+            "x-notes": "The installation this work is about, such as the heat pump a client reports a fault on. A fault report from the client portal fills it with one of the client's own installations."
+          },
+          "photos": {
+            "title": "Photos",
+            "type": "array",
+            "items": {
+              "type": "file"
+            },
+            "maxItems": 5,
+            "default": [],
+            "x-notes": "Photos stored as files of the task, such as the ones a client sends with a fault report from the portal (portaliq sends each as a data address)."
           },
           "contractorRef": {
             "title": "Contractor",

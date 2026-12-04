@@ -1787,7 +1787,8 @@ OC.L10N.register(
         "Money line for the client": "Γραμμή χρημάτων για τον πελάτη",
         "What the client reads": "Τι διαβάζει ο πελάτης",
         "The amount or the arrangement, written the way the client reads it.": "Το ποσό ή η συμφωνία, όπως τα διαβάζει ο πελάτης.",
-        "Note under the money lines": "Σημείωση κάτω από τις γραμμές ποσών"
+        "Note under the money lines": "Σημείωση κάτω από τις γραμμές ποσών",
+        "Photos": "Φωτογραφίες"
     },
     "nplurals=2; plural=(n != 1);"
 )

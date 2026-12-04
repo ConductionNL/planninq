@@ -1787,7 +1787,8 @@ OC.L10N.register(
         "Money line for the client": "Rând financiar pentru client",
         "What the client reads": "Ce citește clientul",
         "The amount or the arrangement, written the way the client reads it.": "Suma sau înțelegerea, așa cum o citește clientul.",
-        "Note under the money lines": "Notă sub rândurile cu sume"
+        "Note under the money lines": "Notă sub rândurile cu sume",
+        "Photos": "Fotografii"
     },
     "nplurals=2; plural=(n != 1);"
 )

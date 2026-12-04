@@ -1787,7 +1787,8 @@ OC.L10N.register(
         "Money line for the client": "Парично перо за клиента",
         "What the client reads": "Какво чете клиентът",
         "The amount or the arrangement, written the way the client reads it.": "Сумата или договорката, така както ги чете клиентът.",
-        "Note under the money lines": "Бележка под редовете за пари"
+        "Note under the money lines": "Бележка под редовете за пари",
+        "Photos": "Снимки"
     },
     "nplurals=2; plural=(n != 1);"
 )
