@@ -1616,7 +1616,7 @@
 				"title": "Subsidie ISDE 2026",
 				"value": "€ 2.850 verwacht",
 				"amount": 2850,
-				"note": "De subsidie wordt op jouw rekening gestort, meestal binnen acht weken na de aanvraag. Je installatie valt nog onder de bedragen van 2026, omdat de offerte dit jaar is getekend.",
+				"callout": "De subsidie wordt op jouw rekening gestort, meestal binnen acht weken na de aanvraag. Je installatie valt nog onder de bedragen van 2026, omdat de offerte dit jaar is getekend.",
 				"order": 50
 			}
 		},

@@ -1798,7 +1798,8 @@ OC.L10N.register(
         "Invoices": "Facturen",
         "Money line for the client": "Geldregel voor de klant",
         "What the client reads": "Wat de klant leest",
-        "The amount or the arrangement, written the way the client reads it.": "Het bedrag of de afspraak, zoals de klant het leest."
+        "The amount or the arrangement, written the way the client reads it.": "Het bedrag of de afspraak, zoals de klant het leest.",
+        "Note under the money lines": "Toelichting onder de geldregels"
     },
     "nplurals=2; plural=(n != 1);"
 )

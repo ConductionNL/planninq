@@ -1786,7 +1786,8 @@ OC.L10N.register(
         "Invoices": "Faturalar",
         "Money line for the client": "Müşteri için para satırı",
         "What the client reads": "Müşterinin okuduğu",
-        "The amount or the arrangement, written the way the client reads it.": "Tutar ya da anlaşma, müşterinin okuduğu biçimde."
+        "The amount or the arrangement, written the way the client reads it.": "Tutar ya da anlaşma, müşterinin okuduğu biçimde.",
+        "Note under the money lines": "Para satırlarının altındaki not"
     },
     "nplurals=2; plural=(n != 1);"
 )

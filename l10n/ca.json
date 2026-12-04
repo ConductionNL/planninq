@@ -1785,7 +1785,8 @@
         "Invoices": "Factures",
         "Money line for the client": "Línia econòmica per al client",
         "What the client reads": "El que llegeix el client",
-        "The amount or the arrangement, written the way the client reads it.": "L'import o l'acord, tal com el llegeix el client."
+        "The amount or the arrangement, written the way the client reads it.": "L'import o l'acord, tal com el llegeix el client.",
+        "Note under the money lines": "Nota sota les línies de diners"
     },
     "plurals": null
 }

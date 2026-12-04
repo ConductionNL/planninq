@@ -1786,7 +1786,8 @@ OC.L10N.register(
         "Invoices": "Factures",
         "Money line for the client": "Ligne financière pour le client",
         "What the client reads": "Ce que lit le client",
-        "The amount or the arrangement, written the way the client reads it.": "Le montant ou l'accord, tel que le client le lit."
+        "The amount or the arrangement, written the way the client reads it.": "Le montant ou l'accord, tel que le client le lit.",
+        "Note under the money lines": "Note sous les lignes d’argent"
     },
     "nplurals=2; plural=(n != 1);"
 )

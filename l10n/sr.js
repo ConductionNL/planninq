@@ -1786,7 +1786,8 @@ OC.L10N.register(
         "Invoices": "Фактуре",
         "Money line for the client": "Новчана ставка за клијента",
         "What the client reads": "Шта клијент чита",
-        "The amount or the arrangement, written the way the client reads it.": "Износ или договор, онако како га клијент чита."
+        "The amount or the arrangement, written the way the client reads it.": "Износ или договор, онако како га клијент чита.",
+        "Note under the money lines": "Напомена испод редова о новцу"
     },
     "nplurals=2; plural=(n != 1);"
 )

@@ -3,7 +3,7 @@
   "info": {
     "title": "Planninq Register",
     "description": "Register containing all schemas for the Planninq application.",
-    "version": "0.48.0"
+    "version": "0.49.0"
   },
   "x-openregister": {
     "type": "application",
@@ -5619,7 +5619,7 @@
       "clientMoneyLine": {
         "slug": "clientMoneyLine",
         "icon": "CurrencyEur",
-        "version": "0.1.0",
+        "version": "0.2.0",
         "title": "Money line for the client",
         "description": "One line about money that a client reads on their project page: the accepted quote, an instalment, an extra, or a subsidy and who applies for it. Written by the office for the client, in the client's words; the bookkeeping itself stays in the finance app.",
         "x-schema-org": "schema:MonetaryAmount",
@@ -5686,6 +5686,13 @@
             "type": "string",
             "maxLength": 500,
             "nullable": true
+          },
+          "callout": {
+            "title": "Note under the money lines",
+            "type": "string",
+            "maxLength": 500,
+            "nullable": true,
+            "x-notes": "A text the client reads under all the money lines of the project, as a callout (when the subsidy is paid out). Shown once, after the lines; the line itself does not repeat it."
           },
           "order": {
             "title": "Order",
