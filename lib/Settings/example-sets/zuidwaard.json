@@ -3,7 +3,7 @@
 	"after": [
 		"pipelinq"
 	],
-	"$comment": "planninq's part of the Zuidwaard example set: the field work of Zuidwaard Installatietechniek, planned by Ilse de Wit. Warmtepompen Havenkwartier (24 heat pumps for Woonstichting De Waard, crew Kees Rozendaal and apprentice Niek van Doorn, phases per block; today Niek prepares Havenkade 6 on his own, so the technicians' start page lists a job of his), the December maintenance round of Youssef Haddaoui, the heat pump at Wilma Brands', Dijkweg 14 (crew 1 installed it in two days, commissioning today at 14.00, after the boards zuidwaard/PtOverview and PtProject), the solar panels on Garage Van Rijn's workshop roof (Bram Oosterhof) and the service project with an urgent fault at Schoolstraat 9. Installations: Wilma's new heat pump (being installed, in use from today) and the solar panels Zuidwaard placed in June 2024 show on her portal overview; Garage Van Rijn's roof panels are planned. Each project has the columns Te plannen, Ingepland, Bezig and Klaar; the done work has its hours; the view Planning buitendienst shows all five. The customer projects find their pipelinq client by customer number, Wilma's by her e-mail address, so this runs after pipelinq. Dates are offsets. planninq stamps completedAt itself when a task is done, so the set does not declare it.",
+	"$comment": "planninq's part of the Zuidwaard example set: the field work of Zuidwaard Installatietechniek, planned by Ilse de Wit. Warmtepompen Havenkwartier (24 heat pumps for Woonstichting De Waard, crew Kees Rozendaal and apprentice Niek van Doorn, phases per block; today Niek prepares Havenkade 6 on his own, so the technicians' start page lists a job of his), the December maintenance round of Youssef Haddaoui, the heat pump at Wilma Brands', Dijkweg 14 (crew 1 installed it in two days, commissioning today at 14.00, after the boards zuidwaard/PtOverview and PtProject), the solar panels on Garage Van Rijn's workshop roof (Bram Oosterhof) and the service project with an urgent fault at Schoolstraat 9. Installations: Wilma's new heat pump (being installed, in use from today) and the solar panels Zuidwaard placed in June 2024 show on her portal overview; Garage Van Rijn's roof panels are planned. Money: Wilma's project page lists the accepted quote, the deposit, the final invoice, the extra thermostat and the ISDE subsidy Zuidwaard applies for with her mandate, as the office wrote them for her (board zuidwaard/PtProject 'Geld en subsidie'). Each project has the columns Te plannen, Ingepland, Bezig and Klaar; the done work has its hours; the view Planning buitendienst shows all five. The customer projects find their pipelinq client by customer number, Wilma's by her e-mail address, so this runs after pipelinq. Dates are offsets. planninq stamps completedAt itself when a task is done, so the set does not declare it.",
 	"objects": [
 		{
 			"key": "zw-label-warmtepomp",
@@ -1557,6 +1557,78 @@
 				"status": "planned",
 				"inServiceFrom": "{{date:10}}",
 				"warrantyYears": 10
+			}
+		},
+		{
+			"key": "zw-money-brands-offerte",
+			"register": "planninq",
+			"schema": "clientMoneyLine",
+			"data": {
+				"project": "{{object:zw-project-brands.id}}",
+				"title": "Offerte, geaccepteerd 4 november",
+				"value": "€ 16.400 incl. btw",
+				"amount": 16400,
+				"order": 10
+			}
+		},
+		{
+			"key": "zw-money-brands-aanbetaling",
+			"register": "planninq",
+			"schema": "clientMoneyLine",
+			"data": {
+				"project": "{{object:zw-project-brands.id}}",
+				"title": "Aanbetaling 40%, betaald 7 november",
+				"value": "€ 6.560",
+				"amount": 6560,
+				"order": 20
+			}
+		},
+		{
+			"key": "zw-money-brands-slotfactuur",
+			"register": "planninq",
+			"schema": "clientMoneyLine",
+			"data": {
+				"project": "{{object:zw-project-brands.id}}",
+				"title": "Slotfactuur 60%, na oplevering",
+				"value": "€ 9.840",
+				"amount": 9840,
+				"order": 30
+			}
+		},
+		{
+			"key": "zw-money-brands-thermostaat",
+			"register": "planninq",
+			"schema": "clientMoneyLine",
+			"data": {
+				"project": "{{object:zw-project-brands.id}}",
+				"title": "Extra: thermostaat slaapkamer",
+				"value": "€ 185, open tot 12 december",
+				"amount": 185,
+				"order": 40
+			}
+		},
+		{
+			"key": "zw-money-brands-isde",
+			"register": "planninq",
+			"schema": "clientMoneyLine",
+			"data": {
+				"project": "{{object:zw-project-brands.id}}",
+				"title": "Subsidie ISDE 2026",
+				"value": "€ 2.850 verwacht",
+				"amount": 2850,
+				"note": "De subsidie wordt op jouw rekening gestort, meestal binnen acht weken na de aanvraag. Je installatie valt nog onder de bedragen van 2026, omdat de offerte dit jaar is getekend.",
+				"order": 50
+			}
+		},
+		{
+			"key": "zw-money-brands-aanvrager",
+			"register": "planninq",
+			"schema": "clientMoneyLine",
+			"data": {
+				"project": "{{object:zw-project-brands.id}}",
+				"title": "Wie vraagt aan",
+				"value": "Zuidwaard, met je machtiging van 4 november",
+				"order": 60
 			}
 		}
 	]

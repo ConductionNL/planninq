@@ -1781,7 +1781,11 @@ OC.L10N.register(
         "version %s": "versió %s",
         "%s pages": "%s pàg.",
         "Documents for the client": "Documents per al client",
-        "The papers the client finds on their project page in the portal. Each entry names a file attached to this project; a file not named here stays with the team.": "Els documents que el client troba a la pàgina del seu projecte al portal. Cada entrada indica un fitxer adjunt a aquest projecte; un fitxer que no s'indica aquí es queda amb l'equip."
+        "The papers the client finds on their project page in the portal. Each entry names a file attached to this project; a file not named here stays with the team.": "Els documents que el client troba a la pàgina del seu projecte al portal. Cada entrada indica un fitxer adjunt a aquest projecte; un fitxer que no s'indica aquí es queda amb l'equip.",
+        "Money and subsidy": "Diners i subvenció",
+        "Money line for the client": "Línia econòmica per al client",
+        "What the client reads": "El que llegeix el client",
+        "The amount or the arrangement, written the way the client reads it.": "L'import o l'acord, tal com el llegeix el client."
     },
     "nplurals=2; plural=(n != 1);"
 )

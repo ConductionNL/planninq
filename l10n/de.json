@@ -1780,7 +1780,11 @@
         "version %s": "Version %s",
         "%s pages": "%s S.",
         "Documents for the client": "Dokumente für den Kunden",
-        "The papers the client finds on their project page in the portal. Each entry names a file attached to this project; a file not named here stays with the team.": "Die Unterlagen, die der Kunde im Portal auf seiner Projektseite findet. Jeder Eintrag nennt eine an dieses Projekt angehängte Datei; eine hier nicht genannte Datei bleibt beim Team."
+        "The papers the client finds on their project page in the portal. Each entry names a file attached to this project; a file not named here stays with the team.": "Die Unterlagen, die der Kunde im Portal auf seiner Projektseite findet. Jeder Eintrag nennt eine an dieses Projekt angehängte Datei; eine hier nicht genannte Datei bleibt beim Team.",
+        "Money and subsidy": "Geld und Förderung",
+        "Money line for the client": "Geldzeile für den Kunden",
+        "What the client reads": "Was der Kunde liest",
+        "The amount or the arrangement, written the way the client reads it.": "Der Betrag oder die Vereinbarung, so wie der Kunde sie liest."
     },
     "plurals": null
 }

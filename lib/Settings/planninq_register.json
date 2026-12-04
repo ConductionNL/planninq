@@ -3,7 +3,7 @@
   "info": {
     "title": "Planninq Register",
     "description": "Register containing all schemas for the Planninq application.",
-    "version": "0.47.0"
+    "version": "0.48.0"
   },
   "x-openregister": {
     "type": "application",
@@ -43,7 +43,8 @@
           "taskReport",
           "installation",
           "wikiPage",
-          "workflow"
+          "workflow",
+          "clientMoneyLine"
         ],
         "_note": "`tablePrefix` and `folder` stay on the PRE-RENAME `planix` deliberately, and are not part of this rename. They name PHYSICAL things that already exist: the folder is the Nextcloud Files node OpenRegister created for this register (RegisterService::ensureRegisterFolderExists() replaces a legacy string path with the numeric node id on first run), and moving either would strand what is already stored there rather than rename it. The slug is the only value the import resolves a register by; it is the only one that moves.",
         "tablePrefix": "planix",
@@ -5612,6 +5613,85 @@
             "type": "string",
             "nullable": true,
             "description": "A short line the client reads, such as this year's yield."
+          }
+        }
+      },
+      "clientMoneyLine": {
+        "slug": "clientMoneyLine",
+        "icon": "CurrencyEur",
+        "version": "0.1.0",
+        "title": "Money line for the client",
+        "description": "One line about money that a client reads on their project page: the accepted quote, an instalment, an extra, or a subsidy and who applies for it. Written by the office for the client, in the client's words; the bookkeeping itself stays in the finance app.",
+        "x-schema-org": "schema:MonetaryAmount",
+        "type": "object",
+        "required": [
+          "title",
+          "project"
+        ],
+        "authorization": {
+          "read": [
+            {
+              "group": "authenticated"
+            },
+            {
+              "group": "admin"
+            }
+          ],
+          "create": [
+            {
+              "group": "authenticated"
+            },
+            {
+              "group": "admin"
+            }
+          ],
+          "update": [
+            {
+              "group": "authenticated"
+            },
+            {
+              "group": "admin"
+            }
+          ],
+          "delete": [
+            "admin"
+          ]
+        },
+        "properties": {
+          "project": {
+            "title": "Project",
+            "type": "string",
+            "format": "uuid",
+            "$ref": "project"
+          },
+          "title": {
+            "title": "Name",
+            "type": "string",
+            "maxLength": 200
+          },
+          "value": {
+            "title": "What the client reads",
+            "type": "string",
+            "maxLength": 200,
+            "nullable": true,
+            "description": "The amount or the arrangement, written the way the client reads it."
+          },
+          "amount": {
+            "title": "Amount",
+            "type": "number",
+            "nullable": true
+          },
+          "note": {
+            "title": "Note",
+            "type": "string",
+            "maxLength": 500,
+            "nullable": true
+          },
+          "order": {
+            "title": "Order",
+            "type": "integer",
+            "minimum": 0,
+            "default": 0
           }
         }
       },

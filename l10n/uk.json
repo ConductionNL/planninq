@@ -1780,7 +1780,11 @@
         "version %s": "версія %s",
         "%s pages": "%s с.",
         "Documents for the client": "Документи для клієнта",
-        "The papers the client finds on their project page in the portal. Each entry names a file attached to this project; a file not named here stays with the team.": "Документи, які клієнт бачить на сторінці свого проєкту на порталі. Кожен запис вказує файл, прикріплений до цього проєкту; файл, не вказаний тут, залишається в команди."
+        "The papers the client finds on their project page in the portal. Each entry names a file attached to this project; a file not named here stays with the team.": "Документи, які клієнт бачить на сторінці свого проєкту на порталі. Кожен запис вказує файл, прикріплений до цього проєкту; файл, не вказаний тут, залишається в команди.",
+        "Money and subsidy": "Гроші та субсидія",
+        "Money line for the client": "Грошовий рядок для клієнта",
+        "What the client reads": "Що читає клієнт",
+        "The amount or the arrangement, written the way the client reads it.": "Сума або домовленість у тому вигляді, у якому їх читає клієнт."
     },
     "plurals": {}
 }

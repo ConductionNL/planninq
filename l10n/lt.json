@@ -1780,7 +1780,11 @@
         "version %s": "versija %s",
         "%s pages": "%s psl.",
         "Documents for the client": "Dokumentai klientui",
-        "The papers the client finds on their project page in the portal. Each entry names a file attached to this project; a file not named here stays with the team.": "Dokumentai, kuriuos klientas randa savo projekto puslapyje portale. Kiekvienas įrašas nurodo prie šio projekto pridėtą failą; čia nenurodytas failas lieka komandai."
+        "The papers the client finds on their project page in the portal. Each entry names a file attached to this project; a file not named here stays with the team.": "Dokumentai, kuriuos klientas randa savo projekto puslapyje portale. Kiekvienas įrašas nurodo prie šio projekto pridėtą failą; čia nenurodytas failas lieka komandai.",
+        "Money and subsidy": "Pinigai ir subsidija",
+        "Money line for the client": "Pinigų eilutė klientui",
+        "What the client reads": "Ką skaito klientas",
+        "The amount or the arrangement, written the way the client reads it.": "Suma arba susitarimas taip, kaip jį skaito klientas."
     },
     "plurals": null
 }

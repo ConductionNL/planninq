@@ -2040,6 +2040,46 @@
         "status": "planned",
         "inServiceFrom": "2026-12-15",
         "warrantyYears": 2
+      },
+      {
+        "@self": {
+          "register": "planninq",
+          "schema": "clientMoneyLine",
+          "slug": "demo-money-quote",
+          "id": "0000de00-0000-4000-8000-002400000001"
+        },
+        "project": "0000de00-0000-4000-8000-000100000001",
+        "title": "Quote, accepted 2 November",
+        "value": "€ 48.200 incl. VAT",
+        "amount": 48200,
+        "order": 10
+      },
+      {
+        "@self": {
+          "register": "planninq",
+          "schema": "clientMoneyLine",
+          "slug": "demo-money-deposit",
+          "id": "0000de00-0000-4000-8000-002400000002"
+        },
+        "project": "0000de00-0000-4000-8000-000100000001",
+        "title": "Deposit 30%, paid 9 November",
+        "value": "€ 14.460",
+        "amount": 14460,
+        "order": 20
+      },
+      {
+        "@self": {
+          "register": "planninq",
+          "schema": "clientMoneyLine",
+          "slug": "demo-money-final",
+          "id": "0000de00-0000-4000-8000-002400000003"
+        },
+        "project": "0000de00-0000-4000-8000-000100000001",
+        "title": "Final invoice 70%, after handover",
+        "value": "€ 33.740",
+        "amount": 33740,
+        "note": "Sent the week after the handover is signed.",
+        "order": 30
       }
     ]
   }

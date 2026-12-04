@@ -1780,7 +1780,11 @@
         "version %s": "verzija %s",
         "%s pages": "%s str.",
         "Documents for the client": "Dokumenti za klijenta",
-        "The papers the client finds on their project page in the portal. Each entry names a file attached to this project; a file not named here stays with the team.": "Dokumenti koje klijent pronalazi na stranici svog projekta na portalu. Svaki unos navodi datoteku priloženu ovom projektu; datoteka koja ovdje nije navedena ostaje timu."
+        "The papers the client finds on their project page in the portal. Each entry names a file attached to this project; a file not named here stays with the team.": "Dokumenti koje klijent pronalazi na stranici svog projekta na portalu. Svaki unos navodi datoteku priloženu ovom projektu; datoteka koja ovdje nije navedena ostaje timu.",
+        "Money and subsidy": "Novac i subvencija",
+        "Money line for the client": "Novčana stavka za klijenta",
+        "What the client reads": "Šta klijent čita",
+        "The amount or the arrangement, written the way the client reads it.": "Iznos ili dogovor, onako kako ga klijent čita."
     },
     "plurals": null
 }

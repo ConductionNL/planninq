@@ -356,6 +356,22 @@
                             "eachRecord": true,
                             "label": "Documenten",
                             "emptyLabel": "Er staan nog geen documenten bij je project."
+                        },
+                        {
+                            "type": "collection",
+                            "collection": "clientMoney",
+                            "label": "Geld en subsidie",
+                            "display": "rows",
+                            "sort": {
+                                "field": "order",
+                                "direction": "asc"
+                            },
+                            "titleFields": [
+                                "title"
+                            ],
+                            "subtitleField": "note",
+                            "statusNoteField": "value",
+                            "hideWhenEmpty": true
                         }
                     ]
                 },
@@ -560,6 +576,33 @@
                     ],
                     "defaultSort": {
                         "field": "startDate",
+                        "direction": "asc"
+                    }
+                },
+                {
+                    "id": "clientMoney",
+                    "register": "planninq",
+                    "schema": "clientMoneyLine",
+                    "scopeField": "project",
+                    "scopeClaim": "clientRef",
+                    "via": {
+                        "register": "planninq",
+                        "schema": "project",
+                        "scopeField": "client",
+                        "targetField": "id",
+                        "match": "scopeField"
+                    },
+                    "label": "Geld en subsidie",
+                    "listable": false,
+                    "fields": [
+                        "title",
+                        "value",
+                        "note",
+                        "order",
+                        "project"
+                    ],
+                    "defaultSort": {
+                        "field": "order",
                         "direction": "asc"
                     }
                 }
@@ -771,6 +814,22 @@
                             "eachRecord": true,
                             "label": "Documenten",
                             "emptyLabel": "Er staan nog geen documenten bij je project."
+                        },
+                        {
+                            "type": "collection",
+                            "collection": "clientMoney",
+                            "label": "Geld en subsidie",
+                            "display": "rows",
+                            "sort": {
+                                "field": "order",
+                                "direction": "asc"
+                            },
+                            "titleFields": [
+                                "title"
+                            ],
+                            "subtitleField": "note",
+                            "statusNoteField": "value",
+                            "hideWhenEmpty": true
                         }
                     ]
                 },
@@ -975,6 +1034,33 @@
                     ],
                     "defaultSort": {
                         "field": "startDate",
+                        "direction": "asc"
+                    }
+                },
+                {
+                    "id": "clientMoney",
+                    "register": "planninq",
+                    "schema": "clientMoneyLine",
+                    "scopeField": "project",
+                    "scopeClaim": "clientRef",
+                    "via": {
+                        "register": "planninq",
+                        "schema": "project",
+                        "scopeField": "client",
+                        "targetField": "id",
+                        "match": "scopeField"
+                    },
+                    "label": "Geld en subsidie",
+                    "listable": false,
+                    "fields": [
+                        "title",
+                        "value",
+                        "note",
+                        "order",
+                        "project"
+                    ],
+                    "defaultSort": {
+                        "field": "order",
                         "direction": "asc"
                     }
                 }

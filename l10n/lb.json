@@ -1780,7 +1780,11 @@
         "version %s": "Versioun %s",
         "%s pages": "%s S.",
         "Documents for the client": "Dokumenter fir de Client",
-        "The papers the client finds on their project page in the portal. Each entry names a file attached to this project; a file not named here stays with the team.": "D'Dokumenter, déi de Client am Portal op senger Projetssäit fënnt. All Entrée nennt e Fichier, deen un dëse Projet ugehaang ass; e Fichier, deen hei net genannt gëtt, bleift beim Team."
+        "The papers the client finds on their project page in the portal. Each entry names a file attached to this project; a file not named here stays with the team.": "D'Dokumenter, déi de Client am Portal op senger Projetssäit fënnt. All Entrée nennt e Fichier, deen un dëse Projet ugehaang ass; e Fichier, deen hei net genannt gëtt, bleift beim Team.",
+        "Money and subsidy": "Suen a Subventioun",
+        "Money line for the client": "Suenzeil fir de Client",
+        "What the client reads": "Wat de Client liest",
+        "The amount or the arrangement, written the way the client reads it.": "De Betrag oder d'Ofmaachung, sou wéi de Client se liest."
     },
     "plurals": null
 }

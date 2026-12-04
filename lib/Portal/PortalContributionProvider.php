@@ -424,6 +424,24 @@ class PortalContributionProvider {
 						'label' => 'Documents',
 						'emptyLabel' => 'There are no documents on your project yet.',
 					],
+					// What the project costs, what is paid and what is still to
+					// come, and the subsidy (board zuidwaard/PtProject "Geld en
+					// subsidie"): the line's name left, what the client reads
+					// right, a note under it.
+					[
+						'type' => 'collection',
+						'collection' => 'clientMoney',
+						'label' => 'Money and subsidy',
+						'display' => 'rows',
+						'sort' => [
+							'field' => 'order',
+							'direction' => 'asc',
+						],
+						'titleFields' => ['title'],
+						'subtitleField' => 'note',
+						'statusNoteField' => 'value',
+						'hideWhenEmpty' => true,
+					],
 				],
 			],
 			[
@@ -602,6 +620,30 @@ class PortalContributionProvider {
 				],
 				'defaultSort' => [
 					'field' => 'startDate',
+					'direction' => 'asc',
+				],
+			],
+			// The money lines the office wrote for the client on their
+			// project: amounts as the client reads them, never the project's
+			// own budget or costs (financeLine stays internal).
+			[
+				'id' => 'clientMoney',
+				'register' => self::REGISTER,
+				'schema' => 'clientMoneyLine',
+				'scopeField' => 'project',
+				'scopeClaim' => self::CLIENT_CLAIM,
+				'via' => self::VIA_CLIENT_PROJECTS,
+				'label' => 'Money and subsidy',
+				'listable' => false,
+				'fields' => [
+					'title',
+					'value',
+					'note',
+					'order',
+					'project',
+				],
+				'defaultSort' => [
+					'field' => 'order',
 					'direction' => 'asc',
 				],
 			],
