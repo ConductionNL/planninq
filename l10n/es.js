@@ -1791,7 +1791,6 @@ OC.L10N.register(
         "Photos": "Fotos",
         "Access for the technician": "Acceso para el técnico",
         "Change": "Cambiar",
-        "Tell the technician how to get in, so they do not have to call to find the way.": "Indique al técnico cómo entrar, para que no tenga que llamar para encontrar el camino.",
         "How the technician gets in to the installation, as the client wrote it in the portal.": "Cómo llega el técnico a la instalación, tal como lo escribió el cliente en el portal."
     },
     "nplurals=2; plural=(n != 1);"

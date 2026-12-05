@@ -1791,7 +1791,6 @@ OC.L10N.register(
         "Photos": "Fotoğraflar",
         "Access for the technician": "Teknisyen için erişim",
         "Change": "Değiştir",
-        "Tell the technician how to get in, so they do not have to call to find the way.": "Teknisyene nasıl içeri gireceğini anlatın, böylece yolu bulmak için aramak zorunda kalmaz.",
         "How the technician gets in to the installation, as the client wrote it in the portal.": "Teknisyenin tesisata nasıl ulaşacağı, müşterinin portalda yazdığı şekliyle."
     },
     "nplurals=2; plural=(n != 1);"

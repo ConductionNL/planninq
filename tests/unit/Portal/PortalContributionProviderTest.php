@@ -353,6 +353,7 @@ final class PortalContributionProviderTest extends TestCase {
 		$this->assertSame(['changeAccessNote'], array_column($manifest['actions'], 'id'), 'a client only writes the access note');
 		$this->assertSame(['accessNote'], $manifest['actions'][0]['fields']);
 		$this->assertSame('update', $manifest['actions'][0]['type']);
+		$this->assertSame('client', $manifest['actions'][0]['scopeField'], 'portaliq re-proves the installation is the client\'s');
 		$collections = array_column($manifest['collections'], null, 'id');
 		$this->assertSame(
 			expected: ['clientProjects', 'clientPhases', 'clientAppointments', 'clientInstallations', 'clientAccess', 'clientVisits', 'clientMoney'],

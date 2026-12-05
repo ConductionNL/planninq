@@ -282,9 +282,7 @@
                             "titleFields": [
                                 "title"
                             ],
-                            "subtitleFields": [
-                                "accessNote"
-                            ],
+                            "subtitleTemplate": "{accessNote}",
                             "hideWhenEmpty": true
                         }
                     ]
@@ -601,7 +599,6 @@
                     "scopeField": "client",
                     "scopeClaim": "clientRef",
                     "label": "Toegang voor de monteur",
-                    "intro": "Vertel de monteur hoe hij binnenkomt, zodat hij niet hoeft te bellen voor de weg naar binnen.",
                     "listable": false,
                     "fields": [
                         "title",
@@ -689,6 +686,8 @@
                     "type": "update",
                     "register": "planninq",
                     "schema": "installation",
+                    "scopeField": "client",
+                    "scopeClaim": "clientRef",
                     "label": "Wijzigen",
                     "fields": [
                         "accessNote"
@@ -833,9 +832,7 @@
                             "titleFields": [
                                 "title"
                             ],
-                            "subtitleFields": [
-                                "accessNote"
-                            ],
+                            "subtitleTemplate": "{accessNote}",
                             "hideWhenEmpty": true
                         }
                     ]
@@ -1152,7 +1149,6 @@
                     "scopeField": "client",
                     "scopeClaim": "clientRef",
                     "label": "Toegang voor de monteur",
-                    "intro": "Vertel de monteur hoe hij binnenkomt, zodat hij niet hoeft te bellen voor de weg naar binnen.",
                     "listable": false,
                     "fields": [
                         "title",
@@ -1240,6 +1236,8 @@
                     "type": "update",
                     "register": "planninq",
                     "schema": "installation",
+                    "scopeField": "client",
+                    "scopeClaim": "clientRef",
                     "label": "Wijzigen",
                     "fields": [
                         "accessNote"

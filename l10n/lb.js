@@ -1791,7 +1791,6 @@ OC.L10N.register(
         "Photos": "Fotoen",
         "Access for the technician": "Zougang fir den Techniker",
         "Change": "Änneren",
-        "Tell the technician how to get in, so they do not have to call to find the way.": "Sot dem Techniker, wéi hien erakënnt, fir datt hien net muss uruffe fir de Wee ze fannen.",
         "How the technician gets in to the installation, as the client wrote it in the portal.": "Wéi den Techniker bei d'Installatioun kënnt, esou wéi de Client et am Portal geschriwwen huet."
     },
     "nplurals=2; plural=(n != 1);"

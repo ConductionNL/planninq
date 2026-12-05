@@ -1791,7 +1791,6 @@ OC.L10N.register(
         "Photos": "Фотографии",
         "Access for the technician": "Пристап за техничарот",
         "Change": "Промени",
-        "Tell the technician how to get in, so they do not have to call to find the way.": "Кажете му на техничарот како да влезе, за да не мора да се јавува за да го најде патот.",
         "How the technician gets in to the installation, as the client wrote it in the portal.": "Како техничарот доаѓа до инсталацијата, како што клиентот напишал на порталот."
     },
     "nplurals=2; plural=(n != 1);"

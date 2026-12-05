@@ -1791,7 +1791,6 @@ OC.L10N.register(
         "Photos": "Fényképek",
         "Access for the technician": "Hozzáférés a szerelőnek",
         "Change": "Módosítás",
-        "Tell the technician how to get in, so they do not have to call to find the way.": "Írja le a szerelőnek, hogyan jut be, hogy ne kelljen telefonálnia az útért.",
         "How the technician gets in to the installation, as the client wrote it in the portal.": "Hogyan jut be a szerelő a berendezéshez, ahogy az ügyfél a portálon leírta."
     },
     "nplurals=2; plural=(n != 1);"

@@ -1791,7 +1791,6 @@ OC.L10N.register(
         "Photos": "Fotografi",
         "Access for the technician": "Hyrja për teknikun",
         "Change": "Ndrysho",
-        "Tell the technician how to get in, so they do not have to call to find the way.": "Tregojini teknikut si të hyjë, që të mos ketë nevojë të telefonojë për të gjetur rrugën.",
         "How the technician gets in to the installation, as the client wrote it in the portal.": "Si arrin tekniku te instalimi, siç e shkroi klienti në portal."
     },
     "nplurals=2; plural=(n != 1);"

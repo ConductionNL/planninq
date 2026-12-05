@@ -1791,7 +1791,6 @@ OC.L10N.register(
         "Photos": "Valokuvat",
         "Access for the technician": "Pääsy asentajalle",
         "Change": "Muuta",
-        "Tell the technician how to get in, so they do not have to call to find the way.": "Kerro asentajalle, miten sisään pääsee, jotta hänen ei tarvitse soittaa reitin löytämiseksi.",
         "How the technician gets in to the installation, as the client wrote it in the portal.": "Miten asentaja pääsee laitteistolle, asiakkaan portaaliin kirjoittamana."
     },
     "nplurals=2; plural=(n != 1);"

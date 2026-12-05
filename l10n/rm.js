@@ -1791,7 +1791,6 @@ OC.L10N.register(
         "Photos": "Fotografias",
         "Access for the technician": "Access per il tecnicher",
         "Change": "Midar",
-        "Tell the technician how to get in, so they do not have to call to find the way.": "Di al tecnicher co ch'el vegn en, uschia ch'el na sto betg telefonar per chattar la via.",
         "How the technician gets in to the installation, as the client wrote it in the portal.": "Co ch'il tecnicher arriva a l'installaziun, sco che il client ha scrit en il portal."
     },
     "nplurals=2; plural=(n != 1);"

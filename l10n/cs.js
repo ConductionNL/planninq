@@ -1791,7 +1791,6 @@ OC.L10N.register(
         "Photos": "Fotky",
         "Access for the technician": "Přístup pro technika",
         "Change": "Změnit",
-        "Tell the technician how to get in, so they do not have to call to find the way.": "Řekněte technikovi, jak se dostane dovnitř, aby nemusel volat kvůli cestě.",
         "How the technician gets in to the installation, as the client wrote it in the portal.": "Jak se technik dostane k zařízení, jak to zákazník napsal na portálu."
     },
     "nplurals=2; plural=(n != 1);"

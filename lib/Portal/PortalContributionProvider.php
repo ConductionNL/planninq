@@ -361,7 +361,7 @@ class PortalContributionProvider {
 						'label' => 'Access for the technician',
 						'display' => 'rows',
 						'titleFields' => ['title'],
-						'subtitleFields' => ['accessNote'],
+						'subtitleTemplate' => '{accessNote}',
 						'hideWhenEmpty' => true,
 					],
 				],
@@ -660,7 +660,6 @@ class PortalContributionProvider {
 				'scopeField' => 'client',
 				'scopeClaim' => self::CLIENT_CLAIM,
 				'label' => 'Access for the technician',
-				'intro' => 'Tell the technician how to get in, so they do not have to call to find the way.',
 				'listable' => false,
 				'fields' => [
 					'title',
@@ -736,6 +735,8 @@ class PortalContributionProvider {
 				'type' => 'update',
 				'register' => self::REGISTER,
 				'schema' => 'installation',
+				'scopeField' => 'client',
+				'scopeClaim' => self::CLIENT_CLAIM,
 				'label' => 'Change',
 				'fields' => ['accessNote'],
 				'fieldConfigs' => [

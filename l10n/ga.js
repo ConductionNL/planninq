@@ -1791,7 +1791,6 @@ OC.L10N.register(
         "Photos": "Grianghraif",
         "Access for the technician": "Rochtain don teicneoir",
         "Change": "Athraigh",
-        "Tell the technician how to get in, so they do not have to call to find the way.": "Inis don teicneoir conas dul isteach, ionas nach mbeidh air glaoch chun an bealach a aimsiú.",
         "How the technician gets in to the installation, as the client wrote it in the portal.": "Conas a shroicheann an teicneoir an tsuiteáil, mar a scríobh an cliant é sa tairseach."
     },
     "nplurals=2; plural=(n != 1);"

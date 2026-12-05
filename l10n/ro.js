@@ -1791,7 +1791,6 @@ OC.L10N.register(
         "Photos": "Fotografii",
         "Access for the technician": "Acces pentru tehnician",
         "Change": "Modifică",
-        "Tell the technician how to get in, so they do not have to call to find the way.": "Spuneți-i tehnicianului cum intră, ca să nu fie nevoit să sune pentru a găsi drumul.",
         "How the technician gets in to the installation, as the client wrote it in the portal.": "Cum ajunge tehnicianul la instalație, așa cum a scris clientul în portal."
     },
     "nplurals=2; plural=(n != 1);"
