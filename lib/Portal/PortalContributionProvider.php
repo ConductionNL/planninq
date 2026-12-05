@@ -318,6 +318,42 @@ class PortalContributionProvider {
 					],
 				],
 			],
+			// The client's installations on the portal's details page ('Mijn
+			// gegevens', board zuidwaard/PtAccount 'Je adres en installaties'):
+			// out of the menu, its blocks join that page (detailsSection).
+			[
+				'id' => 'clientAddress',
+				'label' => 'Your installations',
+				'group' => self::GROUP_CLIENT,
+				'menu' => false,
+				'detailsSection' => true,
+				'blocks' => [
+					[
+						'type' => 'collection',
+						'collection' => 'clientInstallations',
+						'label' => 'Your installations',
+						'display' => 'rows',
+						'titleFields' => ['title'],
+						'statusField' => 'status',
+						'statusTones' => [
+							'planned' => 'neutral',
+							'installing' => 'warning',
+							'in_use' => 'success',
+							'out_of_use' => 'neutral',
+						],
+						'subtitleTemplate' => self::INSTALLATION_LINE_NEW,
+						'subtitleTemplates' => [
+							'in_use' => self::INSTALLATION_LINE_IN_USE,
+							'out_of_use' => self::INSTALLATION_LINE_IN_USE,
+						],
+						'headLink' => [
+							'label' => 'My project',
+							'page' => 'clientProjects',
+						],
+						'hideWhenEmpty' => true,
+					],
+				],
+			],
 			[
 				'id' => 'clientProjects',
 				'label' => 'My project',
