@@ -20,6 +20,43 @@ export const GROUP_FIELDS = ['none', 'assignee', 'priority', 'epic']
 /** The key of the "no value" swimlane. */
 export const NO_VALUE = ''
 
+/** The page views of a board, the first one the default (no `view` query). */
+export const PAGE_VIEWS = ['board', 'list', 'week']
+
+/**
+ * The page view a route query asks for: `list`, `week`, or the board for
+ * anything else, so an old or mistyped link still opens the board.
+ *
+ * @param {object|null|undefined} query The route query.
+ * @return {string}
+ *
+ * @spec openspec/changes/add-week-view-to-planning-board/tasks.md#task-2.1
+ */
+export function pageView(query) {
+	const view = query?.view
+	return PAGE_VIEWS.includes(view) ? view : PAGE_VIEWS[0]
+}
+
+/**
+ * The route query for a page view, keeping every other parameter (the
+ * filters among them): the board drops `view`, the others set it.
+ *
+ * @param {object|null|undefined} query The current route query.
+ * @param {string} view The view to show.
+ * @return {object}
+ *
+ * @spec openspec/changes/add-week-view-to-planning-board/tasks.md#task-2.3
+ */
+export function pageViewQuery(query, view) {
+	const next = { ...(query || {}) }
+	if (PAGE_VIEWS.includes(view) && view !== PAGE_VIEWS[0]) {
+		next.view = view
+	} else {
+		delete next.view
+	}
+	return next
+}
+
 /** Priority edge tokens; normal and low carry none. */
 const PRIORITY_EDGE = {
 	urgent: 'var(--color-error)',
