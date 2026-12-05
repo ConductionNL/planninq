@@ -171,6 +171,16 @@
 					"registerSlug": "planninq",
 					"schemaSlug": "forgeLink"
 				}
+			],
+			[
+				"register",
+				"installation",
+				"installation",
+				"planninq",
+				{
+					"registerSlug": "planninq",
+					"schemaSlug": "installation"
+				}
 			]
 		]
 	},
@@ -347,6 +357,16 @@
 				{
 					"registerSlug": "planninq",
 					"schemaSlug": "forgeLink"
+				}
+			],
+			[
+				"register",
+				"installation",
+				"installation",
+				"planninq",
+				{
+					"registerSlug": "planninq",
+					"schemaSlug": "installation"
 				}
 			]
 		]
@@ -525,6 +545,16 @@
 					"registerSlug": "planninq",
 					"schemaSlug": "forgeLink"
 				}
+			],
+			[
+				"register",
+				"installation",
+				"installation",
+				"planninq",
+				{
+					"registerSlug": "planninq",
+					"schemaSlug": "installation"
+				}
 			]
 		]
 	},
@@ -669,6 +699,16 @@
 				{
 					"registerSlug": "planninq",
 					"schemaSlug": "forgeLink"
+				}
+			],
+			[
+				"register",
+				"installation",
+				"installation",
+				"planninq",
+				{
+					"registerSlug": "planninq",
+					"schemaSlug": "installation"
 				}
 			]
 		]
@@ -817,6 +857,16 @@
 					"registerSlug": "planninq",
 					"schemaSlug": "forgeLink"
 				}
+			],
+			[
+				"register",
+				"installation",
+				"installation",
+				"planninq",
+				{
+					"registerSlug": "planninq",
+					"schemaSlug": "installation"
+				}
 			]
 		]
 	},
@@ -964,6 +1014,16 @@
 					"registerSlug": "planninq",
 					"schemaSlug": "forgeLink"
 				}
+			],
+			[
+				"register",
+				"installation",
+				"installation",
+				"planninq",
+				{
+					"registerSlug": "planninq",
+					"schemaSlug": "installation"
+				}
 			]
 		]
 	},
@@ -1058,6 +1118,16 @@
 				{
 					"registerSlug": "planninq",
 					"schemaSlug": "forgeLink"
+				}
+			],
+			[
+				"register",
+				"installation",
+				"installation",
+				"planninq",
+				{
+					"registerSlug": "planninq",
+					"schemaSlug": "installation"
 				}
 			]
 		]
@@ -1156,6 +1226,16 @@
 					"registerSlug": "planninq",
 					"schemaSlug": "forgeLink"
 				}
+			],
+			[
+				"register",
+				"installation",
+				"installation",
+				"planninq",
+				{
+					"registerSlug": "planninq",
+					"schemaSlug": "installation"
+				}
 			]
 		]
 	},
@@ -1252,6 +1332,16 @@
 				{
 					"registerSlug": "planninq",
 					"schemaSlug": "forgeLink"
+				}
+			],
+			[
+				"register",
+				"installation",
+				"installation",
+				"planninq",
+				{
+					"registerSlug": "planninq",
+					"schemaSlug": "installation"
 				}
 			]
 		]

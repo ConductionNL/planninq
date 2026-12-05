@@ -26,6 +26,7 @@ use PHPUnit\Framework\TestCase;
 /**
  * @covers \OCA\Planninq\Service\MailIntake\MimeMessageParser
  * @uses   \OCA\Planninq\Service\MailIntake\IncomingMail
+ * @uses \OCA\Planninq\Service\MailIntake\MimeCharset
  */
 class MimeMessageParserTest extends TestCase {
 

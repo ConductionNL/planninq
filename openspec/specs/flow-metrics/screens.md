@@ -1,3 +1,3 @@
 # Screens
 
-- PlPortfolioTijdlijn https://identity.conduction.nl/screens/board?id=planninq/PlPortfolioTijdlijn
+- PlPortfolioTimeline https://identity.conduction.nl/screens/board?id=planninq/PlPortfolioTimeline

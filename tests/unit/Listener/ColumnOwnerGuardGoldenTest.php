@@ -46,6 +46,7 @@ use Psr\Log\NullLogger;
  * @uses   \OCA\Planninq\Service\ProjectMembershipService
  * @uses   \OCA\Planninq\Listener\TaskScopeResolver
  * @uses   \OCA\Planninq\Service\ObjectRows
+ * @uses \OCA\Planninq\Service\SystemObjectReader
  */
 class ColumnOwnerGuardGoldenTest extends TestCase {
 	use MembershipFixture;

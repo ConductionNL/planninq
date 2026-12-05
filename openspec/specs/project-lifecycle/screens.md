@@ -1,5 +1,5 @@
 # Screens
 
-- PlBeheer https://identity.conduction.nl/screens/board?id=planninq/PlBeheer
-- PlProjectInstellingen https://identity.conduction.nl/screens/board?id=planninq/PlProjectInstellingen
-- PlProjecten https://identity.conduction.nl/screens/board?id=planninq/PlProjecten
+- PlAdmin https://identity.conduction.nl/screens/board?id=planninq/PlAdmin
+- PlProjectSettings https://identity.conduction.nl/screens/board?id=planninq/PlProjectSettings
+- PlProjects https://identity.conduction.nl/screens/board?id=planninq/PlProjects

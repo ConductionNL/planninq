@@ -4,6 +4,7 @@
 	<div>
 		<!-- Default project configuration -->
 		<CnSettingsSection
+			v-if="shows('general')"
 			:name="t('planninq', 'Default project configuration')"
 			:description="t('planninq', 'Configure the default column set for new projects')">
 			<form @submit.prevent="saveColumns">
@@ -70,6 +71,7 @@
 
 		<!-- Project creation policy -->
 		<CnSettingsSection
+			v-if="shows('general')"
 			:name="t('planninq', 'Project creation')"
 			:description="t('planninq', 'Control who may create new projects')">
 			<form @submit.prevent="saveCreationPolicy">
@@ -130,6 +132,7 @@
 
 		<!-- Notification settings -->
 		<CnSettingsSection
+			v-if="shows('reminders')"
 			:name="t('planninq', 'Notification settings')"
 			:description="t('planninq', 'Configure when due-date reminders are sent')">
 			<!--
@@ -178,6 +181,7 @@
 
 		<!-- Reporting period (portfolio-status-overview) -->
 		<CnSettingsSection
+			v-if="shows('general')"
 			:name="t('planninq', 'Status reports')"
 			:description="t('planninq', 'After how many days a project\'s latest status report is marked out of date on the portfolio overview')">
 			<form novalidate data-testid="report-period-form" @submit.prevent="saveReportPeriod">
@@ -202,6 +206,7 @@
 
 		<!-- Cost categories (portfolio-finance) -->
 		<CnSettingsSection
+			v-if="shows('general')"
 			:name="t('planninq', 'Cost categories')"
 			:description="t('planninq', 'The categories every project splits its budget and costs into, one per line')">
 			<form novalidate data-testid="finance-categories-form" @submit.prevent="saveFinanceCategories">
@@ -223,10 +228,11 @@
 			</form>
 		</CnSettingsSection>
 
-		<WorkTypeSettings />
+		<WorkTypeSettings v-if="shows('general')" />
 
 		<!-- Risk scale (projects-overview-logs-risks) -->
 		<CnSettingsSection
+			v-if="shows('general')"
 			:name="t('planninq', 'Risk scale')"
 			:description="t('planninq', 'The levels every project scores its risks on, and where low turns into medium and high')">
 			<form novalidate data-testid="risk-scale-form" @submit.prevent="saveRiskScale">
@@ -294,6 +300,7 @@
 
 		<!-- Label management -->
 		<CnSettingsSection
+			v-if="shows('labels')"
 			:name="t('planninq', 'Label management')"
 			:description="t('planninq', 'Create, edit, and delete the app-wide labels that tasks reference')">
 			<div class="label-mgmt">
@@ -342,17 +349,18 @@
 		</CnSettingsSection>
 
 		<!-- Register setup -->
-		<CodeForgeSettings />
+		<CodeForgeSettings v-if="shows('code-forges')" />
 
-		<MailIntakeSettings />
+		<MailIntakeSettings v-if="shows('general')" />
 
-		<WorkingCalendarSettings />
+		<WorkingCalendarSettings v-if="shows('working-days')" />
 
-		<RetentionSettings />
+		<RetentionSettings v-if="shows('general')" />
 
-		<WorkflowSettings />
+		<WorkflowSettings v-if="shows('general')" />
 
 		<CnSettingsSection
+			v-if="shows('general')"
 			:name="t('planninq', 'Register setup')"
 			:description="t('planninq', 'OpenRegister schema and register initialization for Planninq')">
 			<div class="register-status">
@@ -380,10 +388,11 @@
 			</div>
 		</CnSettingsSection>
 
-		<BoardImportSettings />
+		<BoardImportSettings v-if="shows('general')" />
 
 		<!-- Legacy register ID section -->
 		<CnSettingsSection
+			v-if="shows('general')"
 			:name="t('planninq', 'Configuration')"
 			:description="t('planninq', 'Configure the app settings')">
 			<form @submit.prevent="save">
@@ -410,12 +419,12 @@
 		</CnSettingsSection>
 
 		<LabelEditDialog
-			v-if="showLabelEdit"
+			v-if="shows('labels') && showLabelEdit"
 			:label="editingLabel"
 			@close="showLabelEdit = false"
 			@saved="onLabelSaved" />
 		<LabelDeleteDialog
-			v-if="showLabelDelete"
+			v-if="shows('labels') && showLabelDelete"
 			:label="deletingLabel"
 			@close="showLabelDelete = false"
 			@deleted="onLabelDeleted" />
@@ -451,6 +460,85 @@ import { creationGroupIds, creationGroupsSetting } from '../../utils/creationPol
 import { categoriesValid, categoryLines, parseCategories } from '../../utils/finance.js'
 import { defaultThresholds, parseRiskScale } from '../../utils/riskHelpers.js'
 
+/**
+ * Editor state of the default columns and the OpenRegister initialisation.
+ *
+ * @spec exclude Component state factory, split out of data() to keep it short.
+ * @return {object}
+ */
+function columnsAndInitState() {
+	return {
+		columnList: [],
+		savingColumns: false,
+		columnsSuccess: '',
+		columnsError: '',
+		initializing: false,
+		initSuccess: '',
+		initError: '',
+	}
+}
+
+/**
+ * Editor state of allow_project_creation.
+ *
+ * @spec exclude Component state factory, split out of data() to keep it short.
+ * @return {object}
+ */
+function creationPolicyState() {
+	return {
+		creationPolicy: 'all',
+		creationGroups: [],
+		projectRequests: false,
+		groupOptions: [],
+		missingCreationGroups: [],
+		savingCreationPolicy: false,
+		creationPolicySuccess: '',
+		creationPolicyError: '',
+	}
+}
+
+/**
+ * Editor state of due_reminder_lead_hours, status_report_period_days and finance_categories.
+ *
+ * @spec exclude Component state factory, split out of data() to keep it short.
+ * @return {object}
+ */
+function periodSettingsState() {
+	return {
+		leadHours: 24,
+		savingLeadHours: false,
+		leadHoursSuccess: '',
+		leadHoursError: '',
+		reportPeriod: 30,
+		reportPeriodMessage: '',
+		reportPeriodOk: false,
+		savingReportPeriod: false,
+		financeCategories: '',
+		financeCategoriesMessage: '',
+		financeCategoriesOk: false,
+		savingFinanceCategories: false,
+	}
+}
+
+/**
+ * Editor state of risk_scale and the label management dialogs.
+ *
+ * @spec exclude Component state factory, split out of data() to keep it short.
+ * @return {object}
+ */
+function riskAndLabelState() {
+	return {
+		riskScale: JSON.parse(JSON.stringify(parseRiskScale(''))),
+		savingRiskScale: false,
+		riskScaleSuccess: '',
+		riskScaleError: '',
+		showLabelEdit: false,
+		showLabelDelete: false,
+		editingLabel: null,
+		deletingLabel: null,
+	}
+}
+
 export default {
 	name: 'Settings',
 	components: {
@@ -470,6 +558,20 @@ export default {
 		LabelDeleteDialog,
 	},
 
+	props: {
+		/**
+		 * The admin tab this form draws (board PlAdmin: `general`, `labels`,
+		 * `reminders`, `working-days`, `code-forges`). Empty draws every
+		 * section, as one page.
+		 *
+		 * @spec openspec/changes/archive/2026-11-29-admin-settings-tabs/tasks.md#task-2.1
+		 */
+		tab: {
+			type: String,
+			default: '',
+		},
+	},
+
 	data() {
 		return {
 			form: {
@@ -478,49 +580,10 @@ export default {
 
 			saving: false,
 			successMessage: '',
-			// Default columns editor
-			columnList: [],
-			savingColumns: false,
-			columnsSuccess: '',
-			columnsError: '',
-			// OpenRegister init
-			initializing: false,
-			initSuccess: '',
-			initError: '',
-			// allow_project_creation
-			creationPolicy: 'all',
-			creationGroups: [],
-			projectRequests: false,
-			groupOptions: [],
-			missingCreationGroups: [],
-			savingCreationPolicy: false,
-			creationPolicySuccess: '',
-			creationPolicyError: '',
-			// due_reminder_lead_hours
-			leadHours: 24,
-			savingLeadHours: false,
-			leadHoursSuccess: '',
-			leadHoursError: '',
-			// risk_scale
-			// status_report_period_days
-			reportPeriod: 30,
-			reportPeriodMessage: '',
-			reportPeriodOk: false,
-			savingReportPeriod: false,
-			// finance_categories
-			financeCategories: '',
-			financeCategoriesMessage: '',
-			financeCategoriesOk: false,
-			savingFinanceCategories: false,
-			riskScale: JSON.parse(JSON.stringify(parseRiskScale(''))),
-			savingRiskScale: false,
-			riskScaleSuccess: '',
-			riskScaleError: '',
-			// Label management
-			showLabelEdit: false,
-			showLabelDelete: false,
-			editingLabel: null,
-			deletingLabel: null,
+			...columnsAndInitState(),
+			...creationPolicyState(),
+			...periodSettingsState(),
+			...riskAndLabelState(),
 		}
 	},
 
@@ -570,10 +633,27 @@ export default {
 		this.reportPeriod = parseInt(settingsStore.settings?.status_report_period_days, 10) || 30
 		this.financeCategories = parseCategories(settingsStore.settings?.finance_categories).join('\n')
 		this.loadColumnList(settingsStore.settings)
-		useLabelsStore().fetchLabels()
+		// AdminRoot loads the labels the Labels tab counts; load them here
+		// only when nobody has (the one-page form, or a failed load).
+		const labelsStore = useLabelsStore()
+		if (this.shows('labels') && !labelsStore.loading && labelsStore.labels.length === 0) {
+			labelsStore.fetchLabels()
+		}
 	},
 
 	methods: {
+		/**
+		 * Whether a section of the given tab is drawn: on its own tab, or on
+		 * the one-page form without a tab.
+		 *
+		 * @param {string} id The tab the section belongs to.
+		 * @return {boolean}
+		 * @spec openspec/changes/archive/2026-11-29-admin-settings-tabs/tasks.md#task-2.1
+		 */
+		shows(id) {
+			return this.tab === '' || this.tab === id
+		},
+
 		/**
 		 * Open the label dialog in create mode.
 		 *

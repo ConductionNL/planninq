@@ -84,6 +84,14 @@ class InMemoryObjectService extends ObjectServiceDouble {
 	public array $failingSaves = [];
 
 	/**
+	 * Runs before a save is stored, as OpenRegister's pre-save events do: gets
+	 * the schema slug, the uuid and the object, returns the object to store.
+	 *
+	 * @var (\Closure(string,string,array<string,mixed>):array<string,mixed>)|null
+	 */
+	public ?\Closure $beforeSave = null;
+
+	/**
 	 * Schema slug => schema id, the id found entities carry as OpenRegister's do.
 	 *
 	 * @var array<string,int|string>
@@ -224,6 +232,10 @@ class InMemoryObjectService extends ObjectServiceDouble {
 		// A create (no uuid) gets one, as OpenRegister gives it.
 		if ($uuid === null || $uuid === '') {
 			$uuid = sprintf('00000000-0000-4000-8000-%012d', count($this->saves));
+		}
+
+		if ($this->beforeSave !== null) {
+			$object = ($this->beforeSave)((string)$schema, (string)$uuid, (array)$object);
 		}
 
 		$this->rows[(string)$schema][(string)$uuid] = (array)$object;

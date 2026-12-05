@@ -241,16 +241,7 @@ export default {
 			this.saving = true
 			this.submitError = ''
 			const store = useTimeEntriesStore()
-			const payload = {
-				task: this.taskId,
-				...(this.projectId && !this.isEdit ? { project: this.projectId } : {}),
-				duration: this.parsedMinutes,
-				date: this.date,
-				description: this.description,
-			}
-			if (this.workTypes.length) {
-				payload.workType = this.workType
-			}
+			const payload = this.entryPayload()
 			try {
 				const result = this.isEdit
 					? await store.update(this.entry.id, payload)
@@ -265,6 +256,27 @@ export default {
 			} finally {
 				this.saving = false
 			}
+		},
+
+		/**
+		 * The entry as the timeEntries store saves it: the project only on create,
+		 * the work type only when work types are configured.
+		 *
+		 * @spec openspec/specs/time-tracking/spec.md
+		 * @return {object}
+		 */
+		entryPayload() {
+			const payload = {
+				task: this.taskId,
+				...(this.projectId && !this.isEdit ? { project: this.projectId } : {}),
+				duration: this.parsedMinutes,
+				date: this.date,
+				description: this.description,
+			}
+			if (this.workTypes.length) {
+				payload.workType = this.workType
+			}
+			return payload
 		},
 	},
 }

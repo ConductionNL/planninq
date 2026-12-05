@@ -3,7 +3,7 @@
   "info": {
     "title": "Planninq Register",
     "description": "Register containing all schemas for the Planninq application.",
-    "version": "0.42.2"
+    "version": "0.51.0"
   },
   "x-openregister": {
     "type": "application",
@@ -41,8 +41,10 @@
           "boardView",
           "forgeLink",
           "taskReport",
+          "installation",
           "wikiPage",
-          "workflow"
+          "workflow",
+          "clientMoneyLine"
         ],
         "_note": "`tablePrefix` and `folder` stay on the PRE-RENAME `planix` deliberately, and are not part of this rename. They name PHYSICAL things that already exist: the folder is the Nextcloud Files node OpenRegister created for this register (RegisterService::ensureRegisterFolderExists() replaces a legacy string path with the numeric node id on first run), and moving either would strand what is already stored there rather than rename it. The slug is the only value the import resolves a register by; it is the only one that moves.",
         "tablePrefix": "planix",
@@ -55,7 +57,7 @@
       "task": {
         "slug": "task",
         "icon": "CheckboxMarkedCircleOutline",
-        "version": "0.14.0",
+        "version": "0.17.0",
         "title": "Task",
         "description": "A discrete unit of work. Maps to iCalendar VTODO (RFC 5545) and schema:PlanAction.",
         "x-schema-org": "schema:PlanAction",
@@ -116,6 +118,9 @@
             },
             {
               "group": "admin"
+            },
+            {
+              "group": "app:portaliq"
             }
           ],
           "update": [
@@ -435,6 +440,41 @@
             },
             "default": []
           },
+          "clientNote": {
+            "title": "Note for the client",
+            "type": "string",
+            "description": "What the client reads about this visit in their portal.",
+            "maxLength": 300
+          },
+          "clientPreparation": {
+            "title": "Preparation for the client",
+            "type": "array",
+            "description": "What the client can get ready before this visit, one point per entry.",
+            "items": {
+              "type": "string",
+              "maxLength": 200
+            },
+            "maxItems": 20,
+            "default": []
+          },
+          "installation": {
+            "title": "Installation",
+            "type": "string",
+            "format": "uuid",
+            "nullable": true,
+            "$ref": "installation",
+            "x-notes": "The installation this work is about, such as the heat pump a client reports a fault on. A fault report from the client portal fills it with one of the client's own installations."
+          },
+          "photos": {
+            "title": "Photos",
+            "type": "array",
+            "items": {
+              "type": "file"
+            },
+            "maxItems": 5,
+            "default": [],
+            "x-notes": "Photos stored as files of the task, such as the ones a client sends with a fault report from the portal (portaliq sends each as a data address)."
+          },
           "contractorRef": {
             "title": "Contractor",
             "type": "string",
@@ -674,7 +714,7 @@
       "project": {
         "slug": "project",
         "icon": "FolderOutline",
-        "version": "0.18.0",
+        "version": "0.20.0",
         "title": "Project",
         "description": "A container grouping related tasks and kanban columns, optionally delivered for a client against a budget. Maps to schema:CreativeWork.",
         "x-schema-org": "schema:CreativeWork",
@@ -1021,6 +1061,32 @@
             "format": "uuid",
             "nullable": true,
             "x-external-register": "pipelinq"
+          },
+          "clientReference": {
+            "title": "Client reference",
+            "type": "string",
+            "description": "The number the client knows this work by, as on the quote or the confirmation (for example a job number). With the postcode of the client's address it lets the client follow the project in the portal without signing in.",
+            "nullable": true,
+            "maxLength": 40
+          },
+          "clientDocuments": {
+            "title": "Documents for the client",
+            "type": "array",
+            "description": "The papers the client finds on their project page in the portal. Each entry names a file attached to this project; a file not named here stays with the team.",
+            "default": [],
+            "maxItems": 50,
+            "items": {
+              "type": "object",
+              "required": ["file", "title"],
+              "properties": {
+                "file": { "type": "string", "minLength": 1, "maxLength": 255 },
+                "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+                "date": { "type": "string", "format": "date" },
+                "status": { "type": "string", "enum": ["signed", "final", "read"] },
+                "pages": { "type": "integer", "minimum": 1 },
+                "version": { "type": "integer", "minimum": 1 }
+              }
+            }
           },
           "billable": {
             "title": "Billable",
@@ -5462,6 +5528,204 @@
               "bar": "Bar",
               "donut": "Donut"
             }
+          }
+        }
+      },
+      "installation": {
+        "slug": "installation",
+        "icon": "Home",
+        "version": "0.2.0",
+        "title": "Installation",
+        "description": "Something installed at a client's address that the team looks after, such as a heat pump or solar panels.",
+        "x-schema-org": "schema:Product",
+        "type": "object",
+        "required": [
+          "title"
+        ],
+        "authorization": {
+          "read": [
+            {
+              "group": "authenticated"
+            },
+            {
+              "group": "admin"
+            }
+          ],
+          "create": [
+            {
+              "group": "authenticated"
+            },
+            {
+              "group": "admin"
+            }
+          ],
+          "update": [
+            {
+              "group": "authenticated"
+            },
+            {
+              "group": "admin"
+            }
+          ],
+          "delete": [
+            "admin"
+          ]
+        },
+        "properties": {
+          "title": {
+            "title": "Name",
+            "type": "string"
+          },
+          "client": {
+            "title": "Client",
+            "type": "string",
+            "format": "uuid",
+            "nullable": true,
+            "x-external-register": "pipelinq"
+          },
+          "project": {
+            "title": "Project",
+            "type": "string",
+            "format": "uuid",
+            "nullable": true,
+            "$ref": "project"
+          },
+          "address": {
+            "title": "Address",
+            "type": "string"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string",
+            "enum": [
+              "planned",
+              "installing",
+              "in_use",
+              "out_of_use"
+            ],
+            "x-enum-labels": {
+              "planned": "Planned",
+              "installing": "Being installed",
+              "in_use": "In use",
+              "out_of_use": "Out of use"
+            },
+            "default": "planned"
+          },
+          "installedOn": {
+            "title": "Installed on",
+            "type": "string",
+            "format": "date",
+            "nullable": true
+          },
+          "inServiceFrom": {
+            "title": "In use from",
+            "type": "string",
+            "format": "date",
+            "nullable": true
+          },
+          "warrantyYears": {
+            "title": "Warranty in years",
+            "type": "integer",
+            "minimum": 0,
+            "nullable": true
+          },
+          "note": {
+            "title": "Note",
+            "type": "string",
+            "nullable": true,
+            "description": "A short line the client reads, such as this year's yield."
+          },
+           "accessNote": {
+            "title": "Access for the technician",
+            "type": "string",
+            "nullable": true,
+            "description": "How the technician gets in to the installation, as the client wrote it in the portal."
+           }
+        }
+      },
+      "clientMoneyLine": {
+        "slug": "clientMoneyLine",
+        "icon": "CurrencyEur",
+        "version": "0.2.0",
+        "title": "Money line for the client",
+        "description": "One line about money that a client reads on their project page: the accepted quote, an instalment, an extra, or a subsidy and who applies for it. Written by the office for the client, in the client's words; the bookkeeping itself stays in the finance app.",
+        "x-schema-org": "schema:MonetaryAmount",
+        "type": "object",
+        "required": [
+          "title",
+          "project"
+        ],
+        "authorization": {
+          "read": [
+            {
+              "group": "authenticated"
+            },
+            {
+              "group": "admin"
+            }
+          ],
+          "create": [
+            {
+              "group": "authenticated"
+            },
+            {
+              "group": "admin"
+            }
+          ],
+          "update": [
+            {
+              "group": "authenticated"
+            },
+            {
+              "group": "admin"
+            }
+          ],
+          "delete": [
+            "admin"
+          ]
+        },
+        "properties": {
+          "project": {
+            "title": "Project",
+            "type": "string",
+            "format": "uuid",
+            "$ref": "project"
+          },
+          "title": {
+            "title": "Name",
+            "type": "string",
+            "maxLength": 200
+          },
+          "value": {
+            "title": "What the client reads",
+            "type": "string",
+            "maxLength": 200,
+            "nullable": true,
+            "description": "The amount or the arrangement, written the way the client reads it."
+          },
+          "amount": {
+            "title": "Amount",
+            "type": "number",
+            "nullable": true
+          },
+          "note": {
+            "title": "Note",
+            "type": "string",
+            "maxLength": 500,
+            "nullable": true
+          },
+          "callout": {
+            "title": "Note under the money lines",
+            "type": "string",
+            "maxLength": 500,
+            "nullable": true,
+            "x-notes": "A text the client reads under all the money lines of the project, as a callout (when the subsidy is paid out). Shown once, after the lines; the line itself does not repeat it."
+          },
+          "order": {
+            "title": "Order",
+            "type": "integer",
+            "minimum": 0,
+            "default": 0
           }
         }
       },

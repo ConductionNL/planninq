@@ -36,12 +36,12 @@ interface AxeViolation {
  *
  * @param page The page, already showing what is checked.
  */
-async function wcagViolations(page: Page): Promise<AxeViolation[]> {
+async function wcagViolations(page: Page, scope = '#content'): Promise<AxeViolation[]> {
 	await page.addScriptTag({ path: AXE })
 
-	return page.evaluate(async (tags) => {
+	return page.evaluate(async ({ tags, scope }) => {
 		const axe = (window as unknown as { axe: { run: (context: unknown, options: unknown) => Promise<{ violations: AxeViolation[] }> } }).axe
-		const context = document.querySelector('#content') ?? document
+		const context = document.querySelector(scope) ?? document
 		const result = await axe.run(context, { runOnly: { type: 'tag', values: tags }, resultTypes: ['violations'] })
 
 		return result.violations.map((violation) => ({
@@ -50,7 +50,7 @@ async function wcagViolations(page: Page): Promise<AxeViolation[]> {
 			help: violation.help,
 			nodes: violation.nodes.map((node) => ({ target: node.target })),
 		}))
-	}, WCAG_21_A_AA)
+	}, { tags: WCAG_21_A_AA, scope })
 }
 
 /**
@@ -100,6 +100,18 @@ test.describe('Accessibility of the main pages (REQ-PLB-001)', () => {
 		} finally {
 			await removeObjects(api, made)
 			await api.dispose()
+		}
+	})
+
+	// @spec openspec/changes/archive/2026-11-29-admin-settings-tabs/tasks.md#task-3.2
+	test('every tab of the admin page has no WCAG 2.1 A or AA violation', async ({ page }) => {
+		for (const tab of ['general', 'labels', 'reminders', 'working-days', 'code-forges']) {
+			await page.goto(`${new URL('/index.php/settings/admin/planninq', PLANNINQ_ROOT).toString()}#${tab}`)
+			await expect(page.locator(`.cn-admin-settings-shell__panel[data-tab="${tab}"]`)).toBeVisible({ timeout: 30_000 })
+			await page.waitForLoadState('domcontentloaded')
+			// The shell only: Nextcloud's own settings menu around it is not planninq's.
+			const violations = await wcagViolations(page, '.cn-admin-settings-shell')
+			expect(violations, `admin tab ${tab}:\n${describe(violations)}`).toEqual([])
 		}
 	})
 })

@@ -62,6 +62,11 @@ decisions are in `docs/ARCHITECTURE.md`.
 - Planninq owns no database tables. All data is stored as OpenRegister objects, with the
   register defined in `lib/Settings/planninq_register.json`.
 - Pages are manifest config in `src/manifest.json`.
+- Translations: add and translate strings in `l10n/source/<lang>.json` only (`en` and `nl` at
+  least), then run `npm run l10n:build`: it writes the browser catalogue `l10n/<lang>.js` and the
+  server catalogue `l10n/<lang>.json`, which holds only the keys PHP translates
+  (`scripts/backend-l10n-keys.js`). Never edit `l10n/<lang>.json` by hand; `npm run check:l10n-js`
+  fails when it is stale.
 
 ## Commits
 

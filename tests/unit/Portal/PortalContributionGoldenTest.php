@@ -29,23 +29,32 @@ namespace OCA\Planninq\Tests\Unit\Portal;
 use OCA\Planninq\Portal\PortalContributionProvider;
 use PHPUnit\Framework\TestCase;
 
+require_once __DIR__ . '/CatalogueContainer.php';
+
 /**
  * @covers \OCA\Planninq\Portal\PortalContributionProvider
  */
 final class PortalContributionGoldenTest extends TestCase {
+	use CatalogueContainer;
 
 	private const FIXTURE = __DIR__ . '/../../fixtures/portalContribution.golden.json';
 
 	/**
 	 * The audiences and the manifest per subject match the recording.
 	 *
+	 * Recorded as a Dutch portal reads it: planninq's own nl catalogue
+	 * translates the words, so a word without a Dutch entry shows up here in
+	 * English.
+	 *
 	 * @return void
 	 */
 	public function testManifestMatchesTheRecording(): void {
-		$provider = new PortalContributionProvider();
+		$provider = new PortalContributionProvider(container: $this->catalogueContainer(language: 'nl'));
 		$subjects = [
 			'external employee' => ['audience' => 'external-employee', 'subjectRef' => '00000000-0000-0000-0000-000000000001'],
 			'external employee, high' => ['audience' => 'external-employee', 'trustLevel' => 'high'],
+			'client' => ['audience' => 'client', 'subjectRef' => '00000000-0000-0000-0000-000000000002'],
+			'customer' => ['audience' => 'customer'],
 			'citizen' => ['audience' => 'citizen'],
 			'no audience' => [],
 			'audience in other case' => ['audience' => 'External-Employee'],

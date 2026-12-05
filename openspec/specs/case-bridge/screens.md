@@ -1,5 +1,5 @@
 # Screens
 
-- DqZaak https://identity.conduction.nl/screens/board?id=dossiq/DqZaak
-- PqKlant https://identity.conduction.nl/screens/board?id=pipelinq/PqKlant
-- PlProjectInstellingen https://identity.conduction.nl/screens/board?id=planninq/PlProjectInstellingen
+- DqCase https://identity.conduction.nl/screens/board?id=dossiq/DqCase
+- PqCustomer https://identity.conduction.nl/screens/board?id=pipelinq/PqCustomer
+- PlProjectSettings https://identity.conduction.nl/screens/board?id=planninq/PlProjectSettings

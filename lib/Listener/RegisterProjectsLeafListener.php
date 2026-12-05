@@ -188,53 +188,61 @@ class RegisterProjectsLeafListener implements IEventListener {
 		}
 
 		try {
-			$rendering = [
-				'surfaces' => self::SURFACES,
-				'referenceType' => self::REFERENCE_TYPE,
-				// Planninq is Vue 3 and a consuming host may still be Vue 2.7,
-				// so the JS half renders through a mount/unmount DOM hand-off.
-				// The server descriptor MUST declare the same render mode under
-				// the shared id or the surface blanks.
-				'renderMode' => LeafDescriptor::RENDER_MODE_MOUNT,
-			];
-
-			if ($this->descriptorSupportsLoadStrategy() === true) {
-				// Planninq builds `js/planninq-leaves.js` from a dedicated
-				// `leaves` webpack entry, and OpenRegister's
-				// `LeafScriptListener` puts it on the consuming pages. That is
-				// the one convention the platform can VERIFY, so declaring it
-				// opts this leaf into being checked: openregister#3956 refuses a
-				// leaf that claims the shared entry and ships no bundle, which
-				// turns a missing build into a loud refusal instead of a surface
-				// that renders nothing while every check reports success.
-				$rendering['loadStrategy'] = LeafDescriptor::LOADS_VIA_SHARED_ENTRY;
-			}
-
-			$descriptor = new LeafDescriptor(
-				identity: new LeafIdentity(
-					id: self::LEAF_ID,
-					label: $this->l10n->t(self::LABEL_SOURCE),
-					icon: self::ICON,
-					group: self::GROUP,
-				),
-				kinds: [LeafDescriptor::KIND_RENDER_SURFACE],
-				availability: new LeafAvailability(requiredApp: AppIdentity::APP_ID),
-				rendering: new LeafRendering(...$rendering),
-			);
-
 			// Render-only leaf: no IntegrationProvider. The widget reads projects
 			// through OpenRegister's object API in the browser, so there is no
 			// app-local store to serve behind this leaf.
-			$event->registerLeaf($descriptor, null);
+			$event->registerLeaf($this->descriptor(), null);
 		} catch (Throwable $e) {
 			// Never take the leaf catalogue down: log and skip our own leaf only.
 			$this->logger->warning(
 				'Planninq could not register the planninq-projects leaf: ' . $e->getMessage(),
 				['exception' => $e]
 			);
-		}//end try
-
+		}
 	}//end handle()
+
+	/**
+	 * The `planninq-projects` leaf descriptor.
+	 *
+	 * @return LeafDescriptor The descriptor to register.
+	 *
+	 * @spec openspec/specs/project-delivery/spec.md#requirement-both-halves-of-the-projects-leaf-agree
+	 */
+	private function descriptor(): LeafDescriptor {
+		$rendering = [
+			'surfaces' => self::SURFACES,
+			'referenceType' => self::REFERENCE_TYPE,
+			// Planninq is Vue 3 and a consuming host may still be Vue 2.7,
+			// so the JS half renders through a mount/unmount DOM hand-off.
+			// The server descriptor MUST declare the same render mode under
+			// the shared id or the surface blanks.
+			'renderMode' => LeafDescriptor::RENDER_MODE_MOUNT,
+		];
+
+		if ($this->descriptorSupportsLoadStrategy() === true) {
+			// Planninq builds `js/planninq-leaves.js` from a dedicated
+			// `leaves` webpack entry, and OpenRegister's
+			// `LeafScriptListener` puts it on the consuming pages. That is
+			// the one convention the platform can VERIFY, so declaring it
+			// opts this leaf into being checked: openregister#3956 refuses a
+			// leaf that claims the shared entry and ships no bundle, which
+			// turns a missing build into a loud refusal instead of a surface
+			// that renders nothing while every check reports success.
+			$rendering['loadStrategy'] = LeafDescriptor::LOADS_VIA_SHARED_ENTRY;
+		}
+
+		return new LeafDescriptor(
+			identity: new LeafIdentity(
+				id: self::LEAF_ID,
+				label: $this->l10n->t(self::LABEL_SOURCE),
+				icon: self::ICON,
+				group: self::GROUP,
+			),
+			kinds: [LeafDescriptor::KIND_RENDER_SURFACE],
+			availability: new LeafAvailability(requiredApp: AppIdentity::APP_ID),
+			rendering: new LeafRendering(...$rendering),
+		);
+	}//end descriptor()
 
 	/**
 	 * Whether the OpenRegister beside us understands the `loadStrategy` argument.

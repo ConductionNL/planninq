@@ -48,6 +48,13 @@ use Throwable;
  * @spec openspec/changes/school-timetable-target/specs/school-timetable/spec.md#requirement-upsert-is-idempotent-by-source-and-occurrence-id-req-002
  */
 class TimetableSessionService {
+	/**
+	 * The message of each rejection a validated row can still get when written.
+	 */
+	private const WRITE_REJECTIONS = [
+		'already-published' => 'This lesson is already published; a later delivery cannot turn it back into a draft.',
+		'save-failed'       => 'OpenRegister did not store this lesson.',
+	];
 
 	use ResolvesScopedObjectService;
 
@@ -428,11 +435,7 @@ class TimetableSessionService {
 		}
 
 		if ($kept === 'already-published') {
-			$result['rejected'][] = $this->rules->rejection(
-				externalRef: $row['externalRef'],
-				code: 'already-published',
-				message: 'This lesson is already published; a later delivery cannot turn it back into a draft.'
-			);
+			$result['rejected'][] = $this->rowRejection(row: $row, code: 'already-published');
 			return;
 		}
 
@@ -445,17 +448,31 @@ class TimetableSessionService {
 		$write   = $this->writeOf(existing: $existing, row: $row);
 		$savedId = $this->save(data: $write['data'], uuid: $write['uuid']);
 		if ($savedId === null) {
-			$result['rejected'][] = $this->rules->rejection(
-				externalRef: $row['externalRef'],
-				code: 'save-failed',
-				message: 'OpenRegister did not store this lesson.'
-			);
+			$result['rejected'][] = $this->rowRejection(row: $row, code: 'save-failed');
 			return;
 		}
 
 		$result[$write['counter']]++;
 		$result['sessionIds'][] = $savedId;
 	}//end upsertRow()
+
+	/**
+	 * The rejection of one validated row that could not be written.
+	 *
+	 * @param array<string,mixed> $row  The normalised row.
+	 * @param string              $code 'already-published' or 'save-failed'.
+	 *
+	 * @return array<string,mixed> The rejection entry.
+	 *
+	 * @spec openspec/changes/school-timetable-target/specs/school-timetable/spec.md#requirement-upsert-is-idempotent-by-source-and-occurrence-id-req-002
+	 */
+	private function rowRejection(array $row, string $code): array {
+		return $this->rules->rejection(
+			externalRef: $row['externalRef'],
+			code: $code,
+			message: self::WRITE_REJECTIONS[$code]
+		);
+	}//end rowRejection()
 
 	/**
 	 * Why a stored match is kept as it is: a published lesson a draft would replace, or no change at all.

@@ -39,6 +39,7 @@ use Psr\Log\NullLogger;
  * @covers \OCA\Planninq\Listener\TaskScopeResolver
  * @covers \OCA\Planninq\Service\ProjectMembershipService
  * @uses \OCA\Planninq\Service\ObjectRows
+ * @uses \OCA\Planninq\Service\SystemObjectReader
  */
 class ScopedFindBindingTest extends TestCase {
 	use MembershipFixture;

@@ -44,6 +44,7 @@ use Psr\Log\LoggerInterface;
  * @covers \OCA\Planninq\Service\ProjectMembershipService
  * @uses   \OCA\Planninq\Listener\TaskScopeResolver
  * @uses   \OCA\Planninq\Service\ObjectRows
+ * @uses \OCA\Planninq\Service\SystemObjectReader
  */
 class BackfillProjectMembersTest extends TestCase {
 	use MembershipFixture;

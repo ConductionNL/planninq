@@ -14,10 +14,11 @@
  * Russian and Turkish (ISO 639-1). Override with L10N_REQUIRED_LOCALES.
  *
  * For BOTH translation sets that exist in the app:
- *   • frontend  l10n/en.json + l10n/en.js         -> l10n/<locale>.js
+ *   • frontend  l10n/source/en.json + l10n/en.js  -> l10n/<locale>.js
  *     (l10n/en.js carries only the entries whose English differs from the
  *     key, see scripts/build-l10n-js.js, so en.json is its English source)
- *   • backend   l10n/en.json ({ translations })  -> l10n/<locale>.json
+ *   • backend   l10n/source/en.json ({ translations })  -> l10n/source/<locale>.json
+ *               (the edited catalogue; l10n/<locale>.json is generated from it)
  * it asserts, for every required locale:
  *   1. the locale file exists,
  *   2. it contains every key present in the English source (no MISSING keys),
@@ -152,14 +153,14 @@ const sets = [
 		file: (loc) => path.join(L10N_DIR, `${loc}.js`),
 		load: loadJs,
 		source: () => ({
-			...loadJsonSet(path.join(L10N_DIR, 'en.json')),
+			...loadJsonSet(path.join(L10N_DIR, 'source', 'en.json')),
 			...loadJs(path.join(L10N_DIR, 'en.js')),
 		}),
 	},
 	{
 		kind: 'backend (.json)',
-		enFile: path.join(L10N_DIR, 'en.json'),
-		file: (loc) => path.join(L10N_DIR, `${loc}.json`),
+		enFile: path.join(L10N_DIR, 'source', 'en.json'),
+		file: (loc) => path.join(L10N_DIR, 'source', `${loc}.json`),
 		load: loadJsonSet,
 	},
 ]

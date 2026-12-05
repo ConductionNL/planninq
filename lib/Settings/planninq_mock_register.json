@@ -1995,6 +1995,91 @@
         "order": 0,
         "body": "# Hotfixes\n\nA hotfix gets its own release with one task, and is announced in the project log.",
         "parent": "0000de00-0000-4000-8000-001600000002"
+      },
+      {
+        "@self": {
+          "register": "planninq",
+          "schema": "installation",
+          "slug": "demo-installation-kiosk",
+          "id": "0000de00-0000-4000-8000-002300000001"
+        },
+        "title": "Self-service kiosk, town hall entrance",
+        "project": "0000de00-0000-4000-8000-000100000001",
+        "address": "Stadhuisplein 1",
+        "status": "installing",
+        "installedOn": "2026-11-02",
+        "inServiceFrom": "2026-11-05",
+        "warrantyYears": 3
+      },
+      {
+        "@self": {
+          "register": "planninq",
+          "schema": "installation",
+          "slug": "demo-installation-server-rack",
+          "id": "0000de00-0000-4000-8000-002300000002"
+        },
+        "title": "Server rack, data room 2",
+        "project": "0000de00-0000-4000-8000-000100000002",
+        "address": "Stadhuisplein 1",
+        "status": "in_use",
+        "installedOn": "2026-10-12",
+        "inServiceFrom": "2026-10-14",
+        "warrantyYears": 5,
+        "note": "Moved from the old data centre."
+      },
+      {
+        "@self": {
+          "register": "planninq",
+          "schema": "installation",
+          "slug": "demo-installation-badge-readers",
+          "id": "0000de00-0000-4000-8000-002300000003"
+        },
+        "title": "Badge readers, staff entrance",
+        "project": "0000de00-0000-4000-8000-000100000003",
+        "address": "Stadhuisplein 1",
+        "status": "planned",
+        "inServiceFrom": "2026-12-15",
+        "warrantyYears": 2
+      },
+      {
+        "@self": {
+          "register": "planninq",
+          "schema": "clientMoneyLine",
+          "slug": "demo-money-quote",
+          "id": "0000de00-0000-4000-8000-002400000001"
+        },
+        "project": "0000de00-0000-4000-8000-000100000001",
+        "title": "Quote, accepted 2 November",
+        "value": "€ 48.200 incl. VAT",
+        "amount": 48200,
+        "order": 10
+      },
+      {
+        "@self": {
+          "register": "planninq",
+          "schema": "clientMoneyLine",
+          "slug": "demo-money-deposit",
+          "id": "0000de00-0000-4000-8000-002400000002"
+        },
+        "project": "0000de00-0000-4000-8000-000100000001",
+        "title": "Deposit 30%, paid 9 November",
+        "value": "€ 14.460",
+        "amount": 14460,
+        "order": 20
+      },
+      {
+        "@self": {
+          "register": "planninq",
+          "schema": "clientMoneyLine",
+          "slug": "demo-money-final",
+          "id": "0000de00-0000-4000-8000-002400000003"
+        },
+        "project": "0000de00-0000-4000-8000-000100000001",
+        "title": "Final invoice 70%, after handover",
+        "value": "€ 33.740",
+        "amount": 33740,
+        "note": "Sent the week after the handover is signed.",
+        "order": 30
       }
     ]
   }

@@ -1,3 +1,3 @@
 # Screens
 
-- PlProjectOverzicht https://identity.conduction.nl/screens/board?id=planninq/PlProjectOverzicht
+- PlProjectOverview https://identity.conduction.nl/screens/board?id=planninq/PlProjectOverview

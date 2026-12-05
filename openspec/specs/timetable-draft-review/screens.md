@@ -1,3 +1,3 @@
 # Screens
 
-- PlRoosterscenario https://identity.conduction.nl/screens/board?id=planninq/PlRoosterscenario
+- PlTimetableScenario https://identity.conduction.nl/screens/board?id=planninq/PlTimetableScenario

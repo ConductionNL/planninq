@@ -393,4 +393,67 @@ class WorkItemKeyListenerTest extends TestCase {
 		self::assertSame('HAND-1', $this->stored(slug: 'task', uuid: 't1')['key'], 'a second run renumbers nothing');
 		self::assertSame(4, $this->stored(slug: 'project', uuid: self::HAND)['nextTaskNumber']);
 	}//end testTheJobNumbersTheKeylessTasksInOrder()
+
+	/**
+	 * Two portal reports in a row get two numbers. The portal writes as an app,
+	 * and OpenRegister then evaluates the write as anonymous: its system scope
+	 * reads as inactive, also for the counter write nested inside. The project
+	 * guard put the old counter back and both reports became the same key
+	 * (SRV-2 twice on Mijn Zuidwaard, 4 Dec).
+	 *
+	 * @spec openspec/changes/tasks-readable-keys/tasks.md#task-2.2
+	 */
+	public function testTwoCreatesWhileTheSystemScopeReadsInactiveGetDifferentKeys(): void {
+		$listener = $this->listener();
+		$this->objects->beforeSave = function (string $schema, string $uuid, array $object) use ($listener): array {
+			if ($schema !== 'project') {
+				return $object;
+			}
+
+			$event = new ObjectUpdatingEvent(
+				$this->entity(slug: 'project', uuid: $uuid, data: $object),
+				$this->entity(slug: 'project', uuid: $uuid, data: $this->stored(slug: 'project', uuid: $uuid))
+			);
+			$this->withoutSystemScope(operation: fn () => $listener->handle($event));
+
+			return array_merge($object, $event->getModifiedData());
+		};
+
+		$first  = new ObjectCreatingEvent($this->entity(slug: 'task', uuid: '', data: ['project' => self::VERG, 'title' => 'Fault one', 'status' => 'open']));
+		$second = new ObjectCreatingEvent($this->entity(slug: 'task', uuid: '', data: ['project' => self::VERG, 'title' => 'Fault two', 'status' => 'open']));
+		$this->withoutSystemScope(operation: fn () => $listener->handle($first));
+		$this->withoutSystemScope(operation: fn () => $listener->handle($second));
+
+		self::assertSame('VERG-42', $first->getModifiedData()['key']);
+		self::assertSame('VERG-43', $second->getModifiedData()['key']);
+		self::assertSame(44, $this->stored(slug: 'project', uuid: self::VERG)['nextTaskNumber']);
+
+		// A person's write to the same project still cannot move the counter.
+		$old    = $this->stored(slug: 'project', uuid: self::VERG);
+		$rewind = new ObjectUpdatingEvent(
+			$this->entity(slug: 'project', uuid: self::VERG, data: ['nextTaskNumber' => 1] + $old),
+			$this->entity(slug: 'project', uuid: self::VERG, data: $old)
+		);
+		$this->withoutSystemScope(operation: fn () => $listener->handle($rewind));
+		self::assertSame(44, $rewind->getModifiedData()['nextTaskNumber']);
+	}//end testTwoCreatesWhileTheSystemScopeReadsInactiveGetDifferentKeys()
+
+	/**
+	 * Run an operation with the system scope reading as inactive, even inside
+	 * SystemOperationContext::run(), as OpenRegister's anonymous evaluation makes it.
+	 *
+	 * @param callable $operation The operation.
+	 *
+	 * @return void
+	 */
+	private function withoutSystemScope(callable $operation): void {
+		$depth = new \ReflectionProperty(SystemOperationContext::class, 'depth');
+		$saved = $depth->getValue();
+		$depth->setValue(null, 0);
+		try {
+			$operation();
+		} finally {
+			$depth->setValue(null, $saved);
+		}
+	}//end withoutSystemScope()
 }//end class

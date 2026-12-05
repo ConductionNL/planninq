@@ -485,4 +485,17 @@ class TaskScopeResolverTest extends TestCase {
 		$this->assertSame([], $resolver->projectMembers(projectId: 'p-1'));
 
 	}//end testProjectMembersLookupFailureIsLogged()
+
+	/**
+	 * A project's members include its owner; a non-list members value counts as none.
+	 *
+	 * @return void
+	 */
+	public function testMembersOfAddsTheOwnerAndIgnoresJunk(): void {
+		$resolver = $this->resolver(services: []);
+
+		$this->assertSame(expected: ['alice', 'bob'], actual: $resolver->membersOf(data: ['members' => ['alice'], 'owner' => 'bob']));
+		$this->assertSame(expected: ['bob'], actual: $resolver->membersOf(data: ['members' => 'nope', 'owner' => 'bob']));
+		$this->assertSame(expected: [], actual: $resolver->membersOf(data: ['owner' => '']));
+	}//end testMembersOfAddsTheOwnerAndIgnoresJunk()
 }//end class
