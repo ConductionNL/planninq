@@ -1792,7 +1792,13 @@
         "Change": "Änneren",
         "How the technician gets in to the installation, as the client wrote it in the portal.": "Wéi den Techniker bei d'Installatioun kënnt, esou wéi de Client et am Portal geschriwwen huet.",
         "Mine": "Meng",
-        "The task could not be moved to {day}.": "D'Aufgab konnt net op {day} geréckelt ginn."
+        "The task could not be moved to {day}.": "D'Aufgab konnt net op {day} geréckelt ginn.",
+        "This task is blocked": "Dës Aufgab ass blockéiert",
+        "This task is not blocked": "Dës Aufgab ass net blockéiert",
+        "Why is it blocked?": "Firwat ass se blockéiert?",
+        "The blocked state could not be saved. Please try again.": "De Blockéierungsstatus konnt net gespäichert ginn. Probéiert w.e.g. nach eng Kéier.",
+        "Blocked reason": "Grond vun der Blockéierung",
+        "Why the task is blocked, as the person who marked it wrote it. Only meaningful while the status is blocked; cleared when the task is unblocked.": "Firwat d'Aufgab blockéiert ass, esou wéi déi Persoun et geschriwwen huet, déi se blockéiert huet. Gëlt nëmme soulaang de Status blockéiert ass; gëtt geläscht, wann d'Blockéierung opgehuewe gëtt."
     },
     "plurals": null
 }

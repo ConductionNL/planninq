@@ -681,7 +681,7 @@ class PlanninqRegisterSchemaTest extends TestCase {
 			self::assertSame(expected: 'project', actual: ($schema['properties']['project']['$ref'] ?? null), message: $slug.' points at a project');
 		}
 
-		self::assertSame(expected: '0.17.0', actual: $this->register['components']['schemas']['task']['version']);
+		self::assertSame(expected: '0.18.0', actual: $this->register['components']['schemas']['task']['version']);
 	}//end testTasksAndTimeEntriesDateTheirRetentionFromTheirProject()
 
 	/**

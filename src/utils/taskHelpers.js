@@ -525,6 +525,21 @@ export function truncateBlockedReason(reason, maxLength = BLOCKED_REASON_MAX_LEN
 }
 
 /**
+ * The blocked mark of a task for a row or card: null when the task's own status
+ * is not blocked (a leftover reason on an unblocked task is stale data, not a
+ * signal), otherwise its reason line, which is empty when no reason was
+ * entered.
+ *
+ * @param {object} task The task.
+ * @return {null|{text: string, full: string, truncated: boolean}}
+ *
+ * @spec openspec/changes/blocked-task-reason-and-filter/tasks.md#task-7.1
+ */
+export function blockedMark(task) {
+	return isTaskBlocked(task) ? truncateBlockedReason(task.blockedReason) : null
+}
+
+/**
  * Apply the board's blocked filter to a task collection.
  *
  * A falsy flag means "show everything" and returns the collection unchanged, so
@@ -544,6 +559,46 @@ export function filterTasksByBlocked(tasks, blockedOnly) {
 		return list
 	}
 	return list.filter((task) => isTaskBlocked(task))
+}
+
+/**
+ * The PATCH that blocks or unblocks a task from the detail surface.
+ *
+ * Blocking sets `status: 'blocked'` and stores the trimmed reason, or null when
+ * none was entered (the reason is optional). Unblocking sets `status: 'open'`
+ * and clears the reason in the same write, so a leftover reason never outlives
+ * the blocked state.
+ *
+ * @param {boolean} blocked Whether the task is to be blocked.
+ * @param {string|null|undefined} reason The reason the person entered.
+ * @return {{status: string, blockedReason: string|null}}
+ *
+ * @spec openspec/changes/blocked-task-reason-and-filter/specs/kanban-board/spec.md
+ */
+export function blockedStatePatch(blocked, reason) {
+	if (!blocked) {
+		return { status: 'open', blockedReason: null }
+	}
+	const text = typeof reason === 'string' ? reason.trim() : ''
+	return { status: 'blocked', blockedReason: text === '' ? null : text }
+}
+
+/**
+ * Whether the blocked switch and reason on the detail surface differ from what
+ * is stored, compared as the PATCH they would write: a reason typed while the
+ * switch is off is no change, and neither is whitespace around the reason.
+ *
+ * @param {object} task The stored task.
+ * @param {{blocked: boolean, reason: string}} draft The switch and the typed reason.
+ * @return {boolean}
+ *
+ * @spec openspec/changes/blocked-task-reason-and-filter/tasks.md#task-4.1
+ */
+export function blockedDraftChanged(task, draft) {
+	if (!draft.blocked) {
+		return isTaskBlocked(task)
+	}
+	return !isTaskBlocked(task) || (task.blockedReason ?? null) !== blockedStatePatch(true, draft.reason).blockedReason
 }
 
 /**

@@ -1793,7 +1793,13 @@ OC.L10N.register(
         "Change": "Keisti",
         "How the technician gets in to the installation, as the client wrote it in the portal.": "Kaip technikas patenka prie įrenginio, kaip klientas parašė portale.",
         "Mine": "Mano",
-        "The task could not be moved to {day}.": "Užduoties nepavyko perkelti į {day}."
+        "The task could not be moved to {day}.": "Užduoties nepavyko perkelti į {day}.",
+        "This task is blocked": "Ši užduotis užblokuota",
+        "This task is not blocked": "Ši užduotis neužblokuota",
+        "Why is it blocked?": "Kodėl ji užblokuota?",
+        "The blocked state could not be saved. Please try again.": "Nepavyko išsaugoti blokavimo būsenos. Bandykite dar kartą.",
+        "Blocked reason": "Blokavimo priežastis",
+        "Why the task is blocked, as the person who marked it wrote it. Only meaningful while the status is blocked; cleared when the task is unblocked.": "Kodėl užduotis užblokuota, kaip parašė ją užblokavęs asmuo. Galioja tik kol būsena yra užblokuota; išvaloma atblokavus užduotį."
     },
     "nplurals=2; plural=(n != 1);"
 )

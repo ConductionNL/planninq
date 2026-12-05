@@ -155,6 +155,12 @@
 						@update:modelValue="onCase" />
 				</div>
 
+				<!-- Blocked state and reason (blocked-task-reason-and-filter) -->
+				<TaskBlockedSection
+					:task="task"
+					:readOnly="readOnly"
+					@saved="onBlockedSaved" />
+
 				<!-- Dates, set inline and saved on change (tasks-dates) -->
 				<div class="task-detail__dates">
 					<NcDateTimePickerNative
@@ -463,6 +469,7 @@ import PencilIcon from 'vue-material-design-icons/Pencil.vue'
 import TimerOutline from 'vue-material-design-icons/TimerOutline.vue'
 import CaseLinkField from '../components/CaseLinkField.vue'
 import RunningTimer from '../components/RunningTimer.vue'
+import TaskBlockedSection from '../components/TaskBlockedSection.vue'
 import TaskDependencies from '../components/TaskDependencies.vue'
 import TaskForgeLinks from '../components/TaskForgeLinks.vue'
 import WorkflowEstimateField from '../components/WorkflowEstimateField.vue'
@@ -477,6 +484,8 @@ import { useProjectsStore } from '../store/projects.js'
 import { useTimeEntriesStore } from '../store/timeEntries.js'
 import { caseAppInstalled } from '../utils/caseLink.js'
 import { formatDuration, parseDuration } from '../utils/durationParser.js'
+import { isReadOnlyFor } from '../utils/portfolioGrouping.js'
+import { currentGroupIds } from '../utils/projectRole.js'
 import { EPIC_TYPE, epicChoices, isEpic, refId, releaseChoices } from '../utils/roadmapHelpers.js'
 import { addChecklistItem, checklistCount, moveChecklistItem, newSubtask, removeChecklistItem, subtaskProgress, subtaskRollup, toggleChecklistItem } from '../utils/taskBreakdown.js'
 import { canDeleteTask, datesPatch, draftDates, pickerDate, storedDate } from '../utils/taskEditing.js'
@@ -564,6 +573,7 @@ export default {
 		WorkflowEstimateField,
 		TimerOutline,
 		RunningTimer,
+		TaskBlockedSection,
 	},
 
 	data() {
@@ -824,6 +834,18 @@ export default {
 		epicOption() {
 			const id = refId(this.task?.epic)
 			return id ? (this.epicOptions.find((option) => option.id === id) || { id, label: id }) : null
+		},
+
+		/**
+		 * Whether the person only reads the task's project, so its blocked
+		 * state shows read-only and without a save control.
+		 *
+		 * @return {boolean}
+		 *
+		 * @spec openspec/changes/blocked-task-reason-and-filter/tasks.md#task-4.3
+		 */
+		readOnly() {
+			return isReadOnlyFor(this.project, getCurrentUser(), currentGroupIds())
 		},
 
 		/**
@@ -1299,6 +1321,17 @@ export default {
 				return
 			}
 			this.projectsStore.activeTask = { ...this.task, ...patch, ...updated }
+		},
+
+		/**
+		 * Show the saved blocked state and reason.
+		 *
+		 * @param {object} saved The task as the server returned it.
+		 *
+		 * @spec openspec/changes/blocked-task-reason-and-filter/tasks.md#task-4.2
+		 */
+		onBlockedSaved(saved) {
+			this.projectsStore.activeTask = { ...this.task, ...saved }
 		},
 
 		/**

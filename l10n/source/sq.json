@@ -1792,7 +1792,13 @@
         "Change": "Ndrysho",
         "How the technician gets in to the installation, as the client wrote it in the portal.": "Si arrin tekniku te instalimi, siç e shkroi klienti në portal.",
         "Mine": "Të miat",
-        "The task could not be moved to {day}.": "Detyra nuk mund të zhvendosej në {day}."
+        "The task could not be moved to {day}.": "Detyra nuk mund të zhvendosej në {day}.",
+        "This task is blocked": "Kjo detyrë është e bllokuar",
+        "This task is not blocked": "Kjo detyrë nuk është e bllokuar",
+        "Why is it blocked?": "Pse është e bllokuar?",
+        "The blocked state could not be saved. Please try again.": "Gjendja e bllokimit nuk mund të ruhej. Provoni përsëri.",
+        "Blocked reason": "Arsyeja e bllokimit",
+        "Why the task is blocked, as the person who marked it wrote it. Only meaningful while the status is blocked; cleared when the task is unblocked.": "Pse detyra është e bllokuar, siç e shkroi personi që e bllokoi. Ka kuptim vetëm sa kohë që statusi është i bllokuar; fshihet kur detyra zhbllokohet."
     },
     "plurals": {}
 }

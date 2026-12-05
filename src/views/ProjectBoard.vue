@@ -159,6 +159,14 @@
 								<NcButton variant="tertiary-no-background" @click="navigateToTask(row.task)">
 									{{ row.task.title }}
 								</NcButton>
+								<!-- The same blocked mark and reason the card shows (blocked-task-reason-and-filter) -->
+								<p v-if="blockedMark(row.task)"
+									class="project-board__list-blocked"
+									data-testid="board-list-blocked"
+									:title="blockedMark(row.task).full || null">
+									<strong>{{ t('planninq', 'Blocked') }}</strong>
+									<span v-if="blockedMark(row.task).text" data-testid="board-list-blocked-reason">{{ blockedMark(row.task).text }}</span>
+								</p>
 							</td>
 							<td>{{ row.column.title }}</td>
 							<td>{{ priorityLabel(row.task.priority) }}</td>
@@ -560,7 +568,7 @@ import { isReadOnlyFor, readOnlyReason } from '../utils/portfolioGrouping.js'
 import { requestBanner } from '../utils/projectRequests.js'
 import { boardAccessDenied, boardLoading, currentGroupIds } from '../utils/projectRole.js'
 import { newLaneTask, quickAddInput } from '../utils/taskEditing.js'
-import { deriveBlockedTaskIds, matchesSearch, openBlockerIds, statusMapFromTasks } from '../utils/taskHelpers.js'
+import { blockedMark, deriveBlockedTaskIds, matchesSearch, openBlockerIds, statusMapFromTasks } from '../utils/taskHelpers.js'
 import { memberOptions, PRIORITIES, priorityPatch } from '../utils/taskPeople.js'
 import { displayNames } from '../utils/userNames.js'
 
@@ -1028,6 +1036,8 @@ export default {
 	},
 
 	methods: {
+		blockedMark,
+
 		openBlockerIds,
 
 		/**
@@ -1977,6 +1987,18 @@ export default {
 .project-board__list th {
 	font-weight: 600;
 	color: var(--color-text-maxcontrast);
+}
+
+.project-board__list-blocked {
+	display: flex;
+	gap: 6px;
+	margin: 0;
+	font-size: 12px;
+	color: var(--color-text-maxcontrast);
+}
+
+.project-board__list-blocked strong {
+	color: var(--color-error-text, var(--color-error));
 }
 
 .project-board__add-column {

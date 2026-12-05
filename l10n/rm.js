@@ -1793,7 +1793,13 @@ OC.L10N.register(
         "Change": "Midar",
         "How the technician gets in to the installation, as the client wrote it in the portal.": "Co ch'il tecnicher arriva a l'installaziun, sco che il client ha scrit en il portal.",
         "Mine": "Mias",
-        "The task could not be moved to {day}.": "L'incumbensa n'ha betg pudì vegnir spustada sin {day}."
+        "The task could not be moved to {day}.": "L'incumbensa n'ha betg pudì vegnir spustada sin {day}.",
+        "This task is blocked": "Questa incumbensa è bloccada",
+        "This task is not blocked": "Questa incumbensa n'è betg bloccada",
+        "Why is it blocked?": "Pertge è ella bloccada?",
+        "The blocked state could not be saved. Please try again.": "Il stadi da bloccada n'ha betg pudì vegnir memorisà. Empruvai anc ina giada.",
+        "Blocked reason": "Motiv da la bloccada",
+        "Why the task is blocked, as the person who marked it wrote it. Only meaningful while the status is blocked; cleared when the task is unblocked.": "Pertge che l'incumbensa è bloccada, sco che la persuna che l'ha bloccada ha scrit. Vala mo uschè ditg ch'il status è bloccà; vegn stizzà cura che la bloccada vegn annullada."
     },
     "nplurals=2; plural=(n != 1);"
 )

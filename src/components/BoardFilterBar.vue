@@ -60,6 +60,16 @@
 				</NcButton>
 			</div>
 
+			<!-- Only the tasks whose own status is blocked; shown on every
+			     board, also one without labels (blocked-task-reason-and-filter). -->
+			<NcButton
+				variant="secondary"
+				:pressed="blockedOnly"
+				data-testid="filter-blocked"
+				@update:pressed="setBlockedOnly">
+				{{ t('planninq', 'Blocked') }}
+			</NcButton>
+
 			<NcActions
 				v-if="!hideSaved"
 				:aria-label="t('planninq', 'Saved filters')"
@@ -152,7 +162,7 @@ import ContentSaveIcon from 'vue-material-design-icons/ContentSave.vue'
 import DeleteIcon from 'vue-material-design-icons/Delete.vue'
 import FilterVariantIcon from 'vue-material-design-icons/FilterVariant.vue'
 import PencilIcon from 'vue-material-design-icons/Pencil.vue'
-import { activeDimensions, emptyFilter, ME, UNASSIGNED } from '../utils/boardFilter.js'
+import { activeDimensions, emptyFilter, isBlockedOnly, ME, UNASSIGNED, withBlockedOnly } from '../utils/boardFilter.js'
 import { labelId, sortLabelsByTitle } from '../utils/labelHelpers.js'
 
 export default {
@@ -238,6 +248,13 @@ export default {
 		 */
 		active() {
 			return activeDimensions(this.filter) > 0
+		},
+
+		/**
+		 * @spec exclude Display flag: whether the blocked toggle is pressed.
+		 */
+		blockedOnly() {
+			return isBlockedOnly(this.filter)
 		},
 
 		/**
@@ -353,6 +370,14 @@ export default {
 		 */
 		setOp(dimension, negated) {
 			this.$emit('update:filter', { ...this.filter, [dimension]: { ...this.filter[dimension], op: negated ? 'isNot' : 'is' } })
+		},
+
+		/**
+		 * @param {boolean} on Whether only blocked tasks are shown.
+		 * @spec openspec/changes/blocked-task-reason-and-filter/tasks.md#task-6.1
+		 */
+		setBlockedOnly(on) {
+			this.$emit('update:filter', withBlockedOnly(this.filter, on))
 		},
 	},
 }

@@ -1792,7 +1792,13 @@
         "Change": "Módosítás",
         "How the technician gets in to the installation, as the client wrote it in the portal.": "Hogyan jut be a szerelő a berendezéshez, ahogy az ügyfél a portálon leírta.",
         "Mine": "Saját",
-        "The task could not be moved to {day}.": "A feladatot nem sikerült áthelyezni erre a napra: {day}."
+        "The task could not be moved to {day}.": "A feladatot nem sikerült áthelyezni erre a napra: {day}.",
+        "This task is blocked": "Ez a feladat blokkolva van",
+        "This task is not blocked": "Ez a feladat nincs blokkolva",
+        "Why is it blocked?": "Miért van blokkolva?",
+        "The blocked state could not be saved. Please try again.": "A blokkolási állapotot nem sikerült menteni. Próbálja újra.",
+        "Blocked reason": "A blokkolás oka",
+        "Why the task is blocked, as the person who marked it wrote it. Only meaningful while the status is blocked; cleared when the task is unblocked.": "Miért van blokkolva a feladat, ahogy a blokkoló személy leírta. Csak addig érvényes, amíg az állapot blokkolt; a blokkolás feloldásakor törlődik."
     },
     "plurals": null
 }

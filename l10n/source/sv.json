@@ -1792,7 +1792,13 @@
         "Change": "Ändra",
         "How the technician gets in to the installation, as the client wrote it in the portal.": "Hur teknikern kommer in till installationen, som kunden skrev det i portalen.",
         "Mine": "Mina",
-        "The task could not be moved to {day}.": "Uppgiften kunde inte flyttas till {day}."
+        "The task could not be moved to {day}.": "Uppgiften kunde inte flyttas till {day}.",
+        "This task is blocked": "Den här uppgiften är blockerad",
+        "This task is not blocked": "Den här uppgiften är inte blockerad",
+        "Why is it blocked?": "Varför är den blockerad?",
+        "The blocked state could not be saved. Please try again.": "Blockeringen kunde inte sparas. Försök igen.",
+        "Blocked reason": "Orsak till blockering",
+        "Why the task is blocked, as the person who marked it wrote it. Only meaningful while the status is blocked; cleared when the task is unblocked.": "Varför uppgiften är blockerad, som personen som blockerade den skrev det. Gäller bara medan statusen är blockerad; rensas när blockeringen hävs."
     },
     "plurals": null
 }

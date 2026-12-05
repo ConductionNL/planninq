@@ -1793,7 +1793,13 @@ OC.L10N.register(
         "Change": "Alterar",
         "How the technician gets in to the installation, as the client wrote it in the portal.": "Como o técnico chega à instalação, tal como o cliente escreveu no portal.",
         "Mine": "Minhas",
-        "The task could not be moved to {day}.": "Não foi possível mover a tarefa para {day}."
+        "The task could not be moved to {day}.": "Não foi possível mover a tarefa para {day}.",
+        "This task is blocked": "Esta tarefa está bloqueada",
+        "This task is not blocked": "Esta tarefa não está bloqueada",
+        "Why is it blocked?": "Porque está bloqueada?",
+        "The blocked state could not be saved. Please try again.": "Não foi possível guardar o estado de bloqueio. Tente novamente.",
+        "Blocked reason": "Motivo do bloqueio",
+        "Why the task is blocked, as the person who marked it wrote it. Only meaningful while the status is blocked; cleared when the task is unblocked.": "Porque a tarefa está bloqueada, tal como escrito por quem a bloqueou. Só tem significado enquanto o estado for bloqueado; é apagado quando a tarefa é desbloqueada."
     },
     "nplurals=2; plural=(n != 1);"
 )

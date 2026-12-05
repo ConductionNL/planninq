@@ -1793,7 +1793,13 @@ OC.L10N.register(
         "Change": "Promijeni",
         "How the technician gets in to the installation, as the client wrote it in the portal.": "Kako tehničar dolazi do instalacije, kako je klijent napisao na portalu.",
         "Mine": "Moje",
-        "The task could not be moved to {day}.": "Zadatak nije moguće premjestiti na {day}."
+        "The task could not be moved to {day}.": "Zadatak nije moguće premjestiti na {day}.",
+        "This task is blocked": "Ovaj zadatak je blokiran",
+        "This task is not blocked": "Ovaj zadatak nije blokiran",
+        "Why is it blocked?": "Zašto je blokiran?",
+        "The blocked state could not be saved. Please try again.": "Stanje blokade nije moguće spremiti. Pokušajte ponovno.",
+        "Blocked reason": "Razlog blokade",
+        "Why the task is blocked, as the person who marked it wrote it. Only meaningful while the status is blocked; cleared when the task is unblocked.": "Zašto je zadatak blokiran, kako je napisala osoba koja ga je blokirala. Vrijedi samo dok je status blokiran; briše se kad se blokada ukloni."
     },
     "nplurals=2; plural=(n != 1);"
 )

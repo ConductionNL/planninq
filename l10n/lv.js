@@ -1793,7 +1793,13 @@ OC.L10N.register(
         "Change": "Mainīt",
         "How the technician gets in to the installation, as the client wrote it in the portal.": "Kā tehniķis nokļūst pie iekārtas, kā klients to rakstīja portālā.",
         "Mine": "Manas",
-        "The task could not be moved to {day}.": "Uzdevumu neizdevās pārvietot uz {day}."
+        "The task could not be moved to {day}.": "Uzdevumu neizdevās pārvietot uz {day}.",
+        "This task is blocked": "Šis uzdevums ir bloķēts",
+        "This task is not blocked": "Šis uzdevums nav bloķēts",
+        "Why is it blocked?": "Kāpēc tas ir bloķēts?",
+        "The blocked state could not be saved. Please try again.": "Bloķēšanas stāvokli neizdevās saglabāt. Mēģiniet vēlreiz.",
+        "Blocked reason": "Bloķēšanas iemesls",
+        "Why the task is blocked, as the person who marked it wrote it. Only meaningful while the status is blocked; cleared when the task is unblocked.": "Kāpēc uzdevums ir bloķēts, kā to uzrakstīja persona, kas to bloķēja. Nozīmīgs tikai, kamēr statuss ir bloķēts; tiek notīrīts, kad bloķēšana tiek atcelta."
     },
     "nplurals=2; plural=(n != 1);"
 )

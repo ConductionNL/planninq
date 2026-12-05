@@ -14,9 +14,10 @@
  * @spec openspec/changes/archive/2026-09-30-boards-filters/tasks.md#task-1.1
  */
 import { isOverdue } from './myWork.js'
+import { isTaskBlocked } from './taskHelpers.js'
 
 /** The filter dimensions, in the bar's order. */
-export const FILTER_DIMENSIONS = ['assignee', 'label', 'priority', 'due']
+export const FILTER_DIMENSIONS = ['assignee', 'label', 'priority', 'due', 'blocked']
 
 /** The due-date values. */
 export const DUE_VALUES = ['overdue', 'thisWeek', 'none']
@@ -24,6 +25,9 @@ export const DUE_VALUES = ['overdue', 'thisWeek', 'none']
 /** The assignee values that are not a user id. */
 export const ME = 'me'
 export const UNASSIGNED = 'unassigned'
+
+/** The blocked-dimension value of a task whose own status is blocked. */
+export const BLOCKED = 'yes'
 
 /**
  * A filter that shows everything.
@@ -165,6 +169,7 @@ const DIMENSION_VALUES = {
 	label: (task) => (Array.isArray(task?.labels) ? task.labels.map((id) => String(id ?? '')) : []),
 	priority: (task) => [task?.priority || 'normal'],
 	due: (task, context) => [dueValue(task, context.today)],
+	blocked: (task) => [isTaskBlocked(task) ? BLOCKED : 'no'],
 }
 
 /**
@@ -200,6 +205,33 @@ function passes(task, check) {
 	}
 	const has = DIMENSION_VALUES[check.dimension](task, check.context).some((value) => values.includes(value))
 	return has === (op !== 'isNot')
+}
+
+/**
+ * The filter with the blocked dimension switched on (only blocked tasks) or
+ * off (every task); the other dimensions are kept, so it composes with them.
+ *
+ * @param {object}  filter The filter.
+ * @param {boolean} on     Whether only blocked tasks are shown.
+ * @return {object}
+ *
+ * @spec openspec/changes/blocked-task-reason-and-filter/specs/kanban-board/spec.md
+ */
+export function withBlockedOnly(filter, on) {
+	return { ...normaliseFilter(filter), blocked: { op: 'is', values: on ? [BLOCKED] : [] } }
+}
+
+/**
+ * Whether the filter shows only blocked tasks.
+ *
+ * @param {object} filter The filter.
+ * @return {boolean}
+ *
+ * @spec openspec/changes/blocked-task-reason-and-filter/specs/kanban-board/spec.md
+ */
+export function isBlockedOnly(filter) {
+	const rule = filter?.blocked
+	return Boolean(rule && rule.op !== 'isNot' && (rule.values || []).includes(BLOCKED))
 }
 
 /**

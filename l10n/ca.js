@@ -1793,7 +1793,13 @@ OC.L10N.register(
         "Change": "Canvia",
         "How the technician gets in to the installation, as the client wrote it in the portal.": "Com arriba el tècnic a la instal·lació, tal com ho va escriure el client al portal.",
         "Mine": "Meves",
-        "The task could not be moved to {day}.": "No s'ha pogut moure la tasca a {day}."
+        "The task could not be moved to {day}.": "No s'ha pogut moure la tasca a {day}.",
+        "This task is blocked": "Aquesta tasca està bloquejada",
+        "This task is not blocked": "Aquesta tasca no està bloquejada",
+        "Why is it blocked?": "Per què està bloquejada?",
+        "The blocked state could not be saved. Please try again.": "No s'ha pogut desar l'estat de bloqueig. Torneu-ho a provar.",
+        "Blocked reason": "Motiu del bloqueig",
+        "Why the task is blocked, as the person who marked it wrote it. Only meaningful while the status is blocked; cleared when the task is unblocked.": "Per què la tasca està bloquejada, tal com ho va escriure qui la va bloquejar. Només té sentit mentre l'estat sigui bloquejat; s'esborra quan es desbloqueja la tasca."
     },
     "nplurals=2; plural=(n != 1);"
 )
