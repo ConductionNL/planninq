@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: EUPL-1.2
  *
  * E2E (UI-only) coverage for the week view of the planning board
- * (openspec/changes/add-week-view-to-planning-board/specs/kanban-board/spec.md):
+ * (openspec/changes/archive/2026-12-05-add-week-view-to-planning-board/specs/kanban-board/spec.md):
  *
  *   @e2e kanban-board::switch-to-week-view
  *   @e2e kanban-board::reload-returns-to-the-week-view

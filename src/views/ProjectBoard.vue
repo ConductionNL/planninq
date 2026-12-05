@@ -887,7 +887,7 @@ export default {
 		 * @return {string}
 		 *
 		 * @spec openspec/changes/boards-list-toggle/tasks.md#task-1.2
-		 * @spec openspec/changes/add-week-view-to-planning-board/tasks.md#task-2.1
+		 * @spec openspec/changes/archive/2026-12-05-add-week-view-to-planning-board/tasks.md#task-2.1
 		 */
 		view() {
 			return pageView(this.$route.query)
@@ -1554,7 +1554,7 @@ export default {
 		 * @param {string} view `board`, `list` or `week`.
 		 *
 		 * @spec openspec/changes/boards-list-toggle/tasks.md#task-1.2
-		 * @spec openspec/changes/add-week-view-to-planning-board/tasks.md#task-2.3
+		 * @spec openspec/changes/archive/2026-12-05-add-week-view-to-planning-board/tasks.md#task-2.3
 		 */
 		setView(view) {
 			this.$router.replace({ query: pageViewQuery(this.$route.query, view) })

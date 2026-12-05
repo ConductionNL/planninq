@@ -215,7 +215,7 @@ function passes(task, check) {
  * @param {boolean} on     Whether only blocked tasks are shown.
  * @return {object}
  *
- * @spec openspec/changes/blocked-task-reason-and-filter/specs/kanban-board/spec.md
+ * @spec openspec/changes/archive/2026-12-05-blocked-task-reason-and-filter/specs/kanban-board/spec.md
  */
 export function withBlockedOnly(filter, on) {
 	return { ...normaliseFilter(filter), blocked: { op: 'is', values: on ? [BLOCKED] : [] } }
@@ -227,7 +227,7 @@ export function withBlockedOnly(filter, on) {
  * @param {object} filter The filter.
  * @return {boolean}
  *
- * @spec openspec/changes/blocked-task-reason-and-filter/specs/kanban-board/spec.md
+ * @spec openspec/changes/archive/2026-12-05-blocked-task-reason-and-filter/specs/kanban-board/spec.md
  */
 export function isBlockedOnly(filter) {
 	const rule = filter?.blocked

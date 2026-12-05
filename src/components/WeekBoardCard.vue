@@ -27,7 +27,7 @@ import TaskCard from './TaskCard.vue'
  * alone (WCAG 1.4.1). Used by both the day columns and the "Unscheduled" area
  * of WeekBoard, so the two render the same card.
  *
- * @spec openspec/changes/add-week-view-to-planning-board/specs/kanban-board/spec.md
+ * @spec openspec/changes/archive/2026-12-05-add-week-view-to-planning-board/specs/kanban-board/spec.md
  */
 export default {
 	name: 'WeekBoardCard',

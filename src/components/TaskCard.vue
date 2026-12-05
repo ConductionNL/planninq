@@ -177,7 +177,7 @@ import { storedScale, workflowEstimate } from '../utils/workflows.js'
  *
  * @spec openspec/specs/kanban-board/spec.md
  * @spec openspec/specs/admin-user-settings/spec.md
- * @spec openspec/changes/blocked-task-reason-and-filter/specs/kanban-board/spec.md
+ * @spec openspec/changes/archive/2026-12-05-blocked-task-reason-and-filter/specs/kanban-board/spec.md
  */
 export default {
 	name: 'TaskCard',
@@ -307,7 +307,7 @@ export default {
 		 *
 		 * @return {null|{text: string, full: string, truncated: boolean}}
 		 *
-		 * @spec openspec/changes/blocked-task-reason-and-filter/specs/kanban-board/spec.md
+		 * @spec openspec/changes/archive/2026-12-05-blocked-task-reason-and-filter/specs/kanban-board/spec.md
 		 */
 		blockedReasonLine() {
 			if (!isTaskBlocked(this.task)) {

@@ -374,7 +374,7 @@ export default {
 
 		/**
 		 * @param {boolean} on Whether only blocked tasks are shown.
-		 * @spec openspec/changes/blocked-task-reason-and-filter/tasks.md#task-6.1
+		 * @spec openspec/changes/archive/2026-12-05-blocked-task-reason-and-filter/tasks.md#task-6.1
 		 */
 		setBlockedOnly(on) {
 			this.$emit('update:filter', withBlockedOnly(this.filter, on))

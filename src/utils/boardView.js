@@ -30,7 +30,7 @@ export const PAGE_VIEWS = ['board', 'list', 'week']
  * @param {object|null|undefined} query The route query.
  * @return {string}
  *
- * @spec openspec/changes/add-week-view-to-planning-board/tasks.md#task-2.1
+ * @spec openspec/changes/archive/2026-12-05-add-week-view-to-planning-board/tasks.md#task-2.1
  */
 export function pageView(query) {
 	const view = query?.view
@@ -45,7 +45,7 @@ export function pageView(query) {
  * @param {string} view The view to show.
  * @return {object}
  *
- * @spec openspec/changes/add-week-view-to-planning-board/tasks.md#task-2.3
+ * @spec openspec/changes/archive/2026-12-05-add-week-view-to-planning-board/tasks.md#task-2.3
  */
 export function pageViewQuery(query, view) {
 	const next = { ...(query || {}) }
