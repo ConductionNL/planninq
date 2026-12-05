@@ -1290,11 +1290,35 @@
 			}
 		},
 		{
+			"key": "zw-installation-vanlaar-warmtepomp",
+			"register": "planninq",
+			"schema": "installation",
+			"lookups": {
+				"client": {
+					"register": "pipelinq",
+					"schema": "client",
+					"where": {
+						"email": "{{cast:hennie.email}}"
+					}
+				}
+			},
+			"data": {
+				"title": "Warmtepomp Thermoflux Aqua 6 kW, lucht-water",
+				"client": "{{lookup:client}}",
+				"address": "{{cast:hennie.address.street}} {{cast:hennie.address.number}}",
+				"status": "in_use",
+				"installedOn": "2024-03-18",
+				"inServiceFrom": "2024-03-18",
+				"warrantyYears": 5,
+				"note": "serienummer TF6-24-03187 · contract Zeker sinds april 2024 · laatste beurt 14 oktober 2026: druk 1,6 bar, filter schoon"
+			}
+		},
+		{
 			"key": "zw-task-service-vanlaar-storing",
 			"register": "planninq",
 			"schema": "task",
 			"data": {
-				"title": "Schoolstraat 9: warmtepomp geeft foutcode E21",
+				"title": "Schoolstraat 9: geen warm water, foutcode E14",
 				"status": "in_progress",
 				"priority": "urgent",
 				"project": "{{object:zw-project-service.id}}",
@@ -1306,8 +1330,41 @@
 					"{{object:zw-label-storing.id}}"
 				],
 				"startDate": "{{date:0}}",
-				"description": "Mevrouw Van Laar meldde dat het huis niet warm wordt. Volgens de foutcode is de druk te laag. Ze heeft een contract, dus geen voorrijkosten.",
-				"estimatedDuration": 90
+				"description": "\"Sinds vanochtend geen warm water. Op het display staat E14. Verwarming doet het wel.\" Gemeld via Mijn Zuidwaard. Toegang achterom, de sleutel ligt bij de buren op nummer 7. De klant is thuis tot 12:00. Contract Zeker: geen voorrijkosten, onderdelen inbegrepen. Volgens de werkinstructie is E14 meestal de driewegklep (TF-3W-06, bus 3, vak C3).",
+				"estimatedDuration": 60,
+				"installation": "{{object:zw-installation-vanlaar-warmtepomp.id}}",
+				"checklist": [
+					{
+						"id": "schoolstraat-9-1",
+						"text": "Aangekomen, klant gesproken",
+						"done": true
+					},
+					{
+						"id": "schoolstraat-9-2",
+						"text": "Foutcode uitgelezen en foto gemaakt",
+						"done": true
+					},
+					{
+						"id": "schoolstraat-9-3",
+						"text": "Oorzaak vastgesteld",
+						"done": false
+					},
+					{
+						"id": "schoolstraat-9-4",
+						"text": "Onderdeel vervangen en getest",
+						"done": false
+					},
+					{
+						"id": "schoolstraat-9-5",
+						"text": "Klant uitleg gegeven, tapwater 55 °C aan de kraan",
+						"done": false
+					},
+					{
+						"id": "schoolstraat-9-6",
+						"text": "Uren en materiaal vastgelegd",
+						"done": false
+					}
+				]
 			}
 		},
 		{
