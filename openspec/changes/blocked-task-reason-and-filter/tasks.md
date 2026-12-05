@@ -63,3 +63,4 @@
   - Valid (openspec 2.3.0) after moving the preamble into design.md and shortening the MODIFIED requirement to under 500 characters (the reason line is its own ADDED requirement).
 - [x] 10.3 Run the vitest and playwright suites and confirm the new tests pass
   - Vitest blockedTask, blockedState, weekGrouping: 40 passed. Playwright blocked-task.spec.ts 1 passed live (see 9.4).
+  - Board comparison 5 Dec 2026 (zuiddrecht/PlBoard at 1440x900): the board draws a blocked card's status as a solid red chip with a no-entry icon; the card drew a light pill (Nextcloud 34 made `--color-error` a tint). Fixed in TaskCard (`task-card__blocked-chip`, `--color-element-error`); blocked-task, week-view, kanban-board and board-filters e2e 10 passed after the fix.
