@@ -279,6 +279,7 @@ The badge MUST use Nextcloud theming CSS variables for colors to ensure consiste
 - [ ] List view shows tasks as a sortable table: title, assignee, due date, status, priority, labels
 - [ ] Switching views preserves active filters
 - [ ] Clicking a task in list view navigates to task detail; back button returns to list view
+- [x] A blocked task shows a Blocked mark and its blocked reason on the card and on the list-view row, and the board can be filtered to blocked or unblocked tasks (openspec/changes/blocked-task-reason-and-filter)
 
 ## Notes
 
