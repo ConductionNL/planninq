@@ -9,8 +9,8 @@
  * @spec openspec/changes/blocked-task-reason-and-filter/specs/kanban-board/spec.md
  */
 import { describe, expect, it } from 'vitest'
-import { filterTasksByBlocked, isTaskBlocked, truncateBlockedReason } from '../../src/utils/taskHelpers.js'
 import { filterTasksByLabel } from '../../src/utils/labelHelpers.js'
+import { filterTasksByBlocked, isTaskBlocked, truncateBlockedReason } from '../../src/utils/taskHelpers.js'
 
 describe('isTaskBlocked', () => {
 	it('is true when the status is blocked', () => {
