@@ -90,8 +90,8 @@ final class PortalManifestWordsTest extends TestCase {
 		$words   = [];
 		$this->collect(node: $english, words: $words);
 
-		$catalogue = json_decode((string)file_get_contents(__DIR__ . '/../../../l10n/en.json'), true)['translations'];
-		$dutch     = json_decode((string)file_get_contents(__DIR__ . '/../../../l10n/nl.json'), true)['translations'];
+		$catalogue = json_decode((string)file_get_contents(__DIR__ . '/../../../l10n/source/en.json'), true)['translations'];
+		$dutch     = json_decode((string)file_get_contents(__DIR__ . '/../../../l10n/source/nl.json'), true)['translations'];
 		self::assertGreaterThan(15, count($words));
 		foreach (array_unique($words) as $word) {
 			self::assertArrayHasKey($word, $catalogue, 'not in l10n/en.json: ' . $word);

@@ -53,7 +53,7 @@ describe('l10n source coverage', () => {
 	})
 
 	it('has an English catalogue entry for every translated literal in src/', () => {
-		const english = JSON.parse(readFileSync(join(ROOT, 'l10n', 'en.json'), 'utf8')).translations
+		const english = JSON.parse(readFileSync(join(ROOT, 'l10n', 'source', 'en.json'), 'utf8')).translations
 		const missing = new Set()
 		for (const file of sources(join(ROOT, 'src'))) {
 			for (const key of literals(readFileSync(file, 'utf8'))) {
