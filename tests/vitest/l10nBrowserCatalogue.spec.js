@@ -37,8 +37,8 @@ describe('browserEntries', () => {
 })
 
 describe('the shipped catalogues', () => {
-	it('keep l10n/en.js small and l10n/en.json complete', () => {
-		const enJson = JSON.parse(fs.readFileSync(path.join(L10N, 'en.json'), 'utf8')).translations
+	it('keep l10n/en.js small and l10n/source/en.json complete', () => {
+		const enJson = JSON.parse(fs.readFileSync(path.join(L10N, 'source', 'en.json'), 'utf8')).translations
 		expect(fs.statSync(path.join(L10N, 'en.js')).size).toBeLessThan(16 * 1024)
 		expect(Object.keys(enJson).length).toBeGreaterThan(1000)
 	})

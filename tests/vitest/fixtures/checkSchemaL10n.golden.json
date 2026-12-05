@@ -20,7 +20,7 @@
   "aboveBaseline": {
     "status": 1,
     "stdout": "19 schema string(s); 16 uncovered, baseline 2\n",
-    "stderr": "\n14 schema string(s) added with no catalogue key — they will render\nin English inside an otherwise translated form.\n\nAdd them to l10n/en.json (identity) and l10n/nl.json (translated), then\nrun `npm run l10n:build`. See what is uncovered with:\n  node scripts/check-schema-l10n.js --list\n",
+    "stderr": "\n14 schema string(s) added with no catalogue key — they will render\nin English inside an otherwise translated form.\n\nAdd them to l10n/source/en.json (identity) and l10n/source/nl.json (translated), then\nrun `npm run l10n:build`. See what is uncovered with:\n  node scripts/check-schema-l10n.js --list\n",
     "baseline": "{\"uncovered\":2}"
   },
   "noBaseline": {
@@ -32,7 +32,7 @@
   "noCatalogue": {
     "status": 1,
     "stdout": "19 schema string(s); 19 uncovered, baseline 1\n",
-    "stderr": "\n18 schema string(s) added with no catalogue key — they will render\nin English inside an otherwise translated form.\n\nAdd them to l10n/en.json (identity) and l10n/nl.json (translated), then\nrun `npm run l10n:build`. See what is uncovered with:\n  node scripts/check-schema-l10n.js --list\n",
+    "stderr": "\n18 schema string(s) added with no catalogue key — they will render\nin English inside an otherwise translated form.\n\nAdd them to l10n/source/en.json (identity) and l10n/source/nl.json (translated), then\nrun `npm run l10n:build`. See what is uncovered with:\n  node scripts/check-schema-l10n.js --list\n",
     "baseline": "{\"uncovered\":1}"
   },
   "update": {
@@ -50,7 +50,7 @@
   "noTranslationsKey": {
     "status": 1,
     "stdout": "19 schema string(s); 19 uncovered, baseline 18\n",
-    "stderr": "\n1 schema string(s) added with no catalogue key — they will render\nin English inside an otherwise translated form.\n\nAdd them to l10n/en.json (identity) and l10n/nl.json (translated), then\nrun `npm run l10n:build`. See what is uncovered with:\n  node scripts/check-schema-l10n.js --list\n",
+    "stderr": "\n1 schema string(s) added with no catalogue key — they will render\nin English inside an otherwise translated form.\n\nAdd them to l10n/source/en.json (identity) and l10n/source/nl.json (translated), then\nrun `npm run l10n:build`. See what is uncovered with:\n  node scripts/check-schema-l10n.js --list\n",
     "baseline": "{\"uncovered\":18}"
   },
   "listAndUpdate": {

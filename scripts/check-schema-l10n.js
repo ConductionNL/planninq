@@ -55,7 +55,7 @@ const path = require('path')
 
 const REPO_ROOT = path.resolve(__dirname, '..')
 const SCHEMA_DIR = path.join(REPO_ROOT, 'lib', 'Settings')
-const CATALOGUE = path.join(REPO_ROOT, 'l10n', 'en.json')
+const CATALOGUE = path.join(REPO_ROOT, 'l10n', 'source', 'en.json')
 const BASELINE = path.join(REPO_ROOT, 'l10n', '.schema-l10n-baseline.json')
 
 /**
@@ -182,7 +182,7 @@ function schemaStrings() {
 }
 
 /**
- * The keys of l10n/en.json.
+ * The keys of l10n/source/en.json.
  *
  * @return {Set<string>} the catalogue keys
  */
@@ -232,7 +232,7 @@ function failOnGrowth(added) {
 	console.error(`${added} schema string(s) added with no catalogue key — they will render`)
 	console.error('in English inside an otherwise translated form.')
 	console.error('')
-	console.error('Add them to l10n/en.json (identity) and l10n/nl.json (translated), then')
+	console.error('Add them to l10n/source/en.json (identity) and l10n/source/nl.json (translated), then')
 	console.error('run `npm run l10n:build`. See what is uncovered with:')
 	console.error('  node scripts/check-schema-l10n.js --list')
 	process.exit(1)
