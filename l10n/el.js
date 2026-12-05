@@ -1791,7 +1791,9 @@ OC.L10N.register(
         "Photos": "Φωτογραφίες",
         "Access for the technician": "Πρόσβαση για τον τεχνικό",
         "Change": "Αλλαγή",
-        "How the technician gets in to the installation, as the client wrote it in the portal.": "Πώς φτάνει ο τεχνικός στην εγκατάσταση, όπως το έγραψε ο πελάτης στην πύλη."
+        "How the technician gets in to the installation, as the client wrote it in the portal.": "Πώς φτάνει ο τεχνικός στην εγκατάσταση, όπως το έγραψε ο πελάτης στην πύλη.",
+        "Mine": "Δικές μου",
+        "The task could not be moved to {day}.": "Η εργασία δεν ήταν δυνατό να μετακινηθεί στην ημέρα {day}."
     },
     "nplurals=2; plural=(n != 1);"
 )

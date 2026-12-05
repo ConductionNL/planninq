@@ -1791,7 +1791,9 @@ OC.L10N.register(
         "Photos": "Foto",
         "Access for the technician": "Accesso per il tecnico",
         "Change": "Modifica",
-        "How the technician gets in to the installation, as the client wrote it in the portal.": "Come il tecnico raggiunge l'impianto, come scritto dal cliente nel portale."
+        "How the technician gets in to the installation, as the client wrote it in the portal.": "Come il tecnico raggiunge l'impianto, come scritto dal cliente nel portale.",
+        "Mine": "Mie",
+        "The task could not be moved to {day}.": "Impossibile spostare l'attività a {day}."
     },
     "nplurals=2; plural=(n != 1);"
 )

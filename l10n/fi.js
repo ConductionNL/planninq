@@ -1791,7 +1791,9 @@ OC.L10N.register(
         "Photos": "Valokuvat",
         "Access for the technician": "Pääsy asentajalle",
         "Change": "Muuta",
-        "How the technician gets in to the installation, as the client wrote it in the portal.": "Miten asentaja pääsee laitteistolle, asiakkaan portaaliin kirjoittamana."
+        "How the technician gets in to the installation, as the client wrote it in the portal.": "Miten asentaja pääsee laitteistolle, asiakkaan portaaliin kirjoittamana.",
+        "Mine": "Omat",
+        "The task could not be moved to {day}.": "Tehtävää ei voitu siirtää päivälle {day}."
     },
     "nplurals=2; plural=(n != 1);"
 )

@@ -1791,7 +1791,9 @@ OC.L10N.register(
         "Photos": "Grianghraif",
         "Access for the technician": "Rochtain don teicneoir",
         "Change": "Athraigh",
-        "How the technician gets in to the installation, as the client wrote it in the portal.": "Conas a shroicheann an teicneoir an tsuiteáil, mar a scríobh an cliant é sa tairseach."
+        "How the technician gets in to the installation, as the client wrote it in the portal.": "Conas a shroicheann an teicneoir an tsuiteáil, mar a scríobh an cliant é sa tairseach.",
+        "Mine": "Mo chuid",
+        "The task could not be moved to {day}.": "Níorbh fhéidir an tasc a bhogadh go {day}."
     },
     "nplurals=2; plural=(n != 1);"
 )

@@ -1791,7 +1791,9 @@ OC.L10N.register(
         "Photos": "Фотаздымкі",
         "Access for the technician": "Доступ для майстра",
         "Change": "Змяніць",
-        "How the technician gets in to the installation, as the client wrote it in the portal.": "Як майстар трапляе да ўстаноўкі, як кліент напісаў на партале."
+        "How the technician gets in to the installation, as the client wrote it in the portal.": "Як майстар трапляе да ўстаноўкі, як кліент напісаў на партале.",
+        "Mine": "Мае",
+        "The task could not be moved to {day}.": "Не ўдалося перанесці задачу на {day}."
     },
     "nplurals=2; plural=(n != 1);"
 )
