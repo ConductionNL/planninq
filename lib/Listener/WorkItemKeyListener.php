@@ -363,13 +363,18 @@ class WorkItemKeyListener implements IEventListener {
 	}//end keyLeftOut()
 
 	/**
-	 * Put back the stored task counter when a write sends another one.
+	 * Put back the stored task counter when a write sends another one, unless the key service writes it.
 	 *
 	 * @param array<string,mixed> $write The project write with its stored data.
 	 *
 	 * @return void
 	 */
 	private function keepCounter(array $write): void {
+		if ($this->keys->writesCounter(projectId: (string)$write['uuid']) === true) {
+			// The key service moving the counter: the system's write (see writesCounter()).
+			return;
+		}
+
 		$counter = ($write['stored'][WorkItemKeyService::COUNTER] ?? null);
 		if (($write['data'][WorkItemKeyService::COUNTER] ?? null) !== $counter) {
 			$write['event']->setModifiedData(array_merge($write['event']->getModifiedData(), [WorkItemKeyService::COUNTER => $counter]));
