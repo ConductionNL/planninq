@@ -1,9 +1,3 @@
-# Kanban Board — Blocked Reason and Blocked Filter
-
-**Spec refs**: `kanban-board` (openspec/specs/kanban-board.md, requirement "Blocked task indicator on cards [V1]")
-**Change**: blocked-task-reason-and-filter (issue #640)
-**Standards**: WCAG 2.1 AA (1.4.1 Use of Color, 4.1.2 Name/Role/Value)
-
 ## ADDED Requirements
 
 ### Requirement: A blocked task carries a short reason
@@ -125,7 +119,7 @@ The task detail surface SHALL let a project member set a task's status to `block
 
 ### Requirement: Blocked task indicator on cards [V1]
 
-Task cards on the kanban board MUST show a compact "Blocked" indicator when the task's `status` is `blocked`. The indicator MUST be visually consistent with the card's other status chips (priority, due-date badge), MUST not require opening the task to be understood, and MUST never prevent dragging the card (soft signal, same philosophy as the WIP limit). When the task carries a `blockedReason`, the card MUST also show that reason as a short line, truncated when it exceeds the line, with the full reason available from the card. Board filters and the list-view toggle MUST render the indicator identically. The dependency-derived blocked state (`isBlocked` / `deriveBlockedTaskIds`) is a separate signal and MUST NOT be conflated with this indicator.
+Task cards on the kanban board MUST show a compact "Blocked" indicator when the task's `status` is `blocked`, consistent with the card's other status chips, understandable without opening the task, and never preventing a drag. When the task carries a `blockedReason`, the card MUST also show that reason (see "The blocked reason is readable on the task card"). The list view MUST show the same indicator. The dependency-derived blocked state is a separate signal.
 
 #### Scenario: Blocked badge shown on the card
 

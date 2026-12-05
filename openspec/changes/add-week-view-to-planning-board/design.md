@@ -123,3 +123,8 @@ current-user predicate is a separate function.
 4. Pre-existing and out of scope: `openspec/specs/kanban-board.md` describes the drop as
    writing `column`/`columnOrder` while `ProjectBoard.vue` writes `status`. The spec is
    stale relative to the code.
+
+## Spec references
+
+**Spec refs**: `kanban-board` (openspec/specs/kanban-board.md)
+**Standards**: WCAG 2.1 AA (1.4.1 Use of Color, 2.1.1 Keyboard)

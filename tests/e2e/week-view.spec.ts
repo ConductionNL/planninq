@@ -17,27 +17,99 @@
  *   @e2e kanban-board::a-task-without-a-day-can-be-scheduled-by-dragging
  *   @e2e kanban-board::the-day-view-shows-the-moved-task-on-its-new-day
  *
- * The board is the seeded fixture project (tests/e2e/global-setup.ts). Day
- * columns carry their YYYY-MM-DD key as `data-date`, so the test addresses
- * Monday and Wednesday of the current week without depending on the locale.
- * The day view is the project calendar opened on that day (`?date=`), whose
- * day cells carry the same `data-date` key.
+ * Each test builds its own project (the admin and a colleague as members)
+ * with three tasks: one of the admin's on Monday of this week, one of the
+ * colleague's on Tuesday, and one of the colleague's without a due date, so no
+ * test depends on what the shared fixture happens to hold this week and none
+ * can skip. Day columns carry their YYYY-MM-DD key as `data-date`, so the test
+ * addresses Monday and Wednesday of the current week without depending on the
+ * locale. The day view is the project calendar opened on that day (`?date=`),
+ * whose day cells carry the same `data-date` key.
  */
 
-import { expect, test } from '@playwright/test'
-import { openFixtureProjectBoard, PLANNINQ_ROOT } from './nav.ts'
+import type { APIRequestContext, Page } from '@playwright/test'
 
-async function openWeek(page) {
-	await openFixtureProjectBoard(page)
+import { expect, test } from '@playwright/test'
+import { PLANNINQ_ROOT } from './nav.ts'
+import { ADMIN_USER, adminApi, createObject, createUser, removeObjects, removeUser } from './portfolio-api.ts'
+
+const COLLEAGUE = 'week-view-colleague'
+
+/**
+ * The YYYY-MM-DD key of a day of the current week (0 = Monday).
+ *
+ * @param offset days after Monday
+ * @return the date key
+ */
+function dayOfThisWeek(offset: number): string {
+	const d = new Date()
+	d.setHours(12, 0, 0, 0)
+	d.setDate(d.getDate() - ((d.getDay() + 6) % 7) + offset)
+	const pad = (n: number) => String(n).padStart(2, '0')
+	return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`
+}
+
+interface WeekProject {
+	id: string
+	mine: string
+	theirs: string
+	unscheduled: string
+}
+
+let api: APIRequestContext
+let made: Array<[string, string]> = []
+let project: WeekProject
+
+test.beforeEach(async () => {
+	api = await adminApi()
+	made = []
+	await createUser(api, COLLEAGUE)
+	const run = Date.now()
+	const id = await createObject(api, 'project', { title: `Weekplanning ${run}`, status: 'active', owner: ADMIN_USER, members: [ADMIN_USER, COLLEAGUE] })
+	made.push(['project', id])
+	const column = await createObject(api, 'column', { title: 'To do', order: 0, wipLimit: null, type: 'active', status: 'open', project: id })
+	made.push(['column', column])
+	const task = async (title: string, extra: Record<string, unknown>) => {
+		const taskId = await createObject(api, 'task', { title, status: 'open', project: id, column, ...extra })
+		made.push(['task', taskId])
+		return title
+	}
+	project = {
+		id,
+		mine: await task(`Offerte nalopen ${run}`, { assignedTo: ADMIN_USER, dueDate: dayOfThisWeek(0) }),
+		theirs: await task(`Leverancier bellen ${run}`, { assignedTo: COLLEAGUE, dueDate: dayOfThisWeek(1) }),
+		unscheduled: await task(`Planning bespreken ${run}`, { assignedTo: COLLEAGUE }),
+	}
+})
+
+test.afterEach(async () => {
+	await removeObjects(api, made)
+	await removeUser(api, COLLEAGUE)
+	await api.dispose()
+})
+
+/**
+ * Open the test project's board in the week view, once its cards are drawn.
+ *
+ * @param page the Playwright page
+ * @return the week board
+ */
+async function openWeek(page: Page) {
+	await page.goto(new URL(`projects/${project.id}`, PLANNINQ_ROOT).toString())
 	await page.getByTestId('view-week').click()
 	await expect(page).toHaveURL(/view=week/)
-	return page.getByTestId('week-board')
+	const week = page.getByTestId('week-board')
+	await expect(week.getByTestId('week-task-card')).toHaveCount(3)
+	return week
 }
+
+const card = (scope, title: string) => scope.locator(`[data-testid="week-task-card"][data-title="${title}"]`)
 
 test.describe('Planning board — week view', () => {
 	test('the week view shows seven day columns and an Unscheduled area, and survives a reload', async ({ page }) => {
 		const week = await openWeek(page)
 		await expect(week.getByTestId('week-day-column')).toHaveCount(7)
+		await expect(week.getByTestId('week-day-column').first()).toHaveAttribute('data-date', dayOfThisWeek(0))
 		await expect(week.getByTestId('week-unscheduled')).toBeVisible()
 
 		await page.reload()
@@ -50,57 +122,52 @@ test.describe('Planning board — week view', () => {
 
 	test('a task without a due date is shown under Unscheduled and in no day column', async ({ page }) => {
 		const week = await openWeek(page)
-		const unscheduled = week.getByTestId('week-unscheduled').getByTestId('week-task-card')
-		test.skip(await unscheduled.count() === 0, 'the seed has no task without a due date')
-		const title = await unscheduled.first().getAttribute('data-title')
-		await expect(week.getByTestId('week-day-column').locator(`[data-testid="week-task-card"][data-title="${title}"]`)).toHaveCount(0)
+		await expect(card(week.getByTestId('week-unscheduled'), project.unscheduled)).toHaveCount(1)
+		await expect(card(week.getByTestId('week-day-column'), project.unscheduled)).toHaveCount(0)
+		await expect(card(week.locator(`[data-date="${dayOfThisWeek(0)}"]`), project.mine)).toHaveCount(1)
 	})
 
-	test('a task assigned to the current user carries the text mark', async ({ page }) => {
+	test('a task assigned to the current user carries the text mark, a colleague\'s does not', async ({ page }) => {
 		const week = await openWeek(page)
-		const marks = week.getByTestId('current-user-mark')
-		test.skip(await marks.count() === 0, 'the seed assigns no task in view to the current user')
-		await expect(marks.first()).toHaveText(/\S/)
+		const mark = card(week, project.mine).getByTestId('current-user-mark')
+		await expect(mark).toHaveCount(1)
+		await expect(mark).toHaveText(/\S/)
+		await expect(card(week, project.theirs).getByTestId('current-user-mark')).toHaveCount(0)
+		await expect(card(week, project.unscheduled).getByTestId('current-user-mark')).toHaveCount(0)
 	})
 
 	test('dragging a card to another day moves it and the move survives a reload', async ({ page }) => {
 		const week = await openWeek(page)
-		const columns = week.getByTestId('week-day-column')
-		const monday = columns.nth(0)
-		const wednesday = columns.nth(2)
-		const wednesdayDate = await wednesday.getAttribute('data-date')
+		const wednesday = dayOfThisWeek(2)
 
-		// Take a card from the Unscheduled area, or from Monday when nothing is unscheduled.
-		const unscheduled = week.getByTestId('week-unscheduled').getByTestId('week-task-card')
-		const source = await unscheduled.count() > 0 ? unscheduled.first() : monday.getByTestId('week-task-card').first()
-		test.skip(await source.count() === 0, 'the seed has no card in the current week or unscheduled')
-		const title = await source.getAttribute('data-title')
-
-		await source.dragTo(wednesday)
-		const moved = page.locator(`[data-date="${wednesdayDate}"] [data-testid="week-task-card"][data-title="${title}"]`)
-		await expect(moved).toHaveCount(1)
+		await card(week, project.mine).dragTo(week.locator(`[data-date="${wednesday}"]`))
+		await expect(card(page.locator(`[data-date="${wednesday}"]`), project.mine)).toHaveCount(1)
 
 		await page.reload()
-		await expect(page.locator(`[data-date="${wednesdayDate}"] [data-testid="week-task-card"][data-title="${title}"]`)).toHaveCount(1)
+		await expect(card(page.locator(`[data-date="${wednesday}"]`), project.mine)).toHaveCount(1)
+		await expect(card(page.locator(`[data-date="${dayOfThisWeek(0)}"]`), project.mine)).toHaveCount(0)
+	})
+
+	test('a task without a day is scheduled by dragging it onto a day', async ({ page }) => {
+		const week = await openWeek(page)
+		const thursday = dayOfThisWeek(3)
+
+		await card(week.getByTestId('week-unscheduled'), project.unscheduled).dragTo(week.locator(`[data-date="${thursday}"]`))
+		await expect(card(page.locator(`[data-date="${thursday}"]`), project.unscheduled)).toHaveCount(1)
+
+		await page.reload()
+		await expect(card(page.locator(`[data-date="${thursday}"]`), project.unscheduled)).toHaveCount(1)
+		await expect(card(page.getByTestId('week-unscheduled'), project.unscheduled)).toHaveCount(0)
 	})
 
 	test('after a drag, the day view of the new day lists the task', async ({ page }) => {
-		const projectId = await openFixtureProjectBoard(page)
-		await page.getByTestId('view-week').click()
-		const week = page.getByTestId('week-board')
-		const columns = week.getByTestId('week-day-column')
-		const wednesday = columns.nth(2)
-		const wednesdayDate = await wednesday.getAttribute('data-date')
+		const week = await openWeek(page)
+		const wednesday = dayOfThisWeek(2)
 
-		const unscheduled = week.getByTestId('week-unscheduled').getByTestId('week-task-card')
-		const source = await unscheduled.count() > 0 ? unscheduled.first() : columns.nth(0).getByTestId('week-task-card').first()
-		test.skip(await source.count() === 0, 'the seed has no card in the current week or unscheduled')
-		const title = await source.getAttribute('data-title')
+		await card(week, project.mine).dragTo(week.locator(`[data-date="${wednesday}"]`))
+		await expect(card(page.locator(`[data-date="${wednesday}"]`), project.mine)).toHaveCount(1)
 
-		await source.dragTo(wednesday)
-		await expect(page.locator(`[data-date="${wednesdayDate}"] [data-testid="week-task-card"][data-title="${title}"]`)).toHaveCount(1)
-
-		await page.goto(new URL(`projects/${projectId}/calendar?date=${wednesdayDate}`, PLANNINQ_ROOT).toString())
-		await expect(page.getByTestId('calendar-grid').locator(`td[data-date="${wednesdayDate}"]`)).toContainText(title ?? '')
+		await page.goto(new URL(`projects/${project.id}/calendar?date=${wednesday}`, PLANNINQ_ROOT).toString())
+		await expect(page.getByTestId('calendar-grid').locator(`td[data-date="${wednesday}"]`)).toContainText(project.mine)
 	})
 })

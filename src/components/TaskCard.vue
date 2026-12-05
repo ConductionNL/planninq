@@ -65,8 +65,17 @@
 				:noClose="true"
 				class="task-card__due-date-badge" />
 
-			<!-- Status -->
+			<!-- Status. Blocked reads as a solid chip with a no-entry icon, as on
+			     the PlBoard board; every other status is a plain chip. -->
+			<span
+				v-if="task.status === 'blocked'"
+				class="task-card__blocked-chip"
+				data-testid="task-card-blocked-chip">
+				<Cancel :size="12" />
+				{{ statusLabel }}
+			</span>
 			<NcChip
+				v-else
 				:text="statusLabel"
 				:variant="statusVariant"
 				:noClose="true"
@@ -142,6 +151,7 @@
 // @nextcloud/vue@9 removed the `dist/Components/*.js` layout; the package now
 // publishes only an `exports` map (root barrel + `./components/<Name>`).
 import { NcAvatar, NcChip } from '@nextcloud/vue'
+import Cancel from 'vue-material-design-icons/Cancel.vue'
 import BlockedBadge from './BlockedBadge.vue'
 import { formatDuration } from '../utils/durationParser.js'
 import { labelId } from '../utils/labelHelpers.js'
@@ -171,7 +181,7 @@ import { storedScale, workflowEstimate } from '../utils/workflows.js'
  */
 export default {
 	name: 'TaskCard',
-	components: { BlockedBadge, NcAvatar, NcChip },
+	components: { BlockedBadge, Cancel, NcAvatar, NcChip },
 
 	props: {
 		/** The title of the task this one is a subtask of, if any. */
@@ -488,6 +498,20 @@ export default {
 	border-radius: 50%;
 	border: 1px solid var(--color-border);
 	background: var(--color-background-dark);
+}
+
+.task-card__blocked-chip {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	padding: 1px 8px;
+	border-radius: var(--border-radius-pill);
+	/* Nextcloud 34 made --color-error a light tint; the solid red is --color-element-error. */
+	background: var(--color-element-error, var(--color-error-text));
+	color: var(--color-main-background);
+	font-size: 12px;
+	font-weight: 700;
+	line-height: 16px;
 }
 
 /* The reason line is text, not a chip: it is the one thing on the card that

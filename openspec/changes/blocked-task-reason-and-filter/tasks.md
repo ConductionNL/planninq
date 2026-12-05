@@ -51,12 +51,16 @@
 - [x] 9.1 Vitest unit test for `isTaskBlocked` covering `blocked`, `open` and a missing status
 - [x] 9.2 Vitest unit test for the reason truncation helper covering a short reason, a long reason and no reason
 - [x] 9.3 Vitest unit test for the blocked filter helper covering blocked-only, unblocked-only and composition with a label filter
-- [ ] 9.4 Playwright e2e test in `tests/e2e/kanban-board.spec.ts` covering the blocked mark and the reason on the card (written as `tests/e2e/blocked-task.spec.ts`, which also covers 9.5 and 9.6; not yet run against a live instance)
-- [ ] 9.5 Playwright e2e test covering selecting the blocked filter, clearing it, and unblocking a task
-- [ ] 9.6 Playwright e2e test covering that the blocked state survives a board reload
+- [x] 9.4 Playwright e2e test covering the blocked mark and the reason on the card (in `tests/e2e/blocked-task.spec.ts`, which also covers 9.5 and 9.6)
+  - Live 5 Dec 2026 (sandbox Nextcloud 34.0.6 + PostgreSQL 16, OpenRegister main 8b975bc7, planninq development 9094352): `npx playwright test tests/e2e/blocked-task.spec.ts` 1 passed, twice (block with a reason, mark and reason after a reload, blocked filter on and off, list view, unblock)
+- [x] 9.5 Playwright e2e test covering selecting the blocked filter, clearing it, and unblocking a task
+- [x] 9.6 Playwright e2e test covering that the blocked state survives a board reload
 
 ## 10. spec and verification
 
 - [x] 10.1 Check off the blocked-indicator acceptance criterion in `openspec/specs/kanban-board.md` once the mark, reason and filter are implemented
-- [ ] 10.2 Run `openspec validate blocked-task-reason-and-filter --strict`
-- [ ] 10.3 Run the vitest and playwright suites and confirm the new tests pass
+- [x] 10.2 Run `openspec validate blocked-task-reason-and-filter --strict`
+  - Valid (openspec 2.3.0) after moving the preamble into design.md and shortening the MODIFIED requirement to under 500 characters (the reason line is its own ADDED requirement).
+- [x] 10.3 Run the vitest and playwright suites and confirm the new tests pass
+  - Vitest blockedTask, blockedState, weekGrouping: 40 passed. Playwright blocked-task.spec.ts 1 passed live (see 9.4).
+  - Board comparison 5 Dec 2026 (zuiddrecht/PlBoard at 1440x900): the board draws a blocked card's status as a solid red chip with a no-entry icon; the card drew a light pill (Nextcloud 34 made `--color-error` a tint). Fixed in TaskCard (`task-card__blocked-chip`, `--color-element-error`); blocked-task, week-view, kanban-board and board-filters e2e 10 passed after the fix.

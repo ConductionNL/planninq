@@ -105,3 +105,9 @@ hash; the existing label filter does not do this and this change does not add it
    test; the request leaves it open.
 2. Whether the blocked filter should later be reflected in the URL hash is left
    to the change that adds hash plumbing for the label filter.
+
+## Spec references
+
+**Spec refs**: `kanban-board` (openspec/specs/kanban-board.md, requirement "Blocked task indicator on cards [V1]")
+**Change**: blocked-task-reason-and-filter (issue #640)
+**Standards**: WCAG 2.1 AA (1.4.1 Use of Color, 4.1.2 Name/Role/Value)

@@ -1,7 +1,7 @@
-# Kanban Board — Week View, Current-User Highlight and Day Drag
+## RENAMED Requirements
 
-**Spec refs**: `kanban-board` (openspec/specs/kanban-board.md)
-**Standards**: WCAG 2.1 AA (1.4.1 Use of Color, 2.1.1 Keyboard)
+- FROM: `### Requirement: View Toggle — Kanban and List [MVP]`
+- TO: `### Requirement: View Toggle — Kanban, List and Week [MVP]`
 
 ## MODIFIED Requirements
 
@@ -10,6 +10,20 @@
 The system MUST allow users to switch between kanban (card) view, list (table) view and
 week (Monday to Sunday) view for a project's tasks, and MUST persist the selected view
 in the URL so that a reload returns to the same view.
+
+#### Scenario: Switch to list view
+
+- **Given** a user is on the kanban board view
+- **When** the user clicks the list view toggle button
+- **Then** the system MUST render tasks as a sortable flat list (title, assignee, due date, status, priority, labels)
+- **And** the selected view MUST persist in the URL so the page reloads in the same view
+
+#### Scenario: Update task from list view
+
+- **Given** a user is in list view
+- **When** the user clicks a task row
+- **Then** the system MUST navigate to the task detail view (CnDetailPage)
+- **And** the browser back button MUST return to list view (not kanban view)
 
 #### Scenario: Switch to week view
 
