@@ -90,7 +90,9 @@
         "version %s": "έκδοση %s",
         "%s pages": "%s σελ.",
         "Money and subsidy": "Χρήματα και επιδότηση",
-        "Invoices": "Τιμολόγια"
+        "Invoices": "Τιμολόγια",
+        "Access for the technician": "Πρόσβαση για τον τεχνικό",
+        "Change": "Αλλαγή"
     },
     "plurals": null
 }

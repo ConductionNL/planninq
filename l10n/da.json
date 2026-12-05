@@ -84,7 +84,9 @@
         "To read": "Til læsning",
         "%s pages": "%s s.",
         "Money and subsidy": "Penge og tilskud",
-        "Invoices": "Fakturaer"
+        "Invoices": "Fakturaer",
+        "Access for the technician": "Adgang for teknikeren",
+        "Change": "Ændr"
     },
     "plurals": null
 }

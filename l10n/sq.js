@@ -1788,7 +1788,10 @@ OC.L10N.register(
         "What the client reads": "Çfarë lexon klienti",
         "The amount or the arrangement, written the way the client reads it.": "Shuma ose marrëveshja, ashtu siç e lexon klienti.",
         "Note under the money lines": "Shënim nën rreshtat e parave",
-        "Photos": "Fotografi"
+        "Photos": "Fotografi",
+        "Access for the technician": "Hyrja për teknikun",
+        "Change": "Ndrysho",
+        "How the technician gets in to the installation, as the client wrote it in the portal.": "Si arrin tekniku te instalimi, siç e shkroi klienti në portal."
     },
     "nplurals=2; plural=(n != 1);"
 )

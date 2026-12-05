@@ -350,12 +350,18 @@ final class PortalContributionProviderTest extends TestCase {
 		$this->assertSame($manifest, $this->provider->getContribution($subject), 'a household reads what an organisation reads');
 
 		$this->assertIsArray($manifest);
-		$this->assertSame([], $manifest['actions'], 'a client only reads');
+		$this->assertSame(['changeAccessNote'], array_column($manifest['actions'], 'id'), 'a client only writes the access note');
+		$this->assertSame(['accessNote'], $manifest['actions'][0]['fields']);
+		$this->assertSame('update', $manifest['actions'][0]['type']);
+		$this->assertSame('client', $manifest['actions'][0]['scopeField'], 'portaliq re-proves the installation is the client\'s');
 		$collections = array_column($manifest['collections'], null, 'id');
 		$this->assertSame(
-			expected: ['clientProjects', 'clientPhases', 'clientAppointments', 'clientInstallations', 'clientVisits', 'clientMoney'],
+			expected: ['clientProjects', 'clientPhases', 'clientAppointments', 'clientInstallations', 'clientAccess', 'clientVisits', 'clientMoney'],
 			actual: array_keys(array: $collections)
 		);
+		$this->assertSame(['title', 'accessNote'], $collections['clientAccess']['fields']);
+		$this->assertSame(['changeAccessNote'], $collections['clientAccess']['rowActions']);
+		$this->assertSame('client', $collections['clientAccess']['scopeField']);
 
 		$projects = $collections['clientProjects'];
 		$this->assertSame('project', $projects['schema']);

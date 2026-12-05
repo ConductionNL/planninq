@@ -88,7 +88,9 @@
         "version %s": "versjon %s",
         "%s pages": "%s s.",
         "Money and subsidy": "Penger og tilskudd",
-        "Invoices": "Fakturaer"
+        "Invoices": "Fakturaer",
+        "Access for the technician": "Tilgang for teknikeren",
+        "Change": "Endre"
     },
     "plurals": {}
 }

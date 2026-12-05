@@ -1788,7 +1788,10 @@ OC.L10N.register(
         "What the client reads": "Čo klient číta",
         "The amount or the arrangement, written the way the client reads it.": "Suma alebo dohoda tak, ako ju klient číta.",
         "Note under the money lines": "Poznámka pod riadkami o peniazoch",
-        "Photos": "Fotografie"
+        "Photos": "Fotografie",
+        "Access for the technician": "Prístup pre technika",
+        "Change": "Zmeniť",
+        "How the technician gets in to the installation, as the client wrote it in the portal.": "Ako sa technik dostane k zariadeniu, ako to zákazník napísal na portáli."
     },
     "nplurals=2; plural=(n != 1);"
 )

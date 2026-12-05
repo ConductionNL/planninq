@@ -87,7 +87,9 @@
         "version %s": "versiun %s",
         "%s pages": "%s p.",
         "Money and subsidy": "Daners e subvenziun",
-        "Invoices": "Quints"
+        "Invoices": "Quints",
+        "Access for the technician": "Access per il tecnicher",
+        "Change": "Midar"
     },
     "plurals": null
 }

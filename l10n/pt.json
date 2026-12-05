@@ -90,7 +90,9 @@
         "version %s": "versão %s",
         "%s pages": "%s pp.",
         "Money and subsidy": "Dinheiro e subsídio",
-        "Invoices": "Faturas"
+        "Invoices": "Faturas",
+        "Access for the technician": "Acesso para o técnico",
+        "Change": "Alterar"
     },
     "plurals": {}
 }

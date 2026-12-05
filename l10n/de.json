@@ -97,7 +97,9 @@
         "version %s": "Version %s",
         "%s pages": "%s S.",
         "Money and subsidy": "Geld und Förderung",
-        "Invoices": "Rechnungen"
+        "Invoices": "Rechnungen",
+        "Access for the technician": "Zugang für den Techniker",
+        "Change": "Ändern"
     },
     "plurals": null
 }

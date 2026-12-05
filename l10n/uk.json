@@ -90,7 +90,9 @@
         "version %s": "версія %s",
         "%s pages": "%s с.",
         "Money and subsidy": "Гроші та субсидія",
-        "Invoices": "Рахунки"
+        "Invoices": "Рахунки",
+        "Access for the technician": "Доступ для майстра",
+        "Change": "Змінити"
     },
     "plurals": {}
 }

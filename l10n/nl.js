@@ -1800,7 +1800,10 @@ OC.L10N.register(
         "What the client reads": "Wat de klant leest",
         "The amount or the arrangement, written the way the client reads it.": "Het bedrag of de afspraak, zoals de klant het leest.",
         "Note under the money lines": "Toelichting onder de geldregels",
-        "Photos": "Foto's"
+        "Photos": "Foto's",
+        "Access for the technician": "Toegang voor de monteur",
+        "Change": "Wijzigen",
+        "How the technician gets in to the installation, as the client wrote it in the portal.": "Hoe de monteur bij de installatie binnenkomt, zoals de klant het in het portaal schreef."
     },
     "nplurals=2; plural=(n != 1);"
 )

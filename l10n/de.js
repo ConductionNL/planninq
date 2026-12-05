@@ -1788,7 +1788,10 @@ OC.L10N.register(
         "What the client reads": "Was der Kunde liest",
         "The amount or the arrangement, written the way the client reads it.": "Der Betrag oder die Vereinbarung, so wie der Kunde sie liest.",
         "Note under the money lines": "Hinweis unter den Geldzeilen",
-        "Photos": "Fotos"
+        "Photos": "Fotos",
+        "Access for the technician": "Zugang für den Techniker",
+        "Change": "Ändern",
+        "How the technician gets in to the installation, as the client wrote it in the portal.": "Wie der Techniker zur Anlage gelangt, so wie der Kunde es im Portal geschrieben hat."
     },
     "nplurals=2; plural=(n != 1);"
 )

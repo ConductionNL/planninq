@@ -100,6 +100,22 @@ final class PortalManifestWordsTest extends TestCase {
 	}//end testEveryClientWordIsInTheCatalogue()
 
 	/**
+	 * A sentence of places only, such as the access note's '{accessNote}', is no word to translate.
+	 *
+	 * @return void
+	 */
+	public function testASentenceOfPlacesOnlyStays(): void {
+		self::assertFalse(PortalManifestWords::holdsWords(text: '{accessNote}'));
+		self::assertFalse(PortalManifestWords::holdsWords(text: '{address} · {note}'));
+		self::assertTrue(PortalManifestWords::holdsWords(text: '{address} · placed {installedOn}'));
+
+		$l10n = $this->createMock(IL10N::class);
+		$l10n->expects($this->never())->method('t');
+		$words = new PortalManifestWords(l10n: $l10n);
+		self::assertSame(['subtitleTemplate' => '{accessNote}'], $words->translate(manifest: ['subtitleTemplate' => '{accessNote}']));
+	}//end testASentenceOfPlacesOnlyStays()
+
+	/**
 	 * Only words are translated: ids, fields, tones and other values stay.
 	 *
 	 * @return void
@@ -215,7 +231,7 @@ final class PortalManifestWordsTest extends TestCase {
 				continue;
 			}
 
-			if (in_array($key, ['label', 'group', 'subtitleTemplate'], true) === true && is_string($value) === true) {
+			if (in_array($key, ['label', 'group', 'subtitleTemplate'], true) === true && is_string($value) === true && PortalManifestWords::holdsWords(text: $value) === true) {
 				$words[] = $value;
 				continue;
 			}

@@ -1788,7 +1788,10 @@ OC.L10N.register(
         "What the client reads": "Dak li jaqra l-klijent",
         "The amount or the arrangement, written the way the client reads it.": "L-ammont jew il-ftehim, kif jaqrah il-klijent.",
         "Note under the money lines": "Nota taħt il-linji tal-flus",
-        "Photos": "Ritratti"
+        "Photos": "Ritratti",
+        "Access for the technician": "Aċċess għat-tekniku",
+        "Change": "Ibdel",
+        "How the technician gets in to the installation, as the client wrote it in the portal.": "Kif it-tekniku jasal għall-installazzjoni, kif kitbu l-klijent fil-portal."
     },
     "nplurals=2; plural=(n != 1);"
 )

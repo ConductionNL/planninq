@@ -1788,7 +1788,10 @@ OC.L10N.register(
         "What the client reads": "Quai che il client legia",
         "The amount or the arrangement, written the way the client reads it.": "L'import u la cunvegna, sco ch'il client la legia.",
         "Note under the money lines": "Remartga sut las lingias da daners",
-        "Photos": "Fotografias"
+        "Photos": "Fotografias",
+        "Access for the technician": "Access per il tecnicher",
+        "Change": "Midar",
+        "How the technician gets in to the installation, as the client wrote it in the portal.": "Co ch'il tecnicher arriva a l'installaziun, sco che il client ha scrit en il portal."
     },
     "nplurals=2; plural=(n != 1);"
 )

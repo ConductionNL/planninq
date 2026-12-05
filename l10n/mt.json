@@ -89,7 +89,9 @@
         "version %s": "verżjoni %s",
         "%s pages": "%s paġ.",
         "Money and subsidy": "Flus u sussidju",
-        "Invoices": "Fatturi"
+        "Invoices": "Fatturi",
+        "Access for the technician": "Aċċess għat-tekniku",
+        "Change": "Ibdel"
     },
     "plurals": {}
 }

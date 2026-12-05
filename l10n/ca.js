@@ -1788,7 +1788,10 @@ OC.L10N.register(
         "What the client reads": "El que llegeix el client",
         "The amount or the arrangement, written the way the client reads it.": "L'import o l'acord, tal com el llegeix el client.",
         "Note under the money lines": "Nota sota les línies de diners",
-        "Photos": "Fotos"
+        "Photos": "Fotos",
+        "Access for the technician": "Accés per al tècnic",
+        "Change": "Canvia",
+        "How the technician gets in to the installation, as the client wrote it in the portal.": "Com arriba el tècnic a la instal·lació, tal com ho va escriure el client al portal."
     },
     "nplurals=2; plural=(n != 1);"
 )

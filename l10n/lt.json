@@ -90,7 +90,9 @@
         "version %s": "versija %s",
         "%s pages": "%s psl.",
         "Money and subsidy": "Pinigai ir subsidija",
-        "Invoices": "Sąskaitos"
+        "Invoices": "Sąskaitos",
+        "Access for the technician": "Prieiga technikui",
+        "Change": "Keisti"
     },
     "plurals": null
 }

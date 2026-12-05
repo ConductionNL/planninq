@@ -1788,7 +1788,10 @@ OC.L10N.register(
         "What the client reads": "An méid a léann an cliant",
         "The amount or the arrangement, written the way the client reads it.": "An tsuim nó an socrú, mar a léann an cliant é.",
         "Note under the money lines": "Nóta faoi na línte airgid",
-        "Photos": "Grianghraif"
+        "Photos": "Grianghraif",
+        "Access for the technician": "Rochtain don teicneoir",
+        "Change": "Athraigh",
+        "How the technician gets in to the installation, as the client wrote it in the portal.": "Conas a shroicheann an teicneoir an tsuiteáil, mar a scríobh an cliant é sa tairseach."
     },
     "nplurals=2; plural=(n != 1);"
 )

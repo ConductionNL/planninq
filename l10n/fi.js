@@ -1788,7 +1788,10 @@ OC.L10N.register(
         "What the client reads": "Mitä asiakas lukee",
         "The amount or the arrangement, written the way the client reads it.": "Summa tai sopimus siinä muodossa kuin asiakas sen lukee.",
         "Note under the money lines": "Huomautus raharivien alla",
-        "Photos": "Valokuvat"
+        "Photos": "Valokuvat",
+        "Access for the technician": "Pääsy asentajalle",
+        "Change": "Muuta",
+        "How the technician gets in to the installation, as the client wrote it in the portal.": "Miten asentaja pääsee laitteistolle, asiakkaan portaaliin kirjoittamana."
     },
     "nplurals=2; plural=(n != 1);"
 )

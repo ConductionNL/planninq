@@ -101,7 +101,9 @@
         "version %s": "versión %s",
         "%s pages": "%s págs.",
         "Money and subsidy": "Dinero y subvención",
-        "Invoices": "Facturas"
+        "Invoices": "Facturas",
+        "Access for the technician": "Acceso para el técnico",
+        "Change": "Cambiar"
     },
     "plurals": null
 }

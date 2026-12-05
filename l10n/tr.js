@@ -1788,7 +1788,10 @@ OC.L10N.register(
         "What the client reads": "Müşterinin okuduğu",
         "The amount or the arrangement, written the way the client reads it.": "Tutar ya da anlaşma, müşterinin okuduğu biçimde.",
         "Note under the money lines": "Para satırlarının altındaki not",
-        "Photos": "Fotoğraflar"
+        "Photos": "Fotoğraflar",
+        "Access for the technician": "Teknisyen için erişim",
+        "Change": "Değiştir",
+        "How the technician gets in to the installation, as the client wrote it in the portal.": "Teknisyenin tesisata nasıl ulaşacağı, müşterinin portalda yazdığı şekliyle."
     },
     "nplurals=2; plural=(n != 1);"
 )

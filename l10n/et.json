@@ -88,7 +88,9 @@
         "version %s": "versioon %s",
         "%s pages": "%s lk",
         "Money and subsidy": "Raha ja toetus",
-        "Invoices": "Arved"
+        "Invoices": "Arved",
+        "Access for the technician": "Juurdepääs tehnikule",
+        "Change": "Muuda"
     },
     "plurals": null
 }

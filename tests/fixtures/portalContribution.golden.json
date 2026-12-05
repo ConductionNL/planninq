@@ -273,6 +273,17 @@
                                 "page": "clientProjects"
                             },
                             "hideWhenEmpty": true
+                        },
+                        {
+                            "type": "collection",
+                            "collection": "clientAccess",
+                            "label": "Toegang voor de monteur",
+                            "display": "rows",
+                            "titleFields": [
+                                "title"
+                            ],
+                            "subtitleTemplate": "{accessNote}",
+                            "hideWhenEmpty": true
                         }
                     ]
                 },
@@ -582,6 +593,26 @@
                     }
                 },
                 {
+                    "id": "clientAccess",
+                    "register": "planninq",
+                    "schema": "installation",
+                    "scopeField": "client",
+                    "scopeClaim": "clientRef",
+                    "label": "Toegang voor de monteur",
+                    "listable": false,
+                    "fields": [
+                        "title",
+                        "accessNote"
+                    ],
+                    "defaultSort": {
+                        "field": "installedOn",
+                        "direction": "desc"
+                    },
+                    "rowActions": [
+                        "changeAccessNote"
+                    ]
+                },
+                {
                     "id": "clientVisits",
                     "register": "planninq",
                     "schema": "task",
@@ -649,7 +680,26 @@
                     }
                 }
             ],
-            "actions": [],
+            "actions": [
+                {
+                    "id": "changeAccessNote",
+                    "type": "update",
+                    "register": "planninq",
+                    "schema": "installation",
+                    "scopeField": "client",
+                    "scopeClaim": "clientRef",
+                    "label": "Wijzigen",
+                    "fields": [
+                        "accessNote"
+                    ],
+                    "fieldConfigs": {
+                        "accessNote": {
+                            "label": "Toegang voor de monteur",
+                            "size": "large"
+                        }
+                    }
+                }
+            ],
             "notifications": []
         },
         "customer": {
@@ -773,6 +823,17 @@
                                 "page": "clientProjects"
                             },
                             "hideWhenEmpty": true
+                        },
+                        {
+                            "type": "collection",
+                            "collection": "clientAccess",
+                            "label": "Toegang voor de monteur",
+                            "display": "rows",
+                            "titleFields": [
+                                "title"
+                            ],
+                            "subtitleTemplate": "{accessNote}",
+                            "hideWhenEmpty": true
                         }
                     ]
                 },
@@ -1082,6 +1143,26 @@
                     }
                 },
                 {
+                    "id": "clientAccess",
+                    "register": "planninq",
+                    "schema": "installation",
+                    "scopeField": "client",
+                    "scopeClaim": "clientRef",
+                    "label": "Toegang voor de monteur",
+                    "listable": false,
+                    "fields": [
+                        "title",
+                        "accessNote"
+                    ],
+                    "defaultSort": {
+                        "field": "installedOn",
+                        "direction": "desc"
+                    },
+                    "rowActions": [
+                        "changeAccessNote"
+                    ]
+                },
+                {
                     "id": "clientVisits",
                     "register": "planninq",
                     "schema": "task",
@@ -1149,7 +1230,26 @@
                     }
                 }
             ],
-            "actions": [],
+            "actions": [
+                {
+                    "id": "changeAccessNote",
+                    "type": "update",
+                    "register": "planninq",
+                    "schema": "installation",
+                    "scopeField": "client",
+                    "scopeClaim": "clientRef",
+                    "label": "Wijzigen",
+                    "fields": [
+                        "accessNote"
+                    ],
+                    "fieldConfigs": {
+                        "accessNote": {
+                            "label": "Toegang voor de monteur",
+                            "size": "large"
+                        }
+                    }
+                }
+            ],
             "notifications": []
         },
         "citizen": null,

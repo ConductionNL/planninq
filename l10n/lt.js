@@ -1788,7 +1788,10 @@ OC.L10N.register(
         "What the client reads": "Ką skaito klientas",
         "The amount or the arrangement, written the way the client reads it.": "Suma arba susitarimas taip, kaip jį skaito klientas.",
         "Note under the money lines": "Pastaba po pinigų eilutėmis",
-        "Photos": "Nuotraukos"
+        "Photos": "Nuotraukos",
+        "Access for the technician": "Prieiga technikui",
+        "Change": "Keisti",
+        "How the technician gets in to the installation, as the client wrote it in the portal.": "Kaip technikas patenka prie įrenginio, kaip klientas parašė portale."
     },
     "nplurals=2; plural=(n != 1);"
 )

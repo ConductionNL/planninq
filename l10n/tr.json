@@ -89,7 +89,9 @@
         "version %s": "sürüm %s",
         "%s pages": "%s s.",
         "Money and subsidy": "Para ve sübvansiyon",
-        "Invoices": "Faturalar"
+        "Invoices": "Faturalar",
+        "Access for the technician": "Teknisyen için erişim",
+        "Change": "Değiştir"
     },
     "plurals": {}
 }

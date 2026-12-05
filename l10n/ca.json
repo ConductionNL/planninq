@@ -88,7 +88,9 @@
         "version %s": "versió %s",
         "%s pages": "%s pàg.",
         "Money and subsidy": "Diners i subvenció",
-        "Invoices": "Factures"
+        "Invoices": "Factures",
+        "Access for the technician": "Accés per al tècnic",
+        "Change": "Canvia"
     },
     "plurals": null
 }

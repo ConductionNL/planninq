@@ -90,7 +90,9 @@
         "version %s": "верзија %s",
         "%s pages": "%s стр.",
         "Money and subsidy": "Новац и субвенција",
-        "Invoices": "Фактуре"
+        "Invoices": "Фактуре",
+        "Access for the technician": "Приступ за техничара",
+        "Change": "Промени"
     },
     "plurals": null
 }

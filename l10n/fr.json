@@ -94,7 +94,9 @@
         "To read": "À lire",
         "%s pages": "%s p.",
         "Money and subsidy": "Argent et subvention",
-        "Invoices": "Factures"
+        "Invoices": "Factures",
+        "Access for the technician": "Accès pour le technicien",
+        "Change": "Modifier"
     },
     "plurals": null
 }

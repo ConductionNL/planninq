@@ -90,7 +90,9 @@
         "version %s": "%s. verzió",
         "%s pages": "%s old.",
         "Money and subsidy": "Pénz és támogatás",
-        "Invoices": "Számlák"
+        "Invoices": "Számlák",
+        "Access for the technician": "Hozzáférés a szerelőnek",
+        "Change": "Módosítás"
     },
     "plurals": null
 }

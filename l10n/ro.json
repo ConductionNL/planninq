@@ -89,7 +89,9 @@
         "version %s": "versiunea %s",
         "%s pages": "%s pag.",
         "Money and subsidy": "Bani și subvenție",
-        "Invoices": "Facturi"
+        "Invoices": "Facturi",
+        "Access for the technician": "Acces pentru tehnician",
+        "Change": "Modifică"
     },
     "plurals": {}
 }

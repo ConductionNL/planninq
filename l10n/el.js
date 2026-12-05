@@ -1788,7 +1788,10 @@ OC.L10N.register(
         "What the client reads": "Τι διαβάζει ο πελάτης",
         "The amount or the arrangement, written the way the client reads it.": "Το ποσό ή η συμφωνία, όπως τα διαβάζει ο πελάτης.",
         "Note under the money lines": "Σημείωση κάτω από τις γραμμές ποσών",
-        "Photos": "Φωτογραφίες"
+        "Photos": "Φωτογραφίες",
+        "Access for the technician": "Πρόσβαση για τον τεχνικό",
+        "Change": "Αλλαγή",
+        "How the technician gets in to the installation, as the client wrote it in the portal.": "Πώς φτάνει ο τεχνικός στην εγκατάσταση, όπως το έγραψε ο πελάτης στην πύλη."
     },
     "nplurals=2; plural=(n != 1);"
 )

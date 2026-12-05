@@ -1788,7 +1788,10 @@ OC.L10N.register(
         "What the client reads": "Það sem viðskiptavinurinn les",
         "The amount or the arrangement, written the way the client reads it.": "Upphæðin eða samkomulagið, eins og viðskiptavinurinn les það.",
         "Note under the money lines": "Athugasemd undir peningalínunum",
-        "Photos": "Myndir"
+        "Photos": "Myndir",
+        "Access for the technician": "Aðgangur fyrir tæknimanninn",
+        "Change": "Breyta",
+        "How the technician gets in to the installation, as the client wrote it in the portal.": "Hvernig tæknimaðurinn kemst að búnaðinum, eins og viðskiptavinurinn skrifaði það í gáttinni."
     },
     "nplurals=2; plural=(n != 1);"
 )

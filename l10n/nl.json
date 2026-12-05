@@ -99,7 +99,9 @@
         "version %s": "versie %s",
         "%s pages": "%s blz.",
         "Money and subsidy": "Geld en subsidie",
-        "Invoices": "Facturen"
+        "Invoices": "Facturen",
+        "Access for the technician": "Toegang voor de monteur",
+        "Change": "Wijzigen"
     },
     "plurals": {},
     "pluralForm": "nplurals=2; plural=(n != 1);"

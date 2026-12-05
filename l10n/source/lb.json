@@ -1787,7 +1787,10 @@
         "What the client reads": "Wat de Client liest",
         "The amount or the arrangement, written the way the client reads it.": "De Betrag oder d'Ofmaachung, sou wéi de Client se liest.",
         "Note under the money lines": "Notiz ënner de Suenzeilen",
-        "Photos": "Fotoen"
+        "Photos": "Fotoen",
+        "Access for the technician": "Zougang fir den Techniker",
+        "Change": "Änneren",
+        "How the technician gets in to the installation, as the client wrote it in the portal.": "Wéi den Techniker bei d'Installatioun kënnt, esou wéi de Client et am Portal geschriwwen huet."
     },
     "plurals": null
 }

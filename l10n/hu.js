@@ -1788,7 +1788,10 @@ OC.L10N.register(
         "What the client reads": "Amit az ügyfél olvas",
         "The amount or the arrangement, written the way the client reads it.": "Az összeg vagy a megállapodás úgy, ahogy az ügyfél olvassa.",
         "Note under the money lines": "Megjegyzés a pénzügyi sorok alatt",
-        "Photos": "Fényképek"
+        "Photos": "Fényképek",
+        "Access for the technician": "Hozzáférés a szerelőnek",
+        "Change": "Módosítás",
+        "How the technician gets in to the installation, as the client wrote it in the portal.": "Hogyan jut be a szerelő a berendezéshez, ahogy az ügyfél a portálon leírta."
     },
     "nplurals=2; plural=(n != 1);"
 )

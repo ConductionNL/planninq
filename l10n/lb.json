@@ -89,7 +89,9 @@
         "version %s": "Versioun %s",
         "%s pages": "%s S.",
         "Money and subsidy": "Suen a Subventioun",
-        "Invoices": "Rechnungen"
+        "Invoices": "Rechnungen",
+        "Access for the technician": "Zougang fir den Techniker",
+        "Change": "Änneren"
     },
     "plurals": null
 }

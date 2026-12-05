@@ -79,13 +79,25 @@ final class PortalManifestWords {
 				continue;
 			}
 
-			if (is_string($value) === true && in_array($key, self::TEXT_KEYS, true) === true) {
+			if (is_string($value) === true && in_array($key, self::TEXT_KEYS, true) === true && self::holdsWords(text: $value) === true) {
 				$manifest[$key] = $this->l10n->t($value);
 			}
 		}
 
 		return $manifest;
 	}//end translate()
+
+	/**
+	 * Whether a text holds a word outside its {field} places: a sentence of
+	 * places only, such as '{accessNote}', is the field itself and stays.
+	 *
+	 * @param string $text The text.
+	 *
+	 * @return bool True when a reader reads a word of it.
+	 */
+	public static function holdsWords(string $text): bool {
+		return preg_match('/\pL/u', (string) preg_replace('/\{[^}]*\}/', '', $text)) === 1;
+	}//end holdsWords()
 
 	/**
 	 * A field's value names, translated; anything that is not a string stays.

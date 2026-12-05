@@ -1566,7 +1566,8 @@
 				"status": "installing",
 				"installedOn": "{{date:-1}}",
 				"inServiceFrom": "{{date:0}}",
-				"warrantyYears": 5
+				"warrantyYears": 5,
+				"accessNote": "Bel aan bij de voordeur. De binnenunit staat op zolder, de zoldertrap zit in de overloop. De buitenunit staat achterom, de poort is open. Geen huisdieren."
 			}
 		},
 		{
