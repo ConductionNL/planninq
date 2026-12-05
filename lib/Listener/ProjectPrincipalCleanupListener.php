@@ -54,6 +54,13 @@ use Psr\Log\LoggerInterface;
 class ProjectPrincipalCleanupListener implements IEventListener {
 
 	/**
+	 * OpenRegister's ObjectService, fetched on the first project that changes.
+	 *
+	 * @var object|null
+	 */
+	private ?object $objectService = null;
+
+	/**
 	 * Constructor.
 	 *
 	 * @param ProjectMembershipServiceInterface $membership The project reader.
@@ -112,33 +119,44 @@ class ProjectPrincipalCleanupListener implements IEventListener {
 			return;
 		}
 
-		$objectService = null;
 		foreach ($this->membership->rows(schema: ProjectMembershipServiceInterface::PROJECT_SCHEMA, filters: []) as $row) {
 			$updated = $change($row['data']);
 			if ($updated === $row['data']) {
 				continue;
 			}
 
-			$objectService = ($objectService ?? $this->container->get('OCA\\OpenRegister\\Service\\ObjectService'));
-			try {
-				$objectService->saveObject(
-					object: $updated,
-					options: new ObjectSaveOptions(
-						target: new ObjectFindTarget(
-								register: ProjectMembershipService::REGISTER,
-								schema: ProjectMembershipService::PROJECT_SCHEMA
-							),
-						uuid: $row['id']
-					),
-					_rbac: false,
-					_multitenancy: false
-				);
-			} catch (\Throwable $e) {
-				$this->logger->error(
-					'Planninq: could not take a deleted account or group off a project',
-					['principal' => $principal, 'project' => $row['id'], 'exception' => $e->getMessage()]
-				);
-			}
-		}//end foreach
+			$this->saveProject(project: ['id' => $row['id'], 'data' => $updated], principal: $principal);
+		}
 	}//end cleanUp()
+
+	/**
+	 * Save one changed project; a failure is logged and the rest go on.
+	 *
+	 * @param array{id: string, data: array<string,mixed>} $project   The project's uuid and new data.
+	 * @param string                                       $principal Who was deleted, for the log.
+	 *
+	 * @return void
+	 */
+	private function saveProject(array $project, string $principal): void {
+		$this->objectService = ($this->objectService ?? $this->container->get('OCA\\OpenRegister\\Service\\ObjectService'));
+		try {
+			$this->objectService->saveObject(
+				object: $project['data'],
+				options: new ObjectSaveOptions(
+					target: new ObjectFindTarget(
+							register: ProjectMembershipService::REGISTER,
+							schema: ProjectMembershipService::PROJECT_SCHEMA
+						),
+					uuid: $project['id']
+				),
+				_rbac: false,
+				_multitenancy: false
+			);
+		} catch (\Throwable $e) {
+			$this->logger->error(
+				'Planninq: could not take a deleted account or group off a project',
+				['principal' => $principal, 'project' => $project['id'], 'exception' => $e->getMessage()]
+			);
+		}
+	}//end saveProject()
 }//end class

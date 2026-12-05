@@ -194,4 +194,27 @@ class BoardColumnServiceTest extends TestCase {
 			recorded: ['result' => $result, 'saves' => $this->objects->saves, 'tasks' => $this->objects->rows['task']]
 		);
 	}//end testPlacingTasksMatchesTheRecording()
+
+	/**
+	 * Position decides type and status: first opens, last is done, the rest is in progress.
+	 *
+	 * @return void
+	 */
+	public function testPositionKindFollowsThePosition(): void {
+		$this->assertSame(expected: ['type' => 'active', 'status' => 'open'], actual: BoardColumnService::positionKind(index: 0, last: 2));
+		$this->assertSame(expected: ['type' => 'active', 'status' => 'in_progress'], actual: BoardColumnService::positionKind(index: 1, last: 2));
+		$this->assertSame(expected: ['type' => 'done', 'status' => 'done'], actual: BoardColumnService::positionKind(index: 2, last: 2));
+		$this->assertSame(expected: ['type' => 'done', 'status' => 'done'], actual: BoardColumnService::positionKind(index: 0, last: 0));
+	}//end testPositionKindFollowsThePosition()
+
+	/**
+	 * Titles are trimmed, blanks dropped, and nothing left gives the fallback.
+	 *
+	 * @return void
+	 */
+	public function testUsableTitlesTrimsAndFallsBack(): void {
+		$this->assertSame(expected: ['To do', 'Done'], actual: BoardColumnService::usableTitles(titles: [' To do ', '', '  ', 'Done']));
+		$this->assertSame(expected: BoardColumnService::usableTitles(titles: []), actual: BoardColumnService::usableTitles(titles: ['', ' ']));
+		$this->assertNotSame(expected: [], actual: BoardColumnService::usableTitles(titles: []));
+	}//end testUsableTitlesTrimsAndFallsBack()
 }//end class

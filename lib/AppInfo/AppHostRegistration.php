@@ -26,6 +26,7 @@ namespace OCA\Planninq\AppInfo;
 
 use OCA\OpenRegister\AppHost\Bootstrap;
 use OCA\OpenRegister\AppHost\LeafAdoption;
+use OCA\Planninq\Controller\SettingsController;
 use OCA\Planninq\Kernel\AppIdentity;
 use OCA\Planninq\Listener\DeepLinkRegistrationListener;
 use OCA\Planninq\Settings\AdminSettings;
@@ -150,12 +151,27 @@ class AppHostRegistration {
 	 * @spec openspec/specs/app-shell-and-data-store/spec.md
 	 */
 	public function registerSettings(IRegistrationContext $context): void {
+		$this->registerAdminPanel(context: $context);
+		$this->registerSettingsSection(context: $context);
+	}//end registerSettings()
+
+	/**
+	 * Alias the admin settings panel.
+	 *
+	 * @param IRegistrationContext $context The registration context.
+	 *
+	 * @return void
+	 *
+	 * @spec openspec/specs/app-shell-and-data-store/spec.md
+	 */
+	private function registerAdminPanel(IRegistrationContext $context): void {
 		$appId = AppIdentity::APP_ID;
 
 		// Admin settings panel (IDelegatedSettings, #299) — section id `planninq`,
 		// priority 10, identical to the deleted bespoke AdminSettings. This is
-		// the one leaf class that physically exists (see register()); it
-		// is a bare subclass, so every behaviour still comes from the engine.
+		// the one leaf class that physically exists (see register()); every
+		// behaviour comes from the engine except the settings payload it adds
+		// to the initial state (admin-settings-tabs 3.3).
 		// OpenRegister takes the placement and the services as two values
 		// (SettingsPlacement, AdminFormServices); named loose arguments fail
 		// with "Unknown named parameter $appId" and the admin page answers 500.
@@ -170,10 +186,25 @@ class AppHostRegistration {
 						appManager: $c->get('OCP\\App\\IAppManager'),
 						initialState: $c->get('OCP\\AppFramework\\Services\\IInitialState'),
 						appConfig: $c->get('OCP\\IAppConfig')
-					)
+					),
+					// The page's first read, answered by the same controller action.
+					settingsPayload: static fn (): mixed => $c->get(SettingsController::class)->index()
 				);
 			}
 		);
+	}//end registerAdminPanel()
+
+	/**
+	 * Alias the admin settings section.
+	 *
+	 * @param IRegistrationContext $context The registration context.
+	 *
+	 * @return void
+	 *
+	 * @spec openspec/specs/app-shell-and-data-store/spec.md
+	 */
+	private function registerSettingsSection(IRegistrationContext $context): void {
+		$appId = AppIdentity::APP_ID;
 
 		// Admin settings section (IIconSection) — name `Planninq`, priority 75.
 		$context->registerService(
@@ -189,7 +220,7 @@ class AppHostRegistration {
 				);
 			}
 		);
-	}//end registerSettings()
+	}//end registerSettingsSection()
 
 	/**
 	 * Alias and subscribe the manifest-driven deep-link registration listener.

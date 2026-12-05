@@ -2,7 +2,7 @@
 
 ## Why
 
-DqZaak draws projects inside the "Gekoppeld" side card, not as a widget of their own. nextcloud-vue's `linked` card
+DqCase draws projects inside the "Gekoppeld" side card, not as a widget of their own. nextcloud-vue's `linked` card
 (linked-integrations-card) mounts each leaf with `onSummary` and draws the rows. On a case the empty state also said
 "voor deze klant" (for this client), which is wrong there.
 

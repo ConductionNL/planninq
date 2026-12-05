@@ -40,6 +40,7 @@ use OCA\Planninq\Tests\Unit\Support\LegacyObjectArgs;
 /**
  * @covers \OCA\Planninq\Controller\ProjectController
  * @uses   \OCA\Planninq\Service\ProjectRoles
+ * @uses \OCA\Planninq\Service\ObjectServiceCalls
  */
 final class ProjectLeaveGoldenTest extends TestCase {
 

@@ -80,6 +80,16 @@ class WorkItemKeyService {
 	private const OR_SYSTEM_CONTEXT = 'OCA\\OpenRegister\\Service\\SystemOperationContext';
 
 	/**
+	 * Projects whose counter this request is writing right now, uuid => true.
+	 *
+	 * Static, so every instance of the service (the listener's, the job's)
+	 * sees the write in flight.
+	 *
+	 * @var array<string,bool>
+	 */
+	private static array $counterWrites = [];
+
+	/**
 	 * Constructor.
 	 *
 	 * @param ProjectMembershipServiceInterface $membership Reads projects and tasks as the system.
@@ -157,6 +167,26 @@ class WorkItemKeyService {
 	public function hasNumberedTasks(array $project): bool {
 		return (int)($project[self::COUNTER] ?? 0) > 1;
 	}//end hasNumberedTasks()
+
+	/**
+	 * Whether this request is writing a project's counter itself right now.
+	 *
+	 * The project guard keeps the counter to the system, and it knows the
+	 * system by OpenRegister's system-operation scope. A write made while
+	 * portaliq acts as an app runs under OpenRegister's anonymous evaluation,
+	 * which reports that scope as inactive, so the guard put the old counter
+	 * back and every portal report drew the same number. The counter write
+	 * this service makes is the system's whatever the scope says.
+	 *
+	 * @param string $projectId The project UUID.
+	 *
+	 * @return bool
+	 *
+	 * @spec openspec/changes/tasks-readable-keys/tasks.md#task-2.2
+	 */
+	public function writesCounter(string $projectId): bool {
+		return isset(self::$counterWrites[$projectId]);
+	}//end writesCounter()
 
 	/**
 	 * The key for a new task in a project, or null when the project has no key.
@@ -237,10 +267,15 @@ class WorkItemKeyService {
 				$keys[] = $key . '-' . ($next + $offset);
 			}
 
-			$this->writeAsSystem(
-				target: ['schema' => ProjectMembershipServiceInterface::PROJECT_SCHEMA, 'uuid' => $projectId],
-				data: array_merge($project, [self::COUNTER => ($next + $count)])
-			);
+			self::$counterWrites[$projectId] = true;
+			try {
+				$this->writeAsSystem(
+					target: ['schema' => ProjectMembershipServiceInterface::PROJECT_SCHEMA, 'uuid' => $projectId],
+					data: array_merge($project, [self::COUNTER => ($next + $count)])
+				);
+			} finally {
+				unset(self::$counterWrites[$projectId]);
+			}
 
 			return $keys;
 		} finally {

@@ -1,4 +1,4 @@
 # Screens
 
-- PlBeheer https://identity.conduction.nl/screens/board?id=planninq/PlBeheer
-- PlTaak https://identity.conduction.nl/screens/board?id=planninq/PlTaak
+- PlAdmin https://identity.conduction.nl/screens/board?id=planninq/PlAdmin
+- PlTask https://identity.conduction.nl/screens/board?id=planninq/PlTask

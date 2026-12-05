@@ -445,11 +445,12 @@
 </template>
 
 <script>
-import { CnObjectSidebar, CnRelatedFiles } from '@conduction/nextcloud-vue'
+import { CnRelatedFiles } from '@conduction/nextcloud-vue'
 import { getCurrentUser } from '@nextcloud/auth'
 import { showError } from '@nextcloud/dialogs'
 import { NcActionButton, NcActions, NcButton, NcCheckboxRadioSwitch, NcDateTimePickerNative, NcEmptyContent, NcLoadingIcon, NcRichText, NcSelect, NcTextField } from '@nextcloud/vue'
 import { mapState } from 'pinia'
+import { defineAsyncComponent } from 'vue'
 import AlertCircleOutline from 'vue-material-design-icons/AlertCircleOutline.vue'
 import ArrowDown from 'vue-material-design-icons/ArrowDown.vue'
 import ArrowLeft from 'vue-material-design-icons/ArrowLeft.vue'
@@ -480,11 +481,23 @@ import { EPIC_TYPE, epicChoices, isEpic, refId, releaseChoices } from '../utils/
 import { addChecklistItem, checklistCount, moveChecklistItem, newSubtask, removeChecklistItem, subtaskProgress, subtaskRollup, toggleChecklistItem } from '../utils/taskBreakdown.js'
 import { canDeleteTask, datesPatch, draftDates, pickerDate, storedDate } from '../utils/taskEditing.js'
 import { taskCollaborationSidebarConfig, validateTaskDates } from '../utils/taskHelpers.js'
+import { installationFields, installationIdOf } from '../utils/taskInstallation.js'
 import { linkedFileRefs, linkedFilesPatch } from '../utils/taskLinkedFiles.js'
 import { idOf, timeLoggedElsewhere } from '../utils/taskMove.js'
 import { labelsPatch, memberOptions, PRIORITIES, priorityPatch, responsiblePatch, sharedWithPatch } from '../utils/taskPeople.js'
 import { displayNames } from '../utils/userNames.js'
 import { taskHeading } from '../utils/workItemKeys.js'
+
+/**
+ * The object sidebar, loaded the first time this page opens it: a static
+ * import from the library's index put the sidebar and its tabs (files with
+ * webdav, notes, audit trail) in the first bundle of every page. CnAppRoot
+ * loads this same module on demand, so both share one chunk.
+ *
+ * @spec openspec/specs/task-collaboration/spec.md
+ */
+const CnObjectSidebar = defineAsyncComponent(() => import('@conduction/nextcloud-vue/dist/esm/components/CnObjectSidebar/CnObjectSidebar.vue.js')
+	.then((m) => m.default))
 
 /**
  * Task detail view.
@@ -496,6 +509,26 @@ import { taskHeading } from '../utils/workItemKeys.js'
  *
  * @spec openspec/specs/task-collaboration/spec.md
  */
+/**
+ * Live-updates handle for the or-object-{uuid} subscription of the task being
+ * viewed. livePendingKey marks an in-flight subscribe so a concurrent same-key
+ * call doesn't double-subscribe; liveEpoch invalidates in-flight resolutions
+ * after a release (task switch / destroy). liveUnwatch tears down the
+ * cache→activeTask bridge.
+ *
+ * @spec exclude Component state factory, split out of data() to keep it short.
+ * @return {object}
+ */
+function liveSubscriptionState() {
+	return {
+		liveHandle: null,
+		liveKey: '',
+		livePendingKey: '',
+		liveEpoch: 0,
+		liveUnwatch: null,
+	}
+}
+
 export default {
 	name: 'TaskDetail',
 
@@ -542,6 +575,8 @@ export default {
 			dateError: '',
 			savingEstimate: false,
 			projectTasks: [],
+			// The installation the task is done at, with the client's access note.
+			installation: null,
 			dialogOpen: false,
 			editingEntry: null,
 			startingTimer: false,
@@ -558,16 +593,7 @@ export default {
 			newChecklistText: '',
 			dragItem: null,
 			duplicating: false,
-			// Live-updates handle for the or-object-{uuid} subscription of the
-			// task being viewed. livePendingKey marks an in-flight subscribe so
-			// a concurrent same-key call doesn't double-subscribe; liveEpoch
-			// invalidates in-flight resolutions after a release (task switch /
-			// destroy). liveUnwatch tears down the cache→activeTask bridge.
-			liveHandle: null,
-			liveKey: '',
-			livePendingKey: '',
-			liveEpoch: 0,
-			liveUnwatch: null,
+			...liveSubscriptionState(),
 			// Whether the case app is there; without it the task has no Case field.
 			caseAppInstalled: caseAppInstalled(),
 		}
@@ -641,6 +667,7 @@ export default {
 			const t = this.task || {}
 			return [
 				{ key: 'status', label: this.t('planninq', 'Status'), value: t.status },
+				...installationFields(this.installation, (text) => this.t('planninq', text)),
 			]
 		},
 
@@ -982,6 +1009,8 @@ export default {
 			])
 			this.projectTasks = Array.isArray(tasks) ? tasks : []
 			this.project = project || null
+			const installationId = installationIdOf(this.task)
+			this.installation = installationId ? await this.projectsStore.fetchInstallation(installationId) : null
 			this.projectEntries = projectId ? await this.projectsStore.fetchProjectTimeEntries(String(projectId)) : []
 			this.releases = projectId ? await this.projectsStore.fetchReleases(String(projectId)) : []
 			const [names, labels] = await Promise.all([
@@ -1659,6 +1688,11 @@ export default {
 }
 
 .task-detail__fields dt {
+	/* Nextcloud's server.css gives every dt 130px, nowrap and end-aligned,
+	   which runs a longer label into its value. */
+	width: auto;
+	white-space: normal;
+	text-align: start;
 	font-weight: 600;
 	color: var(--color-text-maxcontrast);
 }

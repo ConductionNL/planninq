@@ -50,6 +50,7 @@ use OCA\OpenRegister\Kernel\Contracts\Value\ObjectFindOptions;
  * @covers \OCA\Planninq\Controller\ProjectController
  * @uses   \OCA\Planninq\Listener\TaskScopeResolver
  * @uses   \OCA\Planninq\Service\ProjectRoles
+ * @uses \OCA\Planninq\Service\ObjectServiceCalls
  */
 class ProjectLeaveBindingTest extends TestCase {
 	use MembershipFixture;

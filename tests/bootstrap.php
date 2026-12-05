@@ -128,3 +128,8 @@ if (!defined('OC_CONSOLE')) {
 	\OC_App::loadApp('planninq');
 	OC_Hook::clear();
 }
+
+// Test helpers for OpenRegister's option objects. bootstrap-unit.php loads the
+// same two files; the suite needs them under either config.
+require_once __DIR__ . '/unit/Support/ReleaseObjectSignatures.php';
+require_once __DIR__ . '/unit/Support/LegacyObjectArgs.php';

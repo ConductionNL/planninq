@@ -258,9 +258,33 @@ class FlowHistoryService {
 	private function shape(array $project, array $days): array {
 		$columns = $project['columns'];
 		usort($columns, static fn (array $a, array $b): int => ((int)($a['order'] ?? 0)) <=> ((int)($b['order'] ?? 0)));
+		[$list, $finished, $withoutHistory] = self::flattenDays(days: $days);
+
+		return [
+			'projectId' => $project['id'],
+			'columns' => array_map([$this, 'columnHead'], $columns),
+			'days' => $list,
+			'finished' => $finished,
+			'summary' => $this->replay->summarise(finished: $finished),
+			'withoutHistory' => $withoutHistory,
+			'fromCache' => $project['fromCache'],
+		];
+	}//end shape()
+
+	/**
+	 * The day list, every finished row (finishedAt as ISO 8601) and the
+	 * largest count of tasks without history over the days.
+	 *
+	 * @param array<string,array> $days Day entries keyed by Y-m-d
+	 *
+	 * @return array{0:array<int,array>,1:array<int,array>,2:int}
+	 *
+	 * @spec openspec/changes/archive/2026-10-01-portfolio-flow-reports/tasks.md#task-1.2
+	 */
+	public static function flattenDays(array $days): array {
+		$list = [];
 		$finished = [];
 		$withoutHistory = 0;
-		$list = [];
 		foreach ($days as $date => $entry) {
 			$list[] = ['date' => $date, 'counts' => $entry['counts']];
 			$withoutHistory = max($withoutHistory, (int)$entry['withoutHistory']);
@@ -270,23 +294,25 @@ class FlowHistoryService {
 			}
 		}
 
+		return [$list, $finished, $withoutHistory];
+	}//end flattenDays()
+
+	/**
+	 * One column as the response names it: id, title and colour.
+	 *
+	 * @param array<string,mixed> $column The column object.
+	 *
+	 * @return array{id:string,title:string,color:mixed}
+	 *
+	 * @spec openspec/changes/archive/2026-10-01-portfolio-flow-reports/tasks.md#task-1.2
+	 */
+	public function columnHead(array $column): array {
 		return [
-			'projectId' => $project['id'],
-			'columns' => array_map(
-				static fn (array $column): array => [
-					'id' => (string)$column['id'],
-					'title' => (string)($column['title'] ?? ''),
-					'color' => ($column['color'] ?? null),
-				],
-				$columns
-			),
-			'days' => $list,
-			'finished' => $finished,
-			'summary' => $this->replay->summarise(finished: $finished),
-			'withoutHistory' => $withoutHistory,
-			'fromCache' => $project['fromCache'],
+			'id' => (string)$column['id'],
+			'title' => (string)($column['title'] ?? ''),
+			'color' => ($column['color'] ?? null),
 		];
-	}//end shape()
+	}//end columnHead()
 
 	/**
 	 * Today, when every past day is cached: tasks per column now, and the

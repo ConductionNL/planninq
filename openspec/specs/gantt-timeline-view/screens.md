@@ -1,5 +1,5 @@
 # Screens
 
-- PlPortfolioTijdlijn https://identity.conduction.nl/screens/board?id=planninq/PlPortfolioTijdlijn
-- PlProjectInstellingen https://identity.conduction.nl/screens/board?id=planninq/PlProjectInstellingen
-- PlTijdlijn https://identity.conduction.nl/screens/board?id=planninq/PlTijdlijn
+- PlPortfolioTimeline https://identity.conduction.nl/screens/board?id=planninq/PlPortfolioTimeline
+- PlProjectSettings https://identity.conduction.nl/screens/board?id=planninq/PlProjectSettings
+- PlTimeline https://identity.conduction.nl/screens/board?id=planninq/PlTimeline

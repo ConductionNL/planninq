@@ -1,4 +1,4 @@
 # Screens
 
-- PlProjecten https://identity.conduction.nl/screens/board?id=planninq/PlProjecten
-- PlTaak https://identity.conduction.nl/screens/board?id=planninq/PlTaak
+- PlProjects https://identity.conduction.nl/screens/board?id=planninq/PlProjects
+- PlTask https://identity.conduction.nl/screens/board?id=planninq/PlTask

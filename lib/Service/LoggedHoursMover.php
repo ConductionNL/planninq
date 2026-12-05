@@ -219,42 +219,71 @@ class LoggedHoursMover {
 	 */
 	public function move(object $objectService, array $row): bool {
 		try {
-			$created = $objectService->saveObject(
-				object: $this->ownerEntry(data: $row['data']),
-				options: new ObjectSaveOptions(
-					target: new ObjectFindTarget(register: self::OWNER_REGISTER, schema: self::OWNER_SCHEMA),
-					uuid: self::ownerUuid(plannedId: $row['id'])
-				),
-				_rbac: false,
-				_multitenancy: false
-			);
-			$ownerId = (new ObjectRows())->rowId(row: $created);
-			if ($ownerId === '') {
-				throw new RuntimeException('humaniq answered the time entry without an id');
-			}
-
-			$data = $row['data'];
-			$data['timeEntry'] = $ownerId;
-			$objectService->saveObject(
-				object: $data,
-				options: new ObjectSaveOptions(
-					target: new ObjectFindTarget(register: self::REGISTER, schema: self::SCHEMA),
-					uuid: $row['id'],
-					policy: new SavePolicy(silent: true)
-				),
-				_rbac: false,
-				_multitenancy: false
-			);
+			$row['data']['timeEntry'] = $this->createOwnerEntry(objectService: $objectService, row: $row);
+			$this->pointRowAtOwner(objectService: $objectService, row: $row);
 		} catch (Throwable $exception) {
 			$this->logger->error(
 				'Planninq: the hours of a time entry could not be moved to humaniq; the next upgrade tries again',
 				['object' => $row['id'], 'exception' => $exception->getMessage()]
 			);
 			return false;
-		}//end try
+		}
 
 		return true;
 	}//end move()
+
+	/**
+	 * Create (or update, on a rerun) the humaniq entry for one planninq row.
+	 *
+	 * @param object                                       $objectService OpenRegister's ObjectService.
+	 * @param array{id: string, data: array<string,mixed>} $row           The planninq row.
+	 *
+	 * @return string The humaniq entry's id.
+	 *
+	 * @throws RuntimeException When humaniq answers without an id.
+	 *
+	 * @spec openspec/changes/archive/2026-11-28-plannedtimeentry-reads-humaniqs-hours/specs/time-hours-owner/spec.md#requirement-existing-entries-move-once-without-loss
+	 */
+	private function createOwnerEntry(object $objectService, array $row): string {
+		$created = $objectService->saveObject(
+			object: $this->ownerEntry(data: $row['data']),
+			options: new ObjectSaveOptions(
+				target: new ObjectFindTarget(register: self::OWNER_REGISTER, schema: self::OWNER_SCHEMA),
+				uuid: self::ownerUuid(plannedId: $row['id'])
+			),
+			_rbac: false,
+			_multitenancy: false
+		);
+		$ownerId = (new ObjectRows())->rowId(row: $created);
+		if ($ownerId === '') {
+			throw new RuntimeException('humaniq answered the time entry without an id');
+		}
+
+		return $ownerId;
+	}//end createOwnerEntry()
+
+	/**
+	 * Save the planninq row, which now references its humaniq entry, silently.
+	 *
+	 * @param object                                       $objectService OpenRegister's ObjectService.
+	 * @param array{id: string, data: array<string,mixed>} $row           The planninq row, `timeEntry` set.
+	 *
+	 * @return void
+	 *
+	 * @spec openspec/changes/archive/2026-11-28-plannedtimeentry-reads-humaniqs-hours/specs/time-hours-owner/spec.md#requirement-existing-entries-move-once-without-loss
+	 */
+	private function pointRowAtOwner(object $objectService, array $row): void {
+		$objectService->saveObject(
+			object: $row['data'],
+			options: new ObjectSaveOptions(
+				target: new ObjectFindTarget(register: self::REGISTER, schema: self::SCHEMA),
+				uuid: $row['id'],
+				policy: new SavePolicy(silent: true)
+			),
+			_rbac: false,
+			_multitenancy: false
+		);
+	}//end pointRowAtOwner()
 
 	/**
 	 * A reference as a uuid string: a plain string, or a resolved object

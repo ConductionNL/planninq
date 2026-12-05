@@ -31,7 +31,7 @@ describe('leafSummary', () => {
 
 describe('projects leaf copy on a case', () => {
 	it('says "zaak", not "klant", on a case, in Dutch', () => {
-		const nl = JSON.parse(readFileSync(new URL('../../l10n/nl.json', import.meta.url), 'utf8')).translations
+		const nl = JSON.parse(readFileSync(new URL('../../l10n/source/nl.json', import.meta.url), 'utf8')).translations
 		expect(nl['No projects for this case yet']).toBe('Nog geen projecten voor deze zaak')
 		expect(nl.projects).toBe('projecten')
 		const sfc = readFileSync(new URL('../../src/integrations/CnProjectsWidget.vue', import.meta.url), 'utf8')

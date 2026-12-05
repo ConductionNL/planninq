@@ -72,6 +72,7 @@ use OCA\OpenRegister\Kernel\Contracts\Value\SavePolicy;
  * @uses   \OCA\Planninq\Listener\TaskScopeResolver
  * @uses   \OCA\Planninq\Controller\ProjectOwnerGuard
  * @uses   \OCA\Planninq\Service\ObjectRows
+ * @uses \OCA\Planninq\Service\SystemObjectReader
  */
 class ProjectImportControllerTest extends TestCase {
 	use \OCA\Planninq\Tests\Unit\Support\RecordedGolden;

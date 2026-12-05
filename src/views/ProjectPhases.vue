@@ -134,8 +134,8 @@
  *
  * @spec openspec/changes/planning-phase-gate-document/tasks.md#task-2.2
  */
-import { CnObjectSidebar } from '@conduction/nextcloud-vue'
 import { NcButton, NcEmptyContent, NcLoadingIcon } from '@nextcloud/vue'
+import { defineAsyncComponent } from 'vue'
 import ArrowDown from 'vue-material-design-icons/ArrowDown.vue'
 import ArrowUp from 'vue-material-design-icons/ArrowUp.vue'
 import Pencil from 'vue-material-design-icons/Pencil.vue'
@@ -147,6 +147,17 @@ import { listPhaseFiles } from '../api/phaseFiles.js'
 import { useProjectsStore } from '../store/projects.js'
 import { missingConcludingDocument, sortPhases } from '../utils/phaseHelpers.js'
 import { PLANNINQ_REGISTER, TASK_SIDEBAR_HIDDEN_TABS } from '../utils/taskHelpers.js'
+
+/**
+ * The object sidebar, loaded the first time this page opens it: a static
+ * import from the library's index put the sidebar and its tabs (files with
+ * webdav, notes, audit trail) in the first bundle of every page. CnAppRoot
+ * loads this same module on demand, so both share one chunk.
+ *
+ * @spec openspec/changes/planning-phase-gate-document/tasks.md#task-2.2
+ */
+const CnObjectSidebar = defineAsyncComponent(() => import('@conduction/nextcloud-vue/dist/esm/components/CnObjectSidebar/CnObjectSidebar.vue.js')
+	.then((m) => m.default))
 
 export default {
 	name: 'ProjectPhases',

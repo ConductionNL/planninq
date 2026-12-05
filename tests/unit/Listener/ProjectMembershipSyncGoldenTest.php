@@ -47,6 +47,7 @@ use Stringable;
  * @uses   \OCA\Planninq\Service\FinanceLineService
  * @uses   \OCA\Planninq\Service\TaskReportReaderService
  * @uses   \OCA\Planninq\Service\ObjectRows
+ * @uses \OCA\Planninq\Service\SystemObjectReader
  */
 class ProjectMembershipSyncGoldenTest extends TestCase {
 	use MembershipFixture;

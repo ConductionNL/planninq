@@ -29,6 +29,7 @@ use OCA\OpenRegister\Service\File\FileUpload;
 use OCA\OpenRegister\Service\FileService;
 use OCA\Planninq\Service\MailIntake\MailboxCredentialStore;
 use OCA\Planninq\Service\MailIntake\TaskAttachments;
+use OCP\Files\File;
 use PHPUnit\Framework\TestCase;
 use Psr\Container\ContainerInterface;
 
@@ -115,7 +116,7 @@ class MailboxCredentialStoreTest extends TestCase {
 				$this->assertSame('printer.jpg', $upload->fileName);
 				$this->assertSame('JPEGDATA', $upload->content);
 				$this->assertFalse($upload->share);
-				return null;
+				return $this->createMock(originalClassName: File::class);
 			}
 		);
 

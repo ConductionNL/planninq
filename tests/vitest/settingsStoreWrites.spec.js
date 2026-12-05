@@ -6,6 +6,7 @@
  * SPDX-FileCopyrightText: 2026 Conduction B.V. <info@conduction.nl>
  *
  * @spec openspec/changes/retrofit-2026-05-24-annotate-planix/tasks.md#task-4
+ * @spec openspec/changes/archive/2026-11-29-admin-settings-tabs/tasks.md#task-3.3
  */
 import { createPinia, setActivePinia } from 'pinia'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
@@ -45,6 +46,26 @@ describe('settings store writes', () => {
 	})
 
 	const request = (body) => ({ method: 'POST', headers: { 'Content-Type': 'application/json', requesttoken: 'tok' }, body })
+
+	it('useSettings holds a payload and its openregisters and isAdmin flags, without a request', () => {
+		store.useSettings({ openregisters: true, isAdmin: 1, register: 'r' })
+		expect(store.settings).toEqual({ openregisters: true, isAdmin: 1, register: 'r' })
+		expect(store.hasOpenRegisters).toBe(true)
+		expect(store.isAdmin).toBe(true)
+		store.useSettings({})
+		expect(store.hasOpenRegisters).toBe(false)
+		expect(store.isAdmin).toBe(false)
+		expect(fetchMock).not.toHaveBeenCalled()
+	})
+
+	it('fetchSettings keeps the answer through useSettings', async () => {
+		fetchMock.mockResolvedValueOnce(answer(true, { openregisters: true, isAdmin: true }))
+		expect(await store.fetchSettings()).toEqual({ openregisters: true, isAdmin: true })
+		expect(fetchMock).toHaveBeenCalledWith('/index.php/apps/planninq/api/settings', { headers: { requesttoken: 'tok' } })
+		expect(store.hasOpenRegisters).toBe(true)
+		expect(store.isAdmin).toBe(true)
+		expect(store.loading).toBe(false)
+	})
 
 	it('saveSettings posts the settings and keeps the answer', async () => {
 		fetchMock.mockResolvedValueOnce(answer(true, { a: 1 }))

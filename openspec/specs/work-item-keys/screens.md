@@ -1,5 +1,5 @@
 # Screens
 
-- PlBord https://identity.conduction.nl/screens/board?id=planninq/PlBord
-- PlNieuwProject https://identity.conduction.nl/screens/board?id=planninq/PlNieuwProject
-- PlTaak https://identity.conduction.nl/screens/board?id=planninq/PlTaak
+- PlBoard https://identity.conduction.nl/screens/board?id=planninq/PlBoard
+- PlNewProject https://identity.conduction.nl/screens/board?id=planninq/PlNewProject
+- PlTask https://identity.conduction.nl/screens/board?id=planninq/PlTask

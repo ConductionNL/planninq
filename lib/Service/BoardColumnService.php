@@ -92,39 +92,66 @@ class BoardColumnService {
 	 * @spec openspec/changes/boards-configurable-columns/tasks.md#task-1.2
 	 */
 	public function columnObjects(array $titles, string $projectId): array {
+		$titles = self::usableTitles(titles: $titles);
+		$last    = (count($titles) - 1);
+		$columns = [];
+		foreach ($titles as $index => $title) {
+			$columns[] = [
+				'title'   => $title,
+				'project' => $projectId,
+				'order'   => $index,
+			] + self::positionKind(index: $index, last: $last);
+		}
+
+		return $columns;
+	}//end columnObjects()
+
+	/**
+	 * The trimmed, non-empty titles, or the fallback titles when none is left.
+	 *
+	 * @param array<int,mixed> $titles The column titles as given.
+	 *
+	 * @return array<int,string>
+	 *
+	 * @spec openspec/changes/boards-configurable-columns/tasks.md#task-1.2
+	 */
+	public static function usableTitles(array $titles): array {
 		$titles = array_values(
 			array_filter(
 				array_map(static fn (mixed $title): string => trim((string)$title), $titles),
 				static fn (string $title): bool => $title !== ''
 			)
 		);
+
 		if ($titles === []) {
-			$titles = self::FALLBACK_TITLES;
+			return self::FALLBACK_TITLES;
 		}
 
-		$last    = (count($titles) - 1);
-		$columns = [];
-		foreach ($titles as $index => $title) {
-			$status = 'in_progress';
-			$type   = 'active';
-			if ($index === $last) {
-				$status = 'done';
-				$type   = 'done';
-			} else if ($index === 0) {
-				$status = 'open';
-			}
+		return $titles;
+	}//end usableTitles()
 
-			$columns[] = [
-				'title'   => $title,
-				'project' => $projectId,
-				'order'   => $index,
-				'type'    => $type,
-				'status'  => $status,
-			];
+	/**
+	 * A column's type and mapped status from its position: the first opens a
+	 * task, the last is the done column, every column between is in progress.
+	 *
+	 * @param int $index The column's position, from 0.
+	 * @param int $last  The last position.
+	 *
+	 * @return array{type:string,status:string}
+	 *
+	 * @spec openspec/changes/boards-configurable-columns/tasks.md#task-1.2
+	 */
+	public static function positionKind(int $index, int $last): array {
+		if ($index === $last) {
+			return ['type' => 'done', 'status' => 'done'];
 		}
 
-		return $columns;
-	}//end columnObjects()
+		if ($index === 0) {
+			return ['type' => 'active', 'status' => 'open'];
+		}
+
+		return ['type' => 'active', 'status' => 'in_progress'];
+	}//end positionKind()
 
 	/**
 	 * The admin's default column titles, or the fallback when the setting is unusable.
