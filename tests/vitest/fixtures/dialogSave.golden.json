@@ -25,6 +25,10 @@
         "due": {
          "op": "is",
          "values": []
+        },
+        "blocked": {
+         "op": "is",
+         "values": []
         }
        }
       }
@@ -69,6 +73,10 @@
         "due": {
          "op": "is",
          "values": []
+        },
+        "blocked": {
+         "op": "is",
+         "values": []
         }
        }
       }
@@ -103,6 +111,10 @@
          "values": []
         },
         "due": {
+         "op": "is",
+         "values": []
+        },
+        "blocked": {
          "op": "is",
          "values": []
         }
