@@ -39,13 +39,15 @@
 ## 6. tests
 
 - [x] 6.1 Vitest: `groupTasksByDay` places a task on the correct day, excludes a task outside the week, and buckets a task without a due date as unscheduled
-- [ ] 6.2 E2E (written as `tests/e2e/week-view.spec.ts`, which also covers 6.3, 6.4 and 6.6; not yet run against a live instance) in `tests/e2e/kanban-board.spec.ts` using `openFixtureProjectBoard` from `tests/e2e/nav.ts`: switching to the week view shows seven columns, Monday to Sunday
-- [ ] 6.3 E2E: a task assigned to the current user carries the current-user mark, a task assigned to another user does not
-- [ ] 6.4 E2E: drag a task from Monday to Wednesday, reload, and confirm the task is still on Wednesday
-- [ ] 6.5 E2E (written in `tests/e2e/week-view.spec.ts`, with the project calendar opened on the day as the day view; not yet run against a live instance): open the day view for Wednesday after the drag and confirm the task is listed there
-- [ ] 6.6 E2E: a task without a due date appears in the "Unscheduled" area and not in a day column
+- [x] 6.2 E2E in `tests/e2e/week-view.spec.ts` (also covers 6.3 to 6.6): switching to the week view shows seven columns, Monday to Sunday
+  - Live 5 Dec 2026 (sandbox Nextcloud 34.0.6 + PostgreSQL 16, OpenRegister main 8b975bc7, planninq development 9094352): `npx playwright test tests/e2e/week-view.spec.ts` 6 passed, twice. The spec builds its own project per test (admin and a colleague as members, a task of the admin's on Monday, the colleague's on Tuesday, the colleague's without a due date) instead of reading the shared fixture: on the fixture four of six tests skipped, because they counted cards before the board had drawn them and the seed has no task without a due date.
+- [x] 6.3 E2E: a task assigned to the current user carries the current-user mark, a task assigned to another user does not
+- [x] 6.4 E2E: drag a task from Monday to Wednesday, reload, and confirm the task is still on Wednesday
+- [x] 6.5 E2E (in `tests/e2e/week-view.spec.ts`, with the project calendar opened on the day as the day view; passed live, see 6.2): open the day view for Wednesday after the drag and confirm the task is listed there
+- [x] 6.6 E2E: a task without a due date appears in the "Unscheduled" area and not in a day column
 
 ## 7. spec and docs
 
-- [ ] 7.1 Merge the MODIFIED and ADDED requirements from `specs/kanban-board/spec.md` into `openspec/specs/kanban-board.md` at archive time
+- [x] 7.1 Merge the MODIFIED and ADDED requirements from `specs/kanban-board/spec.md` into `openspec/specs/kanban-board.md` at archive time
+  - Synced at archive (5 Dec 2026). The view toggle requirement is renamed to "View Toggle — Kanban, List and Week [MVP]" (RENAMED delta) and keeps the list-view scenarios; `openspec validate add-week-view-to-planning-board --strict` valid.
 - [x] 7.2 Note in `design.md` that a day drag writes `dueDate` and can therefore fire the `taskDueSoon` notification
