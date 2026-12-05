@@ -52,7 +52,7 @@ import { blockedDraftChanged, isTaskBlocked } from '../utils/taskHelpers.js'
  * A reader sees the state and the reason read-only, without a save control.
  * A failed save keeps the stored values and says so.
  *
- * @spec openspec/changes/blocked-task-reason-and-filter/specs/kanban-board/spec.md
+ * @spec openspec/changes/archive/2026-12-05-blocked-task-reason-and-filter/specs/kanban-board/spec.md
  */
 export default {
 	name: 'TaskBlockedSection',
@@ -116,7 +116,7 @@ export default {
 		 *
 		 * @return {Promise<void>}
 		 *
-		 * @spec openspec/changes/blocked-task-reason-and-filter/tasks.md#task-4.2
+		 * @spec openspec/changes/archive/2026-12-05-blocked-task-reason-and-filter/tasks.md#task-4.2
 		 */
 		async save() {
 			this.saving = true

@@ -6,7 +6,7 @@
  * (short reason, long reason, no reason) and `filterTasksByBlocked` (blocked
  * only, unblocked only, and composition with the label filter).
  *
- * @spec openspec/changes/blocked-task-reason-and-filter/specs/kanban-board/spec.md
+ * @spec openspec/changes/archive/2026-12-05-blocked-task-reason-and-filter/specs/kanban-board/spec.md
  */
 import { describe, expect, it } from 'vitest'
 import { filterTasksByLabel } from '../../src/utils/labelHelpers.js'

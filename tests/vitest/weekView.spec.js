@@ -6,7 +6,7 @@
  * SPDX-License-Identifier: EUPL-1.2
  * SPDX-FileCopyrightText: 2026 Conduction B.V. <info@conduction.nl>
  *
- * @spec openspec/changes/add-week-view-to-planning-board/specs/kanban-board/spec.md
+ * @spec openspec/changes/archive/2026-12-05-add-week-view-to-planning-board/specs/kanban-board/spec.md
  */
 import { describe, expect, it } from 'vitest'
 import { PAGE_VIEWS, pageView, pageViewQuery } from '../../src/utils/boardView.js'

@@ -103,7 +103,7 @@ import { dayMoveFor, groupTasksByDay, isAssignedToUser } from '../utils/taskHelp
  * The day grouping itself lives in the pure `groupTasksByDay` helper, so the
  * week arithmetic is unit-tested without mounting this component.
  *
- * @spec openspec/changes/add-week-view-to-planning-board/specs/kanban-board/spec.md
+ * @spec openspec/changes/archive/2026-12-05-add-week-view-to-planning-board/specs/kanban-board/spec.md
  * @spec openspec/specs/kanban-board/spec.md
  */
 export default {
@@ -175,7 +175,7 @@ export default {
 		 *
 		 * @return {string}
 		 *
-		 * @spec openspec/changes/add-week-view-to-planning-board/specs/kanban-board/spec.md
+		 * @spec openspec/changes/archive/2026-12-05-add-week-view-to-planning-board/specs/kanban-board/spec.md
 		 */
 		currentUid() {
 			return getCurrentUser()?.uid || ''
@@ -186,7 +186,7 @@ export default {
 		 *
 		 * @return {Array<{date: string, tasks: Array}>}
 		 *
-		 * @spec openspec/changes/add-week-view-to-planning-board/specs/kanban-board/spec.md
+		 * @spec openspec/changes/archive/2026-12-05-add-week-view-to-planning-board/specs/kanban-board/spec.md
 		 */
 		days() {
 			return groupTasksByDay(this.tasks, this.weekStart).days
@@ -197,7 +197,7 @@ export default {
 		 *
 		 * @return {Array}
 		 *
-		 * @spec openspec/changes/add-week-view-to-planning-board/specs/kanban-board/spec.md
+		 * @spec openspec/changes/archive/2026-12-05-add-week-view-to-planning-board/specs/kanban-board/spec.md
 		 */
 		unscheduled() {
 			return groupTasksByDay(this.tasks, this.weekStart).unscheduled
@@ -213,7 +213,7 @@ export default {
 		 * @param {object} task The task to test.
 		 * @return {boolean}
 		 *
-		 * @spec openspec/changes/add-week-view-to-planning-board/specs/kanban-board/spec.md
+		 * @spec openspec/changes/archive/2026-12-05-add-week-view-to-planning-board/specs/kanban-board/spec.md
 		 */
 		isCurrentUserTask(task) {
 			return isAssignedToUser(task, this.currentUid)
@@ -325,7 +325,7 @@ export default {
 		 * @param {string} date The target day key (YYYY-MM-DD).
 		 * @return {Promise<void>}
 		 *
-		 * @spec openspec/changes/add-week-view-to-planning-board/specs/kanban-board/spec.md
+		 * @spec openspec/changes/archive/2026-12-05-add-week-view-to-planning-board/specs/kanban-board/spec.md
 		 */
 		async onDrop(date) {
 			const task = this.draggingTask

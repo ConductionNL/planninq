@@ -2078,7 +2078,7 @@ export const useProjectsStore = defineStore('projects', {
 		 * @param {{blocked: boolean, reason?: string}} change Whether it is blocked and why.
 		 * @return {Promise<{ok: boolean, task?: object}>} The saved task, or ok false with the task restored.
 		 *
-		 * @spec openspec/changes/blocked-task-reason-and-filter/tasks.md#task-3.1
+		 * @spec openspec/changes/archive/2026-12-05-blocked-task-reason-and-filter/tasks.md#task-3.1
 		 */
 		async setTaskBlocked(task, change) {
 			const patch = blockedStatePatch(change.blocked, change.reason)

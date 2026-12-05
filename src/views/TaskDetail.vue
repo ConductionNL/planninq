@@ -842,7 +842,7 @@ export default {
 		 *
 		 * @return {boolean}
 		 *
-		 * @spec openspec/changes/blocked-task-reason-and-filter/tasks.md#task-4.3
+		 * @spec openspec/changes/archive/2026-12-05-blocked-task-reason-and-filter/tasks.md#task-4.3
 		 */
 		readOnly() {
 			return isReadOnlyFor(this.project, getCurrentUser(), currentGroupIds())
@@ -1328,7 +1328,7 @@ export default {
 		 *
 		 * @param {object} saved The task as the server returned it.
 		 *
-		 * @spec openspec/changes/blocked-task-reason-and-filter/tasks.md#task-4.2
+		 * @spec openspec/changes/archive/2026-12-05-blocked-task-reason-and-filter/tasks.md#task-4.2
 		 */
 		onBlockedSaved(saved) {
 			this.projectsStore.activeTask = { ...this.task, ...saved }

@@ -141,44 +141,78 @@ behavior.
 - THEN each empty column MUST show a CnEmptyState with a "+ Add task" button
 - AND clicking "+ Add task" in a column MUST open the task creation form with that column pre-selected
 
-### Requirement: View Toggle — Kanban and List [MVP]
-The system MUST allow users to switch between kanban (card) view and list (table) view for a project's tasks.
+### Requirement: View Toggle — Kanban, List and Week [MVP]
+
+The system MUST allow users to switch between kanban (card) view, list (table) view and
+week (Monday to Sunday) view for a project's tasks, and MUST persist the selected view
+in the URL so that a reload returns to the same view.
 
 #### Scenario: Switch to list view
-- GIVEN a user is on the kanban board view
-- WHEN the user clicks the list view toggle button
-- THEN the system MUST render tasks as a sortable flat list (title, assignee, due date, status, priority, labels)
-- AND the selected view MUST persist in the URL hash so the page reloads in the same view
 
-#### Scenario: Switch back to kanban view
-- GIVEN a user is in the list view
-- WHEN the user clicks the kanban view toggle button
-- THEN the system MUST render the kanban board with columns and cards
-- AND any active filter MUST remain applied in the new view
+- **Given** a user is on the kanban board view
+- **When** the user clicks the list view toggle button
+- **Then** the system MUST render tasks as a sortable flat list (title, assignee, due date, status, priority, labels)
+- **And** the selected view MUST persist in the URL so the page reloads in the same view
 
 #### Scenario: Update task from list view
-- GIVEN a user is in list view
-- WHEN the user clicks a task row
-- THEN the system MUST navigate to the task detail view (CnDetailPage)
-- AND the browser back button MUST return to list view (not kanban view)
+
+- **Given** a user is in list view
+- **When** the user clicks a task row
+- **Then** the system MUST navigate to the task detail view (CnDetailPage)
+- **And** the browser back button MUST return to list view (not kanban view)
+
+#### Scenario: Switch to week view
+
+- **Given** a user is on the kanban board view of a project
+- **When** the user selects the week view in the view toggle
+- **Then** the board renders seven day columns, Monday through Sunday, in place of the status columns
+- **And** the URL contains the week view mode
+
+#### Scenario: Reload returns to the week view
+
+- **Given** a user is in the week view of a project
+- **When** the user reloads the page
+- **Then** the board renders the week view again, not the kanban view
+
+#### Scenario: Switching views keeps the active filter
+
+- **Given** a user has an assignee filter applied on the kanban board
+- **When** the user switches to the week view
+- **Then** the same filter is still applied to the tasks shown in the week columns
+
+#### Scenario: Switch back to kanban view
+
+- **Given** a user is in the week view
+- **When** the user selects the kanban view in the view toggle
+- **Then** the board renders the status columns and cards as before this change
 
 ### Requirement: Blocked task indicator on cards [V1]
-Task cards on the kanban board MUST show a compact "Blocked" indicator when the task's derived blocked state (per the `task-dependencies` capability: at least one blocker not `done`/`cancelled`) is true. The indicator MUST be visually consistent with the card's other status chips (priority, due-date badge), MUST not require opening the task to be understood, and MUST never prevent dragging the card (soft signal, same philosophy as the WIP limit). Board filters and the list-view toggle MUST render the indicator identically.
+
+Task cards on the kanban board MUST show a compact "Blocked" indicator when the task's `status` is `blocked`, consistent with the card's other status chips, understandable without opening the task, and never preventing a drag. When the task carries a `blockedReason`, the card MUST also show that reason (see "The blocked reason is readable on the task card"). The list view MUST show the same indicator. The dependency-derived blocked state is a separate signal.
 
 #### Scenario: Blocked badge shown on the card
-- GIVEN a task on the board is blocked by an open task
-- WHEN the board renders
-- THEN the task's card MUST show a "Blocked" badge alongside its existing chips
+
+- **Given** a task on the board has `status: "blocked"`
+- **When** the board renders
+- **Then** the task's card MUST show a "Blocked" badge alongside its existing chips
 
 #### Scenario: Badge visible in list view too
-- GIVEN the same blocked task
-- WHEN the user toggles the board to list view
-- THEN the row MUST show the same blocked indication
+
+- **Given** the same blocked task
+- **When** the user toggles the board to list view
+- **Then** the row MUST show the same blocked indication and the same reason
 
 #### Scenario: Dragging a blocked card is not prevented
-- GIVEN a card shows the Blocked badge
-- WHEN the user drags it to another column
-- THEN the drop MUST succeed and the badge MUST remain while blockers stay open
+
+- **Given** a card shows the Blocked badge
+- **When** the user drags it to another column
+- **Then** the drop MUST succeed and the badge MUST remain while the task's status stays `blocked`
+
+#### Scenario: Unblocking removes the badge and the reason
+
+- **Given** a card shows the Blocked badge and the reason "waiting on design"
+- **When** the task's status is changed away from `blocked`
+- **Then** the card MUST show no Blocked badge and no reason line
 
 ### Requirement: Due Date Status Helper [MVP]
 The system MUST provide a `dueDateStatus` helper function that computes the due date urgency of a task.
@@ -250,6 +284,235 @@ The badge MUST use Nextcloud theming CSS variables for colors to ensure consiste
 - GIVEN a task has no `dueDate`
 - WHEN the task card is rendered on the kanban board
 - THEN the card MUST NOT display a due date warning badge
+
+### Requirement: Week view shows one week, Monday to Sunday
+
+The week view SHALL render seven day columns, Monday through Sunday, for the week that
+contains the current date, and SHALL place each task of the project in the column of the
+day it is scheduled for.
+
+#### Scenario: Seven day columns are shown
+
+- **Given** a project with tasks
+- **When** a user opens the week view
+- **Then** the board shows seven columns labelled Monday, Tuesday, Wednesday, Thursday, Friday, Saturday and Sunday
+- **And** all seven columns are visible in one screen without opening a day
+
+#### Scenario: A task appears in the column of its day
+
+- **Given** a task of the project has a due date on Wednesday of the current week
+- **When** a user opens the week view
+- **Then** the task's card is shown in the Wednesday column
+- **And** the card is not shown in any other day column
+
+#### Scenario: A task outside the current week is not shown in a day column
+
+- **Given** a task of the project has a due date in the following week
+- **When** a user opens the week view
+- **Then** the task's card is not shown in any of the seven day columns
+
+#### Scenario: A task without a day is shown as unscheduled
+
+- **Given** a task of the project has no due date
+- **When** a user opens the week view
+- **Then** the task's card is shown in an "Unscheduled" area next to the seven day columns
+- **And** the task is not silently omitted from the week view
+
+#### Scenario: An empty day column is shown as empty
+
+- **Given** no task of the project has a due date on Saturday of the current week
+- **When** a user opens the week view
+- **Then** the Saturday column is rendered with an empty state
+- **And** the other six columns are unaffected
+
+### Requirement: The current user's tasks are highlighted in the week view
+
+The week view SHALL visually mark every task whose `assignedTo` equals the current
+Nextcloud user id, and the mark SHALL be distinguishable without relying on colour alone.
+
+#### Scenario: A task assigned to the current user is marked
+
+- **Given** a task of the project is assigned to the current user and falls on Tuesday of the current week
+- **When** the current user opens the week view
+- **Then** that task's card carries a visible mark identifying it as the current user's task
+
+#### Scenario: A task assigned to someone else is not marked
+
+- **Given** a task of the project is assigned to another user and falls on Tuesday of the current week
+- **When** the current user opens the week view
+- **Then** that task's card does not carry the current-user mark
+
+#### Scenario: An unassigned task is not marked
+
+- **Given** a task of the project has no assignee
+- **When** a user opens the week view
+- **Then** that task's card does not carry the current-user mark
+
+#### Scenario: The mark is not colour alone
+
+- **Given** a task assigned to the current user is shown in the week view
+- **When** the card is inspected without colour
+- **Then** the current-user mark is still perceivable, for example through a text label or an icon
+
+### Requirement: A task can be dragged from one day to another
+
+The week view SHALL let a user drag a task card from one day column and drop it on
+another day column, and SHALL persist the target day as the task's due date through the
+existing task update path, showing the move immediately and reverting it if the write
+fails.
+
+#### Scenario: Dragging a task to another day moves it
+
+- **Given** a task of the project is shown in the Monday column of the week view
+- **When** a user drags the card and drops it on the Wednesday column
+- **Then** the card is shown in the Wednesday column and no longer in the Monday column
+
+#### Scenario: The new day survives a reload
+
+- **Given** a user has dragged a task from Monday to Wednesday in the week view
+- **When** the user reloads the page
+- **Then** the task is shown in the Wednesday column again
+
+#### Scenario: The day view shows the moved task on its new day
+
+- **Given** a user has dragged a task from Monday to Wednesday in the week view
+- **When** the user opens the day view for Wednesday
+- **Then** the task is listed on Wednesday
+
+#### Scenario: A failed write reverts the card
+
+- **Given** a task is shown in the Monday column of the week view
+- **When** a user drops the card on Wednesday and the task update is rejected
+- **Then** the card returns to the Monday column
+- **And** the user is told that the move did not succeed
+
+#### Scenario: Dropping a task on its own day changes nothing
+
+- **Given** a task is shown in the Monday column of the week view
+- **When** a user drops the card back on the Monday column
+- **Then** the task stays on Monday and no update is sent
+
+#### Scenario: A task without a day can be scheduled by dragging
+
+- **Given** a task of the project is shown in the "Unscheduled" area of the week view
+- **When** a user drags the card and drops it on the Thursday column
+- **Then** the task is shown in the Thursday column
+- **And** the task is no longer shown in the "Unscheduled" area
+
+### Requirement: A blocked task carries a short reason
+
+The system SHALL store an optional free-text reason on a task, readable back through the OpenRegister API as `blockedReason` on the `task` object, and SHALL treat the reason as meaningful only while the task's `status` is `blocked`.
+
+#### Scenario: Reason is stored and read back
+
+- **Given** a task exists on a board
+- **When** a project member sets the task's status to `blocked` and enters the reason "waiting on design"
+- **Then** reading the task through the OpenRegister API returns `status: "blocked"` and `blockedReason: "waiting on design"`
+
+#### Scenario: Reason is optional
+
+- **Given** a task exists on a board
+- **When** a project member sets the task's status to `blocked` and enters no reason
+- **Then** the task is stored with `status: "blocked"` and no `blockedReason` value
+- **And** the board shows the task as blocked without a reason line
+
+#### Scenario: A task that is not blocked has no reason shown
+
+- **Given** a task has `status: "open"` and a leftover `blockedReason` value
+- **When** a project member opens the board
+- **Then** the task's card shows no blocked mark and no reason
+
+### Requirement: The blocked reason is readable on the task card
+
+The board SHALL show the blocked reason on the task's card without the task being opened, and SHALL show the full reason when the card's reason line is truncated.
+
+#### Scenario: Reason is shown on the card
+
+- **Given** a task on the board has `status: "blocked"` and `blockedReason: "waiting on design"`
+- **When** a project member opens the board
+- **Then** the task's card shows a blocked mark and the text "waiting on design"
+- **And** the reason is readable without opening the task
+
+#### Scenario: A long reason is truncated but fully readable
+
+- **Given** a task on the board has a blocked reason longer than the card's reason line
+- **When** a project member opens the board
+- **Then** the card shows a shortened reason line
+- **And** the full reason is available from the card, for example as a tooltip
+
+#### Scenario: A task that is not blocked shows no reason
+
+- **Given** a board holds one blocked task and one task that is not blocked
+- **When** a project member opens the board
+- **Then** only the blocked task's card shows a blocked mark and a reason
+
+### Requirement: The board filters down to blocked tasks
+
+The board SHALL offer a blocked filter that, when selected, shows only tasks whose `status` is `blocked` and hides every other task, and SHALL offer a way to clear it.
+
+#### Scenario: Selecting the blocked filter hides unblocked tasks
+
+- **Given** a board holds one blocked task and one task that is not blocked
+- **When** a project member selects the blocked filter
+- **Then** only the blocked task remains visible on the board
+
+#### Scenario: Clearing the blocked filter restores the board
+
+- **Given** the blocked filter is selected and only the blocked task is visible
+- **When** a project member clears the blocked filter
+- **Then** both tasks are visible again
+
+#### Scenario: The blocked filter composes with the label filter
+
+- **Given** a board holds a blocked task with label "Bug" and a blocked task with label "Feature"
+- **When** a project member selects the blocked filter and the "Bug" label filter
+- **Then** only the blocked task with label "Bug" remains visible
+
+#### Scenario: The blocked filter is available on a board with no labels
+
+- **Given** a board holds a blocked task and the instance has no labels defined
+- **When** a project member opens the board
+- **Then** the blocked filter is offered and selecting it shows the blocked task
+
+#### Scenario: The blocked filter shows an empty board when nothing is blocked
+
+- **Given** no task on the board has `status: "blocked"`
+- **When** a project member selects the blocked filter
+- **Then** the board shows no task cards
+- **And** the board shows an empty state rather than an error
+
+### Requirement: Blocking and unblocking a task is done on the task detail surface
+
+The task detail surface SHALL let a project member set a task's status to `blocked` with a reason and clear the blocked state again, and SHALL persist the change through the shared object store.
+
+#### Scenario: A member blocks a task from the detail surface
+
+- **Given** a project member has a task's detail surface open
+- **When** the member marks the task blocked and enters the reason "waiting on design" and saves
+- **Then** the task is stored with `status: "blocked"` and `blockedReason: "waiting on design"`
+- **And** the board shows the mark and the reason on that task's card after a reload
+
+#### Scenario: A member unblocks a task
+
+- **Given** a task is blocked with the reason "waiting on design"
+- **When** a project member clears the blocked state on the task's detail surface and saves
+- **Then** the task is stored with a status other than `blocked`
+- **And** the board shows no blocked mark and no reason on that task's card
+- **And** the blocked filter no longer includes the task
+
+#### Scenario: A member without write access cannot change the blocked state
+
+- **Given** a project member has read-only access to a task
+- **When** the member opens the task's detail surface
+- **Then** the blocked state and the reason are shown as read-only
+- **And** no save control for the blocked state is offered
+
+#### Scenario: A failed save leaves the stored state unchanged
+
+- **Given** a project member marks a task blocked and saves
+- **When** the write to the object store fails
+- **Then** the task's stored status and reason are unchanged
+- **And** the member is told the change was not saved
 
 ## User Stories
 

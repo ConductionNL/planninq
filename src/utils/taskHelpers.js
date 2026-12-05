@@ -6,7 +6,7 @@
  * Pure helpers for task derived UI state.
  *
  * @spec openspec/changes/task-due-date-warning/specs/tasks/spec.md
- * @spec openspec/changes/blocked-task-reason-and-filter/specs/kanban-board/spec.md
+ * @spec openspec/changes/archive/2026-12-05-blocked-task-reason-and-filter/specs/kanban-board/spec.md
  */
 import { MS_PER_DAY, parseDay } from './timelineHelpers.js'
 import { currentWeekRange } from './timesheetHelpers.js'
@@ -386,7 +386,7 @@ export function groupTasksByStatus(tasks, statuses = BOARD_STATUSES) {
  * @param {Date} weekStart Any date inside the week to render.
  * @return {string[]} Seven YYYY-MM-DD keys, Monday first.
  *
- * @spec openspec/changes/add-week-view-to-planning-board/specs/kanban-board/spec.md
+ * @spec openspec/changes/archive/2026-12-05-add-week-view-to-planning-board/specs/kanban-board/spec.md
  */
 export function weekDayKeys(weekStart) {
 	const monday = parseDay(currentWeekRange(weekStart).from)
@@ -430,7 +430,7 @@ function dayKeyFromIndex(dayIndex) {
  * @param {Date} weekStart          Any date inside the week to render.
  * @return {{days: Array<{date: string, tasks: Array<object>}>, unscheduled: Array<object>}}
  *
- * @spec openspec/changes/add-week-view-to-planning-board/specs/kanban-board/spec.md
+ * @spec openspec/changes/archive/2026-12-05-add-week-view-to-planning-board/specs/kanban-board/spec.md
  */
 export function groupTasksByDay(tasks = [], weekStart) {
 	const days = weekDayKeys(weekStart).map((date) => ({ date, tasks: [] }))
@@ -461,7 +461,7 @@ export function groupTasksByDay(tasks = [], weekStart) {
  * @param {string} uid The user id.
  * @return {boolean}
  *
- * @spec openspec/changes/add-week-view-to-planning-board/tasks.md#task-4.2
+ * @spec openspec/changes/archive/2026-12-05-add-week-view-to-planning-board/tasks.md#task-4.2
  */
 export function isAssignedToUser(task, uid) {
 	return Boolean(uid) && task?.assignedTo === uid
@@ -476,7 +476,7 @@ export function isAssignedToUser(task, uid) {
  * @param {string} date The target day key (YYYY-MM-DD).
  * @return {{dueDate: string}|null}
  *
- * @spec openspec/changes/add-week-view-to-planning-board/tasks.md#task-5.5
+ * @spec openspec/changes/archive/2026-12-05-add-week-view-to-planning-board/tasks.md#task-5.5
  */
 export function dayMoveFor(task, date) {
 	if (!task || !date || dueDayKey(task) === date) {
@@ -492,7 +492,7 @@ export function dayMoveFor(task, date) {
  * @param {object} task The task.
  * @return {string|null} The day key, or null for an unscheduled task.
  *
- * @spec openspec/changes/add-week-view-to-planning-board/specs/kanban-board/spec.md
+ * @spec openspec/changes/archive/2026-12-05-add-week-view-to-planning-board/specs/kanban-board/spec.md
  */
 export function dueDayKey(task) {
 	const raw = task?.dueDate
@@ -516,7 +516,7 @@ export function dueDayKey(task) {
  * @param {object} task The task to test.
  * @return {boolean} True only when the task's status is exactly `blocked`.
  *
- * @spec openspec/changes/blocked-task-reason-and-filter/specs/kanban-board/spec.md
+ * @spec openspec/changes/archive/2026-12-05-blocked-task-reason-and-filter/specs/kanban-board/spec.md
  */
 export function isTaskBlocked(task) {
 	return task?.status === 'blocked'
@@ -543,7 +543,7 @@ export const BLOCKED_REASON_MAX_LENGTH = 80
  *         `text` is the line to render, `full` the untruncated reason, and
  *         `truncated` says whether the two differ.
  *
- * @spec openspec/changes/blocked-task-reason-and-filter/specs/kanban-board/spec.md
+ * @spec openspec/changes/archive/2026-12-05-blocked-task-reason-and-filter/specs/kanban-board/spec.md
  */
 export function truncateBlockedReason(reason, maxLength = BLOCKED_REASON_MAX_LENGTH) {
 	const full = typeof reason === 'string' ? reason.trim() : ''
@@ -565,7 +565,7 @@ export function truncateBlockedReason(reason, maxLength = BLOCKED_REASON_MAX_LEN
  * @param {object} task The task.
  * @return {null|{text: string, full: string, truncated: boolean}}
  *
- * @spec openspec/changes/blocked-task-reason-and-filter/tasks.md#task-7.1
+ * @spec openspec/changes/archive/2026-12-05-blocked-task-reason-and-filter/tasks.md#task-7.1
  */
 export function blockedMark(task) {
 	return isTaskBlocked(task) ? truncateBlockedReason(task.blockedReason) : null
@@ -583,7 +583,7 @@ export function blockedMark(task) {
  * @param {boolean}       blockedOnly Whether to keep only blocked tasks.
  * @return {Array<object>} The tasks the filter keeps.
  *
- * @spec openspec/changes/blocked-task-reason-and-filter/specs/kanban-board/spec.md
+ * @spec openspec/changes/archive/2026-12-05-blocked-task-reason-and-filter/specs/kanban-board/spec.md
  */
 export function filterTasksByBlocked(tasks, blockedOnly) {
 	const list = Array.isArray(tasks) ? tasks : []
@@ -605,7 +605,7 @@ export function filterTasksByBlocked(tasks, blockedOnly) {
  * @param {string|null|undefined} reason The reason the person entered.
  * @return {{status: string, blockedReason: string|null}}
  *
- * @spec openspec/changes/blocked-task-reason-and-filter/specs/kanban-board/spec.md
+ * @spec openspec/changes/archive/2026-12-05-blocked-task-reason-and-filter/specs/kanban-board/spec.md
  */
 export function blockedStatePatch(blocked, reason) {
 	if (!blocked) {
@@ -624,7 +624,7 @@ export function blockedStatePatch(blocked, reason) {
  * @param {{blocked: boolean, reason: string}} draft The switch and the typed reason.
  * @return {boolean}
  *
- * @spec openspec/changes/blocked-task-reason-and-filter/tasks.md#task-4.1
+ * @spec openspec/changes/archive/2026-12-05-blocked-task-reason-and-filter/tasks.md#task-4.1
  */
 export function blockedDraftChanged(task, draft) {
 	if (!draft.blocked) {

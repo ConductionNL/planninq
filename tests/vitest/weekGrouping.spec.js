@@ -7,7 +7,7 @@
  * without a (parseable) due date in the `unscheduled` bucket rather than
  * silently dropped.
  *
- * @spec openspec/changes/add-week-view-to-planning-board/specs/kanban-board/spec.md
+ * @spec openspec/changes/archive/2026-12-05-add-week-view-to-planning-board/specs/kanban-board/spec.md
  */
 import { describe, expect, it } from 'vitest'
 import { dueDayKey, groupTasksByDay, weekDayKeys } from '../../src/utils/taskHelpers.js'
