@@ -15,14 +15,17 @@
  *   @e2e kanban-board::dragging-a-task-to-another-day-moves-it
  *   @e2e kanban-board::the-new-day-survives-a-reload
  *   @e2e kanban-board::a-task-without-a-day-can-be-scheduled-by-dragging
+ *   @e2e kanban-board::the-day-view-shows-the-moved-task-on-its-new-day
  *
  * The board is the seeded fixture project (tests/e2e/global-setup.ts). Day
  * columns carry their YYYY-MM-DD key as `data-date`, so the test addresses
  * Monday and Wednesday of the current week without depending on the locale.
+ * The day view is the project calendar opened on that day (`?date=`), whose
+ * day cells carry the same `data-date` key.
  */
 
 import { expect, test } from '@playwright/test'
-import { openFixtureProjectBoard } from './nav.ts'
+import { openFixtureProjectBoard, PLANNINQ_ROOT } from './nav.ts'
 
 async function openWeek(page) {
 	await openFixtureProjectBoard(page)
@@ -79,5 +82,25 @@ test.describe('Planning board — week view', () => {
 
 		await page.reload()
 		await expect(page.locator(`[data-date="${wednesdayDate}"] [data-testid="week-task-card"][data-title="${title}"]`)).toHaveCount(1)
+	})
+
+	test('after a drag, the day view of the new day lists the task', async ({ page }) => {
+		const projectId = await openFixtureProjectBoard(page)
+		await page.getByTestId('view-week').click()
+		const week = page.getByTestId('week-board')
+		const columns = week.getByTestId('week-day-column')
+		const wednesday = columns.nth(2)
+		const wednesdayDate = await wednesday.getAttribute('data-date')
+
+		const unscheduled = week.getByTestId('week-unscheduled').getByTestId('week-task-card')
+		const source = await unscheduled.count() > 0 ? unscheduled.first() : columns.nth(0).getByTestId('week-task-card').first()
+		test.skip(await source.count() === 0, 'the seed has no card in the current week or unscheduled')
+		const title = await source.getAttribute('data-title')
+
+		await source.dragTo(wednesday)
+		await expect(page.locator(`[data-date="${wednesdayDate}"] [data-testid="week-task-card"][data-title="${title}"]`)).toHaveCount(1)
+
+		await page.goto(new URL(`projects/${projectId}/calendar?date=${wednesdayDate}`, PLANNINQ_ROOT).toString())
+		await expect(page.getByTestId('calendar-grid').locator(`td[data-date="${wednesdayDate}"]`)).toContainText(title ?? '')
 	})
 })
