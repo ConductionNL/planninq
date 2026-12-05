@@ -1791,7 +1791,9 @@ OC.L10N.register(
         "Photos": "Fotos",
         "Access for the technician": "Accés per al tècnic",
         "Change": "Canvia",
-        "How the technician gets in to the installation, as the client wrote it in the portal.": "Com arriba el tècnic a la instal·lació, tal com ho va escriure el client al portal."
+        "How the technician gets in to the installation, as the client wrote it in the portal.": "Com arriba el tècnic a la instal·lació, tal com ho va escriure el client al portal.",
+        "Mine": "Meves",
+        "The task could not be moved to {day}.": "No s'ha pogut moure la tasca a {day}."
     },
     "nplurals=2; plural=(n != 1);"
 )

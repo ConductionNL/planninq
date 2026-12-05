@@ -1791,7 +1791,9 @@ OC.L10N.register(
         "Photos": "Fotografije",
         "Access for the technician": "Pristup za tehničara",
         "Change": "Promijeni",
-        "How the technician gets in to the installation, as the client wrote it in the portal.": "Kako tehničar dolazi do instalacije, kako je klijent napisao na portalu."
+        "How the technician gets in to the installation, as the client wrote it in the portal.": "Kako tehničar dolazi do instalacije, kako je klijent napisao na portalu.",
+        "Mine": "Moje",
+        "The task could not be moved to {day}.": "Zadatak nije moguće premjestiti na {day}."
     },
     "nplurals=2; plural=(n != 1);"
 )

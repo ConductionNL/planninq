@@ -1791,7 +1791,9 @@ OC.L10N.register(
         "Photos": "Nuotraukos",
         "Access for the technician": "Prieiga technikui",
         "Change": "Keisti",
-        "How the technician gets in to the installation, as the client wrote it in the portal.": "Kaip technikas patenka prie įrenginio, kaip klientas parašė portale."
+        "How the technician gets in to the installation, as the client wrote it in the portal.": "Kaip technikas patenka prie įrenginio, kaip klientas parašė portale.",
+        "Mine": "Mano",
+        "The task could not be moved to {day}.": "Užduoties nepavyko perkelti į {day}."
     },
     "nplurals=2; plural=(n != 1);"
 )

@@ -1791,7 +1791,9 @@ OC.L10N.register(
         "Photos": "Fotografii",
         "Access for the technician": "Acces pentru tehnician",
         "Change": "Modifică",
-        "How the technician gets in to the installation, as the client wrote it in the portal.": "Cum ajunge tehnicianul la instalație, așa cum a scris clientul în portal."
+        "How the technician gets in to the installation, as the client wrote it in the portal.": "Cum ajunge tehnicianul la instalație, așa cum a scris clientul în portal.",
+        "Mine": "Ale mele",
+        "The task could not be moved to {day}.": "Sarcina nu a putut fi mutată pe {day}."
     },
     "nplurals=2; plural=(n != 1);"
 )

@@ -1791,7 +1791,9 @@ OC.L10N.register(
         "Photos": "Fotoattēli",
         "Access for the technician": "Piekļuve tehniķim",
         "Change": "Mainīt",
-        "How the technician gets in to the installation, as the client wrote it in the portal.": "Kā tehniķis nokļūst pie iekārtas, kā klients to rakstīja portālā."
+        "How the technician gets in to the installation, as the client wrote it in the portal.": "Kā tehniķis nokļūst pie iekārtas, kā klients to rakstīja portālā.",
+        "Mine": "Manas",
+        "The task could not be moved to {day}.": "Uzdevumu neizdevās pārvietot uz {day}."
     },
     "nplurals=2; plural=(n != 1);"
 )

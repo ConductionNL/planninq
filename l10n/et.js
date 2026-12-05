@@ -1791,7 +1791,9 @@ OC.L10N.register(
         "Photos": "Fotod",
         "Access for the technician": "Juurdepääs tehnikule",
         "Change": "Muuda",
-        "How the technician gets in to the installation, as the client wrote it in the portal.": "Kuidas tehnik seadmeni pääseb, nagu klient selle portaali kirjutas."
+        "How the technician gets in to the installation, as the client wrote it in the portal.": "Kuidas tehnik seadmeni pääseb, nagu klient selle portaali kirjutas.",
+        "Mine": "Minu",
+        "The task could not be moved to {day}.": "Ülesannet ei õnnestunud teisaldada päevale {day}."
     },
     "nplurals=2; plural=(n != 1);"
 )

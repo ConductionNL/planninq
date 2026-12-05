@@ -1791,7 +1791,9 @@ OC.L10N.register(
         "Photos": "Ritratti",
         "Access for the technician": "Aċċess għat-tekniku",
         "Change": "Ibdel",
-        "How the technician gets in to the installation, as the client wrote it in the portal.": "Kif it-tekniku jasal għall-installazzjoni, kif kitbu l-klijent fil-portal."
+        "How the technician gets in to the installation, as the client wrote it in the portal.": "Kif it-tekniku jasal għall-installazzjoni, kif kitbu l-klijent fil-portal.",
+        "Mine": "Tiegħi",
+        "The task could not be moved to {day}.": "Il-kompitu ma setax jiġi mċaqlaq għal {day}."
     },
     "nplurals=2; plural=(n != 1);"
 )

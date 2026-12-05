@@ -1791,7 +1791,9 @@ OC.L10N.register(
         "Photos": "Myndir",
         "Access for the technician": "Aðgangur fyrir tæknimanninn",
         "Change": "Breyta",
-        "How the technician gets in to the installation, as the client wrote it in the portal.": "Hvernig tæknimaðurinn kemst að búnaðinum, eins og viðskiptavinurinn skrifaði það í gáttinni."
+        "How the technician gets in to the installation, as the client wrote it in the portal.": "Hvernig tæknimaðurinn kemst að búnaðinum, eins og viðskiptavinurinn skrifaði það í gáttinni.",
+        "Mine": "Mín",
+        "The task could not be moved to {day}.": "Ekki tókst að færa verkið á {day}."
     },
     "nplurals=2; plural=(n != 1);"
 )

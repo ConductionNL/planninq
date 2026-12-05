@@ -1791,7 +1791,9 @@ OC.L10N.register(
         "Photos": "Bilder",
         "Access for the technician": "Tilgang for teknikeren",
         "Change": "Endre",
-        "How the technician gets in to the installation, as the client wrote it in the portal.": "Hvordan teknikeren kommer inn til installasjonen, slik kunden skrev det i portalen."
+        "How the technician gets in to the installation, as the client wrote it in the portal.": "Hvordan teknikeren kommer inn til installasjonen, slik kunden skrev det i portalen.",
+        "Mine": "Mine",
+        "The task could not be moved to {day}.": "Oppgaven kunne ikke flyttes til {day}."
     },
     "nplurals=2; plural=(n != 1);"
 )
