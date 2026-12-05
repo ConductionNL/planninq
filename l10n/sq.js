@@ -1791,7 +1791,9 @@ OC.L10N.register(
         "Photos": "Fotografi",
         "Access for the technician": "Hyrja për teknikun",
         "Change": "Ndrysho",
-        "How the technician gets in to the installation, as the client wrote it in the portal.": "Si arrin tekniku te instalimi, siç e shkroi klienti në portal."
+        "How the technician gets in to the installation, as the client wrote it in the portal.": "Si arrin tekniku te instalimi, siç e shkroi klienti në portal.",
+        "Mine": "Të miat",
+        "The task could not be moved to {day}.": "Detyra nuk mund të zhvendosej në {day}."
     },
     "nplurals=2; plural=(n != 1);"
 )

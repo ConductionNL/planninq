@@ -1769,7 +1769,9 @@
         "Photos": "Photos",
         "Access for the technician": "Access for the technician",
         "Change": "Change",
-        "How the technician gets in to the installation, as the client wrote it in the portal.": "How the technician gets in to the installation, as the client wrote it in the portal."
+        "How the technician gets in to the installation, as the client wrote it in the portal.": "How the technician gets in to the installation, as the client wrote it in the portal.",
+        "Mine": "Mine",
+        "The task could not be moved to {day}.": "The task could not be moved to {day}."
     },
     "plurals": {},
     "pluralForm": "nplurals=2; plural=(n != 1);"

@@ -1791,7 +1791,9 @@ OC.L10N.register(
         "Photos": "Fényképek",
         "Access for the technician": "Hozzáférés a szerelőnek",
         "Change": "Módosítás",
-        "How the technician gets in to the installation, as the client wrote it in the portal.": "Hogyan jut be a szerelő a berendezéshez, ahogy az ügyfél a portálon leírta."
+        "How the technician gets in to the installation, as the client wrote it in the portal.": "Hogyan jut be a szerelő a berendezéshez, ahogy az ügyfél a portálon leírta.",
+        "Mine": "Saját",
+        "The task could not be moved to {day}.": "A feladatot nem sikerült áthelyezni erre a napra: {day}."
     },
     "nplurals=2; plural=(n != 1);"
 )

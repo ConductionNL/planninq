@@ -1791,7 +1791,9 @@ OC.L10N.register(
         "Photos": "Fotografias",
         "Access for the technician": "Access per il tecnicher",
         "Change": "Midar",
-        "How the technician gets in to the installation, as the client wrote it in the portal.": "Co ch'il tecnicher arriva a l'installaziun, sco che il client ha scrit en il portal."
+        "How the technician gets in to the installation, as the client wrote it in the portal.": "Co ch'il tecnicher arriva a l'installaziun, sco che il client ha scrit en il portal.",
+        "Mine": "Mias",
+        "The task could not be moved to {day}.": "L'incumbensa n'ha betg pudì vegnir spustada sin {day}."
     },
     "nplurals=2; plural=(n != 1);"
 )
