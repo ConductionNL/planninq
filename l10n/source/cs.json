@@ -1792,7 +1792,13 @@
         "Change": "Změnit",
         "How the technician gets in to the installation, as the client wrote it in the portal.": "Jak se technik dostane k zařízení, jak to zákazník napsal na portálu.",
         "Mine": "Moje",
-        "The task could not be moved to {day}.": "Úkol se nepodařilo přesunout na {day}."
+        "The task could not be moved to {day}.": "Úkol se nepodařilo přesunout na {day}.",
+        "This task is blocked": "Tento úkol je blokovaný",
+        "This task is not blocked": "Tento úkol není blokovaný",
+        "Why is it blocked?": "Proč je blokovaný?",
+        "The blocked state could not be saved. Please try again.": "Stav blokování se nepodařilo uložit. Zkuste to znovu.",
+        "Blocked reason": "Důvod blokování",
+        "Why the task is blocked, as the person who marked it wrote it. Only meaningful while the status is blocked; cleared when the task is unblocked.": "Proč je úkol blokovaný, jak to napsal ten, kdo ho zablokoval. Platí jen, dokud je stav blokovaný; vymaže se při odblokování úkolu."
     },
     "plurals": null
 }

@@ -1792,7 +1792,13 @@
         "Change": "Ändern",
         "How the technician gets in to the installation, as the client wrote it in the portal.": "Wie der Techniker zur Anlage gelangt, so wie der Kunde es im Portal geschrieben hat.",
         "Mine": "Meine",
-        "The task could not be moved to {day}.": "Die Aufgabe konnte nicht auf {day} verschoben werden."
+        "The task could not be moved to {day}.": "Die Aufgabe konnte nicht auf {day} verschoben werden.",
+        "This task is blocked": "Diese Aufgabe ist blockiert",
+        "This task is not blocked": "Diese Aufgabe ist nicht blockiert",
+        "Why is it blocked?": "Warum ist sie blockiert?",
+        "The blocked state could not be saved. Please try again.": "Der Blockiert-Status konnte nicht gespeichert werden. Bitte versuchen Sie es erneut.",
+        "Blocked reason": "Grund der Blockierung",
+        "Why the task is blocked, as the person who marked it wrote it. Only meaningful while the status is blocked; cleared when the task is unblocked.": "Warum die Aufgabe blockiert ist, wie es die Person geschrieben hat, die sie blockiert hat. Nur gültig, solange der Status blockiert ist; wird beim Aufheben der Blockierung gelöscht."
     },
     "plurals": null
 }

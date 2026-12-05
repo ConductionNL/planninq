@@ -1804,7 +1804,13 @@
         "Change": "Wijzigen",
         "How the technician gets in to the installation, as the client wrote it in the portal.": "Hoe de monteur bij de installatie binnenkomt, zoals de klant het in het portaal schreef.",
         "Mine": "Van mij",
-        "The task could not be moved to {day}.": "De taak kon niet naar {day} worden verplaatst."
+        "The task could not be moved to {day}.": "De taak kon niet naar {day} worden verplaatst.",
+        "This task is blocked": "Deze taak is geblokkeerd",
+        "This task is not blocked": "Deze taak is niet geblokkeerd",
+        "Why is it blocked?": "Waarom is deze taak geblokkeerd?",
+        "The blocked state could not be saved. Please try again.": "De geblokkeerde status kon niet worden opgeslagen. Probeer het opnieuw.",
+        "Blocked reason": "Reden van blokkade",
+        "Why the task is blocked, as the person who marked it wrote it. Only meaningful while the status is blocked; cleared when the task is unblocked.": "Waarom de taak geblokkeerd is, zoals degene die haar blokkeerde het schreef. Alleen van betekenis zolang de status geblokkeerd is; wordt gewist als de blokkade wordt opgeheven."
     },
     "plurals": {},
     "pluralForm": "nplurals=2; plural=(n != 1);"

@@ -1792,7 +1792,13 @@
         "Change": "Değiştir",
         "How the technician gets in to the installation, as the client wrote it in the portal.": "Teknisyenin tesisata nasıl ulaşacağı, müşterinin portalda yazdığı şekliyle.",
         "Mine": "Benim",
-        "The task could not be moved to {day}.": "Görev {day} gününe taşınamadı."
+        "The task could not be moved to {day}.": "Görev {day} gününe taşınamadı.",
+        "This task is blocked": "Bu görev engellendi",
+        "This task is not blocked": "Bu görev engellenmedi",
+        "Why is it blocked?": "Neden engellendi?",
+        "The blocked state could not be saved. Please try again.": "Engel durumu kaydedilemedi. Lütfen tekrar deneyin.",
+        "Blocked reason": "Engel nedeni",
+        "Why the task is blocked, as the person who marked it wrote it. Only meaningful while the status is blocked; cleared when the task is unblocked.": "Görevin neden engellendiği, onu engelleyen kişinin yazdığı şekliyle. Yalnızca durum engelli olduğu sürece anlamlıdır; engel kaldırıldığında silinir."
     },
     "plurals": {}
 }

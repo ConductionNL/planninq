@@ -32,6 +32,7 @@ import { removeProjectShares } from '../utils/projectShare.js'
 import { responseBody } from '../utils/responseBody.js'
 import { epicPatch } from '../utils/roadmapHelpers.js'
 import { deleteRefusal, withTaskDefaults } from '../utils/taskEditing.js'
+import { blockedStatePatch } from '../utils/taskHelpers.js'
 import { columnCopy, columnTaskPatch, columnTasks, idOf, movePatch, taskCopy } from '../utils/taskMove.js'
 import { useObjectStore } from './objectStore.js'
 
@@ -2065,6 +2066,30 @@ export const useProjectsStore = defineStore('projects', {
 		 */
 		async updateTask(taskId, patch) {
 			return this._patchTask(taskId, { fields: patch, failure: 'task-update-error', label: 'updateTask' })
+		},
+
+		/**
+		 * Block or unblock a task with an optional reason, optimistically: the
+		 * task object shows the new state at once and gets its previous status
+		 * and reason back when the write is refused. Unblocking clears the
+		 * reason in the same PATCH.
+		 *
+		 * @param {object} task The task (mutated in place).
+		 * @param {{blocked: boolean, reason?: string}} change Whether it is blocked and why.
+		 * @return {Promise<{ok: boolean, task?: object}>} The saved task, or ok false with the task restored.
+		 *
+		 * @spec openspec/changes/blocked-task-reason-and-filter/tasks.md#task-3.1
+		 */
+		async setTaskBlocked(task, change) {
+			const patch = blockedStatePatch(change.blocked, change.reason)
+			const previous = { status: task.status, blockedReason: task.blockedReason ?? null }
+			Object.assign(task, patch)
+			const updated = await this._patchTask(idOf(task), { fields: patch, failure: 'task-blocked-error', label: 'setTaskBlocked' })
+			if (!updated) {
+				Object.assign(task, previous)
+				return { ok: false }
+			}
+			return { ok: true, task: updated }
 		},
 
 		// ── 2.16 moveTaskToProject ─────────────────────────────────────────

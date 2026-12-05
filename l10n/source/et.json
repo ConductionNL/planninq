@@ -1792,7 +1792,13 @@
         "Change": "Muuda",
         "How the technician gets in to the installation, as the client wrote it in the portal.": "Kuidas tehnik seadmeni pääseb, nagu klient selle portaali kirjutas.",
         "Mine": "Minu",
-        "The task could not be moved to {day}.": "Ülesannet ei õnnestunud teisaldada päevale {day}."
+        "The task could not be moved to {day}.": "Ülesannet ei õnnestunud teisaldada päevale {day}.",
+        "This task is blocked": "See ülesanne on blokeeritud",
+        "This task is not blocked": "See ülesanne ei ole blokeeritud",
+        "Why is it blocked?": "Miks see on blokeeritud?",
+        "The blocked state could not be saved. Please try again.": "Blokeeringu olekut ei õnnestunud salvestada. Proovige uuesti.",
+        "Blocked reason": "Blokeeringu põhjus",
+        "Why the task is blocked, as the person who marked it wrote it. Only meaningful while the status is blocked; cleared when the task is unblocked.": "Miks ülesanne on blokeeritud, nagu selle blokeerija kirjutas. Kehtib ainult seni, kuni olek on blokeeritud; kustutatakse blokeeringu eemaldamisel."
     },
     "plurals": null
 }

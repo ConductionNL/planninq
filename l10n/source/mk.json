@@ -1792,7 +1792,13 @@
         "Change": "Промени",
         "How the technician gets in to the installation, as the client wrote it in the portal.": "Како техничарот доаѓа до инсталацијата, како што клиентот напишал на порталот.",
         "Mine": "Мои",
-        "The task could not be moved to {day}.": "Задачата не можеше да се премести на {day}."
+        "The task could not be moved to {day}.": "Задачата не можеше да се премести на {day}.",
+        "This task is blocked": "Оваа задача е блокирана",
+        "This task is not blocked": "Оваа задача не е блокирана",
+        "Why is it blocked?": "Зошто е блокирана?",
+        "The blocked state could not be saved. Please try again.": "Состојбата на блокада не можеше да се зачува. Обидете се повторно.",
+        "Blocked reason": "Причина за блокада",
+        "Why the task is blocked, as the person who marked it wrote it. Only meaningful while the status is blocked; cleared when the task is unblocked.": "Зошто задачата е блокирана, како што напишал оној што ја блокирал. Важи само додека статусот е блокиран; се брише кога блокадата ќе се отстрани."
     },
     "plurals": null
 }

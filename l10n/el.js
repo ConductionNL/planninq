@@ -1793,7 +1793,13 @@ OC.L10N.register(
         "Change": "Αλλαγή",
         "How the technician gets in to the installation, as the client wrote it in the portal.": "Πώς φτάνει ο τεχνικός στην εγκατάσταση, όπως το έγραψε ο πελάτης στην πύλη.",
         "Mine": "Δικές μου",
-        "The task could not be moved to {day}.": "Η εργασία δεν ήταν δυνατό να μετακινηθεί στην ημέρα {day}."
+        "The task could not be moved to {day}.": "Η εργασία δεν ήταν δυνατό να μετακινηθεί στην ημέρα {day}.",
+        "This task is blocked": "Αυτή η εργασία είναι μπλοκαρισμένη",
+        "This task is not blocked": "Αυτή η εργασία δεν είναι μπλοκαρισμένη",
+        "Why is it blocked?": "Γιατί είναι μπλοκαρισμένη;",
+        "The blocked state could not be saved. Please try again.": "Δεν ήταν δυνατή η αποθήκευση της κατάστασης μπλοκαρίσματος. Δοκιμάστε ξανά.",
+        "Blocked reason": "Λόγος μπλοκαρίσματος",
+        "Why the task is blocked, as the person who marked it wrote it. Only meaningful while the status is blocked; cleared when the task is unblocked.": "Γιατί η εργασία είναι μπλοκαρισμένη, όπως το έγραψε όποιος την μπλόκαρε. Ισχύει μόνο όσο η κατάσταση είναι μπλοκαρισμένη· διαγράφεται όταν ξεμπλοκαριστεί η εργασία."
     },
     "nplurals=2; plural=(n != 1);"
 )

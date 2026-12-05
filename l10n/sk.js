@@ -1793,7 +1793,13 @@ OC.L10N.register(
         "Change": "Zmeniť",
         "How the technician gets in to the installation, as the client wrote it in the portal.": "Ako sa technik dostane k zariadeniu, ako to zákazník napísal na portáli.",
         "Mine": "Moje",
-        "The task could not be moved to {day}.": "Úlohu sa nepodarilo presunúť na {day}."
+        "The task could not be moved to {day}.": "Úlohu sa nepodarilo presunúť na {day}.",
+        "This task is blocked": "Táto úloha je blokovaná",
+        "This task is not blocked": "Táto úloha nie je blokovaná",
+        "Why is it blocked?": "Prečo je blokovaná?",
+        "The blocked state could not be saved. Please try again.": "Stav blokovania sa nepodarilo uložiť. Skúste to znova.",
+        "Blocked reason": "Dôvod blokovania",
+        "Why the task is blocked, as the person who marked it wrote it. Only meaningful while the status is blocked; cleared when the task is unblocked.": "Prečo je úloha blokovaná, ako to napísal ten, kto ju zablokoval. Platí len, kým je stav blokovaný; vymaže sa pri odblokovaní úlohy."
     },
     "nplurals=2; plural=(n != 1);"
 )

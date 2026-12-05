@@ -1793,7 +1793,13 @@ OC.L10N.register(
         "Change": "Athraigh",
         "How the technician gets in to the installation, as the client wrote it in the portal.": "Conas a shroicheann an teicneoir an tsuiteáil, mar a scríobh an cliant é sa tairseach.",
         "Mine": "Mo chuid",
-        "The task could not be moved to {day}.": "Níorbh fhéidir an tasc a bhogadh go {day}."
+        "The task could not be moved to {day}.": "Níorbh fhéidir an tasc a bhogadh go {day}.",
+        "This task is blocked": "Tá an tasc seo blocáilte",
+        "This task is not blocked": "Níl an tasc seo blocáilte",
+        "Why is it blocked?": "Cén fáth a bhfuil sé blocáilte?",
+        "The blocked state could not be saved. Please try again.": "Níorbh fhéidir an staid blocáilte a shábháil. Bain triail eile as.",
+        "Blocked reason": "Cúis an bhlocáil",
+        "Why the task is blocked, as the person who marked it wrote it. Only meaningful while the status is blocked; cleared when the task is unblocked.": "Cén fáth a bhfuil an tasc blocáilte, mar a scríobh an duine a bhlocáil é. Níl brí leis ach fad is atá an stádas blocáilte; glantar é nuair a dhíbhlocáiltear an tasc."
     },
     "nplurals=2; plural=(n != 1);"
 )

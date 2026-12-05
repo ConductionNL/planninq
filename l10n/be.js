@@ -1793,7 +1793,13 @@ OC.L10N.register(
         "Change": "Змяніць",
         "How the technician gets in to the installation, as the client wrote it in the portal.": "Як майстар трапляе да ўстаноўкі, як кліент напісаў на партале.",
         "Mine": "Мае",
-        "The task could not be moved to {day}.": "Не ўдалося перанесці задачу на {day}."
+        "The task could not be moved to {day}.": "Не ўдалося перанесці задачу на {day}.",
+        "This task is blocked": "Гэтая задача заблакаваная",
+        "This task is not blocked": "Гэтая задача не заблакаваная",
+        "Why is it blocked?": "Чаму яна заблакаваная?",
+        "The blocked state could not be saved. Please try again.": "Не ўдалося захаваць стан блакавання. Паспрабуйце яшчэ раз.",
+        "Blocked reason": "Прычына блакавання",
+        "Why the task is blocked, as the person who marked it wrote it. Only meaningful while the status is blocked; cleared when the task is unblocked.": "Чаму задача заблакаваная, як напісаў той, хто яе заблакаваў. Мае сэнс толькі пакуль статус «заблакаваная»; ачышчаецца пры зняцці блакавання."
     },
     "nplurals=2; plural=(n != 1);"
 )

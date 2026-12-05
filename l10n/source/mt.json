@@ -1792,7 +1792,13 @@
         "Change": "Ibdel",
         "How the technician gets in to the installation, as the client wrote it in the portal.": "Kif it-tekniku jasal għall-installazzjoni, kif kitbu l-klijent fil-portal.",
         "Mine": "Tiegħi",
-        "The task could not be moved to {day}.": "Il-kompitu ma setax jiġi mċaqlaq għal {day}."
+        "The task could not be moved to {day}.": "Il-kompitu ma setax jiġi mċaqlaq għal {day}.",
+        "This task is blocked": "Dan il-kompitu huwa mblukkat",
+        "This task is not blocked": "Dan il-kompitu mhuwiex imblukkat",
+        "Why is it blocked?": "Għaliex huwa mblukkat?",
+        "The blocked state could not be saved. Please try again.": "L-istat ta' mblukkat ma setax jiġi ssejvjat. Erġa' pprova.",
+        "Blocked reason": "Raġuni għall-imblukkar",
+        "Why the task is blocked, as the person who marked it wrote it. Only meaningful while the status is blocked; cleared when the task is unblocked.": "Għaliex il-kompitu huwa mblukkat, kif kitbitha l-persuna li mblukkatu. Għandu sens biss sakemm l-istatus ikun imblukkat; jitħassar meta l-kompitu jiġi żblukkat."
     },
     "plurals": {}
 }

@@ -1792,7 +1792,13 @@
         "Change": "Breyta",
         "How the technician gets in to the installation, as the client wrote it in the portal.": "Hvernig tæknimaðurinn kemst að búnaðinum, eins og viðskiptavinurinn skrifaði það í gáttinni.",
         "Mine": "Mín",
-        "The task could not be moved to {day}.": "Ekki tókst að færa verkið á {day}."
+        "The task could not be moved to {day}.": "Ekki tókst að færa verkið á {day}.",
+        "This task is blocked": "Þetta verk er læst",
+        "This task is not blocked": "Þetta verk er ekki læst",
+        "Why is it blocked?": "Hvers vegna er það læst?",
+        "The blocked state could not be saved. Please try again.": "Ekki tókst að vista læsinguna. Reyndu aftur.",
+        "Blocked reason": "Ástæða læsingar",
+        "Why the task is blocked, as the person who marked it wrote it. Only meaningful while the status is blocked; cleared when the task is unblocked.": "Hvers vegna verkið er læst, eins og sá sem læsti því skrifaði. Gildir aðeins meðan staðan er læst; hreinsast þegar læsingu er aflétt."
     },
     "plurals": {}
 }

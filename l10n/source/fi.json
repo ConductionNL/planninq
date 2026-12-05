@@ -1792,7 +1792,13 @@
         "Change": "Muuta",
         "How the technician gets in to the installation, as the client wrote it in the portal.": "Miten asentaja pääsee laitteistolle, asiakkaan portaaliin kirjoittamana.",
         "Mine": "Omat",
-        "The task could not be moved to {day}.": "Tehtävää ei voitu siirtää päivälle {day}."
+        "The task could not be moved to {day}.": "Tehtävää ei voitu siirtää päivälle {day}.",
+        "This task is blocked": "Tämä tehtävä on estetty",
+        "This task is not blocked": "Tämä tehtävä ei ole estetty",
+        "Why is it blocked?": "Miksi se on estetty?",
+        "The blocked state could not be saved. Please try again.": "Estotilaa ei voitu tallentaa. Yritä uudelleen.",
+        "Blocked reason": "Eston syy",
+        "Why the task is blocked, as the person who marked it wrote it. Only meaningful while the status is blocked; cleared when the task is unblocked.": "Miksi tehtävä on estetty, kuten eston asettaja sen kirjoitti. Merkityksellinen vain, kun tila on estetty; tyhjennetään, kun esto poistetaan."
     },
     "plurals": null
 }

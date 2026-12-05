@@ -3,7 +3,7 @@
   "info": {
     "title": "Planninq Register",
     "description": "Register containing all schemas for the Planninq application.",
-    "version": "0.51.0"
+    "version": "0.52.0"
   },
   "x-openregister": {
     "type": "application",
@@ -57,7 +57,7 @@
       "task": {
         "slug": "task",
         "icon": "CheckboxMarkedCircleOutline",
-        "version": "0.17.0",
+        "version": "0.18.0",
         "title": "Task",
         "description": "A discrete unit of work. Maps to iCalendar VTODO (RFC 5545) and schema:PlanAction.",
         "x-schema-org": "schema:PlanAction",
@@ -599,6 +599,13 @@
                 }
               ]
             }
+          },
+          "blockedReason": {
+            "title": "Blocked reason",
+            "type": "string",
+            "nullable": true,
+            "maxLength": 500,
+            "description": "Why the task is blocked, as the person who marked it wrote it. Only meaningful while the status is blocked; cleared when the task is unblocked."
           },
           "resolution": {
             "title": "Resolution",
@@ -4853,7 +4860,7 @@
           "criteria": {
             "title": "Criteria",
             "type": "object",
-            "description": "The filter: assignee, label, priority and due date, each with is or is not and its values",
+            "description": "The filter: assignee, label, priority, due date and blocked, each with is or is not and its values",
             "visible": false,
             "x-notes": "Shape of src/utils/boardFilter.js normaliseFilter(); unknown values are dropped when applied."
           },
