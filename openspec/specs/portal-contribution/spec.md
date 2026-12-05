@@ -357,3 +357,13 @@ be translated.
   keyed by the NC uid `assignedTo`, not a per-subject OR collection scoped by
   `contractorRef`.
 - Related ADRs: hydra ADR-046 (+ amendment A1–A6), ADR-022, ADR-005.
+
+### Requirement: The client's installations stand on the portal's details page
+
+Planninq MUST contribute a client page `clientAddress` with `detailsSection: true` and `menu: false`: the client's installations (`clientInstallations`) as rows with their status, address, dates and warranty, and a link to "My project" beside the heading, so the portal draws them on the client's details page ("Mijn gegevens") and nowhere in the menu.
+
+#### Scenario: Wilma reads her installations under Mijn gegevens
+- GIVEN Wilma Brands has her heat pump (being installed) and her 2024 solar panels (in use)
+- WHEN she opens Mijn gegevens in Mijn Zuidwaard
+- THEN she reads "Je installaties" with both, each with its line and status, and "Mijn project" beside the heading, as board zuidwaard/PtAccount
+- @e2e exclude pinned by the portal contribution golden; checked live on Nextcloud 34 + PostgreSQL 16 with portaliq's `detailsSection`
