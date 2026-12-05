@@ -57,6 +57,6 @@
 
 ## 10. spec and verification
 
-- [ ] 10.1 Check off the blocked-indicator acceptance criterion in `openspec/specs/kanban-board.md` once the mark, reason and filter are implemented
+- [x] 10.1 Check off the blocked-indicator acceptance criterion in `openspec/specs/kanban-board.md` once the mark, reason and filter are implemented
 - [ ] 10.2 Run `openspec validate blocked-task-reason-and-filter --strict`
 - [ ] 10.3 Run the vitest and playwright suites and confirm the new tests pass

@@ -45,6 +45,14 @@ test.describe('Planning board — week view', () => {
 		await expect(page.locator('[data-cy="kanban-board"]')).toBeVisible()
 	})
 
+	test('a task without a due date is shown under Unscheduled and in no day column', async ({ page }) => {
+		const week = await openWeek(page)
+		const unscheduled = week.getByTestId('week-unscheduled').getByTestId('week-task-card')
+		test.skip(await unscheduled.count() === 0, 'the seed has no task without a due date')
+		const title = await unscheduled.first().getAttribute('data-title')
+		await expect(week.getByTestId('week-day-column').locator(`[data-testid="week-task-card"][data-title="${title}"]`)).toHaveCount(0)
+	})
+
 	test('a task assigned to the current user carries the text mark', async ({ page }) => {
 		const week = await openWeek(page)
 		const marks = week.getByTestId('current-user-mark')
