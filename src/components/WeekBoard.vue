@@ -26,23 +26,14 @@
 				</header>
 
 				<div class="week-board__day-body">
-					<div
+					<WeekBoardCard
 						v-for="task in day.tasks"
 						:key="task.id"
-						class="week-board__card"
-						:class="{ 'week-board__card--mine': isCurrentUserTask(task) }"
-						data-testid="week-task-card"
-						draggable="true"
-						@dragstart="onDragStart(task)"
-						@dragend="onDragEnd">
-						<span
-							v-if="isCurrentUserTask(task)"
-							class="week-board__mine-mark"
-							data-testid="current-user-mark">
-							{{ t('planninq', 'Mine') }}
-						</span>
-						<TaskCard :task="task" :labels="labelsForTask(task)" />
-					</div>
+						:task="task"
+						:labels="labelsForTask(task)"
+						:mine="isCurrentUserTask(task)"
+						@dragStart="onDragStart"
+						@dragEnd="onDragEnd" />
 
 					<p v-if="day.tasks.length === 0" class="week-board__empty">
 						{{ t('planninq', 'No tasks') }}
@@ -67,23 +58,14 @@
 			</header>
 
 			<div class="week-board__day-body">
-				<div
+				<WeekBoardCard
 					v-for="task in unscheduled"
 					:key="task.id"
-					class="week-board__card"
-					:class="{ 'week-board__card--mine': isCurrentUserTask(task) }"
-					data-testid="week-task-card"
-					draggable="true"
-					@dragstart="onDragStart(task)"
-					@dragend="onDragEnd">
-					<span
-						v-if="isCurrentUserTask(task)"
-						class="week-board__mine-mark"
-						data-testid="current-user-mark">
-						{{ t('planninq', 'Mine') }}
-					</span>
-					<TaskCard :task="task" :labels="labelsForTask(task)" />
-				</div>
+					:task="task"
+					:labels="labelsForTask(task)"
+					:mine="isCurrentUserTask(task)"
+					@dragStart="onDragStart"
+					@dragEnd="onDragEnd" />
 
 				<p v-if="unscheduled.length === 0" class="week-board__empty">
 					{{ t('planninq', 'No tasks') }}
@@ -96,8 +78,7 @@
 <script>
 import { getCurrentUser } from '@nextcloud/auth'
 import { showError } from '@nextcloud/dialogs'
-import { NcLoadingIcon } from '@nextcloud/vue'
-import TaskCard from './TaskCard.vue'
+import WeekBoardCard from './WeekBoardCard.vue'
 import { useProjectsStore } from '../store/projects.js'
 import { resolveTaskLabels } from '../utils/labelHelpers.js'
 import { groupTasksByDay } from '../utils/taskHelpers.js'
@@ -128,8 +109,7 @@ export default {
 	name: 'WeekBoard',
 
 	components: {
-		NcLoadingIcon,
-		TaskCard,
+		WeekBoardCard,
 	},
 
 	props: {
@@ -427,29 +407,6 @@ export default {
 	flex-direction: column;
 	gap: 8px;
 	min-height: 48px;
-}
-
-.week-board__card {
-	position: relative;
-	cursor: grab;
-}
-
-/* The current user's own tasks. The border is the colour cue; the "Mine"
-   text mark inside the card is the non-colour cue (WCAG 1.4.1). */
-.week-board__card--mine {
-	border-inline-start: 3px solid var(--color-primary-element);
-	border-radius: 8px;
-}
-
-.week-board__mine-mark {
-	display: inline-block;
-	margin: 4px 0 0 4px;
-	padding: 0 6px;
-	font-size: 11px;
-	font-weight: 600;
-	color: var(--color-primary-element-text, var(--color-main-text));
-	background: var(--color-primary-element-light);
-	border-radius: 4px;
 }
 
 .week-board__empty {

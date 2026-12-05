@@ -10,7 +10,7 @@
  * @spec openspec/changes/add-week-view-to-planning-board/specs/kanban-board/spec.md
  */
 import { describe, expect, it } from 'vitest'
-import { groupTasksByDay, weekDayKeys } from '../../src/utils/taskHelpers.js'
+import { dueDayKey, groupTasksByDay, weekDayKeys } from '../../src/utils/taskHelpers.js'
 
 // Wednesday 2026-06-17 — its Monday-to-Sunday week is 2026-06-15 … 2026-06-21.
 const WEEK_START = new Date(2026, 5, 17)
@@ -134,5 +134,19 @@ describe('groupTasksByDay', () => {
 			WEEK_START,
 		)
 		expect(grouped.days[2].tasks.map((t) => t.id)).toEqual(['1', '2', '3'])
+	})
+})
+
+describe('dueDayKey', () => {
+	it('returns the day key of a parseable due date', () => {
+		expect(dueDayKey({ dueDate: '2026-06-17' })).toBe('2026-06-17')
+	})
+
+	it('returns null for a missing, empty or unparseable due date', () => {
+		expect(dueDayKey({})).toBeNull()
+		expect(dueDayKey({ dueDate: '' })).toBeNull()
+		expect(dueDayKey({ dueDate: null })).toBeNull()
+		expect(dueDayKey({ dueDate: 'not a date' })).toBeNull()
+		expect(dueDayKey(null)).toBeNull()
 	})
 })

@@ -7,8 +7,8 @@
  *
  * @spec openspec/changes/task-due-date-warning/specs/tasks/spec.md
  */
-import { currentWeekRange } from './timesheetHelpers.js'
 import { MS_PER_DAY, parseDay } from './timelineHelpers.js'
+import { currentWeekRange } from './timesheetHelpers.js'
 
 /**
  * Task statuses that count as "resolved" — a blocker in one of these states
@@ -439,28 +439,35 @@ export function groupTasksByDay(tasks = [], weekStart) {
 	}
 
 	const unscheduled = []
-	for (const task of tasks || []) {
-		if (!task) {
-			continue
-		}
-		const raw = task.dueDate
-		if (raw === null || raw === undefined || raw === '') {
+	for (const task of (tasks || []).filter(Boolean)) {
+		const key = dueDayKey(task)
+		if (key === null) {
 			unscheduled.push(task)
-			continue
-		}
-		const dayIndex = parseDay(raw)
-		if (dayIndex === null) {
-			unscheduled.push(task)
-			continue
-		}
-		const key = dayKeyFromIndex(dayIndex)
-		if (Object.hasOwn(byDate, key)) {
+		} else if (Object.hasOwn(byDate, key)) {
 			byDate[key].tasks.push(task)
 		}
 		// Outside the rendered week: shown in no day column.
 	}
 
 	return { days, unscheduled }
+}
+
+/**
+ * The YYYY-MM-DD day key of a task's due date, or null when the task has no
+ * due date or one that does not parse.
+ *
+ * @param {object} task The task.
+ * @return {string|null} The day key, or null for an unscheduled task.
+ *
+ * @spec openspec/changes/add-week-view-to-planning-board/specs/kanban-board/spec.md
+ */
+export function dueDayKey(task) {
+	const raw = task?.dueDate
+	if (raw === null || raw === undefined || raw === '') {
+		return null
+	}
+	const dayIndex = parseDay(raw)
+	return dayIndex === null ? null : dayKeyFromIndex(dayIndex)
 }
 
 /**
