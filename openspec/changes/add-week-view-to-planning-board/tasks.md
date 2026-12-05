@@ -42,7 +42,7 @@
 - [ ] 6.2 E2E (written as `tests/e2e/week-view.spec.ts`, which also covers 6.3, 6.4 and 6.6; not yet run against a live instance) in `tests/e2e/kanban-board.spec.ts` using `openFixtureProjectBoard` from `tests/e2e/nav.ts`: switching to the week view shows seven columns, Monday to Sunday
 - [ ] 6.3 E2E: a task assigned to the current user carries the current-user mark, a task assigned to another user does not
 - [ ] 6.4 E2E: drag a task from Monday to Wednesday, reload, and confirm the task is still on Wednesday
-- [ ] 6.5 E2E: open the day view for Wednesday after the drag and confirm the task is listed there
+- [ ] 6.5 E2E (written in `tests/e2e/week-view.spec.ts`, with the project calendar opened on the day as the day view; not yet run against a live instance): open the day view for Wednesday after the drag and confirm the task is listed there
 - [ ] 6.6 E2E: a task without a due date appears in the "Unscheduled" area and not in a day column
 
 ## 7. spec and docs
