@@ -32,6 +32,7 @@
 						:task="task"
 						:labels="labelsForTask(task)"
 						:mine="isCurrentUserTask(task)"
+						:locked="readOnly"
 						@dragStart="onDragStart"
 						@dragEnd="onDragEnd" />
 
@@ -64,6 +65,7 @@
 					:task="task"
 					:labels="labelsForTask(task)"
 					:mine="isCurrentUserTask(task)"
+					:locked="readOnly"
 					@dragStart="onDragStart"
 					@dragEnd="onDragEnd" />
 
@@ -81,8 +83,7 @@ import { showError } from '@nextcloud/dialogs'
 import WeekBoardCard from './WeekBoardCard.vue'
 import { useProjectsStore } from '../store/projects.js'
 import { resolveTaskLabels } from '../utils/labelHelpers.js'
-import { groupTasksByDay } from '../utils/taskHelpers.js'
-import { parseDay } from '../utils/timelineHelpers.js'
+import { dayMoveFor, groupTasksByDay, isAssignedToUser } from '../utils/taskHelpers.js'
 
 /**
  * Week view of a project's planning board.
@@ -103,7 +104,7 @@ import { parseDay } from '../utils/timelineHelpers.js'
  * week arithmetic is unit-tested without mounting this component.
  *
  * @spec openspec/changes/add-week-view-to-planning-board/specs/kanban-board/spec.md
- * @spec openspec/specs/kanban-board.md
+ * @spec openspec/specs/kanban-board/spec.md
  */
 export default {
 	name: 'WeekBoard',
@@ -138,6 +139,15 @@ export default {
 		weekStart: {
 			type: Date,
 			default: () => new Date(),
+		},
+
+		/**
+		 * Whether the person only reads the board: cards cannot be dragged
+		 * and a drop writes nothing.
+		 */
+		readOnly: {
+			type: Boolean,
+			default: false,
 		},
 	},
 
@@ -206,7 +216,7 @@ export default {
 		 * @spec openspec/changes/add-week-view-to-planning-board/specs/kanban-board/spec.md
 		 */
 		isCurrentUserTask(task) {
-			return !!this.currentUid && task?.assignedTo === this.currentUid
+			return isAssignedToUser(task, this.currentUid)
 		},
 
 		/**
@@ -215,7 +225,7 @@ export default {
 		 * @param {object} task The task whose labels are resolved.
 		 * @return {Array} The label objects, in title order.
 		 *
-		 * @spec openspec/specs/kanban-board.md
+		 * @spec openspec/specs/kanban-board/spec.md
 		 */
 		labelsForTask(task) {
 			return resolveTaskLabels(task, this.labels)
@@ -322,28 +332,23 @@ export default {
 			this.draggingTask = null
 			this.dropTargetDate = null
 
-			if (!task || this.saving) {
-				return
-			}
-
-			// Dropped on the day it already has: nothing to write.
-			if (parseDay(task.dueDate) === parseDay(date)) {
+			// No task, a read-only board, or the day it already has: nothing to write.
+			const patch = this.readOnly ? null : dayMoveFor(task, date)
+			if (!patch || this.saving) {
 				return
 			}
 
 			const previousDueDate = task.dueDate
 			// Optimistic: the card moves to the target column immediately.
-			task.dueDate = date
+			task.dueDate = patch.dueDate
 			this.saving = true
-			try {
-				await this.projectsStore.updateTask(task.id, { dueDate: date })
-			} catch (err) {
+			// updateTask answers null on a refused write rather than throwing.
+			const updated = await this.projectsStore.updateTask(task.id, patch)
+			this.saving = false
+			if (!updated) {
 				// Revert the card to the day it came from.
 				task.dueDate = previousDueDate
 				showError(this.t('planninq', 'The task could not be moved to {day}.', { day: this.dayLabel(date) }))
-				console.error('week view day move failed:', err)
-			} finally {
-				this.saving = false
 			}
 		},
 	},

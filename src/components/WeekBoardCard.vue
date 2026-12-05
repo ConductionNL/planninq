@@ -4,7 +4,8 @@
 		class="week-board__card"
 		:class="{ 'week-board__card--mine': mine }"
 		data-testid="week-task-card"
-		draggable="true"
+		:data-title="task.title"
+		:draggable="locked ? 'false' : 'true'"
 		@dragstart="$emit('dragStart', task)"
 		@dragend="$emit('dragEnd')">
 		<span
@@ -48,6 +49,12 @@ export default {
 
 		/** Whether the task is assigned to the current user. */
 		mine: {
+			type: Boolean,
+			default: false,
+		},
+
+		/** Whether the card is held in place (a read-only board). */
+		locked: {
 			type: Boolean,
 			default: false,
 		},

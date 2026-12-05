@@ -454,6 +454,38 @@ export function groupTasksByDay(tasks = [], weekStart) {
 }
 
 /**
+ * Whether a task's responsible person is the given user. An unassigned task,
+ * or no known user, is never "mine".
+ *
+ * @param {object|null} task The task.
+ * @param {string} uid The user id.
+ * @return {boolean}
+ *
+ * @spec openspec/changes/add-week-view-to-planning-board/tasks.md#task-4.2
+ */
+export function isAssignedToUser(task, uid) {
+	return Boolean(uid) && task?.assignedTo === uid
+}
+
+/**
+ * The PATCH a drop of a card on a week-view day column writes, or null when
+ * nothing is to be written: the card was dropped on the day it already has,
+ * or there is no task or day.
+ *
+ * @param {object|null} task The dragged task.
+ * @param {string} date The target day key (YYYY-MM-DD).
+ * @return {{dueDate: string}|null}
+ *
+ * @spec openspec/changes/add-week-view-to-planning-board/tasks.md#task-5.5
+ */
+export function dayMoveFor(task, date) {
+	if (!task || !date || dueDayKey(task) === date) {
+		return null
+	}
+	return { dueDate: date }
+}
+
+/**
  * The YYYY-MM-DD day key of a task's due date, or null when the task has no
  * due date or one that does not parse.
  *

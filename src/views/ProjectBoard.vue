@@ -62,7 +62,7 @@
 					<div
 						class="project-board__view-switch"
 						role="group"
-						:aria-label="t('planninq', 'Board or list')">
+						:aria-label="t('planninq', 'View')">
 						<NcButton
 							:variant="view === 'board' ? 'primary' : 'tertiary'"
 							:aria-pressed="view === 'board'"
@@ -76,6 +76,13 @@
 							data-testid="view-list"
 							@click="setView('list')">
 							{{ t('planninq', 'List') }}
+						</NcButton>
+						<NcButton
+							:variant="view === 'week' ? 'primary' : 'tertiary'"
+							:aria-pressed="view === 'week'"
+							data-testid="view-week"
+							@click="setView('week')">
+							{{ t('planninq', 'Week') }}
 						</NcButton>
 					</div>
 					<NcButton
@@ -174,6 +181,15 @@
 						</tr>
 					</tbody>
 				</table>
+
+				<!-- Week view: the same filtered cards as seven day columns and an
+			     Unscheduled area; a drop on a day writes the due date
+			     (add-week-view-to-planning-board). -->
+				<WeekBoard
+					v-else-if="view === 'week'"
+					:tasks="visibleTasks"
+					:labels="labels"
+					:readOnly="readOnly" />
 
 				<!-- Kanban columns: one lane per column object of the project,
 			     in `order`. A task sits in the lane its `column` references;
@@ -537,6 +553,7 @@ import ProjectRequestBanner from '../components/ProjectRequestBanner.vue'
 import ProjectSettingsSidebar from '../components/ProjectSettingsSidebar.vue'
 import ProjectTabs from '../components/ProjectTabs.vue'
 import TaskCard from '../components/TaskCard.vue'
+import WeekBoard from '../components/WeekBoard.vue'
 import BoardFilterSaveDialog from '../dialogs/BoardFilterSaveDialog.vue'
 import ColumnEditDialog from '../dialogs/ColumnEditDialog.vue'
 import ColumnMoveDialog from '../dialogs/ColumnMoveDialog.vue'
@@ -551,7 +568,7 @@ import { useSettingsStore } from '../store/modules/settings.js'
 import { useProjectsStore } from '../store/projects.js'
 import { backlogTasks, moveToBacklogPatch } from '../utils/backlogHelpers.js'
 import { applySavedFilter, canManageSavedFilter, decodeFilter, matchesFilter, withFilterQuery } from '../utils/boardFilter.js'
-import { cardEdge, epicTitles, groupTasksBySwimlane, newCardFields, normaliseView, swimlanePatch } from '../utils/boardView.js'
+import { cardEdge, epicTitles, groupTasksBySwimlane, newCardFields, normaliseView, pageView, pageViewQuery, swimlanePatch } from '../utils/boardView.js'
 import { columnRules, hasRuleEffects, ruleEffects } from '../utils/columnAutomation.js'
 import {
 	boardListRows,
@@ -626,6 +643,7 @@ export default {
 		TaskCard,
 		TaskFormDialog,
 		TaskMoveDialog,
+		WeekBoard,
 	},
 
 	mixins: [projectWorkflow, boardLiveUpdates],
@@ -864,14 +882,15 @@ export default {
 		},
 
 		/**
-		 * The page's view from the query string: `list`, or the board.
+		 * The page's view from the query string: `list`, `week`, or the board.
 		 *
 		 * @return {string}
 		 *
 		 * @spec openspec/changes/boards-list-toggle/tasks.md#task-1.2
+		 * @spec openspec/changes/add-week-view-to-planning-board/tasks.md#task-2.1
 		 */
 		view() {
-			return this.$route.query.view === 'list' ? 'list' : 'board'
+			return pageView(this.$route.query)
 		},
 
 		/**
@@ -1529,20 +1548,16 @@ export default {
 		},
 
 		/**
-		 * Switch between the board and the list, keeping the rest of the query.
+		 * Switch between the board, the list and the week, keeping the rest of
+		 * the query (the filters among it).
 		 *
-		 * @param {string} view `board` or `list`.
+		 * @param {string} view `board`, `list` or `week`.
 		 *
 		 * @spec openspec/changes/boards-list-toggle/tasks.md#task-1.2
+		 * @spec openspec/changes/add-week-view-to-planning-board/tasks.md#task-2.3
 		 */
 		setView(view) {
-			const query = { ...this.$route.query }
-			if (view === 'list') {
-				query.view = 'list'
-			} else {
-				delete query.view
-			}
-			this.$router.replace({ query })
+			this.$router.replace({ query: pageViewQuery(this.$route.query, view) })
 		},
 
 		/**
