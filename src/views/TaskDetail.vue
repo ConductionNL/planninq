@@ -481,6 +481,7 @@ import { EPIC_TYPE, epicChoices, isEpic, refId, releaseChoices } from '../utils/
 import { addChecklistItem, checklistCount, moveChecklistItem, newSubtask, removeChecklistItem, subtaskProgress, subtaskRollup, toggleChecklistItem } from '../utils/taskBreakdown.js'
 import { canDeleteTask, datesPatch, draftDates, pickerDate, storedDate } from '../utils/taskEditing.js'
 import { taskCollaborationSidebarConfig, validateTaskDates } from '../utils/taskHelpers.js'
+import { installationFields, installationIdOf } from '../utils/taskInstallation.js'
 import { linkedFileRefs, linkedFilesPatch } from '../utils/taskLinkedFiles.js'
 import { idOf, timeLoggedElsewhere } from '../utils/taskMove.js'
 import { labelsPatch, memberOptions, PRIORITIES, priorityPatch, responsiblePatch, sharedWithPatch } from '../utils/taskPeople.js'
@@ -574,6 +575,8 @@ export default {
 			dateError: '',
 			savingEstimate: false,
 			projectTasks: [],
+			// The installation the task is done at, with the client's access note.
+			installation: null,
 			dialogOpen: false,
 			editingEntry: null,
 			startingTimer: false,
@@ -664,6 +667,7 @@ export default {
 			const t = this.task || {}
 			return [
 				{ key: 'status', label: this.t('planninq', 'Status'), value: t.status },
+				...installationFields(this.installation, (text) => this.t('planninq', text)),
 			]
 		},
 
@@ -1005,6 +1009,8 @@ export default {
 			])
 			this.projectTasks = Array.isArray(tasks) ? tasks : []
 			this.project = project || null
+			const installationId = installationIdOf(this.task)
+			this.installation = installationId ? await this.projectsStore.fetchInstallation(installationId) : null
 			this.projectEntries = projectId ? await this.projectsStore.fetchProjectTimeEntries(String(projectId)) : []
 			this.releases = projectId ? await this.projectsStore.fetchReleases(String(projectId)) : []
 			const [names, labels] = await Promise.all([
@@ -1682,6 +1688,11 @@ export default {
 }
 
 .task-detail__fields dt {
+	/* Nextcloud's server.css gives every dt 130px, nowrap and end-aligned,
+	   which runs a longer label into its value. */
+	width: auto;
+	white-space: normal;
+	text-align: start;
 	font-weight: 600;
 	color: var(--color-text-maxcontrast);
 }
