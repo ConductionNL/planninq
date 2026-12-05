@@ -71,7 +71,7 @@ class ZuidwaardFieldWorkTest extends TestCase {
 		$enum     = $register['components']['schemas']['installation']['properties']['status']['enum'];
 
 		$installations = array_filter($objects, static fn (array $object): bool => $object['schema'] === 'installation');
-		$this->assertCount(3, $installations);
+		$this->assertCount(expectedCount: 4, haystack: $installations);
 		foreach ($installations as $key => $installation) {
 			$this->assertSame(expected: '{{lookup:client}}', actual: $installation['data']['client'], message: $key);
 			$this->assertSame(expected: 'pipelinq', actual: $installation['lookups']['client']['register'], message: $key);
@@ -89,6 +89,37 @@ class ZuidwaardFieldWorkTest extends TestCase {
 			message: 'the heat pump is Wilma\'s, found the way her project is'
 		);
 	}//end testInstallationsBelongToTheirClients()
+
+	/**
+	 * Board zuidwaard/PnJob: fault SRV-7 at Schoolstraat 9 is Hennie van Laar's heat pump showing E14,
+	 * no hot water, an hour planned, with the six finishing steps of which the first two are done.
+	 *
+	 * @return void
+	 */
+	public function testTheFaultAtSchoolstraatMatchesTheJobSheet(): void {
+		$objects = $this->objects();
+		$task    = $objects['zw-task-service-vanlaar-storing']['data'];
+
+		$this->assertSame(expected: 'Schoolstraat 9: geen warm water, foutcode E14', actual: $task['title']);
+		$this->assertStringContainsString(needle: 'E14', haystack: $task['description']);
+		$this->assertSame(expected: 60, actual: $task['estimatedDuration']);
+		$this->assertSame(expected: '{{object:zw-installation-vanlaar-warmtepomp.id}}', actual: $task['installation']);
+		$this->assertSame(
+			expected: [true, true, false, false, false, false],
+			actual: array_column(array: $task['checklist'], column_key: 'done')
+		);
+
+		$keys = array_keys($objects);
+		$this->assertLessThan(
+			expected: array_search(needle: 'zw-task-service-vanlaar-storing', haystack: $keys, strict: true),
+			actual: array_search(needle: 'zw-installation-vanlaar-warmtepomp', haystack: $keys, strict: true),
+			message: 'the installation is written before the task that names it'
+		);
+		$this->assertSame(
+			expected: ['email' => '{{cast:hennie.email}}'],
+			actual: $objects['zw-installation-vanlaar-warmtepomp']['lookups']['client']['where']
+		);
+	}//end testTheFaultAtSchoolstraatMatchesTheJobSheet()
 
 	/**
 	 * Wilma's project page lists the money as board zuidwaard/PtProject draws it: the quote,
