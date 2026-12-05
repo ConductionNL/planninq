@@ -367,3 +367,13 @@ Planninq MUST contribute a client page `clientAddress` with `detailsSection: tru
 - WHEN she opens Mijn gegevens in Mijn Zuidwaard
 - THEN she reads "Je installaties" with both, each with its line and status, and "Mijn project" beside the heading, as board zuidwaard/PtAccount
 - @e2e exclude pinned by the portal contribution golden; checked live on Nextcloud 34 + PostgreSQL 16 with portaliq's `detailsSection`
+
+### Requirement: The client tells the technician how to get in
+
+Planninq MUST declare `installation.accessNote`, a text the client writes, and contribute on `clientAddress` a block "Access for the technician" over `clientAccess`: the client's own installations (scoped by `client`) with only their name and access note, an intro, and the row action `changeAccessNote`, a `type: update` action whose only field is `accessNote`. Portaliq re-proves the client owns the installation and re-stamps the scope field, so a client can change no other field and no other client's installation.
+
+#### Scenario: Wilma changes how the technician gets in
+- GIVEN Wilma Brands' heat pump carries "Bel aan bij de voordeur. De binnenunit staat op zolder, …"
+- WHEN she opens Mijn gegevens in Mijn Zuidwaard, presses "Wijzigen" on the heat pump and saves a new text
+- THEN the block "Toegang voor de monteur" shows the new text, and the installation's other fields are unchanged, as board zuidwaard/PtAccount
+- @e2e exclude pinned by PortalContributionProviderTest and the portal contribution golden; checked live on Nextcloud 34 + PostgreSQL 16

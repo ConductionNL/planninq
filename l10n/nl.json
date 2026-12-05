@@ -99,7 +99,10 @@
         "version %s": "versie %s",
         "%s pages": "%s blz.",
         "Money and subsidy": "Geld en subsidie",
-        "Invoices": "Facturen"
+        "Invoices": "Facturen",
+        "Access for the technician": "Toegang voor de monteur",
+        "Change": "Wijzigen",
+        "Tell the technician how to get in, so they do not have to call to find the way.": "Vertel de monteur hoe hij binnenkomt, zodat hij niet hoeft te bellen voor de weg naar binnen."
     },
     "plurals": {},
     "pluralForm": "nplurals=2; plural=(n != 1);"

@@ -85,7 +85,10 @@
         "To read": "Att läsa",
         "%s pages": "%s s.",
         "Money and subsidy": "Pengar och bidrag",
-        "Invoices": "Fakturor"
+        "Invoices": "Fakturor",
+        "Access for the technician": "Tillträde för teknikern",
+        "Change": "Ändra",
+        "Tell the technician how to get in, so they do not have to call to find the way.": "Berätta för teknikern hur hen kommer in, så att hen inte behöver ringa för att hitta vägen."
     },
     "plurals": null
 }

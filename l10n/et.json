@@ -88,7 +88,10 @@
         "version %s": "versioon %s",
         "%s pages": "%s lk",
         "Money and subsidy": "Raha ja toetus",
-        "Invoices": "Arved"
+        "Invoices": "Arved",
+        "Access for the technician": "Juurdepääs tehnikule",
+        "Change": "Muuda",
+        "Tell the technician how to get in, so they do not have to call to find the way.": "Kirjutage tehnikule, kuidas sisse pääseb, et ta ei peaks tee leidmiseks helistama."
     },
     "plurals": null
 }

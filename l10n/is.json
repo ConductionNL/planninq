@@ -90,7 +90,10 @@
         "version %s": "útgáfa %s",
         "%s pages": "%s bls.",
         "Money and subsidy": "Peningar og styrkur",
-        "Invoices": "Reikningar"
+        "Invoices": "Reikningar",
+        "Access for the technician": "Aðgangur fyrir tæknimanninn",
+        "Change": "Breyta",
+        "Tell the technician how to get in, so they do not have to call to find the way.": "Segðu tæknimanninum hvernig hann kemst inn, svo hann þurfi ekki að hringja til að rata."
     },
     "plurals": {}
 }

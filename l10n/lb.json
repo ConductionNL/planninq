@@ -89,7 +89,10 @@
         "version %s": "Versioun %s",
         "%s pages": "%s S.",
         "Money and subsidy": "Suen a Subventioun",
-        "Invoices": "Rechnungen"
+        "Invoices": "Rechnungen",
+        "Access for the technician": "Zougang fir den Techniker",
+        "Change": "Änneren",
+        "Tell the technician how to get in, so they do not have to call to find the way.": "Sot dem Techniker, wéi hien erakënnt, fir datt hien net muss uruffe fir de Wee ze fannen."
     },
     "plurals": null
 }

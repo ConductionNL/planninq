@@ -1788,7 +1788,11 @@ OC.L10N.register(
         "What the client reads": "Ce citește clientul",
         "The amount or the arrangement, written the way the client reads it.": "Suma sau înțelegerea, așa cum o citește clientul.",
         "Note under the money lines": "Notă sub rândurile cu sume",
-        "Photos": "Fotografii"
+        "Photos": "Fotografii",
+        "Access for the technician": "Acces pentru tehnician",
+        "Change": "Modifică",
+        "Tell the technician how to get in, so they do not have to call to find the way.": "Spuneți-i tehnicianului cum intră, ca să nu fie nevoit să sune pentru a găsi drumul.",
+        "How the technician gets in to the installation, as the client wrote it in the portal.": "Cum ajunge tehnicianul la instalație, așa cum a scris clientul în portal."
     },
     "nplurals=2; plural=(n != 1);"
 )

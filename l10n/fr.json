@@ -94,7 +94,10 @@
         "To read": "À lire",
         "%s pages": "%s p.",
         "Money and subsidy": "Argent et subvention",
-        "Invoices": "Factures"
+        "Invoices": "Factures",
+        "Access for the technician": "Accès pour le technicien",
+        "Change": "Modifier",
+        "Tell the technician how to get in, so they do not have to call to find the way.": "Indiquez au technicien comment entrer, pour qu'il n'ait pas à appeler pour trouver le chemin."
     },
     "plurals": null
 }

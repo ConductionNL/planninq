@@ -3,7 +3,7 @@
   "info": {
     "title": "Planninq Register",
     "description": "Register containing all schemas for the Planninq application.",
-    "version": "0.50.0"
+    "version": "0.51.0"
   },
   "x-openregister": {
     "type": "application",
@@ -5534,7 +5534,7 @@
       "installation": {
         "slug": "installation",
         "icon": "Home",
-        "version": "0.1.0",
+        "version": "0.2.0",
         "title": "Installation",
         "description": "Something installed at a client's address that the team looks after, such as a heat pump or solar panels.",
         "x-schema-org": "schema:Product",
@@ -5634,7 +5634,13 @@
             "type": "string",
             "nullable": true,
             "description": "A short line the client reads, such as this year's yield."
-          }
+          },
+           "accessNote": {
+            "title": "Access for the technician",
+            "type": "string",
+            "nullable": true,
+            "description": "How the technician gets in to the installation, as the client wrote it in the portal."
+           }
         }
       },
       "clientMoneyLine": {

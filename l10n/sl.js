@@ -1788,7 +1788,11 @@ OC.L10N.register(
         "What the client reads": "Kaj prebere stranka",
         "The amount or the arrangement, written the way the client reads it.": "Znesek ali dogovor, kot ga prebere stranka.",
         "Note under the money lines": "Opomba pod vrsticami o denarju",
-        "Photos": "Fotografije"
+        "Photos": "Fotografije",
+        "Access for the technician": "Dostop za tehnika",
+        "Change": "Spremeni",
+        "Tell the technician how to get in, so they do not have to call to find the way.": "Povejte tehniku, kako pride noter, da mu ni treba klicati za pot.",
+        "How the technician gets in to the installation, as the client wrote it in the portal.": "Kako tehnik pride do naprave, kot je stranka zapisala na portalu."
     },
     "nplurals=2; plural=(n != 1);"
 )

@@ -1787,7 +1787,11 @@
         "What the client reads": "Ce que lit le client",
         "The amount or the arrangement, written the way the client reads it.": "Le montant ou l'accord, tel que le client le lit.",
         "Note under the money lines": "Note sous les lignes d’argent",
-        "Photos": "Photographies"
+        "Photos": "Photographies",
+        "Access for the technician": "Accès pour le technicien",
+        "Change": "Modifier",
+        "Tell the technician how to get in, so they do not have to call to find the way.": "Indiquez au technicien comment entrer, pour qu'il n'ait pas à appeler pour trouver le chemin.",
+        "How the technician gets in to the installation, as the client wrote it in the portal.": "Comment le technicien accède à l'installation, tel que le client l'a écrit dans le portail."
     },
     "plurals": null
 }

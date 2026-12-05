@@ -89,7 +89,10 @@
         "version %s": "versiunea %s",
         "%s pages": "%s pag.",
         "Money and subsidy": "Bani și subvenție",
-        "Invoices": "Facturi"
+        "Invoices": "Facturi",
+        "Access for the technician": "Acces pentru tehnician",
+        "Change": "Modifică",
+        "Tell the technician how to get in, so they do not have to call to find the way.": "Spuneți-i tehnicianului cum intră, ca să nu fie nevoit să sune pentru a găsi drumul."
     },
     "plurals": {}
 }

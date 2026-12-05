@@ -88,7 +88,10 @@
         "version %s": "versjon %s",
         "%s pages": "%s s.",
         "Money and subsidy": "Penger og tilskudd",
-        "Invoices": "Fakturaer"
+        "Invoices": "Fakturaer",
+        "Access for the technician": "Tilgang for teknikeren",
+        "Change": "Endre",
+        "Tell the technician how to get in, so they do not have to call to find the way.": "Fortell teknikeren hvordan han kommer inn, så han ikke trenger å ringe for å finne veien."
     },
     "plurals": {}
 }

@@ -352,6 +352,18 @@ class PortalContributionProvider {
 						],
 						'hideWhenEmpty' => true,
 					],
+					// How the technician gets in at each installation, which
+					// the client changes here (board zuidwaard/PtAccount
+					// 'Toegang voor de monteur').
+					[
+						'type' => 'collection',
+						'collection' => 'clientAccess',
+						'label' => 'Access for the technician',
+						'display' => 'rows',
+						'titleFields' => ['title'],
+						'subtitleFields' => ['accessNote'],
+						'hideWhenEmpty' => true,
+					],
 				],
 			],
 			[
@@ -639,6 +651,27 @@ class PortalContributionProvider {
 					],
 				],
 			],
+			// The same installations as the way in: only the name and the
+			// access note, which the client may change (changeAccessNote).
+			[
+				'id' => 'clientAccess',
+				'register' => self::REGISTER,
+				'schema' => 'installation',
+				'scopeField' => 'client',
+				'scopeClaim' => self::CLIENT_CLAIM,
+				'label' => 'Access for the technician',
+				'intro' => 'Tell the technician how to get in, so they do not have to call to find the way.',
+				'listable' => false,
+				'fields' => [
+					'title',
+					'accessNote',
+				],
+				'defaultSort' => [
+					'field' => 'installedOn',
+					'direction' => 'desc',
+				],
+				'rowActions' => ['changeAccessNote'],
+			],
 			// The same appointments as the people who come: the technician
 			// and their crew answer with their names, never their account ids
 			// (portaliq's `render: user` columns).
@@ -695,7 +728,24 @@ class PortalContributionProvider {
 				],
 			],
 		],
-		'actions' => [],
+		'actions' => [
+			// The client writes only the access note of their own
+			// installation; the scope field is re-stamped by portaliq.
+			[
+				'id' => 'changeAccessNote',
+				'type' => 'update',
+				'register' => self::REGISTER,
+				'schema' => 'installation',
+				'label' => 'Change',
+				'fields' => ['accessNote'],
+				'fieldConfigs' => [
+					'accessNote' => [
+						'label' => 'Access for the technician',
+						'size' => 'large',
+					],
+				],
+			],
+		],
 		'notifications' => [],
 	];
 

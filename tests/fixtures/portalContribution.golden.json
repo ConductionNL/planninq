@@ -273,6 +273,19 @@
                                 "page": "clientProjects"
                             },
                             "hideWhenEmpty": true
+                        },
+                        {
+                            "type": "collection",
+                            "collection": "clientAccess",
+                            "label": "Toegang voor de monteur",
+                            "display": "rows",
+                            "titleFields": [
+                                "title"
+                            ],
+                            "subtitleFields": [
+                                "accessNote"
+                            ],
+                            "hideWhenEmpty": true
                         }
                     ]
                 },
@@ -582,6 +595,27 @@
                     }
                 },
                 {
+                    "id": "clientAccess",
+                    "register": "planninq",
+                    "schema": "installation",
+                    "scopeField": "client",
+                    "scopeClaim": "clientRef",
+                    "label": "Toegang voor de monteur",
+                    "intro": "Vertel de monteur hoe hij binnenkomt, zodat hij niet hoeft te bellen voor de weg naar binnen.",
+                    "listable": false,
+                    "fields": [
+                        "title",
+                        "accessNote"
+                    ],
+                    "defaultSort": {
+                        "field": "installedOn",
+                        "direction": "desc"
+                    },
+                    "rowActions": [
+                        "changeAccessNote"
+                    ]
+                },
+                {
                     "id": "clientVisits",
                     "register": "planninq",
                     "schema": "task",
@@ -649,7 +683,24 @@
                     }
                 }
             ],
-            "actions": [],
+            "actions": [
+                {
+                    "id": "changeAccessNote",
+                    "type": "update",
+                    "register": "planninq",
+                    "schema": "installation",
+                    "label": "Wijzigen",
+                    "fields": [
+                        "accessNote"
+                    ],
+                    "fieldConfigs": {
+                        "accessNote": {
+                            "label": "Toegang voor de monteur",
+                            "size": "large"
+                        }
+                    }
+                }
+            ],
             "notifications": []
         },
         "customer": {
@@ -773,6 +824,19 @@
                                 "page": "clientProjects"
                             },
                             "hideWhenEmpty": true
+                        },
+                        {
+                            "type": "collection",
+                            "collection": "clientAccess",
+                            "label": "Toegang voor de monteur",
+                            "display": "rows",
+                            "titleFields": [
+                                "title"
+                            ],
+                            "subtitleFields": [
+                                "accessNote"
+                            ],
+                            "hideWhenEmpty": true
                         }
                     ]
                 },
@@ -1082,6 +1146,27 @@
                     }
                 },
                 {
+                    "id": "clientAccess",
+                    "register": "planninq",
+                    "schema": "installation",
+                    "scopeField": "client",
+                    "scopeClaim": "clientRef",
+                    "label": "Toegang voor de monteur",
+                    "intro": "Vertel de monteur hoe hij binnenkomt, zodat hij niet hoeft te bellen voor de weg naar binnen.",
+                    "listable": false,
+                    "fields": [
+                        "title",
+                        "accessNote"
+                    ],
+                    "defaultSort": {
+                        "field": "installedOn",
+                        "direction": "desc"
+                    },
+                    "rowActions": [
+                        "changeAccessNote"
+                    ]
+                },
+                {
                     "id": "clientVisits",
                     "register": "planninq",
                     "schema": "task",
@@ -1149,7 +1234,24 @@
                     }
                 }
             ],
-            "actions": [],
+            "actions": [
+                {
+                    "id": "changeAccessNote",
+                    "type": "update",
+                    "register": "planninq",
+                    "schema": "installation",
+                    "label": "Wijzigen",
+                    "fields": [
+                        "accessNote"
+                    ],
+                    "fieldConfigs": {
+                        "accessNote": {
+                            "label": "Toegang voor de monteur",
+                            "size": "large"
+                        }
+                    }
+                }
+            ],
             "notifications": []
         },
         "citizen": null,

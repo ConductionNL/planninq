@@ -90,7 +90,10 @@
         "version %s": "verze %s",
         "%s pages": "%s s.",
         "Money and subsidy": "Peníze a dotace",
-        "Invoices": "Faktury"
+        "Invoices": "Faktury",
+        "Access for the technician": "Přístup pro technika",
+        "Change": "Změnit",
+        "Tell the technician how to get in, so they do not have to call to find the way.": "Řekněte technikovi, jak se dostane dovnitř, aby nemusel volat kvůli cestě."
     },
     "plurals": null
 }

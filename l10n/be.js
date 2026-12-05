@@ -1788,7 +1788,11 @@ OC.L10N.register(
         "What the client reads": "Што чытае кліент",
         "The amount or the arrangement, written the way the client reads it.": "Сума або дамоўленасць у тым выглядзе, у якім іх чытае кліент.",
         "Note under the money lines": "Заўвага пад радкамі пра грошы",
-        "Photos": "Фотаздымкі"
+        "Photos": "Фотаздымкі",
+        "Access for the technician": "Доступ для майстра",
+        "Change": "Змяніць",
+        "Tell the technician how to get in, so they do not have to call to find the way.": "Раскажыце майстру, як увайсці, каб яму не давялося тэлефанаваць, каб знайсці дарогу.",
+        "How the technician gets in to the installation, as the client wrote it in the portal.": "Як майстар трапляе да ўстаноўкі, як кліент напісаў на партале."
     },
     "nplurals=2; plural=(n != 1);"
 )

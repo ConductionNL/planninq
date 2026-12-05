@@ -87,7 +87,10 @@
         "version %s": "versiun %s",
         "%s pages": "%s p.",
         "Money and subsidy": "Daners e subvenziun",
-        "Invoices": "Quints"
+        "Invoices": "Quints",
+        "Access for the technician": "Access per il tecnicher",
+        "Change": "Midar",
+        "Tell the technician how to get in, so they do not have to call to find the way.": "Di al tecnicher co ch'el vegn en, uschia ch'el na sto betg telefonar per chattar la via."
     },
     "plurals": null
 }

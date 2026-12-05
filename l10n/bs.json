@@ -90,7 +90,10 @@
         "version %s": "verzija %s",
         "%s pages": "%s str.",
         "Money and subsidy": "Novac i subvencija",
-        "Invoices": "Fakture"
+        "Invoices": "Fakture",
+        "Access for the technician": "Pristup za tehničara",
+        "Change": "Promijeni",
+        "Tell the technician how to get in, so they do not have to call to find the way.": "Recite tehničaru kako da uđe, da ne mora zvati kako bi pronašao put."
     },
     "plurals": null
 }

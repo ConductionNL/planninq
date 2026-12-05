@@ -1788,7 +1788,11 @@ OC.L10N.register(
         "What the client reads": "Mida klient loeb",
         "The amount or the arrangement, written the way the client reads it.": "Summa või kokkulepe nii, nagu klient seda loeb.",
         "Note under the money lines": "Märkus raharidade all",
-        "Photos": "Fotod"
+        "Photos": "Fotod",
+        "Access for the technician": "Juurdepääs tehnikule",
+        "Change": "Muuda",
+        "Tell the technician how to get in, so they do not have to call to find the way.": "Kirjutage tehnikule, kuidas sisse pääseb, et ta ei peaks tee leidmiseks helistama.",
+        "How the technician gets in to the installation, as the client wrote it in the portal.": "Kuidas tehnik seadmeni pääseb, nagu klient selle portaali kirjutas."
     },
     "nplurals=2; plural=(n != 1);"
 )

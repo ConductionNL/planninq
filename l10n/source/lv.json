@@ -1787,7 +1787,11 @@
         "What the client reads": "Ko lasa klients",
         "The amount or the arrangement, written the way the client reads it.": "Summa vai vienošanās tā, kā to lasa klients.",
         "Note under the money lines": "Piezīme zem naudas rindām",
-        "Photos": "Fotoattēli"
+        "Photos": "Fotoattēli",
+        "Access for the technician": "Piekļuve tehniķim",
+        "Change": "Mainīt",
+        "Tell the technician how to get in, so they do not have to call to find the way.": "Pastāstiet tehniķim, kā iekļūt iekšā, lai viņam nebūtu jāzvana, lai atrastu ceļu.",
+        "How the technician gets in to the installation, as the client wrote it in the portal.": "Kā tehniķis nokļūst pie iekārtas, kā klients to rakstīja portālā."
     },
     "plurals": null
 }

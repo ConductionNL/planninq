@@ -90,7 +90,10 @@
         "version %s": "versija %s",
         "%s pages": "%s lpp.",
         "Money and subsidy": "Nauda un subsīdija",
-        "Invoices": "Rēķini"
+        "Invoices": "Rēķini",
+        "Access for the technician": "Piekļuve tehniķim",
+        "Change": "Mainīt",
+        "Tell the technician how to get in, so they do not have to call to find the way.": "Pastāstiet tehniķim, kā iekļūt iekšā, lai viņam nebūtu jāzvana, lai atrastu ceļu."
     },
     "plurals": null
 }

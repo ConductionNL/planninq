@@ -90,7 +90,10 @@
         "version %s": "верзија %s",
         "%s pages": "%s стр.",
         "Money and subsidy": "Пари и субвенција",
-        "Invoices": "Фактури"
+        "Invoices": "Фактури",
+        "Access for the technician": "Пристап за техничарот",
+        "Change": "Промени",
+        "Tell the technician how to get in, so they do not have to call to find the way.": "Кажете му на техничарот како да влезе, за да не мора да се јавува за да го најде патот."
     },
     "plurals": null
 }

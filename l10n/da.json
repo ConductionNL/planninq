@@ -84,7 +84,10 @@
         "To read": "Til læsning",
         "%s pages": "%s s.",
         "Money and subsidy": "Penge og tilskud",
-        "Invoices": "Fakturaer"
+        "Invoices": "Fakturaer",
+        "Access for the technician": "Adgang for teknikeren",
+        "Change": "Ændr",
+        "Tell the technician how to get in, so they do not have to call to find the way.": "Fortæl teknikeren, hvordan han kommer ind, så han ikke behøver at ringe for at finde vej."
     },
     "plurals": null
 }

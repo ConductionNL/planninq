@@ -97,7 +97,10 @@
         "version %s": "Version %s",
         "%s pages": "%s S.",
         "Money and subsidy": "Geld und Förderung",
-        "Invoices": "Rechnungen"
+        "Invoices": "Rechnungen",
+        "Access for the technician": "Zugang für den Techniker",
+        "Change": "Ändern",
+        "Tell the technician how to get in, so they do not have to call to find the way.": "Sagen Sie dem Techniker, wie er hineinkommt, damit er nicht anrufen muss, um den Weg zu finden."
     },
     "plurals": null
 }
