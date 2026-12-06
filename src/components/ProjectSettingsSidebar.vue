@@ -1154,9 +1154,9 @@ export default {
 			if (count > 0) {
 				// Show warning — do NOT remove yet.
 				this.pendingRemoveUid = uid
-				this.removalWarning = this.t('planninq', '{name} has {count} assigned tasks in this project', {
+				this.removalWarning = this.t('planninq', '{name} has {tasks} assigned in this project', {
 					name: uid,
-					count,
+					tasks: this.n('planninq', '{count} task', '{count} tasks', count, { count }),
 				})
 			} else {
 				// No assigned tasks — remove immediately.
