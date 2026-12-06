@@ -22,6 +22,7 @@ import {
 	projectPeople,
 	projectProgress,
 } from '../../src/utils/projectOverview.js'
+import { withFileTypes } from './support/orTypes.js'
 
 const project = '11111111-1111-4111-8111-111111111111'
 const register = JSON.parse(readFileSync(new URL('../../lib/Settings/planninq_register.json', import.meta.url), 'utf8'))
@@ -50,7 +51,7 @@ function validatorFor(slug) {
 				rest.enum = [...rest.enum, null]
 			}
 		}
-		properties[name] = rest
+		properties[name] = withFileTypes(rest)
 	}
 	const ajv = new Ajv({ strict: false })
 	addFormats(ajv)

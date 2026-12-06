@@ -24,6 +24,7 @@ import {
 	sortReleases,
 	unfinishedTasks,
 } from '../../src/utils/roadmapHelpers.js'
+import { withFileTypes } from './support/orTypes.js'
 
 const register = JSON.parse(readFileSync(new URL('../../lib/Settings/planninq_register.json', import.meta.url), 'utf8'))
 
@@ -43,7 +44,7 @@ function errors(slug, payload, partial = false) {
 		if (nullable && rest.type) {
 			rest.type = [rest.type, 'null']
 		}
-		properties[name] = rest
+		properties[name] = withFileTypes(rest)
 	}
 	const ajv = new Ajv({ strict: false, allErrors: true })
 	const validate = ajv.compile({ type: 'object', required: partial ? [] : schema.required, properties, additionalProperties: false })
