@@ -43,7 +43,7 @@
 					<span class="project-phases__meta">
 						<span data-testid="phase-status">{{ statusLabel(phase.status) }}</span>
 						<span v-if="phase.startDate || phase.endDate">{{ phase.startDate || '' }} – {{ phase.endDate || '' }}</span>
-						<span v-if="phase.budgetHours">{{ t('planninq', '{hours} hours', { hours: phase.budgetHours }) }}</span>
+						<span v-if="phase.budgetHours">{{ n('planninq', '{hours} hour', '{hours} hours', Number(phase.budgetHours), { hours: phase.budgetHours }) }}</span>
 						<span v-if="documents[phase.id]" data-testid="phase-document">
 							{{ t('planninq', 'Concluding document: {title}', { title: documents[phase.id] }) }}
 						</span>

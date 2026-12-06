@@ -52,7 +52,7 @@
 		<!-- Member count -->
 		<span
 			class="project-list-item__badge"
-			:aria-label="t('planninq', '{count} members', { count: memberCount })">
+			:aria-label="n('planninq', '{count} member', '{count} members', memberCount, { count: memberCount })">
 			{{ memberCount }} {{ t('planninq', 'members') }}
 		</span>
 

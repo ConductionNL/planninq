@@ -65,7 +65,10 @@
         "No projects match your search": "Asnjë projekt nuk përputhet me kërkimin tënd",
         "Try different search terms or clear the filter.": "Provo terma të ndryshëm kërkimi ose pastro filtrin.",
         "Project color: {color}": "Ngjyra e projektit: {color}",
-        "{count} members": "{count} anëtarë",
+        "_{count} member_::_{count} members_": [
+            "{count} anëtar",
+            "{count} anëtarë"
+        ],
         "members": "anëtarë",
         "Project title": "Titulli i projektit",
         "Enter project title…": "Shkruaj titullin e projektit…",
@@ -179,8 +182,14 @@
         "Blocked": "Blocked",
         "Blocked by": "Blocked by",
         "Blocks": "Blocks",
-        "Blocked by {count} open task(s)": "Blocked by {count} open task(s)",
-        "This task is blocked by {count} unfinished task(s).": "This task is blocked by {count} unfinished task(s).",
+        "_Blocked by {count} open task_::_Blocked by {count} open tasks_": [
+            "E bllokuar nga {count} detyrë e hapur",
+            "E bllokuar nga {count} detyra të hapura"
+        ],
+        "_This task is blocked by {count} unfinished task._::_This task is blocked by {count} unfinished tasks._": [
+            "Kjo detyrë është e bllokuar nga {count} detyrë e papërfunduar.",
+            "Kjo detyrë është e bllokuar nga {count} detyra të papërfunduara."
+        ],
         "Remove dependency": "Remove dependency",
         "No blocking tasks.": "No blocking tasks.",
         "This task blocks no other tasks.": "This task blocks no other tasks.",
@@ -204,9 +213,18 @@
         "Failed to save label": "Failed to save label",
         "This cannot be undone.": "This cannot be undone.",
         "Could not delete label": "Could not delete label",
-        "Delete label \"{title}\"? It will be removed from {count} task.": "Delete label \"{title}\"? It will be removed from {count} task.",
-        "Label deleted and removed from {count} task": "Label deleted and removed from {count} task",
-        "used by {count} task": "used by {count} task",
+        "_Delete label \"{title}\"? It will be removed from {count} task._::_Delete label \"{title}\"? It will be removed from {count} tasks._": [
+            "Të fshihet etiketa \"{title}\"? Do të hiqet nga {count} detyrë.",
+            "Të fshihet etiketa \"{title}\"? Do të hiqet nga {count} detyra."
+        ],
+        "_Label deleted and removed from {count} task_::_Label deleted and removed from {count} tasks_": [
+            "Etiketa u fshi dhe u hoq nga {count} detyrë",
+            "Etiketa u fshi dhe u hoq nga {count} detyra"
+        ],
+        "_used by {count} task_::_used by {count} tasks_": [
+            "përdoret nga {count} detyrë",
+            "përdoret nga {count} detyra"
+        ],
         "Active projects": "Projekte aktive",
         "Archived projects": "Projekte të arkivuara",
         "Boards": "Tabela",
@@ -348,7 +366,10 @@
         "Owner": "Pronari",
         "Latest log entries": "Hyrjet më të fundit",
         "Open the log": "Hap regjistrin",
-        "{done} of {total} tasks done": "{done} nga {total} detyra të kryera",
+        "_{done} of {total} task done_::_{done} of {total} tasks done_": [
+            "{done} nga {total} detyrë e kryer",
+            "{done} nga {total} detyra të kryera"
+        ],
         "Edit entry": "Ndrysho hyrjen",
         "Search tasks": "Kërko detyra",
         "Select all": "Zgjidh të gjitha",
@@ -565,7 +586,10 @@
         "Add phase": "Shto fazë",
         "No phases yet": "Ende nuk ka faza",
         "Break the project into phases, such as initiation, definition and delivery. A phase closes once its concluding document is uploaded.": "Ndajeni projektin në faza, si nisja, përcaktimi dhe realizimi. Një fazë mbyllet sapo ngarkohet dokumenti i saj përmbyllës.",
-        "{hours} hours": "{hours} orë",
+        "_{hours} hour_::_{hours} hours_": [
+            "{hours} orë",
+            "{hours} orë"
+        ],
         "Concluding document: {title}": "Dokumenti përmbyllës: {title}",
         "Concluding document missing": "Mungon dokumenti përmbyllës",
         "Move {title} up": "Zhvendos {title} lart",
@@ -713,7 +737,10 @@
         "Budget, commitments, actual cost and forecast totalled across a portfolio.": "Buxheti, angazhimet, kosto reale dhe parashikimi të mbledhura për një portofol.",
         "Subprojects": "Nënprojekte",
         "{done} of {total}": "{done} nga {total}",
-        "{done} of {total} tasks done, including subprojects": "{done} nga {total} detyra të kryera, përfshirë nënprojektet",
+        "_{done} of {total} task done, including subprojects_::_{done} of {total} tasks done, including subprojects_": [
+            "{done} nga {total} detyrë e kryer, përfshirë nënprojektet",
+            "{done} nga {total} detyra të kryera, përfshirë nënprojektet"
+        ],
         "Show the subprojects of {title}": "Shfaq nënprojektet e {title}",
         "Hide the subprojects of {title}": "Fshih nënprojektet e {title}",
         "Part of": "Pjesë e",
@@ -1365,7 +1392,10 @@
         "Cycle time of each finished task, with the average and the 85th percentile": "Koha e ciklit e çdo detyre të përfunduar, me mesataren dhe përqindëshin e 85-të",
         "Slowest tasks": "Detyrat më të ngadalta",
         "cycle {cycle}, lead {lead}": "cikli {cycle}, dorëzimi {lead}",
-        "{days} days": "{days} ditë",
+        "_{days} day_::_{days} days_": [
+            "{days} ditë",
+            "{days} ditë"
+        ],
         "Could not load the flow of this project.": "Rrjedha e këtij projekti nuk u ngarkua dot.",
         "Last {days} days": "{days} ditët e fundit",
         "Portfolio flow": "Rrjedha e portofolit",

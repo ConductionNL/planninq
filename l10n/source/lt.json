@@ -65,7 +65,11 @@
         "No projects match your search": "Jokių projektų neatitinka jūsų paieškos",
         "Try different search terms or clear the filter.": "Išbandykite skirtingus paieškos terminus arba išvalykite filtrą.",
         "Project color: {color}": "Projekto spalva: {color}",
-        "{count} members": "{count} nariai",
+        "_{count} member_::_{count} members_": [
+            "{count} narys",
+            "{count} nariai",
+            "{count} narių"
+        ],
         "members": "nariai",
         "Project title": "Projekto pavadinimas",
         "Enter project title…": "Įveskite projekto pavadinimą…",
@@ -179,8 +183,16 @@
         "Blocked": "Blocked",
         "Blocked by": "Blocked by",
         "Blocks": "Blocks",
-        "Blocked by {count} open task(s)": "Blocked by {count} open task(s)",
-        "This task is blocked by {count} unfinished task(s).": "This task is blocked by {count} unfinished task(s).",
+        "_Blocked by {count} open task_::_Blocked by {count} open tasks_": [
+            "Blokuoja {count} atvira užduotis",
+            "Blokuoja {count} atviros užduotys",
+            "Blokuoja {count} atvirų užduočių"
+        ],
+        "_This task is blocked by {count} unfinished task._::_This task is blocked by {count} unfinished tasks._": [
+            "Šią užduotį blokuoja {count} nebaigta užduotis.",
+            "Šią užduotį blokuoja {count} nebaigtos užduotys.",
+            "Šią užduotį blokuoja {count} nebaigtų užduočių."
+        ],
         "Remove dependency": "Remove dependency",
         "No blocking tasks.": "No blocking tasks.",
         "This task blocks no other tasks.": "This task blocks no other tasks.",
@@ -204,9 +216,21 @@
         "Failed to save label": "Failed to save label",
         "This cannot be undone.": "This cannot be undone.",
         "Could not delete label": "Could not delete label",
-        "Delete label \"{title}\"? It will be removed from {count} task.": "Delete label \"{title}\"? It will be removed from {count} task.",
-        "Label deleted and removed from {count} task": "Label deleted and removed from {count} task",
-        "used by {count} task": "used by {count} task",
+        "_Delete label \"{title}\"? It will be removed from {count} task._::_Delete label \"{title}\"? It will be removed from {count} tasks._": [
+            "Ištrinti žymą „{title}“? Ji bus pašalinta iš {count} užduoties.",
+            "Ištrinti žymą „{title}“? Ji bus pašalinta iš {count} užduočių.",
+            "Ištrinti žymą „{title}“? Ji bus pašalinta iš {count} užduočių."
+        ],
+        "_Label deleted and removed from {count} task_::_Label deleted and removed from {count} tasks_": [
+            "Žyma ištrinta ir pašalinta iš {count} užduoties",
+            "Žyma ištrinta ir pašalinta iš {count} užduočių",
+            "Žyma ištrinta ir pašalinta iš {count} užduočių"
+        ],
+        "_used by {count} task_::_used by {count} tasks_": [
+            "naudoja {count} užduotis",
+            "naudoja {count} užduotys",
+            "naudoja {count} užduočių"
+        ],
         "Active projects": "Aktyvūs projektai",
         "Archived projects": "Archyvuoti projektai",
         "Boards": "Lentos",
@@ -348,7 +372,11 @@
         "Owner": "Savininkas",
         "Latest log entries": "Naujausi įrašai",
         "Open the log": "Atverti žurnalą",
-        "{done} of {total} tasks done": "Atlikta {done} iš {total} užduočių",
+        "_{done} of {total} task done_::_{done} of {total} tasks done_": [
+            "Atlikta {done} iš {total} užduoties",
+            "Atlikta {done} iš {total} užduočių",
+            "Atlikta {done} iš {total} užduočių"
+        ],
         "Edit entry": "Redaguoti įrašą",
         "Search tasks": "Ieškoti užduočių",
         "Select all": "Pažymėti viską",
@@ -565,7 +593,11 @@
         "Add phase": "Pridėti etapą",
         "No phases yet": "Etapų dar nėra",
         "Break the project into phases, such as initiation, definition and delivery. A phase closes once its concluding document is uploaded.": "Padalykite projektą į etapus, pvz., inicijavimą, apibrėžimą ir įgyvendinimą. Etapas uždaromas, kai įkeliamas jo baigiamasis dokumentas.",
-        "{hours} hours": "{hours} val.",
+        "_{hours} hour_::_{hours} hours_": [
+            "{hours} val.",
+            "{hours} val.",
+            "{hours} val."
+        ],
         "Concluding document: {title}": "Baigiamasis dokumentas: {title}",
         "Concluding document missing": "Trūksta baigiamojo dokumento",
         "Move {title} up": "Perkelti {title} aukštyn",
@@ -713,7 +745,11 @@
         "Budget, commitments, actual cost and forecast totalled across a portfolio.": "Biudžetas, įsipareigojimai, faktinės išlaidos ir prognozė, susumuoti portfeliui.",
         "Subprojects": "Subprojektai",
         "{done} of {total}": "{done} iš {total}",
-        "{done} of {total} tasks done, including subprojects": "Atlikta {done} iš {total} užduočių, įskaitant subprojektus",
+        "_{done} of {total} task done, including subprojects_::_{done} of {total} tasks done, including subprojects_": [
+            "Atlikta {done} iš {total} užduoties, įskaitant subprojektus",
+            "Atlikta {done} iš {total} užduočių, įskaitant subprojektus",
+            "Atlikta {done} iš {total} užduočių, įskaitant subprojektus"
+        ],
         "Show the subprojects of {title}": "Rodyti {title} subprojektus",
         "Hide the subprojects of {title}": "Slėpti {title} subprojektus",
         "Part of": "Dalis",
@@ -1365,7 +1401,11 @@
         "Cycle time of each finished task, with the average and the 85th percentile": "Kiekvienos užbaigtos užduoties ciklo laikas su vidurkiu ir 85-uoju procentiliu",
         "Slowest tasks": "Lėčiausios užduotys",
         "cycle {cycle}, lead {lead}": "ciklas {cycle}, įvykdymas {lead}",
-        "{days} days": "{days} d.",
+        "_{days} day_::_{days} days_": [
+            "{days} d.",
+            "{days} d.",
+            "{days} d."
+        ],
         "Could not load the flow of this project.": "Nepavyko įkelti šio projekto srauto.",
         "Last {days} days": "Paskutinės {days} d.",
         "Portfolio flow": "Portfelio srautas",

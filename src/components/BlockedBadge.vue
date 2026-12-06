@@ -22,7 +22,7 @@
  *
  * @spec openspec/changes/task-dependencies/specs/kanban-board/spec.md
  */
-import { translate as t } from '@nextcloud/l10n'
+import { translatePlural as n, translate as t } from '@nextcloud/l10n'
 import LockOutline from 'vue-material-design-icons/LockOutline.vue'
 
 export default {
@@ -60,7 +60,7 @@ export default {
 		 */
 		title() {
 			if (this.openBlockerCount > 0) {
-				return t('planninq', 'Blocked by {count} open task(s)', { count: this.openBlockerCount })
+				return n('planninq', 'Blocked by {count} open task', 'Blocked by {count} open tasks', this.openBlockerCount, { count: this.openBlockerCount })
 			}
 			return t('planninq', 'Blocked')
 		},

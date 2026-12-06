@@ -65,7 +65,10 @@
         "No projects match your search": "Ükski projekt ei vasta teie otsingule",
         "Try different search terms or clear the filter.": "Proovige erinevaid otsingusõnu või tühjendage filter.",
         "Project color: {color}": "Projekti värv: {color}",
-        "{count} members": "{count} liiget",
+        "_{count} member_::_{count} members_": [
+            "{count} liige",
+            "{count} liiget"
+        ],
         "members": "liikmed",
         "Project title": "Projekti pealkiri",
         "Enter project title…": "Sisestage projekti pealkiri…",
@@ -179,8 +182,14 @@
         "Blocked": "Blocked",
         "Blocked by": "Blocked by",
         "Blocks": "Blocks",
-        "Blocked by {count} open task(s)": "Blocked by {count} open task(s)",
-        "This task is blocked by {count} unfinished task(s).": "This task is blocked by {count} unfinished task(s).",
+        "_Blocked by {count} open task_::_Blocked by {count} open tasks_": [
+            "Blokeerib {count} avatud ülesanne",
+            "Blokeerib {count} avatud ülesannet"
+        ],
+        "_This task is blocked by {count} unfinished task._::_This task is blocked by {count} unfinished tasks._": [
+            "Seda ülesannet blokeerib {count} lõpetamata ülesanne.",
+            "Seda ülesannet blokeerib {count} lõpetamata ülesannet."
+        ],
         "Remove dependency": "Remove dependency",
         "No blocking tasks.": "No blocking tasks.",
         "This task blocks no other tasks.": "This task blocks no other tasks.",
@@ -204,9 +213,18 @@
         "Failed to save label": "Failed to save label",
         "This cannot be undone.": "This cannot be undone.",
         "Could not delete label": "Could not delete label",
-        "Delete label \"{title}\"? It will be removed from {count} task.": "Delete label \"{title}\"? It will be removed from {count} task.",
-        "Label deleted and removed from {count} task": "Label deleted and removed from {count} task",
-        "used by {count} task": "used by {count} task",
+        "_Delete label \"{title}\"? It will be removed from {count} task._::_Delete label \"{title}\"? It will be removed from {count} tasks._": [
+            "Kas kustutada silt \"{title}\"? See eemaldatakse {count} ülesandest.",
+            "Kas kustutada silt \"{title}\"? See eemaldatakse {count} ülesandest."
+        ],
+        "_Label deleted and removed from {count} task_::_Label deleted and removed from {count} tasks_": [
+            "Silt kustutati ja eemaldati {count} ülesandest",
+            "Silt kustutati ja eemaldati {count} ülesandest"
+        ],
+        "_used by {count} task_::_used by {count} tasks_": [
+            "kasutusel {count} ülesandes",
+            "kasutusel {count} ülesandes"
+        ],
         "Active projects": "Aktiivsed projektid",
         "Archived projects": "Arhiveeritud projektid",
         "Boards": "Tahvlid",
@@ -348,7 +366,10 @@
         "Owner": "Omanik",
         "Latest log entries": "Viimased kirjed",
         "Open the log": "Ava logi",
-        "{done} of {total} tasks done": "{done} ülesannet {total}-st tehtud",
+        "_{done} of {total} task done_::_{done} of {total} tasks done_": [
+            "{done}/{total} ülesanne tehtud",
+            "{done}/{total} ülesannet tehtud"
+        ],
         "Edit entry": "Muuda kirjet",
         "Search tasks": "Otsi ülesandeid",
         "Select all": "Vali kõik",
@@ -565,7 +586,10 @@
         "Add phase": "Lisa etapp",
         "No phases yet": "Etappe veel pole",
         "Break the project into phases, such as initiation, definition and delivery. A phase closes once its concluding document is uploaded.": "Jaga projekt etappideks, näiteks algatamine, määratlemine ja teostus. Etapp suletakse, kui selle lõppdokument on üles laaditud.",
-        "{hours} hours": "{hours} tundi",
+        "_{hours} hour_::_{hours} hours_": [
+            "{hours} tund",
+            "{hours} tundi"
+        ],
         "Concluding document: {title}": "Lõppdokument: {title}",
         "Concluding document missing": "Lõppdokument puudub",
         "Move {title} up": "Liiguta {title} üles",
@@ -713,7 +737,10 @@
         "Budget, commitments, actual cost and forecast totalled across a portfolio.": "Eelarve, kohustused, tegelik kulu ja prognoos portfelli kohta kokku.",
         "Subprojects": "Alamprojektid",
         "{done} of {total}": "{done}/{total}",
-        "{done} of {total} tasks done, including subprojects": "{done}/{total} ülesannet tehtud, alamprojektid kaasa arvatud",
+        "_{done} of {total} task done, including subprojects_::_{done} of {total} tasks done, including subprojects_": [
+            "{done}/{total} ülesanne tehtud, alamprojektid kaasa arvatud",
+            "{done}/{total} ülesannet tehtud, alamprojektid kaasa arvatud"
+        ],
         "Show the subprojects of {title}": "Näita projekti {title} alamprojekte",
         "Hide the subprojects of {title}": "Peida projekti {title} alamprojektid",
         "Part of": "Kuulub",
@@ -1365,7 +1392,10 @@
         "Cycle time of each finished task, with the average and the 85th percentile": "Iga lõpetatud ülesande tsükliaeg koos keskmise ja 85. protsentiiliga",
         "Slowest tasks": "Aeglaseimad ülesanded",
         "cycle {cycle}, lead {lead}": "tsükkel {cycle}, läbimine {lead}",
-        "{days} days": "{days} päeva",
+        "_{days} day_::_{days} days_": [
+            "{days} päev",
+            "{days} päeva"
+        ],
         "Could not load the flow of this project.": "Selle projekti voogu ei õnnestunud laadida.",
         "Last {days} days": "Viimased {days} päeva",
         "Portfolio flow": "Portfelli voog",

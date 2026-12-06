@@ -65,7 +65,11 @@
         "No projects match your search": "Żaden projekt nie pasuje do wyszukiwania",
         "Try different search terms or clear the filter.": "Spróbuj innych terminów wyszukiwania lub wyczyść filtr.",
         "Project color: {color}": "Kolor projektu: {color}",
-        "{count} members": "{count} członków",
+        "_{count} member_::_{count} members_": [
+            "{count} członek",
+            "{count} członków",
+            "{count} członków"
+        ],
         "members": "członkowie",
         "Project title": "Tytuł projektu",
         "Enter project title…": "Wprowadź tytuł projektu…",
@@ -179,8 +183,16 @@
         "Blocked": "Blocked",
         "Blocked by": "Blocked by",
         "Blocks": "Blocks",
-        "Blocked by {count} open task(s)": "Blocked by {count} open task(s)",
-        "This task is blocked by {count} unfinished task(s).": "This task is blocked by {count} unfinished task(s).",
+        "_Blocked by {count} open task_::_Blocked by {count} open tasks_": [
+            "Zablokowane przez {count} otwarte zadanie",
+            "Zablokowane przez {count} otwarte zadania",
+            "Zablokowane przez {count} otwartych zadań"
+        ],
+        "_This task is blocked by {count} unfinished task._::_This task is blocked by {count} unfinished tasks._": [
+            "To zadanie jest zablokowane przez {count} niedokończone zadanie.",
+            "To zadanie jest zablokowane przez {count} niedokończone zadania.",
+            "To zadanie jest zablokowane przez {count} niedokończonych zadań."
+        ],
         "Remove dependency": "Remove dependency",
         "No blocking tasks.": "No blocking tasks.",
         "This task blocks no other tasks.": "This task blocks no other tasks.",
@@ -204,9 +216,21 @@
         "Failed to save label": "Failed to save label",
         "This cannot be undone.": "This cannot be undone.",
         "Could not delete label": "Could not delete label",
-        "Delete label \"{title}\"? It will be removed from {count} task.": "Delete label \"{title}\"? It will be removed from {count} task.",
-        "Label deleted and removed from {count} task": "Label deleted and removed from {count} task",
-        "used by {count} task": "used by {count} task",
+        "_Delete label \"{title}\"? It will be removed from {count} task._::_Delete label \"{title}\"? It will be removed from {count} tasks._": [
+            "Usunąć etykietę „{title}”? Zostanie usunięta z {count} zadania.",
+            "Usunąć etykietę „{title}”? Zostanie usunięta z {count} zadań.",
+            "Usunąć etykietę „{title}”? Zostanie usunięta z {count} zadań."
+        ],
+        "_Label deleted and removed from {count} task_::_Label deleted and removed from {count} tasks_": [
+            "Etykieta usunięta i odpięta od {count} zadania",
+            "Etykieta usunięta i odpięta od {count} zadań",
+            "Etykieta usunięta i odpięta od {count} zadań"
+        ],
+        "_used by {count} task_::_used by {count} tasks_": [
+            "używana w {count} zadaniu",
+            "używana w {count} zadaniach",
+            "używana w {count} zadaniach"
+        ],
         "Active projects": "Aktywne projekty",
         "Archived projects": "Zarchiwizowane projekty",
         "Boards": "Tablice",
@@ -348,7 +372,11 @@
         "Owner": "Właściciel",
         "Latest log entries": "Najnowsze wpisy",
         "Open the log": "Otwórz dziennik",
-        "{done} of {total} tasks done": "Ukończono {done} z {total} zadań",
+        "_{done} of {total} task done_::_{done} of {total} tasks done_": [
+            "Ukończono {done} z {total} zadania",
+            "Ukończono {done} z {total} zadań",
+            "Ukończono {done} z {total} zadań"
+        ],
         "Edit entry": "Edytuj wpis",
         "Search tasks": "Szukaj zadań",
         "Select all": "Zaznacz wszystko",
@@ -565,7 +593,11 @@
         "Add phase": "Dodaj fazę",
         "No phases yet": "Brak faz",
         "Break the project into phases, such as initiation, definition and delivery. A phase closes once its concluding document is uploaded.": "Podziel projekt na fazy, np. inicjację, definicję i realizację. Faza zamyka się po przesłaniu jej dokumentu zamykającego.",
-        "{hours} hours": "{hours} godz.",
+        "_{hours} hour_::_{hours} hours_": [
+            "{hours} godz.",
+            "{hours} godz.",
+            "{hours} godz."
+        ],
         "Concluding document: {title}": "Dokument zamykający: {title}",
         "Concluding document missing": "Brak dokumentu zamykającego",
         "Move {title} up": "Przesuń {title} w górę",
@@ -713,7 +745,11 @@
         "Budget, commitments, actual cost and forecast totalled across a portfolio.": "Budżet, zobowiązania, koszt rzeczywisty i prognoza zsumowane dla portfela.",
         "Subprojects": "Podprojekty",
         "{done} of {total}": "{done} z {total}",
-        "{done} of {total} tasks done, including subprojects": "{done} z {total} zadań wykonanych, z podprojektami",
+        "_{done} of {total} task done, including subprojects_::_{done} of {total} tasks done, including subprojects_": [
+            "Ukończono {done} z {total} zadania, z podprojektami",
+            "Ukończono {done} z {total} zadań, z podprojektami",
+            "Ukończono {done} z {total} zadań, z podprojektami"
+        ],
         "Show the subprojects of {title}": "Pokaż podprojekty {title}",
         "Hide the subprojects of {title}": "Ukryj podprojekty {title}",
         "Part of": "Część",
@@ -1365,7 +1401,11 @@
         "Cycle time of each finished task, with the average and the 85th percentile": "Czas cyklu każdego ukończonego zadania, ze średnią i 85. percentylem",
         "Slowest tasks": "Najwolniejsze zadania",
         "cycle {cycle}, lead {lead}": "cykl {cycle}, realizacja {lead}",
-        "{days} days": "{days} dni",
+        "_{days} day_::_{days} days_": [
+            "{days} dzień",
+            "{days} dni",
+            "{days} dni"
+        ],
         "Could not load the flow of this project.": "Nie udało się wczytać przepływu tego projektu.",
         "Last {days} days": "Ostatnie {days} dni",
         "Portfolio flow": "Przepływ portfela",

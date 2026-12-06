@@ -9,7 +9,7 @@
 		<!-- Blocked banner: lists the open blockers that cause the blocked state. -->
 		<div v-if="openBlockers.length > 0" class="task-dependencies__banner">
 			<LockOutline :size="16" />
-			<span>{{ t('planninq', 'This task is blocked by {count} unfinished task(s).', { count: openBlockers.length }) }}</span>
+			<span>{{ n('planninq', 'This task is blocked by {count} unfinished task.', 'This task is blocked by {count} unfinished tasks.', openBlockers.length, { count: openBlockers.length }) }}</span>
 		</div>
 
 		<!-- Blocked by (incoming edges). -->
@@ -113,7 +113,7 @@
 </template>
 
 <script>
-import { translate as t } from '@nextcloud/l10n'
+import { translatePlural as n, translate as t } from '@nextcloud/l10n'
 /**
  * TaskDependencies — task-detail section showing the two dependency directions
  * ("Blocked by" / "Blocks") with a same-project task picker and inline
@@ -293,6 +293,7 @@ export default {
 
 	methods: {
 		t,
+		n,
 
 		/**
 		 * @param {{edgeId: string, otherId: string, type: string}} link The link from linkGroups().

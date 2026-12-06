@@ -104,7 +104,7 @@
 						<div v-if="project.budgetHours > 0">
 							<dt>{{ t('planninq', 'Hours') }}</dt>
 							<dd data-testid="finance-budget-hours">
-								{{ t('planninq', '{hours} hours', { hours: project.budgetHours }) }}
+								{{ n('planninq', '{hours} hour', '{hours} hours', Number(project.budgetHours), { hours: project.budgetHours }) }}
 							</dd>
 						</div>
 					</template>

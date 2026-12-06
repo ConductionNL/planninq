@@ -232,7 +232,8 @@ export default {
 		 * @spec openspec/changes/archive/2026-10-01-portfolio-flow-reports/tasks.md#task-2.1
 		 */
 		days(value) {
-			return this.t('planninq', '{days} days', { days: Number(value || 0) })
+			const days = Number(value || 0)
+			return this.n('planninq', '{days} day', '{days} days', days, { days })
 		},
 	},
 }

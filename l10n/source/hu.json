@@ -65,7 +65,10 @@
         "No projects match your search": "Nincs a keresésnek megfelelő projekt",
         "Try different search terms or clear the filter.": "Próbáljon különböző keresési kifejezéseket, vagy törölje a szűrőt.",
         "Project color: {color}": "Projekt színe: {color}",
-        "{count} members": "{count} tag",
+        "_{count} member_::_{count} members_": [
+            "{count} tag",
+            "{count} tag"
+        ],
         "members": "tagok",
         "Project title": "Projekt címe",
         "Enter project title…": "Adja meg a projekt nevét…",
@@ -179,8 +182,14 @@
         "Blocked": "Blocked",
         "Blocked by": "Blocked by",
         "Blocks": "Blocks",
-        "Blocked by {count} open task(s)": "Blocked by {count} open task(s)",
-        "This task is blocked by {count} unfinished task(s).": "This task is blocked by {count} unfinished task(s).",
+        "_Blocked by {count} open task_::_Blocked by {count} open tasks_": [
+            "{count} nyitott feladat blokkolja",
+            "{count} nyitott feladat blokkolja"
+        ],
+        "_This task is blocked by {count} unfinished task._::_This task is blocked by {count} unfinished tasks._": [
+            "Ezt a feladatot {count} befejezetlen feladat blokkolja.",
+            "Ezt a feladatot {count} befejezetlen feladat blokkolja."
+        ],
         "Remove dependency": "Remove dependency",
         "No blocking tasks.": "No blocking tasks.",
         "This task blocks no other tasks.": "This task blocks no other tasks.",
@@ -204,9 +213,18 @@
         "Failed to save label": "Failed to save label",
         "This cannot be undone.": "This cannot be undone.",
         "Could not delete label": "Could not delete label",
-        "Delete label \"{title}\"? It will be removed from {count} task.": "Delete label \"{title}\"? It will be removed from {count} task.",
-        "Label deleted and removed from {count} task": "Label deleted and removed from {count} task",
-        "used by {count} task": "used by {count} task",
+        "_Delete label \"{title}\"? It will be removed from {count} task._::_Delete label \"{title}\"? It will be removed from {count} tasks._": [
+            "Törli a(z) „{title}” címkét? {count} feladatról kerül le.",
+            "Törli a(z) „{title}” címkét? {count} feladatról kerül le."
+        ],
+        "_Label deleted and removed from {count} task_::_Label deleted and removed from {count} tasks_": [
+            "Címke törölve, {count} feladatról eltávolítva",
+            "Címke törölve, {count} feladatról eltávolítva"
+        ],
+        "_used by {count} task_::_used by {count} tasks_": [
+            "{count} feladat használja",
+            "{count} feladat használja"
+        ],
         "Active projects": "Aktív projektek",
         "Archived projects": "Archivált projektek",
         "Boards": "Táblák",
@@ -348,7 +366,10 @@
         "Owner": "Tulajdonos",
         "Latest log entries": "Legutóbbi bejegyzések",
         "Open the log": "Napló megnyitása",
-        "{done} of {total} tasks done": "{total} feladatból {done} kész",
+        "_{done} of {total} task done_::_{done} of {total} tasks done_": [
+            "{total} feladatból {done} kész",
+            "{total} feladatból {done} kész"
+        ],
         "Edit entry": "Bejegyzés szerkesztése",
         "Search tasks": "Feladatok keresése",
         "Select all": "Összes kijelölése",
@@ -565,7 +586,10 @@
         "Add phase": "Fázis hozzáadása",
         "No phases yet": "Még nincs fázis",
         "Break the project into phases, such as initiation, definition and delivery. A phase closes once its concluding document is uploaded.": "Oszd fázisokra a projektet, például indításra, meghatározásra és megvalósításra. Egy fázis akkor zárul, amikor a záródokumentuma fel van töltve.",
-        "{hours} hours": "{hours} óra",
+        "_{hours} hour_::_{hours} hours_": [
+            "{hours} óra",
+            "{hours} óra"
+        ],
         "Concluding document: {title}": "Záródokumentum: {title}",
         "Concluding document missing": "Hiányzik a záródokumentum",
         "Move {title} up": "{title} feljebb",
@@ -713,7 +737,10 @@
         "Budget, commitments, actual cost and forecast totalled across a portfolio.": "Költségkeret, kötelezettségek, tényleges költség és előrejelzés egy portfólióra összesítve.",
         "Subprojects": "Alprojektek",
         "{done} of {total}": "{done}/{total}",
-        "{done} of {total} tasks done, including subprojects": "{done}/{total} feladat kész, az alprojektekkel együtt",
+        "_{done} of {total} task done, including subprojects_::_{done} of {total} tasks done, including subprojects_": [
+            "{done}/{total} feladat kész, az alprojektekkel együtt",
+            "{done}/{total} feladat kész, az alprojektekkel együtt"
+        ],
         "Show the subprojects of {title}": "{title} alprojektjeinek megjelenítése",
         "Hide the subprojects of {title}": "{title} alprojektjeinek elrejtése",
         "Part of": "Része ennek",
@@ -1365,7 +1392,10 @@
         "Cycle time of each finished task, with the average and the 85th percentile": "Minden befejezett feladat ciklusideje az átlaggal és a 85. percentilissel",
         "Slowest tasks": "Leglassabb feladatok",
         "cycle {cycle}, lead {lead}": "ciklus {cycle}, átfutás {lead}",
-        "{days} days": "{days} nap",
+        "_{days} day_::_{days} days_": [
+            "{days} nap",
+            "{days} nap"
+        ],
         "Could not load the flow of this project.": "A projekt áramlása nem tölthető be.",
         "Last {days} days": "Utolsó {days} nap",
         "Portfolio flow": "Portfólió-áramlás",
