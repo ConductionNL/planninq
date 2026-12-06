@@ -19,6 +19,7 @@ import {
 	sortBacklog,
 } from '../../src/utils/backlogHelpers.js'
 import { buildMovePatch, orderPatchesForStep } from '../../src/utils/columnHelpers.js'
+import { withFileTypes } from './support/orTypes.js'
 
 const project = '11111111-1111-4111-8111-111111111111'
 
@@ -112,7 +113,7 @@ describe('newBacklogTask', () => {
 				rest.enum = [...rest.enum, null]
 			}
 		}
-		properties[name] = rest
+		properties[name] = withFileTypes(rest)
 	}
 	const ajv = new Ajv({ strict: false })
 	addFormats(ajv)

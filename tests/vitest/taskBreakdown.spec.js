@@ -21,6 +21,7 @@ import {
 	subtaskRollup,
 	toggleChecklistItem,
 } from '../../src/utils/taskBreakdown.js'
+import { withFileTypes } from './support/orTypes.js'
 
 const project = '11111111-1111-4111-8111-111111111111'
 const parentId = '44444444-4444-4444-8444-444444444444'
@@ -40,7 +41,7 @@ function taskValidator() {
 		if (nullable) {
 			rest.type = [rest.type, 'null']
 		}
-		properties[name] = rest
+		properties[name] = withFileTypes(rest)
 	}
 	const ajv = new Ajv({ strict: false })
 	addFormats(ajv)

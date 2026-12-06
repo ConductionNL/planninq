@@ -20,6 +20,7 @@ import {
 	quickAddInput,
 	withTaskDefaults,
 } from '../../src/utils/taskEditing.js'
+import { withFileTypes } from './support/orTypes.js'
 
 const project = '11111111-1111-4111-8111-111111111111'
 
@@ -40,7 +41,7 @@ function taskValidator() {
 				rest.enum = [...rest.enum, null]
 			}
 		}
-		properties[name] = rest
+		properties[name] = withFileTypes(rest)
 	}
 	const ajv = new Ajv({ strict: false })
 	addFormats(ajv)
