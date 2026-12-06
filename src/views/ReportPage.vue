@@ -20,7 +20,7 @@
 		</NcNoteCard>
 		<template v-else>
 			<NcNoteCard v-if="visibility.hidden" type="info" data-testid="report-hidden">
-				{{ t('planninq', '{hidden} of {total} projects in this report are not visible to you', { hidden: visibility.hidden, total: visibility.total }) }}
+				{{ n('planninq', '{hidden} of {total} project in this report is not visible to you', '{hidden} of {total} projects in this report are not visible to you', visibility.total, { hidden: visibility.hidden, total: visibility.total }) }}
 			</NcNoteCard>
 			<p v-if="!buckets.length" class="report-page__empty">
 				{{ t('planninq', 'No tasks match this report.') }}

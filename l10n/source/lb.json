@@ -1124,7 +1124,10 @@
         "Generator run": "Generatorlaf",
         "Generator progress": "Fortschrëtt vum Generator",
         "The run failed: {reason}": "De Laf ass feelgeschloen: {reason}",
-        "{placed} of {lessons} lessons placed": "{placed} vun {lessons} Stonne placéiert",
+        "_{placed} of {lessons} lesson placed_::_{placed} of {lessons} lessons placed_": [
+            "{placed} vun {lessons} Stonn placéiert",
+            "{placed} vun {lessons} Stonne placéiert"
+        ],
         "Generate again": "Nach eng Kéier generéieren",
         "Generate": "Generéieren",
         "Every lesson has a place.": "All Stonn huet eng Plaz.",
@@ -1231,7 +1234,10 @@
         "Rename \"{name}\"": "„{name}“ ëmbenennen",
         "Delete \"{name}\"": "„{name}“ läschen",
         "Clear filters": "Filteren eidel maachen",
-        "Showing {shown} of {total} tasks": "{shown} vun {total} Aufgabe gewisen",
+        "_Showing {shown} of {total} task_::_Showing {shown} of {total} tasks_": [
+            "{shown} vun {total} Aufgab gewisen",
+            "{shown} vun {total} Aufgabe gewisen"
+        ],
         "Me": "Ech",
         "No date": "Keen Datum",
         "Rename saved filter": "Gespäicherte Filter ëmbenennen",
@@ -1413,7 +1419,10 @@
         "Bar": "Balken",
         "Donut": "Rank",
         "Table": "Tabell",
-        "{hidden} of {total} projects in this report are not visible to you": "{hidden} vun {total} Projeten an dësem Bericht sinn fir dech net siichtbar",
+        "_{hidden} of {total} project in this report is not visible to you_::_{hidden} of {total} projects in this report are not visible to you_": [
+            "{hidden} vun {total} Projet an dësem Bericht ass fir dech net siichtbar",
+            "{hidden} vun {total} Projeten an dësem Bericht sinn fir dech net siichtbar"
+        ],
         "No tasks match this report.": "Keng Aufgab passt op dëse Bericht.",
         "None": "Keng",
         "Could not load this report.": "Dëse Bericht konnt net geluede ginn.",

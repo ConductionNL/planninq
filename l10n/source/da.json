@@ -1124,7 +1124,10 @@
         "Generator run": "Generatorkørsel",
         "Generator progress": "Generatorens fremskridt",
         "The run failed: {reason}": "Kørslen mislykkedes: {reason}",
-        "{placed} of {lessons} lessons placed": "{placed} af {lessons} lektioner placeret",
+        "_{placed} of {lessons} lesson placed_::_{placed} of {lessons} lessons placed_": [
+            "{placed} af {lessons} lektion placeret",
+            "{placed} af {lessons} lektioner placeret"
+        ],
         "Generate again": "Generér igen",
         "Generate": "Generér",
         "Every lesson has a place.": "Hver lektion har en plads.",
@@ -1231,7 +1234,10 @@
         "Rename \"{name}\"": "Omdøb \"{name}\"",
         "Delete \"{name}\"": "Slet \"{name}\"",
         "Clear filters": "Ryd filtre",
-        "Showing {shown} of {total} tasks": "Viser {shown} af {total} opgaver",
+        "_Showing {shown} of {total} task_::_Showing {shown} of {total} tasks_": [
+            "Viser {shown} af {total} opgave",
+            "Viser {shown} af {total} opgaver"
+        ],
         "Me": "Mig",
         "No date": "Ingen dato",
         "Rename saved filter": "Omdøb gemt filter",
@@ -1413,7 +1419,10 @@
         "Bar": "Søjle",
         "Donut": "Ring",
         "Table": "Tabel",
-        "{hidden} of {total} projects in this report are not visible to you": "{hidden} af {total} projekter i denne rapport er ikke synlige for dig",
+        "_{hidden} of {total} project in this report is not visible to you_::_{hidden} of {total} projects in this report are not visible to you_": [
+            "{hidden} af {total} projekt i denne rapport er ikke synligt for dig",
+            "{hidden} af {total} projekter i denne rapport er ikke synlige for dig"
+        ],
         "No tasks match this report.": "Ingen opgaver passer til denne rapport.",
         "None": "Ingen",
         "Could not load this report.": "Rapporten kunne ikke indlæses.",

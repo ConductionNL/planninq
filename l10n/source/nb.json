@@ -1124,7 +1124,10 @@
         "Generator run": "Generatorkjøring",
         "Generator progress": "Generatorens fremdrift",
         "The run failed: {reason}": "Kjøringen mislyktes: {reason}",
-        "{placed} of {lessons} lessons placed": "{placed} av {lessons} timer plassert",
+        "_{placed} of {lessons} lesson placed_::_{placed} of {lessons} lessons placed_": [
+            "{placed} av {lessons} time plassert",
+            "{placed} av {lessons} timer plassert"
+        ],
         "Generate again": "Generer på nytt",
         "Generate": "Generer",
         "Every lesson has a place.": "Hver time har en plass.",
@@ -1231,7 +1234,10 @@
         "Rename \"{name}\"": "Gi nytt navn til «{name}»",
         "Delete \"{name}\"": "Slett «{name}»",
         "Clear filters": "Tøm filtre",
-        "Showing {shown} of {total} tasks": "Viser {shown} av {total} oppgaver",
+        "_Showing {shown} of {total} task_::_Showing {shown} of {total} tasks_": [
+            "Viser {shown} av {total} oppgave",
+            "Viser {shown} av {total} oppgaver"
+        ],
         "Me": "Meg",
         "No date": "Ingen dato",
         "Rename saved filter": "Gi nytt navn til lagret filter",
@@ -1413,7 +1419,10 @@
         "Bar": "Stolpe",
         "Donut": "Ring",
         "Table": "Tabell",
-        "{hidden} of {total} projects in this report are not visible to you": "{hidden} av {total} prosjekter i rapporten er ikke synlige for deg",
+        "_{hidden} of {total} project in this report is not visible to you_::_{hidden} of {total} projects in this report are not visible to you_": [
+            "{hidden} av {total} prosjekt i rapporten er ikke synlig for deg",
+            "{hidden} av {total} prosjekter i rapporten er ikke synlige for deg"
+        ],
         "No tasks match this report.": "Ingen oppgaver passer til rapporten.",
         "None": "Ingen",
         "Could not load this report.": "Kunne ikke laste inn rapporten.",

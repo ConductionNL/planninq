@@ -22,7 +22,7 @@
 					{{ t('planninq', 'The run failed: {reason}', { reason: scenario.reason }) }}
 				</p>
 				<p v-if="scenario.metrics && scenario.metrics.lessons !== undefined" data-testid="scenario-placed">
-					{{ t('planninq', '{placed} of {lessons} lessons placed', { placed: scenario.metrics.placed, lessons: scenario.metrics.lessons }) }}
+					{{ n('planninq', '{placed} of {lessons} lesson placed', '{placed} of {lessons} lessons placed', scenario.metrics.lessons, { placed: scenario.metrics.placed, lessons: scenario.metrics.lessons }) }}
 				</p>
 				<NcButton
 					v-if="canGenerate"

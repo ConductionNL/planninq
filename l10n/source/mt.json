@@ -1142,7 +1142,12 @@
         "Generator run": "Tħaddim tal-ġeneratur",
         "Generator progress": "Progress tal-ġeneratur",
         "The run failed: {reason}": "It-tħaddim falla: {reason}",
-        "{placed} of {lessons} lessons placed": "{placed} minn {lessons} lezzjonijiet imqiegħda",
+        "_{placed} of {lessons} lesson placed_::_{placed} of {lessons} lessons placed_": [
+            "{placed} minn {lessons} lezzjoni imqiegħda",
+            "{placed} minn {lessons} lezzjonijiet imqiegħda",
+            "{placed} minn {lessons}-il lezzjoni imqiegħda",
+            "{placed} minn {lessons} lezzjoni imqiegħda"
+        ],
         "Generate again": "Iġġenera mill-ġdid",
         "Generate": "Iġġenera",
         "Every lesson has a place.": "Kull lezzjoni għandha post.",
@@ -1249,7 +1254,12 @@
         "Rename \"{name}\"": "Ibdel l-isem ta' \"{name}\"",
         "Delete \"{name}\"": "Ħassar \"{name}\"",
         "Clear filters": "Neħħi l-filtri",
-        "Showing {shown} of {total} tasks": "Qed jintwerew {shown} minn {total} kompitu",
+        "_Showing {shown} of {total} task_::_Showing {shown} of {total} tasks_": [
+            "Qed jintwerew {shown} minn {total} kompitu",
+            "Qed jintwerew {shown} minn {total} kompiti",
+            "Qed jintwerew {shown} minn {total}-il kompitu",
+            "Qed jintwerew {shown} minn {total} kompitu"
+        ],
         "Me": "Jien",
         "No date": "L-ebda data",
         "Rename saved filter": "Ibdel l-isem tal-filtru ssejvjat",
@@ -1433,7 +1443,12 @@
         "Bar": "Vireg",
         "Donut": "Ċirku",
         "Table": "Tabella",
-        "{hidden} of {total} projects in this report are not visible to you": "{hidden} minn {total} proġetti f'dan ir-rapport mhumiex viżibbli għalik",
+        "_{hidden} of {total} project in this report is not visible to you_::_{hidden} of {total} projects in this report are not visible to you_": [
+            "{hidden} minn {total} proġett f'dan ir-rapport mhumiex viżibbli għalik",
+            "{hidden} minn {total} proġetti f'dan ir-rapport mhumiex viżibbli għalik",
+            "{hidden} minn {total}-il proġett f'dan ir-rapport mhumiex viżibbli għalik",
+            "{hidden} minn {total} proġett f'dan ir-rapport mhumiex viżibbli għalik"
+        ],
         "No tasks match this report.": "L-ebda kompitu ma jaqbel ma' dan ir-rapport.",
         "None": "Xejn",
         "Could not load this report.": "Dan ir-rapport ma setax jitgħabba.",

@@ -1133,7 +1133,11 @@
         "Generator run": "Запуск генератора",
         "Generator progress": "Ход генератора",
         "The run failed: {reason}": "Запуск не удался: {reason}",
-        "{placed} of {lessons} lessons placed": "Размещено {placed} из {lessons} уроков",
+        "_{placed} of {lessons} lesson placed_::_{placed} of {lessons} lessons placed_": [
+            "Размещено {placed} из {lessons} урока",
+            "Размещено {placed} из {lessons} уроков",
+            "Размещено {placed} из {lessons} уроков"
+        ],
         "Generate again": "Сгенерировать снова",
         "Generate": "Сгенерировать",
         "Every lesson has a place.": "У каждого урока есть место.",
@@ -1240,7 +1244,11 @@
         "Rename \"{name}\"": "Переименовать «{name}»",
         "Delete \"{name}\"": "Удалить «{name}»",
         "Clear filters": "Сбросить фильтры",
-        "Showing {shown} of {total} tasks": "Показано {shown} из {total} задач",
+        "_Showing {shown} of {total} task_::_Showing {shown} of {total} tasks_": [
+            "Показано {shown} из {total} задачи",
+            "Показано {shown} из {total} задач",
+            "Показано {shown} из {total} задач"
+        ],
         "Me": "Я",
         "No date": "Без даты",
         "Rename saved filter": "Переименовать сохранённый фильтр",
@@ -1423,7 +1431,11 @@
         "Bar": "Столбцы",
         "Donut": "Кольцо",
         "Table": "Таблица",
-        "{hidden} of {total} projects in this report are not visible to you": "{hidden} из {total} проектов в этом отчёте вам не видны",
+        "_{hidden} of {total} project in this report is not visible to you_::_{hidden} of {total} projects in this report are not visible to you_": [
+            "{hidden} из {total} проекта в этом отчёте вам не видны",
+            "{hidden} из {total} проектов в этом отчёте вам не видны",
+            "{hidden} из {total} проектов в этом отчёте вам не видны"
+        ],
         "No tasks match this report.": "Ни одна задача не подходит под этот отчёт.",
         "None": "Нет",
         "Could not load this report.": "Не удалось загрузить этот отчёт.",

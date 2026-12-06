@@ -1124,7 +1124,10 @@
         "Generator run": "Извршување на генераторот",
         "Generator progress": "Напредок на генераторот",
         "The run failed: {reason}": "Извршувањето не успеа: {reason}",
-        "{placed} of {lessons} lessons placed": "Сместени {placed} од {lessons} часови",
+        "_{placed} of {lessons} lesson placed_::_{placed} of {lessons} lessons placed_": [
+            "Сместени {placed} од {lessons} час",
+            "Сместени {placed} од {lessons} часови"
+        ],
         "Generate again": "Генерирај повторно",
         "Generate": "Генерирај",
         "Every lesson has a place.": "Секој час има место.",
@@ -1231,7 +1234,10 @@
         "Rename \"{name}\"": "Преименувај „{name}“",
         "Delete \"{name}\"": "Избриши „{name}“",
         "Clear filters": "Исчисти филтри",
-        "Showing {shown} of {total} tasks": "Прикажани {shown} од {total} задачи",
+        "_Showing {shown} of {total} task_::_Showing {shown} of {total} tasks_": [
+            "Прикажани {shown} од {total} задача",
+            "Прикажани {shown} од {total} задачи"
+        ],
         "Me": "Јас",
         "No date": "Без датум",
         "Rename saved filter": "Преименувај зачуван филтер",
@@ -1413,7 +1419,10 @@
         "Bar": "Столбови",
         "Donut": "Прстен",
         "Table": "Табела",
-        "{hidden} of {total} projects in this report are not visible to you": "{hidden} од {total} проекти во овој извештај не се видливи за вас",
+        "_{hidden} of {total} project in this report is not visible to you_::_{hidden} of {total} projects in this report are not visible to you_": [
+            "{hidden} од {total} проект во овој извештај не се видливи за вас",
+            "{hidden} од {total} проекти во овој извештај не се видливи за вас"
+        ],
         "No tasks match this report.": "Ниту една задача не одговара на овој извештај.",
         "None": "Ништо",
         "Could not load this report.": "Овој извештај не може да се вчита.",
