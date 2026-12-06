@@ -196,7 +196,7 @@
 								<div
 									class="portfolio__bar"
 									:style="{ width: barWidth(row.open) }"
-									:aria-label="t('planninq', '{count} open tasks', { count: row.open })" />
+									:aria-label="t('planninq', 'Open tasks: {count}', { count: row.open })" />
 							</div>
 						</td>
 					</tr>

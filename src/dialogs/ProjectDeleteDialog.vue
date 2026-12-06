@@ -11,7 +11,7 @@
 					<p>{{ t('planninq', 'Only the project owner or an administrator can delete this project.') }}</p>
 				</div>
 				<p v-else>
-					{{ t('planninq', 'This will permanently delete {count} tasks and all their time entries. This cannot be undone.', { count: taskCount }) }}
+					{{ t('planninq', 'This will permanently delete {tasks} and all their time entries. This cannot be undone.', { tasks: n('planninq', '{count} task', '{count} tasks', taskCount, { count: taskCount }) }) }}
 				</p>
 			</div>
 		</template>
