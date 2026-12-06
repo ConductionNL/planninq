@@ -31,6 +31,7 @@ vi.mock('@conduction/nextcloud-vue', () => ({
 		return { ...base, built: true }
 	},
 	CnPageRenderer: { name: 'CnPageRenderer' },
+	createLeanWebHistory: (createWebHistory, base) => createWebHistory(base),
 	defaultPageTypes: { index: 'IndexPage' },
 	registerBuiltinDashboardWidgets: () => fake.calls.push(['registerBuiltinDashboardWidgets']),
 	registerDashboardWidget: (type, entry) => fake.calls.push(['registerDashboardWidget', type, entry]),
