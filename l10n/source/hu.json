@@ -1124,7 +1124,10 @@
         "Generator run": "Generátorfuttatás",
         "Generator progress": "A generátor haladása",
         "The run failed: {reason}": "A futtatás sikertelen: {reason}",
-        "{placed} of {lessons} lessons placed": "{lessons} órából {placed} elhelyezve",
+        "_{placed} of {lessons} lesson placed_::_{placed} of {lessons} lessons placed_": [
+            "{lessons} órából {placed} elhelyezve",
+            "{lessons} órából {placed} elhelyezve"
+        ],
         "Generate again": "Újragenerálás",
         "Generate": "Generálás",
         "Every lesson has a place.": "Minden órának van helye.",
@@ -1231,7 +1234,10 @@
         "Rename \"{name}\"": "„{name}” átnevezése",
         "Delete \"{name}\"": "„{name}” törlése",
         "Clear filters": "Szűrők törlése",
-        "Showing {shown} of {total} tasks": "{shown} / {total} feladat látható",
+        "_Showing {shown} of {total} task_::_Showing {shown} of {total} tasks_": [
+            "{shown} / {total} feladat látható",
+            "{shown} / {total} feladat látható"
+        ],
         "Me": "Én",
         "No date": "Nincs dátum",
         "Rename saved filter": "Mentett szűrő átnevezése",
@@ -1413,7 +1419,10 @@
         "Bar": "Oszlop",
         "Donut": "Gyűrű",
         "Table": "Táblázat",
-        "{hidden} of {total} projects in this report are not visible to you": "A jelentés {total} projektjéből {hidden} nem látható számodra",
+        "_{hidden} of {total} project in this report is not visible to you_::_{hidden} of {total} projects in this report are not visible to you_": [
+            "A jelentés {total} projektjéből {hidden} nem látható számodra",
+            "A jelentés {total} projektjéből {hidden} nem látható számodra"
+        ],
         "No tasks match this report.": "Egy feladat sem felel meg a jelentésnek.",
         "None": "Nincs",
         "Could not load this report.": "A jelentés nem tölthető be.",

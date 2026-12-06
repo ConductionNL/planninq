@@ -1124,7 +1124,10 @@
         "Generator run": "Oluşturucu çalışması",
         "Generator progress": "Oluşturucunun ilerlemesi",
         "The run failed: {reason}": "Çalışma başarısız oldu: {reason}",
-        "{placed} of {lessons} lessons placed": "{lessons} dersten {placed} tanesi yerleştirildi",
+        "_{placed} of {lessons} lesson placed_::_{placed} of {lessons} lessons placed_": [
+            "{lessons} dersten {placed} tanesi yerleştirildi",
+            "{lessons} dersten {placed} tanesi yerleştirildi"
+        ],
         "Generate again": "Yeniden oluştur",
         "Generate": "Oluştur",
         "Every lesson has a place.": "Her dersin bir yeri var.",
@@ -1231,7 +1234,10 @@
         "Rename \"{name}\"": "\"{name}\" adını değiştir",
         "Delete \"{name}\"": "\"{name}\" sil",
         "Clear filters": "Filtreleri temizle",
-        "Showing {shown} of {total} tasks": "{total} görevden {shown} tanesi gösteriliyor",
+        "_Showing {shown} of {total} task_::_Showing {shown} of {total} tasks_": [
+            "{total} görevden {shown} tanesi gösteriliyor",
+            "{total} görevden {shown} tanesi gösteriliyor"
+        ],
         "Me": "Ben",
         "No date": "Tarih yok",
         "Rename saved filter": "Kayıtlı filtrenin adını değiştir",
@@ -1413,7 +1419,10 @@
         "Bar": "Çubuk",
         "Donut": "Halka",
         "Table": "Tablo",
-        "{hidden} of {total} projects in this report are not visible to you": "Bu rapordaki {total} projeden {hidden} tanesi size görünmüyor",
+        "_{hidden} of {total} project in this report is not visible to you_::_{hidden} of {total} projects in this report are not visible to you_": [
+            "Bu rapordaki {total} projeden {hidden} tanesi size görünmüyor",
+            "Bu rapordaki {total} projeden {hidden} tanesi size görünmüyor"
+        ],
         "No tasks match this report.": "Bu rapora uyan görev yok.",
         "None": "Yok",
         "Could not load this report.": "Bu rapor yüklenemedi.",

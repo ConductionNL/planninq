@@ -1133,7 +1133,11 @@
         "Generator run": "Běh generátoru",
         "Generator progress": "Průběh generátoru",
         "The run failed: {reason}": "Běh selhal: {reason}",
-        "{placed} of {lessons} lessons placed": "Umístěno {placed} z {lessons} hodin",
+        "_{placed} of {lessons} lesson placed_::_{placed} of {lessons} lessons placed_": [
+            "Umístěno {placed} z {lessons} hodiny",
+            "Umístěno {placed} z {lessons} hodin",
+            "Umístěno {placed} z {lessons} hodin"
+        ],
         "Generate again": "Generovat znovu",
         "Generate": "Generovat",
         "Every lesson has a place.": "Každá hodina má místo.",
@@ -1240,7 +1244,11 @@
         "Rename \"{name}\"": "Přejmenovat „{name}“",
         "Delete \"{name}\"": "Smazat „{name}“",
         "Clear filters": "Zrušit filtry",
-        "Showing {shown} of {total} tasks": "Zobrazeno {shown} z {total} úkolů",
+        "_Showing {shown} of {total} task_::_Showing {shown} of {total} tasks_": [
+            "Zobrazeno {shown} z {total} úkolu",
+            "Zobrazeno {shown} z {total} úkolů",
+            "Zobrazeno {shown} z {total} úkolů"
+        ],
         "Me": "Já",
         "No date": "Bez data",
         "Rename saved filter": "Přejmenovat uložený filtr",
@@ -1423,7 +1431,11 @@
         "Bar": "Sloupce",
         "Donut": "Prstenec",
         "Table": "Tabulka",
-        "{hidden} of {total} projects in this report are not visible to you": "{hidden} z {total} projektů v tomto přehledu pro vás není viditelných",
+        "_{hidden} of {total} project in this report is not visible to you_::_{hidden} of {total} projects in this report are not visible to you_": [
+            "{hidden} z {total} projektu v tomto přehledu pro vás není viditelný",
+            "{hidden} z {total} projektů v tomto přehledu pro vás není viditelných",
+            "{hidden} z {total} projektů v tomto přehledu pro vás není viditelných"
+        ],
         "No tasks match this report.": "Tomuto přehledu neodpovídá žádný úkol.",
         "None": "Žádné",
         "Could not load this report.": "Tento přehled se nepodařilo načíst.",

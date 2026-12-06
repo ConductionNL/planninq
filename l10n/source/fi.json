@@ -1124,7 +1124,10 @@
         "Generator run": "Generaattorin ajo",
         "Generator progress": "Generaattorin edistyminen",
         "The run failed: {reason}": "Ajo epäonnistui: {reason}",
-        "{placed} of {lessons} lessons placed": "{placed}/{lessons} tuntia sijoitettu",
+        "_{placed} of {lessons} lesson placed_::_{placed} of {lessons} lessons placed_": [
+            "{placed}/{lessons} tuntia sijoitettu",
+            "{placed}/{lessons} tuntia sijoitettu"
+        ],
         "Generate again": "Luo uudelleen",
         "Generate": "Luo",
         "Every lesson has a place.": "Jokaisella tunnilla on paikka.",
@@ -1231,7 +1234,10 @@
         "Rename \"{name}\"": "Nimeä \"{name}\" uudelleen",
         "Delete \"{name}\"": "Poista \"{name}\"",
         "Clear filters": "Tyhjennä suodattimet",
-        "Showing {shown} of {total} tasks": "Näytetään {shown}/{total} tehtävää",
+        "_Showing {shown} of {total} task_::_Showing {shown} of {total} tasks_": [
+            "Näytetään {shown}/{total} tehtävää",
+            "Näytetään {shown}/{total} tehtävää"
+        ],
         "Me": "Minä",
         "No date": "Ei päivämäärää",
         "Rename saved filter": "Nimeä tallennettu suodatin uudelleen",
@@ -1413,7 +1419,10 @@
         "Bar": "Pylväs",
         "Donut": "Rengas",
         "Table": "Taulukko",
-        "{hidden} of {total} projects in this report are not visible to you": "{hidden}/{total} raportin projektista ei näy sinulle",
+        "_{hidden} of {total} project in this report is not visible to you_::_{hidden} of {total} projects in this report are not visible to you_": [
+            "{hidden}/{total} raportin projektista ei näy sinulle",
+            "{hidden}/{total} raportin projektista ei näy sinulle"
+        ],
         "No tasks match this report.": "Mikään tehtävä ei vastaa raporttia.",
         "None": "Ei mitään",
         "Could not load this report.": "Raporttia ei voitu ladata.",

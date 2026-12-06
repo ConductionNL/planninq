@@ -1133,7 +1133,11 @@
         "Generator run": "Покретање генератора",
         "Generator progress": "Напредак генератора",
         "The run failed: {reason}": "Покретање није успело: {reason}",
-        "{placed} of {lessons} lessons placed": "Смештено {placed} од {lessons} часова",
+        "_{placed} of {lessons} lesson placed_::_{placed} of {lessons} lessons placed_": [
+            "Смештено {placed} од {lessons} часа",
+            "Смештено {placed} од {lessons} часа",
+            "Смештено {placed} од {lessons} часова"
+        ],
         "Generate again": "Генериши поново",
         "Generate": "Генериши",
         "Every lesson has a place.": "Сваки час има место.",
@@ -1240,7 +1244,11 @@
         "Rename \"{name}\"": "Преименуј „{name}”",
         "Delete \"{name}\"": "Обриши „{name}”",
         "Clear filters": "Очисти филтере",
-        "Showing {shown} of {total} tasks": "Приказано {shown} од {total} задатака",
+        "_Showing {shown} of {total} task_::_Showing {shown} of {total} tasks_": [
+            "Приказано {shown} од {total} задатка",
+            "Приказано {shown} од {total} задатка",
+            "Приказано {shown} од {total} задатака"
+        ],
         "Me": "Ја",
         "No date": "Без датума",
         "Rename saved filter": "Преименуј сачувани филтер",
@@ -1423,7 +1431,11 @@
         "Bar": "Стубићи",
         "Donut": "Прстен",
         "Table": "Табела",
-        "{hidden} of {total} projects in this report are not visible to you": "{hidden} од {total} пројеката у овом извештају није видљиво за вас",
+        "_{hidden} of {total} project in this report is not visible to you_::_{hidden} of {total} projects in this report are not visible to you_": [
+            "{hidden} од {total} пројекта у овом извештају није видљиво за вас",
+            "{hidden} од {total} пројекта у овом извештају није видљиво за вас",
+            "{hidden} од {total} пројеката у овом извештају није видљиво за вас"
+        ],
         "No tasks match this report.": "Ниједан задатак не одговара овом извештају.",
         "None": "Ништа",
         "Could not load this report.": "Овај извештај није могуће учитати.",

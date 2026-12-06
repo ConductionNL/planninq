@@ -1133,7 +1133,11 @@
         "Generator run": "Rularea generatorului",
         "Generator progress": "Progresul generatorului",
         "The run failed: {reason}": "Rularea a eșuat: {reason}",
-        "{placed} of {lessons} lessons placed": "{placed} din {lessons} ore plasate",
+        "_{placed} of {lessons} lesson placed_::_{placed} of {lessons} lessons placed_": [
+            "{placed} din {lessons} oră plasată",
+            "{placed} din {lessons} ore plasate",
+            "{placed} din {lessons} de ore plasate"
+        ],
         "Generate again": "Generează din nou",
         "Generate": "Generează",
         "Every lesson has a place.": "Fiecare oră are un loc.",
@@ -1240,7 +1244,11 @@
         "Rename \"{name}\"": "Redenumește „{name}”",
         "Delete \"{name}\"": "Șterge „{name}”",
         "Clear filters": "Golește filtrele",
-        "Showing {shown} of {total} tasks": "Se afișează {shown} din {total} sarcini",
+        "_Showing {shown} of {total} task_::_Showing {shown} of {total} tasks_": [
+            "Se afișează {shown} din {total} sarcină",
+            "Se afișează {shown} din {total} sarcini",
+            "Se afișează {shown} din {total} de sarcini"
+        ],
         "Me": "Eu",
         "No date": "Fără dată",
         "Rename saved filter": "Redenumește filtrul salvat",
@@ -1423,7 +1431,11 @@
         "Bar": "Bare",
         "Donut": "Inel",
         "Table": "Tabel",
-        "{hidden} of {total} projects in this report are not visible to you": "{hidden} din {total} proiecte din acest raport nu îți sunt vizibile",
+        "_{hidden} of {total} project in this report is not visible to you_::_{hidden} of {total} projects in this report are not visible to you_": [
+            "{hidden} din {total} proiect din acest raport nu îți este vizibil",
+            "{hidden} din {total} proiecte din acest raport nu îți sunt vizibile",
+            "{hidden} din {total} de proiecte din acest raport nu îți sunt vizibile"
+        ],
         "No tasks match this report.": "Nicio sarcină nu se potrivește acestui raport.",
         "None": "Niciunul",
         "Could not load this report.": "Acest raport nu a putut fi încărcat.",

@@ -1107,7 +1107,10 @@
         "Generator run": "Generator run",
         "Generator progress": "Generator progress",
         "The run failed: {reason}": "The run failed: {reason}",
-        "{placed} of {lessons} lessons placed": "{placed} of {lessons} lessons placed",
+        "_{placed} of {lessons} lesson placed_::_{placed} of {lessons} lessons placed_": [
+            "{placed} of {lessons} lesson placed",
+            "{placed} of {lessons} lessons placed"
+        ],
         "Generate again": "Generate again",
         "Generate": "Generate",
         "Every lesson has a place.": "Every lesson has a place.",
@@ -1214,7 +1217,10 @@
         "Rename \"{name}\"": "Rename \"{name}\"",
         "Delete \"{name}\"": "Delete \"{name}\"",
         "Clear filters": "Clear filters",
-        "Showing {shown} of {total} tasks": "Showing {shown} of {total} tasks",
+        "_Showing {shown} of {total} task_::_Showing {shown} of {total} tasks_": [
+            "Showing {shown} of {total} task",
+            "Showing {shown} of {total} tasks"
+        ],
         "Assignee": "Assignee",
         "Me": "Me",
         "No date": "No date",
@@ -1397,7 +1403,10 @@
         "Bar": "Bar",
         "Donut": "Donut",
         "Table": "Table",
-        "{hidden} of {total} projects in this report are not visible to you": "{hidden} of {total} projects in this report are not visible to you",
+        "_{hidden} of {total} project in this report is not visible to you_::_{hidden} of {total} projects in this report are not visible to you_": [
+            "{hidden} of {total} project in this report is not visible to you",
+            "{hidden} of {total} projects in this report are not visible to you"
+        ],
         "No tasks match this report.": "No tasks match this report.",
         "None": "None",
         "Could not load this report.": "Could not load this report.",

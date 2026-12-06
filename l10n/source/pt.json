@@ -1124,7 +1124,10 @@
         "Generator run": "Execução do gerador",
         "Generator progress": "Progresso do gerador",
         "The run failed: {reason}": "A execução falhou: {reason}",
-        "{placed} of {lessons} lessons placed": "{placed} de {lessons} aulas colocadas",
+        "_{placed} of {lessons} lesson placed_::_{placed} of {lessons} lessons placed_": [
+            "{placed} de {lessons} aula colocada",
+            "{placed} de {lessons} aulas colocadas"
+        ],
         "Generate again": "Gerar novamente",
         "Generate": "Gerar",
         "Every lesson has a place.": "Cada aula tem um lugar.",
@@ -1231,7 +1234,10 @@
         "Rename \"{name}\"": "Mudar o nome de \"{name}\"",
         "Delete \"{name}\"": "Eliminar \"{name}\"",
         "Clear filters": "Limpar filtros",
-        "Showing {shown} of {total} tasks": "A mostrar {shown} de {total} tarefas",
+        "_Showing {shown} of {total} task_::_Showing {shown} of {total} tasks_": [
+            "A mostrar {shown} de {total} tarefa",
+            "A mostrar {shown} de {total} tarefas"
+        ],
         "Me": "Eu",
         "No date": "Sem data",
         "Rename saved filter": "Mudar o nome do filtro guardado",
@@ -1413,7 +1419,10 @@
         "Bar": "Barras",
         "Donut": "Anel",
         "Table": "Tabela",
-        "{hidden} of {total} projects in this report are not visible to you": "{hidden} de {total} projetos deste relatório não estão visíveis para si",
+        "_{hidden} of {total} project in this report is not visible to you_::_{hidden} of {total} projects in this report are not visible to you_": [
+            "{hidden} de {total} projeto deste relatório não está visível para si",
+            "{hidden} de {total} projetos deste relatório não estão visíveis para si"
+        ],
         "No tasks match this report.": "Nenhuma tarefa corresponde a este relatório.",
         "None": "Nenhum",
         "Could not load this report.": "Não foi possível carregar este relatório.",

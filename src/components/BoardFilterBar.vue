@@ -135,7 +135,7 @@
 
 		<p class="board-filter-bar__count" aria-live="polite" data-testid="filter-count">
 			<template v-if="active">
-				{{ t('planninq', 'Showing {shown} of {total} tasks', { shown, total }) }}
+				{{ n('planninq', 'Showing {shown} of {total} task', 'Showing {shown} of {total} tasks', total, { shown, total }) }}
 			</template>
 			<template v-if="notice">
 				{{ notice }}
