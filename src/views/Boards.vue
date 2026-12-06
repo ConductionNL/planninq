@@ -76,7 +76,7 @@
 							<span class="boards__card-body">
 								<span class="boards__card-title">{{ project.icon }} {{ project.title }}</span>
 								<span class="boards__card-meta">
-									{{ t('planninq', '{count} members', { count: memberCount(project) }) }}
+									{{ n('planninq', '{count} member', '{count} members', memberCount(project), { count: memberCount(project) }) }}
 								</span>
 							</span>
 						</button>

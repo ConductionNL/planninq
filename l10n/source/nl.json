@@ -23,8 +23,14 @@
         "Blocked": "Geblokkeerd",
         "Blocked by": "Geblokkeerd door",
         "Blocks": "Blokkeert",
-        "Blocked by {count} open task(s)": "Geblokkeerd door {count} openstaande taak/taken",
-        "This task is blocked by {count} unfinished task(s).": "Deze taak wordt geblokkeerd door {count} onafgeronde taak/taken.",
+        "_Blocked by {count} open task_::_Blocked by {count} open tasks_": [
+            "Geblokkeerd door {count} openstaande taak",
+            "Geblokkeerd door {count} openstaande taken"
+        ],
+        "_This task is blocked by {count} unfinished task._::_This task is blocked by {count} unfinished tasks._": [
+            "Deze taak wordt geblokkeerd door {count} onafgeronde taak.",
+            "Deze taak wordt geblokkeerd door {count} onafgeronde taken."
+        ],
         "Remove dependency": "Afhankelijkheid verwijderen",
         "No blocking tasks.": "Geen blokkerende taken.",
         "This task blocks no other tasks.": "Deze taak blokkeert geen andere taken.",
@@ -85,7 +91,10 @@
         "No projects match your search": "Geen projecten gevonden voor uw zoekopdracht",
         "Try different search terms or clear the filter.": "Probeer andere zoektermen of verwijder het filter.",
         "Project color: {color}": "Projectkleur: {color}",
-        "{count} members": "{count} leden",
+        "_{count} member_::_{count} members_": [
+            "{count} lid",
+            "{count} leden"
+        ],
         "members": "leden",
         "Project title": "Projecttitel",
         "Enter project title…": "Voer een projecttitel in…",
@@ -187,9 +196,18 @@
         "Failed to save label": "Opslaan van label mislukt",
         "This cannot be undone.": "Dit kan niet ongedaan worden gemaakt.",
         "Could not delete label": "Kon label niet verwijderen",
-        "Delete label \"{title}\"? It will be removed from {count} task.": "Label \"{title}\" verwijderen? Het wordt verwijderd uit {count} taken.",
-        "Label deleted and removed from {count} task": "Label verwijderd en uit {count} taken verwijderd",
-        "used by {count} task": "gebruikt door {count} taken",
+        "_Delete label \"{title}\"? It will be removed from {count} task._::_Delete label \"{title}\"? It will be removed from {count} tasks._": [
+            "Label \"{title}\" verwijderen? Het wordt verwijderd uit {count} taak.",
+            "Label \"{title}\" verwijderen? Het wordt verwijderd uit {count} taken."
+        ],
+        "_Label deleted and removed from {count} task_::_Label deleted and removed from {count} tasks_": [
+            "Label verwijderd en uit {count} taak verwijderd",
+            "Label verwijderd en uit {count} taken verwijderd"
+        ],
+        "_used by {count} task_::_used by {count} tasks_": [
+            "gebruikt door {count} taak",
+            "gebruikt door {count} taken"
+        ],
         "Activity": "Activiteit",
         "Assigned to": "Toegewezen aan",
         "Attachments": "Bijlagen",
@@ -382,7 +400,10 @@
         "Owner": "Eigenaar",
         "Latest log entries": "Laatste notities",
         "Open the log": "Logboek openen",
-        "{done} of {total} tasks done": "{done} van {total} taken klaar",
+        "_{done} of {total} task done_::_{done} of {total} tasks done_": [
+            "{done} van {total} taak klaar",
+            "{done} van {total} taken klaar"
+        ],
         "Edit entry": "Notitie bewerken",
         "Type": "Soort",
         "Attendees": "Aanwezigen",
@@ -589,7 +610,10 @@
         "Add phase": "Fase toevoegen",
         "No phases yet": "Nog geen fasen",
         "Break the project into phases, such as initiation, definition and delivery. A phase closes once its concluding document is uploaded.": "Deel het project op in fasen, zoals initiatie, definitie en realisatie. Een fase sluit zodra het afsluitende document is geüpload.",
-        "{hours} hours": "{hours} uur",
+        "_{hours} hour_::_{hours} hours_": [
+            "{hours} uur",
+            "{hours} uur"
+        ],
         "Concluding document: {title}": "Afsluitend document: {title}",
         "Concluding document missing": "Afsluitend document ontbreekt",
         "Move {title} up": "{title} omhoog",
@@ -739,7 +763,10 @@
         "The image could not be uploaded.": "De afbeelding kon niet worden geüpload.",
         "Subprojects": "Deelprojecten",
         "{done} of {total}": "{done} van {total}",
-        "{done} of {total} tasks done, including subprojects": "{done} van {total} taken klaar, inclusief deelprojecten",
+        "_{done} of {total} task done, including subprojects_::_{done} of {total} tasks done, including subprojects_": [
+            "{done} van {total} taak klaar, inclusief deelprojecten",
+            "{done} van {total} taken klaar, inclusief deelprojecten"
+        ],
         "Show the subprojects of {title}": "Deelprojecten van {title} tonen",
         "Hide the subprojects of {title}": "Deelprojecten van {title} verbergen",
         "Part of": "Onderdeel van",
@@ -1381,7 +1408,10 @@
         "Cycle time of each finished task, with the average and the 85th percentile": "Cyclustijd van elke afgeronde taak, met het gemiddelde en het 85e percentiel",
         "Slowest tasks": "Traagste taken",
         "cycle {cycle}, lead {lead}": "cyclus {cycle}, doorloop {lead}",
-        "{days} days": "{days} dagen",
+        "_{days} day_::_{days} days_": [
+            "{days} dag",
+            "{days} dagen"
+        ],
         "Could not load the flow of this project.": "De flow van dit project kon niet worden geladen.",
         "Last {days} days": "Laatste {days} dagen",
         "Portfolio flow": "Portfolioflow",

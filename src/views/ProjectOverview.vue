@@ -256,8 +256,8 @@ export default {
 		progressText() {
 			const figures = { done: this.progress.done, total: this.progress.total }
 			return this.childProgress.length
-				? this.t('planninq', '{done} of {total} tasks done, including subprojects', figures)
-				: this.t('planninq', '{done} of {total} tasks done', figures)
+				? this.n('planninq', '{done} of {total} task done, including subprojects', '{done} of {total} tasks done, including subprojects', figures.total, figures)
+				: this.n('planninq', '{done} of {total} task done', '{done} of {total} tasks done', figures.total, figures)
 		},
 
 		/**

@@ -13,8 +13,14 @@
         "Blocked": "Blocked",
         "Blocked by": "Blocked by",
         "Blocks": "Blocks",
-        "Blocked by {count} open task(s)": "Blocked by {count} open task(s)",
-        "This task is blocked by {count} unfinished task(s).": "This task is blocked by {count} unfinished task(s).",
+        "_Blocked by {count} open task_::_Blocked by {count} open tasks_": [
+            "Blocked by {count} open task",
+            "Blocked by {count} open tasks"
+        ],
+        "_This task is blocked by {count} unfinished task._::_This task is blocked by {count} unfinished tasks._": [
+            "This task is blocked by {count} unfinished task.",
+            "This task is blocked by {count} unfinished tasks."
+        ],
         "Remove dependency": "Remove dependency",
         "No blocking tasks.": "No blocking tasks.",
         "This task blocks no other tasks.": "This task blocks no other tasks.",
@@ -67,7 +73,10 @@
         "No projects match your search": "No projects match your search",
         "Try different search terms or clear the filter.": "Try different search terms or clear the filter.",
         "Project color: {color}": "Project color: {color}",
-        "{count} members": "{count} members",
+        "_{count} member_::_{count} members_": [
+            "{count} member",
+            "{count} members"
+        ],
         "members": "members",
         "Project title": "Project title",
         "Enter project title…": "Enter project title…",
@@ -169,9 +178,18 @@
         "Failed to save label": "Failed to save label",
         "This cannot be undone.": "This cannot be undone.",
         "Could not delete label": "Could not delete label",
-        "Delete label \"{title}\"? It will be removed from {count} task.": "Delete label \"{title}\"? It will be removed from {count} task.",
-        "Label deleted and removed from {count} task": "Label deleted and removed from {count} task",
-        "used by {count} task": "used by {count} task",
+        "_Delete label \"{title}\"? It will be removed from {count} task._::_Delete label \"{title}\"? It will be removed from {count} tasks._": [
+            "Delete label \"{title}\"? It will be removed from {count} task.",
+            "Delete label \"{title}\"? It will be removed from {count} tasks."
+        ],
+        "_Label deleted and removed from {count} task_::_Label deleted and removed from {count} tasks_": [
+            "Label deleted and removed from {count} task",
+            "Label deleted and removed from {count} tasks"
+        ],
+        "_used by {count} task_::_used by {count} tasks_": [
+            "used by {count} task",
+            "used by {count} tasks"
+        ],
         "Activity": "Activity",
         "Assigned to": "Assigned to",
         "Attachments": "Attachments",
@@ -328,7 +346,10 @@
         "Owner": "Owner",
         "Latest log entries": "Latest log entries",
         "Open the log": "Open the log",
-        "{done} of {total} tasks done": "{done} of {total} tasks done",
+        "_{done} of {total} task done_::_{done} of {total} tasks done_": [
+            "{done} of {total} task done",
+            "{done} of {total} tasks done"
+        ],
         "Edit entry": "Edit entry",
         "Type": "Type",
         "Date": "Date",
@@ -546,7 +567,10 @@
         "Add phase": "Add phase",
         "No phases yet": "No phases yet",
         "Break the project into phases, such as initiation, definition and delivery. A phase closes once its concluding document is uploaded.": "Break the project into phases, such as initiation, definition and delivery. A phase closes once its concluding document is uploaded.",
-        "{hours} hours": "{hours} hours",
+        "_{hours} hour_::_{hours} hours_": [
+            "{hours} hour",
+            "{hours} hours"
+        ],
         "Concluding document: {title}": "Concluding document: {title}",
         "Concluding document missing": "Concluding document missing",
         "Move {title} up": "Move {title} up",
@@ -694,7 +718,10 @@
         "Budget, commitments, actual cost and forecast totalled across a portfolio.": "Budget, commitments, actual cost and forecast totalled across a portfolio.",
         "Subprojects": "Subprojects",
         "{done} of {total}": "{done} of {total}",
-        "{done} of {total} tasks done, including subprojects": "{done} of {total} tasks done, including subprojects",
+        "_{done} of {total} task done, including subprojects_::_{done} of {total} tasks done, including subprojects_": [
+            "{done} of {total} task done, including subprojects",
+            "{done} of {total} tasks done, including subprojects"
+        ],
         "Show the subprojects of {title}": "Show the subprojects of {title}",
         "Hide the subprojects of {title}": "Hide the subprojects of {title}",
         "Part of": "Part of",
@@ -1349,7 +1376,10 @@
         "Cycle time of each finished task, with the average and the 85th percentile": "Cycle time of each finished task, with the average and the 85th percentile",
         "Slowest tasks": "Slowest tasks",
         "cycle {cycle}, lead {lead}": "cycle {cycle}, lead {lead}",
-        "{days} days": "{days} days",
+        "_{days} day_::_{days} days_": [
+            "{days} day",
+            "{days} days"
+        ],
         "Could not load the flow of this project.": "Could not load the flow of this project.",
         "Last {days} days": "Last {days} days",
         "Portfolio flow": "Portfolio flow",

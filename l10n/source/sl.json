@@ -65,7 +65,12 @@
         "No projects match your search": "Nijedan projekt ne odgovara vašoj pretrazi",
         "Try different search terms or clear the filter.": "Pokušajte s različitim pojmovima za pretragu ili obrišite filtar.",
         "Project color: {color}": "Boja projekta: {color}",
-        "{count} members": "{count} članova",
+        "_{count} member_::_{count} members_": [
+            "{count} član",
+            "{count} člana",
+            "{count} člani",
+            "{count} članov"
+        ],
         "members": "članovi",
         "Project title": "Naslov projekta",
         "Enter project title…": "Unesite naslov projekta…",
@@ -179,8 +184,18 @@
         "Blocked": "Blocked",
         "Blocked by": "Blocked by",
         "Blocks": "Blocks",
-        "Blocked by {count} open task(s)": "Blocked by {count} open task(s)",
-        "This task is blocked by {count} unfinished task(s).": "This task is blocked by {count} unfinished task(s).",
+        "_Blocked by {count} open task_::_Blocked by {count} open tasks_": [
+            "Blokirano z {count} odprtim opravilom",
+            "Blokirano z {count} odprtima opraviloma",
+            "Blokirano z {count} odprtimi opravili",
+            "Blokirano z {count} odprtimi opravili"
+        ],
+        "_This task is blocked by {count} unfinished task._::_This task is blocked by {count} unfinished tasks._": [
+            "To opravilo blokira {count} nedokončano opravilo.",
+            "To opravilo blokirata {count} nedokončani opravili.",
+            "To opravilo blokirajo {count} nedokončana opravila.",
+            "To opravilo blokira {count} nedokončanih opravil."
+        ],
         "Remove dependency": "Remove dependency",
         "No blocking tasks.": "No blocking tasks.",
         "This task blocks no other tasks.": "This task blocks no other tasks.",
@@ -204,9 +219,24 @@
         "Failed to save label": "Failed to save label",
         "This cannot be undone.": "This cannot be undone.",
         "Could not delete label": "Could not delete label",
-        "Delete label \"{title}\"? It will be removed from {count} task.": "Delete label \"{title}\"? It will be removed from {count} task.",
-        "Label deleted and removed from {count} task": "Label deleted and removed from {count} task",
-        "used by {count} task": "used by {count} task",
+        "_Delete label \"{title}\"? It will be removed from {count} task._::_Delete label \"{title}\"? It will be removed from {count} tasks._": [
+            "Želite izbrisati oznako »{title}«? Odstranjena bo iz {count} opravila.",
+            "Želite izbrisati oznako »{title}«? Odstranjena bo iz {count} opravil.",
+            "Želite izbrisati oznako »{title}«? Odstranjena bo iz {count} opravil.",
+            "Želite izbrisati oznako »{title}«? Odstranjena bo iz {count} opravil."
+        ],
+        "_Label deleted and removed from {count} task_::_Label deleted and removed from {count} tasks_": [
+            "Oznaka izbrisana in odstranjena iz {count} opravila",
+            "Oznaka izbrisana in odstranjena iz {count} opravil",
+            "Oznaka izbrisana in odstranjena iz {count} opravil",
+            "Oznaka izbrisana in odstranjena iz {count} opravil"
+        ],
+        "_used by {count} task_::_used by {count} tasks_": [
+            "uporabljeno v {count} opravilu",
+            "uporabljeno v {count} opravilih",
+            "uporabljeno v {count} opravilih",
+            "uporabljeno v {count} opravilih"
+        ],
         "Active projects": "Aktivni projekti",
         "Archived projects": "Arhivirani projekti",
         "Boards": "Table",
@@ -348,7 +378,12 @@
         "Owner": "Lastnik",
         "Latest log entries": "Najnovejši vnosi",
         "Open the log": "Odpri dnevnik",
-        "{done} of {total} tasks done": "Končanih {done} od {total} opravil",
+        "_{done} of {total} task done_::_{done} of {total} tasks done_": [
+            "Končano {done} od {total} opravila",
+            "Končano {done} od {total} opravil",
+            "Končano {done} od {total} opravil",
+            "Končano {done} od {total} opravil"
+        ],
         "Edit entry": "Uredi vnos",
         "Search tasks": "Iskanje nalog",
         "Select all": "Izberi vse",
@@ -565,7 +600,12 @@
         "Add phase": "Dodaj fazo",
         "No phases yet": "Še ni faz",
         "Break the project into phases, such as initiation, definition and delivery. A phase closes once its concluding document is uploaded.": "Razdelite projekt na faze, na primer zagon, opredelitev in izvedbo. Faza se zaključi, ko je naložen njen zaključni dokument.",
-        "{hours} hours": "{hours} ur",
+        "_{hours} hour_::_{hours} hours_": [
+            "{hours} ura",
+            "{hours} uri",
+            "{hours} ure",
+            "{hours} ur"
+        ],
         "Concluding document: {title}": "Zaključni dokument: {title}",
         "Concluding document missing": "Zaključni dokument manjka",
         "Move {title} up": "Premakni {title} gor",
@@ -713,7 +753,12 @@
         "Budget, commitments, actual cost and forecast totalled across a portfolio.": "Proračun, obveznosti, dejanski stroški in napoved, sešteti za portfelj.",
         "Subprojects": "Podprojekti",
         "{done} of {total}": "{done} od {total}",
-        "{done} of {total} tasks done, including subprojects": "{done} od {total} opravil končanih, vključno s podprojekti",
+        "_{done} of {total} task done, including subprojects_::_{done} of {total} tasks done, including subprojects_": [
+            "{done} od {total} opravila končano, vključno s podprojekti",
+            "{done} od {total} opravil končano, vključno s podprojekti",
+            "{done} od {total} opravil končano, vključno s podprojekti",
+            "{done} od {total} opravil končano, vključno s podprojekti"
+        ],
         "Show the subprojects of {title}": "Pokaži podprojekte {title}",
         "Hide the subprojects of {title}": "Skrij podprojekte {title}",
         "Part of": "Del",
@@ -1365,7 +1410,12 @@
         "Cycle time of each finished task, with the average and the 85th percentile": "Čas cikla vsakega dokončanega opravila s povprečjem in 85. percentilom",
         "Slowest tasks": "Najpočasnejša opravila",
         "cycle {cycle}, lead {lead}": "cikel {cycle}, izvedba {lead}",
-        "{days} days": "{days} dni",
+        "_{days} day_::_{days} days_": [
+            "{days} dan",
+            "{days} dneva",
+            "{days} dnevi",
+            "{days} dni"
+        ],
         "Could not load the flow of this project.": "Toka tega projekta ni bilo mogoče naložiti.",
         "Last {days} days": "Zadnjih {days} dni",
         "Portfolio flow": "Tok portfelja",

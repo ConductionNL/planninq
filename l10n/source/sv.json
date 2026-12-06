@@ -65,7 +65,10 @@
         "No projects match your search": "Ingen projekter matcher din søgning",
         "Try different search terms or clear the filter.": "Prøv andre søgetermer, eller ryd filteret.",
         "Project color: {color}": "Projektfarve: {color}",
-        "{count} members": "{count} medlemmer",
+        "_{count} member_::_{count} members_": [
+            "{count} medlem",
+            "{count} medlemmar"
+        ],
         "members": "medlemmer",
         "Project title": "Projekttitel",
         "Enter project title…": "Indtast projekttitel…",
@@ -179,8 +182,14 @@
         "Blocked": "Blocked",
         "Blocked by": "Blocked by",
         "Blocks": "Blocks",
-        "Blocked by {count} open task(s)": "Blocked by {count} open task(s)",
-        "This task is blocked by {count} unfinished task(s).": "This task is blocked by {count} unfinished task(s).",
+        "_Blocked by {count} open task_::_Blocked by {count} open tasks_": [
+            "Blockerad av {count} öppen uppgift",
+            "Blockerad av {count} öppna uppgifter"
+        ],
+        "_This task is blocked by {count} unfinished task._::_This task is blocked by {count} unfinished tasks._": [
+            "Den här uppgiften blockeras av {count} oavslutad uppgift.",
+            "Den här uppgiften blockeras av {count} oavslutade uppgifter."
+        ],
         "Remove dependency": "Remove dependency",
         "No blocking tasks.": "No blocking tasks.",
         "This task blocks no other tasks.": "This task blocks no other tasks.",
@@ -204,9 +213,18 @@
         "Failed to save label": "Failed to save label",
         "This cannot be undone.": "This cannot be undone.",
         "Could not delete label": "Could not delete label",
-        "Delete label \"{title}\"? It will be removed from {count} task.": "Delete label \"{title}\"? It will be removed from {count} task.",
-        "Label deleted and removed from {count} task": "Label deleted and removed from {count} task",
-        "used by {count} task": "used by {count} task",
+        "_Delete label \"{title}\"? It will be removed from {count} task._::_Delete label \"{title}\"? It will be removed from {count} tasks._": [
+            "Ta bort etiketten \"{title}\"? Den tas bort från {count} uppgift.",
+            "Ta bort etiketten \"{title}\"? Den tas bort från {count} uppgifter."
+        ],
+        "_Label deleted and removed from {count} task_::_Label deleted and removed from {count} tasks_": [
+            "Etiketten raderades och togs bort från {count} uppgift",
+            "Etiketten raderades och togs bort från {count} uppgifter"
+        ],
+        "_used by {count} task_::_used by {count} tasks_": [
+            "används av {count} uppgift",
+            "används av {count} uppgifter"
+        ],
         "Active projects": "Aktiva projekt",
         "Archived projects": "Arkiverade projekt",
         "Boards": "Tavlor",
@@ -348,7 +366,10 @@
         "Owner": "Ägare",
         "Latest log entries": "Senaste poster",
         "Open the log": "Öppna loggen",
-        "{done} of {total} tasks done": "{done} av {total} uppgifter klara",
+        "_{done} of {total} task done_::_{done} of {total} tasks done_": [
+            "{done} av {total} uppgift klar",
+            "{done} av {total} uppgifter klara"
+        ],
         "Edit entry": "Redigera post",
         "Search tasks": "Sök uppgifter",
         "Select all": "Markera alla",
@@ -565,7 +586,10 @@
         "Add phase": "Lägg till fas",
         "No phases yet": "Inga faser än",
         "Break the project into phases, such as initiation, definition and delivery. A phase closes once its concluding document is uploaded.": "Dela upp projektet i faser, till exempel initiering, definition och genomförande. En fas stängs när dess avslutande dokument är uppladdat.",
-        "{hours} hours": "{hours} timmar",
+        "_{hours} hour_::_{hours} hours_": [
+            "{hours} timme",
+            "{hours} timmar"
+        ],
         "Concluding document: {title}": "Avslutande dokument: {title}",
         "Concluding document missing": "Avslutande dokument saknas",
         "Move {title} up": "Flytta upp {title}",
@@ -713,7 +737,10 @@
         "Budget, commitments, actual cost and forecast totalled across a portfolio.": "Budget, åtaganden, faktisk kostnad och prognos summerade för en portfölj.",
         "Subprojects": "Delprojekt",
         "{done} of {total}": "{done} av {total}",
-        "{done} of {total} tasks done, including subprojects": "{done} av {total} uppgifter klara, delprojekt inräknade",
+        "_{done} of {total} task done, including subprojects_::_{done} of {total} tasks done, including subprojects_": [
+            "{done} av {total} uppgift klar, delprojekt inräknade",
+            "{done} av {total} uppgifter klara, delprojekt inräknade"
+        ],
         "Show the subprojects of {title}": "Visa delprojekten under {title}",
         "Hide the subprojects of {title}": "Dölj delprojekten under {title}",
         "Part of": "Del av",
@@ -1365,7 +1392,10 @@
         "Cycle time of each finished task, with the average and the 85th percentile": "Cykeltid för varje slutförd uppgift, med medelvärdet och 85:e percentilen",
         "Slowest tasks": "Långsammaste uppgifterna",
         "cycle {cycle}, lead {lead}": "cykel {cycle}, ledtid {lead}",
-        "{days} days": "{days} dagar",
+        "_{days} day_::_{days} days_": [
+            "{days} dag",
+            "{days} dagar"
+        ],
         "Could not load the flow of this project.": "Projektets flöde kunde inte läsas in.",
         "Last {days} days": "Senaste {days} dagarna",
         "Portfolio flow": "Portföljflöde",

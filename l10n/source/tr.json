@@ -65,7 +65,10 @@
         "No projects match your search": "Aramanızla eşleşen proje yok",
         "Try different search terms or clear the filter.": "Farklı arama terimleri deneyin veya filtreyi temizleyin.",
         "Project color: {color}": "Proje rengi: {color}",
-        "{count} members": "{count} üye",
+        "_{count} member_::_{count} members_": [
+            "{count} üye",
+            "{count} üye"
+        ],
         "members": "üyeler",
         "Project title": "Proje başlığı",
         "Enter project title…": "Proje başlığını girin…",
@@ -179,8 +182,14 @@
         "Blocked": "Blocked",
         "Blocked by": "Blocked by",
         "Blocks": "Blocks",
-        "Blocked by {count} open task(s)": "Blocked by {count} open task(s)",
-        "This task is blocked by {count} unfinished task(s).": "This task is blocked by {count} unfinished task(s).",
+        "_Blocked by {count} open task_::_Blocked by {count} open tasks_": [
+            "{count} açık görev tarafından engellendi",
+            "{count} açık görev tarafından engellendi"
+        ],
+        "_This task is blocked by {count} unfinished task._::_This task is blocked by {count} unfinished tasks._": [
+            "Bu görev {count} tamamlanmamış görev tarafından engelleniyor.",
+            "Bu görev {count} tamamlanmamış görev tarafından engelleniyor."
+        ],
         "Remove dependency": "Remove dependency",
         "No blocking tasks.": "No blocking tasks.",
         "This task blocks no other tasks.": "This task blocks no other tasks.",
@@ -204,9 +213,18 @@
         "Failed to save label": "Failed to save label",
         "This cannot be undone.": "This cannot be undone.",
         "Could not delete label": "Could not delete label",
-        "Delete label \"{title}\"? It will be removed from {count} task.": "Delete label \"{title}\"? It will be removed from {count} task.",
-        "Label deleted and removed from {count} task": "Label deleted and removed from {count} task",
-        "used by {count} task": "used by {count} task",
+        "_Delete label \"{title}\"? It will be removed from {count} task._::_Delete label \"{title}\"? It will be removed from {count} tasks._": [
+            "\"{title}\" etiketi silinsin mi? {count} görevden kaldırılacak.",
+            "\"{title}\" etiketi silinsin mi? {count} görevden kaldırılacak."
+        ],
+        "_Label deleted and removed from {count} task_::_Label deleted and removed from {count} tasks_": [
+            "Etiket silindi ve {count} görevden kaldırıldı",
+            "Etiket silindi ve {count} görevden kaldırıldı"
+        ],
+        "_used by {count} task_::_used by {count} tasks_": [
+            "{count} görev tarafından kullanılıyor",
+            "{count} görev tarafından kullanılıyor"
+        ],
         "Active projects": "Etkin projeler",
         "Archived projects": "Arşivlenmiş projeler",
         "Boards": "Panolar",
@@ -348,7 +366,10 @@
         "Owner": "Sahip",
         "Latest log entries": "Son kayıtlar",
         "Open the log": "Günlüğü aç",
-        "{done} of {total} tasks done": "{total} görevden {done} tanesi tamamlandı",
+        "_{done} of {total} task done_::_{done} of {total} tasks done_": [
+            "{total} görevden {done} tanesi tamamlandı",
+            "{total} görevden {done} tanesi tamamlandı"
+        ],
         "Edit entry": "Kaydı düzenle",
         "Search tasks": "Görevlerde ara",
         "Select all": "Tümünü seç",
@@ -565,7 +586,10 @@
         "Add phase": "Aşama ekle",
         "No phases yet": "Henüz aşama yok",
         "Break the project into phases, such as initiation, definition and delivery. A phase closes once its concluding document is uploaded.": "Projeyi başlatma, tanımlama ve uygulama gibi aşamalara bölün. Bir aşama, kapanış belgesi yüklendiğinde kapanır.",
-        "{hours} hours": "{hours} saat",
+        "_{hours} hour_::_{hours} hours_": [
+            "{hours} saat",
+            "{hours} saat"
+        ],
         "Concluding document: {title}": "Kapanış belgesi: {title}",
         "Concluding document missing": "Kapanış belgesi eksik",
         "Move {title} up": "{title} yukarı taşı",
@@ -713,7 +737,10 @@
         "Budget, commitments, actual cost and forecast totalled across a portfolio.": "Bir portföy genelinde toplanan bütçe, taahhütler, gerçekleşen maliyet ve tahmin.",
         "Subprojects": "Alt projeler",
         "{done} of {total}": "{done}/{total}",
-        "{done} of {total} tasks done, including subprojects": "{done}/{total} görev tamamlandı, alt projeler dahil",
+        "_{done} of {total} task done, including subprojects_::_{done} of {total} tasks done, including subprojects_": [
+            "{done}/{total} görev tamamlandı, alt projeler dahil",
+            "{done}/{total} görev tamamlandı, alt projeler dahil"
+        ],
         "Show the subprojects of {title}": "{title} alt projelerini göster",
         "Hide the subprojects of {title}": "{title} alt projelerini gizle",
         "Part of": "Şunun parçası",
@@ -1365,7 +1392,10 @@
         "Cycle time of each finished task, with the average and the 85th percentile": "Tamamlanan her görevin döngü süresi, ortalama ve 85. yüzdelik ile",
         "Slowest tasks": "En yavaş görevler",
         "cycle {cycle}, lead {lead}": "döngü {cycle}, teslim {lead}",
-        "{days} days": "{days} gün",
+        "_{days} day_::_{days} days_": [
+            "{days} gün",
+            "{days} gün"
+        ],
         "Could not load the flow of this project.": "Bu projenin akışı yüklenemedi.",
         "Last {days} days": "Son {days} gün",
         "Portfolio flow": "Portföy akışı",

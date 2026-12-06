@@ -86,7 +86,8 @@ function appId() {
 
 /**
  * The entries the browser catalogue of a locale carries. English drops every
- * entry that maps a string to itself (see the header note).
+ * entry that renders the same as having none (see the header note and
+ * isIdentity), plural identities included.
  *
  * @param {string} locale - the catalogue's locale, e.g. `en` or `nl`
  * @param {object} translations - key -> translation from the .json
@@ -98,7 +99,7 @@ function browserEntries(locale, translations) {
 	}
 	const kept = {}
 	for (const key of Object.keys(translations)) {
-		if (translations[key] !== key) {
+		if (!isIdentity(key, translations[key])) {
 			kept[key] = translations[key]
 		}
 	}

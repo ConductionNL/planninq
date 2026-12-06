@@ -65,7 +65,11 @@
         "No projects match your search": "Níl aon tionscadal ag teacht le do chuardach",
         "Try different search terms or clear the filter.": "Bain triail as téarmaí cuardaigh éagsúla nó glan an scagaire.",
         "Project color: {color}": "Dath tionscadail: {color}",
-        "{count} members": "{count} ball",
+        "_{count} member_::_{count} members_": [
+            "{count} ball",
+            "{count} ball",
+            "{count} ball"
+        ],
         "members": "baill",
         "Project title": "Teideal tionscadail",
         "Enter project title…": "Iontráil teideal tionscadail…",
@@ -179,8 +183,16 @@
         "Blocked": "Blocked",
         "Blocked by": "Blocked by",
         "Blocks": "Blocks",
-        "Blocked by {count} open task(s)": "Blocked by {count} open task(s)",
-        "This task is blocked by {count} unfinished task(s).": "This task is blocked by {count} unfinished task(s).",
+        "_Blocked by {count} open task_::_Blocked by {count} open tasks_": [
+            "Bac ó {count} tasc oscailte",
+            "Bac ó {count} tasc oscailte",
+            "Bac ó {count} tasc oscailte"
+        ],
+        "_This task is blocked by {count} unfinished task._::_This task is blocked by {count} unfinished tasks._": [
+            "Tá bac ar an tasc seo ó {count} tasc neamhchríochnaithe.",
+            "Tá bac ar an tasc seo ó {count} tasc neamhchríochnaithe.",
+            "Tá bac ar an tasc seo ó {count} tasc neamhchríochnaithe."
+        ],
         "Remove dependency": "Remove dependency",
         "No blocking tasks.": "No blocking tasks.",
         "This task blocks no other tasks.": "This task blocks no other tasks.",
@@ -204,9 +216,21 @@
         "Failed to save label": "Failed to save label",
         "This cannot be undone.": "This cannot be undone.",
         "Could not delete label": "Could not delete label",
-        "Delete label \"{title}\"? It will be removed from {count} task.": "Delete label \"{title}\"? It will be removed from {count} task.",
-        "Label deleted and removed from {count} task": "Label deleted and removed from {count} task",
-        "used by {count} task": "used by {count} task",
+        "_Delete label \"{title}\"? It will be removed from {count} task._::_Delete label \"{title}\"? It will be removed from {count} tasks._": [
+            "An lipéad \"{title}\" a scriosadh? Bainfear é de {count} tasc.",
+            "An lipéad \"{title}\" a scriosadh? Bainfear é de {count} tasc.",
+            "An lipéad \"{title}\" a scriosadh? Bainfear é de {count} tasc."
+        ],
+        "_Label deleted and removed from {count} task_::_Label deleted and removed from {count} tasks_": [
+            "Scriosadh an lipéad agus baineadh de {count} tasc é",
+            "Scriosadh an lipéad agus baineadh de {count} tasc é",
+            "Scriosadh an lipéad agus baineadh de {count} tasc é"
+        ],
+        "_used by {count} task_::_used by {count} tasks_": [
+            "in úsáid ag {count} tasc",
+            "in úsáid ag {count} tasc",
+            "in úsáid ag {count} tasc"
+        ],
         "Active projects": "Tionscadail ghníomhacha",
         "Archived projects": "Tionscadail chartlainne",
         "Boards": "Cláir",
@@ -348,7 +372,11 @@
         "Owner": "Úinéir",
         "Latest log entries": "Na hiontrálacha is déanaí",
         "Open the log": "Oscail an loga",
-        "{done} of {total} tasks done": "{done} as {total} tasc déanta",
+        "_{done} of {total} task done_::_{done} of {total} tasks done_": [
+            "{done} as {total} tasc déanta",
+            "{done} as {total} tasc déanta",
+            "{done} as {total} tasc déanta"
+        ],
         "Edit entry": "Cuir an iontráil in eagar",
         "Search tasks": "Cuardaigh tascanna",
         "Select all": "Roghnaigh gach rud",
@@ -565,7 +593,11 @@
         "Add phase": "Cuir céim leis",
         "No phases yet": "Níl aon chéim fós",
         "Break the project into phases, such as initiation, definition and delivery. A phase closes once its concluding document is uploaded.": "Roinn an tionscadal ina chéimeanna, mar thionscnamh, sainmhíniú agus cur i bhfeidhm. Dúnann céim nuair a uaslódáiltear a doiciméad deiridh.",
-        "{hours} hours": "{hours} uair",
+        "_{hours} hour_::_{hours} hours_": [
+            "{hours} uair",
+            "{hours} uair",
+            "{hours} uair"
+        ],
         "Concluding document: {title}": "Doiciméad deiridh: {title}",
         "Concluding document missing": "Doiciméad deiridh ar iarraidh",
         "Move {title} up": "Bog {title} suas",
@@ -713,7 +745,11 @@
         "Budget, commitments, actual cost and forecast totalled across a portfolio.": "Buiséad, gealltanais, costas iarbhír agus réamhaisnéis iomlánaithe thar phunann.",
         "Subprojects": "Fothionscadail",
         "{done} of {total}": "{done} as {total}",
-        "{done} of {total} tasks done, including subprojects": "{done} as {total} tasc déanta, fothionscadail san áireamh",
+        "_{done} of {total} task done, including subprojects_::_{done} of {total} tasks done, including subprojects_": [
+            "{done} as {total} tasc déanta, fothionscadail san áireamh",
+            "{done} as {total} tasc déanta, fothionscadail san áireamh",
+            "{done} as {total} tasc déanta, fothionscadail san áireamh"
+        ],
         "Show the subprojects of {title}": "Taispeáin fothionscadail {title}",
         "Hide the subprojects of {title}": "Folaigh fothionscadail {title}",
         "Part of": "Cuid de",
@@ -1365,7 +1401,11 @@
         "Cycle time of each finished task, with the average and the 85th percentile": "Am timthrialla gach taisc chríochnaithe, leis an meán agus an 85ú peircintíl",
         "Slowest tasks": "Na tascanna is moille",
         "cycle {cycle}, lead {lead}": "timthriall {cycle}, seachadadh {lead}",
-        "{days} days": "{days} lá",
+        "_{days} day_::_{days} days_": [
+            "{days} lá",
+            "{days} lá",
+            "{days} lá"
+        ],
         "Could not load the flow of this project.": "Níorbh fhéidir sreabhadh an tionscadail seo a lódáil.",
         "Last {days} days": "Na {days} lá deiridh",
         "Portfolio flow": "Sreabhadh punainne",

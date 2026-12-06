@@ -65,7 +65,11 @@
         "No projects match your search": "Проекты не соответствуют поиску",
         "Try different search terms or clear the filter.": "Попробуйте другие условия поиска или сбросьте фильтр.",
         "Project color: {color}": "Цвет проекта: {color}",
-        "{count} members": "{count} участников",
+        "_{count} member_::_{count} members_": [
+            "{count} удзельнік",
+            "{count} удзельнікі",
+            "{count} удзельнікаў"
+        ],
         "members": "участники",
         "Project title": "Название проекта",
         "Enter project title…": "Введите название проекта…",
@@ -179,8 +183,16 @@
         "Blocked": "Blocked",
         "Blocked by": "Blocked by",
         "Blocks": "Blocks",
-        "Blocked by {count} open task(s)": "Blocked by {count} open task(s)",
-        "This task is blocked by {count} unfinished task(s).": "This task is blocked by {count} unfinished task(s).",
+        "_Blocked by {count} open task_::_Blocked by {count} open tasks_": [
+            "Заблакавана {count} адкрытай задачай",
+            "Заблакавана {count} адкрытымі задачамі",
+            "Заблакавана {count} адкрытымі задачамі"
+        ],
+        "_This task is blocked by {count} unfinished task._::_This task is blocked by {count} unfinished tasks._": [
+            "Гэта задача заблакавана {count} незавершанай задачай.",
+            "Гэта задача заблакавана {count} незавершанымі задачамі.",
+            "Гэта задача заблакавана {count} незавершанымі задачамі."
+        ],
         "Remove dependency": "Remove dependency",
         "No blocking tasks.": "No blocking tasks.",
         "This task blocks no other tasks.": "This task blocks no other tasks.",
@@ -204,9 +216,21 @@
         "Failed to save label": "Failed to save label",
         "This cannot be undone.": "This cannot be undone.",
         "Could not delete label": "Could not delete label",
-        "Delete label \"{title}\"? It will be removed from {count} task.": "Delete label \"{title}\"? It will be removed from {count} task.",
-        "Label deleted and removed from {count} task": "Label deleted and removed from {count} task",
-        "used by {count} task": "used by {count} task",
+        "_Delete label \"{title}\"? It will be removed from {count} task._::_Delete label \"{title}\"? It will be removed from {count} tasks._": [
+            "Выдаліць метку «{title}»? Яна будзе прыбрана з {count} задачы.",
+            "Выдаліць метку «{title}»? Яна будзе прыбрана з {count} задач.",
+            "Выдаліць метку «{title}»? Яна будзе прыбрана з {count} задач."
+        ],
+        "_Label deleted and removed from {count} task_::_Label deleted and removed from {count} tasks_": [
+            "Метка выдалена і прыбрана з {count} задачы",
+            "Метка выдалена і прыбрана з {count} задач",
+            "Метка выдалена і прыбрана з {count} задач"
+        ],
+        "_used by {count} task_::_used by {count} tasks_": [
+            "выкарыстоўваецца ў {count} задачы",
+            "выкарыстоўваецца ў {count} задачах",
+            "выкарыстоўваецца ў {count} задачах"
+        ],
         "Active projects": "Актыўныя праекты",
         "Archived projects": "Архіўныя праекты",
         "Boards": "Дошкі",
@@ -348,7 +372,11 @@
         "Owner": "Уладальнік",
         "Latest log entries": "Апошнія запісы",
         "Open the log": "Адкрыць журнал",
-        "{done} of {total} tasks done": "Выканана {done} з {total} задач",
+        "_{done} of {total} task done_::_{done} of {total} tasks done_": [
+            "Выканана {done} з {total} задачы",
+            "Выканана {done} з {total} задач",
+            "Выканана {done} з {total} задач"
+        ],
         "Edit entry": "Рэдагаваць запіс",
         "Search tasks": "Пошук задач",
         "Select all": "Выбраць усё",
@@ -565,7 +593,11 @@
         "Add phase": "Дадаць фазу",
         "No phases yet": "Фаз пакуль няма",
         "Break the project into phases, such as initiation, definition and delivery. A phase closes once its concluding document is uploaded.": "Падзяліце праект на фазы, напрыклад ініцыяцыя, вызначэнне і рэалізацыя. Фаза закрываецца, калі загружаны яе выніковы дакумент.",
-        "{hours} hours": "{hours} гадз",
+        "_{hours} hour_::_{hours} hours_": [
+            "{hours} гадз",
+            "{hours} гадз",
+            "{hours} гадз"
+        ],
         "Concluding document: {title}": "Выніковы дакумент: {title}",
         "Concluding document missing": "Няма выніковага дакумента",
         "Move {title} up": "Перамясціць {title} уверх",
@@ -713,7 +745,11 @@
         "Budget, commitments, actual cost and forecast totalled across a portfolio.": "Бюджэт, абавязацельствы, фактычныя выдаткі і прагноз у суме па партфелі.",
         "Subprojects": "Падпраекты",
         "{done} of {total}": "{done} з {total}",
-        "{done} of {total} tasks done, including subprojects": "Выканана {done} з {total} задач, разам з падпраектамі",
+        "_{done} of {total} task done, including subprojects_::_{done} of {total} tasks done, including subprojects_": [
+            "Выканана {done} з {total} задачы, разам з падпраектамі",
+            "Выканана {done} з {total} задач, разам з падпраектамі",
+            "Выканана {done} з {total} задач, разам з падпраектамі"
+        ],
         "Show the subprojects of {title}": "Паказаць падпраекты {title}",
         "Hide the subprojects of {title}": "Схаваць падпраекты {title}",
         "Part of": "Уваходзіць у",
@@ -1365,7 +1401,11 @@
         "Cycle time of each finished task, with the average and the 85th percentile": "Час цыкла кожнай завершанай задачы з сярэднім і 85-м процентылем",
         "Slowest tasks": "Самыя павольныя задачы",
         "cycle {cycle}, lead {lead}": "цыкл {cycle}, выкананне {lead}",
-        "{days} days": "{days} дз.",
+        "_{days} day_::_{days} days_": [
+            "{days} дз.",
+            "{days} дз.",
+            "{days} дз."
+        ],
         "Could not load the flow of this project.": "Не ўдалося загрузіць паток гэтага праекта.",
         "Last {days} days": "Апошнія {days} дз.",
         "Portfolio flow": "Паток партфеля",

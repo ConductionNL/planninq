@@ -65,7 +65,10 @@
         "No projects match your search": "Nessun progetto corrisponde alla ricerca",
         "Try different search terms or clear the filter.": "Prova termini di ricerca diversi o cancella il filtro.",
         "Project color: {color}": "Colore progetto: {color}",
-        "{count} members": "{count} membri",
+        "_{count} member_::_{count} members_": [
+            "{count} commembers",
+            "{count} commembers"
+        ],
         "members": "membri",
         "Project title": "Titolo del progetto",
         "Enter project title…": "Inserisci il titolo del progetto…",
@@ -179,8 +182,14 @@
         "Blocked": "Blocked",
         "Blocked by": "Blocked by",
         "Blocks": "Blocks",
-        "Blocked by {count} open task(s)": "Blocked by {count} open task(s)",
-        "This task is blocked by {count} unfinished task(s).": "This task is blocked by {count} unfinished task(s).",
+        "_Blocked by {count} open task_::_Blocked by {count} open tasks_": [
+            "Bloccà da {count} incumbensas avertas",
+            "Bloccà da {count} incumbensas avertas"
+        ],
+        "_This task is blocked by {count} unfinished task._::_This task is blocked by {count} unfinished tasks._": [
+            "Questa incumbensa è bloccada da {count} incumbensas betg terminadas.",
+            "Questa incumbensa è bloccada da {count} incumbensas betg terminadas."
+        ],
         "Remove dependency": "Remove dependency",
         "No blocking tasks.": "No blocking tasks.",
         "This task blocks no other tasks.": "This task blocks no other tasks.",
@@ -204,9 +213,18 @@
         "Failed to save label": "Failed to save label",
         "This cannot be undone.": "This cannot be undone.",
         "Could not delete label": "Could not delete label",
-        "Delete label \"{title}\"? It will be removed from {count} task.": "Delete label \"{title}\"? It will be removed from {count} task.",
-        "Label deleted and removed from {count} task": "Label deleted and removed from {count} task",
-        "used by {count} task": "used by {count} task",
+        "_Delete label \"{title}\"? It will be removed from {count} task._::_Delete label \"{title}\"? It will be removed from {count} tasks._": [
+            "Stizzar l'etichetta \"{title}\"? Ella vegn allontanada da {count} incumbensas.",
+            "Stizzar l'etichetta \"{title}\"? Ella vegn allontanada da {count} incumbensas."
+        ],
+        "_Label deleted and removed from {count} task_::_Label deleted and removed from {count} tasks_": [
+            "Etichetta stizzada ed allontanada da {count} incumbensas",
+            "Etichetta stizzada ed allontanada da {count} incumbensas"
+        ],
+        "_used by {count} task_::_used by {count} tasks_": [
+            "duvrà da {count} incumbensas",
+            "duvrà da {count} incumbensas"
+        ],
         "Active projects": "Projects activs",
         "Archived projects": "Projects archivads",
         "Boards": "Tavlas",
@@ -348,7 +366,10 @@
         "Owner": "Possessur",
         "Latest log entries": "Ultimas inscripziuns",
         "Open the log": "Avrir il protocol",
-        "{done} of {total} tasks done": "{done} da {total} incumbensas terminadas",
+        "_{done} of {total} task done_::_{done} of {total} tasks done_": [
+            "{done} da {total} incumbensas terminadas",
+            "{done} da {total} incumbensas terminadas"
+        ],
         "Edit entry": "Modifitgar l'inscripziun",
         "Search tasks": "Tschertgar incumbensas",
         "Select all": "Tscherner tut",
@@ -565,7 +586,10 @@
         "Add phase": "Agiuntar ina fasa",
         "No phases yet": "Anc naginas fasas",
         "Break the project into phases, such as initiation, definition and delivery. A phase closes once its concluding document is uploaded.": "Parta il project en fasas, sco iniziaziun, definiziun e realisaziun. Ina fasa vegn serrada uschespert che ses document da conclusiun è chargià si.",
-        "{hours} hours": "{hours} uras",
+        "_{hours} hour_::_{hours} hours_": [
+            "{hours} uras",
+            "{hours} uras"
+        ],
         "Concluding document: {title}": "Document da conclusiun: {title}",
         "Concluding document missing": "Document da conclusiun manca",
         "Move {title} up": "Spustar {title} ensi",
@@ -713,7 +737,10 @@
         "Budget, commitments, actual cost and forecast totalled across a portfolio.": "Budget, obligaziuns, custs effectivs e prognosa summads per in portfolio.",
         "Subprojects": "Sutprojects",
         "{done} of {total}": "{done} da {total}",
-        "{done} of {total} tasks done, including subprojects": "{done} da {total} incumbensas terminadas, inclus ils sutprojects",
+        "_{done} of {total} task done, including subprojects_::_{done} of {total} tasks done, including subprojects_": [
+            "{done} da {total} incumbensas terminadas, inclus ils sutprojects",
+            "{done} da {total} incumbensas terminadas, inclus ils sutprojects"
+        ],
         "Show the subprojects of {title}": "Mussar ils sutprojects da {title}",
         "Hide the subprojects of {title}": "Zuppentar ils sutprojects da {title}",
         "Part of": "Part da",
@@ -1365,7 +1392,10 @@
         "Cycle time of each finished task, with the average and the 85th percentile": "Temp da ciclus da mintga incumbensa terminada, cun la media ed il 85avel percentil",
         "Slowest tasks": "Las incumbensas las pli plaunas",
         "cycle {cycle}, lead {lead}": "ciclus {cycle}, furniziun {lead}",
-        "{days} days": "{days} dis",
+        "_{days} day_::_{days} days_": [
+            "{days} dis",
+            "{days} dis"
+        ],
         "Could not load the flow of this project.": "Betg pussaivel da chargiar il flux da quest project.",
         "Last {days} days": "Ultims {days} dis",
         "Portfolio flow": "Flux dal portfolio",

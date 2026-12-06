@@ -279,7 +279,7 @@ export default {
 		 */
 		progressText(release) {
 			const { done, total } = releaseProgress(release, this.tasks)
-			return this.t('planninq', '{done} of {total} tasks done', { done, total })
+			return this.n('planninq', '{done} of {total} task done', '{done} of {total} tasks done', total, { done, total })
 		},
 
 		/**

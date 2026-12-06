@@ -349,7 +349,7 @@ export default {
 		 */
 		progressText(progress) {
 			return progress.total
-				? this.t('planninq', '{done} of {total} tasks done', progress)
+				? this.n('planninq', '{done} of {total} task done', '{done} of {total} tasks done', progress.total, progress)
 				: this.t('planninq', 'No tasks yet')
 		},
 

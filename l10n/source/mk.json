@@ -65,7 +65,10 @@
         "No projects match your search": "Nijedan projekt ne odgovara vašoj pretrazi",
         "Try different search terms or clear the filter.": "Pokušajte s različitim pojmovima za pretragu ili obrišite filtar.",
         "Project color: {color}": "Boja projekta: {color}",
-        "{count} members": "{count} članova",
+        "_{count} member_::_{count} members_": [
+            "{count} член",
+            "{count} членови"
+        ],
         "members": "članovi",
         "Project title": "Naslov projekta",
         "Enter project title…": "Unesite naslov projekta…",
@@ -179,8 +182,14 @@
         "Blocked": "Blocked",
         "Blocked by": "Blocked by",
         "Blocks": "Blocks",
-        "Blocked by {count} open task(s)": "Blocked by {count} open task(s)",
-        "This task is blocked by {count} unfinished task(s).": "This task is blocked by {count} unfinished task(s).",
+        "_Blocked by {count} open task_::_Blocked by {count} open tasks_": [
+            "Блокирана од {count} отворена задача",
+            "Блокирана од {count} отворени задачи"
+        ],
+        "_This task is blocked by {count} unfinished task._::_This task is blocked by {count} unfinished tasks._": [
+            "Оваа задача е блокирана од {count} недовршена задача.",
+            "Оваа задача е блокирана од {count} недовршени задачи."
+        ],
         "Remove dependency": "Remove dependency",
         "No blocking tasks.": "No blocking tasks.",
         "This task blocks no other tasks.": "This task blocks no other tasks.",
@@ -204,9 +213,18 @@
         "Failed to save label": "Failed to save label",
         "This cannot be undone.": "This cannot be undone.",
         "Could not delete label": "Could not delete label",
-        "Delete label \"{title}\"? It will be removed from {count} task.": "Delete label \"{title}\"? It will be removed from {count} task.",
-        "Label deleted and removed from {count} task": "Label deleted and removed from {count} task",
-        "used by {count} task": "used by {count} task",
+        "_Delete label \"{title}\"? It will be removed from {count} task._::_Delete label \"{title}\"? It will be removed from {count} tasks._": [
+            "Да се избрише ознаката „{title}“? Ќе биде отстранета од {count} задача.",
+            "Да се избрише ознаката „{title}“? Ќе биде отстранета од {count} задачи."
+        ],
+        "_Label deleted and removed from {count} task_::_Label deleted and removed from {count} tasks_": [
+            "Ознаката е избришана и отстранета од {count} задача",
+            "Ознаката е избришана и отстранета од {count} задачи"
+        ],
+        "_used by {count} task_::_used by {count} tasks_": [
+            "користена од {count} задача",
+            "користена од {count} задачи"
+        ],
         "Active projects": "Активни проекти",
         "Archived projects": "Архивирани проекти",
         "Boards": "Табли",
@@ -348,7 +366,10 @@
         "Owner": "Сопственик",
         "Latest log entries": "Најнови записи",
         "Open the log": "Отвори го дневникот",
-        "{done} of {total} tasks done": "Завршени {done} од {total} задачи",
+        "_{done} of {total} task done_::_{done} of {total} tasks done_": [
+            "Завршена {done} од {total} задача",
+            "Завршени {done} од {total} задачи"
+        ],
         "Edit entry": "Уреди запис",
         "Search tasks": "Пребарај задачи",
         "Select all": "Избери ги сите",
@@ -565,7 +586,10 @@
         "Add phase": "Додај фаза",
         "No phases yet": "Сè уште нема фази",
         "Break the project into phases, such as initiation, definition and delivery. A phase closes once its concluding document is uploaded.": "Поделете го проектот на фази, како започнување, дефиниција и реализација. Фазата се затвора кога ќе се прикачи нејзиниот завршен документ.",
-        "{hours} hours": "{hours} часа",
+        "_{hours} hour_::_{hours} hours_": [
+            "{hours} час",
+            "{hours} часа"
+        ],
         "Concluding document: {title}": "Завршен документ: {title}",
         "Concluding document missing": "Недостасува завршен документ",
         "Move {title} up": "Помести {title} нагоре",
@@ -713,7 +737,10 @@
         "Budget, commitments, actual cost and forecast totalled across a portfolio.": "Буџет, обврски, реален трошок и прогноза собрани за портфолио.",
         "Subprojects": "Потпроекти",
         "{done} of {total}": "{done} од {total}",
-        "{done} of {total} tasks done, including subprojects": "{done} од {total} задачи завршени, вклучувајќи потпроекти",
+        "_{done} of {total} task done, including subprojects_::_{done} of {total} tasks done, including subprojects_": [
+            "{done} од {total} задача завршена, вклучувајќи потпроекти",
+            "{done} од {total} задачи завршени, вклучувајќи потпроекти"
+        ],
         "Show the subprojects of {title}": "Прикажи ги потпроектите на {title}",
         "Hide the subprojects of {title}": "Скриј ги потпроектите на {title}",
         "Part of": "Дел од",
@@ -1365,7 +1392,10 @@
         "Cycle time of each finished task, with the average and the 85th percentile": "Време на циклус на секоја завршена задача, со просекот и 85. перцентил",
         "Slowest tasks": "Најбавни задачи",
         "cycle {cycle}, lead {lead}": "циклус {cycle}, испорака {lead}",
-        "{days} days": "{days} дена",
+        "_{days} day_::_{days} days_": [
+            "{days} ден",
+            "{days} дена"
+        ],
         "Could not load the flow of this project.": "Текот на овој проект не може да се вчита.",
         "Last {days} days": "Последните {days} дена",
         "Portfolio flow": "Тек на портфолио",

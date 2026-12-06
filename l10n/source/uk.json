@@ -65,7 +65,11 @@
         "No projects match your search": "Проекты не соответствуют поиску",
         "Try different search terms or clear the filter.": "Попробуйте другие условия поиска или сбросьте фильтр.",
         "Project color: {color}": "Цвет проекта: {color}",
-        "{count} members": "{count} участников",
+        "_{count} member_::_{count} members_": [
+            "{count} учасник",
+            "{count} учасники",
+            "{count} учасників"
+        ],
         "members": "участники",
         "Project title": "Название проекта",
         "Enter project title…": "Введите название проекта…",
@@ -179,8 +183,16 @@
         "Blocked": "Blocked",
         "Blocked by": "Blocked by",
         "Blocks": "Blocks",
-        "Blocked by {count} open task(s)": "Blocked by {count} open task(s)",
-        "This task is blocked by {count} unfinished task(s).": "This task is blocked by {count} unfinished task(s).",
+        "_Blocked by {count} open task_::_Blocked by {count} open tasks_": [
+            "Заблоковано {count} відкритим завданням",
+            "Заблоковано {count} відкритими завданнями",
+            "Заблоковано {count} відкритими завданнями"
+        ],
+        "_This task is blocked by {count} unfinished task._::_This task is blocked by {count} unfinished tasks._": [
+            "Це завдання заблоковано {count} незавершеним завданням.",
+            "Це завдання заблоковано {count} незавершеними завданнями.",
+            "Це завдання заблоковано {count} незавершеними завданнями."
+        ],
         "Remove dependency": "Remove dependency",
         "No blocking tasks.": "No blocking tasks.",
         "This task blocks no other tasks.": "This task blocks no other tasks.",
@@ -204,9 +216,21 @@
         "Failed to save label": "Failed to save label",
         "This cannot be undone.": "This cannot be undone.",
         "Could not delete label": "Could not delete label",
-        "Delete label \"{title}\"? It will be removed from {count} task.": "Delete label \"{title}\"? It will be removed from {count} task.",
-        "Label deleted and removed from {count} task": "Label deleted and removed from {count} task",
-        "used by {count} task": "used by {count} task",
+        "_Delete label \"{title}\"? It will be removed from {count} task._::_Delete label \"{title}\"? It will be removed from {count} tasks._": [
+            "Видалити мітку «{title}»? Її буде прибрано з {count} завдання.",
+            "Видалити мітку «{title}»? Її буде прибрано з {count} завдань.",
+            "Видалити мітку «{title}»? Її буде прибрано з {count} завдань."
+        ],
+        "_Label deleted and removed from {count} task_::_Label deleted and removed from {count} tasks_": [
+            "Мітку видалено й прибрано з {count} завдання",
+            "Мітку видалено й прибрано з {count} завдань",
+            "Мітку видалено й прибрано з {count} завдань"
+        ],
+        "_used by {count} task_::_used by {count} tasks_": [
+            "використовується в {count} завданні",
+            "використовується в {count} завданнях",
+            "використовується в {count} завданнях"
+        ],
         "Active projects": "Активні проєкти",
         "Archived projects": "Архівовані проєкти",
         "Boards": "Дошки",
@@ -348,7 +372,11 @@
         "Owner": "Власник",
         "Latest log entries": "Останні записи",
         "Open the log": "Відкрити журнал",
-        "{done} of {total} tasks done": "Виконано {done} з {total} завдань",
+        "_{done} of {total} task done_::_{done} of {total} tasks done_": [
+            "Виконано {done} з {total} завдання",
+            "Виконано {done} з {total} завдань",
+            "Виконано {done} з {total} завдань"
+        ],
         "Edit entry": "Редагувати запис",
         "Search tasks": "Пошук завдань",
         "Select all": "Вибрати все",
@@ -565,7 +593,11 @@
         "Add phase": "Додати фазу",
         "No phases yet": "Фаз ще немає",
         "Break the project into phases, such as initiation, definition and delivery. A phase closes once its concluding document is uploaded.": "Поділіть проєкт на фази, наприклад ініціація, визначення та реалізація. Фаза закривається, коли завантажено її підсумковий документ.",
-        "{hours} hours": "{hours} год",
+        "_{hours} hour_::_{hours} hours_": [
+            "{hours} год",
+            "{hours} год",
+            "{hours} год"
+        ],
         "Concluding document: {title}": "Підсумковий документ: {title}",
         "Concluding document missing": "Бракує підсумкового документа",
         "Move {title} up": "Перемістити {title} вгору",
@@ -713,7 +745,11 @@
         "Budget, commitments, actual cost and forecast totalled across a portfolio.": "Бюджет, зобов'язання, фактичні витрати й прогноз у сумі за портфелем.",
         "Subprojects": "Підпроєкти",
         "{done} of {total}": "{done} з {total}",
-        "{done} of {total} tasks done, including subprojects": "Виконано {done} з {total} завдань, з підпроєктами",
+        "_{done} of {total} task done, including subprojects_::_{done} of {total} tasks done, including subprojects_": [
+            "Виконано {done} з {total} завдання, з підпроєктами",
+            "Виконано {done} з {total} завдань, з підпроєктами",
+            "Виконано {done} з {total} завдань, з підпроєктами"
+        ],
         "Show the subprojects of {title}": "Показати підпроєкти {title}",
         "Hide the subprojects of {title}": "Приховати підпроєкти {title}",
         "Part of": "Входить до",
@@ -1365,7 +1401,11 @@
         "Cycle time of each finished task, with the average and the 85th percentile": "Час циклу кожного завершеного завдання із середнім і 85-м процентилем",
         "Slowest tasks": "Найповільніші завдання",
         "cycle {cycle}, lead {lead}": "цикл {cycle}, виконання {lead}",
-        "{days} days": "{days} дн.",
+        "_{days} day_::_{days} days_": [
+            "{days} дн.",
+            "{days} дн.",
+            "{days} дн."
+        ],
         "Could not load the flow of this project.": "Не вдалося завантажити потік цього проєкту.",
         "Last {days} days": "Останні {days} дн.",
         "Portfolio flow": "Потік портфеля",

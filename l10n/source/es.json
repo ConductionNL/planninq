@@ -65,7 +65,10 @@
         "No projects match your search": "Ningún proyecto coincide con su búsqueda",
         "Try different search terms or clear the filter.": "Pruebe términos de búsqueda diferentes o borre el filtro.",
         "Project color: {color}": "Color del proyecto: {color}",
-        "{count} members": "{count} miembros",
+        "_{count} member_::_{count} members_": [
+            "{count} miembro",
+            "{count} miembros"
+        ],
         "members": "miembros",
         "Project title": "Título del proyecto",
         "Enter project title…": "Introducir título del proyecto…",
@@ -179,8 +182,14 @@
         "Blocked": "Bloqueado",
         "Blocked by": "Bloqueado por",
         "Blocks": "Bloquea",
-        "Blocked by {count} open task(s)": "Bloqueado por {count} tarea(s) abierta(s)",
-        "This task is blocked by {count} unfinished task(s).": "Esta tarea está bloqueada por {count} tarea(s) sin terminar.",
+        "_Blocked by {count} open task_::_Blocked by {count} open tasks_": [
+            "Bloqueada por {count} tarea abierta",
+            "Bloqueada por {count} tareas abiertas"
+        ],
+        "_This task is blocked by {count} unfinished task._::_This task is blocked by {count} unfinished tasks._": [
+            "Esta tarea está bloqueada por {count} tarea sin terminar.",
+            "Esta tarea está bloqueada por {count} tareas sin terminar."
+        ],
         "Remove dependency": "Eliminar dependencia",
         "No blocking tasks.": "No hay tareas que bloqueen.",
         "This task blocks no other tasks.": "Esta tarea no bloquea otras tareas.",
@@ -204,9 +213,18 @@
         "Failed to save label": "No se pudo guardar la etiqueta",
         "This cannot be undone.": "Esto no se puede deshacer.",
         "Could not delete label": "No se pudo eliminar la etiqueta",
-        "Delete label \"{title}\"? It will be removed from {count} task.": "¿Eliminar la etiqueta \"{title}\"? Se quitará de {count} tarea.",
-        "Label deleted and removed from {count} task": "Etiqueta eliminada y quitada de {count} tarea",
-        "used by {count} task": "usada por {count} tarea",
+        "_Delete label \"{title}\"? It will be removed from {count} task._::_Delete label \"{title}\"? It will be removed from {count} tasks._": [
+            "¿Eliminar la etiqueta \"{title}\"? Se quitará de {count} tarea.",
+            "¿Eliminar la etiqueta \"{title}\"? Se quitará de {count} tareas."
+        ],
+        "_Label deleted and removed from {count} task_::_Label deleted and removed from {count} tasks_": [
+            "Etiqueta eliminada y quitada de {count} tarea",
+            "Etiqueta eliminada y quitada de {count} tareas"
+        ],
+        "_used by {count} task_::_used by {count} tasks_": [
+            "usada por {count} tarea",
+            "usada por {count} tareas"
+        ],
         "Active projects": "Proyectos activos",
         "Archived projects": "Proyectos archivados",
         "Boards": "Tableros",
@@ -348,7 +366,10 @@
         "Owner": "Propietario",
         "Latest log entries": "Últimas entradas",
         "Open the log": "Abrir el registro",
-        "{done} of {total} tasks done": "{done} de {total} tareas hechas",
+        "_{done} of {total} task done_::_{done} of {total} tasks done_": [
+            "{done} de {total} tarea hecha",
+            "{done} de {total} tareas hechas"
+        ],
         "Edit entry": "Editar entrada",
         "Search tasks": "Buscar tareas",
         "Select all": "Seleccionar todo",
@@ -565,7 +586,10 @@
         "Add phase": "Añadir fase",
         "No phases yet": "Aún no hay fases",
         "Break the project into phases, such as initiation, definition and delivery. A phase closes once its concluding document is uploaded.": "Divide el proyecto en fases, como iniciación, definición y ejecución. Una fase se cierra cuando se sube su documento de cierre.",
-        "{hours} hours": "{hours} horas",
+        "_{hours} hour_::_{hours} hours_": [
+            "{hours} hora",
+            "{hours} horas"
+        ],
         "Concluding document: {title}": "Documento de cierre: {title}",
         "Concluding document missing": "Falta el documento de cierre",
         "Move {title} up": "Subir {title}",
@@ -713,7 +737,10 @@
         "Budget, commitments, actual cost and forecast totalled across a portfolio.": "Presupuesto, compromisos, coste real y previsión sumados en una cartera.",
         "Subprojects": "Subproyectos",
         "{done} of {total}": "{done} de {total}",
-        "{done} of {total} tasks done, including subprojects": "{done} de {total} tareas hechas, subproyectos incluidos",
+        "_{done} of {total} task done, including subprojects_::_{done} of {total} tasks done, including subprojects_": [
+            "{done} de {total} tarea hecha, subproyectos incluidos",
+            "{done} de {total} tareas hechas, subproyectos incluidos"
+        ],
         "Show the subprojects of {title}": "Mostrar los subproyectos de {title}",
         "Hide the subprojects of {title}": "Ocultar los subproyectos de {title}",
         "Part of": "Forma parte de",
@@ -1365,7 +1392,10 @@
         "Cycle time of each finished task, with the average and the 85th percentile": "Tiempo de ciclo de cada tarea terminada, con la media y el percentil 85",
         "Slowest tasks": "Tareas más lentas",
         "cycle {cycle}, lead {lead}": "ciclo {cycle}, plazo {lead}",
-        "{days} days": "{days} días",
+        "_{days} day_::_{days} days_": [
+            "{days} día",
+            "{days} días"
+        ],
         "Could not load the flow of this project.": "No se pudo cargar el flujo de este proyecto.",
         "Last {days} days": "Últimos {days} días",
         "Portfolio flow": "Flujo de la cartera",
