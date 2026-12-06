@@ -1,7 +1,7 @@
 <!-- SPDX-FileCopyrightText: 2026 Conduction B.V. <info@conduction.nl> -->
 <!-- SPDX-License-Identifier: EUPL-1.2 -->
 <template>
-	<NcDialog
+	<CnDialog
 		v-model:open="open"
 		:name="t('planninq', 'Review project request')"
 		:noClose="saving"
@@ -64,11 +64,12 @@
 				{{ t('planninq', 'Cancel') }}
 			</NcButton>
 		</template>
-	</NcDialog>
+	</CnDialog>
 </template>
 
 <script>
-import { NcButton, NcDialog, NcTextArea } from '@nextcloud/vue'
+import { CnDialog } from '@conduction/nextcloud-vue'
+import { NcButton, NcTextArea } from '@nextcloud/vue'
 import { useProjectsStore } from '../store/projects.js'
 
 /**
@@ -83,7 +84,7 @@ import { useProjectsStore } from '../store/projects.js'
 export default {
 	name: 'ProjectRequestReviewDialog',
 
-	components: { NcButton, NcDialog, NcTextArea },
+	components: { NcButton, CnDialog, NcTextArea },
 
 	props: {
 		/** The requested project. */

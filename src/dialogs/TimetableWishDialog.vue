@@ -1,7 +1,7 @@
 <!-- SPDX-FileCopyrightText: 2026 Conduction B.V. <info@conduction.nl> -->
 <!-- SPDX-License-Identifier: EUPL-1.2 -->
 <template>
-	<NcDialog
+	<CnDialog
 		v-if="show"
 		:name="item ? t('planninq', 'Edit wish') : t('planninq', 'New wish')"
 		size="normal"
@@ -117,10 +117,11 @@
 				@cancel="close()"
 				@save="save" />
 		</template>
-	</NcDialog>
+	</CnDialog>
 </template>
 
 <script>
+import { CnDialog } from '@conduction/nextcloud-vue'
 /**
  * TimetableWishDialog.
  *
@@ -133,7 +134,7 @@
  * @spec openspec/changes/archive/2026-09-30-timetabling-generator/tasks.md#task-3.1
  */
 import { getDayNames } from '@nextcloud/l10n'
-import { NcCheckboxRadioSwitch, NcDialog, NcSelect, NcTextArea, NcTextField } from '@nextcloud/vue'
+import { NcCheckboxRadioSwitch, NcSelect, NcTextArea, NcTextField } from '@nextcloud/vue'
 import DialogSaveActions from '../components/DialogSaveActions.vue'
 import { useSettingsStore } from '../store/modules/settings.js'
 import { gridRows, PERIOD_KINDS, readGrid, togglePeriod, wishForm, wishPayload, wishProblems } from '../utils/timetableWishes.js'
@@ -144,7 +145,7 @@ export default {
 	components: {
 		DialogSaveActions,
 		NcCheckboxRadioSwitch,
-		NcDialog,
+		CnDialog,
 		NcSelect,
 		NcTextArea,
 		NcTextField,

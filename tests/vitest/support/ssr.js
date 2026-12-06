@@ -165,7 +165,7 @@ function clickButtons(registry, log) {
 }
 
 /**
- * Close every rendered dialog stub the way NcDialog does, and note what each
+ * Close every rendered dialog stub the way CnDialog (over NcDialog) does, and note what each
  * close did.
  *
  * @param {Array} registry - the rendered stubs
@@ -173,7 +173,7 @@ function clickButtons(registry, log) {
  * @return {Array<string>} one line per dialog: the effects of its closing event
  */
 function closeDialogs(registry, log) {
-	return registry.filter((entry) => entry.name === 'NcDialog').map((entry, index) => {
+	return registry.filter((entry) => entry.name === 'CnDialog' || entry.name === 'NcDialog').map((entry, index) => {
 		const start = log.length
 		const onClosing = entry.attrs.onClosing
 		for (const handler of Array.isArray(onClosing) ? onClosing : [onClosing].filter(Boolean)) {

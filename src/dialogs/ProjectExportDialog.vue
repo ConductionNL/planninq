@@ -1,7 +1,7 @@
 <!-- SPDX-FileCopyrightText: 2026 Conduction B.V. <info@conduction.nl> -->
 <!-- SPDX-License-Identifier: EUPL-1.2 -->
 <template>
-	<NcDialog
+	<CnDialog
 		v-model:open="open"
 		:name="t('planninq', 'Export project')"
 		@close="$emit('close')">
@@ -27,10 +27,11 @@
 				{{ t('planninq', 'Cancel') }}
 			</NcButton>
 		</template>
-	</NcDialog>
+	</CnDialog>
 </template>
 
 <script>
+import { CnDialog } from '@conduction/nextcloud-vue'
 import { showSuccess } from '@nextcloud/dialogs'
 /**
  * ProjectExportDialog.
@@ -40,13 +41,13 @@ import { showSuccess } from '@nextcloud/dialogs'
  *
  * @spec openspec/changes/archive/2026-11-24-project-data-export/tasks.md#task-4.2
  */
-import { NcButton, NcDialog, NcLoadingIcon } from '@nextcloud/vue'
+import { NcButton, NcLoadingIcon } from '@nextcloud/vue'
 import { exportErrorMessage, startProjectExport } from '../api/projectExport.js'
 
 export default {
 	name: 'ProjectExportDialog',
 
-	components: { NcButton, NcDialog, NcLoadingIcon },
+	components: { NcButton, CnDialog, NcLoadingIcon },
 
 	props: {
 		projectId: {

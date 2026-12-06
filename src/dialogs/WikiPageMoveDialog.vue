@@ -1,7 +1,7 @@
 <!-- SPDX-FileCopyrightText: 2026 Conduction B.V. <info@conduction.nl> -->
 <!-- SPDX-License-Identifier: EUPL-1.2 -->
 <template>
-	<NcDialog
+	<CnDialog
 		:name="t('planninq', 'Move {title}', { title: pageTitle })"
 		data-testid="wiki-move-dialog"
 		@closing="$emit('close')">
@@ -23,10 +23,11 @@
 				{{ t('planninq', 'Move') }}
 			</NcButton>
 		</template>
-	</NcDialog>
+	</CnDialog>
 </template>
 
 <script>
+import { CnDialog } from '@conduction/nextcloud-vue'
 /**
  * WikiPageMoveDialog.
  *
@@ -37,7 +38,7 @@
  *
  * @spec openspec/changes/projects-wiki/tasks.md#task-3.2
  */
-import { NcButton, NcDialog, NcSelect } from '@nextcloud/vue'
+import { NcButton, NcSelect } from '@nextcloud/vue'
 import { breadcrumb, moveTargets, nextOrder, pageId, parentOf } from '../utils/wikiTree.js'
 
 export default {
@@ -45,7 +46,7 @@ export default {
 
 	components: {
 		NcButton,
-		NcDialog,
+		CnDialog,
 		NcSelect,
 	},
 

@@ -1,7 +1,7 @@
 <!-- SPDX-FileCopyrightText: 2026 Conduction B.V. <info@conduction.nl> -->
 <!-- SPDX-License-Identifier: EUPL-1.2 -->
 <template>
-	<NcDialog
+	<CnDialog
 		:name="view ? t('planninq', 'Edit view') : t('planninq', 'New view')"
 		@closing="$emit('close')">
 		<template #default>
@@ -51,10 +51,11 @@
 				{{ t('planninq', 'Save') }}
 			</NcButton>
 		</template>
-	</NcDialog>
+	</CnDialog>
 </template>
 
 <script>
+import { CnDialog } from '@conduction/nextcloud-vue'
 /**
  * ProjectsViewEditDialog: name a cross-project view, pick its projects from
  * the user's own projects and the people it is shared with, from the members
@@ -62,7 +63,7 @@
  *
  * @spec openspec/changes/archive/2026-09-30-boards-cross-project-board/tasks.md#task-3.1
  */
-import { NcButton, NcDialog, NcSelect, NcTextField } from '@nextcloud/vue'
+import { NcButton, NcSelect, NcTextField } from '@nextcloud/vue'
 import dialogSave from '../mixins/dialogSave.js'
 import { useProjectsStore } from '../store/projects.js'
 import { MAX_VIEW_PROJECTS, viewPayload, viewProblems } from '../utils/projectsView.js'
@@ -71,7 +72,7 @@ import { memberOptions } from '../utils/taskPeople.js'
 export default {
 	name: 'ProjectsViewEditDialog',
 
-	components: { NcButton, NcDialog, NcSelect, NcTextField },
+	components: { NcButton, CnDialog, NcSelect, NcTextField },
 
 	mixins: [dialogSave],
 

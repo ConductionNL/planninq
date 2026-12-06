@@ -1,7 +1,7 @@
 <!-- SPDX-FileCopyrightText: 2026 Conduction B.V. <info@conduction.nl> -->
 <!-- SPDX-License-Identifier: EUPL-1.2 -->
 <template>
-	<NcDialog :name="t('planninq', 'Import from Microsoft Project')" size="normal" @closing="$emit('close')">
+	<CnDialog :name="t('planninq', 'Import from Microsoft Project')" size="normal" @closing="$emit('close')">
 		<template #default>
 			<div class="msproject-import" data-testid="msproject-import-dialog">
 				<p>{{ t('planninq', 'Choose a plan saved from Microsoft Project in its XML format. Nothing is imported until you confirm.') }}</p>
@@ -76,10 +76,11 @@
 				{{ t('planninq', 'Import') }}
 			</NcButton>
 		</template>
-	</NcDialog>
+	</CnDialog>
 </template>
 
 <script>
+import { CnDialog } from '@conduction/nextcloud-vue'
 /**
  * MsProjectImportDialog.
  *
@@ -91,7 +92,7 @@
  *
  * @spec openspec/changes/integration-msproject-import/tasks.md#task-3.1
  */
-import { NcButton, NcDialog, NcLoadingIcon } from '@nextcloud/vue'
+import { NcButton, NcLoadingIcon } from '@nextcloud/vue'
 import { importPlan, previewPlan } from '../api/msprojectImport.js'
 import projectDialog from '../mixins/projectDialog.js'
 import { COUNT_KINDS, fileRefusal, lossList, refusalReason } from '../utils/msprojectImport.js'
@@ -101,7 +102,7 @@ export default {
 
 	components: {
 		NcButton,
-		NcDialog,
+		CnDialog,
 		NcLoadingIcon,
 	},
 

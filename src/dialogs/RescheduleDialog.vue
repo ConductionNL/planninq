@@ -1,6 +1,6 @@
 <!-- SPDX-License-Identifier: EUPL-1.2 -->
 <template>
-	<NcDialog :name="t('planninq', 'Move the tasks that wait for {title}?', { title: task.title })" @closing="$emit('cancel')">
+	<CnDialog :name="t('planninq', 'Move the tasks that wait for {title}?', { title: task.title })" @closing="$emit('cancel')">
 		<template #default>
 			<p>{{ t('planninq', 'These tasks wait for it and would start after its new due date:') }}</p>
 			<p v-if="moves.length > limit" data-testid="reschedule-count">
@@ -43,12 +43,13 @@
 				{{ t('planninq', 'Move all') }}
 			</NcButton>
 		</template>
-	</NcDialog>
+	</CnDialog>
 </template>
 
 <script>
+import { CnDialog } from '@conduction/nextcloud-vue'
 import { translate as t } from '@nextcloud/l10n'
-import { NcButton, NcDialog } from '@nextcloud/vue'
+import { NcButton } from '@nextcloud/vue'
 
 /**
  * RescheduleDialog: the preview of the tasks a slip would push, with Move
@@ -61,7 +62,7 @@ export default {
 
 	components: {
 		NcButton,
-		NcDialog,
+		CnDialog,
 	},
 
 	props: {
