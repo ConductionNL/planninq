@@ -5,6 +5,7 @@
 import {
 	buildManifest,
 	CnPageRenderer,
+	createLeanWebHistory,
 	defaultPageTypes,
 	registerBuiltinDashboardWidgets,
 	registerDashboardWidget,
@@ -160,7 +161,8 @@ const router = createRouter({
 	// vue-router 4 replaces `mode: 'history'` + `base` with a history object
 	// that carries the base itself. The router is installed per app instance
 	// (`app.use(router)` below), so there is no `Vue.use(Router)` any more.
-	history: createWebHistory(routerBase()),
+	// The lean history saves the scroll position without a forced layout when the page is left.
+	history: createLeanWebHistory(createWebHistory, routerBase()),
 	routes: routesFromManifest(mergedManifest),
 })
 
