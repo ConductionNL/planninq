@@ -3,7 +3,15 @@
         "Import a project from another tool": "Importo një projekt nga një mjet tjetër",
         "A Trello board or Jira project export becomes a new project you own.": "Eksporti i një tabele Trello ose i një projekti Jira bëhet projekt i ri, pronar i të cilit jeni ju.",
         "Export file": "Skedari i eksportit",
-        "Imported {columns} columns and {tasks} tasks.": "U importuan {columns} kolona dhe {tasks} detyra.",
+        "Imported {columns} and {tasks}.": "U importuan {columns} dhe {tasks}.",
+        "_{count} column_::_{count} columns_": [
+            "{count} kolonë",
+            "{count} kolona"
+        ],
+        "_{count} task_::_{count} tasks_": [
+            "{count} detyrë",
+            "{count} detyra"
+        ],
         "Open the project": "Hap projektin",
         "Not carried over:": "Nuk u bart:",
         "The import failed.": "Importimi dështoi.",

@@ -3,7 +3,15 @@
         "Import a project from another tool": "Importér et projekt fra et andet værktøj",
         "A Trello board or Jira project export becomes a new project you own.": "En eksport af en Trello-tavle eller et Jira-projekt bliver til et nyt projekt, som du ejer.",
         "Export file": "Eksportfil",
-        "Imported {columns} columns and {tasks} tasks.": "Importerede {columns} kolonner og {tasks} opgaver.",
+        "Imported {columns} and {tasks}.": "Importerede {columns} og {tasks}.",
+        "_{count} column_::_{count} columns_": [
+            "{count} kolonne",
+            "{count} kolonner"
+        ],
+        "_{count} task_::_{count} tasks_": [
+            "{count} opgave",
+            "{count} opgaver"
+        ],
         "Open the project": "Åbn projektet",
         "Not carried over:": "Ikke overført:",
         "The import failed.": "Importen mislykkedes.",

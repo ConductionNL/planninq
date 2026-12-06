@@ -33,7 +33,7 @@
 			role="status"
 			data-testid="board-import-result">
 			<p>
-				{{ t('planninq', 'Imported {columns} columns and {tasks} tasks.', { columns: result.columns, tasks: result.tasks }) }}
+				{{ importedText }}
 				<a :href="projectUrl">{{ t('planninq', 'Open the project') }}</a>
 			</p>
 			<template v-if="result.losses && result.losses.length > 0">
@@ -76,6 +76,16 @@ export default {
 
 		projectUrl() {
 			return generateUrl(`/apps/planninq/projects/${this.result?.project}`)
+		},
+
+		/** @return {string} How many columns and tasks the import created, each in its own word form. */
+		importedText() {
+			const columns = Number(this.result?.columns || 0)
+			const tasks = Number(this.result?.tasks || 0)
+			return this.t('planninq', 'Imported {columns} and {tasks}.', {
+				columns: this.n('planninq', '{count} column', '{count} columns', columns, { count: columns }),
+				tasks: this.n('planninq', '{count} task', '{count} tasks', tasks, { count: tasks }),
+			})
 		},
 	},
 
