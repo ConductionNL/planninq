@@ -3,7 +3,15 @@
         "Import a project from another tool": "Een project uit een ander programma importeren",
         "A Trello board or Jira project export becomes a new project you own.": "Een export van een Trello-bord of Jira-project wordt een nieuw project waarvan u de eigenaar bent.",
         "Export file": "Exportbestand",
-        "Imported {columns} columns and {tasks} tasks.": "{columns} kolommen en {tasks} taken geïmporteerd.",
+        "Imported {columns} and {tasks}.": "{columns} en {tasks} geïmporteerd.",
+        "_{count} column_::_{count} columns_": [
+            "{count} kolom",
+            "{count} kolommen"
+        ],
+        "_{count} task_::_{count} tasks_": [
+            "{count} taak",
+            "{count} taken"
+        ],
         "Open the project": "Project openen",
         "Not carried over:": "Niet overgenomen:",
         "The import failed.": "Het importeren is mislukt.",

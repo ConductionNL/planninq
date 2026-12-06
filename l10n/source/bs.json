@@ -3,7 +3,17 @@
         "Import a project from another tool": "Uvezi projekat iz drugog alata",
         "A Trello board or Jira project export becomes a new project you own.": "Izvoz Trello table ili Jira projekta postaje novi projekat čiji ste vi vlasnik.",
         "Export file": "Datoteka izvoza",
-        "Imported {columns} columns and {tasks} tasks.": "Uvezeno kolona: {columns}, zadataka: {tasks}.",
+        "Imported {columns} and {tasks}.": "Uvezeno: {columns}, {tasks}.",
+        "_{count} column_::_{count} columns_": [
+            "{count} kolona",
+            "{count} kolone",
+            "{count} kolona"
+        ],
+        "_{count} task_::_{count} tasks_": [
+            "{count} zadatak",
+            "{count} zadatka",
+            "{count} zadataka"
+        ],
         "Open the project": "Otvori projekat",
         "Not carried over:": "Nije preneseno:",
         "The import failed.": "Uvoz nije uspio.",

@@ -3,7 +3,17 @@
         "Import a project from another tool": "Importuoti projektą iš kito įrankio",
         "A Trello board or Jira project export becomes a new project you own.": "Trello lentos ar Jira projekto eksportas tampa nauju projektu, kurio savininkas esate jūs.",
         "Export file": "Eksporto failas",
-        "Imported {columns} columns and {tasks} tasks.": "Importuota stulpelių: {columns}, užduočių: {tasks}.",
+        "Imported {columns} and {tasks}.": "Importuota: {columns}, {tasks}.",
+        "_{count} column_::_{count} columns_": [
+            "{count} stulpelis",
+            "{count} stulpeliai",
+            "{count} stulpelių"
+        ],
+        "_{count} task_::_{count} tasks_": [
+            "{count} užduotis",
+            "{count} užduotys",
+            "{count} užduočių"
+        ],
         "Open the project": "Atverti projektą",
         "Not carried over:": "Neperkelta:",
         "The import failed.": "Importuoti nepavyko.",

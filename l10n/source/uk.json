@@ -3,7 +3,17 @@
         "Import a project from another tool": "Імпортувати проєкт з іншого інструмента",
         "A Trello board or Jira project export becomes a new project you own.": "Експорт дошки Trello або проєкту Jira стає новим проєктом, власником якого будете ви.",
         "Export file": "Файл експорту",
-        "Imported {columns} columns and {tasks} tasks.": "Імпортовано стовпців: {columns}, завдань: {tasks}.",
+        "Imported {columns} and {tasks}.": "Імпортовано: {columns}, {tasks}.",
+        "_{count} column_::_{count} columns_": [
+            "{count} стовпець",
+            "{count} стовпці",
+            "{count} стовпців"
+        ],
+        "_{count} task_::_{count} tasks_": [
+            "{count} завдання",
+            "{count} завдання",
+            "{count} завдань"
+        ],
         "Open the project": "Відкрити проєкт",
         "Not carried over:": "Не перенесено:",
         "The import failed.": "Імпорт не вдався.",

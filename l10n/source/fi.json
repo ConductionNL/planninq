@@ -3,7 +3,15 @@
         "Import a project from another tool": "Tuo projekti toisesta työkalusta",
         "A Trello board or Jira project export becomes a new project you own.": "Trello-taulun tai Jira-projektin vienti muuttuu uudeksi projektiksi, jonka omistaja olet.",
         "Export file": "Vientitiedosto",
-        "Imported {columns} columns and {tasks} tasks.": "Tuotiin {columns} saraketta ja {tasks} tehtävää.",
+        "Imported {columns} and {tasks}.": "Tuotiin {columns} ja {tasks}.",
+        "_{count} column_::_{count} columns_": [
+            "{count} sarake",
+            "{count} saraketta"
+        ],
+        "_{count} task_::_{count} tasks_": [
+            "{count} tehtävä",
+            "{count} tehtävää"
+        ],
         "Open the project": "Avaa projekti",
         "Not carried over:": "Ei siirretty:",
         "The import failed.": "Tuonti epäonnistui.",

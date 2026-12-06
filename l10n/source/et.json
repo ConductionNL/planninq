@@ -3,7 +3,15 @@
         "Import a project from another tool": "Impordi projekt muust tööriistast",
         "A Trello board or Jira project export becomes a new project you own.": "Trello tahvli või Jira projekti eksport saab uueks projektiks, mille omanik olete teie.",
         "Export file": "Ekspordifail",
-        "Imported {columns} columns and {tasks} tasks.": "Imporditud veerge: {columns}, ülesandeid: {tasks}.",
+        "Imported {columns} and {tasks}.": "Imporditud: {columns}, {tasks}.",
+        "_{count} column_::_{count} columns_": [
+            "{count} veerg",
+            "{count} veergu"
+        ],
+        "_{count} task_::_{count} tasks_": [
+            "{count} ülesanne",
+            "{count} ülesannet"
+        ],
         "Open the project": "Ava projekt",
         "Not carried over:": "Üle ei kantud:",
         "The import failed.": "Importimine ebaõnnestus.",

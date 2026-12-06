@@ -3,7 +3,17 @@
         "Import a project from another tool": "Importuj projekt z innego narzędzia",
         "A Trello board or Jira project export becomes a new project you own.": "Eksport tablicy Trello lub projektu Jira staje się nowym projektem, którego jesteś właścicielem.",
         "Export file": "Plik eksportu",
-        "Imported {columns} columns and {tasks} tasks.": "Zaimportowano kolumn: {columns}, zadań: {tasks}.",
+        "Imported {columns} and {tasks}.": "Zaimportowano: {columns}, {tasks}.",
+        "_{count} column_::_{count} columns_": [
+            "{count} kolumna",
+            "{count} kolumny",
+            "{count} kolumn"
+        ],
+        "_{count} task_::_{count} tasks_": [
+            "{count} zadanie",
+            "{count} zadania",
+            "{count} zadań"
+        ],
         "Open the project": "Otwórz projekt",
         "Not carried over:": "Nie przeniesiono:",
         "The import failed.": "Import nie powiódł się.",
