@@ -1,7 +1,7 @@
 <!-- SPDX-FileCopyrightText: 2026 Conduction B.V. <info@conduction.nl> -->
 <!-- SPDX-License-Identifier: EUPL-1.2 -->
 <template>
-	<NcDialog :name="t('planninq', 'Remove column')" @closing="$emit('close')">
+	<CnDialog :name="t('planninq', 'Remove column')" @closing="$emit('close')">
 		<template #default>
 			<div class="column-remove-dialog__body">
 				<p v-if="!removable" role="alert">
@@ -40,10 +40,11 @@
 				{{ t('planninq', 'Remove column') }}
 			</NcButton>
 		</template>
-	</NcDialog>
+	</CnDialog>
 </template>
 
 <script>
+import { CnDialog } from '@conduction/nextcloud-vue'
 /**
  * ColumnRemoveDialog.
  *
@@ -53,14 +54,14 @@
  *
  * @spec openspec/changes/boards-configurable-columns/tasks.md#task-4.2
  */
-import { NcButton, NcDialog, NcLoadingIcon, NcSelect } from '@nextcloud/vue'
+import { NcButton, NcLoadingIcon, NcSelect } from '@nextcloud/vue'
 import { useProjectsStore } from '../store/projects.js'
 import { canRemoveColumn } from '../utils/columnHelpers.js'
 
 export default {
 	name: 'ColumnRemoveDialog',
 
-	components: { NcButton, NcDialog, NcLoadingIcon, NcSelect },
+	components: { NcButton, CnDialog, NcLoadingIcon, NcSelect },
 
 	props: {
 		/** The column to remove. */

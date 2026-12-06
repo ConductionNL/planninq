@@ -1,7 +1,7 @@
 <!-- SPDX-FileCopyrightText: 2026 Conduction B.V. <info@conduction.nl> -->
 <!-- SPDX-License-Identifier: EUPL-1.2 -->
 <template>
-	<NcDialog
+	<CnDialog
 		:name="saved ? t('planninq', 'Rename saved filter') : t('planninq', 'Save filter')"
 		@closing="$emit('close')">
 		<template #default>
@@ -37,10 +37,11 @@
 				{{ t('planninq', 'Save') }}
 			</NcButton>
 		</template>
-	</NcDialog>
+	</CnDialog>
 </template>
 
 <script>
+import { CnDialog } from '@conduction/nextcloud-vue'
 /**
  * BoardFilterSaveDialog: save the board's active filter under a name,
  * privately or shared with the project, or rename a saved one. The owner is
@@ -48,7 +49,7 @@
  *
  * @spec openspec/changes/archive/2026-09-30-boards-filters/tasks.md#task-3.2
  */
-import { NcButton, NcCheckboxRadioSwitch, NcDialog, NcTextField } from '@nextcloud/vue'
+import { NcButton, NcCheckboxRadioSwitch, NcTextField } from '@nextcloud/vue'
 import dialogSave from '../mixins/dialogSave.js'
 import projectDialog from '../mixins/projectDialog.js'
 import { useProjectsStore } from '../store/projects.js'
@@ -57,7 +58,7 @@ import { savedFilterPayload } from '../utils/boardFilter.js'
 export default {
 	name: 'BoardFilterSaveDialog',
 
-	components: { NcButton, NcCheckboxRadioSwitch, NcDialog, NcTextField },
+	components: { NcButton, NcCheckboxRadioSwitch, CnDialog, NcTextField },
 
 	mixins: [dialogSave, projectDialog],
 

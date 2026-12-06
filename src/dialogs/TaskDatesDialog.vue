@@ -1,6 +1,6 @@
 <!-- SPDX-License-Identifier: EUPL-1.2 -->
 <template>
-	<NcDialog :name="t('planninq', 'Dates of {title}', { title: task.title })" @closing="$emit('close')">
+	<CnDialog :name="t('planninq', 'Dates of {title}', { title: task.title })" @closing="$emit('close')">
 		<template #default>
 			<div class="task-dates-dialog__body">
 				<label class="task-dates-dialog__field">
@@ -28,12 +28,13 @@
 				{{ t('planninq', 'Save') }}
 			</NcButton>
 		</template>
-	</NcDialog>
+	</CnDialog>
 </template>
 
 <script>
+import { CnDialog } from '@conduction/nextcloud-vue'
 import { translate as t } from '@nextcloud/l10n'
-import { NcButton, NcDialog } from '@nextcloud/vue'
+import { NcButton } from '@nextcloud/vue'
 
 /**
  * TaskDatesDialog: the keyboard and touch path to a task's dates on the
@@ -47,7 +48,7 @@ export default {
 
 	components: {
 		NcButton,
-		NcDialog,
+		CnDialog,
 	},
 
 	props: {

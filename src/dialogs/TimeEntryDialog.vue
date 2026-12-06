@@ -1,7 +1,7 @@
 <!-- SPDX-FileCopyrightText: 2026 Conduction B.V. <info@conduction.nl> -->
 <!-- SPDX-License-Identifier: EUPL-1.2 -->
 <template>
-	<NcDialog
+	<CnDialog
 		:name="isEdit ? t('planninq', 'Edit time entry') : t('planninq', 'Log time')"
 		@closing="$emit('close')">
 		<template #default>
@@ -79,10 +79,11 @@
 				{{ isEdit ? t('planninq', 'Save') : t('planninq', 'Log time') }}
 			</NcButton>
 		</template>
-	</NcDialog>
+	</CnDialog>
 </template>
 
 <script>
+import { CnDialog } from '@conduction/nextcloud-vue'
 import { showError } from '@nextcloud/dialogs'
 /**
  * TimeEntryDialog.
@@ -97,7 +98,7 @@ import { showError } from '@nextcloud/dialogs'
  *
  * @spec openspec/specs/time-tracking/spec.md
  */
-import { NcButton, NcDialog, NcLoadingIcon, NcSelect, NcTextField } from '@nextcloud/vue'
+import { NcButton, NcLoadingIcon, NcSelect, NcTextField } from '@nextcloud/vue'
 import { useSettingsStore } from '../store/modules/settings.js'
 import { hoursAppMissingText, useTimeEntriesStore } from '../store/timeEntries.js'
 import { formatDuration, parseDuration } from '../utils/durationParser.js'
@@ -108,7 +109,7 @@ import { workTypeNames } from '../utils/workTypes.js'
 export default {
 	name: 'TimeEntryDialog',
 
-	components: { NcButton, NcDialog, NcLoadingIcon, NcSelect, NcTextField },
+	components: { NcButton, CnDialog, NcLoadingIcon, NcSelect, NcTextField },
 
 	props: {
 		/** The task UUID this entry belongs to. */

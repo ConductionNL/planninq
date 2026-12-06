@@ -1,6 +1,6 @@
 <!-- SPDX-License-Identifier: EUPL-1.2 -->
 <template>
-	<NcDialog v-bind="$attrs" :name="name" @closing="$emit('close')">
+	<CnDialog v-bind="$attrs" :name="name" @closing="$emit('close')">
 		<template #default>
 			<slot />
 		</template>
@@ -16,10 +16,11 @@
 				<slot name="actions" />
 			</DialogSaveActions>
 		</template>
-	</NcDialog>
+	</CnDialog>
 </template>
 
 <script>
+import { CnDialog } from '@conduction/nextcloud-vue'
 /**
  * EditDialog: the frame of an edit dialog. An NcDialog with the form in its
  * default slot and the Cancel and Save buttons of DialogSaveActions as its
@@ -30,7 +31,6 @@
  *
  * @spec exclude Presentation-only frame shared by the edit dialogs; behaviour lives in each dialog.
  */
-import { NcDialog } from '@nextcloud/vue'
 import DialogSaveActions from '../components/DialogSaveActions.vue'
 
 export default {
@@ -38,7 +38,7 @@ export default {
 
 	components: {
 		DialogSaveActions,
-		NcDialog,
+		CnDialog,
 	},
 
 	inheritAttrs: false,

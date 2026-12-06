@@ -4,7 +4,7 @@
 	<!-- `no-close` replaces the deprecated `can-close`, and it is the INVERSE of it:
 	     the dialog must refuse to close WHILE loading, which is what the old
 	     `:canClose="!loading"` said. -->
-	<NcDialog
+	<CnDialog
 		v-model:open="open"
 		:name="t('planninq', 'New project')"
 		:noClose="loading"
@@ -120,10 +120,11 @@
 				{{ t('planninq', 'Cancel') }}
 			</NcButton>
 		</template>
-	</NcDialog>
+	</CnDialog>
 </template>
 
 <script>
+import { CnDialog } from '@conduction/nextcloud-vue'
 import { showError, showSuccess } from '@nextcloud/dialogs'
 /**
  * ProjectCreationDialog.
@@ -133,7 +134,7 @@ import { showError, showSuccess } from '@nextcloud/dialogs'
  *
  * @spec openspec/changes/retrofit-2026-05-24-annotate-planix/tasks.md#task-12
  */
-import { NcButton, NcDialog, NcLoadingIcon, NcSelect, NcTextArea, NcTextField } from '@nextcloud/vue'
+import { NcButton, NcLoadingIcon, NcSelect, NcTextArea, NcTextField } from '@nextcloud/vue'
 import { copyProject } from '../api/projectCopy.js'
 import { useProjectsStore } from '../store/projects.js'
 import { copyBody, templateOptions } from '../utils/projectTemplates.js'
@@ -144,7 +145,7 @@ export default {
 
 	components: {
 		NcButton,
-		NcDialog,
+		CnDialog,
 		NcTextField,
 		NcTextArea,
 		NcLoadingIcon,

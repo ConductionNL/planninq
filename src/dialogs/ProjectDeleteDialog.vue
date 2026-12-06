@@ -1,7 +1,7 @@
 <!-- SPDX-FileCopyrightText: 2026 Conduction B.V. <info@conduction.nl> -->
 <!-- SPDX-License-Identifier: EUPL-1.2 -->
 <template>
-	<NcDialog
+	<CnDialog
 		:name="t('planninq', 'Delete project')"
 		@closing="$emit('close')">
 		<template #default>
@@ -30,10 +30,11 @@
 				{{ t('planninq', 'Cancel') }}
 			</NcButton>
 		</template>
-	</NcDialog>
+	</CnDialog>
 </template>
 
 <script>
+import { CnDialog } from '@conduction/nextcloud-vue'
 import { getCurrentUser } from '@nextcloud/auth'
 import { showError, showSuccess } from '@nextcloud/dialogs'
 /**
@@ -44,14 +45,14 @@ import { showError, showSuccess } from '@nextcloud/dialogs'
  *
  * @spec openspec/changes/retrofit-2026-05-24-annotate-planix/tasks.md#task-9
  */
-import { NcButton, NcDialog, NcLoadingIcon } from '@nextcloud/vue'
+import { NcButton, NcLoadingIcon } from '@nextcloud/vue'
 import { useSettingsStore } from '../store/modules/settings.js'
 import { useProjectsStore } from '../store/projects.js'
 
 export default {
 	name: 'ProjectDeleteDialog',
 
-	components: { NcButton, NcDialog, NcLoadingIcon },
+	components: { NcButton, CnDialog, NcLoadingIcon },
 
 	props: {
 		project: {

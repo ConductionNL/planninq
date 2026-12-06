@@ -1,7 +1,7 @@
 <!-- SPDX-FileCopyrightText: 2026 Conduction B.V. <info@conduction.nl> -->
 <!-- SPDX-License-Identifier: EUPL-1.2 -->
 <template>
-	<NcDialog :name="name" @closing="$emit('close')">
+	<CnDialog :name="name" @closing="$emit('close')">
 		<template #default>
 			<div class="project-target-dialog__body">
 				<slot />
@@ -34,10 +34,11 @@
 				@cancel="$emit('close')"
 				@save="$emit('confirm')" />
 		</template>
-	</NcDialog>
+	</CnDialog>
 </template>
 
 <script>
+import { CnDialog } from '@conduction/nextcloud-vue'
 /**
  * ProjectTargetDialog — the frame of the move and copy dialogs: the dialog's
  * own text in the default slot, then the target-project select (a spinner
@@ -46,7 +47,7 @@
  *
  * @spec exclude Presentation-only frame shared by the move dialogs; behaviour lives in each dialog.
  */
-import { NcDialog, NcLoadingIcon, NcSelect } from '@nextcloud/vue'
+import { NcLoadingIcon, NcSelect } from '@nextcloud/vue'
 import DialogSaveActions from '../components/DialogSaveActions.vue'
 
 export default {
@@ -54,7 +55,7 @@ export default {
 
 	components: {
 		DialogSaveActions,
-		NcDialog,
+		CnDialog,
 		NcLoadingIcon,
 		NcSelect,
 	},

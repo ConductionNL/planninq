@@ -1,7 +1,7 @@
 <!-- SPDX-FileCopyrightText: 2026 Conduction B.V. <info@conduction.nl> -->
 <!-- SPDX-License-Identifier: EUPL-1.2 -->
 <template>
-	<NcDialog
+	<CnDialog
 		:name="t('planninq', 'Delete view')"
 		@closing="$emit('close')">
 		<template #default>
@@ -23,23 +23,24 @@
 				{{ t('planninq', 'Delete') }}
 			</NcButton>
 		</template>
-	</NcDialog>
+	</CnDialog>
 </template>
 
 <script>
+import { CnDialog } from '@conduction/nextcloud-vue'
 /**
  * ProjectsViewDeleteDialog: the owner deletes a cross-project view. Only the
  * view goes; no project or task changes.
  *
  * @spec openspec/changes/archive/2026-09-30-boards-cross-project-board/tasks.md#task-3.1
  */
-import { NcButton, NcDialog } from '@nextcloud/vue'
+import { NcButton } from '@nextcloud/vue'
 import { useProjectsStore } from '../store/projects.js'
 
 export default {
 	name: 'ProjectsViewDeleteDialog',
 
-	components: { NcButton, NcDialog },
+	components: { NcButton, CnDialog },
 
 	props: {
 		/** The view to delete. */

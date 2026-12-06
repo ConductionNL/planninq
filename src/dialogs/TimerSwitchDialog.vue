@@ -1,7 +1,7 @@
 <!-- SPDX-FileCopyrightText: 2026 Conduction B.V. <info@conduction.nl> -->
 <!-- SPDX-License-Identifier: EUPL-1.2 -->
 <template>
-	<NcDialog
+	<CnDialog
 		:name="t('planninq', 'A timer is running')"
 		@closing="$emit('close')">
 		<template #default>
@@ -18,10 +18,11 @@
 				{{ t('planninq', 'Stop and start') }}
 			</NcButton>
 		</template>
-	</NcDialog>
+	</CnDialog>
 </template>
 
 <script>
+import { CnDialog } from '@conduction/nextcloud-vue'
 /**
  * TimerSwitchDialog.
  *
@@ -31,12 +32,12 @@
  *
  * @spec openspec/changes/archive/2026-11-24-time-timer-and-work-type/tasks.md#task-1.3
  */
-import { NcButton, NcDialog } from '@nextcloud/vue'
+import { NcButton } from '@nextcloud/vue'
 
 export default {
 	name: 'TimerSwitchDialog',
 
-	components: { NcButton, NcDialog },
+	components: { NcButton, CnDialog },
 
 	props: {
 		/** Title of the task the running timer is on. */

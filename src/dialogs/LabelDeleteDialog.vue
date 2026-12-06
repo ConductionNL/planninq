@@ -1,7 +1,7 @@
 <!-- SPDX-FileCopyrightText: 2026 Conduction B.V. <info@conduction.nl> -->
 <!-- SPDX-License-Identifier: EUPL-1.2 -->
 <template>
-	<NcDialog
+	<CnDialog
 		:name="t('planninq', 'Delete label')"
 		@closing="$emit('close')">
 		<template #default>
@@ -33,10 +33,11 @@
 				{{ t('planninq', 'Delete label') }}
 			</NcButton>
 		</template>
-	</NcDialog>
+	</CnDialog>
 </template>
 
 <script>
+import { CnDialog } from '@conduction/nextcloud-vue'
 import { showError, showSuccess } from '@nextcloud/dialogs'
 /**
  * LabelDeleteDialog.
@@ -48,13 +49,13 @@ import { showError, showSuccess } from '@nextcloud/dialogs'
  *
  * @spec openspec/changes/label-management-admin/specs/admin-user-settings/spec.md
  */
-import { NcButton, NcDialog, NcLoadingIcon } from '@nextcloud/vue'
+import { NcButton, NcLoadingIcon } from '@nextcloud/vue'
 import { useLabelsStore } from '../store/labels.js'
 
 export default {
 	name: 'LabelDeleteDialog',
 
-	components: { NcButton, NcDialog, NcLoadingIcon },
+	components: { NcButton, CnDialog, NcLoadingIcon },
 
 	props: {
 		label: {

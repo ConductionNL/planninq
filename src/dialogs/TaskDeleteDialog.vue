@@ -1,7 +1,7 @@
 <!-- SPDX-FileCopyrightText: 2026 Conduction B.V. <info@conduction.nl> -->
 <!-- SPDX-License-Identifier: EUPL-1.2 -->
 <template>
-	<NcDialog :name="t('planninq', 'Delete task')" @closing="$emit('close')">
+	<CnDialog :name="t('planninq', 'Delete task')" @closing="$emit('close')">
 		<template #default>
 			<div class="task-delete-dialog__body">
 				<p v-if="reason === 'has-time'" data-testid="task-delete-has-time">
@@ -60,10 +60,11 @@
 				{{ t('planninq', 'Delete task') }}
 			</NcButton>
 		</template>
-	</NcDialog>
+	</CnDialog>
 </template>
 
 <script>
+import { CnDialog } from '@conduction/nextcloud-vue'
 /**
  * TaskDeleteDialog.
  *
@@ -73,7 +74,7 @@
  *
  * @spec openspec/changes/tasks-create-edit-delete/tasks.md#task-2.2
  */
-import { NcButton, NcDialog, NcLoadingIcon } from '@nextcloud/vue'
+import { NcButton, NcLoadingIcon } from '@nextcloud/vue'
 import { useProjectsStore } from '../store/projects.js'
 
 export default {
@@ -81,7 +82,7 @@ export default {
 
 	components: {
 		NcButton,
-		NcDialog,
+		CnDialog,
 		NcLoadingIcon,
 	},
 

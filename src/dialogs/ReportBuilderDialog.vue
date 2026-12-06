@@ -1,7 +1,7 @@
 <!-- SPDX-FileCopyrightText: 2026 Conduction B.V. <info@conduction.nl> -->
 <!-- SPDX-License-Identifier: EUPL-1.2 -->
 <template>
-	<NcDialog
+	<CnDialog
 		v-model:open="open"
 		:name="report.id ? t('planninq', 'Edit report') : t('planninq', 'New report')"
 		:noClose="saving"
@@ -86,11 +86,12 @@
 				{{ t('planninq', 'Save') }}
 			</NcButton>
 		</template>
-	</NcDialog>
+	</CnDialog>
 </template>
 
 <script>
-import { NcButton, NcCheckboxRadioSwitch, NcDialog, NcSelect, NcTextField } from '@nextcloud/vue'
+import { CnDialog } from '@conduction/nextcloud-vue'
+import { NcButton, NcCheckboxRadioSwitch, NcSelect, NcTextField } from '@nextcloud/vue'
 import { saveReport } from '../api/reports.js'
 import { equalityFilters, REPORT_DISPLAYS, REPORT_GROUP_BY } from '../utils/reportBuilder.js'
 
@@ -134,7 +135,7 @@ function draftOf(report) {
  */
 export default {
 	name: 'ReportBuilderDialog',
-	components: { NcButton, NcCheckboxRadioSwitch, NcDialog, NcSelect, NcTextField },
+	components: { NcButton, NcCheckboxRadioSwitch, CnDialog, NcSelect, NcTextField },
 	props: {
 		/** The report to edit; empty for a new one. */
 		report: { type: Object, default: () => ({}) },
