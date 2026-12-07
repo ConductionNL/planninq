@@ -31,7 +31,7 @@ test.describe('Kanban board — blocked reason and blocked filter', () => {
 		await openFixtureProjectBoard(page)
 		const firstCard = page.getByTestId('task-card').first()
 		await expect(firstCard).toBeVisible()
-		const title = await firstCard.getAttribute('aria-label')
+		const title = await firstCard.getAttribute('data-title')
 		const total = await page.getByTestId('task-card').count()
 
 		// Block the task on its detail surface.
@@ -45,7 +45,7 @@ test.describe('Kanban board — blocked reason and blocked filter', () => {
 		// The mark and the reason survive a reload of the board.
 		await page.goBack()
 		await page.reload()
-		const card = page.locator(`[data-testid="task-card"][aria-label="${title}"]`)
+		const card = page.locator(`[data-testid="task-card"][data-title="${title}"]`)
 		await expect(card.getByTestId('task-blocked-reason')).toHaveText(REASON)
 
 		// The blocked filter is offered and keeps only blocked tasks; clearing restores the board.

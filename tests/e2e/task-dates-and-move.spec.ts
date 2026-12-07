@@ -63,7 +63,7 @@ test.describe('Task dates and moving work between projects', () => {
 			await expect.poll(async () => String((await (await api.get(`${OBJECTS}/task/${task}`)).json()).dueDate ?? '').slice(0, 10), { timeout: 15_000 }).toBe(tomorrow())
 
 			await page.goto(new URL(`projects/${project}`, PLANNINQ_ROOT).toString())
-			const card = page.locator(`[data-testid="task-card"][aria-label="Dated ${RUN}"]`)
+			const card = page.locator(`[data-testid="task-card"][data-title="Dated ${RUN}"]`)
 			await expect(card).toBeVisible({ timeout: 30_000 })
 			await expect(card).toContainText('Due soon')
 		} finally {
@@ -122,7 +122,7 @@ test.describe('Task dates and moving work between projects', () => {
 			await expect.poll(async () => (await tasksOf(api, target)).map((t) => t.title), { timeout: 15_000 }).toContain(`Copied ${RUN}`)
 			expect((await tasksOf(api, source)).map((t) => t.title)).toContain(`Copied ${RUN}`)
 			await page.goto(new URL(`projects/${target}`, PLANNINQ_ROOT).toString())
-			await expect(page.locator(`[data-testid="task-card"][aria-label="Copied ${RUN}"]`)).toHaveCount(1, { timeout: 30_000 })
+			await expect(page.locator(`[data-testid="task-card"][data-title="Copied ${RUN}"]`)).toHaveCount(1, { timeout: 30_000 })
 		} finally {
 			if (target) {
 				for (const task of await tasksOf(api, target)) {

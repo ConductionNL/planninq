@@ -79,20 +79,20 @@ test.describe('Board columns', () => {
 	test('moving a card to Done finishes it, also after a reload', async ({ page }) => {
 		const board = await openBoard(page)
 		const card = lane(board, 'In progress').getByTestId('task-card').first()
-		const title = await card.getAttribute('aria-label')
+		const title = await card.getAttribute('data-title')
 		await card.getByRole('button', { name: 'Move task to another column' }).click()
 		await page.getByRole('menuitem', { name: 'Done' }).click()
-		await expect(lane(board, 'Done').locator(`[aria-label="${title}"]`)).toHaveCount(1)
+		await expect(lane(board, 'Done').locator(`[data-title="${title}"]`)).toHaveCount(1)
 
 		await page.reload()
 		const reloaded = await openBoard(page)
-		const done = lane(reloaded, 'Done').locator(`[aria-label="${title}"]`)
+		const done = lane(reloaded, 'Done').locator(`[data-title="${title}"]`)
 		await expect(done).toHaveCount(1)
 
 		// Put the card back, so the due-date badge tests still find it in progress.
 		await done.getByRole('button', { name: 'Move task to another column' }).click()
 		await page.getByRole('menuitem', { name: 'In progress' }).click()
-		await expect(lane(reloaded, 'In progress').locator(`[aria-label="${title}"]`)).toHaveCount(1)
+		await expect(lane(reloaded, 'In progress').locator(`[data-title="${title}"]`)).toHaveCount(1)
 	})
 
 	// @e2e board-columns::go-over-the-limit
@@ -125,13 +125,13 @@ test.describe('Board columns', () => {
 		const board = await openBoard(page)
 		const cards = lane(board, 'To do').getByTestId('task-card')
 		test.skip(await cards.count() < 2, 'the seed holds fewer than two cards in To do')
-		const second = await cards.nth(1).getAttribute('aria-label')
+		const second = await cards.nth(1).getAttribute('data-title')
 		await cards.nth(1).getByRole('button', { name: 'Move task to another column' }).click()
 		await page.getByRole('menuitem', { name: 'Move up' }).click()
-		await expect(cards.first()).toHaveAttribute('aria-label', second as string)
+		await expect(cards.first()).toHaveAttribute('data-title', second as string)
 
 		await page.reload()
 		const reloaded = await openBoard(page)
-		await expect(lane(reloaded, 'To do').getByTestId('task-card').first()).toHaveAttribute('aria-label', second as string)
+		await expect(lane(reloaded, 'To do').getByTestId('task-card').first()).toHaveAttribute('data-title', second as string)
 	})
 })
