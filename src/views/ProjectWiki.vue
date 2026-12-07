@@ -52,7 +52,7 @@
 					</p>
 					<h2>{{ current.title }}</h2>
 					<NcNoteCard v-if="holder" type="info" data-testid="wiki-locked">
-						{{ t('planninq', '{name} is editing this page', { name: holder.displayName }) }}
+						{{ t('planninq', '{name} is editing this page', { name: holderName }) }}
 					</NcNoteCard>
 					<div class="project-wiki__toolbar">
 						<NcButton
@@ -126,6 +126,7 @@ import { fetchWikiPageHistory, fetchWikiPages, lockHolder, restoreWikiPage, save
 import projectRoute from '../mixins/projectRoute.js'
 import { useProjectsStore } from '../store/projects.js'
 import { canManageMembers, canWrite, currentGroupIds, projectRole } from '../utils/projectRole.js'
+import { displayName } from '../utils/userNames.js'
 import { breadcrumb, nextOrder, pageId, pathTo, renderBody, reorderPatches } from '../utils/wikiTree.js'
 
 export default {
@@ -155,6 +156,7 @@ export default {
 			moving: null,
 			history: null,
 			error: '',
+			holderNames: {},
 		}
 	},
 
@@ -217,6 +219,18 @@ export default {
 		},
 
 		/**
+		 * The lock holder's display name: the lock stores only the user id, so it is looked up.
+		 *
+		 * @return {string}
+		 */
+		holderName() {
+			if (!this.holder) {
+				return ''
+			}
+			return this.holderNames[this.holder.user] || this.holder.displayName
+		},
+
+		/**
 		 * The pages whose title matches the search, with the path to each, so
 		 * the tree stays a tree.
 		 *
@@ -241,6 +255,19 @@ export default {
 		pageIdParam() {
 			this.editing = null
 			this.history = null
+		},
+
+		/**
+		 * Look up the display name of a new lock holder.
+		 *
+		 * @param {{user: string}|null} holder The lock holder.
+		 */
+		async holder(holder) {
+			if (!holder || holder.user in this.holderNames) {
+				return
+			}
+			const name = await displayName(holder.user)
+			this.holderNames = { ...this.holderNames, [holder.user]: name }
 		},
 	},
 

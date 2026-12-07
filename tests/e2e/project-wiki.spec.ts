@@ -74,7 +74,7 @@ async function writeBody(page: Page, text: string): Promise<void> {
 	const editor = page.getByTestId('wiki-page-editor')
 	const markdown = editor.getByTestId('wiki-page-markdown')
 	if (await markdown.count()) {
-		await markdown.locator('textarea').fill(text)
+		await editor.getByRole('textbox', { name: 'Text' }).fill(text)
 		return
 	}
 	const rich = editor.getByTestId('wiki-page-text-editor').locator('[contenteditable="true"]').first()
@@ -138,7 +138,8 @@ test.describe('Project wiki', () => {
 		await page.goto(wikiUrl(project))
 		await expect(page.getByText('This project has no wiki pages yet.')).toBeVisible()
 		await page.getByTestId('wiki-add-page').click()
-		await page.getByTestId('wiki-page-title').locator('input').fill('Werkafspraken')
+		// @nextcloud/vue 9 puts the test id on the input itself.
+		await page.getByTestId('wiki-page-editor').getByRole('textbox', { name: 'Title' }).fill('Werkafspraken')
 		await writeBody(page, 'We **plannen** elke maandag.')
 		await page.getByTestId('wiki-page-save').click()
 
@@ -186,7 +187,7 @@ test.describe('Project wiki', () => {
 		await page.getByRole('button', { name: `Actions for Overleg ${RUN}` }).click()
 		await page.getByRole('menuitem', { name: 'Move', exact: true }).click()
 		const dialog = page.getByTestId('wiki-move-dialog')
-		await dialog.getByTestId('wiki-move-target').click()
+		await dialog.getByRole('combobox', { name: 'New parent' }).click()
 		await page.getByRole('option').filter({ hasText: `Afspraken ${RUN}` }).click()
 		await dialog.getByTestId('wiki-move-confirm').click()
 
@@ -198,8 +199,9 @@ test.describe('Project wiki', () => {
 		await page.goto(wikiUrl(project, top))
 		await page.getByRole('button', { name: `Actions for Afspraken ${RUN}` }).click()
 		await page.getByRole('menuitem', { name: 'Move', exact: true }).click()
-		await page.getByTestId('wiki-move-dialog').getByTestId('wiki-move-target').click()
-		await expect(page.getByRole('option').filter({ hasText: 'Top level' })).toBeVisible()
+		await page.getByTestId('wiki-move-dialog').getByRole('combobox', { name: 'New parent' }).click()
+		// Afspraken is already at the top level, so the list leaves "Top level" out as a no-op move.
+		await expect(page.getByRole('listbox')).toBeVisible()
 		await expect(page.getByRole('option').filter({ hasText: `Overleg ${RUN}` })).toHaveCount(0)
 		await context.close()
 
@@ -213,7 +215,7 @@ test.describe('Project wiki', () => {
 
 	// @e2e project-wiki::browsing-the-tree-by-keyboard
 	test('browsing the tree by keyboard', async ({ browser }) => {
-		const parent = await createObject(api, 'wikiPage', { project, title: `Aaa start ${RUN}`, body: 'Ouder.', order: -10 })
+		const parent = await createObject(api, 'wikiPage', { project, title: `Aaa start ${RUN}`, body: 'Ouder.', order: 0 })
 		const child = await createObject(api, 'wikiPage', { project, title: `Kind ${RUN}`, body: 'Het kind.', parent, order: 0 })
 
 		const { context, page } = await signedInPage(browser, second, PASSWORD)

@@ -61,7 +61,7 @@
 				type="submit"
 				variant="primary"
 				data-testid="wiki-page-save"
-				:disabled="busy || title.trim() === ''">
+				:disabled="busy || attaching || title.trim() === ''">
 				{{ t('planninq', 'Save') }}
 			</NcButton>
 		</div>
@@ -168,7 +168,7 @@ export default {
 		 * @spec openspec/changes/projects-wiki/tasks.md#task-4.2
 		 */
 		async save() {
-			if (this.busy || this.title.trim() === '') {
+			if (this.busy || this.attaching || this.title.trim() === '') {
 				return
 			}
 			this.busy = true
