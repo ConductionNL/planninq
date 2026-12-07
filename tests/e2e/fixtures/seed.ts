@@ -41,6 +41,10 @@ export const FIXTURE = {
 	projectTitle: 'E2E Fixture Board',
 	labelTitle: 'E2E Bug',
 	labelColor: '#E4572E',
+	// What the rename-and-recolor scenario turns the fixture label into. The
+	// seeder renames it back rather than creating a second fixture label, so
+	// the task never carries two of them on the next run.
+	renamedLabelTitle: 'Defect',
 	// A second label, carried by the "normal" task, that exists to be DELETED
 	// by the `delete-a-used-label` scenario. That scenario needs a label with a
 	// real usage count, and it must not be the one every other label spec
@@ -320,17 +324,33 @@ export async function seedFixtures(
 		/**
 		 * Ensure a label with this exact title and colour exists.
 		 *
-		 * @param title the label title
-		 * @param color the label colour, as a 6-digit hex string
+		 * A label a spec renamed (`renamedFrom`) is renamed back, not left
+		 * beside a new one: the task still references it.
+		 *
+		 * @param title       the label title
+		 * @param color       the label colour, as a 6-digit hex string
+		 * @param renamedFrom the title a spec may have renamed it to
 		 * @return the label id, or undefined when the create failed
 		 */
 		const ensureLabel = async (
 			title: string,
 			color: string,
+			renamedFrom?: string,
 		): Promise<string | undefined> => {
-			const existing = findByTitle(await list('label'), title)
+			const labels = await list('label')
+			const existing = findByTitle(labels, title)
 			if (existing) {
 				return objId(existing)
+			}
+			const renamed = renamedFrom ? findByTitle(labels, renamedFrom) : undefined
+			if (renamed && objId(renamed)) {
+				const back = await ctx.patch(`${objectsUrl('label')}/${objId(renamed)}`, {
+					data: { title, color },
+					failOnStatusCode: false,
+				})
+				if (back.ok()) {
+					return objId(renamed)
+				}
 			}
 			const res = await ctx.post(objectsUrl('label'), {
 				data: { title, color, description: 'Seeded label' },
@@ -339,7 +359,7 @@ export async function seedFixtures(
 			return res.ok() ? objId((await res.json()) as OrObject) : undefined
 		}
 
-		const labelId = await ensureLabel(FIXTURE.labelTitle, FIXTURE.labelColor)
+		const labelId = await ensureLabel(FIXTURE.labelTitle, FIXTURE.labelColor, FIXTURE.renamedLabelTitle)
 		const doomedLabelId = await ensureLabel(
 			FIXTURE.doomedLabelTitle,
 			FIXTURE.doomedLabelColor,

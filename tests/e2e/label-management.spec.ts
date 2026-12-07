@@ -216,7 +216,7 @@ test.describe('Label management — admin settings', () => {
 		await expect(row).toHaveCount(1)
 		await row.getByRole('button', { name: /Edit label/i }).click()
 
-		await page.getByLabel(/Title/i).fill('Defect')
+		await page.getByLabel(/Title/i).fill(FIXTURE.renamedLabelTitle)
 		await page.getByLabel(/Hex color/i).fill('#FF8800')
 		// Scope the Save click to the DIALOG.
 		//
@@ -234,7 +234,7 @@ test.describe('Label management — admin settings', () => {
 		await openFixtureProjectBoard(page)
 
 		// The card chip shows the NEW name...
-		const chip = taskLabelChips(page).filter({ hasText: 'Defect' })
+		const chip = taskLabelChips(page).filter({ hasText: FIXTURE.renamedLabelTitle })
 		await expect(chip).toHaveCount(1)
 
 		// ...in the NEW colour. The name alone would still pass if the recolor
@@ -246,7 +246,7 @@ test.describe('Label management — admin settings', () => {
 
 		// The old name is gone from both surfaces — one label object, one name.
 		await expect(taskLabelChips(page).filter({ hasText: FIXTURE.labelTitle })).toHaveCount(0)
-		await expect(labelFilterChips(page).filter({ hasText: 'Defect' })).toHaveCount(1)
+		await expect(labelFilterChips(page).filter({ hasText: FIXTURE.renamedLabelTitle })).toHaveCount(1)
 	})
 
 	// @e2e admin-user-settings::delete-a-used-label
