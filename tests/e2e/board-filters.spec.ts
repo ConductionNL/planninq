@@ -52,7 +52,7 @@ test.describe('Board filters', () => {
 
 			// Only urgent work.
 			await page.getByTestId('filter-priority').click()
-			await page.getByRole('option', { name: 'Urgent' }).click()
+			await page.getByRole('option').filter({ hasText: 'Urgent' }).click()
 			await page.keyboard.press('Escape')
 			await expect(cards).toHaveCount(2)
 			await expect(page.getByTestId('filter-count')).toContainText('Showing 2 of 7 tasks')
@@ -61,7 +61,7 @@ test.describe('Board filters', () => {
 
 			// My tasks, then everything not assigned to me (unassigned included).
 			await page.getByTestId('filter-assignee').click()
-			await page.getByRole('option', { name: 'Me' }).click()
+			await page.getByRole('option').filter({ hasText: 'Me' }).click()
 			await page.keyboard.press('Escape')
 			await expect(cards).toHaveCount(3)
 			await page.getByTestId('filter-assignee-not').click()

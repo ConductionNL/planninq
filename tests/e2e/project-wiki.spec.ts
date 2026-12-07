@@ -187,7 +187,7 @@ test.describe('Project wiki', () => {
 		await page.getByRole('menuitem', { name: 'Move', exact: true }).click()
 		const dialog = page.getByTestId('wiki-move-dialog')
 		await dialog.getByTestId('wiki-move-target').click()
-		await page.getByRole('option', { name: `Afspraken ${RUN}` }).click()
+		await page.getByRole('option').filter({ hasText: `Afspraken ${RUN}` }).click()
 		await dialog.getByTestId('wiki-move-confirm').click()
 
 		await expect.poll(async () => (await (await api.get(`${OBJECTS}/wikiPage/${overleg}`)).json()).parent).toBe(top)
@@ -199,8 +199,8 @@ test.describe('Project wiki', () => {
 		await page.getByRole('button', { name: `Actions for Afspraken ${RUN}` }).click()
 		await page.getByRole('menuitem', { name: 'Move', exact: true }).click()
 		await page.getByTestId('wiki-move-dialog').getByTestId('wiki-move-target').click()
-		await expect(page.getByRole('option', { name: 'Top level' })).toBeVisible()
-		await expect(page.getByRole('option', { name: `Overleg ${RUN}` })).toHaveCount(0)
+		await expect(page.getByRole('option').filter({ hasText: 'Top level' })).toBeVisible()
+		await expect(page.getByRole('option').filter({ hasText: `Overleg ${RUN}` })).toHaveCount(0)
 		await context.close()
 
 		// The object API refuses the same parent.

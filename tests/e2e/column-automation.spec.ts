@@ -114,7 +114,7 @@ test.describe('Column rules', () => {
 			// A new "Assign to" rule offers Anna and the owner, not Carl.
 			await page.getByTestId('column-rule-add').click()
 			await page.getByTestId('column-rule-action').last().click()
-			await page.getByRole('option', { name: 'Assign to' }).click()
+			await page.getByRole('option').filter({ hasText: 'Assign to' }).click()
 			await page.getByTestId('column-rule-value').last().click()
 			// By text: the person options carry no accessible name of their own.
 			await expect(page.getByRole('option').filter({ hasText: ANNA })).toBeVisible()

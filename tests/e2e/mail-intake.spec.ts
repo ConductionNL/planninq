@@ -235,7 +235,7 @@ test.describe('Create tasks by email', () => {
 		await section.getByTestId('mail-intake-port').locator('input').fill(String(env.PLANNINQ_E2E_IMAP_PORT ?? '993'))
 		const encryption = section.getByTestId('mail-intake-encryption')
 		await encryption.click()
-		await page.getByRole('option', { name: new RegExp(String(env.PLANNINQ_E2E_IMAP_ENCRYPTION ?? 'ssl'), 'i') }).first().click()
+		await page.getByRole('option').filter({ hasText: new RegExp(String(env.PLANNINQ_E2E_IMAP_ENCRYPTION ?? 'ssl'), 'i') }).first().click()
 		await section.getByTestId('mail-intake-username').locator('input').fill(String(env.PLANNINQ_E2E_IMAP_USER))
 		await section.getByTestId('mail-intake-password').locator('input').fill(String(env.PLANNINQ_E2E_IMAP_PASSWORD))
 		await section.getByTestId('mail-intake-address').locator('input').fill(`planninq@${DOMAIN}`)

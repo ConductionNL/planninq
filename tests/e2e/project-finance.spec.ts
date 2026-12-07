@@ -36,7 +36,7 @@ test.describe('Project finance', () => {
 
 			await switchByTestId(page, 'finance-billable').click()
 			await page.getByTestId('finance-billing-model').click()
-			await page.getByRole('option', { name: /Fixed price/i }).click()
+			await page.getByRole('option').filter({ hasText: /Fixed price/i }).click()
 			await inputByTestId(page, 'finance-budget-amount').fill('56000')
 			await inputByTestId(page, 'finance-budget-hours-input').fill('400')
 			await page.getByTestId('finance-terms-save').click()

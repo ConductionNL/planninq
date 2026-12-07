@@ -32,7 +32,7 @@ async function openRisks(page) {
 
 async function pick(page, testId: string, option: RegExp | string) {
 	await page.getByTestId(testId).click()
-	await page.getByRole('option', { name: option }).first().click()
+	await page.getByRole('option').filter({ hasText: option }).first().click()
 }
 
 async function addRisk(page, title: string, likelihood: number, impact: number) {

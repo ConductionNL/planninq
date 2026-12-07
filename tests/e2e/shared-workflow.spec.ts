@@ -137,7 +137,7 @@ test.describe('Shared workflows', () => {
 			await page.goto(new URL(`projects/${project}/tasks/${task}`, PLANNINQ_ROOT).toString())
 			await page.getByTestId('task-labels').click()
 			for (const title of labels) {
-				await expect(page.getByRole('option', { name: title })).toBeVisible()
+				await expect(page.getByRole('option').filter({ hasText: title })).toBeVisible()
 			}
 			await context.close()
 		} finally {
@@ -212,7 +212,7 @@ test.describe('Shared workflows', () => {
 			await page.goto(new URL(`projects/${project}`, PLANNINQ_ROOT).toString())
 			await page.getByRole('button', { name: 'Project settings' }).click()
 			await page.getByTestId('project-workflow').click()
-			await page.getByRole('option', { name: `Vergunningverlening verhuis ${RUN}` }).click()
+			await page.getByRole('option').filter({ hasText: `Vergunningverlening verhuis ${RUN}` }).click()
 			const dialog = page.getByRole('dialog', { name: `Follow Vergunningverlening verhuis ${RUN}` })
 			await expect(dialog.getByTestId('workflow-move-count')).toHaveText('Tasks that move to Intake because their column is not in this workflow: 4')
 			await dialog.getByRole('button', { name: 'Confirm' }).click()

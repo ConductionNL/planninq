@@ -84,7 +84,7 @@ async function idOf(res): Promise<string> {
 async function pickCase(page: Page, scope, title: string): Promise<void> {
 	const combobox = scope.getByRole('combobox', { name: 'Case' })
 	await combobox.fill(title.slice(0, 24))
-	await page.getByRole('option', { name: title }).click()
+	await page.getByRole('option').filter({ hasText: title }).click()
 }
 
 test.describe('Case link on projects and tasks', () => {

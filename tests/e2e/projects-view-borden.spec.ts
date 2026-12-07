@@ -34,11 +34,11 @@ test.describe('Cross-project views on the Borden page', () => {
 			await inputByTestId(page, 'view-name').fill(`IT operations ${RUN}`)
 
 			await page.getByTestId('view-projects').click()
-			await expect(page.getByRole('option', { name: `Servers ${RUN}` })).toBeVisible()
-			await expect(page.getByRole('option', { name: `Finance ${RUN}` })).toHaveCount(0)
-			await page.getByRole('option', { name: `Servers ${RUN}` }).click()
+			await expect(page.getByRole('option').filter({ hasText: `Servers ${RUN}` })).toBeVisible()
+			await expect(page.getByRole('option').filter({ hasText: `Finance ${RUN}` })).toHaveCount(0)
+			await page.getByRole('option').filter({ hasText: `Servers ${RUN}` }).click()
 			await page.getByTestId('view-projects').click()
-			await page.getByRole('option', { name: `Workplace ${RUN}` }).click()
+			await page.getByRole('option').filter({ hasText: `Workplace ${RUN}` }).click()
 			await page.keyboard.press('Escape')
 			await page.getByTestId('view-save').click()
 

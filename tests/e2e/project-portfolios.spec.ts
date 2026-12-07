@@ -70,7 +70,7 @@ test.describe('Portfolios', () => {
 		await openFixtureProjectBoard(page)
 		await page.getByRole('button', { name: /project settings/i }).click()
 		await page.getByTestId('project-portfolio').click()
-		await page.getByRole('option', { name: title }).click()
+		await page.getByRole('option').filter({ hasText: title }).click()
 		await page.getByRole('button', { name: /^save/i }).first().click()
 
 		await page.goto(PLANNINQ_ROOT)
@@ -94,7 +94,7 @@ test.describe('Portfolios', () => {
 		await openFixtureProjectBoard(page)
 		await page.getByRole('button', { name: /project settings/i }).click()
 		await page.getByTestId('project-portfolio').click()
-		await page.getByRole('option', { name: title }).click()
+		await page.getByRole('option').filter({ hasText: title }).click()
 		await page.getByRole('button', { name: /^save/i }).first().click()
 
 		await page.getByTestId('project-tab-risks').click()
