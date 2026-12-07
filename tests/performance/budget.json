@@ -50,6 +50,18 @@
 			"budgetMs": 700,
 			"expires": "2027-03-01",
 			"reason": "The store install route looks the item up in the remote app store registry first (1.0-1.4 s measured); needs the same AppHost store cache."
+		},
+		{
+			"request": "DELETE /index.php/apps/planninq/api/projects/*",
+			"budgetMs": 200,
+			"expires": "2027-03-01",
+			"reason": "Deleting a project cascades over its tasks, columns, phases and links in OpenRegister, one delete per object (384-426 ms measured with one task); needs a bulk delete in OpenRegister to fit 100 ms."
+		},
+		{
+			"request": "POST /index.php/apps/planninq/api/projects",
+			"budgetMs": 150,
+			"expires": "2027-03-01",
+			"reason": "Creating a project validates the key, saves the project and its default board columns in OpenRegister (291-295 ms measured); needs the columns saved in one batch."
 		}
 	]
 }

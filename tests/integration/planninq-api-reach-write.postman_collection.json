@@ -57,6 +57,18 @@
 		{
 			"key": "missing_name",
 			"value": "newman-missing"
+		},
+		{
+			"key": "hp_key",
+			"value": ""
+		},
+		{
+			"key": "hp_project_id",
+			"value": ""
+		},
+		{
+			"key": "hp_task_id",
+			"value": ""
 		}
 	],
 	"item": [
@@ -7901,6 +7913,832 @@
 								"exec": [
 									"pm.test(\"POST /api/timetable/scenarios/{id}/publish-drafts as admin answers 400\", function () {",
 									"    pm.response.to.have.status(400);",
+									"});"
+								]
+							}
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "10 seeded project: success paths",
+			"description": "Creates its own project through POST /api/projects and a dated task, reads timeline, multi-project timeline, flow and case-handover status as the owner, checks a non-member is refused on the real project, deletes it and checks it is gone.",
+			"item": [
+				{
+					"name": "create a project through planninq",
+					"protocolProfileBehavior": {
+						"disableCookies": true
+					},
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "OCS-APIRequest",
+								"value": "true"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/index.php/apps/planninq/api/projects",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"index.php",
+								"apps",
+								"planninq",
+								"api",
+								"projects"
+							]
+						},
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "username",
+									"value": "{{admin_user}}",
+									"type": "string"
+								},
+								{
+									"key": "password",
+									"value": "{{admin_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"body": {
+							"mode": "raw",
+							"raw": "{\"title\": \"Newman happy path\", \"key\": \"{{hp_key}}\", \"startDate\": \"2026-03-01\", \"endDate\": \"2026-06-30\"}"
+						}
+					},
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"// A key no earlier run used: four capitals after NM.",
+									"const abc = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';",
+									"let key = 'NM';",
+									"for (let i = 0; i < 4; i++) { key += abc[Math.floor(Math.random() * abc.length)]; }",
+									"pm.collectionVariables.set('hp_key', key);"
+								]
+							}
+						},
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test('the project is created with the caller as owner and member', function () {",
+									"    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
+									"    const b = pm.response.json();",
+									"    pm.expect(b.id).to.be.a('string').and.not.empty;",
+									"    pm.expect(b.key).to.equal(pm.collectionVariables.get('hp_key'));",
+									"    pm.expect(b.owner).to.equal(pm.collectionVariables.get('admin_user') || pm.variables.get('admin_user'));",
+									"    pm.expect(b.members).to.include(b.owner);",
+									"    pm.collectionVariables.set('hp_project_id', b.id);",
+									"});"
+								]
+							}
+						}
+					]
+				},
+				{
+					"name": "the project key is now taken",
+					"protocolProfileBehavior": {
+						"disableCookies": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "OCS-APIRequest",
+								"value": "true"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/index.php/apps/planninq/api/projects/key-available?key={{hp_key}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"index.php",
+								"apps",
+								"planninq",
+								"api",
+								"projects",
+								"key-available"
+							],
+							"query": [
+								{
+									"key": "key",
+									"value": "{{hp_key}}"
+								}
+							]
+						},
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "username",
+									"value": "{{admin_user}}",
+									"type": "string"
+								},
+								{
+									"key": "password",
+									"value": "{{admin_token}}",
+									"type": "string"
+								}
+							]
+						}
+					},
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test('a key in use is reported unavailable', function () {",
+									"    pm.response.to.have.status(200);",
+									"    const b = pm.response.json();",
+									"    pm.expect(b.valid).to.equal(true);",
+									"    pm.expect(b.available).to.equal(false);",
+									"});"
+								]
+							}
+						}
+					]
+				},
+				{
+					"name": "add a dated task to the project",
+					"protocolProfileBehavior": {
+						"disableCookies": true
+					},
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "OCS-APIRequest",
+								"value": "true"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/index.php/apps/openregister/api/objects/planninq/task",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"index.php",
+								"apps",
+								"openregister",
+								"api",
+								"objects",
+								"planninq",
+								"task"
+							]
+						},
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "username",
+									"value": "{{admin_user}}",
+									"type": "string"
+								},
+								{
+									"key": "password",
+									"value": "{{admin_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"body": {
+							"mode": "raw",
+							"raw": "{\"title\": \"Newman dated task\", \"project\": \"{{hp_project_id}}\", \"status\": \"open\", \"startDate\": \"2026-03-02\", \"dueDate\": \"2026-03-20\"}"
+						}
+					},
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test('the task is stored on the project', function () {",
+									"    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
+									"    const b = pm.response.json();",
+									"    pm.expect(b.project).to.equal(pm.collectionVariables.get('hp_project_id'));",
+									"    pm.collectionVariables.set('hp_task_id', b.id || (b['@self'] || {}).id);",
+									"});"
+								]
+							}
+						}
+					]
+				},
+				{
+					"name": "the project timeline places the dated task",
+					"protocolProfileBehavior": {
+						"disableCookies": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "OCS-APIRequest",
+								"value": "true"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/index.php/apps/planninq/api/projects/{{hp_project_id}}/timeline",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"index.php",
+								"apps",
+								"planninq",
+								"api",
+								"projects",
+								"{{hp_project_id}}",
+								"timeline"
+							]
+						},
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "username",
+									"value": "{{admin_user}}",
+									"type": "string"
+								},
+								{
+									"key": "password",
+									"value": "{{admin_token}}",
+									"type": "string"
+								}
+							]
+						}
+					},
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test('the timeline of the project lists the task as scheduled', function () {",
+									"    pm.response.to.have.status(200);",
+									"    const b = pm.response.json();",
+									"    pm.expect(b.projectId).to.equal(pm.collectionVariables.get('hp_project_id'));",
+									"    const task = b.tasks.find(function (t) { return t.id === pm.collectionVariables.get('hp_task_id'); });",
+									"    pm.expect(task, 'the seeded task').to.be.an('object');",
+									"    pm.expect(task.startDate).to.equal('2026-03-02');",
+									"    pm.expect(task.dueDate).to.equal('2026-03-20');",
+									"    pm.expect(b.unscheduled).to.be.an('array').that.is.empty;",
+									"    pm.expect(b.dependencies).to.be.an('array');",
+									"});"
+								]
+							}
+						}
+					]
+				},
+				{
+					"name": "the multi-project timeline carries the project and its span",
+					"protocolProfileBehavior": {
+						"disableCookies": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "OCS-APIRequest",
+								"value": "true"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/index.php/apps/planninq/api/timeline?projects={{hp_project_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"index.php",
+								"apps",
+								"planninq",
+								"api",
+								"timeline"
+							],
+							"query": [
+								{
+									"key": "projects",
+									"value": "{{hp_project_id}}"
+								}
+							]
+						},
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "username",
+									"value": "{{admin_user}}",
+									"type": "string"
+								},
+								{
+									"key": "password",
+									"value": "{{admin_token}}",
+									"type": "string"
+								}
+							]
+						}
+					},
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test('the project is read with its span and task', function () {",
+									"    pm.response.to.have.status(200);",
+									"    const b = pm.response.json();",
+									"    pm.expect(b.projects).to.have.lengthOf(1);",
+									"    const p = b.projects[0];",
+									"    pm.expect(p.id).to.equal(pm.collectionVariables.get('hp_project_id'));",
+									"    pm.expect(p.spanStart).to.equal('2026-03-01');",
+									"    pm.expect(p.spanEnd).to.equal('2026-06-30');",
+									"    pm.expect(p.tasks.map(function (t) { return t.id; })).to.include(pm.collectionVariables.get('hp_task_id'));",
+									"    pm.expect(b.skipped || []).to.be.an('array').that.is.empty;",
+									"});"
+								]
+							}
+						}
+					]
+				},
+				{
+					"name": "the project flow answers a day series",
+					"protocolProfileBehavior": {
+						"disableCookies": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "OCS-APIRequest",
+								"value": "true"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/index.php/apps/planninq/api/projects/{{hp_project_id}}/flow",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"index.php",
+								"apps",
+								"planninq",
+								"api",
+								"projects",
+								"{{hp_project_id}}",
+								"flow"
+							]
+						},
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "username",
+									"value": "{{admin_user}}",
+									"type": "string"
+								},
+								{
+									"key": "password",
+									"value": "{{admin_token}}",
+									"type": "string"
+								}
+							]
+						}
+					},
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test('the flow belongs to the project and lists days', function () {",
+									"    pm.response.to.have.status(200);",
+									"    const b = pm.response.json();",
+									"    pm.expect(b.projectId).to.equal(pm.collectionVariables.get('hp_project_id'));",
+									"    pm.expect(b.days).to.be.an('array').that.is.not.empty;",
+									"    pm.expect(b.days[0]).to.have.property('date');",
+									"    pm.expect(b.days[0]).to.have.property('counts');",
+									"});"
+								]
+							}
+						}
+					]
+				},
+				{
+					"name": "the case handover status of the owner's project",
+					"protocolProfileBehavior": {
+						"disableCookies": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "OCS-APIRequest",
+								"value": "true"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/index.php/apps/planninq/api/projects/{{hp_project_id}}/case-handover",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"index.php",
+								"apps",
+								"planninq",
+								"api",
+								"projects",
+								"{{hp_project_id}}",
+								"case-handover"
+							]
+						},
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "username",
+									"value": "{{admin_user}}",
+									"type": "string"
+								},
+								{
+									"key": "password",
+									"value": "{{admin_token}}",
+									"type": "string"
+								}
+							]
+						}
+					},
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test('the owner reads the handover status: none yet', function () {",
+									"    pm.response.to.have.status(200);",
+									"    const b = pm.response.json();",
+									"    pm.expect(b.available).to.be.a('boolean');",
+									"    pm.expect(b.handovers).to.be.an('array').that.is.empty;",
+									"});"
+								]
+							}
+						}
+					]
+				},
+				{
+					"name": "a non-member cannot read the project timeline",
+					"protocolProfileBehavior": {
+						"disableCookies": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "OCS-APIRequest",
+								"value": "true"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/index.php/apps/planninq/api/projects/{{hp_project_id}}/timeline",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"index.php",
+								"apps",
+								"planninq",
+								"api",
+								"projects",
+								"{{hp_project_id}}",
+								"timeline"
+							]
+						},
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "username",
+									"value": "{{reach_user}}",
+									"type": "string"
+								},
+								{
+									"key": "password",
+									"value": "{{user_token}}",
+									"type": "string"
+								}
+							]
+						}
+					},
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test('a user outside the project is refused and sees no task', function () {",
+									"    pm.response.to.have.status(403);",
+									"    const b = pm.response.json();",
+									"    pm.expect(b).to.not.have.property('tasks');",
+									"});"
+								]
+							}
+						}
+					]
+				},
+				{
+					"name": "a non-member cannot read the handover status",
+					"protocolProfileBehavior": {
+						"disableCookies": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "OCS-APIRequest",
+								"value": "true"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/index.php/apps/planninq/api/projects/{{hp_project_id}}/case-handover",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"index.php",
+								"apps",
+								"planninq",
+								"api",
+								"projects",
+								"{{hp_project_id}}",
+								"case-handover"
+							]
+						},
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "username",
+									"value": "{{reach_user}}",
+									"type": "string"
+								},
+								{
+									"key": "password",
+									"value": "{{user_token}}",
+									"type": "string"
+								}
+							]
+						}
+					},
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test('only the owner (or an admin) reads the handover status', function () {",
+									"    pm.response.to.have.status(403);",
+									"    pm.expect(pm.response.json()).to.not.have.property('handovers');",
+									"});"
+								]
+							}
+						}
+					]
+				},
+				{
+					"name": "a non-member cannot delete the project",
+					"protocolProfileBehavior": {
+						"disableCookies": true
+					},
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "OCS-APIRequest",
+								"value": "true"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/index.php/apps/planninq/api/projects/{{hp_project_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"index.php",
+								"apps",
+								"planninq",
+								"api",
+								"projects",
+								"{{hp_project_id}}"
+							]
+						},
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "username",
+									"value": "{{reach_user}}",
+									"type": "string"
+								},
+								{
+									"key": "password",
+									"value": "{{user_token}}",
+									"type": "string"
+								}
+							]
+						}
+					},
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test('a user outside the project cannot delete it', function () {",
+									"    pm.expect(pm.response.code).to.be.oneOf([403, 404]);",
+									"    pm.expect(pm.response.json()).to.not.have.property('deleted');",
+									"});"
+								]
+							}
+						}
+					]
+				},
+				{
+					"name": "delete the project with its tasks",
+					"protocolProfileBehavior": {
+						"disableCookies": true
+					},
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "OCS-APIRequest",
+								"value": "true"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/index.php/apps/planninq/api/projects/{{hp_project_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"index.php",
+								"apps",
+								"planninq",
+								"api",
+								"projects",
+								"{{hp_project_id}}"
+							]
+						},
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "username",
+									"value": "{{admin_user}}",
+									"type": "string"
+								},
+								{
+									"key": "password",
+									"value": "{{admin_token}}",
+									"type": "string"
+								}
+							]
+						}
+					},
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test('the project and its task are deleted', function () {",
+									"    pm.response.to.have.status(200);",
+									"    pm.expect(pm.response.json().deleted).to.be.at.least(2);",
+									"});"
+								]
+							}
+						}
+					]
+				},
+				{
+					"name": "the deleted project has no timeline",
+					"protocolProfileBehavior": {
+						"disableCookies": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "OCS-APIRequest",
+								"value": "true"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/index.php/apps/planninq/api/projects/{{hp_project_id}}/timeline",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"index.php",
+								"apps",
+								"planninq",
+								"api",
+								"projects",
+								"{{hp_project_id}}",
+								"timeline"
+							]
+						},
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "username",
+									"value": "{{admin_user}}",
+									"type": "string"
+								},
+								{
+									"key": "password",
+									"value": "{{admin_token}}",
+									"type": "string"
+								}
+							]
+						}
+					},
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test('a deleted project is no longer readable', function () {",
+									"    pm.response.to.have.status(403);",
+									"    pm.expect(pm.response.json()).to.not.have.property('tasks');",
 									"});"
 								]
 							}
