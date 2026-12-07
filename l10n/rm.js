@@ -551,7 +551,7 @@ OC.L10N.register(
         "An admin adds portfolios under Projects, Portfolios. Projects in a portfolio are shown here on one timeline.": "In administratur agiunta portfolios sut Projects, Portfolios. Ils projects d'in portfolio èn mussads qua sin ina lingia da temp.",
         "Open a project to see its phases and tasks. The timeline is read-only.": "Avra in project per vesair sias fasas e lezias. La lingia da temp è mo per leger.",
         "Phase: {title}": "Fasa: {title}",
-        "Left out because you cannot read them: {count} projects": "Laschads davent perquai che ti na pos betg als leger: {count} projects",
+        "Projects left out because you cannot read them: {count}": "Projects laschads davent perquai che ti na pos betg als leger: {count}",
         "Week": "Emna",
         "Day": "Di",
         "Month": "Mais",

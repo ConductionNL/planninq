@@ -577,7 +577,7 @@
         "An admin adds portfolios under Projects, Portfolios. Projects in a portfolio are shown here on one timeline.": "En administrator tilføjer porteføljer under Projekter, Porteføljer. Projekter i en portefølje vises her på én tidslinje.",
         "Open a project to see its phases and tasks. The timeline is read-only.": "Åbn et projekt for at se dets faser og opgaver. Tidslinjen er skrivebeskyttet.",
         "Phase: {title}": "Fase: {title}",
-        "Left out because you cannot read them: {count} projects": "Udeladt, fordi du ikke kan læse dem: {count} projekter",
+        "Projects left out because you cannot read them: {count}": "Projekter udeladt, fordi du ikke kan læse dem: {count}",
         "Week": "Uge",
         "Day": "Dag",
         "Month": "Måned",

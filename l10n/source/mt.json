@@ -595,7 +595,7 @@
         "An admin adds portfolios under Projects, Portfolios. Projects in a portfolio are shown here on one timeline.": "Amministratur iżid portafolli taħt Proġetti, Portafolli. Il-proġetti ta' portafoll jidhru hawn fuq kronoloġija waħda.",
         "Open a project to see its phases and tasks. The timeline is read-only.": "Iftaħ proġett biex tara l-fażijiet u l-kompiti tiegħu. Il-kronoloġija hija għall-qari biss.",
         "Phase: {title}": "Fażi: {title}",
-        "Left out because you cannot read them: {count} projects": "Imħollija barra għax ma tistax taqrahom: {count} proġetti",
+        "Projects left out because you cannot read them: {count}": "Proġetti mħollija barra għax ma tistax taqrahom: {count}",
         "Week": "Ġimgħa",
         "Day": "Jum",
         "Month": "Xahar",

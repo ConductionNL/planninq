@@ -586,7 +586,7 @@
         "An admin adds portfolios under Projects, Portfolios. Projects in a portfolio are shown here on one timeline.": "Un administrator adaugă portofolii în Proiecte, Portofolii. Proiectele unui portofoliu sunt afișate aici pe o singură cronologie.",
         "Open a project to see its phases and tasks. The timeline is read-only.": "Deschide un proiect pentru a-i vedea fazele și sarcinile. Cronologia este doar pentru citire.",
         "Phase: {title}": "Fază: {title}",
-        "Left out because you cannot read them: {count} projects": "Omise pentru că nu le poți citi: {count} proiecte",
+        "Projects left out because you cannot read them: {count}": "Proiecte omise pentru că nu le poți citi: {count}",
         "Week": "Săptămână",
         "Day": "Zi",
         "Month": "Lună",

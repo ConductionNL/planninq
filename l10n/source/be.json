@@ -586,7 +586,7 @@
         "An admin adds portfolios under Projects, Portfolios. Projects in a portfolio are shown here on one timeline.": "Адміністратар дадае партфелі ў раздзеле Праекты, Партфелі. Праекты партфеля паказаны тут на адной часавай шкале.",
         "Open a project to see its phases and tasks. The timeline is read-only.": "Адкрыйце праект, каб убачыць яго фазы і задачы. Часавая шкала толькі для чытання.",
         "Phase: {title}": "Фаза: {title}",
-        "Left out because you cannot read them: {count} projects": "Прапушчаны, бо вы не можаце іх чытаць: {count} праектаў",
+        "Projects left out because you cannot read them: {count}": "Праекты, прапушчаныя, бо вы не можаце іх чытаць: {count}",
         "Week": "Тыдзень",
         "Day": "Дзень",
         "Month": "Месяц",

@@ -577,7 +577,7 @@
         "An admin adds portfolios under Projects, Portfolios. Projects in a portfolio are shown here on one timeline.": "Kerfisstjóri bætir við söfnum undir Verkefni, Söfn. Verkefni í safni eru sýnd hér á einni tímalínu.",
         "Open a project to see its phases and tasks. The timeline is read-only.": "Opnaðu verkefni til að sjá áfanga þess og verk. Tímalínan er aðeins til lestrar.",
         "Phase: {title}": "Áfangi: {title}",
-        "Left out because you cannot read them: {count} projects": "Sleppt því þú getur ekki lesið þau: {count} verkefni",
+        "Projects left out because you cannot read them: {count}": "Verkefni sem var sleppt því þú getur ekki lesið þau: {count}",
         "Week": "Vika",
         "Day": "Dagur",
         "Month": "Mánuður",

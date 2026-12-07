@@ -558,7 +558,7 @@
         "An admin adds portfolios under Projects, Portfolios. Projects in a portfolio are shown here on one timeline.": "An admin adds portfolios under Projects, Portfolios. Projects in a portfolio are shown here on one timeline.",
         "Open a project to see its phases and tasks. The timeline is read-only.": "Open a project to see its phases and tasks. The timeline is read-only.",
         "Phase: {title}": "Phase: {title}",
-        "Left out because you cannot read them: {count} projects": "Left out because you cannot read them: {count} projects",
+        "Projects left out because you cannot read them: {count}": "Projects left out because you cannot read them: {count}",
         "Week": "Week",
         "Day": "Day",
         "Month": "Month",

@@ -551,7 +551,7 @@ OC.L10N.register(
         "An admin adds portfolios under Projects, Portfolios. Projects in a portfolio are shown here on one timeline.": "En administratör lägger till portföljer under Projekt, Portföljer. Projekt i en portfölj visas här på en tidslinje.",
         "Open a project to see its phases and tasks. The timeline is read-only.": "Öppna ett projekt för att se dess faser och uppgifter. Tidslinjen är skrivskyddad.",
         "Phase: {title}": "Fas: {title}",
-        "Left out because you cannot read them: {count} projects": "Utelämnade eftersom du inte kan läsa dem: {count} projekt",
+        "Projects left out because you cannot read them: {count}": "Projekt som utelämnats eftersom du inte kan läsa dem: {count}",
         "Week": "Vecka",
         "Day": "Dag",
         "Month": "Månad",

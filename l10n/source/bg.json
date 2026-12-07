@@ -577,7 +577,7 @@
         "An admin adds portfolios under Projects, Portfolios. Projects in a portfolio are shown here on one timeline.": "Администратор добавя портфейли в Проекти, Портфейли. Проектите в портфейла са показани тук на една времева линия.",
         "Open a project to see its phases and tasks. The timeline is read-only.": "Отворете проект, за да видите фазите и задачите му. Времевата линия е само за четене.",
         "Phase: {title}": "Фаза: {title}",
-        "Left out because you cannot read them: {count} projects": "Пропуснати, защото не можете да ги четете: {count} проекта",
+        "Projects left out because you cannot read them: {count}": "Пропуснати проекти, защото не можете да ги четете: {count}",
         "Week": "Седмица",
         "Day": "Ден",
         "Month": "Месец",

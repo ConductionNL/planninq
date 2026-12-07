@@ -577,7 +577,7 @@
         "An admin adds portfolios under Projects, Portfolios. Projects in a portfolio are shown here on one timeline.": "Një administrator shton portofole te Projektet, Portofolet. Projektet e një portofoli shfaqen këtu në një afat kohor të vetëm.",
         "Open a project to see its phases and tasks. The timeline is read-only.": "Hapni një projekt për të parë fazat dhe detyrat e tij. Afati kohor është vetëm për lexim.",
         "Phase: {title}": "Faza: {title}",
-        "Left out because you cannot read them: {count} projects": "Lënë jashtë sepse nuk mund t'i lexoni: {count} projekte",
+        "Projects left out because you cannot read them: {count}": "Projekte të lëna jashtë sepse nuk mund t'i lexoni: {count}",
         "Week": "Java",
         "Day": "Dita",
         "Month": "Muaji",

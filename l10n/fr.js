@@ -551,7 +551,7 @@ OC.L10N.register(
         "An admin adds portfolios under Projects, Portfolios. Projects in a portfolio are shown here on one timeline.": "Un administrateur ajoute des portefeuilles sous Projets, Portefeuilles. Les projets d'un portefeuille figurent ici sur une seule chronologie.",
         "Open a project to see its phases and tasks. The timeline is read-only.": "Ouvrez un projet pour voir ses phases et ses tâches. La chronologie est en lecture seule.",
         "Phase: {title}": "Phase : {title}",
-        "Left out because you cannot read them: {count} projects": "Omis car vous ne pouvez pas les lire : {count} projets",
+        "Projects left out because you cannot read them: {count}": "Projets omis car vous ne pouvez pas les lire : {count}",
         "Week": "Semaine",
         "Day": "Jour",
         "Month": "Mois",

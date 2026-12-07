@@ -577,7 +577,7 @@
         "An admin adds portfolios under Projects, Portfolios. Projects in a portfolio are shown here on one timeline.": "Un administrador añade carteras en Proyectos, Carteras. Los proyectos de una cartera aparecen aquí en un solo cronograma.",
         "Open a project to see its phases and tasks. The timeline is read-only.": "Abre un proyecto para ver sus fases y tareas. El cronograma es de solo lectura.",
         "Phase: {title}": "Fase: {title}",
-        "Left out because you cannot read them: {count} projects": "Omitidos porque no puedes leerlos: {count} proyectos",
+        "Projects left out because you cannot read them: {count}": "Proyectos omitidos porque no puedes leerlos: {count}",
         "Week": "Semana",
         "Day": "Día",
         "Month": "Mes",

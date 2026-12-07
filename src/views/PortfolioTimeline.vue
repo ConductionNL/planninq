@@ -113,7 +113,7 @@
 				</div>
 			</div>
 			<p v-if="skipped" class="portfolio-timeline__muted">
-				{{ t('planninq', 'Left out because you cannot read them: {count} projects', { count: skipped }) }}
+				{{ t('planninq', 'Projects left out because you cannot read them: {count}', { count: skipped }) }}
 			</p>
 		</template>
 	</div>
