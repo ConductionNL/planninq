@@ -29,7 +29,7 @@ test.describe('Code links on the task page', () => {
 		const api = await adminApi()
 		const made: Array<[string, string]> = []
 		try {
-			const project = await createObject(api, 'project', { title: `Code ${RUN}`, status: 'active', owner: ADMIN_USER, members: [ADMIN_USER] })
+			const project = await createObject(api, 'project', { title: `Code ${RUN}`, key: `CL${RUN.toUpperCase()}`, status: 'active', owner: ADMIN_USER, members: [ADMIN_USER] })
 			made.push(['project', project])
 			const task = await createObject(api, 'task', { title: `Printer driver ${RUN}`, project, status: 'open' })
 			made.push(['task', task])
