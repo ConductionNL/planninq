@@ -284,4 +284,70 @@ class WorkflowColumnSyncTest extends TestCase {
 		$this->assertStringContainsString('Updated 2 project(s), 0 failed, 0 task(s) moved', $tester->getDisplay());
 		$this->assertCount(3, $this->boardOf(project: 'p-1'));
 	}//end testTheResyncCommand()
+
+	/**
+	 * Moving a project onto a workflow that does not exist changes nothing; onto one that does, it takes its columns.
+	 *
+	 * @return void
+	 */
+	public function testSyncProjectOntoReadsTheWorkflowFirst(): void {
+		$this->objects->saves = [];
+		$this->assertSame(0, $this->sync->syncProjectOnto(projectId: 'p-own', workflowId: 'wf-gone'));
+		$this->assertSame([], $this->objects->saves);
+		$this->assertSame([], $this->boardOf(project: 'p-own'));
+
+		$this->assertSame(0, $this->sync->syncProjectOnto(projectId: 'p-own', workflowId: self::WORKFLOW));
+		$this->assertSame(['Intake', 'Beoordeling', 'Besluit'], array_keys($this->boardOf(project: 'p-own')));
+	}//end testSyncProjectOntoReadsTheWorkflowFirst()
+
+	/**
+	 * A workflow without usable columns neither syncs nor previews a move, and leaves the board alone.
+	 *
+	 * @return void
+	 */
+	public function testAWorkflowWithoutColumnsChangesNothing(): void {
+		$this->objects->seed('column', 'c-todo', ['title' => 'To Do', 'project' => 'p-own', 'order' => 0]);
+		$this->objects->seed('task', 't-x', ['title' => 'x', 'project' => 'p-own', 'column' => 'c-todo']);
+		$empty = ['title' => 'Leeg', 'columns' => [['title' => 'No key']]];
+
+		$this->assertSame(['moving' => 0, 'target' => ''], $this->sync->preview(projectId: 'p-own', workflow: $empty));
+		$this->assertSame(0, $this->sync->syncProject(projectId: 'p-own', workflow: $empty));
+		$this->assertSame(['To Do'], array_keys($this->boardOf(project: 'p-own')));
+		$this->assertSame('c-todo', $this->objects->rows['task']['t-x']['column']);
+	}//end testAWorkflowWithoutColumnsChangesNothing()
+
+	/**
+	 * A column's colour is kept when it is a non-empty string, dropped otherwise.
+	 *
+	 * @return void
+	 */
+	public function testAColumnColourIsKeptOnlyWhenSet(): void {
+		$this->assertSame(
+			[
+				['key' => 'a', 'title' => 'A', 'type' => 'done', 'wipLimit' => null, 'color' => '#0b6e4f'],
+				['key' => 'b', 'title' => 'B', 'type' => 'active', 'wipLimit' => null, 'color' => null],
+			],
+			WorkflowColumnSync::workflowColumns(workflow: ['columns' => [['key' => 'a', 'title' => 'A', 'type' => 'done', 'color' => '#0b6e4f'], ['key' => 'b', 'title' => 'B', 'color' => '']]])
+		);
+	}//end testAColumnColourIsKeptOnlyWhenSet()
+
+	/**
+	 * A removed column's tasks of another project stay where they are; only the project's own tasks move.
+	 *
+	 * @return void
+	 */
+	public function testARemovalMovesOnlyTheProjectsOwnTasks(): void {
+		$this->sync->syncWorkflow(workflowId: self::WORKFLOW);
+		$board   = $this->boardOf(project: 'p-1');
+		$besluit = array_search($board['Besluit'], $this->objects->rows['column'], true);
+		$this->objects->seed('task', 't-own', ['title' => 'Eigen', 'project' => 'p-1', 'column' => $besluit]);
+		$this->objects->seed('task', 't-other', ['title' => 'Vreemd', 'project' => 'p-2', 'column' => $besluit]);
+
+		$this->objects->seed('workflow', self::WORKFLOW, ['title' => 'Vergunningverlening', 'columns' => self::columns(['intake' => 'Intake', 'beoordeling' => 'Beoordeling'])]);
+		$moved = $this->sync->syncProject(projectId: 'p-1', workflow: $this->objects->rows['workflow'][self::WORKFLOW]);
+
+		$this->assertSame(1, $moved);
+		$this->assertNotSame($besluit, $this->objects->rows['task']['t-own']['column']);
+		$this->assertSame($besluit, $this->objects->rows['task']['t-other']['column']);
+	}//end testARemovalMovesOnlyTheProjectsOwnTasks()
 }//end class

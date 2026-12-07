@@ -396,4 +396,60 @@ class RetentionCategoryServiceTest extends TestCase {
 		self::assertFalse(condition: $this->service(installed: false)->apply());
 		self::assertSame(expected: [], actual: $this->updates);
 	}//end testNothingIsWrittenWithoutOpenRegister()
+
+	/**
+	 * Selection-list rows that are neither an array nor an entity are skipped.
+	 *
+	 * @return void
+	 */
+	public function testRowsThatAreNoObjectAreSkipped(): void {
+		$categories = $this->service(rows: ['not a row', 42, ['categorie' => 'C2', 'omschrijving' => 'Kort']])->categories();
+
+		self::assertSame(expected: ['C2'], actual: array_column($categories, 'category'));
+	}//end testRowsThatAreNoObjectAreSkipped()
+
+	/**
+	 * A planninq schema without an archive block is not written, so apply() reports the write as incomplete.
+	 *
+	 * @return void
+	 */
+	public function testASchemaWithoutAnArchiveBlockIsNotWritten(): void {
+		$this->schemas[11]->setArchive([]);
+		$result = $this->service(rows: self::rows())->save(input: ['project' => 'B1', 'task' => 'B1', 'plannedTimeEntry' => 'B1']);
+
+		self::assertFalse(condition: $result['applied']);
+		self::assertSame(expected: [10, 12], actual: $this->updates);
+		self::assertSame(expected: [], actual: $this->schemas[11]->getArchive());
+	}//end testASchemaWithoutAnArchiveBlockIsNotWritten()
+
+	/**
+	 * When OpenRegister fails, reading answers no categories and writing answers false; both are logged.
+	 *
+	 * @return void
+	 */
+	public function testAFailingOpenRegisterIsLoggedAndAnswersNothing(): void {
+		$container = $this->createMock(originalClassName: ContainerInterface::class);
+		$container->method('get')->willThrowException(new \RuntimeException('register offline'));
+		$appManager = $this->createMock(originalClassName: IAppManager::class);
+		$appManager->method('isInstalled')->willReturn(true);
+		$logger = $this->createMock(originalClassName: LoggerInterface::class);
+		$logger->expects($this->exactly(2))->method('warning')->willReturnCallback(
+			static function (string $message, array $context): void {
+				self::assertContains(
+					needle: $message,
+					haystack: ['Planninq: the selection list could not be read', 'Planninq: failed to write the retention categories']
+				);
+				self::assertSame(expected: ['exception' => 'register offline'], actual: $context);
+			}
+		);
+		$service = new RetentionCategoryService(
+			appManager: $appManager,
+			container: $container,
+			appConfig: $this->createMock(originalClassName: IAppConfig::class),
+			logger: $logger
+		);
+
+		self::assertSame(expected: [], actual: $service->categories());
+		self::assertFalse(condition: $service->apply());
+	}//end testAFailingOpenRegisterIsLoggedAndAnswersNothing()
 }//end class
