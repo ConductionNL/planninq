@@ -1860,7 +1860,8 @@
         "Why is it blocked?": "Zašto je blokiran?",
         "The blocked state could not be saved. Please try again.": "Stanje blokade nije moguće spremiti. Pokušajte ponovno.",
         "Blocked reason": "Razlog blokade",
-        "Why the task is blocked, as the person who marked it wrote it. Only meaningful while the status is blocked; cleared when the task is unblocked.": "Zašto je zadatak blokiran, kako je napisala osoba koja ga je blokirala. Vrijedi samo dok je status blokiran; briše se kad se blokada ukloni."
+        "Why the task is blocked, as the person who marked it wrote it. Only meaningful while the status is blocked; cleared when the task is unblocked.": "Zašto je zadatak blokiran, kako je napisala osoba koja ga je blokirala. Vrijedi samo dok je status blokiran; briše se kad se blokada ukloni.",
+        "The filter: assignee, label, priority, due date and blocked, each with is or is not and its values": "Filtar: izvršitelj, oznaka, prioritet, rok i blokirano, svaki s jest ili nije i njegovim vrijednostima"
     },
     "plurals": null
 }

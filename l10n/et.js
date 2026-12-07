@@ -1801,7 +1801,8 @@ OC.L10N.register(
         "Why is it blocked?": "Miks see on blokeeritud?",
         "The blocked state could not be saved. Please try again.": "Blokeeringu olekut ei õnnestunud salvestada. Proovige uuesti.",
         "Blocked reason": "Blokeeringu põhjus",
-        "Why the task is blocked, as the person who marked it wrote it. Only meaningful while the status is blocked; cleared when the task is unblocked.": "Miks ülesanne on blokeeritud, nagu selle blokeerija kirjutas. Kehtib ainult seni, kuni olek on blokeeritud; kustutatakse blokeeringu eemaldamisel."
+        "Why the task is blocked, as the person who marked it wrote it. Only meaningful while the status is blocked; cleared when the task is unblocked.": "Miks ülesanne on blokeeritud, nagu selle blokeerija kirjutas. Kehtib ainult seni, kuni olek on blokeeritud; kustutatakse blokeeringu eemaldamisel.",
+        "The filter: assignee, label, priority, due date and blocked, each with is or is not and its values": "Filter: täitja, silt, prioriteet, tähtaeg ja blokeeritud, igaüks väärtusega on või ei ole ja oma väärtustega"
     },
     "nplurals=2; plural=(n != 1);"
 )

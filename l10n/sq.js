@@ -1801,7 +1801,8 @@ OC.L10N.register(
         "Why is it blocked?": "Pse është e bllokuar?",
         "The blocked state could not be saved. Please try again.": "Gjendja e bllokimit nuk mund të ruhej. Provoni përsëri.",
         "Blocked reason": "Arsyeja e bllokimit",
-        "Why the task is blocked, as the person who marked it wrote it. Only meaningful while the status is blocked; cleared when the task is unblocked.": "Pse detyra është e bllokuar, siç e shkroi personi që e bllokoi. Ka kuptim vetëm sa kohë që statusi është i bllokuar; fshihet kur detyra zhbllokohet."
+        "Why the task is blocked, as the person who marked it wrote it. Only meaningful while the status is blocked; cleared when the task is unblocked.": "Pse detyra është e bllokuar, siç e shkroi personi që e bllokoi. Ka kuptim vetëm sa kohë që statusi është i bllokuar; fshihet kur detyra zhbllokohet.",
+        "The filter: assignee, label, priority, due date and blocked, each with is or is not and its values": "Filtri: i caktuari, etiketa, përparësia, afati dhe e bllokuar, secili me është ose nuk është dhe vlerat e tij"
     },
     "nplurals=2; plural=(n != 1);"
 )

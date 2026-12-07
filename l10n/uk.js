@@ -1801,7 +1801,8 @@ OC.L10N.register(
         "Why is it blocked?": "Чому воно заблоковане?",
         "The blocked state could not be saved. Please try again.": "Не вдалося зберегти стан блокування. Спробуйте ще раз.",
         "Blocked reason": "Причина блокування",
-        "Why the task is blocked, as the person who marked it wrote it. Only meaningful while the status is blocked; cleared when the task is unblocked.": "Чому завдання заблоковане, як написав той, хто його заблокував. Має значення лише поки статус «заблоковане»; очищається при знятті блокування."
+        "Why the task is blocked, as the person who marked it wrote it. Only meaningful while the status is blocked; cleared when the task is unblocked.": "Чому завдання заблоковане, як написав той, хто його заблокував. Має значення лише поки статус «заблоковане»; очищається при знятті блокування.",
+        "The filter: assignee, label, priority, due date and blocked, each with is or is not and its values": "Фільтр: виконавець, мітка, пріоритет, термін і заблоковано, кожен з «дорівнює» або «не дорівнює» та його значеннями"
     },
     "nplurals=2; plural=(n != 1);"
 )

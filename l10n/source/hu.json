@@ -1845,7 +1845,8 @@
         "Why is it blocked?": "Miért van blokkolva?",
         "The blocked state could not be saved. Please try again.": "A blokkolási állapotot nem sikerült menteni. Próbálja újra.",
         "Blocked reason": "A blokkolás oka",
-        "Why the task is blocked, as the person who marked it wrote it. Only meaningful while the status is blocked; cleared when the task is unblocked.": "Miért van blokkolva a feladat, ahogy a blokkoló személy leírta. Csak addig érvényes, amíg az állapot blokkolt; a blokkolás feloldásakor törlődik."
+        "Why the task is blocked, as the person who marked it wrote it. Only meaningful while the status is blocked; cleared when the task is unblocked.": "Miért van blokkolva a feladat, ahogy a blokkoló személy leírta. Csak addig érvényes, amíg az állapot blokkolt; a blokkolás feloldásakor törlődik.",
+        "The filter: assignee, label, priority, due date and blocked, each with is or is not and its values": "A szűrő: felelős, címke, prioritás, határidő és blokkolt, mindegyik az egyenlő vagy nem egyenlő feltétellel és az értékeivel"
     },
     "plurals": null
 }

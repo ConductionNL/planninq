@@ -1801,7 +1801,8 @@ OC.L10N.register(
         "Why is it blocked?": "Firwat ass se blockéiert?",
         "The blocked state could not be saved. Please try again.": "De Blockéierungsstatus konnt net gespäichert ginn. Probéiert w.e.g. nach eng Kéier.",
         "Blocked reason": "Grond vun der Blockéierung",
-        "Why the task is blocked, as the person who marked it wrote it. Only meaningful while the status is blocked; cleared when the task is unblocked.": "Firwat d'Aufgab blockéiert ass, esou wéi déi Persoun et geschriwwen huet, déi se blockéiert huet. Gëlt nëmme soulaang de Status blockéiert ass; gëtt geläscht, wann d'Blockéierung opgehuewe gëtt."
+        "Why the task is blocked, as the person who marked it wrote it. Only meaningful while the status is blocked; cleared when the task is unblocked.": "Firwat d'Aufgab blockéiert ass, esou wéi déi Persoun et geschriwwen huet, déi se blockéiert huet. Gëlt nëmme soulaang de Status blockéiert ass; gëtt geläscht, wann d'Blockéierung opgehuewe gëtt.",
+        "The filter: assignee, label, priority, due date and blocked, each with is or is not and its values": "De Filter: zoustänneg Persoun, Label, Prioritéit, Fälligkeetsdatum a blockéiert, all mat ass oder ass net an hire Wäerter"
     },
     "nplurals=2; plural=(n != 1);"
 )

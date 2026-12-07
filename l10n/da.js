@@ -1801,7 +1801,8 @@ OC.L10N.register(
         "Why is it blocked?": "Hvorfor er den blokeret?",
         "The blocked state could not be saved. Please try again.": "Blokeringen kunne ikke gemmes. Prøv igen.",
         "Blocked reason": "Årsag til blokering",
-        "Why the task is blocked, as the person who marked it wrote it. Only meaningful while the status is blocked; cleared when the task is unblocked.": "Hvorfor opgaven er blokeret, som den person der blokerede den skrev det. Gælder kun, mens status er blokeret; ryddes, når blokeringen ophæves."
+        "Why the task is blocked, as the person who marked it wrote it. Only meaningful while the status is blocked; cleared when the task is unblocked.": "Hvorfor opgaven er blokeret, som den person der blokerede den skrev det. Gælder kun, mens status er blokeret; ryddes, når blokeringen ophæves.",
+        "The filter: assignee, label, priority, due date and blocked, each with is or is not and its values": "Filteret: ansvarlig, etiket, prioritet, forfaldsdato og blokeret, hver med er eller er ikke og dens værdier"
     },
     "nplurals=2; plural=(n != 1);"
 )
