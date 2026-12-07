@@ -30,7 +30,7 @@
 				<NcButton
 					type="submit"
 					variant="primary"
-					:disabled="creating || newTitle.trim() === ''"
+					:disabled="creating || loading || newTitle.trim() === ''"
 					data-testid="backlog-add">
 					{{ t('planninq', 'Add') }}
 				</NcButton>
@@ -503,12 +503,15 @@ export default {
 		/**
 		 * Create a task straight into the backlog, last in rank.
 		 *
+		 * Not while the backlog loads: the rank comes from the rows already
+		 * read, and an empty list would put the task first.
+		 *
 		 * @return {Promise<void>}
 		 *
 		 * @spec openspec/changes/backlog-list/tasks.md#task-1.2
 		 */
 		async createTask() {
-			if (this.newTitle.trim() === '' || this.creating) {
+			if (this.newTitle.trim() === '' || this.creating || this.loading) {
 				return
 			}
 			this.creating = true
