@@ -71,7 +71,8 @@ test.describe('Portfolios', () => {
 		await page.getByRole('button', { name: /project settings/i }).click()
 		await page.getByTestId('project-portfolio').click()
 		await page.getByRole('option').filter({ hasText: title }).click()
-		await page.getByRole('button', { name: /^save/i }).first().click()
+		await page.getByRole('button', { name: 'Save', exact: true }).click()
+		await expect(page.getByText('Project saved', { exact: true })).toBeVisible()
 
 		await page.goto(PLANNINQ_ROOT)
 		await page.locator('#app-navigation-vue a[title="Projects"]').click()
@@ -95,7 +96,8 @@ test.describe('Portfolios', () => {
 		await page.getByRole('button', { name: /project settings/i }).click()
 		await page.getByTestId('project-portfolio').click()
 		await page.getByRole('option').filter({ hasText: title }).click()
-		await page.getByRole('button', { name: /^save/i }).first().click()
+		await page.getByRole('button', { name: 'Save', exact: true }).click()
+		await expect(page.getByText('Project saved', { exact: true })).toBeVisible()
 
 		await page.getByTestId('project-tab-risks').click()
 		await expect(page.getByTestId('risk-heat-map').locator('tbody tr')).toHaveCount(3)
