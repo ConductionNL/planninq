@@ -61,7 +61,7 @@ test.describe('Task description images', () => {
 
 			const { context, page } = await signedInPage(browser, member, PASSWORD)
 			await page.goto(new URL(`projects/${project}/tasks/${task}`, PLANNINQ_ROOT).toString())
-			await expect(page.getByRole('heading', { name: new RegExp(TITLE) })).toBeVisible()
+			await expect(page.getByRole('heading', { name: new RegExp(TITLE) }).first()).toBeVisible()
 			await page.getByTestId('task-edit').click()
 
 			const area = page.getByTestId('task-form-description-drop').locator('textarea')
@@ -90,8 +90,10 @@ test.describe('Task description images', () => {
 			const files = await (await memberApi.get(`${OBJECTS}/task/${task}/files`)).json()
 			const names = (files.results ?? files ?? []).map((f: { title?: string, name?: string }) => f.title ?? f.name)
 			expect(names).toContain('schermafbeelding.png')
+			// The sidebar's folder view was read when the page opened, before the upload.
+			await page.reload()
 			await page.getByRole('tab', { name: /(Attachments|Files)/i }).click()
-			await expect(page.getByRole('tabpanel', { name: /(Attachments|Files)/i }).getByText('schermafbeelding.png')).toBeVisible()
+			await expect(page.getByRole('tabpanel', { name: /(Attachments|Files)/i }).getByText('schermafbeelding.png').first()).toBeVisible()
 
 			await context.close()
 			await memberApi.dispose()
