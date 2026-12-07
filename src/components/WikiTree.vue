@@ -28,7 +28,7 @@
 				</span>
 				<span class="wiki-tree__title">{{ row.title }}</span>
 				<NcActions v-if="canWrite" class="wiki-tree__actions" :aria-label="t('planninq', 'Actions for {title}', { title: row.title })">
-					<NcActionButton @click="$emit('addSubpage', row.id)">
+					<NcActionButton :closeAfterClick="true" @click="$emit('addSubpage', row.id)">
 						{{ t('planninq', 'Add subpage') }}
 					</NcActionButton>
 					<NcActionButton :disabled="isFirst(row)" @click="$emit('reorder', { id: row.id, direction: -1 })">
@@ -37,7 +37,7 @@
 					<NcActionButton :disabled="isLast(row)" @click="$emit('reorder', { id: row.id, direction: 1 })">
 						{{ t('planninq', 'Move down') }}
 					</NcActionButton>
-					<NcActionButton @click="$emit('move', row.id)">
+					<NcActionButton :closeAfterClick="true" @click="$emit('move', row.id)">
 						{{ t('planninq', 'Move') }}
 					</NcActionButton>
 				</NcActions>
