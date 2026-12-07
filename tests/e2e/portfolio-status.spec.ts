@@ -15,7 +15,7 @@
 
 import { expect, test } from '@playwright/test'
 import { PLANNINQ_ROOT } from './nav.ts'
-import { ADMIN_USER, adminApi, createObject, removeObjects } from './portfolio-api.ts'
+import { ADMIN_USER, adminApi, createObject, OBJECTS, removeObjects } from './portfolio-api.ts'
 
 const RUN = Date.now().toString(36)
 const TODAY = new Date().toISOString().slice(0, 10)
@@ -29,8 +29,13 @@ test.describe('Portfolio overview', () => {
 			const portfolio = await createObject(api, 'projectPortfolio', { title, managers: [ADMIN_USER], order: 0 })
 			made.push(['projectPortfolio', portfolio])
 			const project = async (name: string, status = 'active') => {
-				const id = await createObject(api, 'project', { title: `${name} ${RUN}`, status, owner: ADMIN_USER, members: [ADMIN_USER], portfolio, startDate: '2026-01-01', endDate: '2026-12-31' })
+				// A project starts active (its lifecycle refuses another first state); then it moves.
+				const id = await createObject(api, 'project', { title: `${name} ${RUN}`, status: 'active', owner: ADMIN_USER, members: [ADMIN_USER], portfolio, startDate: '2026-01-01', endDate: '2026-12-31' })
 				made.push(['project', id])
+				if (status !== 'active') {
+					const moved = await api.patch(`${OBJECTS}/project/${id}`, { data: { status } })
+					expect(moved.ok(), `move project to ${status}: ${moved.status()}`).toBe(true)
+				}
 				return id
 			}
 			const report = async (projectId: string, money: string) => {
