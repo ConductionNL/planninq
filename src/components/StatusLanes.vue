@@ -40,10 +40,9 @@
 					<button
 						type="button"
 						class="status-lanes__card-open hidden-visually"
+						:aria-label="task.title"
 						draggable="false"
-						@click.stop="$emit('open', task)">
-						{{ task.title }}
-					</button>
+						@click.stop="$emit('open', task)" />
 
 					<!-- Keyboard-operable move: the accessible equivalent of
 					     dragging the card to another lane. It stops click
