@@ -33,6 +33,7 @@ require_once __DIR__ . '/CatalogueContainer.php';
 
 /**
  * @covers \OCA\Planninq\Portal\PortalContributionProvider
+ * @uses   \OCA\Planninq\Portal\PortalManifestWords
  */
 final class PortalContributionGoldenTest extends TestCase {
 	use CatalogueContainer;
