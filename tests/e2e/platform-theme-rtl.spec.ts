@@ -113,7 +113,7 @@ test.describe('Platform baseline: theme and right to left', () => {
 			project = made.project
 			const language = await admin.put(`/ocs/v2.php/cloud/users/${user}`, { data: { key: 'language', value: 'ar' } })
 			expect(language.ok(), `language: ${language.status()}`).toBe(true)
-			const dated = await admin.patch(`${OBJECTS}/task/${made.tasks[0]}`, { data: { startDate: isoDay(3), dueDate: isoDay(6) } })
+			const dated = await admin.patch(`${OBJECTS}/task/${made.tasks[0]}`, { data: { startDate: isoDay(-2), dueDate: isoDay(6) } })
 			expect(dated.ok(), `dates: ${dated.status()}`).toBe(true)
 
 			const { context, page } = await signedInPage(browser, user, password)
@@ -131,9 +131,13 @@ test.describe('Platform baseline: theme and right to left', () => {
 				const todayBox = await today.boundingBox()
 				expect(barBox).not.toBeNull()
 				expect(todayBox).not.toBeNull()
-				// Later dates sit further left: the whole bar ends before the today marker starts.
-				expect((barBox as { x: number, width: number }).x + (barBox as { x: number, width: number }).width)
-					.toBeLessThanOrEqual((todayBox as { x: number }).x + 1)
+				// The axis spans the tasks, so the task runs from two days ago to six days ahead and today
+				// falls inside its bar. Right to left, the start is the bar's right edge: today sits two days
+				// from it and six days from the left edge, so it lies in the right half of the bar.
+				const { x, width } = barBox as { x: number, width: number }
+				const todayX = (todayBox as { x: number }).x
+				expect(todayX).toBeGreaterThan(x + width / 2)
+				expect(todayX).toBeLessThan(x + width)
 			} finally {
 				await context.close()
 			}
