@@ -38,6 +38,7 @@ use OCA\Planninq\Service\DependencyGraph;
 use OCA\Planninq\Service\DependencyRepository;
 use OCA\Planninq\Service\DependencyService;
 use OCP\App\IAppManager;
+use OCP\AppFramework\Db\DoesNotExistException;
 use OCP\IGroupManager;
 use OCP\IUser;
 use OCP\IUserSession;
@@ -116,6 +117,39 @@ class DependencyServiceTest extends TestCase {
 		$this->appManager->method('isInstalled')->willReturn(true);
 		$this->graph = new DependencyGraph();
 	}//end setUp()
+
+	/**
+	 * Deleting an edge id no table holds is a not-found refusal, not a 500.
+	 *
+	 * OpenRegister's find() throws DoesNotExistException for an unknown id;
+	 * the controller maps CODE_NOT_FOUND to 404 (found by the Newman reach collection).
+	 *
+	 * @return void
+	 */
+	public function testDeleteOfAnUnknownEdgeIsNotFound(): void {
+		$objectService = new class {
+			public bool $deleted = false;
+			public function setRegister(string $register): void {}
+			public function setSchema(string $schema): void {}
+			public function find(string $id, ?ObjectFindOptions $options = null): ?object {
+				throw new DoesNotExistException('Object with identifier '.$id.' not found in any magic table');
+			}
+			public function deleteObject(ObjectDeletion $deletion, bool $_rbac = true): void {
+				$this->deleted = true;
+			}
+		};
+		$this->container->method('get')->willReturn($objectService);
+		$this->setUser('alice');
+
+		try {
+			$this->service()->delete('00000000-0000-4000-8000-000000000000');
+			self::fail('An unknown edge must be refused.');
+		} catch (DependencyValidationException $e) {
+			self::assertSame(DependencyValidationException::CODE_NOT_FOUND, $e->getCode());
+		}
+
+		self::assertFalse($objectService->deleted);
+	}//end testDeleteOfAnUnknownEdgeIsNotFound()
 
 	/**
 	 * Build the service with the current mocks.

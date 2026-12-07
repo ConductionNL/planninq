@@ -38,6 +38,7 @@ use OCA\OpenRegister\Kernel\Contracts\Value\ObjectFindOptions;
 use OCA\OpenRegister\Kernel\Contracts\Value\ObjectFindTarget;
 use OCA\OpenRegister\Kernel\Contracts\Value\ObjectSaveOptions;
 use OCA\Planninq\Exception\DependencyValidationException;
+use OCP\AppFramework\Db\DoesNotExistException;
 use OCP\IGroupManager;
 use OCP\IUserSession;
 use Psr\Log\LoggerInterface;
@@ -432,7 +433,13 @@ class DependencyService {
 	 * @throws DependencyValidationException When no such edge exists.
 	 */
 	private function findEdge(object $objectService, string $id): object {
-		$entity = $objectService->find(id: $id, options: new ObjectFindOptions(register: self::REGISTER, schema: self::SCHEMA));
+		try {
+			$entity = $objectService->find(id: $id, options: new ObjectFindOptions(register: self::REGISTER, schema: self::SCHEMA));
+		} catch (DoesNotExistException) {
+			// OpenRegister throws for an identifier no table holds; that is the same not-found as a null answer.
+			$entity = null;
+		}
+
 		if ($entity === null || (string)($entity->getUuid() ?? '') === '' || $this->isEdge(data: (array)$entity->getObject()) === false) {
 			throw new DependencyValidationException(
 				message: 'Dependency not found.',
