@@ -192,8 +192,9 @@ class ProjectExportService {
 	public function collect(string $projectId): array {
 		$this->begin();
 		$project = $this->readProject(projectId: $projectId);
+		$title   = (string)($project['data']['title'] ?? '');
 		foreach (self::REQUIRED_SCHEMAS as $required) {
-			$this->assertAllowed(schema: $required);
+			$this->assertAllowed(schema: $required, projectTitle: $title);
 		}
 
 		$skipped = [];
@@ -204,7 +205,7 @@ class ProjectExportService {
 
 		return [
 			'project'    => $project['stored'],
-			'title'      => (string)($project['data']['title'] ?? ''),
+			'title'      => $title,
 			'key'        => (string)($project['data']['key'] ?? ''),
 			'registerId' => $this->registerId,
 			'schemas'    => $schemas,
@@ -282,17 +283,19 @@ class ProjectExportService {
 	/**
 	 * Throw when the gate refuses a schema the export cannot do without.
 	 *
-	 * @param string $schema The schema slug.
+	 * @param string $schema       The schema slug.
+	 * @param string $projectTitle The project's title, so the refusal can name it.
 	 *
 	 * @return void
 	 *
 	 * @throws ProjectExportException When refused.
 	 */
-	private function assertAllowed(string $schema): void {
+	private function assertAllowed(string $schema, string $projectTitle): void {
 		if ($this->allowed(schema: $schema) === false) {
 			throw new ProjectExportException(
 				reason: ProjectExportException::REFUSED,
-				message: 'The export permission is missing on the ' . $schema . ' schema.'
+				message: 'The export permission is missing on the ' . $schema . ' schema.',
+				projectTitle: $projectTitle
 			);
 		}
 	}//end assertAllowed()

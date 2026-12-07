@@ -165,6 +165,7 @@ class ProjectExportServiceTest extends TestCase {
 			$this->fail('A refused task schema must stop the export.');
 		} catch (ProjectExportException $e) {
 			$this->assertSame(ProjectExportException::REFUSED, $e->getReason());
+			$this->assertSame('Herinrichting Marktplein', $e->getProjectTitle(), 'the refusal names the project it read');
 		}
 
 		$this->assertSame([], $this->searches, 'nothing is read once the task schema is refused');
