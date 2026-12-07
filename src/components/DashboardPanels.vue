@@ -41,7 +41,10 @@
 						:size="16"
 						:title="t('planninq', 'Pinned')"
 						data-testid="dashboard-project-pinned" />
-					<NcActions :aria-label="t('planninq', 'Actions for {title}', { title: project.title })" data-testid="dashboard-project-actions">
+					<NcActions
+						:aria-label="t('planninq', 'Actions for {title}', { title: project.title })"
+						:forceMenu="true"
+						data-testid="dashboard-project-actions">
 						<NcActionButton :closeAfterClick="true" data-testid="dashboard-project-pin" @click="pin(project)">
 							<template #icon>
 								<PinOffIcon v-if="isPinned(project)" :size="20" />
