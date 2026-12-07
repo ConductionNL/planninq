@@ -120,7 +120,7 @@ test.describe('Work types', () => {
 		const dialog = await openLogTime(page, made.project as string, task)
 		await inputByTestId(dialog, 'time-entry-duration').fill('45m')
 		await dialog.getByRole('combobox', { name: 'Work type' }).click()
-		await page.getByRole('option', { name: 'Meeting' }).click()
+		await page.getByRole('option').filter({ hasText: 'Meeting' }).click()
 		await dialog.getByTestId('time-entry-save').click()
 		await expect(dialog).toBeHidden()
 		await context.close()

@@ -27,7 +27,7 @@ async function openLog(page) {
 async function addMeeting(page, title: string) {
 	await page.getByTestId('log-add').click()
 	await page.getByTestId('log-entry-type').click()
-	await page.getByRole('option', { name: 'Meeting' }).click()
+	await page.getByRole('option').filter({ hasText: 'Meeting' }).click()
 	await inputByTestId(page, 'log-entry-title').fill(title)
 	await page.getByTestId('log-entry-save').click()
 	await expect(page.locator(`[data-testid="log-entry"][data-title="${title}"]`)).toHaveCount(1)

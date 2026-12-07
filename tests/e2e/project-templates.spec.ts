@@ -124,7 +124,7 @@ test.describe('Project templates', () => {
 			await page.getByRole('button', { name: 'New project' }).click()
 			const dialog = page.getByRole('dialog', { name: 'New project' })
 			await dialog.getByTestId('project-creation-template').click()
-			await page.getByRole('option', { name: `Aanbesteding ${RUN}` }).click()
+			await page.getByRole('option').filter({ hasText: `Aanbesteding ${RUN}` }).click()
 			await dialog.getByLabel('Project title').fill(`Aanbesteding wegbeheer ${RUN}`)
 			await dialog.getByTestId('project-creation-start-date').locator('input').fill('2026-06-01')
 			await dialog.getByRole('button', { name: 'Create project' }).click()

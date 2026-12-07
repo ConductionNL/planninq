@@ -40,7 +40,7 @@ test.describe('Retention settings', () => {
 
 			const category = String(before.categories[0].category)
 			await section.getByTestId('retention-project').click()
-			await page.getByRole('option', { name: new RegExp(`^${category}\\b`) }).click()
+			await page.getByRole('option').filter({ hasText: new RegExp(`^${category}\\b`) }).click()
 			await section.getByTestId('retention-save').click()
 			await expect(section.getByTestId('retention-message')).toContainText('Retention saved.')
 

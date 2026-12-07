@@ -26,7 +26,7 @@ test.describe('Board import', () => {
 			const section = page.getByTestId('board-import-settings')
 			await expect(section).toBeVisible({ timeout: 30_000 })
 			await section.getByTestId('board-import-tool').click()
-			await page.getByRole('option', { name: /Trello/ }).click()
+			await page.getByRole('option').filter({ hasText: /Trello/ }).click()
 			await expect(section.getByTestId('board-import-tool')).toContainText('Trello')
 			await section.getByTestId('board-import-file').setInputFiles(FIXTURE)
 			await section.getByTestId('board-import-run').click()

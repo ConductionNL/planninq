@@ -47,7 +47,7 @@ test.describe('Owning group', () => {
 			const c = await signedInPage(browser, creator, PASSWORD)
 			await openMembers(c.page, project)
 			await c.page.getByRole('combobox', { name: 'Owned by group' }).fill(group.slice(0, 6))
-			await c.page.getByRole('option', { name: group }).click()
+			await c.page.getByRole('option').filter({ hasText: group }).click()
 			await expect(c.page.getByTestId('owner-group-current')).toHaveText(`Owned by group: ${group}`)
 
 			// The owner leaves through the "Leave project" dialog.
