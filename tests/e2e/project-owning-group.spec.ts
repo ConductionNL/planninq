@@ -61,8 +61,9 @@ test.describe('Owning group', () => {
 			await expect(g.page.getByTestId('owner-group-current')).toHaveText(`Owned by group: ${group}`)
 			await g.page.getByRole('tab', { name: 'Details' }).click()
 			await g.page.getByLabel('Title').fill(`Groep ${RUN} verder`)
-			await g.page.getByRole('button', { name: 'Save' }).click()
-			await expect(g.page.getByText(`Groep ${RUN} verder`).first()).toBeVisible()
+			await g.page.getByRole('button', { name: 'Save', exact: true }).click()
+			// The board heading sits behind the open settings panel; the panel's own heading follows the save.
+			await expect(g.page.locator('#app-sidebar-vue').getByRole('heading', { name: `Groep ${RUN} verder` })).toBeVisible()
 			await g.context.close()
 		} finally {
 			if (project) {
