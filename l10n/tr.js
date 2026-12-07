@@ -1801,7 +1801,8 @@ OC.L10N.register(
         "Why is it blocked?": "Neden engellendi?",
         "The blocked state could not be saved. Please try again.": "Engel durumu kaydedilemedi. Lütfen tekrar deneyin.",
         "Blocked reason": "Engel nedeni",
-        "Why the task is blocked, as the person who marked it wrote it. Only meaningful while the status is blocked; cleared when the task is unblocked.": "Görevin neden engellendiği, onu engelleyen kişinin yazdığı şekliyle. Yalnızca durum engelli olduğu sürece anlamlıdır; engel kaldırıldığında silinir."
+        "Why the task is blocked, as the person who marked it wrote it. Only meaningful while the status is blocked; cleared when the task is unblocked.": "Görevin neden engellendiği, onu engelleyen kişinin yazdığı şekliyle. Yalnızca durum engelli olduğu sürece anlamlıdır; engel kaldırıldığında silinir.",
+        "The filter: assignee, label, priority, due date and blocked, each with is or is not and its values": "Filtre: atanan kişi, etiket, öncelik, bitiş tarihi ve engellendi; her biri eşittir veya eşit değildir ve değerleriyle"
     },
     "nplurals=2; plural=(n != 1);"
 )

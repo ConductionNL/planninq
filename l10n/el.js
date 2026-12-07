@@ -1801,7 +1801,8 @@ OC.L10N.register(
         "Why is it blocked?": "Γιατί είναι μπλοκαρισμένη;",
         "The blocked state could not be saved. Please try again.": "Δεν ήταν δυνατή η αποθήκευση της κατάστασης μπλοκαρίσματος. Δοκιμάστε ξανά.",
         "Blocked reason": "Λόγος μπλοκαρίσματος",
-        "Why the task is blocked, as the person who marked it wrote it. Only meaningful while the status is blocked; cleared when the task is unblocked.": "Γιατί η εργασία είναι μπλοκαρισμένη, όπως το έγραψε όποιος την μπλόκαρε. Ισχύει μόνο όσο η κατάσταση είναι μπλοκαρισμένη· διαγράφεται όταν ξεμπλοκαριστεί η εργασία."
+        "Why the task is blocked, as the person who marked it wrote it. Only meaningful while the status is blocked; cleared when the task is unblocked.": "Γιατί η εργασία είναι μπλοκαρισμένη, όπως το έγραψε όποιος την μπλόκαρε. Ισχύει μόνο όσο η κατάσταση είναι μπλοκαρισμένη· διαγράφεται όταν ξεμπλοκαριστεί η εργασία.",
+        "The filter: assignee, label, priority, due date and blocked, each with is or is not and its values": "Το φίλτρο: υπεύθυνος, ετικέτα, προτεραιότητα, προθεσμία και αποκλεισμένη, το καθένα με είναι ή δεν είναι και τις τιμές του"
     },
     "nplurals=2; plural=(n != 1);"
 )

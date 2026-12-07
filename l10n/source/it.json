@@ -1845,7 +1845,8 @@
         "Why is it blocked?": "Perché è bloccata?",
         "The blocked state could not be saved. Please try again.": "Impossibile salvare lo stato di blocco. Riprova.",
         "Blocked reason": "Motivo del blocco",
-        "Why the task is blocked, as the person who marked it wrote it. Only meaningful while the status is blocked; cleared when the task is unblocked.": "Perché l'attività è bloccata, come scritto da chi l'ha bloccata. Ha senso solo finché lo stato è bloccato; viene cancellato quando l'attività viene sbloccata."
+        "Why the task is blocked, as the person who marked it wrote it. Only meaningful while the status is blocked; cleared when the task is unblocked.": "Perché l'attività è bloccata, come scritto da chi l'ha bloccata. Ha senso solo finché lo stato è bloccato; viene cancellato quando l'attività viene sbloccata.",
+        "The filter: assignee, label, priority, due date and blocked, each with is or is not and its values": "Il filtro: assegnatario, etichetta, priorità, scadenza e bloccata, ciascuno con è o non è e i suoi valori"
     },
     "plurals": null
 }

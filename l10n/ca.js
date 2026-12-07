@@ -1801,7 +1801,8 @@ OC.L10N.register(
         "Why is it blocked?": "Per què està bloquejada?",
         "The blocked state could not be saved. Please try again.": "No s'ha pogut desar l'estat de bloqueig. Torneu-ho a provar.",
         "Blocked reason": "Motiu del bloqueig",
-        "Why the task is blocked, as the person who marked it wrote it. Only meaningful while the status is blocked; cleared when the task is unblocked.": "Per què la tasca està bloquejada, tal com ho va escriure qui la va bloquejar. Només té sentit mentre l'estat sigui bloquejat; s'esborra quan es desbloqueja la tasca."
+        "Why the task is blocked, as the person who marked it wrote it. Only meaningful while the status is blocked; cleared when the task is unblocked.": "Per què la tasca està bloquejada, tal com ho va escriure qui la va bloquejar. Només té sentit mentre l'estat sigui bloquejat; s'esborra quan es desbloqueja la tasca.",
+        "The filter: assignee, label, priority, due date and blocked, each with is or is not and its values": "El filtre: persona assignada, etiqueta, prioritat, data de venciment i bloquejada, cadascun amb és o no és i els seus valors"
     },
     "nplurals=2; plural=(n != 1);"
 )

@@ -1860,7 +1860,8 @@
         "Why is it blocked?": "Чаму яна заблакаваная?",
         "The blocked state could not be saved. Please try again.": "Не ўдалося захаваць стан блакавання. Паспрабуйце яшчэ раз.",
         "Blocked reason": "Прычына блакавання",
-        "Why the task is blocked, as the person who marked it wrote it. Only meaningful while the status is blocked; cleared when the task is unblocked.": "Чаму задача заблакаваная, як напісаў той, хто яе заблакаваў. Мае сэнс толькі пакуль статус «заблакаваная»; ачышчаецца пры зняцці блакавання."
+        "Why the task is blocked, as the person who marked it wrote it. Only meaningful while the status is blocked; cleared when the task is unblocked.": "Чаму задача заблакаваная, як напісаў той, хто яе заблакаваў. Мае сэнс толькі пакуль статус «заблакаваная»; ачышчаецца пры зняцці блакавання.",
+        "The filter: assignee, label, priority, due date and blocked, each with is or is not and its values": "Фільтр: выканаўца, метка, прыярытэт, тэрмін і заблакавана, кожны з «ёсць» або «няма» і яго значэннямі"
     },
     "plurals": {}
 }
