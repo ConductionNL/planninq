@@ -84,11 +84,18 @@ trait ProjectExportFixture {
 	public array $refused = [];
 
 	/**
-	 * Every call the gate received: [slug, profile, registerId].
+	 * Every call the gate received: [slug, profile, registerId, uuid of the object named].
 	 *
-	 * @var list<array{0:string|null,1:string,2:int|null}>
+	 * @var list<array{0:string|null,1:string,2:int|null,3:string|null}>
 	 */
 	public array $gateCalls = [];
+
+	/**
+	 * Whether the ExportGate double is an OpenRegister with REQ-EXP-002 (takes the object an export is about).
+	 *
+	 * @var bool
+	 */
+	public bool $gateNamesObjects = true;
 
 	/**
 	 * Every search the ObjectService double received.
@@ -277,13 +284,26 @@ trait ProjectExportFixture {
 	 */
 	private function exportGate(): object {
 		$test = $this;
+		if ($this->gateNamesObjects === false) {
+			return new class($test) {
+				// phpcs:disable
+				public function __construct(private object $test) {
+				}
+				public function refusalFor(?object $schema, string $profile, ?int $registerId = null): ?JSONResponse {
+					$this->test->gateCalls[] = [$schema?->getSlug(), $profile, $registerId, null];
+					return null;
+				}
+				// phpcs:enable
+			};
+		}
+
 		return new class($test) {
 			// phpcs:disable
 			public function __construct(private object $test) {
 			}
-			public function refusalFor(?object $schema, string $profile, ?int $registerId = null): ?JSONResponse {
+			public function refusalFor(?object $schema, string $profile, ?int $registerId = null, ?object $object = null): ?JSONResponse {
 				$slug = $schema?->getSlug();
-				$this->test->gateCalls[] = [$slug, $profile, $registerId];
+				$this->test->gateCalls[] = [$slug, $profile, $registerId, $object?->getUuid()];
 				if (in_array($slug, $this->test->refused, true) === true) {
 					return new JSONResponse(['message' => 'You do not have the export permission.', 'verb' => 'export'], 403);
 				}

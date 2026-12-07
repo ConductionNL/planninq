@@ -41,6 +41,7 @@ use OCP\Files\File;
 use OCP\IUserManager;
 use Psr\Container\ContainerInterface;
 use Psr\Log\LoggerInterface;
+use ReflectionMethod;
 
 /**
  * Reads one project's objects, files and comments for its export.
@@ -133,6 +134,14 @@ class ProjectExportService {
 	private ?int $registerId = null;
 
 	/**
+	 * The project being exported, as OpenRegister returned it: the object the
+	 * export gate evaluates row grants against.
+	 *
+	 * @var object|null
+	 */
+	private ?object $subject = null;
+
+	/**
 	 * Constructor
 	 *
 	 * @param ContainerInterface $container Resolves OpenRegister's services by name, and the app, comments and user managers.
@@ -183,6 +192,10 @@ class ProjectExportService {
 	public function collect(string $projectId): array {
 		$this->begin();
 		$project = $this->readProject(projectId: $projectId);
+		foreach (self::REQUIRED_SCHEMAS as $required) {
+			$this->assertAllowed(schema: $required);
+		}
+
 		$skipped = [];
 		[$rows, $schemas] = $this->projectSchemas(projectId: $projectId, skipped: $skipped);
 		$taskIds = array_keys($rows['task']);
@@ -203,12 +216,15 @@ class ProjectExportService {
 	}//end collect()
 
 	/**
-	 * Refuse without OpenRegister or without the required export permissions,
-	 * and forget what an earlier export of this request read.
+	 * Refuse without OpenRegister, and forget what an earlier export of this request read.
+	 *
+	 * The required schemas are put to the export gate once the project is
+	 * read, because the gate evaluates planninq's row grants ("managers
+	 * contains me") against the project it names.
 	 *
 	 * @return void
 	 *
-	 * @throws ProjectExportException When OpenRegister is missing or a required schema is refused.
+	 * @throws ProjectExportException When OpenRegister is missing.
 	 */
 	private function begin(): void {
 		if ($this->get(class: IAppManager::class)->isInstalled('openregister') === false) {
@@ -218,9 +234,7 @@ class ProjectExportService {
 		$this->schemas    = null;
 		$this->registerId = null;
 		$this->answers    = [];
-		foreach (self::REQUIRED_SCHEMAS as $required) {
-			$this->assertAllowed(schema: $required);
-		}
+		$this->subject    = null;
 	}//end begin()
 
 	/**
@@ -288,6 +302,10 @@ class ProjectExportService {
 	 *
 	 * The gate records its own refusal on the audit trail, so a refusal is
 	 * not recorded here again; each schema is put to it once per export.
+	 * The project is named, so the gate evaluates planninq's row grants
+	 * (members, managers, viewers of the project) against it rather than
+	 * refusing a grant it cannot decide without a row (coordinator decision
+	 * 7 Dec 2026: no broad export grant on planninq's schemas).
 	 *
 	 * @param string $schema The schema slug.
 	 *
@@ -295,15 +313,41 @@ class ProjectExportService {
 	 */
 	private function allowed(string $schema): bool {
 		if (array_key_exists($schema, $this->answers) === false) {
-			$this->answers[$schema] = $this->container->get('OCA\\OpenRegister\\Service\\Export\\ExportGate')->refusalFor(
-				schema: ($this->schemaEntities()[$schema] ?? null),
-				profile: self::PROFILE,
-				registerId: $this->registerId
-			) === null;
+			$gate = $this->container->get('OCA\\OpenRegister\\Service\\Export\\ExportGate');
+			$ask  = [
+				'schema'     => ($this->schemaEntities()[$schema] ?? null),
+				'profile'    => self::PROFILE,
+				'registerId' => $this->registerId,
+			];
+			if ($this->subject !== null && self::gateNamesObjects(gate: $gate) === true) {
+				$ask['object'] = $this->subject;
+			}
+
+			$this->answers[$schema] = $gate->refusalFor(...$ask) === null;
 		}
 
 		return $this->answers[$schema];
 	}//end allowed()
+
+	/**
+	 * Whether this OpenRegister's export gate takes the object an export is about.
+	 *
+	 * An OpenRegister from before REQ-EXP-002 has no `object` parameter, and
+	 * a named argument it does not declare would be a fatal error.
+	 *
+	 * @param object $gate The export gate.
+	 *
+	 * @return bool
+	 */
+	private static function gateNamesObjects(object $gate): bool {
+		foreach ((new ReflectionMethod($gate, 'refusalFor'))->getParameters() as $parameter) {
+			if ($parameter->getName() === 'object') {
+				return true;
+			}
+		}
+
+		return false;
+	}//end gateNamesObjects()
 
 	/**
 	 * The planninq schemas by slug, read from the register once.
@@ -350,6 +394,8 @@ class ProjectExportService {
 		if (is_object($entity) === false) {
 			throw new ProjectExportException(reason: ProjectExportException::NOT_FOUND, message: 'Project not found: ' . $projectId);
 		}
+
+		$this->subject = $entity;
 
 		return ['data' => (array)$entity->getObject(), 'stored' => $this->stored(entity: $entity)];
 	}//end readProject()
