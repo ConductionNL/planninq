@@ -586,7 +586,7 @@
         "An admin adds portfolios under Projects, Portfolios. Projects in a portfolio are shown here on one timeline.": "Administrator dodaje portfelje u Projekti, Portfelji. Projekti u portfelju ovdje su na jednoj vremenskoj liniji.",
         "Open a project to see its phases and tasks. The timeline is read-only.": "Otvorite projekat da vidite njegove faze i zadatke. Vremenska linija je samo za čitanje.",
         "Phase: {title}": "Faza: {title}",
-        "Left out because you cannot read them: {count} projects": "Izostavljeno jer ih ne možete čitati: {count} projekata",
+        "Projects left out because you cannot read them: {count}": "Izostavljeni projekti jer ih ne možete čitati: {count}",
         "Week": "Sedmica",
         "Day": "Dan",
         "Month": "Mjesec",

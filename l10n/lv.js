@@ -551,7 +551,7 @@ OC.L10N.register(
         "An admin adds portfolios under Projects, Portfolios. Projects in a portfolio are shown here on one timeline.": "Administrators pievieno portfeļus sadaļā Projekti, Portfeļi. Portfeļa projekti šeit ir vienā laika joslā.",
         "Open a project to see its phases and tasks. The timeline is read-only.": "Atveriet projektu, lai redzētu tā posmus un uzdevumus. Laika josla ir tikai lasāma.",
         "Phase: {title}": "Posms: {title}",
-        "Left out because you cannot read them: {count} projects": "Izlaisti, jo jūs tos nevarat lasīt: {count} projekti",
+        "Projects left out because you cannot read them: {count}": "Izlaistie projekti, jo jūs tos nevarat lasīt: {count}",
         "Week": "Nedēļa",
         "Day": "Diena",
         "Month": "Mēnesis",

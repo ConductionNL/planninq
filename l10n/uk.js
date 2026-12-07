@@ -551,7 +551,7 @@ OC.L10N.register(
         "An admin adds portfolios under Projects, Portfolios. Projects in a portfolio are shown here on one timeline.": "Адміністратор додає портфелі в розділі Проєкти, Портфелі. Проєкти портфеля показано тут на одній часовій шкалі.",
         "Open a project to see its phases and tasks. The timeline is read-only.": "Відкрийте проєкт, щоб побачити його фази та завдання. Часова шкала лише для читання.",
         "Phase: {title}": "Фаза: {title}",
-        "Left out because you cannot read them: {count} projects": "Пропущено, бо ви не можете їх читати: {count} проєктів",
+        "Projects left out because you cannot read them: {count}": "Пропущені проєкти, бо ви не можете їх читати: {count}",
         "Week": "Тиждень",
         "Day": "День",
         "Month": "Місяць",

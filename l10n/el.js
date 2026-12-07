@@ -551,7 +551,7 @@ OC.L10N.register(
         "An admin adds portfolios under Projects, Portfolios. Projects in a portfolio are shown here on one timeline.": "Ένας διαχειριστής προσθέτει χαρτοφυλάκια στα Έργα, Χαρτοφυλάκια. Τα έργα ενός χαρτοφυλακίου εμφανίζονται εδώ σε ένα χρονολόγιο.",
         "Open a project to see its phases and tasks. The timeline is read-only.": "Ανοίξτε ένα έργο για να δείτε τις φάσεις και τις εργασίες του. Το χρονολόγιο είναι μόνο για ανάγνωση.",
         "Phase: {title}": "Φάση: {title}",
-        "Left out because you cannot read them: {count} projects": "Παραλείφθηκαν επειδή δεν μπορείτε να τα διαβάσετε: {count} έργα",
+        "Projects left out because you cannot read them: {count}": "Έργα που παραλείφθηκαν επειδή δεν μπορείτε να τα διαβάσετε: {count}",
         "Week": "Εβδομάδα",
         "Day": "Ημέρα",
         "Month": "Μήνας",

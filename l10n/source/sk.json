@@ -586,7 +586,7 @@
         "An admin adds portfolios under Projects, Portfolios. Projects in a portfolio are shown here on one timeline.": "Správca pridáva portfóliá v Projekty, Portfóliá. Projekty v portfóliu sú tu na jednej časovej osi.",
         "Open a project to see its phases and tasks. The timeline is read-only.": "Otvorte projekt a uvidíte jeho fázy a úlohy. Časová os je len na čítanie.",
         "Phase: {title}": "Fáza: {title}",
-        "Left out because you cannot read them: {count} projects": "Vynechané, lebo ich nemôžete čítať: {count} projektov",
+        "Projects left out because you cannot read them: {count}": "Vynechané projekty, lebo ich nemôžete čítať: {count}",
         "Week": "Týždeň",
         "Day": "Deň",
         "Month": "Mesiac",

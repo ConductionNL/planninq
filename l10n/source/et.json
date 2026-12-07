@@ -577,7 +577,7 @@
         "An admin adds portfolios under Projects, Portfolios. Projects in a portfolio are shown here on one timeline.": "Administraator lisab portfellid jaotises Projektid, Portfellid. Portfelli projektid on siin ühel ajateljel.",
         "Open a project to see its phases and tasks. The timeline is read-only.": "Ava projekt, et näha selle etappe ja ülesandeid. Ajatelg on kirjutuskaitstud.",
         "Phase: {title}": "Etapp: {title}",
-        "Left out because you cannot read them: {count} projects": "Välja jäetud, sest sa ei saa neid lugeda: {count} projekti",
+        "Projects left out because you cannot read them: {count}": "Välja jäetud projektid, sest sa ei saa neid lugeda: {count}",
         "Week": "Nädal",
         "Day": "Päev",
         "Month": "Kuu",

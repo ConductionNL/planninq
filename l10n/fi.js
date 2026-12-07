@@ -551,7 +551,7 @@ OC.L10N.register(
         "An admin adds portfolios under Projects, Portfolios. Projects in a portfolio are shown here on one timeline.": "Ylläpitäjä lisää salkut kohdassa Projektit, Salkut. Salkun projektit näkyvät tässä yhdellä aikajanalla.",
         "Open a project to see its phases and tasks. The timeline is read-only.": "Avaa projekti nähdäksesi sen vaiheet ja tehtävät. Aikajana on vain luku -tilassa.",
         "Phase: {title}": "Vaihe: {title}",
-        "Left out because you cannot read them: {count} projects": "Jätetty pois, koska et voi lukea niitä: {count} projektia",
+        "Projects left out because you cannot read them: {count}": "Pois jätetyt projektit, koska et voi lukea niitä: {count}",
         "Week": "Viikko",
         "Day": "Päivä",
         "Month": "Kuukausi",

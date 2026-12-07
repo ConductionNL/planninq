@@ -586,7 +586,7 @@
         "An admin adds portfolios under Projects, Portfolios. Projects in a portfolio are shown here on one timeline.": "Administrator dodaje portfele w Projekty, Portfele. Projekty z portfela są tu pokazane na jednej osi czasu.",
         "Open a project to see its phases and tasks. The timeline is read-only.": "Otwórz projekt, aby zobaczyć jego fazy i zadania. Oś czasu jest tylko do odczytu.",
         "Phase: {title}": "Faza: {title}",
-        "Left out because you cannot read them: {count} projects": "Pominięte, bo nie możesz ich odczytać: {count} projektów",
+        "Projects left out because you cannot read them: {count}": "Pominięte projekty, bo nie możesz ich odczytać: {count}",
         "Week": "Tydzień",
         "Day": "Dzień",
         "Month": "Miesiąc",

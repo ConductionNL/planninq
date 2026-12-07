@@ -586,7 +586,7 @@
         "An admin adds portfolios under Projects, Portfolios. Projects in a portfolio are shown here on one timeline.": "Administratorius prideda portfelius skiltyje Projektai, Portfeliai. Portfelio projektai čia rodomi vienoje laiko juostoje.",
         "Open a project to see its phases and tasks. The timeline is read-only.": "Atidarykite projektą, kad pamatytumėte jo etapus ir užduotis. Laiko juosta skirta tik skaityti.",
         "Phase: {title}": "Etapas: {title}",
-        "Left out because you cannot read them: {count} projects": "Praleisti, nes negalite jų skaityti: {count} projektai",
+        "Projects left out because you cannot read them: {count}": "Praleisti projektai, nes negalite jų skaityti: {count}",
         "Week": "Savaitė",
         "Day": "Diena",
         "Month": "Mėnuo",

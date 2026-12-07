@@ -551,7 +551,7 @@ OC.L10N.register(
         "An admin adds portfolios under Projects, Portfolios. Projects in a portfolio are shown here on one timeline.": "Správce přidává portfolia v Projekty, Portfolia. Projekty v portfoliu jsou zde na jedné časové ose.",
         "Open a project to see its phases and tasks. The timeline is read-only.": "Otevřete projekt a uvidíte jeho fáze a úkoly. Časová osa je jen pro čtení.",
         "Phase: {title}": "Fáze: {title}",
-        "Left out because you cannot read them: {count} projects": "Vynecháno, protože je nemůžete číst: {count} projektů",
+        "Projects left out because you cannot read them: {count}": "Vynechané projekty, protože je nemůžete číst: {count}",
         "Week": "Týden",
         "Day": "Den",
         "Month": "Měsíc",

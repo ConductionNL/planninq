@@ -551,7 +551,7 @@ OC.L10N.register(
         "An admin adds portfolios under Projects, Portfolios. Projects in a portfolio are shown here on one timeline.": "Skrbnik doda portfelje v Projekti, Portfelji. Projekti v portfelju so tukaj na eni časovnici.",
         "Open a project to see its phases and tasks. The timeline is read-only.": "Odprite projekt, da vidite njegove faze in naloge. Časovnica je samo za branje.",
         "Phase: {title}": "Faza: {title}",
-        "Left out because you cannot read them: {count} projects": "Izpuščeno, ker jih ne morete brati: {count} projektov",
+        "Projects left out because you cannot read them: {count}": "Izpuščeni projekti, ker jih ne morete brati: {count}",
         "Week": "Teden",
         "Day": "Dan",
         "Month": "Mesec",
