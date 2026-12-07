@@ -30,6 +30,10 @@ const NOTIFICATIONS = '/ocs/v2.php/apps/notifications/api/v2/notifications?forma
  * @param api The admin context.
  */
 async function subjects(api: APIRequestContext): Promise<string[]> {
+	// OpenRegister hands the notification to a queued job. An instance that
+	// runs jobs on page loads (AJAX mode, as CI and php -S rigs do) never
+	// runs them for an API-only test, so each read runs the queue once.
+	await api.get('/cron.php')
 	const res = await api.get(NOTIFICATIONS)
 	if (!res.ok()) {
 		return []
