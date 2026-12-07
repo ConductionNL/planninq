@@ -31,6 +31,24 @@ export async function adminApi(): Promise<APIRequestContext> {
 }
 
 /**
+ * An admin context without a fixed Content-Type, for multipart uploads.
+ *
+ * adminApi() sends `Content-Type: application/json` on every request, which
+ * replaces a multipart boundary and leaves the server with no files.
+ */
+export async function adminUploadApi(): Promise<APIRequestContext> {
+	return request.newContext({
+		baseURL: BASE_URL,
+		httpCredentials: {
+			username: ADMIN_USER,
+			password: process.env.NC_ADMIN_PASS ?? process.env.ADMIN_PASSWORD ?? 'admin',
+			send: 'always',
+		},
+		extraHTTPHeaders: { 'OCS-APIRequest': 'true', Accept: 'application/json' },
+	})
+}
+
+/**
  * Create an object and return its id.
  *
  * @param api The admin context.
