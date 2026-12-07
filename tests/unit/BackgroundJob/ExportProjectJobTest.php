@@ -238,7 +238,7 @@ class ExportProjectJobTest extends TestCase {
 		$this->assertSame([], $this->exportFolder);
 		$this->assertSame([], $this->audit, 'the gate records the refusal; planninq writes no row of its own');
 		$this->assertSame(
-			[['mia', 'project_export_failed', ['project' => self::PROJECT_A, 'reason' => ExportProjectJob::REASON_PERMISSION], self::PROJECT_A]],
+			[['mia', 'project_export_failed', ['project' => 'Herinrichting Marktplein', 'reason' => ExportProjectJob::REASON_PERMISSION], self::PROJECT_A]],
 			$this->sent
 		);
 	}//end testARefusedExportWritesNoZipAndSaysThePermissionIsMissing()
