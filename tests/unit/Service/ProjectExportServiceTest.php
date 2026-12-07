@@ -126,6 +126,33 @@ class ProjectExportServiceTest extends TestCase {
 	}//end testItReadsAsTheRequesterPageByPage()
 
 	/**
+	 * Every schema is put to the export gate naming the project, so OpenRegister
+	 * evaluates planninq's row grants ("managers contains me") against it.
+	 *
+	 * @return void
+	 */
+	public function testTheGateIsAskedAboutTheProject(): void {
+		$this->exportService()->collect(projectId: self::PROJECT_A);
+
+		$this->assertNotSame([], $this->gateCalls);
+		$this->assertSame([self::PROJECT_A], array_values(array_unique(array_column($this->gateCalls, 3))));
+	}//end testTheGateIsAskedAboutTheProject()
+
+	/**
+	 * An OpenRegister whose gate takes no object still exports, asked per schema as before.
+	 *
+	 * @return void
+	 */
+	public function testAnOlderGateIsAskedWithoutTheProject(): void {
+		$this->gateNamesObjects = false;
+
+		$content = $this->exportService()->collect(projectId: self::PROJECT_A);
+
+		$this->assertArrayHasKey('task', $content['schemas']);
+		$this->assertSame([null], array_values(array_unique(array_column($this->gateCalls, 3))));
+	}//end testAnOlderGateIsAskedWithoutTheProject()
+
+	/**
 	 * A refused task schema stops the export.
 	 *
 	 * @return void
