@@ -63,14 +63,15 @@ test.describe('Due-date reminder — user settings dialog', () => {
 		const toggle = page.getByText(/Notify me 1 day before a task's due date/i)
 		await expect(toggle).toBeVisible()
 
-		const checkbox = page.locator('input[type="checkbox"]').first()
-		await expect(checkbox).toBeChecked()
+		// By its name: the dialog holds more switches than this one.
+		const dueSwitch = () => page.getByRole('switch', { name: /Notify me 1 day before a task's due date/i })
+		await expect(dueSwitch()).toBeChecked()
 
 		// Toggle off, reload, assert it persisted off.
 		await toggle.click()
 		await page.reload()
 		await openPlanninqSettingsDialog(page)
-		await expect(page.locator('input[type="checkbox"]').first()).not.toBeChecked()
+		await expect(dueSwitch()).not.toBeChecked()
 
 		// Toggle back on.
 		await page
@@ -78,7 +79,7 @@ test.describe('Due-date reminder — user settings dialog', () => {
 			.click()
 		await page.reload()
 		await openPlanninqSettingsDialog(page)
-		await expect(page.locator('input[type="checkbox"]').first()).toBeChecked()
+		await expect(dueSwitch()).toBeChecked()
 	})
 })
 
