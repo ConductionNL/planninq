@@ -42,5 +42,10 @@ Admin calls left out on purpose, because an empty body would change the shared i
 configuration: `POST/PUT /api/settings`, `POST /api/settings/load`, `POST /api/setup/config`,
 `PUT /api/settings/retention`. Their anonymous and non-admin refusals are still asserted.
 
-Request budget exceptions (Nextcloud core setup calls and the store routes, which ask the remote
-registry on every call) are dated in `tests/performance/budget.json`.
+Folder `10 seeded project: success paths` in the write collection creates its own project through
+`POST /api/projects` plus a dated task, reads the project timeline, the multi-project timeline, the flow
+and the case-handover status as the owner, checks that a non-member is refused on that real project,
+deletes it and checks it is gone.
+
+Request budget exceptions (Nextcloud core setup calls, the store routes, which ask the remote
+registry on every call, and project create/delete, which save or delete object by object) are dated in `tests/performance/budget.json`.
