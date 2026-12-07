@@ -315,10 +315,9 @@
 										<button
 											type="button"
 											class="kanban-column__card-open hidden-visually"
+											:aria-label="task.title"
 											draggable="false"
-											@click.stop="navigateToTask(task)">
-											{{ task.title }}
-										</button>
+											@click.stop="navigateToTask(task)" />
 
 										<!-- Keyboard-operable move: the accessible equivalent
 							     of drag-and-drop, to another lane or a step up or
