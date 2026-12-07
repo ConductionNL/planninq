@@ -27,17 +27,23 @@
 					v-for="task in lanes[status] || []"
 					:key="task.id"
 					class="status-lanes__card"
-					role="button"
-					tabindex="0"
-					:aria-label="task.title"
 					data-testid="task-card"
+					:data-title="task.title"
 					:draggable="canMove(task) ? 'true' : 'false'"
 					@click="$emit('open', task)"
-					@keydown.enter="$emit('open', task)"
-					@keydown.space.prevent="$emit('open', task)"
 					@dragstart="dragged = task"
 					@dragend="onDragEnd">
 					<TaskCard :task="task" :project="projectsById[task.project] || null" />
+
+					<!-- The keyboard way in: a real button named by the title,
+					     so the card holds no control inside a control. -->
+					<button
+						type="button"
+						class="status-lanes__card-open hidden-visually"
+						draggable="false"
+						@click.stop="$emit('open', task)">
+						{{ task.title }}
+					</button>
 
 					<!-- Keyboard-operable move: the accessible equivalent of
 					     dragging the card to another lane. It stops click
@@ -255,7 +261,7 @@ export default {
 	cursor: pointer;
 }
 
-.status-lanes__card:focus-visible {
+.status-lanes__card:has(.status-lanes__card-open:focus-visible) {
 	outline: 2px solid var(--color-primary-element);
 	outline-offset: 2px;
 }

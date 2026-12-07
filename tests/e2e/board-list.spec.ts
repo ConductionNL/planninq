@@ -17,7 +17,7 @@ test.describe('Board as a list', () => {
 		await openFixtureProjectBoard(page)
 		// The cards load after the board renders; read them once the first is there.
 		await expect(page.getByTestId('task-card').first()).toBeVisible()
-		const cards = await page.getByTestId('task-card').evaluateAll((els) => els.map((el) => el.getAttribute('aria-label')))
+		const cards = await page.getByTestId('task-card').evaluateAll((els) => els.map((el) => el.getAttribute('data-title')))
 		expect(cards.length).toBeGreaterThan(0)
 
 		await page.getByTestId('view-list').click()

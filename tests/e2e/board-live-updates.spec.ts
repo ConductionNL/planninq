@@ -33,7 +33,7 @@ test.describe('Board live updates', () => {
 			made.push(['task', await createObject(api, 'task', { title, project, column: todo, columnOrder: 0, status: 'open' })])
 
 			const boardUrl = new URL(`projects/${project}`, PLANNINQ_ROOT).toString()
-			const inColumn = (target, column: string) => target.locator(`section.kanban-column[data-column="${column}"]`).locator(`[data-testid="task-card"][aria-label="${title}"]`)
+			const inColumn = (target, column: string) => target.locator(`section.kanban-column[data-column="${column}"]`).locator(`[data-testid="task-card"][data-title="${title}"]`)
 			await page.goto(boardUrl)
 			await expect(inColumn(page, 'To do')).toHaveCount(1, { timeout: 30_000 })
 			let navigations = 0

@@ -294,14 +294,10 @@
 										:key="task.id"
 										class="kanban-column__card"
 										:class="{ 'kanban-column__card--highlight': isHighlighted(task) }"
-										role="button"
-										tabindex="0"
-										:aria-label="task.title"
 										data-testid="task-card"
+										:data-title="task.title"
 										:draggable="readOnly ? 'false' : 'true'"
 										@click="navigateToTask(task)"
-										@keydown.enter="navigateToTask(task)"
-										@keydown.space.prevent="navigateToTask(task)"
 										@dragstart="onDragStart(task)"
 										@dragend="onDragEnd"
 										@drop.stop="onDrop(column, task, row.key)">
@@ -313,6 +309,16 @@
 											:blocked="blockedIds.has(task.id)"
 											:openBlockerCount="openBlockerIds(task.id, dependenciesStore.edges, statusById).length"
 											:workflow="workflow" />
+
+										<!-- The keyboard way in: a real button named by the
+										     title, so the card holds no control inside a control. -->
+										<button
+											type="button"
+											class="kanban-column__card-open hidden-visually"
+											draggable="false"
+											@click.stop="navigateToTask(task)">
+											{{ task.title }}
+										</button>
 
 										<!-- Keyboard-operable move: the accessible equivalent
 							     of drag-and-drop, to another lane or a step up or
@@ -2038,8 +2044,8 @@ export default {
 	cursor: grabbing;
 }
 
-/* Perceivable keyboard focus (WCAG 2.4.7) — the card is role="button". */
-.kanban-column__card:focus-visible {
+/* Perceivable keyboard focus (WCAG 2.4.7): the card's open button is visually hidden. */
+.kanban-column__card:has(.kanban-column__card-open:focus-visible) {
 	outline: 2px solid var(--color-primary-element);
 	outline-offset: 2px;
 }

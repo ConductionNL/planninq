@@ -48,7 +48,7 @@ test.describe('Backlog', () => {
 
 		await page.goBack()
 		await expect(page.locator('[data-cy="kanban-board"]')).toHaveCount(1)
-		await expect(page.locator(`[data-testid="task-card"][aria-label="${title}"]`)).toHaveCount(0)
+		await expect(page.locator(`[data-testid="task-card"][data-title="${title}"]`)).toHaveCount(0)
 	})
 
 	// @e2e backlog::rank-with-the-keyboard
@@ -82,12 +82,12 @@ test.describe('Backlog', () => {
 		await expect(page.locator(`[data-testid="backlog-row"][data-title="${title}"]`)).toHaveCount(0)
 
 		await page.goBack()
-		const card = page.locator('section.kanban-column[data-column="In progress"]').locator(`[data-testid="task-card"][aria-label="${title}"]`)
+		const card = page.locator('section.kanban-column[data-column="In progress"]').locator(`[data-testid="task-card"][data-title="${title}"]`)
 		await expect(card).toHaveCount(1)
 
 		await card.getByRole('button', { name: 'Move task to another column' }).click()
 		await page.getByRole('menuitem', { name: 'Move to backlog' }).click()
-		await expect(page.locator(`[data-testid="task-card"][aria-label="${title}"]`)).toHaveCount(0)
+		await expect(page.locator(`[data-testid="task-card"][data-title="${title}"]`)).toHaveCount(0)
 
 		await page.getByTestId('project-tab-backlog').click()
 		await expect.poll(async () => (await rowTitles(page)).at(-1)).toBe(title)
