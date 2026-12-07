@@ -33,6 +33,7 @@ namespace OCA\Planninq\Tests\Unit\Controller;
 
 use OCA\OpenRegister\Contract\RegisterSchemaSlugs;
 use OCA\Planninq\Controller\TimelineController;
+use OCP\AppFramework\Db\DoesNotExistException;
 use OCP\AppFramework\Http;
 use OCP\IRequest;
 use OCP\IUser;
@@ -196,6 +197,32 @@ class TimelineControllerTest extends TestCase {
 			'clearCurrents() must precede setRegister()'
 		);
 	}//end testLeakedResolutionContextIsClearedBeforeNamingTheRegister()
+
+	/**
+	 * A project id no table holds answers 403 like an unreadable one, not 500.
+	 *
+	 * OpenRegister's find() throws DoesNotExistException for an unknown id
+	 * (it returned 500 before; found by the Newman reach collection).
+	 *
+	 * @return void
+	 */
+	public function testUnknownProjectReturns403NotServerError(): void {
+		$this->setUser('alice');
+		$objectService = new class {
+			public function clearCurrents(): void {}
+			public function setRegister(string $register): void {}
+			public function setSchema(string $schema): void {}
+			public function find(string $id): ?object {
+				throw new DoesNotExistException('Object with identifier '.$id.' not found in any magic table');
+			}
+		};
+		$this->container->method('get')->willReturn($objectService);
+
+		$response = $this->controller()->forProject(projectId: '00000000-0000-4000-8000-000000000000');
+
+		self::assertSame(Http::STATUS_FORBIDDEN, $response->getStatus());
+		self::assertArrayNotHasKey('tasks', (array)$response->getData());
+	}//end testUnknownProjectReturns403NotServerError()
 
 	/**
 	 * @return void

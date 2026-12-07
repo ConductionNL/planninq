@@ -42,6 +42,7 @@ use OCA\Planninq\Kernel\AppIdentity;
 use OCA\Planninq\Service\ReadsObjectResults;
 use OCA\Planninq\Service\ReadsObjectRowId;
 use OCP\AppFramework\Controller;
+use OCP\AppFramework\Db\DoesNotExistException;
 use OCP\AppFramework\Http;
 use OCP\AppFramework\Http\Attribute\NoAdminRequired;
 use OCP\AppFramework\Http\Attribute\NoCSRFRequired;
@@ -187,7 +188,7 @@ class TimelineController extends Controller {
 	 * @param object $objectService The OR ObjectService.
 	 * @param string $projectId UUID of the project.
 	 *
-	 * @return object|null
+	 * @return object|null Null when the caller cannot see the project or it does not exist.
 	 */
 	private function readableProject(object $objectService, string $projectId): ?object {
 		if (method_exists($objectService, 'clearCurrents') === true) {
@@ -196,7 +197,12 @@ class TimelineController extends Controller {
 
 		$objectService->setRegister(self::REGISTER);
 		$objectService->setSchema('project');
-		return $objectService->find(id: $projectId);
+		try {
+			return $objectService->find(id: $projectId);
+		} catch (DoesNotExistException) {
+			// An identifier no table holds reads like one the caller cannot see: 403, no tasks.
+			return null;
+		}
 	}//end readableProject()
 
 	/**

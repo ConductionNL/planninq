@@ -27,3 +27,20 @@ In CI the server runs on `http://localhost:8080` (PHP built-in server); locally 
 
 Add your Postman collection JSON files to this directory. The CI runner picks up
 all `*.postman_collection.json` files automatically.
+
+## Route reach collections
+
+`planninq-api-reach-read` and `planninq-api-reach-write` call every route of planninq's own API
+(`appinfo/routes.php`, including the OpenRegister AppHost standard routes; the `/api/v1` aliases and
+the SPA routes excluded). Per route: an anonymous call that must be refused (the public routes answer
+anonymously), a non-admin call (refused where the route is admin-only) and an admin call that checks the
+status and body shape, with a made-up id for the not-found error path and an empty body for the
+missing-fields refusal. `00 setup` creates its own non-admin user and app passwords, `99 teardown`
+revokes them; no demo data is needed.
+
+Admin calls left out on purpose, because an empty body would change the shared instance's
+configuration: `POST/PUT /api/settings`, `POST /api/settings/load`, `POST /api/setup/config`,
+`PUT /api/settings/retention`. Their anonymous and non-admin refusals are still asserted.
+
+Request budget exceptions (Nextcloud core setup calls and the store routes, which ask the remote
+registry on every call) are dated in `tests/performance/budget.json`.
