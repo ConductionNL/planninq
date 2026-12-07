@@ -587,6 +587,7 @@
         "Open a project to see its phases and tasks. The timeline is read-only.": "Отворите пројекат да видите његове фазе и задатке. Временска линија је само за читање.",
         "Phase: {title}": "Фаза: {title}",
         "Left out because you cannot read them: {count} projects": "Изостављено јер не можете да их читате: {count} пројеката",
+        "Left out because you cannot read it: 1 project": "Изостављено јер не можете да га читате: 1 пројекат",
         "Week": "Недеља",
         "Day": "Дан",
         "Month": "Месец",

@@ -552,6 +552,7 @@ OC.L10N.register(
         "Open a project to see its phases and tasks. The timeline is read-only.": "Адкрыйце праект, каб убачыць яго фазы і задачы. Часавая шкала толькі для чытання.",
         "Phase: {title}": "Фаза: {title}",
         "Left out because you cannot read them: {count} projects": "Прапушчаны, бо вы не можаце іх чытаць: {count} праектаў",
+        "Left out because you cannot read it: 1 project": "Прапушчаны, бо вы не можаце яго чытаць: 1 праект",
         "Week": "Тыдзень",
         "Day": "Дзень",
         "Month": "Месяц",

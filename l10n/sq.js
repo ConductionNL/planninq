@@ -552,6 +552,7 @@ OC.L10N.register(
         "Open a project to see its phases and tasks. The timeline is read-only.": "Hapni një projekt për të parë fazat dhe detyrat e tij. Afati kohor është vetëm për lexim.",
         "Phase: {title}": "Faza: {title}",
         "Left out because you cannot read them: {count} projects": "Lënë jashtë sepse nuk mund t'i lexoni: {count} projekte",
+        "Left out because you cannot read it: 1 project": "Lënë jashtë sepse nuk mund ta lexoni: 1 projekt",
         "Week": "Java",
         "Day": "Dita",
         "Month": "Muaji",

@@ -602,6 +602,7 @@
         "Open a project to see its phases and tasks. The timeline is read-only.": "Open een project om de fasen en taken te zien. De tijdlijn is alleen-lezen.",
         "Phase: {title}": "Fase: {title}",
         "Left out because you cannot read them: {count} projects": "Weggelaten omdat je ze niet kunt lezen: {count} projecten",
+        "Left out because you cannot read it: 1 project": "Weggelaten omdat je het niet kunt lezen: 1 project",
         "Week": "Week",
         "Day": "Dag",
         "Month": "Maand",

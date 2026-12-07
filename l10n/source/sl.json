@@ -596,6 +596,7 @@
         "Open a project to see its phases and tasks. The timeline is read-only.": "Odprite projekt, da vidite njegove faze in naloge. Časovnica je samo za branje.",
         "Phase: {title}": "Faza: {title}",
         "Left out because you cannot read them: {count} projects": "Izpuščeno, ker jih ne morete brati: {count} projektov",
+        "Left out because you cannot read it: 1 project": "Izpuščeno, ker ga ne morete brati: 1 projekt",
         "Week": "Teden",
         "Day": "Dan",
         "Month": "Mesec",

@@ -552,6 +552,7 @@ OC.L10N.register(
         "Open a project to see its phases and tasks. The timeline is read-only.": "Iftaħ proġett biex tara l-fażijiet u l-kompiti tiegħu. Il-kronoloġija hija għall-qari biss.",
         "Phase: {title}": "Fażi: {title}",
         "Left out because you cannot read them: {count} projects": "Imħollija barra għax ma tistax taqrahom: {count} proġetti",
+        "Left out because you cannot read it: 1 project": "Imħolli barra għax ma tistax taqrah: 1 proġett",
         "Week": "Ġimgħa",
         "Day": "Jum",
         "Month": "Xahar",

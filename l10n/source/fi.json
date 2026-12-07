@@ -578,6 +578,7 @@
         "Open a project to see its phases and tasks. The timeline is read-only.": "Avaa projekti nähdäksesi sen vaiheet ja tehtävät. Aikajana on vain luku -tilassa.",
         "Phase: {title}": "Vaihe: {title}",
         "Left out because you cannot read them: {count} projects": "Jätetty pois, koska et voi lukea niitä: {count} projektia",
+        "Left out because you cannot read it: 1 project": "Jätetty pois, koska et voi lukea sitä: 1 projekti",
         "Week": "Viikko",
         "Day": "Päivä",
         "Month": "Kuukausi",

@@ -552,6 +552,7 @@ OC.L10N.register(
         "Open a project to see its phases and tasks. The timeline is read-only.": "Otvorite projekat da vidite njegove faze i zadatke. Vremenska linija je samo za čitanje.",
         "Phase: {title}": "Faza: {title}",
         "Left out because you cannot read them: {count} projects": "Izostavljeno jer ih ne možete čitati: {count} projekata",
+        "Left out because you cannot read it: 1 project": "Izostavljeno jer ga ne možete čitati: 1 projekat",
         "Week": "Sedmica",
         "Day": "Dan",
         "Month": "Mjesec",

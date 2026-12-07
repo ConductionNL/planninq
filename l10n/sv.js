@@ -552,6 +552,7 @@ OC.L10N.register(
         "Open a project to see its phases and tasks. The timeline is read-only.": "Öppna ett projekt för att se dess faser och uppgifter. Tidslinjen är skrivskyddad.",
         "Phase: {title}": "Fas: {title}",
         "Left out because you cannot read them: {count} projects": "Utelämnade eftersom du inte kan läsa dem: {count} projekt",
+        "Left out because you cannot read it: 1 project": "Utelämnat eftersom du inte kan läsa det: 1 projekt",
         "Week": "Vecka",
         "Day": "Dag",
         "Month": "Månad",

@@ -587,6 +587,7 @@
         "Open a project to see its phases and tasks. The timeline is read-only.": "Atveriet projektu, lai redzētu tā posmus un uzdevumus. Laika josla ir tikai lasāma.",
         "Phase: {title}": "Posms: {title}",
         "Left out because you cannot read them: {count} projects": "Izlaisti, jo jūs tos nevarat lasīt: {count} projekti",
+        "Left out because you cannot read it: 1 project": "Izlaists, jo jūs to nevarat lasīt: 1 projekts",
         "Week": "Nedēļa",
         "Day": "Diena",
         "Month": "Mēnesis",

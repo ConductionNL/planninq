@@ -578,6 +578,7 @@
         "Open a project to see its phases and tasks. The timeline is read-only.": "Opnaðu verkefni til að sjá áfanga þess og verk. Tímalínan er aðeins til lestrar.",
         "Phase: {title}": "Áfangi: {title}",
         "Left out because you cannot read them: {count} projects": "Sleppt því þú getur ekki lesið þau: {count} verkefni",
+        "Left out because you cannot read it: 1 project": "Sleppt því þú getur ekki lesið það: 1 verkefni",
         "Week": "Vika",
         "Day": "Dagur",
         "Month": "Mánuður",

@@ -587,6 +587,7 @@
         "Open a project to see its phases and tasks. The timeline is read-only.": "Відкрийте проєкт, щоб побачити його фази та завдання. Часова шкала лише для читання.",
         "Phase: {title}": "Фаза: {title}",
         "Left out because you cannot read them: {count} projects": "Пропущено, бо ви не можете їх читати: {count} проєктів",
+        "Left out because you cannot read it: 1 project": "Пропущено, бо ви не можете його читати: 1 проєкт",
         "Week": "Тиждень",
         "Day": "День",
         "Month": "Місяць",

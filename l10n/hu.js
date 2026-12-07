@@ -552,6 +552,7 @@ OC.L10N.register(
         "Open a project to see its phases and tasks. The timeline is read-only.": "Nyiss meg egy projektet a fázisai és feladatai megtekintéséhez. Az idővonal csak olvasható.",
         "Phase: {title}": "Fázis: {title}",
         "Left out because you cannot read them: {count} projects": "Kihagyva, mert nem olvashatod őket: {count} projekt",
+        "Left out because you cannot read it: 1 project": "Kihagyva, mert nem olvashatod: 1 projekt",
         "Week": "Hét",
         "Day": "Nap",
         "Month": "Hónap",

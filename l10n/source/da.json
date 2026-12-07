@@ -578,6 +578,7 @@
         "Open a project to see its phases and tasks. The timeline is read-only.": "Åbn et projekt for at se dets faser og opgaver. Tidslinjen er skrivebeskyttet.",
         "Phase: {title}": "Fase: {title}",
         "Left out because you cannot read them: {count} projects": "Udeladt, fordi du ikke kan læse dem: {count} projekter",
+        "Left out because you cannot read it: 1 project": "Udeladt, fordi du ikke kan læse det: 1 projekt",
         "Week": "Uge",
         "Day": "Dag",
         "Month": "Måned",

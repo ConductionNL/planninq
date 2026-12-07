@@ -578,6 +578,7 @@
         "Open a project to see its phases and tasks. The timeline is read-only.": "Apri un progetto per vedere fasi e attività. La cronologia è di sola lettura.",
         "Phase: {title}": "Fase: {title}",
         "Left out because you cannot read them: {count} projects": "Esclusi perché non puoi leggerli: {count} progetti",
+        "Left out because you cannot read it: 1 project": "Escluso perché non puoi leggerlo: 1 progetto",
         "Week": "Settimana",
         "Day": "Giorno",
         "Month": "Mese",

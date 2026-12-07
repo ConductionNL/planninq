@@ -552,6 +552,7 @@ OC.L10N.register(
         "Open a project to see its phases and tasks. The timeline is read-only.": "Atidarykite projektą, kad pamatytumėte jo etapus ir užduotis. Laiko juosta skirta tik skaityti.",
         "Phase: {title}": "Etapas: {title}",
         "Left out because you cannot read them: {count} projects": "Praleisti, nes negalite jų skaityti: {count} projektai",
+        "Left out because you cannot read it: 1 project": "Praleistas, nes negalite jo skaityti: 1 projektas",
         "Week": "Savaitė",
         "Day": "Diena",
         "Month": "Mėnuo",

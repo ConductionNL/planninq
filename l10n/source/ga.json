@@ -587,6 +587,7 @@
         "Open a project to see its phases and tasks. The timeline is read-only.": "Oscail tionscadal chun a chéimeanna agus a thascanna a fheiceáil. Is le léamh amháin an amlíne.",
         "Phase: {title}": "Céim: {title}",
         "Left out because you cannot read them: {count} projects": "Fágtha ar lár mar nach féidir leat iad a léamh: {count} tionscadal",
+        "Left out because you cannot read it: 1 project": "Fágtha ar lár mar nach féidir leat é a léamh: 1 tionscadal",
         "Week": "Seachtain",
         "Day": "Lá",
         "Month": "Mí",

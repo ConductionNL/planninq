@@ -552,6 +552,7 @@ OC.L10N.register(
         "Open a project to see its phases and tasks. The timeline is read-only.": "Maach e Projet op fir seng Phasen an Aufgaben ze gesinn. D'Zäitachs ass nëmme fir ze liesen.",
         "Phase: {title}": "Phas: {title}",
         "Left out because you cannot read them: {count} projects": "Ausgelooss, well s du se net liese kanns: {count} Projeten",
+        "Left out because you cannot read it: 1 project": "Ausgelooss, well s du et net liese kanns: 1 Projet",
         "Week": "Woch",
         "Day": "Dag",
         "Month": "Mount",

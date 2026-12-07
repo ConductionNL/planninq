@@ -552,6 +552,7 @@ OC.L10N.register(
         "Open a project to see its phases and tasks. The timeline is read-only.": "Ava projekt, et näha selle etappe ja ülesandeid. Ajatelg on kirjutuskaitstud.",
         "Phase: {title}": "Etapp: {title}",
         "Left out because you cannot read them: {count} projects": "Välja jäetud, sest sa ei saa neid lugeda: {count} projekti",
+        "Left out because you cannot read it: 1 project": "Välja jäetud, sest sa ei saa seda lugeda: 1 projekt",
         "Week": "Nädal",
         "Day": "Päev",
         "Month": "Kuu",

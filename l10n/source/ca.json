@@ -578,6 +578,7 @@
         "Open a project to see its phases and tasks. The timeline is read-only.": "Obre un projecte per veure'n les fases i les tasques. El cronograma és només de lectura.",
         "Phase: {title}": "Fase: {title}",
         "Left out because you cannot read them: {count} projects": "Omesos perquè no els pots llegir: {count} projectes",
+        "Left out because you cannot read it: 1 project": "Omès perquè no el pots llegir: 1 projecte",
         "Week": "Setmana",
         "Day": "Dia",
         "Month": "Mes",

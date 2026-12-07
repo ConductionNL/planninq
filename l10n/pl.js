@@ -552,6 +552,7 @@ OC.L10N.register(
         "Open a project to see its phases and tasks. The timeline is read-only.": "Otwórz projekt, aby zobaczyć jego fazy i zadania. Oś czasu jest tylko do odczytu.",
         "Phase: {title}": "Faza: {title}",
         "Left out because you cannot read them: {count} projects": "Pominięte, bo nie możesz ich odczytać: {count} projektów",
+        "Left out because you cannot read it: 1 project": "Pominięty, bo nie możesz go odczytać: 1 projekt",
         "Week": "Tydzień",
         "Day": "Dzień",
         "Month": "Miesiąc",

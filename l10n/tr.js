@@ -552,6 +552,7 @@ OC.L10N.register(
         "Open a project to see its phases and tasks. The timeline is read-only.": "Aşamalarını ve görevlerini görmek için bir proje açın. Zaman çizelgesi salt okunurdur.",
         "Phase: {title}": "Aşama: {title}",
         "Left out because you cannot read them: {count} projects": "Okuyamadığınız için dışarıda bırakıldı: {count} proje",
+        "Left out because you cannot read it: 1 project": "Okuyamadığınız için dışarıda bırakıldı: 1 proje",
         "Week": "Hafta",
         "Day": "Gün",
         "Month": "Ay",

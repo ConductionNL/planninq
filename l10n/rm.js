@@ -552,6 +552,7 @@ OC.L10N.register(
         "Open a project to see its phases and tasks. The timeline is read-only.": "Avra in project per vesair sias fasas e lezias. La lingia da temp è mo per leger.",
         "Phase: {title}": "Fasa: {title}",
         "Left out because you cannot read them: {count} projects": "Laschads davent perquai che ti na pos betg als leger: {count} projects",
+        "Left out because you cannot read it: 1 project": "Laschà davent perquai che ti na pos betg al leger: 1 project",
         "Week": "Emna",
         "Day": "Di",
         "Month": "Mais",

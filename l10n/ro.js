@@ -552,6 +552,7 @@ OC.L10N.register(
         "Open a project to see its phases and tasks. The timeline is read-only.": "Deschide un proiect pentru a-i vedea fazele și sarcinile. Cronologia este doar pentru citire.",
         "Phase: {title}": "Fază: {title}",
         "Left out because you cannot read them: {count} projects": "Omise pentru că nu le poți citi: {count} proiecte",
+        "Left out because you cannot read it: 1 project": "Omis pentru că nu îl poți citi: 1 proiect",
         "Week": "Săptămână",
         "Day": "Zi",
         "Month": "Lună",

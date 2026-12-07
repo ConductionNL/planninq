@@ -578,6 +578,7 @@
         "Open a project to see its phases and tasks. The timeline is read-only.": "Ανοίξτε ένα έργο για να δείτε τις φάσεις και τις εργασίες του. Το χρονολόγιο είναι μόνο για ανάγνωση.",
         "Phase: {title}": "Φάση: {title}",
         "Left out because you cannot read them: {count} projects": "Παραλείφθηκαν επειδή δεν μπορείτε να τα διαβάσετε: {count} έργα",
+        "Left out because you cannot read it: 1 project": "Παραλείφθηκε επειδή δεν μπορείτε να το διαβάσετε: 1 έργο",
         "Week": "Εβδομάδα",
         "Day": "Ημέρα",
         "Month": "Μήνας",

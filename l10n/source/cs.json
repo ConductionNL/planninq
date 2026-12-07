@@ -587,6 +587,7 @@
         "Open a project to see its phases and tasks. The timeline is read-only.": "Otevřete projekt a uvidíte jeho fáze a úkoly. Časová osa je jen pro čtení.",
         "Phase: {title}": "Fáze: {title}",
         "Left out because you cannot read them: {count} projects": "Vynecháno, protože je nemůžete číst: {count} projektů",
+        "Left out because you cannot read it: 1 project": "Vynecháno, protože jej nemůžete číst: 1 projekt",
         "Week": "Týden",
         "Day": "Den",
         "Month": "Měsíc",
