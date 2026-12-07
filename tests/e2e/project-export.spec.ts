@@ -37,7 +37,7 @@ import { inflateRawSync } from 'node:zlib'
 import { BASE_URL } from './base-url.ts'
 import { signedInPage } from './fresh-user.ts'
 import { PLANNINQ_ROOT } from './nav.ts'
-import { ADMIN_USER, adminApi, createObject, OBJECTS } from './portfolio-api.ts'
+import { ADMIN_USER, adminApi, adminUploadApi, createObject, OBJECTS } from './portfolio-api.ts'
 import { occPrefix } from './shared-instance.ts'
 
 const RUN = Date.now().toString(36)
@@ -187,10 +187,12 @@ test.describe('Project export', () => {
 		taskWithFile = tasksA[0]
 
 		// One attached PDF and two comments on the first task.
-		const upload = await api.post(`${OBJECTS}/task/${taskWithFile}/filesMultipart`, {
+		const uploads = await adminUploadApi()
+		const upload = await uploads.post(`${OBJECTS}/task/${taskWithFile}/filesMultipart`, {
 			multipart: { 'files[]': { name: `tekening-${RUN}.pdf`, mimeType: 'application/pdf', buffer: Buffer.from(`%PDF-1.4\n% planninq e2e ${RUN}\n%%EOF\n`) } },
 		})
 		expect(upload.ok(), `attach the PDF: ${upload.status()}`).toBe(true)
+		await uploads.dispose()
 		for (const message of ['Eerste opmerking', 'Tweede opmerking']) {
 			const comment = await api.post(`${OBJECTS}/task/${taskWithFile}/notes`, { data: { message: `${message} ${RUN}` } })
 			expect(comment.ok(), `comment: ${comment.status()}`).toBe(true)
@@ -244,7 +246,7 @@ test.describe('Project export', () => {
 		await page.getByRole('tab', { name: 'Danger zone' }).click()
 		await page.getByTestId('project-export').click()
 		await page.getByTestId('project-export-confirm').click()
-		await expect(page.getByText('The export is running. You will get a notification when it is in your Files.')).toBeVisible()
+		await expect(page.getByText('The export is running. You will get a notification when it is in your Files.', { exact: true })).toBeVisible()
 		await expect(page.getByTestId('project-export-confirm')).toHaveCount(0)
 
 		// A background job for that project and that manager is queued; run it.
