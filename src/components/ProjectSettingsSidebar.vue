@@ -4,7 +4,7 @@
 	<NcAppSidebar
 		v-model:open="internalOpen"
 		v-model:active="activeTab"
-		:name="project ? project.title : t('planninq', 'Project settings')"
+		:name="project ? currentProject.title : t('planninq', 'Project settings')"
 		@close="$emit('close')">
 		<!-- Details tab -->
 		<NcAppSidebarTab
