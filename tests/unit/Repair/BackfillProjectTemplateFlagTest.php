@@ -33,6 +33,7 @@ use OCA\Planninq\Tests\Unit\Support\InMemoryObjectService;
 use OCA\Planninq\Tests\Unit\Support\MembershipFixture;
 use OCP\Migration\IOutput;
 use PHPUnit\Framework\TestCase;
+use Psr\Container\ContainerInterface;
 use Psr\Log\LoggerInterface;
 
 class BackfillProjectTemplateFlagTest extends TestCase {
@@ -130,6 +131,38 @@ class BackfillProjectTemplateFlagTest extends TestCase {
 
 		self::assertSame(expected: [], actual: $this->objects->saves);
 	}//end testWithoutOpenRegisterItSkips()
+
+	/**
+	 * When OpenRegister's ObjectService cannot be resolved, run() warns, logs and does not throw.
+	 *
+	 * @return void
+	 */
+	public function testAnUnresolvableObjectServiceWarnsAndLogs(): void {
+		$container = $this->createMock(originalClassName: ContainerInterface::class);
+		$container->method('get')->willThrowException(new \RuntimeException('no ObjectService'));
+		$output = $this->createMock(originalClassName: IOutput::class);
+		$output->expects(self::once())->method('warning')->with('Could not mark Planninq projects as not a template: no ObjectService');
+		$output->expects(self::never())->method('info');
+		$logger = $this->createMock(originalClassName: LoggerInterface::class);
+		$logger->expects(self::once())->method('error')->with(
+			self::stringContains('template flag back-fill failed'),
+			['exception' => 'no ObjectService']
+		);
+
+		$step = new BackfillProjectTemplateFlag(container: $container, membership: $this->membershipService(), logger: $logger);
+		$step->run($output);
+
+		self::assertArrayNotHasKey(key: 'isTemplate', array: $this->objects->rows['project']['proj-old']);
+	}//end testAnUnresolvableObjectServiceWarnsAndLogs()
+
+	/**
+	 * The name occ shows for the step.
+	 *
+	 * @return void
+	 */
+	public function testTheStepNamesWhatItDoes(): void {
+		self::assertSame(expected: 'Mark every Planninq project without a template flag as not a template', actual: $this->step()->getName());
+	}//end testTheStepNamesWhatItDoes()
 
 	/**
 	 * @return array<int,string> The uuids written, sorted.
