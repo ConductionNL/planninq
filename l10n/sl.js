@@ -1802,7 +1802,8 @@ OC.L10N.register(
         "The blocked state could not be saved. Please try again.": "Stanja blokade ni bilo mogoče shraniti. Poskusite znova.",
         "Blocked reason": "Razlog blokade",
         "Why the task is blocked, as the person who marked it wrote it. Only meaningful while the status is blocked; cleared when the task is unblocked.": "Zakaj je opravilo blokirano, kot je zapisal tisti, ki ga je blokiral. Velja le, dokler je stanje blokirano; počisti se, ko se blokada odpravi.",
-        "The filter: assignee, label, priority, due date and blocked, each with is or is not and its values": "Filter: izvajalec, oznaka, prioriteta, rok in blokirano, vsak z je ali ni in njegovimi vrednostmi"
+        "The filter: assignee, label, priority, due date and blocked, each with is or is not and its values": "Filter: izvajalec, oznaka, prioriteta, rok in blokirano, vsak z je ali ni in njegovimi vrednostmi",
+        "Comments and files": "Komentarji in datoteke"
     },
     "nplurals=2; plural=(n != 1);"
 )

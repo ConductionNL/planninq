@@ -1802,7 +1802,8 @@ OC.L10N.register(
         "The blocked state could not be saved. Please try again.": "Ekki tókst að vista læsinguna. Reyndu aftur.",
         "Blocked reason": "Ástæða læsingar",
         "Why the task is blocked, as the person who marked it wrote it. Only meaningful while the status is blocked; cleared when the task is unblocked.": "Hvers vegna verkið er læst, eins og sá sem læsti því skrifaði. Gildir aðeins meðan staðan er læst; hreinsast þegar læsingu er aflétt.",
-        "The filter: assignee, label, priority, due date and blocked, each with is or is not and its values": "Sían: ábyrgðaraðili, merki, forgangur, skiladagur og læst, hvert með er eða er ekki og gildum þess"
+        "The filter: assignee, label, priority, due date and blocked, each with is or is not and its values": "Sían: ábyrgðaraðili, merki, forgangur, skiladagur og læst, hvert með er eða er ekki og gildum þess",
+        "Comments and files": "Athugasemdir og skrár"
     },
     "nplurals=2; plural=(n != 1);"
 )

@@ -1802,7 +1802,8 @@ OC.L10N.register(
         "The blocked state could not be saved. Please try again.": "Blokkeringen kunne ikke lagres. Prøv igjen.",
         "Blocked reason": "Årsak til blokkering",
         "Why the task is blocked, as the person who marked it wrote it. Only meaningful while the status is blocked; cleared when the task is unblocked.": "Hvorfor oppgaven er blokkert, slik personen som blokkerte den skrev det. Gjelder bare mens statusen er blokkert; tømmes når blokkeringen oppheves.",
-        "The filter: assignee, label, priority, due date and blocked, each with is or is not and its values": "Filteret: ansvarlig, etikett, prioritet, forfallsdato og blokkert, hver med er eller er ikke og verdiene sine"
+        "The filter: assignee, label, priority, due date and blocked, each with is or is not and its values": "Filteret: ansvarlig, etikett, prioritet, forfallsdato og blokkert, hver med er eller er ikke og verdiene sine",
+        "Comments and files": "Kommentarer og filer"
     },
     "nplurals=2; plural=(n != 1);"
 )

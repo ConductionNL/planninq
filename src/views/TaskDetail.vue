@@ -73,6 +73,17 @@
 							</template>
 							{{ t('planninq', 'Delete task') }}
 						</NcButton>
+						<!-- On a phone the sidebar starts closed, so comments and attachments open from here. -->
+						<NcButton
+							v-if="!sidebarOpen"
+							variant="tertiary"
+							data-testid="task-open-sidebar"
+							@click="sidebarOpen = true">
+							<template #icon>
+								<CommentTextMultipleOutline :size="20" />
+							</template>
+							{{ t('planninq', 'Comments and files') }}
+						</NcButton>
 					</div>
 				</div>
 
@@ -407,7 +418,7 @@
 			     generic tags/tasks tabs are hidden. All data comes from
 			     OpenRegister per-object endpoints (ADR-022) — no Planninq PHP. -->
 			<CnObjectSidebar
-				:open="true"
+				:open="sidebarOpen"
 				v-bind="sidebarConfig"
 				:title="taskTitle"
 				:subtitle="t('planninq', 'Task')"
@@ -454,7 +465,7 @@
 import { CnRelatedFiles } from '@conduction/nextcloud-vue'
 import { getCurrentUser } from '@nextcloud/auth'
 import { showError } from '@nextcloud/dialogs'
-import { NcActionButton, NcActions, NcButton, NcCheckboxRadioSwitch, NcDateTimePickerNative, NcEmptyContent, NcLoadingIcon, NcRichText, NcSelect, NcTextField } from '@nextcloud/vue'
+import { NcActionButton, NcActions, NcButton, NcCheckboxRadioSwitch, NcDateTimePickerNative, NcEmptyContent, NcLoadingIcon, NcRichText, NcSelect, NcTextField, useIsMobile } from '@nextcloud/vue'
 import { mapState } from 'pinia'
 import { defineAsyncComponent } from 'vue'
 import AlertCircleOutline from 'vue-material-design-icons/AlertCircleOutline.vue'
@@ -462,6 +473,7 @@ import ArrowDown from 'vue-material-design-icons/ArrowDown.vue'
 import ArrowLeft from 'vue-material-design-icons/ArrowLeft.vue'
 import ArrowUp from 'vue-material-design-icons/ArrowUp.vue'
 import ClockPlusOutline from 'vue-material-design-icons/ClockPlusOutline.vue'
+import CommentTextMultipleOutline from 'vue-material-design-icons/CommentTextMultipleOutline.vue'
 import ContentCopy from 'vue-material-design-icons/ContentCopy.vue'
 import DeleteIcon from 'vue-material-design-icons/Delete.vue'
 import FolderMoveOutline from 'vue-material-design-icons/FolderMoveOutline.vue'
@@ -574,10 +586,17 @@ export default {
 		TimerOutline,
 		RunningTimer,
 		TaskBlockedSection,
+		CommentTextMultipleOutline,
+	},
+
+	setup() {
+		return { isMobile: useIsMobile() }
 	},
 
 	data() {
 		return {
+			// The sidebar covers a phone's whole screen, so there it starts closed.
+			sidebarOpen: !this.isMobile,
 			projectsStore: useProjectsStore(),
 			timeEntriesStore: useTimeEntriesStore(),
 			settingsStore: useSettingsStore(),
@@ -1503,9 +1522,11 @@ export default {
 		 * @spec exclude UI affordance (close returns to board); no spec behaviour.
 		 */
 		onSidebarToggle(open) {
-			if (!open) {
-				this.goBack()
+			if (open || this.isMobile) {
+				this.sidebarOpen = open
+				return
 			}
+			this.goBack()
 		},
 
 		/**
@@ -1749,6 +1770,14 @@ export default {
 	.task-detail__fields dd {
 		margin-bottom: 8px;
 		overflow-wrap: anywhere;
+	}
+
+	/* The select's own clear and deselect buttons are 20px; give them a finger-sized tap area. */
+	.task-detail__main :deep(.vs__clear),
+	.task-detail__main :deep(.vs__deselect) {
+		min-width: 44px;
+		min-height: 44px;
+		justify-content: center;
 	}
 }
 
