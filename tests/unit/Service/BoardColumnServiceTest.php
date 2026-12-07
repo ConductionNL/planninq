@@ -169,6 +169,92 @@ class BoardColumnServiceTest extends TestCase {
 
 		self::assertSame(['projects' => 1, 'created' => 3, 'assigned' => 1], $totals);
 	}//end testAssignAllWalksEveryProject()
+	/**
+	 * A default column OpenRegister refuses is logged with its title and skipped; the rest still land.
+	 *
+	 * @return void
+	 */
+	public function testARefusedDefaultColumnIsLoggedAndSkipped(): void {
+		$this->objects->failingSaves = ['00000000-0000-4000-8000-000000000002'];
+		$logger = $this->createMock(originalClassName: LoggerInterface::class);
+		$logger->expects($this->once())->method('error')->with(
+			'Planninq: could not create a default column',
+			$this->callback(static fn (array $context): bool => ($context['project'] === self::PROJECT && $context['column'] === 'Work' && $context['exception'] === 'save refused for 00000000-0000-4000-8000-000000000002'))
+		);
+
+		$saved = $this->serviceWithLogger(logger: $logger)->createDefaultColumns(projectId: self::PROJECT);
+
+		self::assertSame(['Intake', 'Closed'], array_column($saved, 'title'));
+		self::assertSame(['00000000-0000-4000-8000-000000000001', '00000000-0000-4000-8000-000000000003'], array_column($saved, 'id'));
+	}//end testARefusedDefaultColumnIsLoggedAndSkipped()
+
+	/**
+	 * Without a project id no column is written at all.
+	 *
+	 * @return void
+	 */
+	public function testNoProjectIdCreatesNothing(): void {
+		self::assertSame([], $this->service()->createDefaultColumns(projectId: ''));
+		self::assertSame([], $this->objects->saves);
+	}//end testNoProjectIdCreatesNothing()
+
+	/**
+	 * When no column could be created, an open task finds no column and is left as it is.
+	 *
+	 * @return void
+	 */
+	public function testATaskWithNoColumnToGoToIsLeftUnplaced(): void {
+		$this->objects->seed('task', 'task-open', ['title' => 'Open', 'status' => 'open', 'project' => self::PROJECT]);
+		$this->objects->failingSaves = [
+			'00000000-0000-4000-8000-000000000001',
+			'00000000-0000-4000-8000-000000000002',
+			'00000000-0000-4000-8000-000000000003',
+		];
+
+		$result = $this->service()->assignColumns(projectId: self::PROJECT);
+
+		self::assertSame(['created' => 0, 'assigned' => 0], $result);
+		self::assertSame([], array_values(array_filter($this->objects->saves, static fn (array $save): bool => ($save['schema'] === 'task'))));
+		self::assertArrayNotHasKey('column', $this->objects->rows['task']['task-open']);
+	}//end testATaskWithNoColumnToGoToIsLeftUnplaced()
+
+	/**
+	 * With only done columns and no status match, an open task falls back to the first column; no columns gives null.
+	 *
+	 * @return void
+	 */
+	public function testColumnForStatusFallsBackToTheFirstColumn(): void {
+		$columns = [
+			['id' => 'a', 'type' => 'done', 'status' => 'done'],
+			['id' => 'b', 'type' => 'done', 'status' => 'cancelled'],
+		];
+
+		self::assertSame('a', $this->service()->columnForStatus(columns: $columns, status: 'blocked')['id']);
+		self::assertSame('b', $this->service()->columnForStatus(columns: $columns, status: 'cancelled')['id']);
+		self::assertNull($this->service()->columnForStatus(columns: [], status: 'open'));
+		self::assertSame('c', $this->service()->columnForStatus(columns: [$columns[0], ['id' => 'c', 'type' => 'active', 'status' => 'open']], status: 'blocked')['id'], 'an unmapped status takes the first active column, not the done one');
+	}//end testColumnForStatusFallsBackToTheFirstColumn()
+
+	/**
+	 * The service with a logger the test can watch.
+	 *
+	 * @param LoggerInterface $logger The logger double.
+	 *
+	 * @return BoardColumnService
+	 */
+	private function serviceWithLogger(LoggerInterface $logger): BoardColumnService {
+		$settings = $this->createMock(originalClassName: SettingsService::class);
+		$settings->method('getAdminSettings')->willReturn(['default_columns' => '["Intake","Work","Closed"]']);
+
+		return new BoardColumnService(
+			container: $this->container(),
+			membership: $this->membershipService(),
+			settings: $settings,
+			logger: $logger,
+			appManager: $this->openRegisterInstalled()
+		);
+	}//end serviceWithLogger()
+
 	private function openRegisterInstalled(bool $installed = true): IAppManager {
 		$appManager = $this->createMock(originalClassName: IAppManager::class);
 		$appManager->method('isInstalled')->willReturnCallback(static fn (string $app): bool => ($app === 'openregister' && $installed === true));
