@@ -50,6 +50,8 @@ function seedOverlayFlags(): void {
 	try {
 		window.localStorage.setItem('cn-support-dialog-shown:planninq', '1')
 		window.localStorage.setItem('cn-walkthrough-seen:planninq', '999.0.0')
+		// Nextcloud's "Continue with this unsupported browser" choice, for the emulated iPhone.
+		window.localStorage.setItem('nextcloud_vol_Y29yZQ==_unsupported-browser-ignore', 'true')
 		for (let v = 0; v <= 50; v++) {
 			window.localStorage.setItem(`cn-setup-wizard-dismissed:planninq:${v}`, '1')
 			window.localStorage.setItem(`cn-walkthrough-seen:planninq:${v}`, '999.0.0')

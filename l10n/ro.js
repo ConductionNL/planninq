@@ -1802,7 +1802,8 @@ OC.L10N.register(
         "The blocked state could not be saved. Please try again.": "Starea de blocare nu a putut fi salvată. Încercați din nou.",
         "Blocked reason": "Motivul blocării",
         "Why the task is blocked, as the person who marked it wrote it. Only meaningful while the status is blocked; cleared when the task is unblocked.": "De ce este blocată sarcina, așa cum a scris persoana care a blocat-o. Are sens doar cât timp starea este blocată; se șterge la deblocarea sarcinii.",
-        "The filter: assignee, label, priority, due date and blocked, each with is or is not and its values": "Filtrul: responsabil, etichetă, prioritate, termen și blocată, fiecare cu este sau nu este și valorile sale"
+        "The filter: assignee, label, priority, due date and blocked, each with is or is not and its values": "Filtrul: responsabil, etichetă, prioritate, termen și blocată, fiecare cu este sau nu este și valorile sale",
+        "Comments and files": "Comentarii și fișiere"
     },
     "nplurals=2; plural=(n != 1);"
 )

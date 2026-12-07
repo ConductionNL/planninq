@@ -28,9 +28,12 @@ test.describe('Readable keys', () => {
 			await inputByTestId(page, 'project-creation-key').fill(`V${RUN}`)
 			await page.getByRole('button', { name: 'Create project' }).click()
 
-			const res = await api.get(`${OBJECTS}/project?key=V${RUN}`)
-			const rows = (await res.json()).results ?? []
-			expect(rows).toHaveLength(1)
+			// The click does not wait for the create to land, so poll for the stored project.
+			let rows: Array<Record<string, any>> = []
+			await expect.poll(async () => {
+				rows = (await (await api.get(`${OBJECTS}/project?key=V${RUN}`)).json()).results ?? []
+				return rows.length
+			}).toBe(1)
 			made.push(['project', rows[0].id ?? rows[0]['@self']?.id])
 		} finally {
 			await removeObjects(api, made)

@@ -1802,7 +1802,8 @@ OC.L10N.register(
         "The blocked state could not be saved. Please try again.": "Il stadi da bloccada n'ha betg pudì vegnir memorisà. Empruvai anc ina giada.",
         "Blocked reason": "Motiv da la bloccada",
         "Why the task is blocked, as the person who marked it wrote it. Only meaningful while the status is blocked; cleared when the task is unblocked.": "Pertge che l'incumbensa è bloccada, sco che la persuna che l'ha bloccada ha scrit. Vala mo uschè ditg ch'il status è bloccà; vegn stizzà cura che la bloccada vegn annullada.",
-        "The filter: assignee, label, priority, due date and blocked, each with is or is not and its values": "Il filter: persuna responsabla, etichetta, prioritad, termin e bloccà, mintgamain cun è u n'è betg e sias valurs"
+        "The filter: assignee, label, priority, due date and blocked, each with is or is not and its values": "Il filter: persuna responsabla, etichetta, prioritad, termin e bloccà, mintgamain cun è u n'è betg e sias valurs",
+        "Comments and files": "Commentaris e datotecas"
     },
     "nplurals=2; plural=(n != 1);"
 )

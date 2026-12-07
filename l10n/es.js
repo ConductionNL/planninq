@@ -1802,7 +1802,8 @@ OC.L10N.register(
         "The blocked state could not be saved. Please try again.": "No se pudo guardar el estado de bloqueo. Inténtelo de nuevo.",
         "Blocked reason": "Motivo del bloqueo",
         "Why the task is blocked, as the person who marked it wrote it. Only meaningful while the status is blocked; cleared when the task is unblocked.": "Por qué la tarea está bloqueada, tal como lo escribió quien la bloqueó. Solo tiene sentido mientras el estado sea bloqueado; se borra al desbloquear la tarea.",
-        "The filter: assignee, label, priority, due date and blocked, each with is or is not and its values": "El filtro: persona asignada, etiqueta, prioridad, fecha de vencimiento y bloqueada, cada uno con es o no es y sus valores"
+        "The filter: assignee, label, priority, due date and blocked, each with is or is not and its values": "El filtro: persona asignada, etiqueta, prioridad, fecha de vencimiento y bloqueada, cada uno con es o no es y sus valores",
+        "Comments and files": "Comentarios y archivos"
     },
     "nplurals=2; plural=(n != 1);"
 )

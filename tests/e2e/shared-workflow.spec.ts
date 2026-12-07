@@ -158,8 +158,15 @@ test.describe('Shared workflows', () => {
 			await createUser(api, member)
 			const workflow = await createObject(api, 'workflow', { title: `Fibonacci ${RUN}`, columns: VERGUNNING, estimateScale: 'storyPoints', estimateValues: [1, 2, 3, 5, 8, 13] })
 			const project = await createObject(api, 'project', { title: `Punten ${RUN}`, status: 'active', owner: ADMIN_USER, members: [ADMIN_USER, member], workflow })
-			const task = await createObject(api, 'task', { title: `Schattaak ${RUN}`, project, status: 'open' })
-			made.push(['workflow', workflow], ['project', project], ['task', task])
+			made.push(['workflow', workflow], ['project', project])
+			// This workflow has no 'open' column, so the task is placed in its first column to show on the board.
+			let intake = ''
+			await expect.poll(async () => {
+				intake = String((await objectsOf(api, 'column', project)).find((column) => column.title === 'Intake')?.id ?? '')
+				return intake
+			}).not.toBe('')
+			const task = await createObject(api, 'task', { title: `Schattaak ${RUN}`, project, column: intake, status: 'open' })
+			made.push(['task', task])
 
 			const { context, page } = await signedInPage(browser, member, PASSWORD)
 			await page.goto(new URL(`projects/${project}/tasks/${task}`, PLANNINQ_ROOT).toString())

@@ -1802,7 +1802,8 @@ OC.L10N.register(
         "The blocked state could not be saved. Please try again.": "Nepavyko išsaugoti blokavimo būsenos. Bandykite dar kartą.",
         "Blocked reason": "Blokavimo priežastis",
         "Why the task is blocked, as the person who marked it wrote it. Only meaningful while the status is blocked; cleared when the task is unblocked.": "Kodėl užduotis užblokuota, kaip parašė ją užblokavęs asmuo. Galioja tik kol būsena yra užblokuota; išvaloma atblokavus užduotį.",
-        "The filter: assignee, label, priority, due date and blocked, each with is or is not and its values": "Filtras: vykdytojas, žyma, prioritetas, terminas ir užblokuota, kiekvienas su yra arba nėra ir jo reikšmėmis"
+        "The filter: assignee, label, priority, due date and blocked, each with is or is not and its values": "Filtras: vykdytojas, žyma, prioritetas, terminas ir užblokuota, kiekvienas su yra arba nėra ir jo reikšmėmis",
+        "Comments and files": "Komentarai ir failai"
     },
     "nplurals=2; plural=(n != 1);"
 )

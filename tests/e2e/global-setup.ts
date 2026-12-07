@@ -310,6 +310,9 @@ export default async function globalSetup(config: FullConfig): Promise<void> {
 			}
 			try {
 				window.localStorage.setItem('cn-walkthrough-seen:planninq', '999.0.0')
+				// Nextcloud's "Continue with this unsupported browser" choice (scope "core"): the
+				// phone-ios project's emulated Safari is otherwise sent to /unsupported.
+				window.localStorage.setItem('nextcloud_vol_Y29yZQ==_unsupported-browser-ignore', 'true')
 			} catch {
 				// as above
 			}

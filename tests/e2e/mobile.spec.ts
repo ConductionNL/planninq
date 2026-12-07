@@ -52,6 +52,8 @@ async function smallTargets(page: Page, selector: string): Promise<string[]> {
 	return page.locator(selector).evaluateAll((nodes, min) => nodes
 		.map((node) => ({ node, box: node.getBoundingClientRect() }))
 		.filter(({ box }) => box.width > 0 && box.height > 0)
+		// A hidden, untabbable part of a bigger control (the select's arrow) is not a target of its own.
+		.filter(({ node }) => node.closest('[aria-hidden="true"]') === null)
 		.filter(({ box }) => box.width < min || box.height < min)
 		.map(({ node, box }) => `${(node.getAttribute('aria-label') || node.textContent || node.tagName).trim().slice(0, 40)} ${Math.round(box.width)}x${Math.round(box.height)}`), MIN_TARGET)
 }

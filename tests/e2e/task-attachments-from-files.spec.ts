@@ -94,8 +94,9 @@ test.describe('Files from Files on a task', () => {
 
 			const picker = page.getByRole('dialog', { name: /Pick from Files/ })
 			await expect(picker).toBeVisible()
-			await picker.getByRole('row', { name: new RegExp(FOLDER) }).getByRole('button', { name: new RegExp(FOLDER) }).click()
-			await picker.getByRole('row', { name: new RegExp(FILE.replace('.', '\\.')) }).click()
+			// The @nextcloud/dialogs 7 picker's rows carry no name: find them by their text.
+			await picker.getByRole('row').filter({ hasText: FOLDER }).getByText(FOLDER).click()
+			await picker.getByRole('row').filter({ hasText: FILE.replace(/\.docx$/, '') }).click()
 			await picker.getByRole('button', { name: /^Choose/ }).click()
 			await expect(picker).toBeHidden()
 

@@ -1861,7 +1861,8 @@
         "The blocked state could not be saved. Please try again.": "Stav blokování se nepodařilo uložit. Zkuste to znovu.",
         "Blocked reason": "Důvod blokování",
         "Why the task is blocked, as the person who marked it wrote it. Only meaningful while the status is blocked; cleared when the task is unblocked.": "Proč je úkol blokovaný, jak to napsal ten, kdo ho zablokoval. Platí jen, dokud je stav blokovaný; vymaže se při odblokování úkolu.",
-        "The filter: assignee, label, priority, due date and blocked, each with is or is not and its values": "Filtr: řešitel, štítek, priorita, termín a blokováno, každý s je nebo není a jeho hodnotami"
+        "The filter: assignee, label, priority, due date and blocked, each with is or is not and its values": "Filtr: řešitel, štítek, priorita, termín a blokováno, každý s je nebo není a jeho hodnotami",
+        "Comments and files": "Komentáře a soubory"
     },
     "plurals": null
 }

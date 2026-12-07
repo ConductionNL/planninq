@@ -1825,7 +1825,8 @@
         "The blocked state could not be saved. Please try again.": "The blocked state could not be saved. Please try again.",
         "Blocked reason": "Blocked reason",
         "Why the task is blocked, as the person who marked it wrote it. Only meaningful while the status is blocked; cleared when the task is unblocked.": "Why the task is blocked, as the person who marked it wrote it. Only meaningful while the status is blocked; cleared when the task is unblocked.",
-        "The filter: assignee, label, priority, due date and blocked, each with is or is not and its values": "The filter: assignee, label, priority, due date and blocked, each with is or is not and its values"
+        "The filter: assignee, label, priority, due date and blocked, each with is or is not and its values": "The filter: assignee, label, priority, due date and blocked, each with is or is not and its values",
+        "Comments and files": "Comments and files"
     },
     "plurals": {},
     "pluralForm": "nplurals=2; plural=(n != 1);"

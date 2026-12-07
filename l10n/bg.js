@@ -1802,7 +1802,8 @@ OC.L10N.register(
         "The blocked state could not be saved. Please try again.": "Състоянието на блокиране не можа да бъде запазено. Опитайте отново.",
         "Blocked reason": "Причина за блокиране",
         "Why the task is blocked, as the person who marked it wrote it. Only meaningful while the status is blocked; cleared when the task is unblocked.": "Защо задачата е блокирана, както я е описал този, който я е блокирал. Важи само докато статусът е блокиран; изчиства се при отблокиране на задачата.",
-        "The filter: assignee, label, priority, due date and blocked, each with is or is not and its values": "Филтърът: изпълнител, етикет, приоритет, краен срок и блокирана, всеки с е или не е и неговите стойности"
+        "The filter: assignee, label, priority, due date and blocked, each with is or is not and its values": "Филтърът: изпълнител, етикет, приоритет, краен срок и блокирана, всеки с е или не е и неговите стойности",
+        "Comments and files": "Коментари и файлове"
     },
     "nplurals=2; plural=(n != 1);"
 )

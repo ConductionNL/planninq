@@ -1814,7 +1814,8 @@ OC.L10N.register(
         "The blocked state could not be saved. Please try again.": "De geblokkeerde status kon niet worden opgeslagen. Probeer het opnieuw.",
         "Blocked reason": "Reden van blokkade",
         "Why the task is blocked, as the person who marked it wrote it. Only meaningful while the status is blocked; cleared when the task is unblocked.": "Waarom de taak geblokkeerd is, zoals degene die haar blokkeerde het schreef. Alleen van betekenis zolang de status geblokkeerd is; wordt gewist als de blokkade wordt opgeheven.",
-        "The filter: assignee, label, priority, due date and blocked, each with is or is not and its values": "Het filter: toegewezen persoon, label, prioriteit, einddatum en geblokkeerd, elk met is of is niet en de bijbehorende waarden"
+        "The filter: assignee, label, priority, due date and blocked, each with is or is not and its values": "Het filter: toegewezen persoon, label, prioriteit, einddatum en geblokkeerd, elk met is of is niet en de bijbehorende waarden",
+        "Comments and files": "Reacties en bestanden"
     },
     "nplurals=2; plural=(n != 1);"
 )
