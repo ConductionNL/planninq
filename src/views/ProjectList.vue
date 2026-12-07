@@ -8,15 +8,20 @@
 				{{ t('planninq', 'Projects') }}
 			</h2>
 			<div class="project-list__actions">
-				<!-- Status filter chips (NcChip per spec) -->
+				<!-- Status filter chips (NcChip per spec). NcChip renders a plain div, so each
+				     chip carries the button role and keyboard activation itself. -->
 				<NcChip
 					v-for="chip in statusChips"
 					:key="String(chip.value)"
 					:text="chip.label"
 					:variant="activeStatus === chip.value ? 'primary' : 'secondary'"
 					:noClose="true"
+					role="button"
+					tabindex="0"
 					:aria-pressed="activeStatus === chip.value"
-					@click="setStatusFilter(chip.value)" />
+					@click="setStatusFilter(chip.value)"
+					@keydown.enter.prevent="setStatusFilter(chip.value)"
+					@keydown.space.prevent="setStatusFilter(chip.value)" />
 				<!-- New project button — hidden when creation is restricted to admins -->
 				<NcButton
 					v-if="canCreateProject"

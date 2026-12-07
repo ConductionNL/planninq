@@ -77,7 +77,7 @@ test.describe('Project templates', () => {
 			const { context, page } = await signedInPage(browser, owner, PASSWORD)
 			await page.goto(new URL(`projects/${project}`, PLANNINQ_ROOT).toString())
 			await page.getByRole('button', { name: 'Project settings' }).click()
-			await page.getByTestId('project-is-template').getByRole('checkbox').check({ force: true })
+			await page.getByTestId('project-is-template').check({ force: true })
 			await page.getByRole('button', { name: 'Save', exact: true }).click()
 			await expect.poll(async () => (await (await api.get(`${OBJECTS}/project/${project}`)).json()).isTemplate).toBe(true)
 
@@ -124,9 +124,9 @@ test.describe('Project templates', () => {
 			await page.getByRole('button', { name: 'New project' }).click()
 			const dialog = page.getByRole('dialog', { name: 'New project' })
 			await dialog.getByTestId('project-creation-template').click()
-			await page.getByRole('option').filter({ hasText: `Aanbesteding ${RUN}` }).click()
+			await page.locator('.vs__dropdown-option').filter({ hasText: `Aanbesteding ${RUN}` }).click()
 			await dialog.getByLabel('Project title').fill(`Aanbesteding wegbeheer ${RUN}`)
-			await dialog.getByTestId('project-creation-start-date').locator('input').fill('2026-06-01')
+			await dialog.getByTestId('project-creation-start-date').fill('2026-06-01')
 			await dialog.getByRole('button', { name: 'Create project' }).click()
 
 			await page.waitForURL(/\/projects\/[0-9a-f-]{36}/)
@@ -188,8 +188,8 @@ test.describe('Project templates', () => {
 			await page.getByRole('button', { name: 'Project settings' }).click()
 			await page.getByTestId('project-copy').click()
 			const dialog = page.getByRole('dialog', { name: 'Copy project' })
-			await dialog.getByTestId('project-copy-people').getByRole('checkbox').uncheck({ force: true })
-			await dialog.getByTestId('project-copy-title').locator('input').fill(`Kopie ${RUN}`)
+			await dialog.getByTestId('project-copy-people').uncheck({ force: true })
+			await dialog.getByTestId('project-copy-title').fill(`Kopie ${RUN}`)
 			await dialog.getByRole('button', { name: 'Copy project' }).click()
 
 			await page.waitForURL((url) => /\/projects\/[0-9a-f-]{36}/.test(url.pathname) && !url.pathname.includes(project))
