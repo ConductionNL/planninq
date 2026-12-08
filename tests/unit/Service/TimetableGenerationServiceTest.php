@@ -29,6 +29,7 @@ require_once __DIR__ . '/../Support/RegisterSchemaValidation.php';
 use InvalidArgumentException;
 use OCA\OpenRegister\Contract\RegisterSchemaSlugs;
 use OCA\Planninq\BackgroundJob\GenerateTimetableScenario;
+use OCA\Planninq\Event\TimetableActivitiesQueryEvent;
 use OCA\Planninq\Service\TimetableGenerationService;
 use OCA\Planninq\Service\TimetableGridService;
 use OCA\Planninq\Service\TimetableInputBuilder;
@@ -68,6 +69,13 @@ class TimetableGenerationServiceTest extends TestCase {
 	 * @var object
 	 */
 	private object $objects;
+
+	/**
+	 * The academic years the input builder asked for.
+	 *
+	 * @var array<int,string>
+	 */
+	private array $askedYears = [];
 
 	/**
 	 * Uploaded sheets (3A and 3B, two teachers, two rooms), a hard wish, a small grid, a one-minute budget and a queued scenario.
@@ -168,7 +176,16 @@ class TimetableGenerationServiceTest extends TestCase {
 			}
 		);
 
-		return new TimetableInputBuilder(dispatcher: $this->createMock(IEventDispatcher::class), appConfig: $config, grid: new TimetableGridService(appConfig: $config));
+		$dispatcher = $this->createMock(IEventDispatcher::class);
+		$dispatcher->method('dispatchTyped')->willReturnCallback(
+			function (object $event): void {
+				if ($event instanceof TimetableActivitiesQueryEvent) {
+					$this->askedYears[] = $event->getAcademicYear();
+				}
+			}
+		);
+
+		return new TimetableInputBuilder(dispatcher: $dispatcher, appConfig: $config, grid: new TimetableGridService(appConfig: $config));
 	}//end builder()
 
 	/**
@@ -356,4 +373,57 @@ class TimetableGenerationServiceTest extends TestCase {
 			actual: array_slice($keys, array_search('status', $keys, true))
 		);
 	}//end testQueueRefusesAPublishedOrRunningScenarioAndKeepsTheSeed()
+
+	/**
+	 * Without activities there is nothing to generate, and the reason says why.
+	 *
+	 * @return void
+	 */
+	public function testQueueRefusesWithoutActivities(): void {
+		unset($this->config[TimetableInputBuilder::CSV_ACTIVITIES_KEY], $this->config[TimetableInputBuilder::CSV_ROOMS_KEY]);
+
+		try {
+			$this->service()->queue(id: 's-1');
+			self::fail('A scenario without activities was queued.');
+		} catch (InvalidArgumentException $e) {
+			self::assertSame(expected: TimetableInputBuilder::NO_ACTIVITIES, actual: $e->getMessage());
+		}
+
+		self::assertSame(expected: 'done', actual: $this->scenario()['status']);
+	}//end testQueueRefusesWithoutActivities()
+
+	/**
+	 * A window before August belongs to the school year that began the year before;
+	 * an unreadable window falls back to today.
+	 *
+	 * @return void
+	 */
+	public function testTheAcademicYearFollowsTheWindow(): void {
+		$this->objects->stored['s-1']['windowFrom'] = '2026-03-02';
+		$this->service()->queue(id: 's-1');
+
+		$this->objects->stored['s-1']['status']     = 'done';
+		$this->objects->stored['s-1']['windowFrom'] = 'not a date';
+		$this->service()->queue(id: 's-1');
+
+		$start = (int)date('Y');
+		if ((int)date('n') < 8) {
+			$start--;
+		}
+
+		self::assertSame(expected: ['2025-2026', $start . '-' . ($start + 1)], actual: $this->askedYears);
+	}//end testTheAcademicYearFollowsTheWindow()
+
+	/**
+	 * A queued scenario whose snapshot holds no lessons fails with that reason.
+	 *
+	 * @return void
+	 */
+	public function testAStepWithoutLessonsFails(): void {
+		$this->objects->stored['s-1'] = array_merge($this->objects->stored['s-1'], ['status' => 'queued', 'input' => ['lessons' => []]]);
+
+		self::assertFalse(condition: $this->service()->step(id: 's-1'));
+		self::assertSame(expected: 'failed', actual: $this->scenario()['status']);
+		self::assertSame(expected: 'The scenario has no lessons to place.', actual: $this->scenario()['reason']);
+	}//end testAStepWithoutLessonsFails()
 }//end class

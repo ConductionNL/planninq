@@ -167,4 +167,19 @@ class BoardExportMapperTest extends TestCase {
 		$this->assertNull(actual: $date->invoke(new BoardExportMapper(), 'not a date'));
 	}//end testAnOverflowingDateIsNotRolledOver()
 
+	/**
+	 * A columns source that is no list gives no columns; an empty tasks source reads the whole
+	 * document, and a task without a column source lands in no imported column.
+	 *
+	 * @return void
+	 */
+	public function testMissingSourcesReadAsNothingOrTheWholeDocument(): void {
+		$config = ['format' => 'json', 'project' => [], 'columns' => ['source' => '/lists'], 'tasks' => ['source' => '', 'fields' => []]];
+
+		$plan = (new BoardExportMapper())->map(config: $config, content: '{"lists": "none", "cards": {"id": "c1"}}', fileName: 'x.json');
+
+		self::assertSame([], $plan['columns']);
+		self::assertSame([], $plan['tasks']);
+		self::assertSame(['row 1: its list or status "" is not imported, so it was left out.'], $plan['losses']);
+	}//end testMissingSourcesReadAsNothingOrTheWholeDocument()
 }//end class

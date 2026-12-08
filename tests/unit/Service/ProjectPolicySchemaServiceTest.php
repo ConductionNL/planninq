@@ -219,4 +219,26 @@ class ProjectPolicySchemaServiceTest extends TestCase {
 		self::assertFalse($this->service()->apply(groups: ['staf']));
 		self::assertSame([], $this->updates);
 	}//end testNothingIsWrittenWithoutTheLifecycleBlock()
+
+	/**
+	 * A schema mapper that cannot be reached is logged and nothing is written.
+	 *
+	 * @return void
+	 */
+	public function testAFailingSchemaMapperIsLoggedAndWritesNothing(): void {
+		$container = $this->createMock(originalClassName: ContainerInterface::class);
+		$container->method('get')->willThrowException(new \RuntimeException('no schema mapper'));
+		$appManager = $this->createMock(originalClassName: IAppManager::class);
+		$appManager->method('isInstalled')->willReturn(true);
+		$logger = $this->createMock(originalClassName: LoggerInterface::class);
+		$logger->expects($this->once())->method('warning')->with(
+			'Planninq: failed to write the project reviewers',
+			['exception' => 'no schema mapper']
+		);
+
+		$service = new ProjectPolicySchemaService(appManager: $appManager, container: $container, logger: $logger);
+
+		self::assertFalse($service->apply(groups: ['reviewers']));
+		self::assertSame([], $this->updates);
+	}//end testAFailingSchemaMapperIsLoggedAndWritesNothing()
 }//end class

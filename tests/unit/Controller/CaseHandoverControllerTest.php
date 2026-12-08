@@ -266,4 +266,39 @@ class CaseHandoverControllerTest extends TestCase {
 		$available = $this->controller(uid: 'olga')->status(projectId: self::PROJECT)->getData();
 		self::assertSame(['available' => true, 'handovers' => []], $available);
 	}//end testNothingIsCopiedWithoutAReachableCase()
+
+	/**
+	 * A failure the handover does not name is logged with its project and answered with a 500.
+	 *
+	 * @return void
+	 */
+	public function testAnUnexpectedFailureIsLoggedAsAServerError(): void {
+		$this->objects->failingSaves = [self::PROJECT];
+		$logger = $this->createMock(originalClassName: LoggerInterface::class);
+		$logger->expects($this->once())->method('error')->with(
+			'Planninq: case handover failed',
+			['project' => self::PROJECT, 'exception' => 'save refused for ' . self::PROJECT]
+		);
+
+		$response = $this->controller(uid: 'olga', logger: $logger)->handOver(projectId: self::PROJECT);
+
+		self::assertSame(Http::STATUS_INTERNAL_SERVER_ERROR, $response->getStatus());
+		self::assertSame(['error' => 'The handover failed. Please try again.'], $response->getData());
+	}//end testAnUnexpectedFailureIsLoggedAsAServerError()
+
+	/**
+	 * Without OpenRegister a project has no recorded handovers.
+	 *
+	 * @return void
+	 */
+	public function testWithoutOpenRegisterThereAreNoHandovers(): void {
+		$apps = $this->createMock(IAppManager::class);
+		$apps->method('isInstalled')->willReturn(false);
+		$container = $this->createMock(ContainerInterface::class);
+		$container->expects($this->never())->method('get');
+
+		$service = new CaseHandoverService(container: $container, appManager: $apps, userSession: $this->createMock(IUserSession::class), logger: $this->createMock(originalClassName: LoggerInterface::class));
+
+		self::assertSame([], $service->handovers(projectId: self::PROJECT));
+	}//end testWithoutOpenRegisterThereAreNoHandovers()
 }//end class
