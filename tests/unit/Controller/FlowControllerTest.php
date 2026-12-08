@@ -320,4 +320,17 @@ class FlowControllerTest extends TestCase {
 
 		self::assertSame(Http::STATUS_SERVICE_UNAVAILABLE, $response->getStatus());
 	}//end testWithoutOpenRegisterTheAnswerIs503()
+
+	/**
+	 * A portfolio without a session is a 401 and a bad window a 400.
+	 *
+	 * @return void
+	 */
+	public function testAPortfolioNeedsASessionAndAReadableWindow(): void {
+		$signedOut = $this->controller(objectService: $this->objectService(readable: ['p1']), signedIn: false)->forPortfolio(portfolioId: 'pf-1');
+		self::assertSame(Http::STATUS_UNAUTHORIZED, $signedOut->getStatus());
+
+		$badWindow = $this->controller(objectService: $this->objectService(readable: ['p1']))->forPortfolio(portfolioId: 'pf-1', from: 'yesterday');
+		self::assertSame(Http::STATUS_BAD_REQUEST, $badWindow->getStatus());
+	}//end testAPortfolioNeedsASessionAndAReadableWindow()
 }//end class

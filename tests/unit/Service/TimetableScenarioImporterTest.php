@@ -238,4 +238,17 @@ class TimetableScenarioImporterTest extends TestCase {
 		usort($placements, static fn (array $one, array $two): int => [$one['period'][0] === 'w', $one['period'], $one['lesson']] <=> [$two['period'][0] === 'w', $two['period'], $two['lesson']]);
 		return $placements;
 	}//end sortedByLesson()
+
+	/**
+	 * A scenario whose week is no date is refused.
+	 *
+	 * @return void
+	 */
+	public function testAScenarioWithoutAReadableWeekIsRefused(): void {
+		$this->objects->stored['timetableScenario']['s-1']['weekOf'] = 'the week after next';
+
+		$this->expectException(InvalidArgumentException::class);
+		$this->expectExceptionMessage('The scenario has no week to take the lessons from.');
+		$this->importer()->importInto(id: 's-1');
+	}//end testAScenarioWithoutAReadableWeekIsRefused()
 }//end class
