@@ -428,4 +428,176 @@ class ImapClientTest extends TestCase {
 		$this->assertCount(expectedCount: 4, haystack: $server->sent);
 		$this->assertTrue(condition: $server->closed);
 	}//end testCloseLogsOutOnce()
+
+	/**
+	 * A failure other than a RuntimeException while opening is wrapped, and the connection closed.
+	 *
+	 * @return void
+	 */
+	public function testAnUnexpectedFailureWhileOpeningIsWrapped(): void {
+		$transport = new class implements ImapTransport {
+
+			/**
+			 * @var bool
+			 */
+			public bool $closed = false;
+
+			/**
+			 * @param string $data The bytes.
+			 *
+			 * @return void
+			 */
+			public function write(string $data): void {
+			}
+
+			/**
+			 * @return string
+			 */
+			public function readLine(): string {
+				throw new \LogicException('socket gone');
+			}
+
+			/**
+			 * @param int $length How many bytes.
+			 *
+			 * @return string
+			 */
+			public function read(int $length): string {
+				return '';
+			}
+
+			/**
+			 * @return void
+			 */
+			public function startTls(): void {
+			}
+
+			/**
+			 * @return void
+			 */
+			public function close(): void {
+				$this->closed = true;
+			}
+		};
+
+		try {
+			ImapClient::open(transport: $transport, username: 'intake', password: 'pw', folder: 'INBOX', startTls: false);
+			$this->fail(message: 'An unexpected failure must throw.');
+		} catch (RuntimeException $e) {
+			$this->assertSame(expected: 'The mailbox could not be opened.', actual: $e->getMessage());
+			$this->assertInstanceOf(expected: \LogicException::class, actual: $e->getPrevious());
+		}
+
+		$this->assertTrue(condition: $transport->closed);
+	}//end testAnUnexpectedFailureWhileOpeningIsWrapped()
+
+	/**
+	 * A limit below one reads nothing and sends nothing.
+	 *
+	 * @return void
+	 */
+	public function testUnseenWithoutALimitAsksNothing(): void {
+		$server = $this->server(server: self::OPENED);
+		$client = ImapClient::open(transport: $server, username: 'intake', password: 'pw', folder: 'INBOX', startTls: false);
+
+		$this->assertSame(expected: [], actual: $client->unseen(limit: 0));
+		$this->assertCount(expectedCount: 3, haystack: $server->sent);
+	}//end testUnseenWithoutALimitAsksNothing()
+
+	/**
+	 * A message whose size the server does not report is skipped without fetching it.
+	 *
+	 * @return void
+	 */
+	public function testAMessageWithoutASizeIsSkipped(): void {
+		$script = self::OPENED."* SEARCH 4\r\nP0004 OK\r\n* 1 RECENT\r\nP0005 OK\r\n";
+		$server = $this->server(server: $script);
+		$client = ImapClient::open(transport: $server, username: 'intake', password: 'pw', folder: 'INBOX', startTls: false);
+
+		$this->assertSame(expected: [], actual: $client->unseen(limit: 5));
+		$this->assertCount(expectedCount: 5, haystack: $server->sent);
+	}//end testAMessageWithoutASizeIsSkipped()
+
+	/**
+	 * A message whose content the server does not send is skipped.
+	 *
+	 * @return void
+	 */
+	public function testAMessageWithoutContentIsSkipped(): void {
+		$script = self::OPENED."* SEARCH 4\r\nP0004 OK\r\n* 1 FETCH (UID 4 RFC822.SIZE 10)\r\nP0005 OK\r\n"
+			."* 1 FETCH (UID 4 FLAGS ())\r\nP0006 OK\r\n";
+		$server = $this->server(server: $script);
+		$client = ImapClient::open(transport: $server, username: 'intake', password: 'pw', folder: 'INBOX', startTls: false);
+
+		$this->assertSame(expected: [], actual: $client->unseen(limit: 5));
+		$this->assertSame(expected: "P0006 UID FETCH 4 (UID BODY.PEEK[])\r\n", actual: $server->sent[5]);
+	}//end testAMessageWithoutContentIsSkipped()
+
+	/**
+	 * A server that says BYE in the middle of a command ends the session with an error.
+	 *
+	 * @return void
+	 */
+	public function testAByeDuringACommandThrows(): void {
+		$server = $this->server(server: self::OPENED."* BYE shutting down\r\n");
+		$client = ImapClient::open(transport: $server, username: 'intake', password: 'pw', folder: 'INBOX', startTls: false);
+
+		$this->expectException(exception: RuntimeException::class);
+		$this->expectExceptionMessage(message: 'The mail server closed the session.');
+		$client->count();
+	}//end testAByeDuringACommandThrows()
+
+	/**
+	 * A server that does not accept the literal password refuses the login before the password is sent.
+	 *
+	 * @return void
+	 */
+	public function testARefusedLiteralIsNotSent(): void {
+		$server = $this->server(server: "* OK ready\r\nP0001 NO no literals\r\n");
+
+		try {
+			ImapClient::open(transport: $server, username: 'intake', password: 'wachtwoord€', folder: 'INBOX', startTls: false);
+			$this->fail(message: 'A refused literal must throw.');
+		} catch (RuntimeException $e) {
+			$this->assertSame(expected: 'The mail server refused a command.', actual: $e->getMessage());
+		}
+
+		$this->assertSame(expected: ["P0001 LOGIN \"intake\" {13}\r\n"], actual: $server->sent);
+		$this->assertTrue(condition: $server->closed);
+	}//end testARefusedLiteralIsNotSent()
+
+	/**
+	 * A literal larger than any message may be is refused before it is read.
+	 *
+	 * @return void
+	 */
+	public function testAnOversizedLiteralIsRefused(): void {
+		$script = self::OPENED."* SEARCH 4\r\nP0004 OK\r\n* 1 FETCH (UID 4 RFC822.SIZE 10)\r\nP0005 OK\r\n"
+			.'* 1 FETCH (UID 4 BODY[] {'.(ImapClient::MAX_MESSAGE_BYTES + 1048577)."}\r\n";
+		$server = $this->server(server: $script);
+		$client = ImapClient::open(transport: $server, username: 'intake', password: 'pw', folder: 'INBOX', startTls: false);
+
+		$this->expectException(exception: RuntimeException::class);
+		$this->expectExceptionMessage(message: 'The mail server sent more than a message may hold.');
+		$client->unseen(limit: 5);
+	}//end testAnOversizedLiteralIsRefused()
+
+	/**
+	 * An empty folder name is refused before a command is sent.
+	 *
+	 * @return void
+	 */
+	public function testAnEmptyFolderNameIsRefused(): void {
+		$server = $this->server(server: self::OPENED);
+		$client = ImapClient::open(transport: $server, username: 'intake', password: 'pw', folder: 'INBOX', startTls: false);
+
+		try {
+			$client->move(uid: '3', folder: '');
+			$this->fail(message: 'An empty folder name must be refused.');
+		} catch (RuntimeException $e) {
+			$this->assertSame(expected: 'Not a folder name.', actual: $e->getMessage());
+		}
+
+		$this->assertCount(expectedCount: 3, haystack: $server->sent);
+	}//end testAnEmptyFolderNameIsRefused()
 }//end class
