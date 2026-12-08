@@ -494,4 +494,66 @@ class ProjectImportControllerTest extends TestCase {
 
 		$this->assertMatchesRecording(name: 'msproject-import', recorded: json_decode(preg_replace($uuid, 'uuid', (string)json_encode($cases)), true));
 	}//end testPreviewAndImportMatchTheRecording()
+
+	/**
+	 * Search answers as plain arrays (with junk among them) and saves answering no entity still re-import in place.
+	 *
+	 * @return void
+	 */
+	public function testReimportReadsArrayRowsAndKeepsTheIdOfAnUpdate(): void {
+		$plain = new class extends InMemoryObjectService {
+			// phpcs:ignore
+			public function searchObjectsBySlug(RegisterSchemaSlugs $target, array $filters = [], bool $_rbac = true, bool $_multitenancy = true): array|int {
+				$rows = array_map(
+					static fn (object $entity): array => ['@self' => ['id' => $entity->getUuid()]] + $entity->getObject(),
+					parent::searchObjectsBySlug(target: $target, filters: $filters, _rbac: $_rbac, _multitenancy: $_multitenancy)
+				);
+				$rows[] = 'not a row';
+
+				return $rows;
+			}
+
+			// phpcs:ignore
+			public function saveObject(array|object $object, ObjectSaveOptions $options = new ObjectSaveOptions(), bool $_rbac = true, bool $_multitenancy = true): ?object {
+				$saved = parent::saveObject(object: $object, options: $options, _rbac: $_rbac, _multitenancy: $_multitenancy);
+				if ($options->uuid !== null) {
+					return null;
+				}
+
+				return $saved;
+			}
+		};
+		$plain->seed('project', self::PROJECT, ['title' => 'Renovatie stadhuis', 'owner' => 'olga', 'members' => ['olga', 'mo']]);
+		$this->objects = $plain;
+
+		$this->controller(uid: 'olga')->import(projectId: self::PROJECT);
+		[$before] = $this->one(schema: 'task', title: 'Fundering');
+		$body = $this->controller(uid: 'olga')->import(projectId: self::PROJECT)->getData();
+
+		self::assertSame(['phases' => 0, 'tasks' => 0, 'subtasks' => 0, 'links' => 0], $body['created']);
+		self::assertSame(['phases' => 2, 'tasks' => 6, 'subtasks' => 2], $body['updated']);
+		self::assertSame($before, $this->one(schema: 'task', title: 'Fundering')[0]);
+		self::assertCount(8, $this->objects->rows['task']);
+	}//end testReimportReadsArrayRowsAndKeepsTheIdOfAnUpdate()
+
+	/**
+	 * A failure the importer does not name is a 500 without internals.
+	 *
+	 * @return void
+	 */
+	public function testAnUnexpectedFailureIsAServerError(): void {
+		$broken = new class extends InMemoryObjectService {
+			// phpcs:ignore
+			public function searchObjectsBySlug(RegisterSchemaSlugs $target, array $filters = [], bool $_rbac = true, bool $_multitenancy = true): array|int {
+				throw new \RuntimeException('search index offline');
+			}
+		};
+		$broken->seed('project', self::PROJECT, ['title' => 'Renovatie stadhuis', 'owner' => 'olga', 'members' => ['olga', 'mo']]);
+		$this->objects = $broken;
+
+		$response = $this->controller(uid: 'olga')->preview(projectId: self::PROJECT);
+
+		self::assertSame(Http::STATUS_INTERNAL_SERVER_ERROR, $response->getStatus());
+		self::assertSame(['error' => 'The plan could not be read. Please try again.'], $response->getData());
+	}//end testAnUnexpectedFailureIsAServerError()
 }//end class
