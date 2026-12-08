@@ -143,4 +143,76 @@ class SocketImapTransportTest extends TestCase {
 		$this->expectExceptionMessage(message: 'The mail server could not be reached.');
 		new SocketImapTransport(host: '127.0.0.1', port: $port, tls: false, timeout: 2);
 	}//end testAnUnreachableServerThrows()
+
+	/**
+	 * A TLS connection to a port nobody listens on is unreachable too.
+	 *
+	 * @return void
+	 */
+	public function testAnUnreachableTlsServerThrows(): void {
+		$port = $this->port;
+		fclose($this->listener);
+		$this->listener = stream_socket_server('tcp://127.0.0.1:0', $errno, $errstr);
+
+		$this->expectException(exception: RuntimeException::class);
+		$this->expectExceptionMessage(message: 'The mail server could not be reached.');
+		new SocketImapTransport(host: '127.0.0.1', port: $port, tls: true, timeout: 2);
+	}//end testAnUnreachableTlsServerThrows()
+
+	/**
+	 * Counted bytes the server never sends read as an error.
+	 *
+	 * @return void
+	 */
+	public function testAShortLiteralIsAnError(): void {
+		$transport = new SocketImapTransport(host: '127.0.0.1', port: $this->port, tls: false, timeout: 5);
+		$server    = stream_socket_accept($this->listener, 5);
+		$this->assertNotFalse(condition: $server);
+		fwrite($server, 'abc');
+		fclose($server);
+
+		$this->expectException(exception: RuntimeException::class);
+		$this->expectExceptionMessage(message: 'The mail server did not answer.');
+		$transport->read(10);
+	}//end testAShortLiteralIsAnError()
+
+	/**
+	 * Writing to a server that hung up is an error once the socket notices.
+	 *
+	 * @return void
+	 */
+	public function testWritingToAClosedServerIsAnError(): void {
+		$transport = new SocketImapTransport(host: '127.0.0.1', port: $this->port, tls: false, timeout: 5);
+		$server    = stream_socket_accept($this->listener, 5);
+		$this->assertNotFalse(condition: $server);
+		fclose($server);
+
+		try {
+			for ($i = 0; $i < 50; $i++) {
+				$transport->write(str_repeat('x', 65536));
+				usleep(1000);
+			}
+
+			$this->fail(message: 'Writing to a closed server must fail.');
+		} catch (RuntimeException $e) {
+			$this->assertSame(expected: 'The mail server closed the connection.', actual: $e->getMessage());
+		}
+	}//end testWritingToAClosedServerIsAnError()
+
+	/**
+	 * A server that answers STARTTLS with plain text is refused.
+	 *
+	 * @return void
+	 */
+	public function testAFailedTlsUpgradeIsRefused(): void {
+		$transport = new SocketImapTransport(host: '127.0.0.1', port: $this->port, tls: false, timeout: 5);
+		$server    = stream_socket_accept($this->listener, 5);
+		$this->assertNotFalse(condition: $server);
+		fwrite($server, "this is not a TLS server hello at all, just some plain text\r\n");
+		fclose($server);
+
+		$this->expectException(exception: RuntimeException::class);
+		$this->expectExceptionMessage(message: 'The mail server refused a secure connection.');
+		$transport->startTls();
+	}//end testAFailedTlsUpgradeIsRefused()
 }//end class

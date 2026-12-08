@@ -88,6 +88,41 @@ class MailIntakeServiceTest extends TestCase {
 	private array $settings = [];
 
 	/**
+	 * Whether OpenRegister answers no ObjectService.
+	 *
+	 * @var bool
+	 */
+	private bool $noObjectService = false;
+
+	/**
+	 * The uuid the saved task comes back with.
+	 *
+	 * @var string
+	 */
+	private string $savedUuid = self::TASK;
+
+	/**
+	 * Attachment names whose storing fails.
+	 *
+	 * @var array<int,string>
+	 */
+	private array $failingAttachments = [];
+
+	/**
+	 * Whether sending a reply fails.
+	 *
+	 * @var bool
+	 */
+	private bool $sendFails = false;
+
+	/**
+	 * The logger the service gets, or null for a silent one.
+	 *
+	 * @var LoggerInterface|null
+	 */
+	private ?LoggerInterface $logger = null;
+
+	/**
 	 * The service over recording doubles.
 	 *
 	 * @return MailIntakeService
@@ -128,7 +163,7 @@ class MailIntakeServiceTest extends TestCase {
 			}
 		};
 		$objects = $this->createMock(OpenRegisterObjects::class);
-		$objects->method('objectService')->willReturn($objectService);
+		$objects->method('objectService')->willReturnCallback(fn (): ?object => ($this->noObjectService === true) ? null : $objectService);
 
 		$anna = $this->createMock(IUser::class);
 		$anna->method('getUID')->willReturn('anna');
@@ -147,6 +182,10 @@ class MailIntakeServiceTest extends TestCase {
 		$mailer->method('createMessage')->willReturnCallback(fn (): IMessage => $this->message());
 		$mailer->method('send')->willReturnCallback(
 			function (IMessage $message): array {
+				if ($this->sendFails === true) {
+					throw new RuntimeException('smtp down');
+				}
+
 				$this->events[] = ['reply', $this->composed];
 				return [];
 			}
@@ -158,11 +197,15 @@ class MailIntakeServiceTest extends TestCase {
 		$attachments = $this->createMock(TaskAttachments::class);
 		$attachments->method('attach')->willReturnCallback(
 			function (string $taskId, string $fileName, string $content): void {
+				if (in_array($fileName, $this->failingAttachments, true) === true) {
+					throw new RuntimeException('disk full');
+				}
+
 				$this->events[] = ['attach', $taskId, $fileName, strlen($content)];
 			}
 		);
 
-		return new MailIntakeService($settings, $projects, $objects, new MailCorrespondent($users, $mailer, $urls), $attachments, $this->createMock(LoggerInterface::class));
+		return new MailIntakeService($settings, $projects, $objects, new MailCorrespondent($users, $mailer, $urls), $attachments, ($this->logger ?? $this->createMock(LoggerInterface::class)));
 	}//end service()
 
 	/**
@@ -179,12 +222,18 @@ class MailIntakeServiceTest extends TestCase {
 
 		$this->events[] = ['save', $args];
 
-		return new class {
+		return new class($this->savedUuid) {
+			/**
+			 * @param string $uuid The saved task's uuid.
+			 */
+			public function __construct(private string $uuid) {
+			}
+
 			/**
 			 * @return string
 			 */
 			public function getUuid(): string {
-				return '7f1e2d3c-4b5a-4968-8776-655443322110';
+				return $this->uuid;
 			}
 
 			/**
@@ -479,4 +528,110 @@ class MailIntakeServiceTest extends TestCase {
 		$html = $this->mail(['textBody' => '', 'htmlBody' => '<p>Regel &amp; een</p><p>Regel twee<br>drie</p>']);
 		$this->assertSame("Regel & een\nRegel twee\ndrie", MailIntakeService::description(mail: $html));
 	}//end testTitleAndDescription()
+
+	/**
+	 * A mailbox address without an @ gives no plus-address key, so only a subject tag can pick the project.
+	 *
+	 * @return void
+	 */
+	public function testAMailboxWithoutAnAtPicksTheProjectBySubjectOnly(): void {
+		$this->assertNull(MailIntakeService::projectKey(mail: $this->mail(['subject' => 'No tag']), mailbox: 'planninq'));
+		$this->assertSame('VC', MailIntakeService::projectKey(mail: $this->mail(['subject' => '[vc] Tagged']), mailbox: 'planninq'));
+	}//end testAMailboxWithoutAnAtPicksTheProjectBySubjectOnly()
+
+	/**
+	 * A mail without a Message-ID is never a duplicate and stores no message id.
+	 *
+	 * @return void
+	 */
+	public function testAMailWithoutAMessageIdIsNoDuplicate(): void {
+		$this->tasks = [['id' => 'old', 'data' => ['metadata' => ['emailMessageId' => '']]]];
+
+		$outcome = $this->service()->process(mail: $this->mail(['messageId' => '']), box: $this->box());
+
+		$this->assertSame(MailIntakeService::CREATED, $outcome);
+		$this->assertSame([], $this->eventsOf(kind: 'save')[0][1]['object']['metadata']);
+	}//end testAMailWithoutAMessageIdIsNoDuplicate()
+
+	/**
+	 * Without OpenRegister's ObjectService no task is made and the mail stays in the inbox.
+	 *
+	 * @return void
+	 */
+	public function testWithoutOpenRegisterNoTaskIsMade(): void {
+		$this->noObjectService = true;
+
+		try {
+			$this->service()->process(mail: $this->mail(), box: $this->box());
+			$this->fail('A mail must not be filed without OpenRegister');
+		} catch (RuntimeException $e) {
+			$this->assertSame('OpenRegister is not available', $e->getMessage());
+		}
+
+		$this->assertSame([], $this->events);
+	}//end testWithoutOpenRegisterNoTaskIsMade()
+
+	/**
+	 * A task saved without a uuid is a failure: nothing is attached, replied or filed.
+	 *
+	 * @return void
+	 */
+	public function testATaskSavedWithoutAUuidFails(): void {
+		$this->savedUuid = '';
+
+		try {
+			$this->service()->process(mail: $this->mail(), box: $this->box());
+			$this->fail('A task without a uuid must not be reported as created');
+		} catch (RuntimeException $e) {
+			$this->assertSame('The task was saved without a uuid', $e->getMessage());
+		}
+
+		$this->assertSame(['save'], array_map(static fn (array $event): string => $event[0], $this->events));
+	}//end testATaskSavedWithoutAUuidFails()
+
+	/**
+	 * An attachment that cannot be stored is logged, named in the reply, and the rest still attached.
+	 *
+	 * @return void
+	 */
+	public function testAnAttachmentThatCannotBeStoredIsSkipped(): void {
+		$this->failingAttachments = ['scan.pdf'];
+		$this->logger = $this->createMock(LoggerInterface::class);
+		$this->logger->expects($this->once())->method('warning')->with(
+			'Planninq: a mail attachment could not be stored',
+			['task' => self::TASK, 'exception' => RuntimeException::class]
+		);
+		$mail = $this->mail(
+			[
+				'attachments' => [
+					['name' => 'scan.pdf', 'mimeType' => 'application/pdf', 'content' => 'pdf'],
+					['name' => 'log.txt', 'mimeType' => 'text/plain', 'content' => 'error 42'],
+				],
+			]
+		);
+
+		$this->assertSame(MailIntakeService::CREATED, $this->service()->process(mail: $mail, box: $this->box()));
+
+		$this->assertSame([['attach', self::TASK, 'log.txt', 8]], $this->eventsOf(kind: 'attach'));
+		$this->assertStringEndsWith('not attached: scan.pdf', $this->eventsOf(kind: 'reply')[0][1]['body']);
+	}//end testAnAttachmentThatCannotBeStoredIsSkipped()
+
+	/**
+	 * A reply that cannot be sent is logged, and the mail is still filed.
+	 *
+	 * @return void
+	 */
+	public function testAReplyThatCannotBeSentStillFilesTheMail(): void {
+		$this->sendFails = true;
+		$this->logger = $this->createMock(LoggerInterface::class);
+		$this->logger->expects($this->once())->method('warning')->with(
+			'Planninq: the mail intake reply could not be sent',
+			['exception' => RuntimeException::class]
+		);
+
+		$this->assertSame(MailIntakeService::CREATED, $this->service()->process(mail: $this->mail(), box: $this->box()));
+
+		$this->assertSame([], $this->eventsOf(kind: 'reply'));
+		$this->assertSame(['move', '41', 'Processed'], end($this->events));
+	}//end testAReplyThatCannotBeSentStillFilesTheMail()
 }//end class

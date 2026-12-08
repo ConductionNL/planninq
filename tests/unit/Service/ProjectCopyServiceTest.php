@@ -38,6 +38,7 @@ use PHPUnit\Framework\Attributes\UsesClass;
 use PHPUnit\Framework\TestCase;
 use Psr\Log\LoggerInterface;
 use OCA\Planninq\Service\TimetableSessionRows;
+use OCA\OpenRegister\Kernel\Contracts\Value\ObjectDeletion;
 use OCA\OpenRegister\Kernel\Contracts\Value\ObjectFindTarget;
 use OCA\OpenRegister\Kernel\Contracts\Value\ObjectSaveOptions;
 use OCA\OpenRegister\Kernel\Contracts\Value\SavePolicy;
@@ -83,6 +84,19 @@ class ProjectCopyServiceTest extends TestCase {
 			 */
 			public array $refusedTitles = [];
 
+			public bool $deleteFails = false;
+
+			public bool $anonymousSaves = false;
+
+			public function deleteObject(ObjectDeletion $deletion, bool $_rbac = true, bool $_multitenancy = true, bool $_retentionSweep = false): bool {
+				if ($this->deleteFails === true) {
+					$this->deletes[] = ['uuid' => $deletion->uuid, 'failed' => true];
+					throw new \RuntimeException('delete refused');
+				}
+
+				return parent::deleteObject(deletion: $deletion, _rbac: $_rbac, _multitenancy: $_multitenancy, _retentionSweep: $_retentionSweep);
+			}
+
 			/**
 			 * {@inheritDoc}
 			 */
@@ -106,6 +120,10 @@ class ProjectCopyServiceTest extends TestCase {
 				$_validation = $options->policy->validation ?? true;
 				if (in_array(($object['title'] ?? ''), $this->refusedTitles, true) === true) {
 					throw new \RuntimeException('refused');
+				}
+
+				if ($this->anonymousSaves === true) {
+					return new \stdClass();
 				}
 
 				return parent::saveObject(object: $object, options: new ObjectSaveOptions(target: new ObjectFindTarget(register: $register, schema: $schema), uuid: $uuid, extend: $extend, policy: new SavePolicy(silent: $silent, validation: $_validation)), _rbac: $_rbac, _multitenancy: $_multitenancy);
@@ -140,13 +158,13 @@ class ProjectCopyServiceTest extends TestCase {
 	 *
 	 * @return ProjectCopyService
 	 */
-	private function service(bool $mayCreate = true): ProjectCopyService {
+	private function service(bool $mayCreate = true, ?LoggerInterface $logger = null): ProjectCopyService {
 		$locator = $this->createMock(OpenRegisterObjects::class);
 		$locator->method('objectService')->willReturn($this->objects);
 		$policy = $this->createMock(CreationPolicyService::class);
 		$policy->method('canCreate')->willReturn($mayCreate);
 
-		return new ProjectCopyService(objects: $locator, creationPolicy: $policy, logger: $this->createMock(LoggerInterface::class));
+		return new ProjectCopyService(objects: $locator, creationPolicy: $policy, logger: ($logger ?? $this->createMock(LoggerInterface::class)));
 	}//end service()
 
 	/**
@@ -333,4 +351,109 @@ class ProjectCopyServiceTest extends TestCase {
 		$this->assertNull(actual: $day->invoke(null, '2026-02-30'));
 		$this->assertNull(actual: $day->invoke(null, '01-03-2026'));
 	}//end testADayIsAnExistingIsoDate()
+
+	/**
+	 * Without OpenRegister nothing is read and the copy is unavailable.
+	 *
+	 * @return void
+	 */
+	public function testWithoutOpenRegisterTheCopyIsUnavailable(): void {
+		$locator = $this->createMock(OpenRegisterObjects::class);
+		$locator->method('objectService')->willReturn(null);
+		$service = new ProjectCopyService(objects: $locator, creationPolicy: $this->createMock(CreationPolicyService::class), logger: $this->createMock(LoggerInterface::class));
+
+		$this->assertSame(['status' => 503, 'error' => 'OpenRegister is not available.'], $service->copy(sourceId: self::SOURCE, uid: 'dave', request: ['title' => 'X']));
+	}//end testWithoutOpenRegisterTheCopyIsUnavailable()
+
+	/**
+	 * A source OpenRegister answers with no object is not found.
+	 *
+	 * @return void
+	 */
+	public function testASourceAnsweredAsNoObjectIsNotFound(): void {
+		$objectService = new class {
+			// phpcs:disable
+			public array $saves = [];
+			public function find(mixed ...$args): ?object {
+				return null;
+			}
+			// phpcs:enable
+		};
+		$locator = $this->createMock(OpenRegisterObjects::class);
+		$locator->method('objectService')->willReturn($objectService);
+		$policy = $this->createMock(CreationPolicyService::class);
+		$policy->method('canCreate')->willReturn(true);
+		$service = new ProjectCopyService(objects: $locator, creationPolicy: $policy, logger: $this->createMock(LoggerInterface::class));
+
+		$this->assertSame(['status' => 404, 'error' => 'Project not found.'], $service->copy(sourceId: self::SOURCE, uid: 'dave', request: ['title' => 'X']));
+	}//end testASourceAnsweredAsNoObjectIsNotFound()
+
+	/**
+	 * A key the caller chose is stored upper case.
+	 *
+	 * @return void
+	 */
+	public function testAChosenKeyIsStoredUpperCase(): void {
+		$copy = $this->service()->copy(sourceId: self::SOURCE, uid: 'dave', request: ['title' => 'Keyed', 'key' => 'nwk'])['project']['id'];
+
+		$this->assertSame('NWK', $this->objects->rows['project'][$copy]['key']);
+	}//end testAChosenKeyIsStoredUpperCase()
+
+	/**
+	 * Tasks that are each other's parent are still all copied.
+	 *
+	 * @return void
+	 */
+	public function testTasksInAParentCycleAreStillCopied(): void {
+		$this->objects->seed('task', '77777777-7777-4777-8777-777777777771', ['title' => 'Ping', 'project' => self::SOURCE, 'status' => 'open', 'parent' => '77777777-7777-4777-8777-777777777772']);
+		$this->objects->seed('task', '77777777-7777-4777-8777-777777777772', ['title' => 'Pong', 'project' => self::SOURCE, 'status' => 'open', 'parent' => '77777777-7777-4777-8777-777777777771']);
+
+		$result = $this->service()->copy(sourceId: self::SOURCE, uid: 'dave', request: ['title' => 'Cyclic']);
+
+		$this->assertSame(201, $result['status']);
+		$titles = array_column($this->rowsOf(schema: 'task', projectId: $result['project']['id']), 'title');
+		sort($titles);
+		$this->assertSame(['Child', 'Epic', 'Parent', 'Ping', 'Pong'], $titles);
+	}//end testTasksInAParentCycleAreStillCopied()
+
+	/**
+	 * A save OpenRegister answers without an id fails the copy.
+	 *
+	 * @return void
+	 */
+	public function testASaveWithoutAnIdFailsTheCopy(): void {
+		$this->objects->anonymousSaves = true;
+		$logger = $this->createMock(LoggerInterface::class);
+		$logger->expects($this->once())->method('error')->with(
+			'Planninq: project copy failed, removing what it wrote',
+			['source' => self::SOURCE, 'exception' => 'OpenRegister returned no id for a copied project']
+		);
+
+		$this->assertSame(500, $this->service(logger: $logger)->copy(sourceId: self::SOURCE, uid: 'dave', request: ['title' => 'Nameless'])['status']);
+	}//end testASaveWithoutAnIdFailsTheCopy()
+
+	/**
+	 * A clean-up delete that fails is logged and the clean-up goes on.
+	 *
+	 * @return void
+	 */
+	public function testAFailedCleanUpIsLoggedAndGoesOn(): void {
+		$this->objects->refusedTitles = ['Child'];
+		$this->objects->deleteFails   = true;
+		$logged = [];
+		$logger = $this->createMock(LoggerInterface::class);
+		$logger->method('error')->willReturnCallback(
+			static function (string $message, array $context) use (&$logged): void {
+				$logged[] = [$message, ($context['exception'] ?? null)];
+			}
+		);
+
+		$result = $this->service(logger: $logger)->copy(sourceId: self::SOURCE, uid: 'dave', request: ['title' => 'Doomed']);
+
+		$this->assertSame(500, $result['status']);
+		$this->assertGreaterThan(1, count($this->objects->deletes), 'every written object is still tried');
+		$cleanUps = array_filter($logged, static fn (array $entry): bool => $entry[0] === 'Planninq: could not remove a partly copied object');
+		$this->assertCount(count($this->objects->deletes), $cleanUps);
+		$this->assertSame(['delete refused'], array_values(array_unique(array_column($cleanUps, 1))));
+	}//end testAFailedCleanUpIsLoggedAndGoesOn()
 }//end class
