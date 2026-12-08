@@ -76,4 +76,25 @@ class AppHostRegistrationStoreTest extends TestCase {
 			actual: Bootstrap::$calls
 		);
 	}//end testRegisterStoreBindsThroughALeafAdoption()
+
+	/**
+	 * An engine that fails with an \Exception leaves the other registrations running.
+	 *
+	 * @return void
+	 */
+	#[RunInSeparateProcess]
+	#[PreserveGlobalState(false)]
+	public function testAFailingEngineDoesNotStopRegistration(): void {
+		if (class_exists(Bootstrap::class) === true) {
+			self::markTestSkipped('The real openregister Bootstrap is on the class path.');
+		}
+
+		require_once __DIR__ . '/fixtures/openregister-failing-bootstrap.php';
+		$context = $this->createMock(originalClassName: IRegistrationContext::class);
+		$context->expects(self::never())->method('registerService');
+
+		(new AppHostRegistration())->registerStore(context: $context);
+
+		self::assertSame(expected: 1, actual: Bootstrap::$attempts);
+	}//end testAFailingEngineDoesNotStopRegistration()
 }//end class

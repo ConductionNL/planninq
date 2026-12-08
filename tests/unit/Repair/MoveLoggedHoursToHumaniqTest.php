@@ -240,6 +240,44 @@ class MoveLoggedHoursToHumaniqTest extends TestCase {
 	}//end testAnEntryWithoutTaskOrProjectNamesNeither()
 
 	/**
+	 * The step names itself for the repair output.
+	 *
+	 * @return void
+	 */
+	public function testTheStepHasAName(): void {
+		$this->assertSame('Move logged hours to humaniq', $this->step()->getName());
+	}//end testTheStepHasAName()
+
+	/**
+	 * Without OpenRegister there is nothing to move, and the step says so.
+	 *
+	 * @return void
+	 */
+	public function testWithoutOpenRegisterThereIsNothingToMove(): void {
+		$this->apps['openregister'] = false;
+
+		$this->step()->run($this->repairOutput());
+
+		$this->assertSame([], $this->objects->saves);
+		$this->assertSame(['OpenRegister is not installed; no logged hours to move.'], $this->said);
+	}//end testWithoutOpenRegisterThereIsNothingToMove()
+
+	/**
+	 * When the time entries cannot be read the step warns and writes nothing.
+	 *
+	 * @return void
+	 */
+	public function testUnreadableTimeEntriesAreAWarning(): void {
+		$container = $this->createMock(ContainerInterface::class);
+		$container->method('get')->willThrowException(new \RuntimeException('ObjectService unavailable'));
+
+		(new MoveLoggedHoursToHumaniq($this->appManager(), $container, $this->createMock(LoggerInterface::class)))->run($this->repairOutput());
+
+		$this->assertSame([], $this->objects->saves);
+		$this->assertSame(['Could not read the planninq time entries: ObjectService unavailable'], $this->said);
+	}//end testUnreadableTimeEntriesAreAWarning()
+
+	/**
 	 * The step over the fake OpenRegister.
 	 *
 	 * @param LoggerInterface|null $logger The logger, a double when null.

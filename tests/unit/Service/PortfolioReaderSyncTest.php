@@ -133,4 +133,31 @@ class PortfolioReaderSyncTest extends TestCase {
 
 		$this->assertSame(expected: ['mia'], actual: $this->objects->rows['task'][self::TASK]['portfolioReaders']);
 	}//end testARefusedWriteIsLoggedAndCopiesNothing()
+
+	/**
+	 * Without OpenRegister's ObjectService nothing is written, and that is logged per project.
+	 *
+	 * @return void
+	 */
+	public function testWithoutTheObjectServiceNothingIsWritten(): void {
+		$logger = $this->createMock(originalClassName: LoggerInterface::class);
+		$logger->expects($this->once())->method('warning')->with(
+			'Planninq: OpenRegister has no system-operation scope; portfolio readers were not updated',
+			['project' => self::PROJECT]
+		);
+		$membership = $this->membershipService();
+		$missing    = $this->createMock(originalClassName: OpenRegisterObjects::class);
+		$missing->method('objectService')->willReturn(null);
+		$sync = new PortfolioReaderSync(
+			membership: $membership,
+			finance: new FinanceLineService(membership: $membership, container: $this->container(), logger: $logger),
+			openRegister: $missing,
+			logger: $logger
+		);
+
+		$sync->managersChanged(portfolioId: self::PORTFOLIO, managers: ['noor']);
+
+		$this->assertSame(expected: [], actual: $this->objects->saves);
+		$this->assertSame(expected: ['mia'], actual: $this->objects->rows['project'][self::PROJECT]['portfolioReaders']);
+	}//end testWithoutTheObjectServiceNothingIsWritten()
 }//end class

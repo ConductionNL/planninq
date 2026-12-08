@@ -165,4 +165,51 @@ class MimeMessageParserTest extends TestCase {
 		$this->assertSame(expected: 'plain', actual: MimeMessageParser::decodeHeader(value: '  plain '));
 		$this->assertTrue(condition: mb_check_encoding(MimeMessageParser::decodeHeader(value: "bad \xff byte"), 'UTF-8'));
 	}//end testHeadersDecodeToUtf8()
+
+	/**
+	 * A multipart without a boundary holds no readable parts.
+	 *
+	 * @return void
+	 */
+	public function testAMultipartWithoutABoundaryHasNoParts(): void {
+		$raw  = "From: anna@gemeente.nl\r\nContent-Type: multipart/mixed\r\n\r\n--b\r\nContent-Type: text/plain\r\n\r\nHidden.\r\n--b--\r\n";
+		$mail = (new MimeMessageParser())->parse(uid: '5', raw: $raw);
+
+		$this->assertSame(expected: '', actual: $mail->textBody);
+		$this->assertSame(expected: [], actual: $mail->attachments);
+	}//end testAMultipartWithoutABoundaryHasNoParts()
+
+	/**
+	 * A message without an empty line is all headers; lines that are no header are ignored.
+	 *
+	 * @return void
+	 */
+	public function testAMessageWithoutABodyAndBrokenHeaderLines(): void {
+		$raw  = "From: anna@gemeente.nl\r\nnot a header\r\n: nameless\r\nSubject: Kort";
+		$mail = (new MimeMessageParser())->parse(uid: '6', raw: $raw);
+
+		$this->assertSame(expected: 'Kort', actual: $mail->subject);
+		$this->assertSame(expected: 'anna@gemeente.nl', actual: $mail->from);
+		$this->assertSame(expected: '', actual: $mail->textBody);
+	}//end testAMessageWithoutABodyAndBrokenHeaderLines()
+
+	/**
+	 * A parameter without a value is skipped; a continued RFC 2231 name joins its sections.
+	 *
+	 * @return void
+	 */
+	public function testParametersWithoutValuesAndContinuedNames(): void {
+		$raw = "From: anna@gemeente.nl\r\nContent-Type: multipart/mixed; boundary=b\r\n\r\n"
+			."--b\r\nContent-Type: text/plain; format; charset=utf-8\r\n\r\nThe body.\r\n"
+			."--b\r\nContent-Type: application/pdf\r\nContent-Disposition: attachment; filename*0*=''plan%20van; filename*1*=%20aanpak.pdf\r\n\r\nPDF\r\n"
+			."--b--\r\n";
+
+		$mail = (new MimeMessageParser())->parse(uid: '7', raw: $raw);
+
+		$this->assertSame(expected: 'The body.', actual: $mail->textBody);
+		$this->assertSame(
+			expected: [['name' => 'plan van aanpak.pdf', 'mimeType' => 'application/pdf', 'content' => 'PDF']],
+			actual: $mail->attachments
+		);
+	}//end testParametersWithoutValuesAndContinuedNames()
 }//end class

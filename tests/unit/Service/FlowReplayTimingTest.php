@@ -99,10 +99,10 @@ class FlowReplayTimingTest extends TestCase {
 	 *
 	 * @return array<string,mixed>
 	 */
-	private function timing(array $history): array {
+	private function timing(array $history, array $task = ['created' => '2026-10-01T09:00:00Z']): array {
 		$board = new FlowBoard(
 			columns: [['id' => 'todo', 'order' => 0], ['id' => 'doing', 'order' => 1]],
-			tasks: [['id' => 't1', 'column' => 'todo', 'status' => 'done', 'created' => '2026-10-01T09:00:00Z', 'completedAt' => '2026-10-05T09:00:00Z']],
+			tasks: [['id' => 't1', 'column' => 'todo', 'status' => 'done', 'completedAt' => '2026-10-05T09:00:00Z'] + $task],
 			histories: ['t1' => $history]
 		);
 		$utc  = new DateTimeZone('UTC');
@@ -117,4 +117,36 @@ class FlowReplayTimingTest extends TestCase {
 
 		return $days['2026-10-05']['finished'][0];
 	}//end timing()
+
+	/**
+	 * A task without a readable creation time counts from its first audit row.
+	 *
+	 * @return void
+	 */
+	public function testATaskWithoutACreationTimeCountsFromItsFirstAuditRow(): void {
+		$timing = $this->timing(
+			history: [
+				['created' => '2026-10-03T09:00:00Z', 'changed' => ['status' => ['old' => 'open', 'new' => 'in_progress']]],
+				['created' => '2026-10-05T09:00:00Z', 'changed' => ['status' => ['old' => 'in_progress', 'new' => 'done']]],
+			],
+			task: ['created' => 'not a moment']
+		);
+
+		self::assertSame(expected: '2026-10-03T09:00:00+00:00', actual: $timing['startedAt']);
+		self::assertSame(expected: 2.0, actual: $timing['leadDays']);
+	}//end testATaskWithoutACreationTimeCountsFromItsFirstAuditRow()
+
+	/**
+	 * Only a readable moment has seconds.
+	 *
+	 * @return void
+	 */
+	public function testOnlyAReadableMomentHasSeconds(): void {
+		$replay = new FlowReplay();
+
+		self::assertSame(expected: 1791190800, actual: $replay->seconds(value: '2026-10-05T09:00:00Z'));
+		self::assertNull(actual: $replay->seconds(value: 'the fifth of never'));
+		self::assertNull(actual: $replay->seconds(value: ' '));
+		self::assertNull(actual: $replay->seconds(value: 42));
+	}//end testOnlyAReadableMomentHasSeconds()
 }//end class

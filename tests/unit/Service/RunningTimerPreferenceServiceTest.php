@@ -159,4 +159,16 @@ final class RunningTimerPreferenceServiceTest extends TestCase {
 
 		self::assertNull(actual: $this->service()->get(userId: 'anna'));
 	}//end testAStoredBadValueReadsAsNoTimer()
+
+	/**
+	 * A start that looks like a moment but is no real one is refused.
+	 *
+	 * @return void
+	 */
+	public function testAnImpossibleMomentIsRefused(): void {
+		$service = $this->service();
+
+		self::assertFalse(condition: $service->save(userId: 'anna', value: ['task' => 't-2', 'startedAt' => '2026-13-45T25:99Z']));
+		self::assertNull(actual: $service->get(userId: 'anna'));
+	}//end testAnImpossibleMomentIsRefused()
 }//end class

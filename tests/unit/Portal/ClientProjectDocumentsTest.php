@@ -253,4 +253,76 @@ final class ClientProjectDocumentsTest extends TestCase {
 		self::assertCount(3, $provider->clientProjectDocuments('p-1'));
 		self::assertSame([], (new PortalContributionProvider())->clientProjectDocuments('p-1'), 'no container, no documents');
 	}//end testTheProviderAnswersThroughTheReader()
+
+	/**
+	 * A list entry that is not a document is skipped.
+	 *
+	 * @return void
+	 */
+	public function testAListEntryThatIsNoDocumentIsSkipped(): void {
+		$project = ['clientDocuments' => ['offerte.pdf', ['file' => 'offerte.pdf', 'title' => 'Offerte']]];
+
+		self::assertSame(['11'], array_column($this->documents(project: $project)->forProject(projectId: 'p-1'), 'id'));
+	}//end testAListEntryThatIsNoDocumentIsSkipped()
+
+	/**
+	 * When OpenRegister cannot read the project or its files there are no documents.
+	 *
+	 * @return void
+	 */
+	public function testFailingServicesGiveNoDocuments(): void {
+		$entity = new class {
+			/**
+			 * @return array<string, mixed>
+			 */
+			public function getObject(): array {
+				return ['clientDocuments' => [['file' => 'offerte.pdf', 'title' => 'Offerte']]];
+			}
+		};
+		$failing = new class {
+			/**
+			 * @param mixed ...$args Anything.
+			 *
+			 * @return never
+			 */
+			public function find(mixed ...$args): never {
+				throw new \RuntimeException('not found');
+			}
+
+			/**
+			 * @param mixed ...$args Anything.
+			 *
+			 * @return never
+			 */
+			public function getFiles(mixed ...$args): never {
+				throw new \RuntimeException('storage offline');
+			}
+		};
+		$reading = new class($entity) {
+			/**
+			 * @param object $entity The project.
+			 */
+			public function __construct(private object $entity) {
+			}
+
+			/**
+			 * @param mixed ...$args Anything.
+			 *
+			 * @return object
+			 */
+			public function find(mixed ...$args): object {
+				return $this->entity;
+			}
+		};
+
+		$unreadable = $this->createMock(ContainerInterface::class);
+		$unreadable->method('get')->willReturn($failing);
+		self::assertSame([], (new ClientProjectDocuments(container: $unreadable, l10n: $this->l10n(lang: 'nl')))->forProject(projectId: 'p-1'));
+
+		$noFiles = $this->createMock(ContainerInterface::class);
+		$noFiles->method('get')->willReturnCallback(
+			static fn (string $id): object => ($id === 'OCA\\OpenRegister\\Service\\ObjectService') ? $reading : $failing
+		);
+		self::assertSame([], (new ClientProjectDocuments(container: $noFiles, l10n: $this->l10n(lang: 'nl')))->forProject(projectId: 'p-1'));
+	}//end testFailingServicesGiveNoDocuments()
 }//end class

@@ -139,4 +139,64 @@ class BoardOrderServiceTest extends TestCase {
 		self::assertSame('done', $this->objects->rows['task']['t3']['status']);
 		self::assertArrayHasKey('done', $this->objects->rows['column']);
 	}//end testTheLastDoneLaneIsRefusedBeforeAnyCardMoves()
+
+	/**
+	 * A card that is no task of the project, or a lane of another project, is refused.
+	 *
+	 * @return void
+	 */
+	public function testForeignCardsAndLanesAreRefused(): void {
+		$this->assertRefused(action: fn () => $this->service(actor: 'bob')->orderTasks(projectId: 'proj-a', patches: [['id' => 'nope', 'columnOrder' => 9]]), code: 'planninq-invalid-order', status: 400);
+
+		try {
+			$this->service(actor: 'carol')->orderColumns(projectId: 'proj-a', columnIds: ['todo', 'col-b']);
+			self::fail('A lane of another project must be refused.');
+		} catch (ProjectActionException $e) {
+			self::assertSame('planninq-invalid-order', $e->getReason());
+			self::assertSame('Each column must be a column of this project.', $e->getMessage());
+		}
+
+		self::assertSame(0, $this->objects->rows['column']['todo']['order']);
+		self::assertSame(0, $this->objects->rows['column']['col-b']['order']);
+	}//end testForeignCardsAndLanesAreRefused()
+
+	/**
+	 * A done lane may go while another done lane stays, even with tasks on the board.
+	 *
+	 * @return void
+	 */
+	public function testADoneLaneMayGoWhileAnotherStays(): void {
+		$this->objects->seed('column', 'shipped', ['title' => 'Shipped', 'project' => 'proj-a', 'order' => 3, 'type' => 'done']);
+
+		self::assertSame(1, $this->service(actor: 'carol')->removeColumn(columnId: 'done', targetId: 'shipped'));
+		self::assertSame('shipped', $this->objects->rows['task']['t3']['column']);
+		self::assertSame('done', $this->objects->rows['task']['t3']['status']);
+	}//end testADoneLaneMayGoWhileAnotherStays()
+
+	/**
+	 * Without a target lane the cards leave the board and reopen.
+	 *
+	 * @return void
+	 */
+	public function testWithoutATargetTheCardsReopenOffTheBoard(): void {
+		self::assertSame(2, $this->service(actor: 'carol')->removeColumn(columnId: 'todo', targetId: null));
+
+		self::assertNull($this->objects->rows['task']['t1']['column']);
+		self::assertSame('open', $this->objects->rows['task']['t1']['status']);
+	}//end testWithoutATargetTheCardsReopenOffTheBoard()
+
+	/**
+	 * A target lane's own status is taken; a lane without one leaves the status alone.
+	 *
+	 * @return void
+	 */
+	public function testTheTargetLaneDecidesTheStatus(): void {
+		self::assertSame(2, $this->service(actor: 'carol')->removeColumn(columnId: 'todo', targetId: 'doing'));
+		self::assertSame('in_progress', $this->objects->rows['task']['t1']['status']);
+
+		$this->objects->seed('column', 'later', ['title' => 'Later', 'project' => 'proj-a', 'order' => 4]);
+		self::assertSame(2, $this->service(actor: 'carol')->removeColumn(columnId: 'doing', targetId: 'later'));
+		self::assertSame('later', $this->objects->rows['task']['t1']['column']);
+		self::assertSame('in_progress', $this->objects->rows['task']['t1']['status'], 'a plain lane sets no status');
+	}//end testTheTargetLaneDecidesTheStatus()
 }//end class

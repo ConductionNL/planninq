@@ -44,8 +44,11 @@ declare(strict_types=1);
 namespace OCA\Planninq\Tests\Unit\Portal;
 
 use OCA\Planninq\Portal\PortalContributionProvider;
+use OCA\Planninq\Service\ProjectReferenceLookup;
 use PHPUnit\Framework\TestCase;
+use Psr\Container\ContainerInterface;
 use ReflectionClass;
+use RuntimeException;
 
 /**
  * Pin the declarative portal contribution manifest.
@@ -703,4 +706,38 @@ final class PortalContributionProviderTest extends TestCase {
 		return 'planninq';
 	}//end REGISTER_EXPECTATION()
 
+	/**
+	 * Without a container, or with one that cannot answer, there is no lookup and no documents.
+	 *
+	 * @return void
+	 */
+	public function testLookupAndDocumentsNeedAWorkingContainer(): void {
+		$this->assertNull((new PortalContributionProvider())->lookupByReference('portal', 'PQ-1', '1234AB', 'nl'));
+
+		$broken = $this->createMock(ContainerInterface::class);
+		$broken->method('get')->willThrowException(new RuntimeException('no such service'));
+		$provider = new PortalContributionProvider(container: $broken);
+
+		$this->assertNull($provider->lookupByReference('portal', 'PQ-1', '1234AB', 'nl'));
+		$this->assertSame([], $provider->clientProjectDocuments('p-1'), 'no translator, no documents');
+	}//end testLookupAndDocumentsNeedAWorkingContainer()
+
+	/**
+	 * The reference lookup is answered by ProjectReferenceLookup with the reference, postcode and locale.
+	 *
+	 * @return void
+	 */
+	public function testLookupByReferenceAsksTheLookup(): void {
+		$lookup = $this->createMock(ProjectReferenceLookup::class);
+		$lookup->expects($this->once())->method('answer')
+			->with('PQ-1', '1234AB', 'en')
+			->willReturn(['title' => 'Warmtepomp']);
+		$container = $this->createMock(ContainerInterface::class);
+		$container->method('get')->with(ProjectReferenceLookup::class)->willReturn($lookup);
+
+		$this->assertSame(
+			['title' => 'Warmtepomp'],
+			(new PortalContributionProvider(container: $container))->lookupByReference('portal', 'PQ-1', '1234AB', 'en')
+		);
+	}//end testLookupByReferenceAsksTheLookup()
 }//end class

@@ -210,7 +210,7 @@ class ProjectActivityListenerTest extends TestCase {
 	 *
 	 * @return ProjectActivityListener
 	 */
-	private function listener(string $actor, string $schemaSlug = 'project'): ProjectActivityListener {
+	private function listener(string $actor, string $schemaSlug = 'project', ?LoggerInterface $logger = null, ?\Throwable $publishFails = null): ProjectActivityListener {
 		$captured = [];
 		$activityEvent = $this->createMock(IEvent::class);
 		foreach (['setApp', 'setTimestamp', 'setObject'] as $method) {
@@ -237,7 +237,11 @@ class ProjectActivityListenerTest extends TestCase {
 
 		$manager = $this->createMock(IActivityManager::class);
 		$manager->method('generateEvent')->willReturn($activityEvent);
-		$manager->method('publish')->willReturnCallback(function () use (&$captured): void {
+		$manager->method('publish')->willReturnCallback(function () use (&$captured, $publishFails): void {
+			if ($publishFails !== null) {
+				throw $publishFails;
+			}
+
 			$this->published[] = $captured;
 		});
 
@@ -269,7 +273,62 @@ class ProjectActivityListenerTest extends TestCase {
 			$manager,
 			$session,
 			new TaskScopeResolver($container, $this->createMock(LoggerInterface::class)),
-			$this->createMock(LoggerInterface::class)
+			($logger ?? $this->createMock(LoggerInterface::class))
 		);
 	}//end listener()
+
+	/**
+	 * Lists and titles that are not what they should be read as empty.
+	 *
+	 * @return void
+	 */
+	public function testMalformedMembersAndTitlesReadAsEmpty(): void {
+		$project = $this->project(['owner' => 'olga', 'members' => 'bob', 'title' => ['not', 'text']]);
+
+		$this->listener(actor: 'alice')->handle(new ObjectCreatedEvent($this->entity($project)));
+
+		$this->assertSame([['project_created', 'olga']], $this->subjectsAndUsers());
+		$this->assertSame('', $this->published[0]['params']['title']);
+	}//end testMalformedMembersAndTitlesReadAsEmpty()
+
+	/**
+	 * An update without the old object reads every member as added.
+	 *
+	 * @return void
+	 */
+	public function testAnUpdateWithoutTheOldObjectAddsEveryMember(): void {
+		$this->listener(actor: 'alice')->handle(new ObjectUpdatedEvent($this->entity($this->project(['members' => ['bob']]))));
+
+		$this->assertSame([['project_member_added', 'bob']], $this->subjectsAndUsers());
+	}//end testAnUpdateWithoutTheOldObjectAddsEveryMember()
+
+	/**
+	 * An event that is no create, update or delete publishes nothing.
+	 *
+	 * @return void
+	 */
+	public function testAnotherEventPublishesNothing(): void {
+		$this->listener(actor: 'alice')->handle(new \OCP\EventDispatcher\Event());
+
+		$this->assertSame([], $this->published);
+	}//end testAnotherEventPublishesNothing()
+
+	/**
+	 * A failed publish is logged and the other recipients are still tried.
+	 *
+	 * @return void
+	 */
+	public function testAFailedPublishIsLoggedPerRecipient(): void {
+		$logger = $this->createMock(LoggerInterface::class);
+		$logger->expects($this->exactly(2))->method('warning')->with(
+			'Planninq: failed to publish project activity',
+			['exception' => 'activity app down']
+		);
+		$project = $this->project(['members' => ['alice', 'bob', 'carla']]);
+
+		$this->listener(actor: 'alice', logger: $logger, publishFails: new \RuntimeException('activity app down'))
+			->handle(new ObjectCreatedEvent($this->entity($project)));
+
+		$this->assertSame([], $this->published);
+	}//end testAFailedPublishIsLoggedPerRecipient()
 }//end class

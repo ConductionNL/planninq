@@ -131,4 +131,53 @@ class TimetableSessionRowsTest extends TestCase {
 		new TimetableSessionQuery(criteria: ['cohortId' => 'c-1', 'from' => 'next tuesday-ish']);
 
 	}//end testQueryRefusesAnUnreadableBound()
+
+	/**
+	 * A lesson that is not a draft is never in a draft window.
+	 *
+	 * @return void
+	 */
+	public function testOnlyADraftIsInADraftWindow(): void {
+		$rows = new TimetableSessionRows();
+		$lesson = ['status' => 'published', 'startsAt' => '2026-09-28T09:00:00Z', 'endsAt' => '2026-09-28T09:50:00Z'];
+
+		self::assertFalse(condition: $rows->isDraftInWindow(data: $lesson, start: strtotime('2026-09-28T00:00:00Z'), end: strtotime('2026-09-29T00:00:00Z')));
+		self::assertTrue(condition: $rows->isDraftInWindow(data: ['status' => 'draft'] + $lesson, start: strtotime('2026-09-28T00:00:00Z'), end: strtotime('2026-09-29T00:00:00Z')));
+	}//end testOnlyADraftIsInADraftWindow()
+
+	/**
+	 * An entity's id falls back from a failing or missing uuid to its id, and to '' without either.
+	 *
+	 * @return void
+	 */
+	public function testTheIdFallsBackToGetIdAndThenToEmpty(): void {
+		$rows = new TimetableSessionRows();
+		$onlyId = new class {
+			/**
+			 * @return int
+			 */
+			public function getId(): int {
+				return 42;
+			}
+		};
+		$failingUuid = new class {
+			/**
+			 * @return string
+			 */
+			public function getUuid(): string {
+				throw new \LogicException('not hydrated');
+			}
+
+			/**
+			 * @return string
+			 */
+			public function getId(): string {
+				return 'id-7';
+			}
+		};
+
+		self::assertSame(expected: '42', actual: $rows->idOf(row: $onlyId));
+		self::assertSame(expected: 'id-7', actual: $rows->idOf(row: $failingUuid));
+		self::assertSame(expected: '', actual: $rows->idOf(row: new \stdClass()));
+	}//end testTheIdFallsBackToGetIdAndThenToEmpty()
 }//end class
