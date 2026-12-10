@@ -309,4 +309,18 @@ class FinanceLineListenerTest extends TestCase {
 		self::assertSame(['carol', 'mia'], $event->getModifiedData()['financeReaders'] ?? null);
 		self::assertSame('carol', $event->getModifiedData()['projectOwner'] ?? null);
 	}//end testAForgedRewriteOfTheKeptCopiesIsPutBack()
+
+	/**
+	 * A post-write event is not a write to guard: the same line a member may not
+	 * add passes once it is stored.
+	 *
+	 * @spec openspec/changes/portfolio-finance/tasks.md#task-1.1
+	 */
+	public function testAPostWriteEventIsNotGuarded(): void {
+		$event = new \OCA\OpenRegister\Event\ObjectCreatedEvent($this->line(uuid: 'line-1', data: self::manual()));
+
+		$this->listener(actor: 'bob')->handle($event);
+
+		self::assertFalse($event->isPropagationStopped());
+	}//end testAPostWriteEventIsNotGuarded()
 }//end class

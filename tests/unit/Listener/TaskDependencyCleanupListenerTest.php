@@ -136,6 +136,22 @@ class TaskDependencyCleanupListenerTest extends TestCase {
 	}//end testCascadesForAPlanninqTask()
 
 	/**
+	 * A task without a uuid has no edges to look up, so nothing is removed.
+	 *
+	 * @return void
+	 */
+	public function testATaskWithoutUuidRemovesNothing(): void {
+		$resolver = $this->createMock(originalClassName: TaskScopeResolver::class);
+		$resolver->method('isPlanninqTask')->willReturn(true);
+
+		$service = $this->createMock(originalClassName: DependencyService::class);
+		$service->expects(self::never())->method('removeEdgesForTask');
+
+		$this->listener($service, $resolver)->handle($this->deletingEvent(''));
+
+	}//end testATaskWithoutUuidRemovesNothing()
+
+	/**
 	 * A delete an earlier guard refused keeps the task, so its edges stay too.
 	 *
 	 * @return void

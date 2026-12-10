@@ -152,6 +152,20 @@ class TimetableScorerTest extends TestCase {
 	}//end testACleanWeekHasTheMeasures()
 
 	/**
+	 * Without rooms there is no room capacity, so the room use is zero rather than a division by zero.
+	 *
+	 * @return void
+	 */
+	public function testNoRoomsMeansNoRoomUse(): void {
+		$input = new SolverInput(periods: ['mon-1', 'mon-2'], rooms: [], lessons: $this->lessons(), wishes: [], source: 'csv');
+
+		$metrics = (new TimetableScorer())->score(input: $input, placements: [])['metrics'];
+
+		self::assertSame(expected: 0.0, actual: $metrics['roomUse']);
+		self::assertSame(expected: [], actual: $metrics['roomUseByType']);
+	}//end testNoRoomsMeansNoRoomUse()
+
+	/**
 	 * Teacher, group and room clashes, a wrong room type, a lesson running off the day and an unknown room are counted.
 	 *
 	 * @return void

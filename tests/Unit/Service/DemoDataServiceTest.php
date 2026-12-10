@@ -160,6 +160,32 @@ class DemoDataServiceTest extends TestCase {
 		$this->service()->install();
 	}
 
+	public function testInstallThrowsWhenTheDescriptorCannotBeRead(): void {
+		if (function_exists('posix_geteuid') === true && posix_geteuid() === 0) {
+			$this->markTestSkipped('root reads a file without read permission');
+		}
+
+		file_put_contents($this->descriptor(), '{}');
+		chmod($this->descriptor(), 0000);
+
+		$warnings = [];
+		set_error_handler(static function (int $errno, string $message) use (&$warnings): bool {
+			$warnings[] = $message;
+			return true;
+		});
+		try {
+			$this->service()->install();
+			$this->fail('An unreadable descriptor must not import.');
+		} catch (RuntimeException $e) {
+			$this->assertStringStartsWith('The demo dataset could not be read: ', $e->getMessage());
+		} finally {
+			restore_error_handler();
+			chmod($this->descriptor(), 0644);
+		}
+
+		$this->assertCount(1, $warnings);
+	}
+
 	public function testInstallNamesTheMissingAppWhenOpenRegisterIsAbsent(): void {
 		file_put_contents($this->descriptor(), '{"components":{"objects":[]}}');
 		$this->appManager = $this->createMock(IAppManager::class);

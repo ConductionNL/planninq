@@ -206,6 +206,26 @@ class ProjectActionServiceTest extends TestCase {
 	}//end testShippingRefusals()
 
 	/**
+	 * Shipping with "clear" empties the release of the unfinished tasks; "keep" leaves them in it.
+	 */
+	public function testShippingClearsOrKeepsTheUnfinishedTasks(): void {
+		$this->service(actor: 'bob')->shipRelease(releaseId: 'rel-1', choice: 'clear', targetId: null);
+
+		self::assertSame('released', $this->objects->rows['projectRelease']['rel-1']['status']);
+		self::assertNull($this->objects->rows['task']['parent']['release']);
+		self::assertNull($this->objects->rows['task']['child-2']['release']);
+		self::assertSame('rel-1', $this->objects->rows['task']['child-1']['release'], 'a done task stays in the shipped release');
+	}//end testShippingClearsOrKeepsTheUnfinishedTasks()
+
+	/**
+	 * A delete mode other than delete or detach is refused and nothing goes.
+	 */
+	public function testATaskTreeDeleteNeedsAKnownMode(): void {
+		$this->assertRefused(action: fn () => $this->service(actor: 'carol')->deleteTaskTree(taskId: 'parent', mode: 'purge'), code: 'planninq-invalid-choice', status: 400);
+		self::assertCount(4, $this->objects->rows['task'], 'nothing was deleted');
+	}//end testATaskTreeDeleteNeedsAKnownMode()
+
+	/**
 	 * A tree with logged time, or with a subtask the caller may not delete, is left whole.
 	 */
 	public function testATaskTreeIsDeletedWholeOrNotAtAll(): void {
@@ -291,6 +311,22 @@ class ProjectActionServiceTest extends TestCase {
 		self::assertSame('2026-11-17', $this->objects->rows['task']['build']['dueDate']);
 		self::assertSame('Build', $this->objects->rows['task']['build']['title'], 'the rest of the task is kept');
 	}//end testAScheduleRunIsWrittenWholeOrNotAtAll()
+
+	/**
+	 * A link that only relates the tasks, and a link to a task outside the project, do not hold a run back.
+	 */
+	public function testARunIgnoresRelatesLinksAndLinksLeavingTheProject(): void {
+		$this->objects->seed('task', 'design', ['title' => 'Design', 'status' => 'open', 'project' => 'proj-a', 'startDate' => '2026-11-02', 'dueDate' => '2026-11-06']);
+		$this->objects->seed('task', 'build', ['title' => 'Build', 'status' => 'open', 'project' => 'proj-a', 'startDate' => '2026-11-09', 'dueDate' => '2026-11-13']);
+		$this->objects->seed('dependency', 'edge-1', ['blocker' => 'design', 'blocked' => 'build', 'type' => 'relates']);
+		$this->objects->seed('dependency', 'edge-2', ['blocker' => 'design', 'blocked' => 'elsewhere', 'type' => 'blocks']);
+		$this->schemaSlugs['27'] = 'dependency';
+
+		$run = [['id' => 'design', 'startDate' => '2026-11-02', 'dueDate' => '2026-11-10']];
+
+		self::assertSame(['written' => 1, 'failed' => null], $this->planning(actor: 'bob')->schedule(projectId: 'proj-a', moves: $run));
+		self::assertSame('2026-11-10', $this->objects->rows['task']['design']['dueDate']);
+	}//end testARunIgnoresRelatesLinksAndLinksLeavingTheProject()
 
 	/**
 	 * A checked run is written in order and stops at the first write that fails, reporting it; the tasks before it stay moved.

@@ -50,4 +50,27 @@ class BoardOrderControllerTest extends TestCase {
 		self::assertSame('planninq-not-column-owner', $refused->getData()['code']);
 		self::assertSame(['moved' => 2], $controller->removeColumn(columnId: 'c1', target: 'c2')->getData());
 	}//end testARefusalKeepsItsStatusAndCodeAndASuccessAnswers200()
+
+	/**
+	 * A card order is passed to the service as given and its result answers 200.
+	 *
+	 * @return void
+	 */
+	public function testOrderTasksPassesThePatchesAndAnswersTheCards(): void {
+		$patches = [['id' => 't1', 'column' => 'c2', 'columnOrder' => 1]];
+		$board   = $this->createMock(originalClassName: BoardOrderService::class);
+		$board->expects($this->once())->method('orderTasks')
+			->with('proj-a', $patches)
+			->willReturn(['tasks' => [['id' => 't1', 'column' => 'c2']]]);
+		$controller = new BoardOrderController(
+			request: $this->createMock(originalClassName: IRequest::class),
+			board: $board,
+			logger: $this->createMock(originalClassName: LoggerInterface::class)
+		);
+
+		$response = $controller->orderTasks(projectId: 'proj-a', patches: $patches);
+
+		self::assertSame(Http::STATUS_OK, $response->getStatus());
+		self::assertSame(['tasks' => [['id' => 't1', 'column' => 'c2']]], $response->getData());
+	}//end testOrderTasksPassesThePatchesAndAnswersTheCards()
 }//end class

@@ -168,6 +168,23 @@ class TimetableInputBuilderTest extends TestCase {
 	}//end testUploadedSheetsAreTheFallback()
 
 	/**
+	 * A stored sheet that is not a JSON list counts as no upload.
+	 *
+	 * @return void
+	 *
+	 * @spec openspec/changes/archive/2026-09-30-timetabling-generator/tasks.md#task-2.2
+	 */
+	public function testAnUnreadableStoredSheetIsNoUpload(): void {
+		$builder = $this->builder(listener: null);
+		$this->stored = [TimetableInputBuilder::CSV_ACTIVITIES_KEY => 'not json', TimetableInputBuilder::CSV_ROOMS_KEY => '"text"'];
+
+		$input = $builder->build(academicYear: '2026-2027', wishes: []);
+
+		self::assertSame(expected: 'none', actual: $input->source);
+		self::assertSame(expected: [], actual: $input->lessons);
+	}//end testAnUnreadableStoredSheetIsNoUpload()
+
+	/**
 	 * A narrower grid gives fewer period keys.
 	 *
 	 * @return void

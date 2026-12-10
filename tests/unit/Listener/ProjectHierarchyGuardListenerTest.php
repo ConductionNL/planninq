@@ -559,4 +559,18 @@ class ProjectHierarchyGuardListenerTest extends TestCase {
 		return (string)($event->getErrors()['message'] ?? '');
 	}//end refusalMessage()
 
+
+	/**
+	 * A post-write event is not a write to guard: the client-sent readers list
+	 * that a pre-save event replaces is left as stored.
+	 */
+	public function testAPostWriteEventIsNotGuarded(): void {
+		$old   = $this->stored(slug: 'project', uuid: self::PROJECT);
+		$event = new \OCA\OpenRegister\Event\ObjectCreatedEvent($this->entity(slug: 'project', uuid: self::PROJECT, data: ['portfolioReaders' => ['bob']] + $old));
+
+		$this->listener(actor: 'bob')->handle($event);
+
+		self::assertFalse($event->isPropagationStopped());
+		self::assertSame(['mia'], $this->stored(slug: 'project', uuid: self::PROJECT)['portfolioReaders']);
+	}//end testAPostWriteEventIsNotGuarded()
 }//end class

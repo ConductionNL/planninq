@@ -118,6 +118,25 @@ class SystemObjectReaderTest extends TestCase {
 	}//end testAnObjectOfAnotherSchemaDoesNotResolve()
 
 	/**
+	 * An object OpenRegister answers without a uuid gives no row to address.
+	 *
+	 * @return void
+	 */
+	public function testAnObjectWithoutUuidGivesNoRow(): void {
+		$entity = InMemoryObjectService::entity(uuid: '', data: ['title' => 'Fix login'], register: '1', schema: '2');
+		$objects = $this->createMock(originalClassName: InMemoryObjectService::class);
+		$objects->expects($this->once())->method('find')->willReturn($entity);
+		$resolver = $this->createMock(originalClassName: \OCA\Planninq\Listener\TaskScopeResolver::class);
+		$resolver->method('isObjectOfSchema')->willReturn(true);
+		$container = $this->createMock(originalClassName: ContainerInterface::class);
+		$container->method('get')->willReturnCallback(
+			static fn (string $id): object => ($id === \OCA\Planninq\Listener\TaskScopeResolver::class ? $resolver : $objects)
+		);
+
+		$this->assertNull(actual: (new SystemObjectReader(container: $container, logger: new NullLogger()))->row(schema: 'task', id: self::TASK));
+	}//end testAnObjectWithoutUuidGivesNoRow()
+
+	/**
 	 * Without OpenRegister the read answers null.
 	 *
 	 * @return void

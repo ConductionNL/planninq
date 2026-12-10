@@ -116,4 +116,20 @@ class TaskVtodoBuilderTest extends TestCase {
 		$only = $this->lines($builder->build(task: ['title' => 'x'], meta: ['uid' => 'u', 'projectTitle' => '', 'url' => '', 'managedNote' => $note, 'stamp' => '20260930T120000Z']));
 		$this->assertContains('DESCRIPTION:' . $note, $only);
 	}//end testManagedNoteAndUrlArePresent()
+
+	/**
+	 * A long line is folded before a multi-byte character, never inside it.
+	 *
+	 * @return void
+	 */
+	public function testFoldingNeverSplitsACharacter(): void {
+		$title = str_repeat('é', 40);
+		$ics   = (new TaskVtodoBuilder())->build(task: ['title' => $title], meta: ['uid' => 'u', 'projectTitle' => '', 'url' => '', 'managedNote' => '', 'stamp' => '20260930T120000Z']);
+
+		$raw = explode("\r\n", rtrim($ics, "\r\n"));
+		$at  = array_search('SUMMARY:' . str_repeat('é', 33), $raw, true);
+		$this->assertNotFalse($at, 'the first part ends before the character at octet 75');
+		$this->assertSame(' ' . str_repeat('é', 7), $raw[$at + 1]);
+		$this->assertContains('SUMMARY:' . $title, $this->lines($ics));
+	}//end testFoldingNeverSplitsACharacter()
 }//end class

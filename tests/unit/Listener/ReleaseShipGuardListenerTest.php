@@ -95,4 +95,16 @@ class ReleaseShipGuardListenerTest extends TestCase {
 		SystemOperationContext::run(fn () => $this->listener()->handle($ship));
 		self::assertSame([], $ship->getModifiedData());
 	}//end testOrdinaryEditsAndTheShipActionPass()
+
+	/**
+	 * Another schema's object with release-like fields is not touched.
+	 */
+	public function testAnotherSchemasObjectPasses(): void {
+		$task  = InMemoryObjectService::entity(uuid: 'task-1', data: ['status' => 'released', 'releasedAt' => '2020-01-01T00:00:00+00:00'], register: '1', schema: $this->schemaId(slug: 'task'));
+		$event = new ObjectCreatingEvent($task);
+
+		$this->listener()->handle($event);
+
+		self::assertSame([], $event->getModifiedData());
+	}//end testAnotherSchemasObjectPasses()
 }//end class
