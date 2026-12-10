@@ -93,6 +93,7 @@ class LabelServiceTest extends TestCase {
 			['labels' => []],
 			['labels' => ['L3', 'L3']], // duplicate within one task counts once
 			['nolabels' => true],       // missing labels key ignored
+			['labels' => 'L1'],         // a non-list labels value is ignored
 		];
 
 		$counts = LabelService::countUsageByLabel(tasks: $tasks);
