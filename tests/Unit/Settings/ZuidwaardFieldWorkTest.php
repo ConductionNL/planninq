@@ -43,13 +43,13 @@ class ZuidwaardFieldWorkTest extends TestCase {
 	}//end objects()
 
 	/**
-	 * The two customer projects find their pipelinq client by customer number.
+	 * The customer projects find their pipelinq client by customer number.
 	 *
 	 * @return void
 	 */
 	public function testTheCustomerProjectsNameTheirClients(): void {
 		$objects = $this->objects();
-		foreach (['zw-project-havenkwartier' => 'KL-1001', 'zw-project-vanrijn' => 'KL-1003'] as $key => $number) {
+		foreach (['zw-project-havenkwartier' => 'KL-1001', 'zw-project-vanrijn' => 'KL-1003', 'zw-project-parkzicht' => 'KL-1002'] as $key => $number) {
 			$this->assertSame(expected: '{{lookup:client}}', actual: $objects[$key]['data']['client'], message: $key);
 			$this->assertSame(
 				expected: ['register' => 'pipelinq', 'schema' => 'client', 'where' => ['customerNumber' => $number]],
@@ -210,6 +210,31 @@ class ZuidwaardFieldWorkTest extends TestCase {
 			);
 		}
 	}//end testHoursAreBookedOnFinishedWork()
+
+	/**
+	 * VvE Parkzicht's solar roof is crew 2's week on the boards LpOwner and LpPlanner: Bram lays 60 panels on
+	 * day 1 and day 2 and hands the roof over today at 16.00, after which finance sends the 30% instalment.
+	 *
+	 * @return void
+	 */
+	public function testParkzichtsSolarRoofIsHandedOverToday(): void {
+		$objects = $this->objects();
+		$this->assertSame(expected: 29800, actual: $objects['zw-project-parkzicht']['data']['budgetAmount']);
+
+		$days = [
+			'zw-task-parkzicht-dag-1'      => ['done', '{{date:-2}}'],
+			'zw-task-parkzicht-dag-2'      => ['done', '{{date:-1}}'],
+			'zw-task-parkzicht-oplevering' => ['in_progress', '{{date:0}}'],
+		];
+		foreach ($days as $key => [$status, $date]) {
+			$task = $objects[$key]['data'];
+			$this->assertSame(expected: '{{cast:bram.uid}}', actual: $task['assignedTo'], message: $key);
+			$this->assertSame(expected: [$status, $date], actual: [$task['status'], $task['startDate']], message: $key);
+		}
+
+		$this->assertStringContainsString(needle: '16.00', haystack: $objects['zw-task-parkzicht-oplevering']['data']['title']);
+		$this->assertContains(needle: '{{object:zw-project-parkzicht.id}}', haystack: $objects['zw-view-week']['data']['projects']);
+	}//end testParkzichtsSolarRoofIsHandedOverToday()
 
 	/**
 	 * planninq stamps completedAt itself when a task is done; a declared value is not kept.
