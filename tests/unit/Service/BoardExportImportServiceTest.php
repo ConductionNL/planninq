@@ -161,6 +161,52 @@ class BoardExportImportServiceTest extends TestCase {
 	}//end testATrelloBoardBecomesAProject()
 
 	/**
+	 * OpenRegister answering a save with an array-shaped row still gives the project and columns their uuids.
+	 *
+	 * @spec openspec/changes/projects-import-from-other-tools/tasks.md#task-1.1
+	 */
+	public function testASaveAnsweredAsARowStillLinksTheBoard(): void {
+		$service       = $this->service();
+		$this->objects = new class extends InMemoryObjectService {
+			public function saveObject(array|object $object, \OCA\OpenRegister\Kernel\Contracts\Value\ObjectSaveOptions $options = new \OCA\OpenRegister\Kernel\Contracts\Value\ObjectSaveOptions(), bool $_rbac = true, bool $_multitenancy = true): ?object {
+				$saved = parent::saveObject(object: $object, options: $options, _rbac: $_rbac, _multitenancy: $_multitenancy);
+
+				return new \ArrayObject(['@self' => ['id' => $saved->getUuid()]]);
+			}
+		};
+
+		$result = $service->import(tool: 'trello', file: self::upload('Vergunningen.json'), owner: 'carol');
+
+		self::assertSame($result['project'], array_key_first($this->objects->rows['project']));
+		self::assertNotSame('', $result['project']);
+		self::assertSame([$result['project']], array_values(array_unique(array_column($this->saved('column'), 'project'))));
+	}//end testASaveAnsweredAsARowStillLinksTheBoard()
+
+	/**
+	 * A configuration directory that cannot be listed offers no imports.
+	 *
+	 * @spec openspec/changes/projects-import-from-other-tools/tasks.md#task-1.1
+	 */
+	public function testAnUnlistableConfigDirectoryOffersNoImports(): void {
+		$service = $this->service();
+		(new \ReflectionProperty(BoardExportImportService::class, 'configDir'))->setValue($service, '/' . str_repeat('x', 5000));
+
+		$warnings = [];
+		set_error_handler(static function (int $errno, string $message) use (&$warnings): bool {
+			$warnings[] = $message;
+			return true;
+		});
+		try {
+			$tools = $service->tools();
+		} finally {
+			restore_error_handler();
+		}
+
+		self::assertSame([], $tools);
+		self::assertCount(1, $warnings, 'glob() refused the pattern');
+	}//end testAnUnlistableConfigDirectoryOffersNoImports()
+
+	/**
 	 * Scenario "Import a Jira project": the three statuses are the columns, and each issue sits in the
 	 * column of its status, in file order.
 	 *

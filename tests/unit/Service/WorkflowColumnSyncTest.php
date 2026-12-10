@@ -196,6 +196,31 @@ class WorkflowColumnSyncTest extends TestCase {
 	}//end testARenameKeepsTheColumnAndARemovalMovesItsTasks()
 
 	/**
+	 * A rename is stored when OpenRegister answers the update without an entity.
+	 *
+	 * @return void
+	 */
+	public function testARenameIsStoredWhenTheSaveAnswersNoEntity(): void {
+		$this->sync->syncWorkflow(workflowId: self::WORKFLOW);
+		$intakeId = array_search($this->boardOf(project: 'p-1')['Intake'], $this->objects->rows['column'], true);
+
+		$rows          = $this->objects->rows;
+		$this->objects = new class extends InMemoryObjectService {
+			public function saveObject(array|object $object, \OCA\OpenRegister\Kernel\Contracts\Value\ObjectSaveOptions $options = new \OCA\OpenRegister\Kernel\Contracts\Value\ObjectSaveOptions(), bool $_rbac = true, bool $_multitenancy = true): ?object {
+				parent::saveObject(object: $object, options: $options, _rbac: $_rbac, _multitenancy: $_multitenancy);
+
+				return null;
+			}
+		};
+		$this->objects->rows = $rows;
+		$this->objects->seed('workflow', self::WORKFLOW, ['title' => 'Vergunningverlening', 'columns' => self::columns(['intake' => 'Ontvangst', 'beoordeling' => 'Beoordeling', 'besluit' => 'Besluit'])]);
+
+		$this->sync()->syncWorkflow(workflowId: self::WORKFLOW);
+
+		$this->assertSame('Ontvangst', $this->objects->rows['column'][$intakeId]['title']);
+	}//end testARenameIsStoredWhenTheSaveAnswersNoEntity()
+
+	/**
 	 * Moving a project onto a workflow matches columns by title and sends the rest's tasks to the first column, as the preview says.
 	 *
 	 * @return void
