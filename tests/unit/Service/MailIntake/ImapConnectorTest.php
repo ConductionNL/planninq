@@ -29,6 +29,7 @@ use RuntimeException;
 
 /**
  * @covers \OCA\Planninq\Service\MailIntake\ImapConnector
+ * @uses   \OCA\Planninq\Service\MailIntake\SocketImapTransport
  * @uses   \OCA\Planninq\Service\ImapClient
  */
 class ImapConnectorTest extends TestCase {
@@ -170,4 +171,23 @@ class ImapConnectorTest extends TestCase {
 			$this->assertSame(expected: [], actual: $opened);
 		}
 	}//end testIncompleteSettingsOpenNoConnection()
+
+	/**
+	 * The real connector opens a socket: a server that refuses the connection is reported as unreachable.
+	 *
+	 * @return void
+	 */
+	public function testAnUnreachableServerIsReported(): void {
+		$server = stream_socket_server('tcp://127.0.0.1:0');
+		$port   = (int)substr((string)strrchr((string)stream_socket_get_name($server, false), ':'), 1);
+		fclose($server);
+
+		$this->expectException(RuntimeException::class);
+		$this->expectExceptionMessage('The mail server could not be reached.');
+
+		(new ImapConnector())->connect(
+			settings: self::settings(override: [MailIntakeSettings::HOST => '127.0.0.1', MailIntakeSettings::PORT => (string)$port, MailIntakeSettings::ENCRYPTION => 'none']),
+			password: 'pw'
+		);
+	}//end testAnUnreachableServerIsReported()
 }//end class

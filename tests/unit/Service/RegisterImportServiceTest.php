@@ -95,6 +95,32 @@ final class RegisterImportServiceTest extends TestCase {
 	}//end testARegisterFileThatIsNotJsonIsRefused()
 
 	/**
+	 * A register file that exists but cannot be read is refused.
+	 *
+	 * @return void
+	 */
+	public function testAnUnreadableRegisterFileIsRefused(): void {
+		if (function_exists('posix_geteuid') === true && posix_geteuid() === 0) {
+			$this->markTestSkipped('root reads a file without read permission');
+		}
+
+		$path = $this->file(content: '{}');
+		chmod($path, 0000);
+		$logger = $this->createMock(originalClassName: LoggerInterface::class);
+		$logger->expects($this->once())->method('error')->with('Planninq: failed to read planninq_register.json');
+
+		set_error_handler(static fn (): bool => true);
+		try {
+			$result = $this->call(service: $this->service(logger: $logger), method: 'readRegisterFile', argument: $path);
+		} finally {
+			restore_error_handler();
+			chmod($path, 0644);
+		}
+
+		self::assertSame(expected: ['ok' => false, 'message' => 'Failed to read configuration file.'], actual: $result);
+	}//end testAnUnreadableRegisterFileIsRefused()
+
+	/**
 	 * A readable register file answers its decoded content.
 	 *
 	 * @return void

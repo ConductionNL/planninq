@@ -64,6 +64,21 @@ class TaskCalendarExportServiceTest extends TestCase {
 	}//end testUnavailableWithoutTheDavBackend()
 
 	/**
+	 * Without the DAV backend, switching off leaves the lists alone.
+	 *
+	 * @return void
+	 */
+	public function testRemovingAListWithoutTheDavBackendTouchesNothing(): void {
+		$export = $this->makeExport(on: ['alice'], withDav: false);
+		$this->backend->lists['principals/users/alice'] = 7;
+
+		$export->removeList(userId: 'alice');
+
+		$this->assertSame(['principals/users/alice' => 7], $this->backend->lists);
+		$this->assertSame([], $this->backend->created);
+	}//end testRemovingAListWithoutTheDavBackendTouchesNothing()
+
+	/**
 	 * Switching on queues the backfill once; the job writes every assigned task into a VTODO-only "Planninq" list.
 	 *
 	 * @return void
