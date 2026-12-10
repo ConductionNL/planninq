@@ -156,6 +156,22 @@ class SettingsControllerTest extends TestCase {
 	}//end testUpdateUserRequiresAuthentication()
 
 	/**
+	 * Test that index() refuses a caller without a session.
+	 *
+	 * @return void
+	 */
+	public function testIndexRequiresAuthentication(): void {
+		$this->userSession->method('getUser')->willReturn(null);
+		$this->settingsService->expects($this->never())->method('getSettings');
+
+		$response = $this->controller->index();
+
+		self::assertSame(expected: Http::STATUS_UNAUTHORIZED, actual: $response->getStatus());
+		self::assertSame(expected: ['error' => 'Not authenticated.'], actual: $response->getData());
+
+	}//end testIndexRequiresAuthentication()
+
+	/**
 	 * Test that updateUser() delegates to updateUserSettings for an authed user.
 	 *
 	 * @return void

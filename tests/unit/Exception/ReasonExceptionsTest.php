@@ -88,4 +88,17 @@ class ReasonExceptionsTest extends TestCase {
 			actual: [ProjectExportException::REFUSED, ProjectExportException::NOT_FOUND, ProjectExportException::UNAVAILABLE]
 		);
 	}//end testExportFailureKeepsReasonAndMessage()
+
+	/**
+	 * An export failure keeps the project title it was given, and '' without one.
+	 *
+	 * @return void
+	 */
+	public function testExportFailureKeepsTheProjectTitle(): void {
+		$titled = new ProjectExportException(reason: ProjectExportException::NOT_FOUND, message: 'gone', projectTitle: 'Brug Noord');
+		$plain  = new ProjectExportException(reason: ProjectExportException::NOT_FOUND, message: 'gone');
+
+		$this->assertSame(expected: 'Brug Noord', actual: $titled->getProjectTitle());
+		$this->assertSame(expected: '', actual: $plain->getProjectTitle());
+	}//end testExportFailureKeepsTheProjectTitle()
 }//end class

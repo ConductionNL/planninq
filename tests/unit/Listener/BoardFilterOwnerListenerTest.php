@@ -108,4 +108,17 @@ class BoardFilterOwnerListenerTest extends TestCase {
 		$this->listener(actor: 'ben')->handle($claim);
 		self::assertSame(['owner' => 'anna'], $claim->getModifiedData());
 	}//end testTheSaverOwnsANewViewAndKeepsIt()
+
+	/**
+	 * An update without the stored object has no owner to keep, so it passes as sent.
+	 *
+	 * @return void
+	 */
+	public function testAnUpdateWithoutTheStoredFilterPassesAsSent(): void {
+		$event = new ObjectUpdatingEvent($this->filter(data: ['owner' => 'bram'] + self::FILTER));
+
+		$this->listener(actor: 'anna')->handle($event);
+
+		self::assertSame([], $event->getModifiedData());
+	}//end testAnUpdateWithoutTheStoredFilterPassesAsSent()
 }//end class

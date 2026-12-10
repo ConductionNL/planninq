@@ -179,4 +179,17 @@ class TaskReporterGuardListenerTest extends TestCase {
 		$this->listener(actor: 'bob')->handle($column);
 		self::assertFalse($column->isPropagationStopped(), 'not a task');
 	}//end testNoSessionAndOtherSchemasPass()
+
+	/**
+	 * An update without the stored task has no reporter to keep, so it passes as sent.
+	 *
+	 * @return void
+	 */
+	public function testAnUpdateWithoutTheStoredTaskPassesAsSent(): void {
+		$event = new ObjectUpdatingEvent($this->task(data: ['reporter' => 'bob'] + self::TASK));
+
+		$this->listener(actor: 'bob')->handle($event);
+
+		self::assertSame([], $event->getModifiedData());
+	}//end testAnUpdateWithoutTheStoredTaskPassesAsSent()
 }//end class

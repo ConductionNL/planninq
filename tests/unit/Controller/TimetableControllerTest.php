@@ -359,6 +359,37 @@ class TimetableControllerTest extends TestCase {
 	}//end testUpsertWithoutOpenRegisterIsUnavailable()
 
 	/**
+	 * A delivery the service refuses as invalid is a 400 with the service's message.
+	 *
+	 * @return void
+	 */
+	public function testUpsertTheServiceRefusesIsBadRequest(): void {
+		$this->settingsService->method('isCurrentUserAdmin')->willReturn(true);
+		$this->request->method('getParam')->willReturnMap(
+			[
+				['sourceSystem', null, 'roster-zermelo'],
+				['sessions', null, [['externalRef' => 'zm-1']]],
+			]
+		);
+		$sessions = $this->createMock(originalClassName: TimetableSessionService::class);
+		$sessions->expects($this->once())->method('upsert')
+			->with('roster-zermelo', [['externalRef' => 'zm-1']])
+			->willThrowException(new \InvalidArgumentException('A timetable delivery needs a source system.'));
+		$controller = new TimetableController(
+			request: $this->request,
+			userSession: $this->userSession,
+			sessions: $sessions,
+			settingsService: $this->settingsService,
+		);
+
+		$response = $controller->upsert();
+
+		self::assertSame(expected: Http::STATUS_BAD_REQUEST, actual: $response->getStatus());
+		self::assertSame(expected: ['error' => 'A timetable delivery needs a source system.'], actual: $response->getData());
+
+	}//end testUpsertTheServiceRefusesIsBadRequest()
+
+	/**
 	 * A publish without the window fields, or with a reversed window, is a 400 and saves nothing.
 	 *
 	 * @return void
