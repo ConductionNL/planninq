@@ -237,6 +237,36 @@ class ZuidwaardFieldWorkTest extends TestCase {
 	}//end testParkzichtsSolarRoofIsHandedOverToday()
 
 	/**
+	 * The planner's start page counts the signed jobs without a date or a technician (board zuidwaard/LpPlanner,
+	 * 'Nog in te plannen': six, the KPI 'getekend, nog zonder datum'); they wait in Te plannen of their own project.
+	 *
+	 * @return void
+	 */
+	public function testSixSignedJobsWaitWithoutADateOrATechnician(): void {
+		$objects    = $this->objects();
+		$unassigned = array_filter(
+			$objects,
+			static fn (array $object): bool => $object['schema'] === 'task'
+				&& $object['data']['status'] === 'open'
+				&& empty($object['data']['assignedTo']) === true
+		);
+
+		$this->assertCount(expectedCount: 6, haystack: $unassigned);
+		foreach ($unassigned as $key => $task) {
+			$this->assertSame(expected: '{{object:zw-project-getekend.id}}', actual: $task['data']['project'], message: $key);
+			$this->assertSame(expected: '{{object:zw-col-getekend-te-plannen.id}}', actual: $task['data']['column'], message: $key);
+			$this->assertArrayNotHasKey(key: 'dueDate', array: $task['data'], message: $key);
+			$this->assertArrayNotHasKey(key: 'startDate', array: $task['data'], message: $key);
+		}
+
+		$this->assertSame(
+			expected: 'Lunchroom Bij Saar, zonnedak 24 panelen',
+			actual: $objects['zw-task-getekend-bijsaar']['data']['title']
+		);
+		$this->assertContains(needle: '{{object:zw-project-getekend.id}}', haystack: $objects['zw-view-week']['data']['projects']);
+	}//end testSixSignedJobsWaitWithoutADateOrATechnician()
+
+	/**
 	 * planninq stamps completedAt itself when a task is done; a declared value is not kept.
 	 *
 	 * @return void
