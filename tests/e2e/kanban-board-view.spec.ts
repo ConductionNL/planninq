@@ -12,6 +12,7 @@
  *   @e2e kanban-board::drag-and-drop-task-to-column
  *   @e2e kanban-board::drag-and-drop-still-works-unchanged
  *   @e2e kanban-board::empty-board-no-tasks-yet
+ *   @e2e kanban-board::switch-to-list-view
  *   @e2e kanban-board::update-task-from-list-view
  *   @e2e kanban-board::switching-views-keeps-the-active-filter
  *
@@ -280,6 +281,56 @@ test.describe('Kanban board view', () => {
 })
 
 test.describe('Kanban board — list view and the view toggle', () => {
+	// @e2e kanban-board::switch-to-list-view
+	test('the list toggle shows a sortable flat list of the cards, kept in the URL across a reload', async ({ page }) => {
+		await openBoard(page)
+		await page.getByTestId('view-list').click()
+		await expect(page).toHaveURL(/view=list/)
+		await expect(page.getByTestId('view-list')).toHaveAttribute('aria-pressed', 'true')
+		const list = page.getByTestId('board-list')
+		await expect(list).toBeVisible()
+		await expect(page.locator('[data-cy="kanban-board"]')).toHaveCount(0)
+
+		// The columns the spec names, in that order (the lane comes last).
+		const headings = (await list.locator('thead th').allInnerTexts()).map((text) => text.trim())
+		expect(headings.slice(0, 6)).toEqual(['Title', 'Assignee', 'Due date', 'Status', 'Priority', 'Labels'])
+
+		// One row per card, each with the task's own values.
+		const rows = list.getByTestId('board-list-row')
+		await expect(rows).toHaveCount(2)
+		const mine = list.locator(`[data-testid="board-list-row"][data-title="${board.mine.title}"]`)
+		const cells = (await mine.locator('td').allInnerTexts()).map((text) => text.trim())
+		expect(cells[0]).toBe(board.mine.title)
+		expect(cells[1]).toBe(ADMIN_USER)
+		expect(cells[2]).toBe(yesterday())
+		expect(cells[3]).toBe('Open')
+		expect(cells[4]).toBe('Urgent')
+		expect(cells[5]).toBe(board.label)
+		const theirs = list.locator(`[data-testid="board-list-row"][data-title="${board.theirs.title}"]`)
+		await expect(theirs.getByTestId('board-list-assignee')).toHaveText(COLLEAGUE)
+		await expect(theirs.getByTestId('board-list-labels')).toHaveText('')
+
+		// Sortable: title ascending, then descending, then back to board order.
+		const order = () => rows.evaluateAll((els) => els.map((el) => el.getAttribute('data-title')))
+		const title = list.locator('th', { has: page.getByTestId('board-list-sort-title') })
+		await expect(title).toHaveAttribute('aria-sort', 'none')
+		await page.getByTestId('board-list-sort-title').click()
+		await expect(title).toHaveAttribute('aria-sort', 'ascending')
+		await expect.poll(order).toEqual([board.mine.title, board.theirs.title])
+		await page.getByTestId('board-list-sort-title').click()
+		await expect(title).toHaveAttribute('aria-sort', 'descending')
+		await expect.poll(order).toEqual([board.theirs.title, board.mine.title])
+		await page.getByTestId('board-list-sort-title').click()
+		await expect(title).toHaveAttribute('aria-sort', 'none')
+		await expect.poll(order).toEqual([board.mine.title, board.theirs.title])
+
+		// The view is in the URL: a reload opens the list again.
+		await page.reload()
+		await expect(page.getByTestId('board-list')).toBeVisible({ timeout: 30_000 })
+		await expect(page.getByTestId('board-list-row')).toHaveCount(2)
+		await expect(page.locator('[data-cy="kanban-board"]')).toHaveCount(0)
+	})
+
 	// @e2e kanban-board::update-task-from-list-view
 	test('a row in the list view opens the task, and Back returns to the list view', async ({ page }) => {
 		await openBoard(page)
