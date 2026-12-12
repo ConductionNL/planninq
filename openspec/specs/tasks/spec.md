@@ -78,10 +78,11 @@ The system MUST allow authenticated users to create, read, update, and delete ta
 - AND UserA MUST NOT receive a notification if they assigned the task to themselves
 
 #### Scenario: Delete a task
-- GIVEN a task exists in a project
+- GIVEN a task without logged time exists in a project
 - WHEN the task creator, project creator, or a Nextcloud admin clicks "Delete task" and confirms the dialog
-- THEN the system MUST delete the task and all linked TimeEntries
+- THEN the system MUST delete the task
 - AND the task MUST be removed from the board and backlog immediately for all users
+- AND a task WITH logged time MUST NOT be deleted: the dialog offers "Cancel task" instead and its TimeEntries stay (task-editing spec, "The reporter, the project owner or an admin can delete a task"; the hours are another person's record)
 
 #### Scenario: Delete a task with sub-tasks (V1 guard)
 - GIVEN a task has one or more sub-tasks (V1 feature)
@@ -120,6 +121,8 @@ The system MUST allow users to update multiple tasks at once from the backlog vi
 - WHEN the user selects "Assign to" from the bulk actions bar and picks a user
 - THEN the system MUST set `assignedTo` on all selected tasks
 - AND assignment notifications MUST be sent per each task's normal notification rules
+- AND each new assignee MUST receive the in-app notification of the task schema's `taskAssigned` rule (sent by OpenRegister's notification engine, app `openregister`)
+- AND the task's project members and the new assignee MUST get a Planninq activity entry (`task_assigned_activity`); the acting user gets none for their own change (Nextcloud convention)
 
 ## User Stories
 
@@ -146,7 +149,7 @@ The system MUST allow users to update multiple tasks at once from the backlog vi
 - [ ] Overdue tasks (dueDate < today, status != done) are highlighted in red on cards
 - [ ] Assigning a task to another user triggers a `task_assigned` notification (respects `notify_assigned` user setting)
 - [ ] A user assigning a task to themselves does NOT trigger an assignment notification
-- [ ] Deleting a task requires a confirmation dialog and removes all linked TimeEntries
+- [ ] Deleting a task requires a confirmation dialog; a task with logged time is cancelled instead and keeps its TimeEntries
 - [ ] Only the task creator, project creator, or NC admin can delete a task
 - [ ] Moving a task to another project clears its column assignment (task lands in new project's backlog)
 - [ ] Task search filters by title and description, case-insensitive, without page reload
