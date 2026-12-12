@@ -1803,7 +1803,9 @@ OC.L10N.register(
         "Blocked reason": "Raġuni għall-imblukkar",
         "Why the task is blocked, as the person who marked it wrote it. Only meaningful while the status is blocked; cleared when the task is unblocked.": "Għaliex il-kompitu huwa mblukkat, kif kitbitha l-persuna li mblukkatu. Għandu sens biss sakemm l-istatus ikun imblukkat; jitħassar meta l-kompitu jiġi żblukkat.",
         "The filter: assignee, label, priority, due date and blocked, each with is or is not and its values": "Il-filtru: assenjat, tikketta, prijorità, data tal-iskadenza u imblukkat, kull wieħed b'huwa jew mhuwiex u l-valuri tiegħu",
-        "Comments and files": "Kummenti u fajls"
+        "Comments and files": "Kummenti u fajls",
+        "No columns yet": "Għad m'hemmx kolonni",
+        "WIP limit ({limit}) exceeded": "Il-limitu tal-WIP ({limit}) inqabeż"
     },
     "nplurals=2; plural=(n != 1);"
 )

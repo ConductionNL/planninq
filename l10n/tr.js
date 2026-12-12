@@ -1803,7 +1803,9 @@ OC.L10N.register(
         "Blocked reason": "Engel nedeni",
         "Why the task is blocked, as the person who marked it wrote it. Only meaningful while the status is blocked; cleared when the task is unblocked.": "Görevin neden engellendiği, onu engelleyen kişinin yazdığı şekliyle. Yalnızca durum engelli olduğu sürece anlamlıdır; engel kaldırıldığında silinir.",
         "The filter: assignee, label, priority, due date and blocked, each with is or is not and its values": "Filtre: atanan kişi, etiket, öncelik, bitiş tarihi ve engellendi; her biri eşittir veya eşit değildir ve değerleriyle",
-        "Comments and files": "Yorumlar ve dosyalar"
+        "Comments and files": "Yorumlar ve dosyalar",
+        "No columns yet": "Henüz sütun yok",
+        "WIP limit ({limit}) exceeded": "WIP sınırı ({limit}) aşıldı"
     },
     "nplurals=2; plural=(n != 1);"
 )

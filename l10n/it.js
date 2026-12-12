@@ -1803,7 +1803,9 @@ OC.L10N.register(
         "Blocked reason": "Motivo del blocco",
         "Why the task is blocked, as the person who marked it wrote it. Only meaningful while the status is blocked; cleared when the task is unblocked.": "Perché l'attività è bloccata, come scritto da chi l'ha bloccata. Ha senso solo finché lo stato è bloccato; viene cancellato quando l'attività viene sbloccata.",
         "The filter: assignee, label, priority, due date and blocked, each with is or is not and its values": "Il filtro: assegnatario, etichetta, priorità, scadenza e bloccata, ciascuno con è o non è e i suoi valori",
-        "Comments and files": "Commenti e file"
+        "Comments and files": "Commenti e file",
+        "No columns yet": "Ancora nessuna colonna",
+        "WIP limit ({limit}) exceeded": "Limite WIP ({limit}) superato"
     },
     "nplurals=2; plural=(n != 1);"
 )

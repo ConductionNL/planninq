@@ -194,6 +194,25 @@
 				<!-- Kanban columns: one lane per column object of the project,
 			     in `order`. A task sits in the lane its `column` references;
 			     a task without one is in the backlog. -->
+				<!-- A project without columns: say so, and offer its owner the
+			     first column (kanban-board 'Empty board — no columns yet'). -->
+				<NcEmptyContent
+					v-else-if="!columns.length"
+					:name="t('planninq', 'No columns yet')"
+					data-testid="board-no-columns">
+					<template #icon>
+						<ViewColumnOutline :size="20" />
+					</template>
+					<template v-if="mayEditColumns && !readOnly" #action>
+						<NcButton variant="primary" data-testid="add-first-column" @click="editingColumn = {}">
+							<template #icon>
+								<PlusIcon :size="20" />
+							</template>
+							{{ t('planninq', 'Add column') }}
+						</NcButton>
+					</template>
+				</NcEmptyContent>
+
 				<div v-else class="project-board__swimlanes" data-cy="kanban-board">
 					<!-- Phone column switcher (platform-mobile-web): under 600
 					     pixels the board shows one column, picked here; each
@@ -255,6 +274,7 @@
 								<header
 									class="kanban-column__header"
 									:class="{ 'kanban-column__header--over': wipFor(column).over }"
+									:title="wipFor(column).over ? t('planninq', 'WIP limit ({limit}) exceeded', { limit: column.wipLimit }) : null"
 									:style="column.color ? { borderTopColor: column.color } : null">
 									<h3 class="kanban-column__title">
 										{{ column.title }}
@@ -296,6 +316,7 @@
 										:class="{ 'kanban-column__card--highlight': isHighlighted(task) }"
 										data-testid="task-card"
 										:data-title="task.title"
+										:data-task-id="task.id"
 										:draggable="readOnly ? 'false' : 'true'"
 										@click="navigateToTask(task)"
 										@dragstart="onDragStart(task)"
@@ -551,6 +572,7 @@ import FormatListBulleted from 'vue-material-design-icons/FormatListBulleted.vue
 import LightningBoltIcon from 'vue-material-design-icons/LightningBolt.vue'
 import LockOutline from 'vue-material-design-icons/LockOutline.vue'
 import PlusIcon from 'vue-material-design-icons/Plus.vue'
+import ViewColumnOutline from 'vue-material-design-icons/ViewColumnOutline.vue'
 import BoardFilterBar from '../components/BoardFilterBar.vue'
 import BoardViewMenu from '../components/BoardViewMenu.vue'
 import ColumnActions from '../components/ColumnActions.vue'
@@ -621,6 +643,7 @@ export default {
 		FlagOutline,
 		ContentCopy,
 		FolderMoveOutline,
+		ViewColumnOutline,
 		NcButton,
 		NcEmptyContent,
 		NcLoadingIcon,
@@ -1520,6 +1543,23 @@ export default {
 		 */
 		async moveTask(task, column) {
 			await this.applyMove(task, column, null)
+			await this.focusCard(task)
+		},
+
+		/**
+		 * After a keyboard move, put focus back on the moved card (platform-baseline
+		 * 'A keyboard user moves a card'): its lane re-rendered it, so the menu
+		 * that was open has no trigger left to return focus to.
+		 *
+		 * @param {object} task The moved task.
+		 * @return {Promise<void>}
+		 *
+		 * @spec openspec/specs/platform-baseline/spec.md
+		 */
+		async focusCard(task) {
+			await this.$nextTick()
+			const open = this.$el?.querySelector?.(`[data-task-id="${String(task.id).replace(/["\\]/g, '\\$&')}"] .kanban-column__card-open`)
+			open?.focus()
 		},
 
 		/**
@@ -1653,6 +1693,7 @@ export default {
 		 */
 		async stepCard(task, column, direction) {
 			await this.patchTasks(orderPatchesForStep(this.tasksOfColumn(column), task, direction))
+			await this.focusCard(task)
 		},
 
 		/**

@@ -1803,7 +1803,9 @@ OC.L10N.register(
         "Blocked reason": "Прычына блакавання",
         "Why the task is blocked, as the person who marked it wrote it. Only meaningful while the status is blocked; cleared when the task is unblocked.": "Чаму задача заблакаваная, як напісаў той, хто яе заблакаваў. Мае сэнс толькі пакуль статус «заблакаваная»; ачышчаецца пры зняцці блакавання.",
         "The filter: assignee, label, priority, due date and blocked, each with is or is not and its values": "Фільтр: выканаўца, метка, прыярытэт, тэрмін і заблакавана, кожны з «ёсць» або «няма» і яго значэннямі",
-        "Comments and files": "Каментарыі і файлы"
+        "Comments and files": "Каментарыі і файлы",
+        "No columns yet": "Слупкоў пакуль няма",
+        "WIP limit ({limit}) exceeded": "Ліміт WIP ({limit}) перавышаны"
     },
     "nplurals=2; plural=(n != 1);"
 )

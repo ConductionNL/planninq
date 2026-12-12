@@ -1803,7 +1803,9 @@ OC.L10N.register(
         "Blocked reason": "A blokkolás oka",
         "Why the task is blocked, as the person who marked it wrote it. Only meaningful while the status is blocked; cleared when the task is unblocked.": "Miért van blokkolva a feladat, ahogy a blokkoló személy leírta. Csak addig érvényes, amíg az állapot blokkolt; a blokkolás feloldásakor törlődik.",
         "The filter: assignee, label, priority, due date and blocked, each with is or is not and its values": "A szűrő: felelős, címke, prioritás, határidő és blokkolt, mindegyik az egyenlő vagy nem egyenlő feltétellel és az értékeivel",
-        "Comments and files": "Megjegyzések és fájlok"
+        "Comments and files": "Megjegyzések és fájlok",
+        "No columns yet": "Még nincsenek oszlopok",
+        "WIP limit ({limit}) exceeded": "A WIP-korlát ({limit}) túllépve"
     },
     "nplurals=2; plural=(n != 1);"
 )

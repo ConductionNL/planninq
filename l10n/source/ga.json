@@ -1862,7 +1862,9 @@
         "Blocked reason": "Cúis an bhlocáil",
         "Why the task is blocked, as the person who marked it wrote it. Only meaningful while the status is blocked; cleared when the task is unblocked.": "Cén fáth a bhfuil an tasc blocáilte, mar a scríobh an duine a bhlocáil é. Níl brí leis ach fad is atá an stádas blocáilte; glantar é nuair a dhíbhlocáiltear an tasc.",
         "The filter: assignee, label, priority, due date and blocked, each with is or is not and its values": "An scagaire: sannaí, lipéad, tosaíocht, dáta dlite agus blocáilte, gach ceann le is ea nó ní hea agus a luachanna",
-        "Comments and files": "Tráchtanna agus comhaid"
+        "Comments and files": "Tráchtanna agus comhaid",
+        "No columns yet": "Níl aon cholúin ann fós",
+        "WIP limit ({limit}) exceeded": "Sáraíodh an teorainn WIP ({limit})"
     },
     "plurals": null
 }

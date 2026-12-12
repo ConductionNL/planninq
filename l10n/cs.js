@@ -1803,7 +1803,9 @@ OC.L10N.register(
         "Blocked reason": "Důvod blokování",
         "Why the task is blocked, as the person who marked it wrote it. Only meaningful while the status is blocked; cleared when the task is unblocked.": "Proč je úkol blokovaný, jak to napsal ten, kdo ho zablokoval. Platí jen, dokud je stav blokovaný; vymaže se při odblokování úkolu.",
         "The filter: assignee, label, priority, due date and blocked, each with is or is not and its values": "Filtr: řešitel, štítek, priorita, termín a blokováno, každý s je nebo není a jeho hodnotami",
-        "Comments and files": "Komentáře a soubory"
+        "Comments and files": "Komentáře a soubory",
+        "No columns yet": "Zatím žádné sloupce",
+        "WIP limit ({limit}) exceeded": "Limit WIP ({limit}) byl překročen"
     },
     "nplurals=2; plural=(n != 1);"
 )
