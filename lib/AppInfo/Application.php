@@ -37,6 +37,7 @@ use OCA\Planninq\Listener\TaskActivityListener;
 use OCA\Planninq\Listener\TimetableSessionsQueryListener;
 use OCA\Planninq\Listener\TimetableUpsertRequestedListener;
 use OCA\Planninq\Middleware\ApiContractMiddleware;
+use OCA\Planninq\Middleware\ParameterRangeMiddleware;
 use OCA\Planninq\Notification\Notifier;
 use OCA\Planninq\Service\CurrentUserGroupsState;
 use OCA\Planninq\Service\MailIntake\ImapConnector;
@@ -93,6 +94,10 @@ class Application extends App implements IBootstrap {
 		// problem details). Registered first: Nextcloud runs afterController in
 		// reverse order, so it sees the final response of every other middleware.
 		$context->registerMiddleware(class: ApiContractMiddleware::class);
+
+		// Nextcloud range-checks every int parameter named `limit` (1..500) before
+		// the controller runs; out of range is a 400, not a bare 500 page.
+		$context->registerMiddleware(ParameterRangeMiddleware::class);
 		// LOAD-ORDER HAZARD: an app's register() runs before the PSR-4 prefix of
 		// every alphabetically-LATER app exists, so the class_exists() probes
 		// below answer TRUE today only because `planninq` sorts after
