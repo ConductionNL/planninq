@@ -7,6 +7,8 @@
  *
  *   @e2e plannedtimeentry-reads-humaniqs-hours::logging-time-writes-one-humaniq-time-entry
  *   @e2e plannedtimeentry-reads-humaniqs-hours::the-timesheet-shows-the-humaniq-hours
+ *   @e2e time-hours-owner::logging-time-writes-one-humaniq-time-entry
+ *   @e2e time-hours-owner::the-timesheet-shows-the-humaniq-hours
  *   @e2e plannedtimeentry-reads-humaniqs-hours::no-humaniq-no-empty-widget
  *   @e2e plannedtimeentry-reads-humaniqs-hours::no-humaniq-logging-time-says-why
  *   @e2e exclude plannedtimeentry-reads-humaniqs-hours::a-rate-stays-in-planninq tests/vitest/loggedHours.spec.js writes the rate to plannedTimeEntry only, against the real schemas
@@ -150,6 +152,9 @@ test.describe('Logged hours live on humaniq', () => {
 			}).toBe(1)
 			const [entry] = (await (await api.get(`${TIME_ENTRIES}?domainObjectRef=${made.task}&_limit=50`)).json()).results
 			expect(Number(entry.hours)).toBe(1.5)
+			const d = new Date()
+			expect(String(entry.date)).toContain(`${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`)
+			expect(entry.domainObjectRef).toBe(made.task)
 			expect(entry.userId).toBe(user)
 			expect(entry.projectId).toBe(made.project)
 			expect(String(entry.domainObjectType)).toMatch(/(^|:)task$/)

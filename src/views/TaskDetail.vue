@@ -1811,7 +1811,7 @@ export default {
 }
 
 .task-detail__progress--over {
-	color: var(--color-error);
+	color: var(--color-text-error, var(--color-error));
 }
 
 .task-detail__overage {
