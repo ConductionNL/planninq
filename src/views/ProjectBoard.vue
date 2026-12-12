@@ -142,17 +142,21 @@
 				<table v-else-if="view === 'list'" class="project-board__list" data-testid="board-list">
 					<thead>
 						<tr>
-							<th scope="col">
-								{{ t('planninq', 'Title') }}
-							</th>
-							<th scope="col">
-								{{ t('planninq', 'Column') }}
-							</th>
-							<th scope="col">
-								{{ t('planninq', 'Priority') }}
-							</th>
-							<th scope="col">
-								{{ t('planninq', 'Due date') }}
+							<th v-for="heading in listHeadings"
+								:key="heading.key"
+								scope="col"
+								:aria-sort="heading.key === 'labels' ? null : listSortState(heading.key)">
+								<template v-if="heading.key === 'labels'">
+									{{ heading.label }}
+								</template>
+								<button v-else
+									type="button"
+									class="project-board__list-sort"
+									:data-testid="'board-list-sort-' + heading.key"
+									@click="sortListBy(heading.key)">
+									{{ heading.label }}
+									<span class="project-board__list-sort-mark" aria-hidden="true">{{ listSortMark(heading.key) }}</span>
+								</button>
 							</th>
 						</tr>
 					</thead>
@@ -175,9 +179,20 @@
 									<span v-if="blockedMark(row.task).text" data-testid="board-list-blocked-reason">{{ blockedMark(row.task).text }}</span>
 								</p>
 							</td>
-							<td>{{ row.column.title }}</td>
-							<td>{{ priorityLabel(row.task.priority) }}</td>
+							<td data-testid="board-list-assignee">
+								{{ row.task.assignedTo ? (personNames[row.task.assignedTo] || row.task.assignedTo) : '' }}
+							</td>
 							<td>{{ row.task.dueDate || '' }}</td>
+							<td data-testid="board-list-status">
+								{{ statusLabel(row.task.status) }}
+							</td>
+							<td>{{ priorityLabel(row.task.priority) }}</td>
+							<td data-testid="board-list-labels">
+								<span v-for="label in labelsForTask(row.task)"
+									:key="label.id || label.title"
+									class="project-board__list-label">{{ label.title }}</span>
+							</td>
+							<td>{{ row.column.title }}</td>
 						</tr>
 					</tbody>
 				</table>
@@ -603,6 +618,7 @@ import {
 	columnOrderAfterMove,
 	groupTasksByColumn,
 	orderPatchesForStep,
+	sortBoardListRows,
 	sortColumns,
 	wipState,
 } from '../utils/columnHelpers.js'
@@ -732,6 +748,8 @@ export default {
 			collapsedSwimlanes: {},
 			/** @type {object} User id to display name, for assignee rows. */
 			personNames: {},
+			/** @type {{key: string, dir: string}} The list view's sort column and direction; no key keeps board order. */
+			listSort: { key: '', dir: 'asc' },
 			/** @type {string|null} The column a phone shows, as picked in the switcher. */
 			phoneChosenColumn: null,
 		}
@@ -929,7 +947,26 @@ export default {
 		 * @spec openspec/changes/boards-list-toggle/tasks.md#task-1.2
 		 */
 		listRows() {
-			return boardListRows(this.visibleTasks, this.columns)
+			return sortBoardListRows(boardListRows(this.visibleTasks, this.columns), this.listSort, this.personNames)
+		},
+
+		/**
+		 * The list view's columns, in the order the kanban-board spec names them.
+		 *
+		 * @return {Array<{key: string, label: string}>}
+		 *
+		 * @spec openspec/specs/kanban-board/spec.md
+		 */
+		listHeadings() {
+			return [
+				{ key: 'title', label: this.t('planninq', 'Title') },
+				{ key: 'assignee', label: this.t('planninq', 'Assignee') },
+				{ key: 'dueDate', label: this.t('planninq', 'Due date') },
+				{ key: 'status', label: this.t('planninq', 'Status') },
+				{ key: 'priority', label: this.t('planninq', 'Priority') },
+				{ key: 'labels', label: this.t('planninq', 'Labels') },
+				{ key: 'column', label: this.t('planninq', 'Column') },
+			]
 		},
 
 		/**
@@ -1180,7 +1217,7 @@ export default {
 		 * @spec openspec/changes/boards-card-display/tasks.md#task-2.2
 		 */
 		async loadPersonNames() {
-			if (this.boardView.group !== 'assignee') {
+			if (this.boardView.group !== 'assignee' && this.view !== 'list') {
 				return
 			}
 			const uids = [...new Set(this.tasks.map((task) => task.assignedTo).filter(Boolean))]
@@ -1603,6 +1640,67 @@ export default {
 		 */
 		setView(view) {
 			this.$router.replace({ query: pageViewQuery(this.$route.query, view) })
+			if (view === 'list') {
+				this.loadPersonNames()
+			}
+		},
+
+		/**
+		 * Sort the list view on a column: ascending first, a second click
+		 * descending, a third back to board order.
+		 *
+		 * @param {string} key The column key.
+		 *
+		 * @spec openspec/specs/kanban-board/spec.md
+		 */
+		sortListBy(key) {
+			if (this.listSort.key !== key) {
+				this.listSort = { key, dir: 'asc' }
+			} else if (this.listSort.dir === 'asc') {
+				this.listSort = { key, dir: 'desc' }
+			} else {
+				this.listSort = { key: '', dir: 'asc' }
+			}
+		},
+
+		/**
+		 * @param {string} key A list column key.
+		 * @return {string} Its aria-sort value.
+		 * @spec exclude Display helper — the aria-sort of a list column.
+		 */
+		listSortState(key) {
+			if (this.listSort.key !== key) {
+				return 'none'
+			}
+			return this.listSort.dir === 'desc' ? 'descending' : 'ascending'
+		},
+
+		/**
+		 * @param {string} key A list column key.
+		 * @return {string} The arrow shown next to the sorted column.
+		 * @spec exclude Display helper — the sort arrow of a list column.
+		 */
+		listSortMark(key) {
+			if (this.listSort.key !== key) {
+				return ''
+			}
+			return this.listSort.dir === 'desc' ? '\u2193' : '\u2191'
+		},
+
+		/**
+		 * @param {string} status A task status.
+		 * @return {string} Its label.
+		 * @spec exclude Display helper — the label of a task status.
+		 */
+		statusLabel(status) {
+			const labels = {
+				open: this.t('planninq', 'Open'),
+				in_progress: this.t('planninq', 'In progress'),
+				blocked: this.t('planninq', 'Blocked'),
+				done: this.t('planninq', 'Done'),
+				cancelled: this.t('planninq', 'Cancelled'),
+			}
+			return labels[status || 'open'] || ''
 		},
 
 		/**
@@ -2048,6 +2146,34 @@ export default {
 .project-board__list th {
 	font-weight: 600;
 	color: var(--color-text-maxcontrast);
+}
+
+.project-board__list-sort {
+	display: inline-flex;
+	gap: 4px;
+	align-items: center;
+	padding: 0;
+	margin: 0;
+	min-height: 0;
+	border: none;
+	background: none;
+	font: inherit;
+	color: inherit;
+	cursor: pointer;
+}
+
+.project-board__list-sort:focus-visible {
+	outline: 2px solid var(--color-primary-element);
+	outline-offset: 2px;
+}
+
+.project-board__list-label {
+	display: inline-block;
+	margin-inline-end: 4px;
+	padding: 0 6px;
+	border-radius: var(--border-radius-pill, 12px);
+	background: var(--color-background-dark);
+	font-size: 12px;
 }
 
 .project-board__list-blocked {

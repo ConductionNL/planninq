@@ -325,3 +325,79 @@ export function boardListRows(tasks = [], columns = []) {
 	const grouped = groupTasksByColumn(tasks, lanes)
 	return lanes.flatMap((column) => (grouped[idOf(column)] || []).map((task) => ({ task, column })))
 }
+
+/** Rank of each priority, lowest first, for sorting the list view. */
+const PRIORITY_RANK = { low: 0, normal: 1, high: 2, urgent: 3 }
+
+/** Rank of each task status, in lifecycle order, for sorting the list view. */
+const STATUS_RANK = { open: 0, in_progress: 1, blocked: 2, done: 3, cancelled: 4 }
+
+/**
+ * The value a list-view row sorts on for one column; an empty value is null,
+ * so it sorts last in either direction.
+ *
+ * @param {{task: object, column: object}} row The row.
+ * @param {string} key   title, column, assignee, dueDate, status or priority.
+ * @param {object} names User id to display name, for the assignee.
+ * @return {string|number|null}
+ */
+function listSortValue(row, key, names) {
+	const task = row.task || {}
+	switch (key) {
+		case 'title':
+			return task.title ? String(task.title) : null
+		case 'column':
+			return row.lane ?? null
+		case 'assignee':
+			return task.assignedTo ? String(names[task.assignedTo] || task.assignedTo) : null
+		case 'dueDate':
+			return task.dueDate ? String(task.dueDate) : null
+		case 'status':
+			return STATUS_RANK[task.status || 'open'] ?? null
+		case 'priority':
+			return PRIORITY_RANK[task.priority || 'normal'] ?? null
+		default:
+			return null
+	}
+}
+
+/**
+ * The list view's rows sorted on one column, ascending or descending. Rows
+ * with an empty value go last either way; equal rows keep their board order
+ * (lane, then card). Without a known key the board order is returned as is.
+ *
+ * @param {Array<{task: object, column: object}>} rows The rows in board order.
+ * @param {{key: string, dir: string}} sort The column and `asc` or `desc`.
+ * @param {object} [names] User id to display name, for the assignee column.
+ * @return {Array<{task: object, column: object}>}
+ *
+ * @spec openspec/specs/kanban-board/spec.md
+ */
+export function sortBoardListRows(rows = [], sort = {}, names = {}) {
+	const keys = ['title', 'column', 'assignee', 'dueDate', 'status', 'priority']
+	if (!keys.includes(sort?.key)) {
+		return rows
+	}
+	const factor = sort.dir === 'desc' ? -1 : 1
+	const laneIndex = new Map()
+	rows.forEach((row) => {
+		const id = idOf(row.column)
+		if (!laneIndex.has(id)) {
+			laneIndex.set(id, laneIndex.size)
+		}
+	})
+	const decorated = rows.map((row, index) => {
+		const ranked = { ...row, lane: laneIndex.get(idOf(row.column)) }
+		return { row, index, value: listSortValue(ranked, sort.key, names || {}) }
+	})
+	decorated.sort((a, b) => {
+		if (a.value === null || b.value === null) {
+			return (a.value === null) - (b.value === null) || a.index - b.index
+		}
+		const diff = typeof a.value === 'number'
+			? a.value - b.value
+			: a.value.localeCompare(b.value, undefined, { sensitivity: 'base', numeric: true })
+		return diff * factor || a.index - b.index
+	})
+	return decorated.map((entry) => entry.row)
+}
