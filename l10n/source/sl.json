@@ -1879,7 +1879,9 @@
         "The filter: assignee, label, priority, due date and blocked, each with is or is not and its values": "Filter: izvajalec, oznaka, prioriteta, rok in blokirano, vsak z je ali ni in njegovimi vrednostmi",
         "Comments and files": "Komentarji in datoteke",
         "No columns yet": "Stolpcev še ni",
-        "WIP limit ({limit}) exceeded": "Omejitev WIP ({limit}) je presežena"
+        "WIP limit ({limit}) exceeded": "Omejitev WIP ({limit}) je presežena",
+        "No tasks due this week": "Ta teden ni opravil z rokom",
+        "Tomorrow": "Jutri"
     },
     "plurals": null
 }

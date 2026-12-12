@@ -1817,7 +1817,9 @@ OC.L10N.register(
         "The filter: assignee, label, priority, due date and blocked, each with is or is not and its values": "Het filter: toegewezen persoon, label, prioriteit, einddatum en geblokkeerd, elk met is of is niet en de bijbehorende waarden",
         "Comments and files": "Reacties en bestanden",
         "No columns yet": "Nog geen kolommen",
-        "WIP limit ({limit}) exceeded": "WIP-limiet ({limit}) overschreden"
+        "WIP limit ({limit}) exceeded": "WIP-limiet ({limit}) overschreden",
+        "No tasks due this week": "Deze week geen taken met een deadline",
+        "Tomorrow": "Morgen"
     },
     "nplurals=2; plural=(n != 1);"
 )

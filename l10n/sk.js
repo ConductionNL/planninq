@@ -1805,7 +1805,9 @@ OC.L10N.register(
         "The filter: assignee, label, priority, due date and blocked, each with is or is not and its values": "Filter: riešiteľ, štítok, priorita, termín a zablokované, každý s je alebo nie je a jeho hodnotami",
         "Comments and files": "Komentáre a súbory",
         "No columns yet": "Zatiaľ žiadne stĺpce",
-        "WIP limit ({limit}) exceeded": "Limit WIP ({limit}) bol prekročený"
+        "WIP limit ({limit}) exceeded": "Limit WIP ({limit}) bol prekročený",
+        "No tasks due this week": "Tento týždeň nie sú splatné žiadne úlohy",
+        "Tomorrow": "Zajtra"
     },
     "nplurals=2; plural=(n != 1);"
 )

@@ -1805,7 +1805,9 @@ OC.L10N.register(
         "The filter: assignee, label, priority, due date and blocked, each with is or is not and its values": "An scagaire: sannaí, lipéad, tosaíocht, dáta dlite agus blocáilte, gach ceann le is ea nó ní hea agus a luachanna",
         "Comments and files": "Tráchtanna agus comhaid",
         "No columns yet": "Níl aon cholúin ann fós",
-        "WIP limit ({limit}) exceeded": "Sáraíodh an teorainn WIP ({limit})"
+        "WIP limit ({limit}) exceeded": "Sáraíodh an teorainn WIP ({limit})",
+        "No tasks due this week": "Níl aon tascanna dlite an tseachtain seo",
+        "Tomorrow": "Amárach"
     },
     "nplurals=2; plural=(n != 1);"
 )

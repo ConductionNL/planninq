@@ -1805,7 +1805,9 @@ OC.L10N.register(
         "The filter: assignee, label, priority, due date and blocked, each with is or is not and its values": "De Filter: zoustänneg Persoun, Label, Prioritéit, Fälligkeetsdatum a blockéiert, all mat ass oder ass net an hire Wäerter",
         "Comments and files": "Kommentaren a Fichieren",
         "No columns yet": "Nach keng Kolonnen",
-        "WIP limit ({limit}) exceeded": "WIP-Limit ({limit}) iwwerschratt"
+        "WIP limit ({limit}) exceeded": "WIP-Limit ({limit}) iwwerschratt",
+        "No tasks due this week": "Dës Woch si keng Aufgaben fälleg",
+        "Tomorrow": "Muer"
     },
     "nplurals=2; plural=(n != 1);"
 )

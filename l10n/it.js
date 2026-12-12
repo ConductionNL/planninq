@@ -1805,7 +1805,9 @@ OC.L10N.register(
         "The filter: assignee, label, priority, due date and blocked, each with is or is not and its values": "Il filtro: assegnatario, etichetta, priorità, scadenza e bloccata, ciascuno con è o non è e i suoi valori",
         "Comments and files": "Commenti e file",
         "No columns yet": "Ancora nessuna colonna",
-        "WIP limit ({limit}) exceeded": "Limite WIP ({limit}) superato"
+        "WIP limit ({limit}) exceeded": "Limite WIP ({limit}) superato",
+        "No tasks due this week": "Nessuna attività in scadenza questa settimana",
+        "Tomorrow": "Domani"
     },
     "nplurals=2; plural=(n != 1);"
 )

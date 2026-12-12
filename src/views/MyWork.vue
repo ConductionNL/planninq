@@ -37,6 +37,7 @@
 			<section v-for="group in groups"
 				:key="group.id"
 				class="my-work__group"
+				:class="[`my-work__group--${group.id}`]"
 				:data-testid="`my-work-group-${group.id}`">
 				<h3>{{ groupTitle(group.id) }} <span class="my-work__count">{{ group.tasks.length }}</span></h3>
 				<ul class="my-work__list">
@@ -50,7 +51,7 @@
 							</router-link>
 							<span class="my-work__meta">
 								<span data-testid="my-work-project">{{ projectTitle(task) }}</span>
-								<span v-if="task.dueDate">{{ t('planninq', 'Due {date}', { date: formatDate(task.dueDate) }) }}</span>
+								<span v-if="task.dueDate" class="my-work__due">{{ t('planninq', 'Due {date}', { date: formatDate(task.dueDate) }) }}</span>
 								<span>{{ priorityLabel(task.priority) }}</span>
 							</span>
 						</div>
@@ -331,6 +332,11 @@ export default {
 	display: flex;
 	justify-content: center;
 	padding: 48px 0;
+}
+
+.my-work__group--overdue h3,
+.my-work__group--overdue .my-work__due {
+	color: var(--color-error-text);
 }
 
 .my-work__group {

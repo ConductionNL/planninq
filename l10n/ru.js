@@ -1805,7 +1805,9 @@ OC.L10N.register(
         "The filter: assignee, label, priority, due date and blocked, each with is or is not and its values": "Фильтр: исполнитель, метка, приоритет, срок и заблокирована, каждый с «равно» или «не равно» и его значениями",
         "Comments and files": "Комментарии и файлы",
         "No columns yet": "Столбцов пока нет",
-        "WIP limit ({limit}) exceeded": "Лимит WIP ({limit}) превышен"
+        "WIP limit ({limit}) exceeded": "Лимит WIP ({limit}) превышен",
+        "No tasks due this week": "На этой неделе нет задач со сроком",
+        "Tomorrow": "Завтра"
     },
     "nplurals=2; plural=(n != 1);"
 )

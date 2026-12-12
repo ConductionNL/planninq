@@ -1805,7 +1805,9 @@ OC.L10N.register(
         "The filter: assignee, label, priority, due date and blocked, each with is or is not and its values": "Filtar: izvršitelj, oznaka, prioritet, rok i blokirano, svaki s jest ili nije i njegovim vrijednostima",
         "Comments and files": "Komentari i datoteke",
         "No columns yet": "Još nema stupaca",
-        "WIP limit ({limit}) exceeded": "WIP ograničenje ({limit}) je prekoračeno"
+        "WIP limit ({limit}) exceeded": "WIP ograničenje ({limit}) je prekoračeno",
+        "No tasks due this week": "Nema zadataka s rokom ovaj tjedan",
+        "Tomorrow": "Sutra"
     },
     "nplurals=2; plural=(n != 1);"
 )

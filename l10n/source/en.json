@@ -1828,7 +1828,9 @@
         "The filter: assignee, label, priority, due date and blocked, each with is or is not and its values": "The filter: assignee, label, priority, due date and blocked, each with is or is not and its values",
         "Comments and files": "Comments and files",
         "No columns yet": "No columns yet",
-        "WIP limit ({limit}) exceeded": "WIP limit ({limit}) exceeded"
+        "WIP limit ({limit}) exceeded": "WIP limit ({limit}) exceeded",
+        "No tasks due this week": "No tasks due this week",
+        "Tomorrow": "Tomorrow"
     },
     "plurals": {},
     "pluralForm": "nplurals=2; plural=(n != 1);"

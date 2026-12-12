@@ -1805,7 +1805,9 @@ OC.L10N.register(
         "The filter: assignee, label, priority, due date and blocked, each with is or is not and its values": "Il-filtru: assenjat, tikketta, prijorità, data tal-iskadenza u imblukkat, kull wieħed b'huwa jew mhuwiex u l-valuri tiegħu",
         "Comments and files": "Kummenti u fajls",
         "No columns yet": "Għad m'hemmx kolonni",
-        "WIP limit ({limit}) exceeded": "Il-limitu tal-WIP ({limit}) inqabeż"
+        "WIP limit ({limit}) exceeded": "Il-limitu tal-WIP ({limit}) inqabeż",
+        "No tasks due this week": "M'hemm l-ebda kompitu dovut din il-ġimgħa",
+        "Tomorrow": "Għada"
     },
     "nplurals=2; plural=(n != 1);"
 )
