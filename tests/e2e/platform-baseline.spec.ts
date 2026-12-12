@@ -17,12 +17,11 @@
 
 import type { APIRequestContext, Locator, Page } from '@playwright/test'
 
-import { Buffer } from 'node:buffer'
-
 import { expect, request, test } from '@playwright/test'
+import { Buffer } from 'node:buffer'
 import { BASE_URL } from './base-url.ts'
 import { PLANNINQ_ROOT } from './nav.ts'
-import { ADMIN_USER, adminApi, createObject, createUser, OBJECTS, removeObjects, removeUser } from './portfolio-api.ts'
+import { ADMIN_USER, adminApi, createObject, createUser, removeObjects, removeUser } from './portfolio-api.ts'
 
 const RUN = `pb${Date.now().toString(36).slice(-6)}`
 
@@ -49,12 +48,11 @@ async function board(): Promise<{ id: string, columns: Record<string, string>, f
 		made.push(['column', column])
 		columns[title] = column
 	}
-	let first = ''
 	for (const n of [1, 2, 3]) {
 		const task = await createObject(api, 'task', { title: `Bezig ${n} ${RUN}`, status: 'in_progress', project: id, column: columns['In progress'], columnOrder: n })
 		made.push(['task', task])
 	}
-	first = await createObject(api, 'task', { title: `Toetsenbord ${RUN}`, status: 'open', project: id, column: columns['To do'], columnOrder: 0 })
+	const first = await createObject(api, 'task', { title: `Toetsenbord ${RUN}`, status: 'open', project: id, column: columns['To do'], columnOrder: 0 })
 	made.push(['task', first])
 	return { id, columns, first }
 }
