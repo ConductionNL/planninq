@@ -77,7 +77,6 @@ The `projectPhase` schema MUST declare a lifecycle on `status` whose transition 
 The phases page MUST flag a completed phase whose concluding document is no longer attached to it with the text "Concluding document missing". Tier: V1.
 
 #### Scenario: A removed concluding document is flagged
-@e2e exclude Removing a file needs a second write after the close; asserted by tests/vitest/phases.spec.js "completed phase without its file is flagged"
 
 - **GIVEN** the completed phase "Ontwerp" whose file "Ontwerpbesluit.pdf" was removed afterwards
 - **WHEN** a project member opens the phases page

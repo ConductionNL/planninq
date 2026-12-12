@@ -48,7 +48,6 @@ The zip MUST hold `comments.json` with every comment on the project's tasks; the
 
 #### Scenario: A file the requester cannot read is skipped, not fatal
 
-@e2e exclude Needs an attachment hidden from the requester, which the shared e2e instance has no fixture for; covered by the unit test named in task 1.2
 - **GIVEN** a task attachment the requester has no read access to
 - **WHEN** the export runs
 - **THEN** the zip is written without that file

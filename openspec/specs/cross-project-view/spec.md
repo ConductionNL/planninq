@@ -33,7 +33,6 @@ The owner MUST be able to add and remove people on a view. A person it is shared
 - **THEN** "IT operations" is listed under "Cross-project views" for Ben
 - **AND** Ben's view page offers no "Edit" or "Delete"
 
-@e2e exclude needs a second account the CI e2e run does not have; the member read rule is asserted by tests/unit/Settings/PlanninqRegisterSchemaTest.php::testBoardViewAuthorization and the Newman request "view member can read it", the hidden Edit and Delete by tests/vitest/projectsView.spec.js "only the owner and admins manage a view", and the member's refused PATCH by the Newman request "view member cannot edit it"
 
 #### Scenario: A person the view is not shared with cannot read it
 

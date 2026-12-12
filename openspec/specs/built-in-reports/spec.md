@@ -29,7 +29,6 @@ The report has no overdue count. A user sees overdue work only as the earliest d
 - **AND** the By status donut splits the tasks per status
 
 #### Scenario: Due soonest lists open tasks by date
-@e2e exclude Declarative widget configuration in src/manifest.json; no test asserts the table rows
 
 - **GIVEN** three open tasks due on 3, 1 and 2 November
 - **WHEN** a user opens the Task status report

@@ -41,7 +41,6 @@ A project member MUST be able to paste a URL onto a task as a code link; the sys
 
 #### Scenario: A member cannot remove an integration link
 
-@e2e exclude The e2e run has one account, the admin; asserted by PHPUnit PlanninqRegisterSchemaTest::testForgeLinkIsProjectScoped (update and delete rules) and vitest forgeUrl.spec.js "a member removes only a link added by hand"
 
 - **GIVEN** a link written by integriq on VC-12
 - **WHEN** a project member who is not an admin opens its menu

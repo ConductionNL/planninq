@@ -74,7 +74,6 @@ tasks and on the planninq dashboard. Tier: V1.
 
 #### Scenario: Active projects on the Nextcloud dashboard
 
-@e2e exclude Rendered by OpenRegister's dashboard widget, outside planninq's own pages; the scoping is asserted by Vitest (projectScope.spec.js)
 - **GIVEN** Anna can read the active project "Handhaving" and the closed project "Vergunningen 2025"
 - **WHEN** she opens the Nextcloud dashboard and expands "Projects" in OpenRegister's integrations widget
 - **THEN** "Handhaving" is listed
