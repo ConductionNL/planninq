@@ -28,17 +28,24 @@ const MAX_PAGE = 1000
  * instance holds 2,015 tasks, so a single `_limit=1000` read still silently
  * dropped half of it. Only following `_page` to exhaustion is correct.
  *
+ * A refused page reads as an empty one by default: the shared store's
+ * fetchCollection records the failure on `errors[schema]` and returns [].
+ * Pass `{ failOnError: true }` to throw it instead, so a caller with an error
+ * state (the projects list's "Could not load projects") can show it rather
+ * than the empty state.
+ *
  * @param {object} objectStore the shared OpenRegister object store
  * @param {string} schema      schema slug to read
  * @param {object} filters     property filters (no control params)
+ * @param {{failOnError?: boolean}} options `failOnError` throws a refused page as an Error carrying `status`
  * @return {Promise<Array>} every row in the collection
  *
  * @spec openspec/specs/projects/spec.md
  */
-export async function fetchEvery(objectStore, schema, filters = {}) {
+export async function fetchEvery(objectStore, schema, filters = {}, options = {}) {
 	const collected = { out: [], seen: new Set() }
 	for (let page = 1; ; page++) {
-		const batch = await objectStore.fetchCollection(schema, { ...filters, _limit: MAX_PAGE, _page: page })
+		const batch = await readPage(objectStore, schema, { ...filters, _limit: MAX_PAGE, _page: page }, options.failOnError === true)
 		const rows = Array.isArray(batch) ? batch : []
 
 		// Keep only rows we have not already collected. This is also the
@@ -52,6 +59,31 @@ export async function fetchEvery(objectStore, schema, filters = {}) {
 		}
 	}
 	return collected.out
+}
+
+/**
+ * One page of a collection; with `failOnError` a refused read throws.
+ *
+ * @param {object}  objectStore the shared OpenRegister object store
+ * @param {string}  schema      schema slug to read
+ * @param {object}  params      filters and page parameters
+ * @param {boolean} failOnError throw the store's recorded failure instead of returning []
+ * @return {Promise<Array|object>} the page as fetchCollection returned it
+ *
+ * @spec openspec/specs/projects/spec.md
+ */
+async function readPage(objectStore, schema, params, failOnError) {
+	if (!failOnError) {
+		return objectStore.fetchCollection(schema, params)
+	}
+	const outcome = { error: null }
+	const batch = await objectStore.fetchCollection(schema, params, { outcome })
+	if (outcome.error) {
+		const failure = new Error(outcome.error.message || 'fetch-error')
+		failure.status = outcome.error.status
+		throw failure
+	}
+	return batch
 }
 
 /**

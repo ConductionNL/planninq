@@ -326,7 +326,8 @@ export const useProjectsStore = defineStore('projects', {
 				// The underscore is not cosmetic: OpenRegister treats an unprefixed
 				// `limit` as a PROPERTY filter, which matches nothing and returns an
 				// empty collection — the same silent disappearance, one layer down.
-				const results = await fetchEvery(objectStore, PROJECT_SCHEMA, filters)
+				// failOnError: a refused read shows the list's error state and Retry, not "No projects yet".
+				const results = await fetchEvery(objectStore, PROJECT_SCHEMA, filters, { failOnError: true })
 
 				// Client-side guard: only projects the user is on or reads as a portfolio manager.
 				// Members, and the managers of the project's portfolio (portfolioReaders).
