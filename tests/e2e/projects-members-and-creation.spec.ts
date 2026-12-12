@@ -146,7 +146,9 @@ test.describe('Project members', () => {
 		try {
 			const refused: number[] = []
 			page.on('response', (res) => {
-				if (res.url().includes(`/planninq/project/${id}`) && res.request().method() === 'GET') refused.push(res.status())
+				if (res.url().includes(`/planninq/project/${id}`) && res.request().method() === 'GET') {
+					refused.push(res.status())
+				}
 			})
 			await page.goto(new URL(`projects/${id}`, PLANNINQ_ROOT).toString())
 			await expect(page.getByText('You do not have access to this project')).toBeVisible({ timeout: 30_000 })
@@ -171,9 +173,13 @@ test.describe('Creating a project', () => {
 	test('while the project is being made the button spins and is disabled, and the dialog stays open', async ({ page }) => {
 		// @e2e projects::create-project-loading-state
 		let release: () => void = () => {}
-		const held = new Promise<void>((resolve) => { release = resolve })
+		const held = new Promise<void>((resolve) => {
+			release = resolve
+		})
 		await page.route('**/apps/planninq/api/projects', async (route) => {
-			if (route.request().method() === 'POST') await held
+			if (route.request().method() === 'POST') {
+				await held
+			}
 			await route.fallback()
 		})
 		await page.goto(new URL('projects', PLANNINQ_ROOT).toString())
@@ -195,7 +201,9 @@ test.describe('Creating a project', () => {
 		const id = /\/projects\/([0-9a-f-]{36})/.exec(page.url())?.[1] as string
 		made.push(['project', id])
 		const columns = (await (await api.get(`${OBJECTS}/column?project=${id}&_limit=50`)).json())?.results ?? []
-		for (const c of columns) made.push(['column', c.id ?? c['@self']?.id])
+		for (const c of columns) {
+			made.push(['column', c.id ?? c['@self']?.id])
+		}
 	})
 
 	test('the columns an administrator configured are the columns a new project gets', async ({ page }) => {
@@ -215,7 +223,9 @@ test.describe('Creating a project', () => {
 			const id = /\/projects\/([0-9a-f-]{36})/.exec(page.url())?.[1] as string
 			made.push(['project', id])
 			const columns = (await (await api.get(`${OBJECTS}/column?project=${id}&_limit=50`)).json())?.results ?? []
-			for (const c of columns) made.push(['column', c.id ?? c['@self']?.id])
+			for (const c of columns) {
+				made.push(['column', c.id ?? c['@self']?.id])
+			}
 
 			await expect
 				.poll(async () => (await page.locator('[data-cy="kanban-board"] section.kanban-column h3.kanban-column__title').allTextContents()).map((t) => t.trim()), { timeout: 30_000 })
