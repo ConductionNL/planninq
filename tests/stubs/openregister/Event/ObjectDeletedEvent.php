@@ -7,7 +7,9 @@
  * rationale. Reachable only via the PSR-4 prefix appended by
  * tests/bootstrap-unit.php, never from composer.json's autoload map.
  *
- * Mirrored from openregister/lib/Event/ObjectDeletedEvent.php.
+ * Mirrored from openregister/lib/Event/ObjectDeletedEvent.php, including where each
+ * public method is declared: OpenRegisterEventStubDriftTest compares the
+ * methods each file declares with the real file of the same name.
  *
  * @category Test
  * @package  OCA\OpenRegister\Event
@@ -28,31 +30,35 @@ declare(strict_types=1);
 
 namespace OCA\OpenRegister\Event;
 
-use OCA\OpenRegister\Db\ObjectEntity;
-use OCP\EventDispatcher\Event;
-
 /**
- * Test-only stub of the object-deleted event.
+ * Dispatched after an object is deleted, soft (restorable) or permanently.
  */
-class ObjectDeletedEvent extends Event {
+class ObjectDeletedEvent extends AbstractObjectEntityEvent {
 	/**
-	 * Constructor.
+	 * Whether the object was only marked deleted and can still be restored.
 	 *
-	 * @param ObjectEntity $object The deleted object.
+	 * @var boolean
 	 */
-	public function __construct(
-		private ObjectEntity $object,
-	) {
-		parent::__construct();
-
-	}//end __construct()
+	private bool $soft = false;
 
 	/**
-	 * Return the deleted object.
+	 * The same event for a soft delete: the object was only marked deleted.
 	 *
-	 * @return ObjectEntity The deleted object.
+	 * @return static A copy of this event that says it is soft.
 	 */
-	public function getObject(): ObjectEntity {
-		return $this->object;
-	}//end getObject()
+	public function asSoft(): static {
+		$soft       = clone $this;
+		$soft->soft = true;
+
+		return $soft;
+	}//end asSoft()
+
+	/**
+	 * Whether the object was only marked deleted and can still be restored.
+	 *
+	 * @return bool True for a soft delete, false for a permanent one.
+	 */
+	public function isSoft(): bool {
+		return $this->soft;
+	}//end isSoft()
 }//end class

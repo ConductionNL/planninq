@@ -1,62 +1,167 @@
+<!-- SPDX-FileCopyrightText: 2026 Conduction B.V. <info@conduction.nl> -->
+<!-- SPDX-License-Identifier: EUPL-1.2 -->
 <template>
-	<div class="planninq-admin">
-		<CnVersionInfoCard
-			:app-name="'Planninq'"
-			:app-version="appVersion"
-			:is-up-to-date="true"
-			:show-update-button="true"
-			:title="t('planninq', 'Version information')"
-			:description="t('planninq', 'Information about the current Planninq installation')">
-			<template #footer>
-				<div class="cn-support-info">
-					<h4>{{ t('planninq', 'Support') }}</h4>
-					<p>{{ t('planninq', 'For support, contact us at') }} <a href="mailto:support@conduction.nl">support@conduction.nl</a></p>
-				</div>
-			</template>
-		</CnVersionInfoCard>
-
-		<Settings v-if="storesReady" />
-	</div>
+	<!-- The shared admin settings shell (adopt-cnapproot-manifest-shell, task
+	     3.1) in the board look, with the tab strip board PlAdmin draws
+	     (admin-settings-tabs): the version card heads the first tab, each
+	     tab's sections render in its own slot, only the open tab is
+	     mounted, and the open tab is the URL fragment (`#labels`). The head
+	     follows the open tab: "Planninq administration: labels", the path
+	     line with the version, Documentation; the sections in one column. -->
+	<CnAdminSettingsShell
+		appId="planninq"
+		appName="Planninq"
+		look="board"
+		:title="title"
+		:breadcrumbs="breadcrumbs"
+		:breadcrumbNote="breadcrumbNote"
+		:docUrl="docUrl"
+		:sectionColumns="1"
+		:tabs="tabs"
+		tabsVariant="underline"
+		tabInFragment
+		lazyTabs
+		@tabChange="openTab = $event">
+		<template v-for="panel in panels" :key="panel.tab" #[panel.slot]>
+			<Settings v-if="storesReady" :tab="panel.tab" />
+		</template>
+	</CnAdminSettingsShell>
 </template>
 
 <script>
+import { CnAdminSettingsShell } from '@conduction/nextcloud-vue'
+import { loadState } from '@nextcloud/initial-state'
+import { generateUrl } from '@nextcloud/router'
 /**
  * AdminRoot view.
  *
- * Admin settings root mounted by settings.js bootstrap; renders the
- * version info card and the Settings form.
+ * Admin settings root mounted by settings.js; renders planninq's Settings
+ * form inside the shared CnAdminSettingsShell, one tab per panel.
  *
- * @spec openspec/changes/retrofit-2026-05-24-annotate-planix/tasks.md#task-4
+ * @spec openspec/changes/archive/2026-11-24-adopt-cnapproot-manifest-shell/tasks.md#task-3
+ * @spec openspec/changes/archive/2026-11-29-admin-settings-tabs/tasks.md#task-1.1
  */
-import { loadState } from '@nextcloud/initial-state'
-import { CnVersionInfoCard } from '@conduction/nextcloud-vue'
 import Settings from './Settings.vue'
+import { useLabelsStore } from '../../store/labels.js'
 import { initializeStores } from '../../store/store.js'
+
+/** The tab ids, in board PlAdmin's order. Ids are the address; keep them once shipped. */
+const ADMIN_TAB_IDS = ['general', 'labels', 'reminders', 'working-days', 'code-forges']
+
+/** The administrators' documentation (appinfo/info.xml `documentation/admin`). */
+const ADMIN_DOC_URL = 'https://github.com/ConductionNL/planninq'
 
 export default {
 	name: 'AdminRoot',
 	components: {
-		CnVersionInfoCard,
+		CnAdminSettingsShell,
 		Settings,
 	},
+
 	data() {
 		return {
 			storesReady: false,
-			appVersion: loadState('planninq', 'version', 'Unknown'),
+			openTab: ADMIN_TAB_IDS[0],
+			docUrl: ADMIN_DOC_URL,
 		}
 	},
+
+	computed: {
+		/**
+		 * The strip of board PlAdmin: Algemeen, Labels (with its count),
+		 * Herinneringen, Werkdagen, Codeforges.
+		 *
+		 * @return {Array<{id: string, label: string, count?: number}>}
+		 * @spec openspec/changes/archive/2026-11-29-admin-settings-tabs/tasks.md#task-1.1
+		 */
+		tabs() {
+			const labels = useLabelsStore().labels
+			const labelCount = Array.isArray(labels) && labels.length > 0 ? labels.length : undefined
+			return [
+				{ id: 'general', label: this.t('planninq', 'General') },
+				{ id: 'labels', label: this.t('planninq', 'Labels'), count: labelCount },
+				{ id: 'reminders', label: this.t('planninq', 'Reminders') },
+				{ id: 'working-days', label: this.t('planninq', 'Working days') },
+				{ id: 'code-forges', label: this.t('planninq', 'Code forges') },
+			]
+		},
+
+		/**
+		 * The label of the open tab.
+		 *
+		 * @return {string}
+		 * @spec openspec/changes/archive/2026-11-29-admin-settings-tabs/tasks.md#task-3.3
+		 */
+		openTabLabel() {
+			const tab = this.tabs.find((item) => item.id === this.openTab) || this.tabs[0]
+			return tab.label
+		},
+
+		/**
+		 * The page title board PlAdmin draws: "Planninq administration: general".
+		 *
+		 * @return {string}
+		 * @spec openspec/changes/archive/2026-11-29-admin-settings-tabs/tasks.md#task-3.3
+		 */
+		title() {
+			return this.t('planninq', 'Planninq administration: {tab}', { tab: this.openTabLabel.toLocaleLowerCase() })
+		},
+
+		/**
+		 * The path line under the title: Administration settings / Planninq / <tab>.
+		 *
+		 * @return {Array<{label: string, href?: string}>}
+		 * @spec openspec/changes/archive/2026-11-29-admin-settings-tabs/tasks.md#task-3.3
+		 */
+		breadcrumbs() {
+			return [
+				{ label: this.t('planninq', 'Administration settings'), href: generateUrl('/settings/admin') },
+				{ label: 'Planninq' },
+				{ label: this.openTabLabel },
+			]
+		},
+
+		/**
+		 * Who sees the page and the installed version, after the path line.
+		 *
+		 * @return {string}
+		 * @spec openspec/changes/archive/2026-11-29-admin-settings-tabs/tasks.md#task-3.3
+		 */
+		breadcrumbNote() {
+			const version = loadState('planninq', 'version', '')
+			return version
+				? this.t('planninq', 'visible to administrators · Planninq {version}', { version })
+				: this.t('planninq', 'visible to administrators')
+		},
+
+		/**
+		 * One shell slot per tab, `tab-<id>`, each holding that tab's form.
+		 *
+		 * @return {Array<{tab: string, slot: string}>}
+		 * @spec openspec/changes/archive/2026-11-29-admin-settings-tabs/tasks.md#task-2.1
+		 */
+		panels() {
+			return ADMIN_TAB_IDS.map((tab) => ({ tab, slot: `tab-${tab}` }))
+		},
+	},
+
 	/**
-	 * @spec exclude Lifecycle bootstrap — awaits initializeStores() then flips storesReady; store wiring is spec'd in app-shell-and-data-store.
+	 * Boots the stores from the settings the page carries in its initial
+	 * state (read only when it carries none), then flips storesReady and loads
+	 * the labels the Labels tab counts.
+	 *
+	 * @spec openspec/changes/archive/2026-11-29-admin-settings-tabs/tasks.md#task-3.3
 	 */
 	async created() {
-		await initializeStores()
+		await initializeStores({ settings: loadState('planninq', 'settings', null) })
 		this.storesReady = true
+		useLabelsStore().fetchLabels()
 	},
 }
 </script>
 
 <style scoped>
-.planninq-admin {
+.cn-admin-settings-shell {
 	max-width: 900px;
 }
 </style>
