@@ -24,32 +24,51 @@ export const NO_VALUE = ''
 export const PAGE_VIEWS = ['board', 'list', 'week']
 
 /**
- * The page view a route query asks for: `list`, `week`, or the board for
- * anything else, so an old or mistyped link still opens the board.
+ * A person's default page view: the stored `default_view` when it is a known
+ * view, else the board.
+ *
+ * @param {string|null|undefined} value The stored default view.
+ * @return {string}
+ *
+ * @spec openspec/specs/admin-user-settings/spec.md#requirement-user-settings-dialog-mvp
+ */
+export function defaultPageView(value) {
+	return PAGE_VIEWS.includes(value) ? value : PAGE_VIEWS[0]
+}
+
+/**
+ * The page view a route query asks for: `board`, `list` or `week`, and the
+ * person's default view for anything else, so an old or mistyped link still
+ * opens a view.
  *
  * @param {object|null|undefined} query The route query.
+ * @param {string} [fallback] The person's default view (the board when not given).
  * @return {string}
  *
  * @spec openspec/changes/archive/2026-12-05-add-week-view-to-planning-board/tasks.md#task-2.1
+ * @spec openspec/specs/admin-user-settings/spec.md#requirement-user-settings-dialog-mvp
  */
-export function pageView(query) {
+export function pageView(query, fallback) {
 	const view = query?.view
-	return PAGE_VIEWS.includes(view) ? view : PAGE_VIEWS[0]
+	return PAGE_VIEWS.includes(view) ? view : defaultPageView(fallback)
 }
 
 /**
  * The route query for a page view, keeping every other parameter (the
- * filters among them): the board drops `view`, the others set it.
+ * filters among them): the person's default view drops `view`, the others
+ * set it.
  *
  * @param {object|null|undefined} query The current route query.
  * @param {string} view The view to show.
+ * @param {string} [fallback] The person's default view (the board when not given).
  * @return {object}
  *
  * @spec openspec/changes/archive/2026-12-05-add-week-view-to-planning-board/tasks.md#task-2.3
+ * @spec openspec/specs/admin-user-settings/spec.md#requirement-user-settings-dialog-mvp
  */
-export function pageViewQuery(query, view) {
+export function pageViewQuery(query, view, fallback) {
 	const next = { ...(query || {}) }
-	if (PAGE_VIEWS.includes(view) && view !== PAGE_VIEWS[0]) {
+	if (PAGE_VIEWS.includes(view) && view !== defaultPageView(fallback)) {
 		next.view = view
 	} else {
 		delete next.view

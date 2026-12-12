@@ -1807,7 +1807,9 @@ OC.L10N.register(
         "No columns yet": "Inga kolumner ännu",
         "WIP limit ({limit}) exceeded": "WIP-gränsen ({limit}) har överskridits",
         "No tasks due this week": "Inga uppgifter förfaller den här veckan",
-        "Tomorrow": "I morgon"
+        "Tomorrow": "I morgon",
+        "Default project view": "Standardvy för projekt",
+        "A link that names a view still opens that view.": "En länk som anger en vy öppnar fortfarande den vyn."
     },
     "nplurals=2; plural=(n != 1);"
 )

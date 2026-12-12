@@ -1881,7 +1881,9 @@
         "No columns yet": "Għad m'hemmx kolonni",
         "WIP limit ({limit}) exceeded": "Il-limitu tal-WIP ({limit}) inqabeż",
         "No tasks due this week": "M'hemm l-ebda kompitu dovut din il-ġimgħa",
-        "Tomorrow": "Għada"
+        "Tomorrow": "Għada",
+        "Default project view": "Veduta awtomatika tal-proġett",
+        "A link that names a view still opens that view.": "Link li jsemmi veduta xorta jiftaħ dik il-veduta."
     },
     "plurals": {}
 }

@@ -1807,7 +1807,9 @@ OC.L10N.register(
         "No columns yet": "Níl aon cholúin ann fós",
         "WIP limit ({limit}) exceeded": "Sáraíodh an teorainn WIP ({limit})",
         "No tasks due this week": "Níl aon tascanna dlite an tseachtain seo",
-        "Tomorrow": "Amárach"
+        "Tomorrow": "Amárach",
+        "Default project view": "Amharc réamhshocraithe tionscadail",
+        "A link that names a view still opens that view.": "Osclaíonn nasc a ainmníonn amharc an t-amharc sin fós."
     },
     "nplurals=2; plural=(n != 1);"
 )

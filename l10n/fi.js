@@ -1807,7 +1807,9 @@ OC.L10N.register(
         "No columns yet": "Ei vielä sarakkeita",
         "WIP limit ({limit}) exceeded": "WIP-raja ({limit}) ylitetty",
         "No tasks due this week": "Tällä viikolla ei erääntyviä tehtäviä",
-        "Tomorrow": "Huomenna"
+        "Tomorrow": "Huomenna",
+        "Default project view": "Projektin oletusnäkymä",
+        "A link that names a view still opens that view.": "Linkki, joka nimeää näkymän, avaa edelleen sen näkymän."
     },
     "nplurals=2; plural=(n != 1);"
 )

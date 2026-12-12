@@ -1807,7 +1807,9 @@ OC.L10N.register(
         "No columns yet": "Ende nuk ka kolona",
         "WIP limit ({limit}) exceeded": "Kufiri WIP ({limit}) u tejkalua",
         "No tasks due this week": "Nuk ka detyra me afat këtë javë",
-        "Tomorrow": "Nesër"
+        "Tomorrow": "Nesër",
+        "Default project view": "Pamja e paracaktuar e projektit",
+        "A link that names a view still opens that view.": "Një lidhje që emërton një pamje e hap ende atë pamje."
     },
     "nplurals=2; plural=(n != 1);"
 )

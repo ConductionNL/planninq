@@ -1807,7 +1807,9 @@ OC.L10N.register(
         "No columns yet": "Kolonnu vēl nav",
         "WIP limit ({limit}) exceeded": "WIP limits ({limit}) ir pārsniegts",
         "No tasks due this week": "Šonedēļ nav uzdevumu ar termiņu",
-        "Tomorrow": "Rīt"
+        "Tomorrow": "Rīt",
+        "Default project view": "Projekta noklusējuma skats",
+        "A link that names a view still opens that view.": "Saite, kurā norādīts skats, joprojām atver šo skatu."
     },
     "nplurals=2; plural=(n != 1);"
 )

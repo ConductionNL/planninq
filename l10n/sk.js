@@ -1807,7 +1807,9 @@ OC.L10N.register(
         "No columns yet": "Zatiaľ žiadne stĺpce",
         "WIP limit ({limit}) exceeded": "Limit WIP ({limit}) bol prekročený",
         "No tasks due this week": "Tento týždeň nie sú splatné žiadne úlohy",
-        "Tomorrow": "Zajtra"
+        "Tomorrow": "Zajtra",
+        "Default project view": "Predvolené zobrazenie projektu",
+        "A link that names a view still opens that view.": "Odkaz, ktorý určuje zobrazenie, stále otvorí toto zobrazenie."
     },
     "nplurals=2; plural=(n != 1);"
 )

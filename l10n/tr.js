@@ -1807,7 +1807,9 @@ OC.L10N.register(
         "No columns yet": "Henüz sütun yok",
         "WIP limit ({limit}) exceeded": "WIP sınırı ({limit}) aşıldı",
         "No tasks due this week": "Bu hafta teslim tarihi olan görev yok",
-        "Tomorrow": "Yarın"
+        "Tomorrow": "Yarın",
+        "Default project view": "Varsayılan proje görünümü",
+        "A link that names a view still opens that view.": "Bir görünümü belirten bağlantı yine o görünümü açar."
     },
     "nplurals=2; plural=(n != 1);"
 )

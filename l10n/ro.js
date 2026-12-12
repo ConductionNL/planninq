@@ -1807,7 +1807,9 @@ OC.L10N.register(
         "No columns yet": "Încă nu există coloane",
         "WIP limit ({limit}) exceeded": "Limita WIP ({limit}) a fost depășită",
         "No tasks due this week": "Nicio sarcină scadentă săptămâna aceasta",
-        "Tomorrow": "Mâine"
+        "Tomorrow": "Mâine",
+        "Default project view": "Vizualizare implicită a proiectului",
+        "A link that names a view still opens that view.": "Un link care indică o vizualizare deschide în continuare acea vizualizare."
     },
     "nplurals=2; plural=(n != 1);"
 )

@@ -42,6 +42,32 @@
 		</p>
 	</NcAppSettingsSection>
 	<NcAppSettingsSection
+		id="display"
+		:name="t('planninq', 'Display')">
+		<template #icon>
+			<ViewColumnOutlineIcon :size="20" />
+		</template>
+		<fieldset class="user-settings__views" data-testid="default-view">
+			<legend class="user-settings__legend">
+				{{ t('planninq', 'Default project view') }}
+			</legend>
+			<NcCheckboxRadioSwitch
+				v-for="option in viewOptions"
+				:key="option.id"
+				:modelValue="defaultView"
+				:value="option.id"
+				type="radio"
+				name="planninq-default-view"
+				:data-testid="`default-view-${option.id}`"
+				@update:modelValue="onChangeDefaultView">
+				{{ option.label }}
+			</NcCheckboxRadioSwitch>
+		</fieldset>
+		<p class="user-settings__hint">
+			{{ t('planninq', 'A link that names a view still opens that view.') }}
+		</p>
+	</NcAppSettingsSection>
+	<NcAppSettingsSection
 		id="nextcloud-tasks"
 		:name="t('planninq', 'Nextcloud Tasks')">
 		<template #icon>
@@ -81,7 +107,9 @@
 import { NcAppSettingsSection, NcCheckboxRadioSwitch } from '@nextcloud/vue'
 import BellIcon from 'vue-material-design-icons/Bell.vue'
 import CalendarCheckOutlineIcon from 'vue-material-design-icons/CalendarCheckOutline.vue'
+import ViewColumnOutlineIcon from 'vue-material-design-icons/ViewColumnOutline.vue'
 import { useSettingsStore } from '../../store/modules/settings.js'
+import { defaultPageView } from '../../utils/boardView.js'
 
 export default {
 	name: 'UserSettings',
@@ -90,9 +118,36 @@ export default {
 		NcCheckboxRadioSwitch,
 		BellIcon,
 		CalendarCheckOutlineIcon,
+		ViewColumnOutlineIcon,
 	},
 
 	computed: {
+		/**
+		 * The view a project opens in when its link names none (default the board).
+		 *
+		 * @return {string}
+		 *
+		 * @spec openspec/specs/admin-user-settings/spec.md#requirement-user-settings-dialog-mvp
+		 */
+		defaultView() {
+			return defaultPageView(useSettingsStore().settings?.default_view)
+		},
+
+		/**
+		 * The views a person can pick as their default, labelled as the board's view switch labels them.
+		 *
+		 * @return {Array<{id: string, label: string}>}
+		 *
+		 * @spec openspec/specs/admin-user-settings/spec.md#requirement-user-settings-dialog-mvp
+		 */
+		viewOptions() {
+			return [
+				{ id: 'board', label: this.t('planninq', 'Board') },
+				{ id: 'list', label: this.t('planninq', 'List') },
+				{ id: 'week', label: this.t('planninq', 'Week') },
+			]
+		},
+
 		/**
 		 * Whether assignment notifications are on for the current user (default on).
 		 *
@@ -174,6 +229,17 @@ export default {
 
 	methods: {
 		/**
+		 * Persist the default view; projects opened without a view in their link open in it.
+		 *
+		 * @param {string} view `board`, `list` or `week`
+		 *
+		 * @spec openspec/specs/admin-user-settings/spec.md#requirement-user-settings-dialog-mvp
+		 */
+		async onChangeDefaultView(view) {
+			await useSettingsStore().saveUserSettings({ default_view: view })
+		},
+
+		/**
 		 * Persist the email switch; the email rules' resolver reads it on every dispatch.
 		 *
 		 * @param {boolean} checked The new switch state
@@ -223,6 +289,17 @@ export default {
 </script>
 
 <style scoped>
+.user-settings__views {
+	border: 0;
+	margin: 0;
+	padding: 0;
+}
+
+.user-settings__legend {
+	font-weight: bold;
+	margin-bottom: 4px;
+}
+
 .user-settings__hint {
 	margin: 0 0 8px;
 	color: var(--color-text-maxcontrast);

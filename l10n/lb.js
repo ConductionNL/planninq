@@ -1807,7 +1807,9 @@ OC.L10N.register(
         "No columns yet": "Nach keng Kolonnen",
         "WIP limit ({limit}) exceeded": "WIP-Limit ({limit}) iwwerschratt",
         "No tasks due this week": "Dës Woch si keng Aufgaben fälleg",
-        "Tomorrow": "Muer"
+        "Tomorrow": "Muer",
+        "Default project view": "Standardusiicht fir Projeten",
+        "A link that names a view still opens that view.": "E Link, deen eng Usiicht nennt, mécht ëmmer nach déi Usiicht op."
     },
     "nplurals=2; plural=(n != 1);"
 )

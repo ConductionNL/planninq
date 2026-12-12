@@ -1807,7 +1807,9 @@ OC.L10N.register(
         "No columns yet": "Још нема колона",
         "WIP limit ({limit}) exceeded": "WIP ограничење ({limit}) је прекорачено",
         "No tasks due this week": "Нема задатака са роком ове недеље",
-        "Tomorrow": "Сутра"
+        "Tomorrow": "Сутра",
+        "Default project view": "Подразумевани приказ пројекта",
+        "A link that names a view still opens that view.": "Веза која наводи приказ и даље отвара тај приказ."
     },
     "nplurals=2; plural=(n != 1);"
 )

@@ -1851,7 +1851,9 @@
         "No columns yet": "Pas encore de colonnes",
         "WIP limit ({limit}) exceeded": "Limite WIP ({limit}) dépassée",
         "No tasks due this week": "Aucune tâche à échéance cette semaine",
-        "Tomorrow": "Demain"
+        "Tomorrow": "Demain",
+        "Default project view": "Vue par défaut des projets",
+        "A link that names a view still opens that view.": "Un lien qui indique une vue ouvre toujours cette vue."
     },
     "plurals": null
 }
