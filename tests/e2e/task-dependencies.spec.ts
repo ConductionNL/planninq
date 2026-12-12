@@ -13,6 +13,7 @@
  *   @e2e task-dependencies::add-a-blocked-by-dependency
  *   @e2e task-dependencies::remove-a-dependency
  *   @e2e task-dependencies::blocker-completion-clears-the-indicator
+ *   @e2e task-dependencies::direct-cycle-rejected
  */
 
 import { expect, test } from '@playwright/test'
@@ -86,6 +87,13 @@ test.describe('Task dependencies', () => {
 
 			await addLink(page, project, first, `Metselwerk ${RUN}`)
 			await expect(page.getByTestId('task-link-error')).toContainText(/cycle/i)
+
+			// No edge is stored: after a reload the first task is still blocked by nothing.
+			await page.reload()
+			await expect(page.locator('.task-dependencies__group', { hasText: 'Blocks' })).toContainText(`Metselwerk ${RUN}`)
+			const blockedBy = page.locator('.task-dependencies__group', { hasText: 'Blocked by' })
+			await expect(blockedBy).toContainText('No blocking tasks.')
+			await expect(blockedBy).not.toContainText(`Metselwerk ${RUN}`)
 		} finally {
 			await removeObjects(api, made)
 		}
