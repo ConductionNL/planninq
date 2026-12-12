@@ -65,6 +65,7 @@ function describe(violations: AxeViolation[]): string {
 }
 
 test.describe('Accessibility of the main pages (REQ-PLB-001)', () => {
+	// @e2e platform-baseline::an-automated-accessibility-check-on-the-main-pages
 	test('the dashboard, a project board and a task page have no WCAG 2.1 A or AA violation', async ({ page }) => {
 		const api = await adminApi()
 		const made: Array<[string, string]> = []
