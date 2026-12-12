@@ -1807,7 +1807,9 @@ OC.L10N.register(
         "No columns yet": "Stulpelių dar nėra",
         "WIP limit ({limit}) exceeded": "Viršytas WIP limitas ({limit})",
         "No tasks due this week": "Šią savaitę nėra užduočių, kurių terminas baigiasi",
-        "Tomorrow": "Rytoj"
+        "Tomorrow": "Rytoj",
+        "Default project view": "Numatytasis projekto rodinys",
+        "A link that names a view still opens that view.": "Nuoroda, kurioje nurodytas rodinys, vis tiek atveria tą rodinį."
     },
     "nplurals=2; plural=(n != 1);"
 )

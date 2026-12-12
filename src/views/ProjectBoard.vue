@@ -610,7 +610,7 @@ import { useSettingsStore } from '../store/modules/settings.js'
 import { useProjectsStore } from '../store/projects.js'
 import { backlogTasks, moveToBacklogPatch } from '../utils/backlogHelpers.js'
 import { applySavedFilter, canManageSavedFilter, decodeFilter, matchesFilter, withFilterQuery } from '../utils/boardFilter.js'
-import { cardEdge, epicTitles, groupTasksBySwimlane, newCardFields, normaliseView, pageView, pageViewQuery, swimlanePatch } from '../utils/boardView.js'
+import { cardEdge, defaultPageView, epicTitles, groupTasksBySwimlane, newCardFields, normaliseView, pageView, pageViewQuery, swimlanePatch } from '../utils/boardView.js'
 import { columnRules, hasRuleEffects, ruleEffects } from '../utils/columnAutomation.js'
 import {
 	boardListRows,
@@ -936,7 +936,18 @@ export default {
 		 * @spec openspec/changes/archive/2026-12-05-add-week-view-to-planning-board/tasks.md#task-2.1
 		 */
 		view() {
-			return pageView(this.$route.query)
+			return pageView(this.$route.query, this.defaultView)
+		},
+
+		/**
+		 * The view this person opens a project in when the link names none.
+		 *
+		 * @return {string}
+		 *
+		 * @spec openspec/specs/admin-user-settings/spec.md#requirement-user-settings-dialog-mvp
+		 */
+		defaultView() {
+			return defaultPageView(useSettingsStore().settings?.default_view)
 		},
 
 		/**
@@ -1639,7 +1650,7 @@ export default {
 		 * @spec openspec/changes/archive/2026-12-05-add-week-view-to-planning-board/tasks.md#task-2.3
 		 */
 		setView(view) {
-			this.$router.replace({ query: pageViewQuery(this.$route.query, view) })
+			this.$router.replace({ query: pageViewQuery(this.$route.query, view, this.defaultView) })
 			if (view === 'list') {
 				this.loadPersonNames()
 			}

@@ -1851,7 +1851,9 @@
         "No columns yet": "Veerge veel pole",
         "WIP limit ({limit}) exceeded": "WIP-piirang ({limit}) on ületatud",
         "No tasks due this week": "Sel nädalal pole ühtegi ülesande tähtaega",
-        "Tomorrow": "Homme"
+        "Tomorrow": "Homme",
+        "Default project view": "Projekti vaikevaade",
+        "A link that names a view still opens that view.": "Link, mis nimetab vaate, avab endiselt selle vaate."
     },
     "plurals": null
 }

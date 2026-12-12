@@ -1807,7 +1807,9 @@ OC.L10N.register(
         "No columns yet": "Engir dálkar enn",
         "WIP limit ({limit}) exceeded": "Farið yfir WIP-mörk ({limit})",
         "No tasks due this week": "Engin verkefni á gjalddaga í þessari viku",
-        "Tomorrow": "Á morgun"
+        "Tomorrow": "Á morgun",
+        "Default project view": "Sjálfgefin verkefnasýn",
+        "A link that names a view still opens that view.": "Tengill sem tilgreinir sýn opnar áfram þá sýn."
     },
     "nplurals=2; plural=(n != 1);"
 )

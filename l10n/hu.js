@@ -1807,7 +1807,9 @@ OC.L10N.register(
         "No columns yet": "Még nincsenek oszlopok",
         "WIP limit ({limit}) exceeded": "A WIP-korlát ({limit}) túllépve",
         "No tasks due this week": "Ezen a héten nincs esedékes feladat",
-        "Tomorrow": "Holnap"
+        "Tomorrow": "Holnap",
+        "Default project view": "Alapértelmezett projektnézet",
+        "A link that names a view still opens that view.": "A nézetet megnevező hivatkozás továbbra is azt a nézetet nyitja meg."
     },
     "nplurals=2; plural=(n != 1);"
 )

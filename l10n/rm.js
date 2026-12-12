@@ -1807,7 +1807,9 @@ OC.L10N.register(
         "No columns yet": "Anc naginas colonnas",
         "WIP limit ({limit}) exceeded": "La limita WIP ({limit}) è surpassada",
         "No tasks due this week": "Naginas incumbensas cun termin quest'emna",
-        "Tomorrow": "Damaun"
+        "Tomorrow": "Damaun",
+        "Default project view": "Vista da standard dal project",
+        "A link that names a view still opens that view.": "Ina colliaziun che numna ina vista avra vinavant quella vista."
     },
     "nplurals=2; plural=(n != 1);"
 )

@@ -1807,7 +1807,9 @@ OC.L10N.register(
         "No columns yet": "Стовпців поки немає",
         "WIP limit ({limit}) exceeded": "Ліміт WIP ({limit}) перевищено",
         "No tasks due this week": "Цього тижня немає завдань із терміном",
-        "Tomorrow": "Завтра"
+        "Tomorrow": "Завтра",
+        "Default project view": "Типовий вигляд проєкту",
+        "A link that names a view still opens that view.": "Посилання, що вказує вигляд, і далі відкриває цей вигляд."
     },
     "nplurals=2; plural=(n != 1);"
 )

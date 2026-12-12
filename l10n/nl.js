@@ -1819,7 +1819,9 @@ OC.L10N.register(
         "No columns yet": "Nog geen kolommen",
         "WIP limit ({limit}) exceeded": "WIP-limiet ({limit}) overschreden",
         "No tasks due this week": "Deze week geen taken met een deadline",
-        "Tomorrow": "Morgen"
+        "Tomorrow": "Morgen",
+        "Default project view": "Standaardweergave van projecten",
+        "A link that names a view still opens that view.": "Een link die een weergave noemt, opent nog steeds die weergave."
     },
     "nplurals=2; plural=(n != 1);"
 )

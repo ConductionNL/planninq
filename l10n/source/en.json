@@ -1830,7 +1830,9 @@
         "No columns yet": "No columns yet",
         "WIP limit ({limit}) exceeded": "WIP limit ({limit}) exceeded",
         "No tasks due this week": "No tasks due this week",
-        "Tomorrow": "Tomorrow"
+        "Tomorrow": "Tomorrow",
+        "Default project view": "Default project view",
+        "A link that names a view still opens that view.": "A link that names a view still opens that view."
     },
     "plurals": {},
     "pluralForm": "nplurals=2; plural=(n != 1);"

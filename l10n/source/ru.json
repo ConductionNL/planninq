@@ -1866,7 +1866,9 @@
         "No columns yet": "Столбцов пока нет",
         "WIP limit ({limit}) exceeded": "Лимит WIP ({limit}) превышен",
         "No tasks due this week": "На этой неделе нет задач со сроком",
-        "Tomorrow": "Завтра"
+        "Tomorrow": "Завтра",
+        "Default project view": "Вид проекта по умолчанию",
+        "A link that names a view still opens that view.": "Ссылка, в которой указан вид, по-прежнему открывает этот вид."
     },
     "plurals": {}
 }

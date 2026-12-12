@@ -1807,7 +1807,9 @@ OC.L10N.register(
         "No columns yet": "Ancora nessuna colonna",
         "WIP limit ({limit}) exceeded": "Limite WIP ({limit}) superato",
         "No tasks due this week": "Nessuna attività in scadenza questa settimana",
-        "Tomorrow": "Domani"
+        "Tomorrow": "Domani",
+        "Default project view": "Vista predefinita del progetto",
+        "A link that names a view still opens that view.": "Un link che indica una vista apre comunque quella vista."
     },
     "nplurals=2; plural=(n != 1);"
 )

@@ -1807,7 +1807,9 @@ OC.L10N.register(
         "No columns yet": "Δεν υπάρχουν ακόμη στήλες",
         "WIP limit ({limit}) exceeded": "Το όριο WIP ({limit}) ξεπεράστηκε",
         "No tasks due this week": "Δεν υπάρχουν εργασίες με προθεσμία αυτή την εβδομάδα",
-        "Tomorrow": "Αύριο"
+        "Tomorrow": "Αύριο",
+        "Default project view": "Προεπιλεγμένη προβολή έργου",
+        "A link that names a view still opens that view.": "Ένας σύνδεσμος που ορίζει προβολή ανοίγει πάντα αυτή την προβολή."
     },
     "nplurals=2; plural=(n != 1);"
 )
