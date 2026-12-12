@@ -72,7 +72,9 @@ async function read(schema: string, id: string): Promise<Record<string, any> | n
 async function adoptColumns(projectId: string): Promise<Array<Record<string, any>>> {
 	const res = await api.get(`${OBJECTS}/column?project=${projectId}&_limit=50`)
 	const columns = (await res.json())?.results ?? []
-	for (const column of columns) made.push(['column', column.id ?? column['@self']?.id])
+	for (const column of columns) {
+		made.push(['column', column.id ?? column['@self']?.id])
+	}
 	return columns
 }
 
@@ -150,9 +152,13 @@ test.describe('Project list', () => {
 	test('while the list loads a spinner shows and New project stays enabled', async ({ page }) => {
 		// @e2e projects::loading-state-on-list-fetch
 		let release: () => void = () => {}
-		const held = new Promise<void>((resolve) => { release = resolve })
+		const held = new Promise<void>((resolve) => {
+			release = resolve
+		})
 		await page.route('**/api/v1/objects/reads', async (route) => {
-			if (isProjectRead(route.request().postData())) await held
+			if (isProjectRead(route.request().postData())) {
+				await held
+			}
 			await route.fallback()
 		})
 		await page.goto(new URL('projects', PLANNINQ_ROOT).toString())
