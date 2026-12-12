@@ -71,6 +71,7 @@ test.describe('Task search and bulk changes', () => {
 		}
 	})
 
+	// @e2e tasks::bulk-status-update
 	test('the backlog search narrows the rows and a bulk status change updates three tasks', async ({ page }) => {
 		const api = await adminApi()
 		const made: Array<[string, string]> = []
