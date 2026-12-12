@@ -126,7 +126,7 @@ test.describe('Board filters', () => {
 			const mine = `My follow-ups ${RUN}`
 			for (const [name, share] of [[shared, true], [mine, false]] as Array<[string, boolean]>) {
 				await page.getByTestId('saved-filters').click()
-				await page.getByTestId('save-filter').click()
+				await page.getByRole('menuitem', { name: 'Save filter' }).click()
 				await inputByTestId(page, 'saved-filter-name').fill(name)
 				if (share) {
 					await switchByTestId(page, 'saved-filter-shared').click()
