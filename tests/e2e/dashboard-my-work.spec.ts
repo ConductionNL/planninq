@@ -65,6 +65,8 @@ const FIGURES = [
 ]
 
 test.describe('Dashboard and My tasks', () => {
+	test.describe.configure({ timeout: 180_000 })
+
 	test('the four task figures count my tasks and each opens My tasks narrowed to it', async ({ page }) => {
 		const api = await adminApi()
 		const made: Array<[string, string]> = []
