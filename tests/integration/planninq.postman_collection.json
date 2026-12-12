@@ -425,7 +425,18 @@
 							"script": {
 								"type": "text/javascript",
 								"exec": [
-									"pm.test('self-edge is 422', function () { pm.response.to.have.status(422); });"
+									"pm.test('self-edge is 422', function () { pm.response.to.have.status(422); });",
+									"pm.test(\"the body has the recorded shape\", function () {",
+									"    if (pm.response.code !== 422) { return; }",
+									"    const b = pm.response.json();",
+									"    pm.expect(b).to.be.an('object');",
+									"    pm.expect(b.error || b.message).to.be.a('string').and.not.empty;",
+									"    pm.expect(b[\"detail\"]).to.be.a(\"string\");",
+									"    pm.expect(b[\"error\"]).to.be.a(\"string\");",
+									"    pm.expect(b[\"status\"]).to.be.a(\"number\");",
+									"    pm.expect(b[\"title\"]).to.be.a(\"string\");",
+									"    pm.expect(b[\"type\"]).to.be.a(\"string\");",
+									"});"
 								]
 							}
 						}
@@ -458,7 +469,18 @@
 							"script": {
 								"type": "text/javascript",
 								"exec": [
-									"pm.test('duplicate is 422', function () { pm.response.to.have.status(422); });"
+									"pm.test('duplicate is 422', function () { pm.response.to.have.status(422); });",
+									"pm.test(\"the body has the recorded shape\", function () {",
+									"    if (pm.response.code !== 422) { return; }",
+									"    const b = pm.response.json();",
+									"    pm.expect(b).to.be.an('object');",
+									"    pm.expect(b.error || b.message).to.be.a('string').and.not.empty;",
+									"    pm.expect(b[\"detail\"]).to.be.a(\"string\");",
+									"    pm.expect(b[\"error\"]).to.be.a(\"string\");",
+									"    pm.expect(b[\"status\"]).to.be.a(\"number\");",
+									"    pm.expect(b[\"title\"]).to.be.a(\"string\");",
+									"    pm.expect(b[\"type\"]).to.be.a(\"string\");",
+									"});"
 								]
 							}
 						}
@@ -491,7 +513,22 @@
 							"script": {
 								"type": "text/javascript",
 								"exec": [
-									"pm.test('edge B->C created', function () { pm.response.to.have.status(201); });"
+									"pm.test('edge B->C created', function () { pm.response.to.have.status(201); });",
+									"pm.test(\"the body has the recorded shape\", function () {",
+									"    if (pm.response.code !== 201) { return; }",
+									"    const b = pm.response.json();",
+									"    pm.expect(b).to.be.an('object');",
+									"    pm.expect(b[\"@self\"]).to.be.an('object');",
+									"    pm.expect(b[\"blocked\"]).to.be.a(\"string\");",
+									"    pm.expect(b[\"blocker\"]).to.be.a(\"string\");",
+									"    pm.expect(b[\"id\"]).to.be.a(\"string\");",
+									"    pm.expect(b[\"memberGroups\"]).to.be.an('array');",
+									"    pm.expect(b[\"members\"]).to.be.an('array');",
+									"    pm.expect(b[\"portfolioReaders\"]).to.be.an('array');",
+									"    pm.expect(b[\"project\"]).to.be.a(\"string\");",
+									"    pm.expect(b[\"type\"]).to.be.a(\"string\");",
+									"    pm.expect(b[\"viewerGroups\"]).to.be.an('array');",
+									"});"
 								]
 							}
 						}
@@ -552,7 +589,13 @@
 							"script": {
 								"type": "text/javascript",
 								"exec": [
-									"pm.test('edge deleted', function () { pm.response.to.have.status(200); });"
+									"pm.test('edge deleted', function () { pm.response.to.have.status(200); });",
+									"pm.test(\"the body has the recorded shape\", function () {",
+									"    if (pm.response.code !== 200) { return; }",
+									"    const b = pm.response.json();",
+									"    pm.expect(b).to.be.an('object');",
+									"    pm.expect(b[\"deleted\"]).to.be.a(\"boolean\");",
+									"});"
 								]
 							}
 						}
@@ -741,6 +784,19 @@
 								"exec": [
 									"pm.test('invalid colour rejected', function () {",
 									"    pm.expect(pm.response.code).to.be.oneOf([400, 422]);",
+									"});",
+									"pm.test(\"the body has the recorded shape\", function () {",
+									"    if (pm.response.code !== 400) { return; }",
+									"    const b = pm.response.json();",
+									"    pm.expect(b).to.be.an('object');",
+									"    pm.expect(b.error || b.message).to.be.a('string').and.not.empty;",
+									"    pm.expect(b[\"detail\"]).to.be.a(\"string\");",
+									"    pm.expect(b[\"errors\"]).to.be.an('array');",
+									"    pm.expect(b[\"instance\"]).to.be.a(\"string\");",
+									"    pm.expect(b[\"message\"]).to.be.a(\"string\");",
+									"    pm.expect(b[\"status\"]).to.be.a(\"string\");",
+									"    pm.expect(b[\"title\"]).to.be.a(\"string\");",
+									"    pm.expect(b[\"type\"]).to.be.a(\"string\");",
 									"});"
 								]
 							}
@@ -969,6 +1025,21 @@
 								"exec": [
 									"pm.test('own comment edited', function () {",
 									"    pm.expect(pm.response.code).to.be.oneOf([200, 201, 204]);",
+									"});",
+									"pm.test(\"the body has the recorded shape\", function () {",
+									"    if (pm.response.code !== 200) { return; }",
+									"    const b = pm.response.json();",
+									"    pm.expect(b).to.be.an('object');",
+									"    pm.expect(b[\"actorDisplayName\"]).to.be.a(\"string\");",
+									"    pm.expect(b[\"actorId\"]).to.be.a(\"string\");",
+									"    pm.expect(b[\"actorType\"]).to.be.a(\"string\");",
+									"    pm.expect(b[\"audienceGroups\"]).to.be.an('array');",
+									"    pm.expect(b[\"createdAt\"]).to.be.a(\"string\");",
+									"    pm.expect(b[\"editedAt\"]).to.be.a(\"string\");",
+									"    pm.expect(b[\"editedBy\"]).to.be.a(\"string\");",
+									"    pm.expect(b[\"editedByDisplayName\"]).to.be.a(\"string\");",
+									"    pm.expect(b[\"id\"]).to.be.a(\"number\");",
+									"    pm.expect(b[\"isCurrentUser\"]).to.be.a(\"boolean\");",
 									"});"
 								]
 							}
@@ -1005,6 +1076,21 @@
 								"exec": [
 									"pm.test('status updated', function () {",
 									"    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
+									"});",
+									"pm.test(\"the body has the recorded shape\", function () {",
+									"    if (pm.response.code !== 200) { return; }",
+									"    const b = pm.response.json();",
+									"    pm.expect(b).to.be.an('object');",
+									"    pm.expect(b[\"@self\"]).to.be.an('object');",
+									"    pm.expect(b).to.have.property(\"assignedTo\");",
+									"    pm.expect(b).to.have.property(\"billable\");",
+									"    pm.expect(b).to.have.property(\"blockedReason\");",
+									"    pm.expect(b).to.have.property(\"calendarEventUid\");",
+									"    pm.expect(b[\"checklist\"]).to.be.an('array');",
+									"    pm.expect(b).to.have.property(\"clientNote\");",
+									"    pm.expect(b[\"clientPreparation\"]).to.be.an('array');",
+									"    pm.expect(b).to.have.property(\"column\");",
+									"    pm.expect(b[\"columnOrder\"]).to.be.a(\"number\");",
 									"});"
 								]
 							}
@@ -1109,6 +1195,12 @@
 								"exec": [
 									"pm.test('own comment deleted', function () {",
 									"    pm.expect(pm.response.code).to.be.oneOf([200, 204]);",
+									"});",
+									"pm.test(\"the body has the recorded shape\", function () {",
+									"    if (pm.response.code !== 200) { return; }",
+									"    const b = pm.response.json();",
+									"    pm.expect(b).to.be.an('object');",
+									"    pm.expect(b[\"success\"]).to.be.a(\"boolean\");",
 									"});"
 								]
 							}
@@ -1265,6 +1357,19 @@
 								"exec": [
 									"pm.test('refused by the guard', function () {",
 									"    pm.response.to.have.status(422);",
+									"});",
+									"pm.test(\"the body has the recorded shape\", function () {",
+									"    if (pm.response.code !== 422) { return; }",
+									"    const b = pm.response.json();",
+									"    pm.expect(b).to.be.an('object');",
+									"    pm.expect(b.error || b.message).to.be.a('string').and.not.empty;",
+									"    pm.expect(b[\"detail\"]).to.be.a(\"string\");",
+									"    pm.expect(b[\"error\"]).to.be.a(\"string\");",
+									"    pm.expect(b[\"errors\"]).to.be.an('object');",
+									"    pm.expect(b[\"instance\"]).to.be.a(\"string\");",
+									"    pm.expect(b[\"status\"]).to.be.a(\"number\");",
+									"    pm.expect(b[\"title\"]).to.be.a(\"string\");",
+									"    pm.expect(b[\"type\"]).to.be.a(\"string\");",
 									"});"
 								]
 							}
@@ -1334,6 +1439,10 @@
 								"exec": [
 									"pm.test('phase removed', function () {",
 									"    pm.expect(pm.response.code).to.be.oneOf([200, 204]);",
+									"});",
+									"pm.test(\"the body has the recorded shape\", function () {",
+									"    if (pm.response.code !== 204) { return; }",
+									"    pm.expect((pm.response.headers.get('Content-Type') || '').split(';')[0].trim().toLowerCase()).to.eql(\"application/json\");",
 									"});"
 								]
 							}
@@ -1558,6 +1667,10 @@
 								"exec": [
 									"pm.test('line removed', function () {",
 									"    pm.expect(pm.response.code).to.be.oneOf([200, 204]);",
+									"});",
+									"pm.test(\"the body has the recorded shape\", function () {",
+									"    if (pm.response.code !== 204) { return; }",
+									"    pm.expect((pm.response.headers.get('Content-Type') || '').split(';')[0].trim().toLowerCase()).to.eql(\"application/json\");",
 									"});"
 								]
 							}
@@ -1590,6 +1703,10 @@
 								"exec": [
 									"pm.test('project removed', function () {",
 									"    pm.expect(pm.response.code).to.be.oneOf([200, 204]);",
+									"});",
+									"pm.test(\"the body has the recorded shape\", function () {",
+									"    if (pm.response.code !== 204) { return; }",
+									"    pm.expect((pm.response.headers.get('Content-Type') || '').split(';')[0].trim().toLowerCase()).to.eql(\"application/json\");",
 									"});"
 								]
 							}
@@ -1780,6 +1897,10 @@
 								"exec": [
 									"pm.test('task removed', function () {",
 									"    pm.expect(pm.response.code).to.be.oneOf([200, 204]);",
+									"});",
+									"pm.test(\"the body has the recorded shape\", function () {",
+									"    if (pm.response.code !== 204) { return; }",
+									"    pm.expect((pm.response.headers.get('Content-Type') || '').split(';')[0].trim().toLowerCase()).to.eql(\"application/json\");",
 									"});"
 								]
 							}
@@ -1812,6 +1933,10 @@
 								"exec": [
 									"pm.test('release removed', function () {",
 									"    pm.expect(pm.response.code).to.be.oneOf([200, 204]);",
+									"});",
+									"pm.test(\"the body has the recorded shape\", function () {",
+									"    if (pm.response.code !== 204) { return; }",
+									"    pm.expect((pm.response.headers.get('Content-Type') || '').split(';')[0].trim().toLowerCase()).to.eql(\"application/json\");",
 									"});"
 								]
 							}
@@ -1854,6 +1979,14 @@
 								"exec": [
 									"pm.test('sheets stored', function () {",
 									"    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
+									"});",
+									"pm.test(\"the body has the recorded shape\", function () {",
+									"    if (pm.response.code !== 200) { return; }",
+									"    const b = pm.response.json();",
+									"    pm.expect(b).to.be.an('object');",
+									"    pm.expect(b[\"activities\"]).to.be.a(\"number\");",
+									"    pm.expect(b[\"lessons\"]).to.be.a(\"number\");",
+									"    pm.expect(b[\"rooms\"]).to.be.a(\"number\");",
 									"});"
 								]
 							}
@@ -2063,6 +2196,10 @@
 								"exec": [
 									"pm.test('scenario removed', function () {",
 									"    pm.expect(pm.response.code).to.be.oneOf([200, 204]);",
+									"});",
+									"pm.test(\"the body has the recorded shape\", function () {",
+									"    if (pm.response.code !== 204) { return; }",
+									"    pm.expect((pm.response.headers.get('Content-Type') || '').split(';')[0].trim().toLowerCase()).to.eql(\"application/json\");",
 									"});"
 								]
 							}
@@ -2095,6 +2232,10 @@
 								"exec": [
 									"pm.test('wish removed', function () {",
 									"    pm.expect(pm.response.code).to.be.oneOf([200, 204]);",
+									"});",
+									"pm.test(\"the body has the recorded shape\", function () {",
+									"    if (pm.response.code !== 204) { return; }",
+									"    pm.expect((pm.response.headers.get('Content-Type') || '').split(';')[0].trim().toLowerCase()).to.eql(\"application/json\");",
 									"});"
 								]
 							}
@@ -2287,6 +2428,10 @@
 								"exec": [
 									"pm.test('task removed', function () {",
 									"    pm.expect(pm.response.code).to.be.oneOf([200, 204]);",
+									"});",
+									"pm.test(\"the body has the recorded shape\", function () {",
+									"    if (pm.response.code !== 204) { return; }",
+									"    pm.expect((pm.response.headers.get('Content-Type') || '').split(';')[0].trim().toLowerCase()).to.eql(\"application/json\");",
 									"});"
 								]
 							}
@@ -2319,6 +2464,10 @@
 								"exec": [
 									"pm.test('column removed', function () {",
 									"    pm.expect(pm.response.code).to.be.oneOf([200, 204]);",
+									"});",
+									"pm.test(\"the body has the recorded shape\", function () {",
+									"    if (pm.response.code !== 204) { return; }",
+									"    pm.expect((pm.response.headers.get('Content-Type') || '').split(';')[0].trim().toLowerCase()).to.eql(\"application/json\");",
 									"});"
 								]
 							}
@@ -2471,6 +2620,10 @@
 								"exec": [
 									"pm.test('saved filter removed', function () {",
 									"    pm.expect(pm.response.code).to.be.oneOf([200, 204]);",
+									"});",
+									"pm.test(\"the body has the recorded shape\", function () {",
+									"    if (pm.response.code !== 204) { return; }",
+									"    pm.expect((pm.response.headers.get('Content-Type') || '').split(';')[0].trim().toLowerCase()).to.eql(\"application/json\");",
 									"});"
 								]
 							}
@@ -2508,7 +2661,20 @@
 								"type": "text/javascript",
 								"exec": [
 									"pm.collectionVariables.set('cpv_password', 'Nm-' + Math.random().toString(36).slice(2) + '-Cpv-42!');",
-									"pm.test('server answers', function () { pm.expect(pm.response.code).to.equal(200); });"
+									"pm.test('server answers', function () { pm.expect(pm.response.code).to.equal(200); });",
+									"pm.test(\"the body has the recorded shape\", function () {",
+									"    if (pm.response.code !== 200) { return; }",
+									"    const b = pm.response.json();",
+									"    pm.expect(b).to.be.an('object');",
+									"    pm.expect(b[\"edition\"]).to.be.a(\"string\");",
+									"    pm.expect(b[\"extendedSupport\"]).to.be.a(\"boolean\");",
+									"    pm.expect(b[\"installed\"]).to.be.a(\"boolean\");",
+									"    pm.expect(b[\"maintenance\"]).to.be.a(\"boolean\");",
+									"    pm.expect(b[\"needsDbUpgrade\"]).to.be.a(\"boolean\");",
+									"    pm.expect(b[\"productname\"]).to.be.a(\"string\");",
+									"    pm.expect(b[\"version\"]).to.be.a(\"string\");",
+									"    pm.expect(b[\"versionstring\"]).to.be.a(\"string\");",
+									"});"
 								]
 							}
 						}
@@ -2544,6 +2710,10 @@
 								"exec": [
 									"pm.test('user exists', function () {",
 									"    pm.expect(pm.response.code).to.be.oneOf([200, 400]);",
+									"});",
+									"pm.test(\"the body has the recorded shape\", function () {",
+									"    if (pm.response.code !== 200) { return; }",
+									"    pm.expect((pm.response.headers.get('Content-Type') || '').split(';')[0].trim().toLowerCase()).to.eql(\"application/xml\");",
 									"});"
 								]
 							}
@@ -2580,6 +2750,10 @@
 								"exec": [
 									"pm.test('user exists', function () {",
 									"    pm.expect(pm.response.code).to.be.oneOf([200, 400]);",
+									"});",
+									"pm.test(\"the body has the recorded shape\", function () {",
+									"    if (pm.response.code !== 200) { return; }",
+									"    pm.expect((pm.response.headers.get('Content-Type') || '').split(';')[0].trim().toLowerCase()).to.eql(\"application/xml\");",
 									"});"
 								]
 							}
@@ -2656,6 +2830,19 @@
 								"exec": [
 									"pm.test('refused by the schema', function () {",
 									"    pm.expect(pm.response.code).to.be.oneOf([400, 422]);",
+									"});",
+									"pm.test(\"the body has the recorded shape\", function () {",
+									"    if (pm.response.code !== 400) { return; }",
+									"    const b = pm.response.json();",
+									"    pm.expect(b).to.be.an('object');",
+									"    pm.expect(b.error || b.message).to.be.a('string').and.not.empty;",
+									"    pm.expect(b[\"detail\"]).to.be.a(\"string\");",
+									"    pm.expect(b[\"errors\"]).to.be.an('array');",
+									"    pm.expect(b[\"instance\"]).to.be.a(\"string\");",
+									"    pm.expect(b[\"message\"]).to.be.a(\"string\");",
+									"    pm.expect(b[\"status\"]).to.be.a(\"string\");",
+									"    pm.expect(b[\"title\"]).to.be.a(\"string\");",
+									"    pm.expect(b[\"type\"]).to.be.a(\"string\");",
 									"});"
 								]
 							}
@@ -2703,6 +2890,17 @@
 								"exec": [
 									"pm.test('shared with the viewer', function () {",
 									"    pm.expect(pm.response.code).to.equal(200);",
+									"});",
+									"pm.test(\"the body has the recorded shape\", function () {",
+									"    if (pm.response.code !== 200) { return; }",
+									"    const b = pm.response.json();",
+									"    pm.expect(b).to.be.an('object');",
+									"    pm.expect(b[\"@self\"]).to.be.an('object');",
+									"    pm.expect(b[\"id\"]).to.be.a(\"string\");",
+									"    pm.expect(b[\"members\"]).to.be.an('array');",
+									"    pm.expect(b[\"owner\"]).to.be.a(\"string\");",
+									"    pm.expect(b[\"projects\"]).to.be.an('array');",
+									"    pm.expect(b[\"title\"]).to.be.a(\"string\");",
 									"});"
 								]
 							}
@@ -2753,6 +2951,18 @@
 								"exec": [
 									"pm.test('refused for someone it is not shared with', function () {",
 									"    pm.expect(pm.response.code).to.be.oneOf([403, 404]);",
+									"});",
+									"pm.test(\"the body has the recorded shape\", function () {",
+									"    if (pm.response.code !== 404) { return; }",
+									"    const b = pm.response.json();",
+									"    pm.expect(b).to.be.an('object');",
+									"    pm.expect(b.error || b.message).to.be.a('string').and.not.empty;",
+									"    pm.expect(b[\"detail\"]).to.be.a(\"string\");",
+									"    pm.expect(b[\"error\"]).to.be.a(\"string\");",
+									"    pm.expect(b[\"instance\"]).to.be.a(\"string\");",
+									"    pm.expect(b[\"status\"]).to.be.a(\"number\");",
+									"    pm.expect(b[\"title\"]).to.be.a(\"string\");",
+									"    pm.expect(b[\"type\"]).to.be.a(\"string\");",
 									"});"
 								]
 							}
@@ -2807,6 +3017,18 @@
 								"exec": [
 									"pm.test('only the owner changes the view', function () {",
 									"    pm.expect(pm.response.code).to.be.oneOf([403, 404]);",
+									"});",
+									"pm.test(\"the body has the recorded shape\", function () {",
+									"    if (pm.response.code !== 403) { return; }",
+									"    const b = pm.response.json();",
+									"    pm.expect(b).to.be.an('object');",
+									"    pm.expect(b.error || b.message).to.be.a('string').and.not.empty;",
+									"    pm.expect(b[\"detail\"]).to.be.a(\"string\");",
+									"    pm.expect(b[\"error\"]).to.be.a(\"string\");",
+									"    pm.expect(b[\"instance\"]).to.be.a(\"string\");",
+									"    pm.expect(b[\"status\"]).to.be.a(\"number\");",
+									"    pm.expect(b[\"title\"]).to.be.a(\"string\");",
+									"    pm.expect(b[\"type\"]).to.be.a(\"string\");",
 									"});"
 								]
 							}
@@ -2875,6 +3097,10 @@
 								"exec": [
 									"pm.test('deleted', function () {",
 									"    pm.expect(pm.response.code).to.be.oneOf([200, 204]);",
+									"});",
+									"pm.test(\"the body has the recorded shape\", function () {",
+									"    if (pm.response.code !== 204) { return; }",
+									"    pm.expect((pm.response.headers.get('Content-Type') || '').split(';')[0].trim().toLowerCase()).to.eql(\"application/json\");",
 									"});"
 								]
 							}
@@ -2905,7 +3131,11 @@
 							"script": {
 								"type": "text/javascript",
 								"exec": [
-									"pm.test('removed', function () { pm.expect(pm.response.code).to.be.oneOf([200, 404]); });"
+									"pm.test('removed', function () { pm.expect(pm.response.code).to.be.oneOf([200, 404]); });",
+									"pm.test(\"the body has the recorded shape\", function () {",
+									"    if (pm.response.code !== 200) { return; }",
+									"    pm.expect((pm.response.headers.get('Content-Type') || '').split(';')[0].trim().toLowerCase()).to.eql(\"application/xml\");",
+									"});"
 								]
 							}
 						}
@@ -2935,7 +3165,11 @@
 							"script": {
 								"type": "text/javascript",
 								"exec": [
-									"pm.test('removed', function () { pm.expect(pm.response.code).to.be.oneOf([200, 404]); });"
+									"pm.test('removed', function () { pm.expect(pm.response.code).to.be.oneOf([200, 404]); });",
+									"pm.test(\"the body has the recorded shape\", function () {",
+									"    if (pm.response.code !== 200) { return; }",
+									"    pm.expect((pm.response.headers.get('Content-Type') || '').split(';')[0].trim().toLowerCase()).to.eql(\"application/xml\");",
+									"});"
 								]
 							}
 						}
@@ -2971,7 +3205,20 @@
 								"type": "text/javascript",
 								"exec": [
 									"pm.collectionVariables.set('fl_password', 'Nm-' + Math.random().toString(36).slice(2) + '-Fl-42!');",
-									"pm.test('server answers', function () { pm.expect(pm.response.code).to.equal(200); });"
+									"pm.test('server answers', function () { pm.expect(pm.response.code).to.equal(200); });",
+									"pm.test(\"the body has the recorded shape\", function () {",
+									"    if (pm.response.code !== 200) { return; }",
+									"    const b = pm.response.json();",
+									"    pm.expect(b).to.be.an('object');",
+									"    pm.expect(b[\"edition\"]).to.be.a(\"string\");",
+									"    pm.expect(b[\"extendedSupport\"]).to.be.a(\"boolean\");",
+									"    pm.expect(b[\"installed\"]).to.be.a(\"boolean\");",
+									"    pm.expect(b[\"maintenance\"]).to.be.a(\"boolean\");",
+									"    pm.expect(b[\"needsDbUpgrade\"]).to.be.a(\"boolean\");",
+									"    pm.expect(b[\"productname\"]).to.be.a(\"string\");",
+									"    pm.expect(b[\"version\"]).to.be.a(\"string\");",
+									"    pm.expect(b[\"versionstring\"]).to.be.a(\"string\");",
+									"});"
 								]
 							}
 						}
@@ -3007,6 +3254,10 @@
 								"exec": [
 									"pm.test('user exists', function () {",
 									"    pm.expect(pm.response.code).to.be.oneOf([200, 400]);",
+									"});",
+									"pm.test(\"the body has the recorded shape\", function () {",
+									"    if (pm.response.code !== 200) { return; }",
+									"    pm.expect((pm.response.headers.get('Content-Type') || '').split(';')[0].trim().toLowerCase()).to.eql(\"application/xml\");",
 									"});"
 								]
 							}
@@ -3125,6 +3376,19 @@
 								"exec": [
 									"pm.test('no second link', function () {",
 									"    pm.expect(pm.response.code).to.be.oneOf([400, 409, 422]);",
+									"});",
+									"pm.test(\"the body has the recorded shape\", function () {",
+									"    if (pm.response.code !== 422) { return; }",
+									"    const b = pm.response.json();",
+									"    pm.expect(b).to.be.an('object');",
+									"    pm.expect(b.error || b.message).to.be.a('string').and.not.empty;",
+									"    pm.expect(b[\"detail\"]).to.be.a(\"string\");",
+									"    pm.expect(b[\"error\"]).to.be.a(\"string\");",
+									"    pm.expect(b[\"errors\"]).to.be.an('object');",
+									"    pm.expect(b[\"instance\"]).to.be.a(\"string\");",
+									"    pm.expect(b[\"status\"]).to.be.a(\"number\");",
+									"    pm.expect(b[\"title\"]).to.be.a(\"string\");",
+									"    pm.expect(b[\"type\"]).to.be.a(\"string\");",
 									"});"
 								]
 							}
@@ -3161,6 +3425,19 @@
 								"exec": [
 									"pm.test('no link without a task', function () {",
 									"    pm.expect(pm.response.code).to.be.oneOf([400, 422]);",
+									"});",
+									"pm.test(\"the body has the recorded shape\", function () {",
+									"    if (pm.response.code !== 422) { return; }",
+									"    const b = pm.response.json();",
+									"    pm.expect(b).to.be.an('object');",
+									"    pm.expect(b.error || b.message).to.be.a('string').and.not.empty;",
+									"    pm.expect(b[\"detail\"]).to.be.a(\"string\");",
+									"    pm.expect(b[\"error\"]).to.be.a(\"string\");",
+									"    pm.expect(b[\"errors\"]).to.be.an('object');",
+									"    pm.expect(b[\"instance\"]).to.be.a(\"string\");",
+									"    pm.expect(b[\"status\"]).to.be.a(\"number\");",
+									"    pm.expect(b[\"title\"]).to.be.a(\"string\");",
+									"    pm.expect(b[\"type\"]).to.be.a(\"string\");",
 									"});"
 								]
 							}
@@ -3208,6 +3485,18 @@
 								"exec": [
 									"pm.test('refused for someone outside the project', function () {",
 									"    pm.expect(pm.response.code).to.be.oneOf([403, 404]);",
+									"});",
+									"pm.test(\"the body has the recorded shape\", function () {",
+									"    if (pm.response.code !== 404) { return; }",
+									"    const b = pm.response.json();",
+									"    pm.expect(b).to.be.an('object');",
+									"    pm.expect(b.error || b.message).to.be.a('string').and.not.empty;",
+									"    pm.expect(b[\"detail\"]).to.be.a(\"string\");",
+									"    pm.expect(b[\"error\"]).to.be.a(\"string\");",
+									"    pm.expect(b[\"instance\"]).to.be.a(\"string\");",
+									"    pm.expect(b[\"status\"]).to.be.a(\"number\");",
+									"    pm.expect(b[\"title\"]).to.be.a(\"string\");",
+									"    pm.expect(b[\"type\"]).to.be.a(\"string\");",
 									"});"
 								]
 							}
@@ -3241,7 +3530,11 @@
 							"script": {
 								"type": "text/javascript",
 								"exec": [
-									"pm.test('removed', function () { pm.expect(pm.response.code).to.be.oneOf([200, 204]); });"
+									"pm.test('removed', function () { pm.expect(pm.response.code).to.be.oneOf([200, 204]); });",
+									"pm.test(\"the body has the recorded shape\", function () {",
+									"    if (pm.response.code !== 204) { return; }",
+									"    pm.expect((pm.response.headers.get('Content-Type') || '').split(';')[0].trim().toLowerCase()).to.eql(\"application/json\");",
+									"});"
 								]
 							}
 						}
@@ -3271,7 +3564,11 @@
 							"script": {
 								"type": "text/javascript",
 								"exec": [
-									"pm.test('removed', function () { pm.expect(pm.response.code).to.be.oneOf([200, 204]); });"
+									"pm.test('removed', function () { pm.expect(pm.response.code).to.be.oneOf([200, 204]); });",
+									"pm.test(\"the body has the recorded shape\", function () {",
+									"    if (pm.response.code !== 204) { return; }",
+									"    pm.expect((pm.response.headers.get('Content-Type') || '').split(';')[0].trim().toLowerCase()).to.eql(\"application/json\");",
+									"});"
 								]
 							}
 						}
@@ -3301,7 +3598,11 @@
 							"script": {
 								"type": "text/javascript",
 								"exec": [
-									"pm.test('removed', function () { pm.expect(pm.response.code).to.be.oneOf([200, 404]); });"
+									"pm.test('removed', function () { pm.expect(pm.response.code).to.be.oneOf([200, 404]); });",
+									"pm.test(\"the body has the recorded shape\", function () {",
+									"    if (pm.response.code !== 200) { return; }",
+									"    pm.expect((pm.response.headers.get('Content-Type') || '').split(';')[0].trim().toLowerCase()).to.eql(\"application/xml\");",
+									"});"
 								]
 							}
 						}
@@ -3667,6 +3968,10 @@
 								"exec": [
 									"pm.test('the task is removed', function () {",
 									"    pm.expect(pm.response.code).to.be.oneOf([200, 204]);",
+									"});",
+									"pm.test(\"the body has the recorded shape\", function () {",
+									"    if (pm.response.code !== 204) { return; }",
+									"    pm.expect((pm.response.headers.get('Content-Type') || '').split(';')[0].trim().toLowerCase()).to.eql(\"application/json\");",
 									"});"
 								]
 							}
@@ -3704,6 +4009,12 @@
 								"exec": [
 									"pm.test('the outsider is removed', function () {",
 									"    pm.response.to.have.status(200);",
+									"});",
+									"pm.test(\"the body has the recorded shape\", function () {",
+									"    if (pm.response.code !== 200) { return; }",
+									"    const b = pm.response.json();",
+									"    pm.expect(b).to.be.an('object');",
+									"    pm.expect(b[\"ocs\"]).to.be.an('object');",
 									"});"
 								]
 							}
@@ -3756,6 +4067,12 @@
 								"exec": [
 									"pm.test('the app password is revoked', function () {",
 									"    pm.response.to.have.status(200);",
+									"});",
+									"pm.test(\"the body has the recorded shape\", function () {",
+									"    if (pm.response.code !== 200) { return; }",
+									"    const b = pm.response.json();",
+									"    pm.expect(b).to.be.an('object');",
+									"    pm.expect(b[\"ocs\"]).to.be.an('object');",
 									"});"
 								]
 							}
@@ -3796,7 +4113,20 @@
 								"type": "text/javascript",
 								"exec": [
 									"pm.collectionVariables.set('pex_password', 'Nm-' + Math.random().toString(36).slice(2) + '-Pex-42!');",
-									"pm.test('server answers', function () { pm.expect(pm.response.code).to.equal(200); });"
+									"pm.test('server answers', function () { pm.expect(pm.response.code).to.equal(200); });",
+									"pm.test(\"the body has the recorded shape\", function () {",
+									"    if (pm.response.code !== 200) { return; }",
+									"    const b = pm.response.json();",
+									"    pm.expect(b).to.be.an('object');",
+									"    pm.expect(b[\"edition\"]).to.be.a(\"string\");",
+									"    pm.expect(b[\"extendedSupport\"]).to.be.a(\"boolean\");",
+									"    pm.expect(b[\"installed\"]).to.be.a(\"boolean\");",
+									"    pm.expect(b[\"maintenance\"]).to.be.a(\"boolean\");",
+									"    pm.expect(b[\"needsDbUpgrade\"]).to.be.a(\"boolean\");",
+									"    pm.expect(b[\"productname\"]).to.be.a(\"string\");",
+									"    pm.expect(b[\"version\"]).to.be.a(\"string\");",
+									"    pm.expect(b[\"versionstring\"]).to.be.a(\"string\");",
+									"});"
 								]
 							}
 						}
@@ -3832,6 +4162,10 @@
 								"exec": [
 									"pm.test('user exists', function () {",
 									"    pm.expect(pm.response.code).to.be.oneOf([200, 400]);",
+									"});",
+									"pm.test(\"the body has the recorded shape\", function () {",
+									"    if (pm.response.code !== 200) { return; }",
+									"    pm.expect((pm.response.headers.get('Content-Type') || '').split(';')[0].trim().toLowerCase()).to.eql(\"application/xml\");",
 									"});"
 								]
 							}
@@ -3868,6 +4202,10 @@
 								"exec": [
 									"pm.test('user exists', function () {",
 									"    pm.expect(pm.response.code).to.be.oneOf([200, 400]);",
+									"});",
+									"pm.test(\"the body has the recorded shape\", function () {",
+									"    if (pm.response.code !== 200) { return; }",
+									"    pm.expect((pm.response.headers.get('Content-Type') || '').split(';')[0].trim().toLowerCase()).to.eql(\"application/xml\");",
 									"});"
 								]
 							}
@@ -4067,6 +4405,17 @@
 								"exec": [
 									"pm.test('unknown project', function () {",
 									"    pm.expect(pm.response.code).to.equal(404);",
+									"});",
+									"pm.test(\"the body has the recorded shape\", function () {",
+									"    if (pm.response.code !== 404) { return; }",
+									"    const b = pm.response.json();",
+									"    pm.expect(b).to.be.an('object');",
+									"    pm.expect(b.error || b.message).to.be.a('string').and.not.empty;",
+									"    pm.expect(b[\"detail\"]).to.be.a(\"string\");",
+									"    pm.expect(b[\"error\"]).to.be.a(\"string\");",
+									"    pm.expect(b[\"status\"]).to.be.a(\"number\");",
+									"    pm.expect(b[\"title\"]).to.be.a(\"string\");",
+									"    pm.expect(b[\"type\"]).to.be.a(\"string\");",
 									"});"
 								]
 							}
@@ -4100,7 +4449,11 @@
 							"script": {
 								"type": "text/javascript",
 								"exec": [
-									"pm.test('removed', function () { pm.expect(pm.response.code).to.be.oneOf([200, 204, 404]); });"
+									"pm.test('removed', function () { pm.expect(pm.response.code).to.be.oneOf([200, 204, 404]); });",
+									"pm.test(\"the body has the recorded shape\", function () {",
+									"    if (pm.response.code !== 204) { return; }",
+									"    pm.expect((pm.response.headers.get('Content-Type') || '').split(';')[0].trim().toLowerCase()).to.eql(\"application/json\");",
+									"});"
 								]
 							}
 						}
@@ -4130,7 +4483,11 @@
 							"script": {
 								"type": "text/javascript",
 								"exec": [
-									"pm.test('removed', function () { pm.expect(pm.response.code).to.be.oneOf([200, 404]); });"
+									"pm.test('removed', function () { pm.expect(pm.response.code).to.be.oneOf([200, 404]); });",
+									"pm.test(\"the body has the recorded shape\", function () {",
+									"    if (pm.response.code !== 200) { return; }",
+									"    pm.expect((pm.response.headers.get('Content-Type') || '').split(';')[0].trim().toLowerCase()).to.eql(\"application/xml\");",
+									"});"
 								]
 							}
 						}
@@ -4160,7 +4517,11 @@
 							"script": {
 								"type": "text/javascript",
 								"exec": [
-									"pm.test('removed', function () { pm.expect(pm.response.code).to.be.oneOf([200, 404]); });"
+									"pm.test('removed', function () { pm.expect(pm.response.code).to.be.oneOf([200, 404]); });",
+									"pm.test(\"the body has the recorded shape\", function () {",
+									"    if (pm.response.code !== 200) { return; }",
+									"    pm.expect((pm.response.headers.get('Content-Type') || '').split(';')[0].trim().toLowerCase()).to.eql(\"application/xml\");",
+									"});"
 								]
 							}
 						}
@@ -4397,6 +4758,11 @@
 								"exec": [
 									"pm.test('link revoked', function () {",
 									"    pm.response.to.have.status(200);",
+									"});",
+									"pm.test(\"the body has the recorded shape\", function () {",
+									"    if (pm.response.code !== 200) { return; }",
+									"    const b = pm.response.json();",
+									"    pm.expect(b).to.be.an('array');",
 									"});"
 								]
 							}
@@ -4422,6 +4788,18 @@
 								"exec": [
 									"pm.test('revoked anchor is gone', function () {",
 									"    pm.response.to.have.status(404);",
+									"});",
+									"pm.test(\"the body has the recorded shape\", function () {",
+									"    if (pm.response.code !== 404) { return; }",
+									"    const b = pm.response.json();",
+									"    pm.expect(b).to.be.an('object');",
+									"    pm.expect(b.error || b.message).to.be.a('string').and.not.empty;",
+									"    pm.expect(b[\"detail\"]).to.be.a(\"string\");",
+									"    pm.expect(b[\"instance\"]).to.be.a(\"string\");",
+									"    pm.expect(b[\"message\"]).to.be.a(\"string\");",
+									"    pm.expect(b[\"status\"]).to.be.a(\"number\");",
+									"    pm.expect(b[\"title\"]).to.be.a(\"string\");",
+									"    pm.expect(b[\"type\"]).to.be.a(\"string\");",
 									"});"
 								]
 							}
@@ -4506,6 +4884,18 @@
 								"exec": [
 									"pm.test('expired anchor is gone', function () {",
 									"    pm.response.to.have.status(404);",
+									"});",
+									"pm.test(\"the body has the recorded shape\", function () {",
+									"    if (pm.response.code !== 404) { return; }",
+									"    const b = pm.response.json();",
+									"    pm.expect(b).to.be.an('object');",
+									"    pm.expect(b.error || b.message).to.be.a('string').and.not.empty;",
+									"    pm.expect(b[\"detail\"]).to.be.a(\"string\");",
+									"    pm.expect(b[\"instance\"]).to.be.a(\"string\");",
+									"    pm.expect(b[\"message\"]).to.be.a(\"string\");",
+									"    pm.expect(b[\"status\"]).to.be.a(\"number\");",
+									"    pm.expect(b[\"title\"]).to.be.a(\"string\");",
+									"    pm.expect(b[\"type\"]).to.be.a(\"string\");",
 									"});"
 								]
 							}
@@ -4538,6 +4928,10 @@
 								"exec": [
 									"pm.test('view deleted', function () {",
 									"    pm.expect(pm.response.code).to.be.oneOf([200, 204]);",
+									"});",
+									"pm.test(\"the body has the recorded shape\", function () {",
+									"    if (pm.response.code !== 204) { return; }",
+									"    pm.expect((pm.response.headers.get('Content-Type') || '').split(';')[0].trim().toLowerCase()).to.eql(\"application/json\");",
 									"});"
 								]
 							}
@@ -4570,6 +4964,10 @@
 								"exec": [
 									"pm.test('task deleted', function () {",
 									"    pm.expect(pm.response.code).to.be.oneOf([200, 204]);",
+									"});",
+									"pm.test(\"the body has the recorded shape\", function () {",
+									"    if (pm.response.code !== 204) { return; }",
+									"    pm.expect((pm.response.headers.get('Content-Type') || '').split(';')[0].trim().toLowerCase()).to.eql(\"application/json\");",
 									"});"
 								]
 							}
@@ -4602,6 +5000,10 @@
 								"exec": [
 									"pm.test('column deleted', function () {",
 									"    pm.expect(pm.response.code).to.be.oneOf([200, 204]);",
+									"});",
+									"pm.test(\"the body has the recorded shape\", function () {",
+									"    if (pm.response.code !== 204) { return; }",
+									"    pm.expect((pm.response.headers.get('Content-Type') || '').split(';')[0].trim().toLowerCase()).to.eql(\"application/json\");",
 									"});"
 								]
 							}
