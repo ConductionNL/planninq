@@ -22,6 +22,7 @@ const RUN = Date.now().toString(36).slice(-6)
 const BRAM = `bram-${RUN}`
 
 test.describe('Board filters', () => {
+	// @e2e kanban-board::board-filter
 	test('filter by priority and assignee, is not, a reload and a copied link keep it, and a saved filter round-trips', async ({ page, context }) => {
 		const api = await adminApi()
 		const made: Array<[string, string]> = []
