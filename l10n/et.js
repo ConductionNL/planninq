@@ -1803,7 +1803,9 @@ OC.L10N.register(
         "Blocked reason": "Blokeeringu põhjus",
         "Why the task is blocked, as the person who marked it wrote it. Only meaningful while the status is blocked; cleared when the task is unblocked.": "Miks ülesanne on blokeeritud, nagu selle blokeerija kirjutas. Kehtib ainult seni, kuni olek on blokeeritud; kustutatakse blokeeringu eemaldamisel.",
         "The filter: assignee, label, priority, due date and blocked, each with is or is not and its values": "Filter: täitja, silt, prioriteet, tähtaeg ja blokeeritud, igaüks väärtusega on või ei ole ja oma väärtustega",
-        "Comments and files": "Kommentaarid ja failid"
+        "Comments and files": "Kommentaarid ja failid",
+        "No columns yet": "Veerge veel pole",
+        "WIP limit ({limit}) exceeded": "WIP-piirang ({limit}) on ületatud"
     },
     "nplurals=2; plural=(n != 1);"
 )

@@ -1862,7 +1862,9 @@
         "Blocked reason": "Разлог блокаде",
         "Why the task is blocked, as the person who marked it wrote it. Only meaningful while the status is blocked; cleared when the task is unblocked.": "Зашто је задатак блокиран, како је написала особа која га је блокирала. Важи само док је статус блокиран; брише се када се блокада уклони.",
         "The filter: assignee, label, priority, due date and blocked, each with is or is not and its values": "Филтер: извршилац, ознака, приоритет, рок и блокирано, сваки са јесте или није и његовим вредностима",
-        "Comments and files": "Коментари и датотеке"
+        "Comments and files": "Коментари и датотеке",
+        "No columns yet": "Још нема колона",
+        "WIP limit ({limit}) exceeded": "WIP ограничење ({limit}) је прекорачено"
     },
     "plurals": null
 }

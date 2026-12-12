@@ -1815,7 +1815,9 @@ OC.L10N.register(
         "Blocked reason": "Reden van blokkade",
         "Why the task is blocked, as the person who marked it wrote it. Only meaningful while the status is blocked; cleared when the task is unblocked.": "Waarom de taak geblokkeerd is, zoals degene die haar blokkeerde het schreef. Alleen van betekenis zolang de status geblokkeerd is; wordt gewist als de blokkade wordt opgeheven.",
         "The filter: assignee, label, priority, due date and blocked, each with is or is not and its values": "Het filter: toegewezen persoon, label, prioriteit, einddatum en geblokkeerd, elk met is of is niet en de bijbehorende waarden",
-        "Comments and files": "Reacties en bestanden"
+        "Comments and files": "Reacties en bestanden",
+        "No columns yet": "Nog geen kolommen",
+        "WIP limit ({limit}) exceeded": "WIP-limiet ({limit}) overschreden"
     },
     "nplurals=2; plural=(n != 1);"
 )

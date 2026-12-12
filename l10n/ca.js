@@ -1803,7 +1803,9 @@ OC.L10N.register(
         "Blocked reason": "Motiu del bloqueig",
         "Why the task is blocked, as the person who marked it wrote it. Only meaningful while the status is blocked; cleared when the task is unblocked.": "Per què la tasca està bloquejada, tal com ho va escriure qui la va bloquejar. Només té sentit mentre l'estat sigui bloquejat; s'esborra quan es desbloqueja la tasca.",
         "The filter: assignee, label, priority, due date and blocked, each with is or is not and its values": "El filtre: persona assignada, etiqueta, prioritat, data de venciment i bloquejada, cadascun amb és o no és i els seus valors",
-        "Comments and files": "Comentaris i fitxers"
+        "Comments and files": "Comentaris i fitxers",
+        "No columns yet": "Encara no hi ha columnes",
+        "WIP limit ({limit}) exceeded": "S'ha superat el límit de WIP ({limit})"
     },
     "nplurals=2; plural=(n != 1);"
 )

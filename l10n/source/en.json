@@ -1826,7 +1826,9 @@
         "Blocked reason": "Blocked reason",
         "Why the task is blocked, as the person who marked it wrote it. Only meaningful while the status is blocked; cleared when the task is unblocked.": "Why the task is blocked, as the person who marked it wrote it. Only meaningful while the status is blocked; cleared when the task is unblocked.",
         "The filter: assignee, label, priority, due date and blocked, each with is or is not and its values": "The filter: assignee, label, priority, due date and blocked, each with is or is not and its values",
-        "Comments and files": "Comments and files"
+        "Comments and files": "Comments and files",
+        "No columns yet": "No columns yet",
+        "WIP limit ({limit}) exceeded": "WIP limit ({limit}) exceeded"
     },
     "plurals": {},
     "pluralForm": "nplurals=2; plural=(n != 1);"

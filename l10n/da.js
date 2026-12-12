@@ -1803,7 +1803,9 @@ OC.L10N.register(
         "Blocked reason": "Årsag til blokering",
         "Why the task is blocked, as the person who marked it wrote it. Only meaningful while the status is blocked; cleared when the task is unblocked.": "Hvorfor opgaven er blokeret, som den person der blokerede den skrev det. Gælder kun, mens status er blokeret; ryddes, når blokeringen ophæves.",
         "The filter: assignee, label, priority, due date and blocked, each with is or is not and its values": "Filteret: ansvarlig, etiket, prioritet, forfaldsdato og blokeret, hver med er eller er ikke og dens værdier",
-        "Comments and files": "Kommentarer og filer"
+        "Comments and files": "Kommentarer og filer",
+        "No columns yet": "Ingen kolonner endnu",
+        "WIP limit ({limit}) exceeded": "WIP-grænsen ({limit}) er overskredet"
     },
     "nplurals=2; plural=(n != 1);"
 )

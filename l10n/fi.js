@@ -1803,7 +1803,9 @@ OC.L10N.register(
         "Blocked reason": "Eston syy",
         "Why the task is blocked, as the person who marked it wrote it. Only meaningful while the status is blocked; cleared when the task is unblocked.": "Miksi tehtävä on estetty, kuten eston asettaja sen kirjoitti. Merkityksellinen vain, kun tila on estetty; tyhjennetään, kun esto poistetaan.",
         "The filter: assignee, label, priority, due date and blocked, each with is or is not and its values": "Suodatin: vastuuhenkilö, tunniste, prioriteetti, eräpäivä ja estetty, kukin ehdolla on tai ei ole ja sen arvoilla",
-        "Comments and files": "Kommentit ja tiedostot"
+        "Comments and files": "Kommentit ja tiedostot",
+        "No columns yet": "Ei vielä sarakkeita",
+        "WIP limit ({limit}) exceeded": "WIP-raja ({limit}) ylitetty"
     },
     "nplurals=2; plural=(n != 1);"
 )

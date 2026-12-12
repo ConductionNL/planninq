@@ -1803,7 +1803,9 @@ OC.L10N.register(
         "Blocked reason": "Grond vun der Blockéierung",
         "Why the task is blocked, as the person who marked it wrote it. Only meaningful while the status is blocked; cleared when the task is unblocked.": "Firwat d'Aufgab blockéiert ass, esou wéi déi Persoun et geschriwwen huet, déi se blockéiert huet. Gëlt nëmme soulaang de Status blockéiert ass; gëtt geläscht, wann d'Blockéierung opgehuewe gëtt.",
         "The filter: assignee, label, priority, due date and blocked, each with is or is not and its values": "De Filter: zoustänneg Persoun, Label, Prioritéit, Fälligkeetsdatum a blockéiert, all mat ass oder ass net an hire Wäerter",
-        "Comments and files": "Kommentaren a Fichieren"
+        "Comments and files": "Kommentaren a Fichieren",
+        "No columns yet": "Nach keng Kolonnen",
+        "WIP limit ({limit}) exceeded": "WIP-Limit ({limit}) iwwerschratt"
     },
     "nplurals=2; plural=(n != 1);"
 )

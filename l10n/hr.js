@@ -1803,7 +1803,9 @@ OC.L10N.register(
         "Blocked reason": "Razlog blokade",
         "Why the task is blocked, as the person who marked it wrote it. Only meaningful while the status is blocked; cleared when the task is unblocked.": "Zašto je zadatak blokiran, kako je napisala osoba koja ga je blokirala. Vrijedi samo dok je status blokiran; briše se kad se blokada ukloni.",
         "The filter: assignee, label, priority, due date and blocked, each with is or is not and its values": "Filtar: izvršitelj, oznaka, prioritet, rok i blokirano, svaki s jest ili nije i njegovim vrijednostima",
-        "Comments and files": "Komentari i datoteke"
+        "Comments and files": "Komentari i datoteke",
+        "No columns yet": "Još nema stupaca",
+        "WIP limit ({limit}) exceeded": "WIP ograničenje ({limit}) je prekoračeno"
     },
     "nplurals=2; plural=(n != 1);"
 )

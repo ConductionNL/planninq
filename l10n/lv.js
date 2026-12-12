@@ -1803,7 +1803,9 @@ OC.L10N.register(
         "Blocked reason": "Bloķēšanas iemesls",
         "Why the task is blocked, as the person who marked it wrote it. Only meaningful while the status is blocked; cleared when the task is unblocked.": "Kāpēc uzdevums ir bloķēts, kā to uzrakstīja persona, kas to bloķēja. Nozīmīgs tikai, kamēr statuss ir bloķēts; tiek notīrīts, kad bloķēšana tiek atcelta.",
         "The filter: assignee, label, priority, due date and blocked, each with is or is not and its values": "Filtrs: izpildītājs, birka, prioritāte, termiņš un bloķēts, katrs ar ir vai nav un tā vērtībām",
-        "Comments and files": "Komentāri un faili"
+        "Comments and files": "Komentāri un faili",
+        "No columns yet": "Kolonnu vēl nav",
+        "WIP limit ({limit}) exceeded": "WIP limits ({limit}) ir pārsniegts"
     },
     "nplurals=2; plural=(n != 1);"
 )

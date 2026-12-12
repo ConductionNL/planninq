@@ -1847,7 +1847,9 @@
         "Blocked reason": "Arsyeja e bllokimit",
         "Why the task is blocked, as the person who marked it wrote it. Only meaningful while the status is blocked; cleared when the task is unblocked.": "Pse detyra është e bllokuar, siç e shkroi personi që e bllokoi. Ka kuptim vetëm sa kohë që statusi është i bllokuar; fshihet kur detyra zhbllokohet.",
         "The filter: assignee, label, priority, due date and blocked, each with is or is not and its values": "Filtri: i caktuari, etiketa, përparësia, afati dhe e bllokuar, secili me është ose nuk është dhe vlerat e tij",
-        "Comments and files": "Komente dhe skedarë"
+        "Comments and files": "Komente dhe skedarë",
+        "No columns yet": "Ende nuk ka kolona",
+        "WIP limit ({limit}) exceeded": "Kufiri WIP ({limit}) u tejkalua"
     },
     "plurals": {}
 }
