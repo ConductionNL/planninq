@@ -126,8 +126,9 @@ const card = (scope: Locator | Page, title: string): Locator => scope.locator(`[
  * Whether a request writes a task: a board move goes through the lane order
  * endpoint (`/api/projects/{id}/tasks/order`), other edits through the object API.
  */
-const isTaskWrite = (method: string, url: string): boolean =>
-	['PUT', 'PATCH', 'POST'].includes(method) && (/\/api\/projects\/[^/]+\/tasks\/order/.test(url) || /\/api\/objects\/planninq\/task\//.test(url))
+function isTaskWrite(method: string, url: string): boolean {
+	return ['PUT', 'PATCH', 'POST'].includes(method) && (/\/api\/projects\/[^/]+\/tasks\/order/.test(url) || /\/api\/objects\/planninq\/task\//.test(url))
+}
 
 /**
  * Answer every task write with HTTP 500 until the returned function is called.
@@ -228,7 +229,9 @@ test.describe('Kanban board view', () => {
 		const kanban = await openBoard(page)
 		const writes: string[] = []
 		page.on('request', (req) => {
-			if (isTaskWrite(req.method(), req.url())) writes.push(req.postData() ?? '')
+			if (isTaskWrite(req.method(), req.url())) {
+				writes.push(req.postData() ?? '')
+			}
 		})
 		await card(kanban, board.theirs.title).dragTo(lane(kanban, board.columns[1]).locator('.kanban-column__body'))
 		await expect(card(lane(kanban, board.columns[1]), board.theirs.title)).toHaveCount(1)
@@ -266,7 +269,9 @@ test.describe('Kanban board view', () => {
 		await field.press('Enter')
 		const body = await (await created).json().catch(() => ({}))
 		const newId = body?.id ?? body?.['@self']?.id
-		if (newId) made.push(['task', String(newId)])
+		if (newId) {
+			made.push(['task', String(newId)])
+		}
 		await expect(card(empty, title)).toHaveCount(1)
 		await expect(empty.locator('.kanban-column__empty')).toHaveCount(0)
 		await page.reload()

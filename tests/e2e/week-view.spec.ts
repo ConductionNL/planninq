@@ -124,8 +124,9 @@ async function extraTask(title: string, extra: Record<string, unknown>): Promise
 }
 
 /** Whether a request writes a task (the store's update path). */
-const isTaskWrite = (method: string, url: string): boolean =>
-	['PUT', 'PATCH', 'POST'].includes(method) && /\/api\/objects\//.test(url)
+function isTaskWrite(method: string, url: string): boolean {
+	return ['PUT', 'PATCH', 'POST'].includes(method) && /\/api\/objects\//.test(url)
+}
 
 const card = (scope, title: string) => scope.locator(`[data-testid="week-task-card"][data-title="${title}"]`)
 
@@ -281,7 +282,9 @@ test.describe('Planning board — week view', () => {
 		const monday = dayOfThisWeek(0)
 		const writes: string[] = []
 		page.on('request', (req) => {
-			if (isTaskWrite(req.method(), req.url())) writes.push(`${req.method()} ${req.url()}`)
+			if (isTaskWrite(req.method(), req.url())) {
+				writes.push(`${req.method()} ${req.url()}`)
+			}
 		})
 		await card(week, project.mine).dragTo(week.locator(`[data-testid="week-day-column"][data-date="${monday}"]`))
 		await page.waitForTimeout(1500)
