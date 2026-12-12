@@ -13,6 +13,10 @@ define('PHPUNIT_RUN', 1);
 // Include Composer's autoloader.
 require_once __DIR__ . '/../vendor/autoload.php';
 
+// Namespaced pass-through shadows; see bootstrap-unit.php.
+require_once __DIR__ . '/Support/FunctionShadow.php';
+\OCA\Planninq\Tests\Support\FunctionShadow::loadShadows();
+
 /**
  * Tell whether a Nextcloud root is an INSTALLED instance, not just a source tree.
  *

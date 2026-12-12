@@ -32,6 +32,7 @@ require_once __DIR__ . '/../Support/InMemoryObjectService.php';
 require_once __DIR__ . '/../Support/MembershipFixture.php';
 
 use OCA\Planninq\Service\FinanceLineService;
+use OCA\Planninq\Tests\Support\FunctionShadow;
 use OCA\Planninq\Tests\Unit\Support\MembershipFixture;
 use PHPUnit\Framework\TestCase;
 use Psr\Container\ContainerInterface;
@@ -133,4 +134,30 @@ class FinanceLineServiceStepTest extends TestCase {
 		self::assertSame(0, $this->service(container: $failing, logger: $logger)->syncProject('p-1'));
 		self::assertSame([], $this->objects->saves);
 	}//end testAFailedWriteIsLoggedAndNotCounted()
+
+	/**
+	 * Without OpenRegister's system-operation scope the out-of-step line is still written, unscoped, and counted.
+	 *
+	 * @return void
+	 */
+	public function testWithoutTheSystemScopeALineIsWrittenUnscoped(): void {
+		$this->container();
+		$this->objects->seed('project', 'p-1', ['title' => 'P', 'owner' => 'carol']);
+		$this->objects->seed('financeLine', 'l-1', ['project' => 'p-1', 'financeReaders' => [], 'projectOwner' => 'eve']);
+		FunctionShadow::override(
+			'class_exists',
+			static fn (array $args, callable $real): bool => ($args[0] === 'OCA\\OpenRegister\\Service\\SystemOperationContext' ? false : $real(...$args))
+		);
+
+		try {
+			self::assertSame(1, $this->service()->syncProject('p-1'));
+		} finally {
+			FunctionShadow::reset();
+		}
+
+		self::assertCount(1, $this->objects->saves);
+		self::assertSame('carol', $this->objects->saves[0]['object']['projectOwner']);
+		self::assertFalse($this->objects->saves[0]['system'], 'written outside a system operation');
+		self::assertFalse($this->objects->saves[0]['_rbac']);
+	}//end testWithoutTheSystemScopeALineIsWrittenUnscoped()
 }//end class
