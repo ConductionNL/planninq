@@ -1,5 +1,7 @@
+<!-- SPDX-FileCopyrightText: 2026 Conduction B.V. <info@conduction.nl> -->
+<!-- SPDX-License-Identifier: EUPL-1.2 -->
 <template>
-	<NcDialog
+	<CnDialog
 		:name="t('planninq', 'Delete label')"
 		@closing="$emit('close')">
 		<template #default>
@@ -31,10 +33,12 @@
 				{{ t('planninq', 'Delete label') }}
 			</NcButton>
 		</template>
-	</NcDialog>
+	</CnDialog>
 </template>
 
 <script>
+import { CnDialog } from '@conduction/nextcloud-vue'
+import { showError, showSuccess } from '@nextcloud/dialogs'
 /**
  * LabelDeleteDialog.
  *
@@ -45,14 +49,13 @@
  *
  * @spec openspec/changes/label-management-admin/specs/admin-user-settings/spec.md
  */
-import { NcButton, NcDialog, NcLoadingIcon } from '@nextcloud/vue'
-import { showSuccess, showError } from '@nextcloud/dialogs'
+import { NcButton, NcLoadingIcon } from '@nextcloud/vue'
 import { useLabelsStore } from '../store/labels.js'
 
 export default {
 	name: 'LabelDeleteDialog',
 
-	components: { NcButton, NcDialog, NcLoadingIcon },
+	components: { NcButton, CnDialog, NcLoadingIcon },
 
 	props: {
 		label: {
@@ -91,13 +94,7 @@ export default {
 			const store = useLabelsStore()
 			try {
 				const tasksUpdated = await store.deleteLabel(this.label.id)
-				showSuccess(
-					this.n('planninq',
-						'Label deleted and removed from {count} task',
-						'Label deleted and removed from {count} tasks',
-						tasksUpdated,
-						{ count: tasksUpdated }),
-				)
+				showSuccess(this.n('planninq', 'Label deleted and removed from {count} task', 'Label deleted and removed from {count} tasks', tasksUpdated, { count: tasksUpdated }))
 				this.$emit('deleted')
 			} catch {
 				showError(store.error || this.t('planninq', 'Could not delete label'))
