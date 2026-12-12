@@ -16,6 +16,13 @@
  *   @e2e kanban-board::the-new-day-survives-a-reload
  *   @e2e kanban-board::a-task-without-a-day-can-be-scheduled-by-dragging
  *   @e2e kanban-board::the-day-view-shows-the-moved-task-on-its-new-day
+ *   @e2e kanban-board::a-task-appears-in-the-column-of-its-day
+ *   @e2e kanban-board::a-task-outside-the-current-week-is-not-shown-in-a-day-column
+ *   @e2e kanban-board::an-empty-day-column-is-shown-as-empty
+ *   @e2e kanban-board::a-task-assigned-to-someone-else-is-not-marked
+ *   @e2e kanban-board::an-unassigned-task-is-not-marked
+ *   @e2e kanban-board::a-failed-write-reverts-the-card
+ *   @e2e kanban-board::dropping-a-task-on-its-own-day-changes-nothing
  *
  * Each test builds its own project (the admin and a colleague as members)
  * with three tasks: one of the admin's on Monday of this week, one of the
@@ -94,14 +101,31 @@ test.afterEach(async () => {
  * @param page the Playwright page
  * @return the week board
  */
-async function openWeek(page: Page) {
+async function openWeek(page: Page, cards = 3) {
 	await page.goto(new URL(`projects/${project.id}`, PLANNINQ_ROOT).toString())
 	await page.getByTestId('view-week').click()
 	await expect(page).toHaveURL(/view=week/)
 	const week = page.getByTestId('week-board')
-	await expect(week.getByTestId('week-task-card')).toHaveCount(3)
+	await expect(week.getByTestId('week-task-card')).toHaveCount(cards)
 	return week
 }
+
+/**
+ * One more task in the test project, removed with the rest in afterEach.
+ *
+ * @param title the task title
+ * @param extra fields beside title, status and project
+ * @return the title
+ */
+async function extraTask(title: string, extra: Record<string, unknown>): Promise<string> {
+	const id = await createObject(api, 'task', { title, status: 'open', project: project.id, ...extra })
+	made.push(['task', id])
+	return title
+}
+
+/** Whether a request writes a task (the store's update path). */
+const isTaskWrite = (method: string, url: string): boolean =>
+	['PUT', 'PATCH', 'POST'].includes(method) && /\/api\/objects\//.test(url)
 
 const card = (scope, title: string) => scope.locator(`[data-testid="week-task-card"][data-title="${title}"]`)
 
@@ -169,5 +193,103 @@ test.describe('Planning board — week view', () => {
 
 		await page.goto(new URL(`projects/${project.id}/calendar?date=${wednesday}`, PLANNINQ_ROOT).toString())
 		await expect(page.getByTestId('calendar-grid').locator(`td[data-date="${wednesday}"]`)).toContainText(project.mine)
+	})
+
+	// @e2e kanban-board::a-task-appears-in-the-column-of-its-day
+	test('a task due on Wednesday is in the Wednesday column and in no other', async ({ page }) => {
+		const wednesday = dayOfThisWeek(2)
+		const due = await extraTask(`Raadsvoorstel schrijven ${Date.now()}`, { assignedTo: ADMIN_USER, dueDate: wednesday })
+		const week = await openWeek(page, 4)
+		await expect(card(week.locator(`[data-date="${wednesday}"]`), due)).toHaveCount(1)
+		await expect(card(week.getByTestId('week-day-column'), due)).toHaveCount(1)
+		await expect(card(week.getByTestId('week-unscheduled'), due)).toHaveCount(0)
+	})
+
+	// @e2e kanban-board::a-task-outside-the-current-week-is-not-shown-in-a-day-column
+	test('a task due next week is in none of the seven day columns', async ({ page }) => {
+		const nextWeek = await extraTask(`Volgende week ${Date.now()}`, { assignedTo: ADMIN_USER, dueDate: dayOfThisWeek(9) })
+		const week = await openWeek(page)
+		await expect(week.getByTestId('week-day-column')).toHaveCount(7)
+		await expect(card(week.getByTestId('week-day-column'), nextWeek)).toHaveCount(0)
+		await expect(week.locator(`[data-date="${dayOfThisWeek(9)}"]`)).toHaveCount(0)
+		// The three tasks of this week are drawn, so the board did load.
+		await expect(card(week.locator(`[data-date="${dayOfThisWeek(0)}"]`), project.mine)).toHaveCount(1)
+	})
+
+	// @e2e kanban-board::an-empty-day-column-is-shown-as-empty
+	test('Saturday without tasks shows its empty state, the other columns keep theirs', async ({ page }) => {
+		const week = await openWeek(page)
+		const saturday = week.locator(`[data-testid="week-day-column"][data-date="${dayOfThisWeek(5)}"]`)
+		await expect(saturday).toBeVisible()
+		await expect(saturday.getByTestId('week-task-card')).toHaveCount(0)
+		await expect(saturday.locator('.week-board__empty')).toBeVisible()
+		await expect(saturday.locator('.week-board__empty')).toHaveText(/\S/)
+		const monday = week.locator(`[data-testid="week-day-column"][data-date="${dayOfThisWeek(0)}"]`)
+		await expect(card(monday, project.mine)).toHaveCount(1)
+		await expect(monday.locator('.week-board__empty')).toHaveCount(0)
+		await expect(week.getByTestId('week-day-column')).toHaveCount(7)
+	})
+
+	// @e2e kanban-board::a-task-assigned-to-someone-else-is-not-marked
+	test('a colleague\'s task on Tuesday carries no current-user mark', async ({ page }) => {
+		const week = await openWeek(page)
+		const tuesday = week.locator(`[data-date="${dayOfThisWeek(1)}"]`)
+		await expect(card(tuesday, project.theirs)).toHaveCount(1)
+		await expect(card(tuesday, project.theirs).getByTestId('current-user-mark')).toHaveCount(0)
+		// The mark exists on this board: the admin's own task carries it.
+		await expect(card(week, project.mine).getByTestId('current-user-mark')).toHaveCount(1)
+	})
+
+	// @e2e kanban-board::an-unassigned-task-is-not-marked
+	test('a task without an assignee carries no current-user mark', async ({ page }) => {
+		const nobody = await extraTask(`Niemands taak ${Date.now()}`, { dueDate: dayOfThisWeek(1) })
+		const week = await openWeek(page, 4)
+		await expect(card(week, nobody)).toHaveCount(1)
+		await expect(card(week, nobody).getByTestId('current-user-mark')).toHaveCount(0)
+		await expect(card(week, project.mine).getByTestId('current-user-mark')).toHaveCount(1)
+	})
+
+	// @e2e kanban-board::a-failed-write-reverts-the-card
+	test('a refused write puts the card back on Monday and says so', async ({ page }) => {
+		const week = await openWeek(page)
+		const wednesday = dayOfThisWeek(2)
+		let refused = 0
+		await page.route('**/*', async (route) => {
+			const req = route.request()
+			if (isTaskWrite(req.method(), req.url())) {
+				refused++
+				await route.fulfill({ status: 500, contentType: 'application/json', body: '{"message":"refused by the test"}' })
+				return
+			}
+			await route.fallback()
+		})
+		await card(week, project.mine).dragTo(week.locator(`[data-date="${wednesday}"]`))
+		await expect.poll(() => refused).toBeGreaterThan(0)
+		await expect(page.getByText(/The task could not be moved to/i).first()).toBeVisible()
+		await expect(card(page.locator(`[data-date="${dayOfThisWeek(0)}"]`), project.mine)).toHaveCount(1)
+		await expect(card(page.locator(`[data-date="${wednesday}"]`), project.mine)).toHaveCount(0)
+		await page.unroute('**/*')
+
+		// Nothing was stored: a reload still shows Monday.
+		await page.reload()
+		await expect(card(page.locator(`[data-date="${dayOfThisWeek(0)}"]`), project.mine)).toHaveCount(1)
+	})
+
+	// @e2e kanban-board::dropping-a-task-on-its-own-day-changes-nothing
+	test('dropping a card on its own day sends no update and leaves it there', async ({ page }) => {
+		const week = await openWeek(page)
+		const monday = dayOfThisWeek(0)
+		const writes: string[] = []
+		page.on('request', (req) => {
+			if (isTaskWrite(req.method(), req.url())) writes.push(`${req.method()} ${req.url()}`)
+		})
+		await card(week, project.mine).dragTo(week.locator(`[data-testid="week-day-column"][data-date="${monday}"]`))
+		await page.waitForTimeout(1500)
+		expect(writes).toEqual([])
+		await expect(card(page.locator(`[data-date="${monday}"]`), project.mine)).toHaveCount(1)
+
+		// Counter-check: a drop on another day does send one.
+		await card(week, project.mine).dragTo(week.locator(`[data-date="${dayOfThisWeek(2)}"]`))
+		await expect.poll(() => writes.length).toBeGreaterThan(0)
 	})
 })
