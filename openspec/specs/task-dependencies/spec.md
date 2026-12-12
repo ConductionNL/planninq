@@ -37,7 +37,6 @@ The system MUST allow project members to link two tasks of the same project with
 The system MUST reject, server-side, any dependency that would make a project's dependency graph cyclic — including self-dependencies and the degenerate two-task cycle — with an error that names the conflicting path. Duplicate edges MUST also be rejected. Diamond shapes (two paths to the same task without a cycle) are legal.
 
 #### Scenario: Direct cycle rejected
-@e2e exclude graph validation contract, covered by PHPUnit (testTwoNodeCycle) + Newman; the page shows the refusal, asserted by tests/e2e/task-dependencies.spec.ts "a cycle is refused with the server message"
 - GIVEN "A" is blocked by "B"
 - WHEN a member attempts to add "B" blocked by "A"
 - THEN the system MUST reject it with an error naming the cycle

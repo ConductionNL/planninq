@@ -58,7 +58,6 @@ change or delete it. Tier: V1.
 - **THEN** he sees "Overdue legal work" and applying it filters his board
 - **AND** he is offered no rename or delete for it
 
-@e2e exclude needs a second member account the CI e2e run does not have; the read rule (owner, or members when shared) and the owner-only update and delete rules are asserted by tests/unit/Settings/PlanninqRegisterSchemaTest.php::testBoardFilterSchemaIsOwnedAndSharedWithTheProject, the owner stamp by tests/unit/Listener/BoardFilterOwnerListenerTest.php, the hidden rename and delete by tests/vitest/boardFilter.spec.js "only the owner or an admin renames or deletes a saved filter", and save, apply, rename and delete as the owner by tests/e2e/board-filters.spec.ts
 
 #### Scenario: A private saved filter
 
