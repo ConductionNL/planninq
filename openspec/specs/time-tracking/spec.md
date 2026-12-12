@@ -94,7 +94,8 @@ The system MUST allow users to log time spent on a task.
 - GIVEN UserA has a time entry on a task
 - WHEN UserB (not an admin) views the same task detail
 - THEN UserB MUST NOT see edit or delete controls on UserA's time entries
-- AND a direct API call from UserB to edit UserA's entry MUST return 403 Forbidden
+- AND UserA's entries MAY be left out of UserB's list altogether: the hours live on humaniq's TimeEntry (time-hours-owner), which hands a user only the hours they may read
+- AND a direct API call from UserB to edit or delete UserA's entry MUST be refused (403 Forbidden, or 404 Not Found when humaniq does not let UserB see the entry) and MUST leave the entry unchanged
 
 ### Requirement: Personal Timesheet [MVP]
 The system MUST provide a timesheet view showing the current user's time entries grouped by date.
