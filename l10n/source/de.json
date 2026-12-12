@@ -1849,7 +1849,9 @@
         "The filter: assignee, label, priority, due date and blocked, each with is or is not and its values": "Der Filter: Zuständige Person, Label, Priorität, Fälligkeitsdatum und blockiert, jeweils mit ist oder ist nicht und den zugehörigen Werten",
         "Comments and files": "Kommentare und Dateien",
         "No columns yet": "Noch keine Spalten",
-        "WIP limit ({limit}) exceeded": "WIP-Limit ({limit}) überschritten"
+        "WIP limit ({limit}) exceeded": "WIP-Limit ({limit}) überschritten",
+        "No tasks due this week": "Diese Woche sind keine Aufgaben fällig",
+        "Tomorrow": "Morgen"
     },
     "plurals": null
 }

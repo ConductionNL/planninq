@@ -1864,7 +1864,9 @@
         "The filter: assignee, label, priority, due date and blocked, each with is or is not and its values": "Filtrul: responsabil, etichetă, prioritate, termen și blocată, fiecare cu este sau nu este și valorile sale",
         "Comments and files": "Comentarii și fișiere",
         "No columns yet": "Încă nu există coloane",
-        "WIP limit ({limit}) exceeded": "Limita WIP ({limit}) a fost depășită"
+        "WIP limit ({limit}) exceeded": "Limita WIP ({limit}) a fost depășită",
+        "No tasks due this week": "Nicio sarcină scadentă săptămâna aceasta",
+        "Tomorrow": "Mâine"
     },
     "plurals": {}
 }

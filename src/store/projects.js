@@ -1874,9 +1874,23 @@ export const useProjectsStore = defineStore('projects', {
 			if (!uid) {
 				return []
 			}
+			return (await this.fetchReadableTasks()).filter((task) => isMine(task, uid))
+		},
+
+		/**
+		 * Every task the current user can read, in every project they can
+		 * read, open and closed: one paged read of the task collection. The
+		 * dashboard derives both its project progress bars and the user's
+		 * tasks due this week from it.
+		 *
+		 * @return {Promise<Array>}
+		 *
+		 * @spec openspec/specs/dashboard-my-work/spec.md#scenario-recent-projects-list
+		 */
+		async fetchReadableTasks() {
 			try {
 				const tasks = await fetchEvery(this._objectStore(), TASK_SCHEMA, {})
-				return (Array.isArray(tasks) ? tasks : []).filter((task) => isMine(task, uid))
+				return Array.isArray(tasks) ? tasks : []
 			} catch (err) {
 				console.error('fetchMyTasks error:', err)
 				return []

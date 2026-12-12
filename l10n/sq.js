@@ -1805,7 +1805,9 @@ OC.L10N.register(
         "The filter: assignee, label, priority, due date and blocked, each with is or is not and its values": "Filtri: i caktuari, etiketa, përparësia, afati dhe e bllokuar, secili me është ose nuk është dhe vlerat e tij",
         "Comments and files": "Komente dhe skedarë",
         "No columns yet": "Ende nuk ka kolona",
-        "WIP limit ({limit}) exceeded": "Kufiri WIP ({limit}) u tejkalua"
+        "WIP limit ({limit}) exceeded": "Kufiri WIP ({limit}) u tejkalua",
+        "No tasks due this week": "Nuk ka detyra me afat këtë javë",
+        "Tomorrow": "Nesër"
     },
     "nplurals=2; plural=(n != 1);"
 )

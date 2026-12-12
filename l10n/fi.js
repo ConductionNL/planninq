@@ -1805,7 +1805,9 @@ OC.L10N.register(
         "The filter: assignee, label, priority, due date and blocked, each with is or is not and its values": "Suodatin: vastuuhenkilö, tunniste, prioriteetti, eräpäivä ja estetty, kukin ehdolla on tai ei ole ja sen arvoilla",
         "Comments and files": "Kommentit ja tiedostot",
         "No columns yet": "Ei vielä sarakkeita",
-        "WIP limit ({limit}) exceeded": "WIP-raja ({limit}) ylitetty"
+        "WIP limit ({limit}) exceeded": "WIP-raja ({limit}) ylitetty",
+        "No tasks due this week": "Tällä viikolla ei erääntyviä tehtäviä",
+        "Tomorrow": "Huomenna"
     },
     "nplurals=2; plural=(n != 1);"
 )

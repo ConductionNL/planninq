@@ -1805,7 +1805,9 @@ OC.L10N.register(
         "The filter: assignee, label, priority, due date and blocked, each with is or is not and its values": "Το φίλτρο: υπεύθυνος, ετικέτα, προτεραιότητα, προθεσμία και αποκλεισμένη, το καθένα με είναι ή δεν είναι και τις τιμές του",
         "Comments and files": "Σχόλια και αρχεία",
         "No columns yet": "Δεν υπάρχουν ακόμη στήλες",
-        "WIP limit ({limit}) exceeded": "Το όριο WIP ({limit}) ξεπεράστηκε"
+        "WIP limit ({limit}) exceeded": "Το όριο WIP ({limit}) ξεπεράστηκε",
+        "No tasks due this week": "Δεν υπάρχουν εργασίες με προθεσμία αυτή την εβδομάδα",
+        "Tomorrow": "Αύριο"
     },
     "nplurals=2; plural=(n != 1);"
 )

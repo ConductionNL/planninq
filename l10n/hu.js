@@ -1805,7 +1805,9 @@ OC.L10N.register(
         "The filter: assignee, label, priority, due date and blocked, each with is or is not and its values": "A szűrő: felelős, címke, prioritás, határidő és blokkolt, mindegyik az egyenlő vagy nem egyenlő feltétellel és az értékeivel",
         "Comments and files": "Megjegyzések és fájlok",
         "No columns yet": "Még nincsenek oszlopok",
-        "WIP limit ({limit}) exceeded": "A WIP-korlát ({limit}) túllépve"
+        "WIP limit ({limit}) exceeded": "A WIP-korlát ({limit}) túllépve",
+        "No tasks due this week": "Ezen a héten nincs esedékes feladat",
+        "Tomorrow": "Holnap"
     },
     "nplurals=2; plural=(n != 1);"
 )

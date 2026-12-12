@@ -1,6 +1,8 @@
 <!-- SPDX-License-Identifier: EUPL-1.2 -->
 <!--
- The dashboard's two non-KPI panels: "My projects" and "Quick actions".
+ The dashboard's non-KPI panels: "My projects" (with each project's task
+ progress), "Due this week" and "Quick actions"; a user in no project sees a
+ "No projects yet" empty state with Create project instead of the first two.
 
  Extracted verbatim from the former src/views/Dashboard.vue when the dashboard
  became a manifest `type:"dashboard"` page. The three KPI tiles that used to sit
@@ -13,7 +15,21 @@
 -->
 <template>
 	<div class="planninq-dashboard__columns">
-		<CnConfigurationCard :title="t('planninq', 'My projects')">
+		<NcEmptyContent v-if="noProjects"
+			class="planninq-dashboard__no-projects"
+			:name="t('planninq', 'No projects yet')"
+			data-testid="dashboard-no-projects">
+			<template #icon>
+				<FolderOutlineIcon :size="20" />
+			</template>
+			<template #action>
+				<NcButton variant="primary" data-testid="dashboard-create-project" @click="$router.push({ name: 'Projects', query: { new: '1' } })">
+					{{ t('planninq', 'Create project') }}
+				</NcButton>
+			</template>
+		</NcEmptyContent>
+
+		<CnConfigurationCard v-else :title="t('planninq', 'My projects')">
 			<NcLoadingIcon v-if="loading" :size="24" />
 			<ul v-else-if="recentProjects.length > 0" class="planninq-dashboard__project-list" data-testid="dashboard-my-projects">
 				<li
@@ -35,7 +51,15 @@
 						<span
 							v-else-if="project.icon"
 							class="planninq-dashboard__project-icon">{{ project.icon }}</span>
-						<span data-testid="dashboard-project-title">{{ project.title }}</span>
+						<span class="planninq-dashboard__project-name">
+							<span data-testid="dashboard-project-title">{{ project.title }}</span>
+							<span class="planninq-dashboard__project-progress" data-testid="dashboard-project-progress">
+								<progress :value="progressOf(project).done"
+									:max="Math.max(progressOf(project).total, 1)"
+									:aria-label="progressText(project)" />
+								<span class="planninq-dashboard__hint-inline" data-testid="dashboard-project-count">{{ progressText(project) }}</span>
+							</span>
+						</span>
 					</button>
 					<PinIcon v-if="isPinned(project)"
 						:size="16"
@@ -78,6 +102,35 @@
 			</p>
 		</CnConfigurationCard>
 
+		<CnConfigurationCard v-if="!noProjects" :title="t('planninq', 'Due this week')">
+			<NcLoadingIcon v-if="tasksLoading" :size="24" />
+			<ul v-else-if="dueSoon.length > 0" class="planninq-dashboard__project-list" data-testid="dashboard-due-this-week">
+				<li v-for="task in dueSoon"
+					:key="task.id"
+					class="planninq-dashboard__project-item"
+					data-testid="dashboard-due-task">
+					<router-link :to="taskRoute(task)" class="planninq-dashboard__project-link" data-testid="dashboard-due-task-title">
+						<span class="planninq-dashboard__project-name">
+							<span>{{ task.title }}</span>
+							<span class="planninq-dashboard__hint-inline">{{ projectTitle(task) }}</span>
+						</span>
+					</router-link>
+					<span class="planninq-dashboard__due"
+						:class="[{ 'planninq-dashboard__due--soon': dueLabel(task) }]"
+						data-testid="dashboard-due-date">
+						{{ dueText(task) }}
+					</span>
+				</li>
+			</ul>
+			<NcEmptyContent v-else
+				:name="t('planninq', 'No tasks due this week')"
+				data-testid="dashboard-no-due-tasks">
+				<template #icon>
+					<CalendarCheckOutlineIcon :size="20" />
+				</template>
+			</NcEmptyContent>
+		</CnConfigurationCard>
+
 		<CnConfigurationCard :title="t('planninq', 'Quick actions')">
 			<p class="planninq-dashboard__hint">
 				{{ t('planninq', 'Use the Projects page to create and manage your projects and tasks.') }}
@@ -99,15 +152,18 @@
  * @spec openspec/changes/retrofit-2026-05-24-annotate-planix/tasks.md#task-11
  */
 import { CnConfigurationCard, CnIcon } from '@conduction/nextcloud-vue'
+import { getCurrentUser } from '@nextcloud/auth'
 import { showError } from '@nextcloud/dialogs'
-import { NcActionButton, NcActions, NcButton, NcLoadingIcon } from '@nextcloud/vue'
+import { NcActionButton, NcActions, NcButton, NcEmptyContent, NcLoadingIcon } from '@nextcloud/vue'
 import ArrowDownIcon from 'vue-material-design-icons/ArrowDown.vue'
 import ArrowUpIcon from 'vue-material-design-icons/ArrowUp.vue'
+import CalendarCheckOutlineIcon from 'vue-material-design-icons/CalendarCheckOutline.vue'
+import FolderOutlineIcon from 'vue-material-design-icons/FolderOutline.vue'
 import PinIcon from 'vue-material-design-icons/Pin.vue'
 import PinOffIcon from 'vue-material-design-icons/PinOff.vue'
 import { useSettingsStore } from '../store/modules/settings.js'
 import { useProjectsStore } from '../store/projects.js'
-import { movePinned, orderProjects, togglePin } from '../utils/myWork.js'
+import { dueSoonLabel, dueThisWeek, isMine, movePinned, orderProjects, progressByProject, togglePin } from '../utils/myWork.js'
 
 export default {
 	name: 'DashboardPanels',
@@ -115,11 +171,14 @@ export default {
 	components: {
 		ArrowDownIcon,
 		ArrowUpIcon,
+		CalendarCheckOutlineIcon,
 		CnConfigurationCard,
 		CnIcon,
 		NcActionButton,
 		NcActions,
 		NcButton,
+		NcEmptyContent,
+		FolderOutlineIcon,
 		NcLoadingIcon,
 		PinIcon,
 		PinOffIcon,
@@ -128,6 +187,8 @@ export default {
 	data() {
 		return {
 			order: [],
+			tasks: [],
+			tasksLoading: true,
 		}
 	},
 
@@ -158,6 +219,40 @@ export default {
 			const active = this.projectsStore.projects.filter((p) => p.status === 'active')
 			return orderProjects(active, this.order).slice(0, Math.max(5, this.order.length))
 		},
+
+		/**
+		 * Whether the user can read no project at all (not merely no active one).
+		 *
+		 * @return {boolean}
+		 *
+		 * @spec openspec/specs/dashboard-my-work/spec.md#scenario-dashboard-new-user-with-no-projects
+		 */
+		noProjects() {
+			return !this.loading && this.projectsStore.projects.length === 0
+		},
+
+		/**
+		 * Done and total tasks per project id.
+		 *
+		 * @return {Map<string, {done: number, total: number}>}
+		 *
+		 * @spec openspec/specs/dashboard-my-work/spec.md#scenario-recent-projects-list
+		 */
+		progress() {
+			return progressByProject(this.tasks)
+		},
+
+		/**
+		 * The user's open tasks due from today through the next six days.
+		 *
+		 * @return {Array<object>}
+		 *
+		 * @spec openspec/specs/dashboard-my-work/spec.md#scenario-tasks-due-this-week
+		 */
+		dueSoon() {
+			const uid = getCurrentUser()?.uid || ''
+			return dueThisWeek(this.tasks.filter((task) => isMine(task, uid)))
+		},
 	},
 
 	/**
@@ -165,14 +260,88 @@ export default {
 	 */
 	async mounted() {
 		const settingsStore = useSettingsStore()
-		const [, settings] = await Promise.all([
+		const [, settings, tasks] = await Promise.all([
 			this.projectsStore.fetchProjects(),
 			settingsStore.settings?.dashboard_project_order ? settingsStore.settings : settingsStore.fetchSettings(),
+			this.projectsStore.fetchReadableTasks(),
 		])
 		this.order = Array.isArray(settings?.dashboard_project_order) ? settings.dashboard_project_order.map(String) : []
+		this.tasks = tasks || []
+		this.tasksLoading = false
 	},
 
 	methods: {
+		/**
+		 * @param {object} project A project.
+		 * @return {{done: number, total: number}}
+		 *
+		 * @spec openspec/specs/dashboard-my-work/spec.md#scenario-recent-projects-list
+		 */
+		progressOf(project) {
+			return this.progress.get(String(project.id)) || { done: 0, total: 0 }
+		},
+
+		/**
+		 * "n of m tasks done", or "No tasks yet".
+		 *
+		 * @param {object} project A project.
+		 * @return {string}
+		 *
+		 * @spec openspec/specs/dashboard-my-work/spec.md#scenario-recent-projects-list
+		 */
+		progressText(project) {
+			const progress = this.progressOf(project)
+			return progress.total
+				? this.n('planninq', '{done} of {total} task done', '{done} of {total} tasks done', progress.total, progress)
+				: this.t('planninq', 'No tasks yet')
+		},
+
+		/**
+		 * @param {object} task A task.
+		 * @return {'today'|'tomorrow'|''}
+		 */
+		dueLabel(task) {
+			return dueSoonLabel(task)
+		},
+
+		/**
+		 * "Today", "Tomorrow" or the due date.
+		 *
+		 * @param {object} task A task.
+		 * @return {string}
+		 *
+		 * @spec openspec/specs/dashboard-my-work/spec.md#scenario-tasks-due-this-week
+		 */
+		dueText(task) {
+			const label = this.dueLabel(task)
+			if (label === 'today') {
+				return this.t('planninq', 'Today')
+			}
+			if (label === 'tomorrow') {
+				return this.t('planninq', 'Tomorrow')
+			}
+			const date = new Date(task.dueDate)
+			return Number.isNaN(date.getTime()) ? String(task.dueDate) : date.toLocaleDateString()
+		},
+
+		/**
+		 * @param {object} task A task.
+		 * @return {string} The title of the task's project.
+		 */
+		projectTitle(task) {
+			const id = typeof task.project === 'object' ? task.project?.id : task.project
+			return this.projectsStore.projects.find((project) => String(project.id) === String(id))?.title || ''
+		},
+
+		/**
+		 * @param {object} task A task.
+		 * @return {object} The task detail route, back to the dashboard.
+		 */
+		taskRoute(task) {
+			const id = typeof task.project === 'object' ? task.project?.id : task.project
+			return { name: 'TaskDetail', params: { id, taskId: task.id } }
+		},
+
 		/**
 		 * Whether a project's `icon` is a PascalCase MDI name (rendered through
 		 * CnIcon) rather than an emoji or other literal text.
@@ -252,14 +421,47 @@ export default {
 <style scoped>
 .planninq-dashboard__columns {
 	display: grid;
-	grid-template-columns: repeat(2, 1fr);
+	grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
 	gap: 16px;
 }
 
-@media (max-width: 900px) {
-	.planninq-dashboard__columns {
-		grid-template-columns: 1fr;
-	}
+.planninq-dashboard__no-projects {
+	grid-column: 1 / -1;
+}
+
+.planninq-dashboard__project-name {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	min-width: 0;
+}
+
+.planninq-dashboard__project-progress {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.planninq-dashboard__project-progress progress {
+	width: 96px;
+	height: 6px;
+	accent-color: var(--color-primary-element);
+}
+
+.planninq-dashboard__hint-inline {
+	font-size: 12px;
+	color: var(--color-text-maxcontrast);
+}
+
+.planninq-dashboard__due {
+	white-space: nowrap;
+	font-size: 13px;
+	color: var(--color-text-maxcontrast);
+}
+
+.planninq-dashboard__due--soon {
+	font-weight: bold;
+	color: var(--color-warning-text);
 }
 
 .planninq-dashboard__project-list {

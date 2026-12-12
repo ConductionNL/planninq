@@ -1805,7 +1805,9 @@ OC.L10N.register(
         "The filter: assignee, label, priority, due date and blocked, each with is or is not and its values": "Filtras: vykdytojas, žyma, prioritetas, terminas ir užblokuota, kiekvienas su yra arba nėra ir jo reikšmėmis",
         "Comments and files": "Komentarai ir failai",
         "No columns yet": "Stulpelių dar nėra",
-        "WIP limit ({limit}) exceeded": "Viršytas WIP limitas ({limit})"
+        "WIP limit ({limit}) exceeded": "Viršytas WIP limitas ({limit})",
+        "No tasks due this week": "Šią savaitę nėra užduočių, kurių terminas baigiasi",
+        "Tomorrow": "Rytoj"
     },
     "nplurals=2; plural=(n != 1);"
 )
