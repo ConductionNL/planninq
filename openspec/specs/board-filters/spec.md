@@ -64,5 +64,3 @@ change or delete it. Tier: V1.
 - **GIVEN** Anna saved "My follow-ups" without sharing
 - **WHEN** Bram opens the saved filters menu
 - **THEN** "My follow-ups" is not listed
-
-@e2e exclude needs a second member account the CI e2e run does not have; the read rule that lists a private filter only to its owner is asserted by tests/unit/Settings/PlanninqRegisterSchemaTest.php::testBoardFilterSchemaIsOwnedAndSharedWithTheProject

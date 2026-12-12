@@ -8,6 +8,8 @@
  *   @e2e project-membership::a-viewer-reads-the-board-and-cannot-change-it
  *   @e2e project-membership::a-member-cannot-manage-members
  *   @e2e project-membership::leaving-the-group-removes-access
+ *   @e2e project-membership::a-non-member-does-not-see-the-project
+ *   @e2e project-membership::following-a-link-to-someone-elses-project
  */
 
 import { expect, request, test } from '@playwright/test'
@@ -101,6 +103,68 @@ test.describe('Project roles', () => {
 				await api.delete(`/ocs/v2.php/cloud/users/${userid}`)
 			}
 			await api.delete(`/ocs/v2.php/cloud/groups/${group}`)
+		}
+	})
+
+	test('a person on no list of the project neither lists it nor opens its board', async ({ browser }) => {
+		const api = await adminApi()
+		const outsider = `buiten-${RUN}`
+		const member = `binnen-${RUN}`
+		let project = ''
+		let column = ''
+		let task = ''
+		try {
+			for (const userid of [outsider, member]) {
+				expect((await api.post('/ocs/v2.php/cloud/users', { data: { userid, password: PASSWORD } })).ok()).toBe(true)
+			}
+			project = await createObject(api, 'project', {
+				title: `Vergunningen ${RUN}`,
+				status: 'active',
+				owner: ADMIN_USER,
+				members: [ADMIN_USER, member],
+			})
+			column = await createObject(api, 'column', { title: 'To do', project, order: 0, status: 'open' })
+			task = await createObject(api, 'task', { title: `Aanvraag ${RUN}`, project, column, columnOrder: 0, status: 'open' })
+
+			// Control: a member lists the project and sees its card on the board.
+			const m = await signedInPage(browser, member, PASSWORD)
+			await m.page.goto(new URL('projects', PLANNINQ_ROOT).toString())
+			await expect(m.page.getByText(`Vergunningen ${RUN}`)).toBeVisible({ timeout: 30_000 })
+			await m.page.goto(new URL(`projects/${project}`, PLANNINQ_ROOT).toString())
+			await expect(m.page.getByTestId('task-card').filter({ hasText: `Aanvraag ${RUN}` })).toBeVisible({ timeout: 30_000 })
+			await m.context.close()
+
+			// A non-member does not see the project in the list, and a read of its tasks returns none.
+			const o = await signedInPage(browser, outsider, PASSWORD)
+			await o.page.goto(new URL('projects', PLANNINQ_ROOT).toString())
+			await expect(o.page.locator('[data-testid="cn-nav"]')).toBeVisible({ timeout: 30_000 })
+			await expect(o.page.getByText(/project/i).first()).toBeVisible({ timeout: 30_000 })
+			await expect(o.page.getByText(`Vergunningen ${RUN}`)).toHaveCount(0)
+			const oApi = await userApi(outsider)
+			const tasks = await oApi.get(`${OBJECTS}/task`, { params: { project, _limit: 50 } })
+			const body = tasks.ok() ? await tasks.json() : { results: [] }
+			expect((body.results ?? []).map((t) => t.title ?? t['@self']?.name)).not.toContain(`Aanvraag ${RUN}`)
+			await oApi.dispose()
+
+			// Following a link to the board says so, and shows no task card.
+			await o.page.goto(new URL(`projects/${project}`, PLANNINQ_ROOT).toString())
+			await expect(o.page.getByText('You do not have access to this project')).toBeVisible({ timeout: 30_000 })
+			await expect(o.page.getByTestId('task-card')).toHaveCount(0)
+			await expect(o.page.getByText(`Aanvraag ${RUN}`)).toHaveCount(0)
+			await o.context.close()
+		} finally {
+			if (task) {
+				await api.delete(`${OBJECTS}/task/${task}`)
+			}
+			if (column) {
+				await api.delete(`${OBJECTS}/column/${column}`)
+			}
+			if (project) {
+				await api.delete(`${OBJECTS}/project/${project}`)
+			}
+			for (const userid of [outsider, member]) {
+				await api.delete(`/ocs/v2.php/cloud/users/${userid}`)
+			}
 		}
 	})
 })
