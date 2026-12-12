@@ -78,7 +78,7 @@ export function pageViewQuery(query, view, fallback) {
 
 /** Priority edge tokens; normal and low carry none. */
 const PRIORITY_EDGE = {
-	urgent: 'var(--color-error)',
+	urgent: 'var(--color-element-error, var(--color-error))',
 	high: 'var(--color-warning)',
 }
 

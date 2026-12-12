@@ -582,7 +582,7 @@ export default {
 }
 
 .portfolio__overdue {
-	color: var(--color-error);
+	color: var(--color-error-text, var(--color-error));
 	font-weight: 600;
 }
 
