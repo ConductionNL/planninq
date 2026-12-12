@@ -382,4 +382,3 @@ Planninq MUST declare `installation.accessNote`, a text the client writes, and c
 - GIVEN the fault at Schoolstraat 9 is done at Van Laar's heat pump, whose access note reads "Achterom, de sleutel ligt bij de buren op nummer 7"
 - WHEN Youssef opens that task in Planninq
 - THEN the task's fields show "Installatie" (the heat pump · Schoolstraat 9) and "Toegang voor de monteur" with that note, as board zuidwaard/PnJob 'Toegang'; a task without an installation shows neither, and an installation without a note shows no access row
-- @e2e exclude pinned by tests/vitest/taskInstallation.spec.js; checked live on Nextcloud 34 + PostgreSQL 16 as Youssef
