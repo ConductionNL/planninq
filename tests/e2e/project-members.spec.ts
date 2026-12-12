@@ -47,6 +47,7 @@ async function openMembers(page, project: string) {
 }
 
 test.describe('Project members', () => {
+	// @e2e projects::add-a-member
 	test('a regular owner adds a colleague by name', async ({ browser }) => {
 		const api = await adminApi()
 		const owner = `eig-${RUN}`
