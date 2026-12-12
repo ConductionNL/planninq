@@ -26,7 +26,7 @@ describe('cardEdge (scenario: colour by label)', () => {
 	})
 
 	it('uses a token for urgent and high only in priority mode', () => {
-		expect(cardEdge({ priority: 'urgent' }, [], 'priority')).toBe('var(--color-error)')
+		expect(cardEdge({ priority: 'urgent' }, [], 'priority')).toBe('var(--color-element-error, var(--color-error))')
 		expect(cardEdge({ priority: 'high' }, [], 'priority')).toBe('var(--color-warning)')
 		expect(cardEdge({ priority: 'normal' }, [], 'priority')).toBeNull()
 		expect(cardEdge({ priority: 'urgent' }, [{ color: '#c00' }], 'none')).toBeNull()

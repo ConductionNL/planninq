@@ -79,7 +79,7 @@ export default {
 	gap: 2px;
 	padding: 1px 6px;
 	border-radius: var(--border-radius-pill, 100px);
-	background-color: var(--color-error, #e9322d);
+	background-color: var(--color-element-error, var(--color-error, #e9322d));
 	color: var(--color-primary-text, #fff);
 	font-size: 11px;
 	font-weight: 600;

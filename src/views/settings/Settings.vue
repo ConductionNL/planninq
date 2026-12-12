@@ -1015,7 +1015,7 @@ export default {
 }
 
 .error-message {
-	color: var(--color-error);
+	color: var(--color-error-text, var(--color-error));
 	margin-bottom: 8px;
 }
 
