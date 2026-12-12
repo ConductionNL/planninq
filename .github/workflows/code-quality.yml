@@ -2,9 +2,9 @@ name: Code Quality
 
 on:
   push:
-    branches: [main, development, feature/**, bugfix/**, hotfix/**]
+    branches: [main, 'stable*', feature/**, bugfix/**, hotfix/**]
   pull_request:
-    branches: [main, master, development, beta]
+    branches: [main, 'stable*']
   workflow_dispatch:
 
 permissions:
@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   quality:
-    if: (github.event_name != 'pull_request' || github.head_ref != 'development')
+    if: (github.event_name != 'pull_request')
     # ConductionNL, NOT Conduction. Commit 5f4069ac ("org rename", 2026-06-01)
     # pointed every reusable-workflow call in this repo at `Conduction/.github`,
     # an org that does not exist. Actions cannot resolve it, so from that date
