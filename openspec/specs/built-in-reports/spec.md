@@ -10,7 +10,6 @@ Planninq ships two ready-made reports on the Reports page: Task status and Time 
 The Reports page (`/reports`, menu entry Reports in the settings section, `src/manifest.json:57` and `:273-293`) MUST list a Task status card under Work and a Time spent card under People and time. Each card MUST open its report page: Task status at `/reports/tasks`, Time spent at `/reports/time`.
 
 #### Scenario: A user opens a report from the Reports page
-@e2e exclude Covered by tests/e2e/app-chrome.spec.ts "Capacity is a card on Reports, not a main-nav entry", which checks the Task status and Time spent cards; that file carries no @e2e tag for this spec yet, and this round changes no test code
 
 - **GIVEN** a signed-in user on the Reports page
 - **WHEN** they choose the Task status card
@@ -23,7 +22,6 @@ The Task status report (`src/manifest.json:294-318`, page `TaskStatusReport`) MU
 The report has no overdue count. A user sees overdue work only as the earliest dates in Due soonest.
 
 #### Scenario: The report shows real counts
-@e2e exclude Covered by tests/e2e/app-chrome.spec.ts "the task report renders real numbers, not empty cards"; that file carries no @e2e tag for this spec yet, and this round changes no test code
 
 - **GIVEN** the register holds tasks with status open, in_progress and blocked
 - **WHEN** a user opens `/reports/tasks`
@@ -45,7 +43,6 @@ The Time spent report (`src/manifest.json:319-339`, page `TimeSpentReport`) MUST
 The report does not group or filter time by project, although its card on the Reports page says "the projects they went to".
 
 #### Scenario: Minutes per person
-@e2e exclude Covered in part by tests/e2e/app-chrome.spec.ts "the time report is reachable and titled", which checks the Minutes logged card; the per person chart has no test
 
 - **GIVEN** Anna logged 90 minutes and Bram logged 30 minutes
 - **WHEN** a user opens `/reports/time`

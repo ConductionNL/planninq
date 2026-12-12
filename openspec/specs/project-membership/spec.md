@@ -10,7 +10,6 @@ Only the people on a project see its tasks and the other objects that belong to 
 The `project` schema MUST allow a read only to a user listed in its `members`, `managers`, `viewers` or `portfolioReaders`, to a user in one of its member, manager, viewer or owner groups, or to an admin (`lib/Settings/planninq_register.json:656`). The `task` schema MUST allow a read only to a user in the task's own `members`, `viewers` or `portfolioReaders` list, to a user in its member or viewer groups, or to an admin (`lib/Settings/planninq_register.json:65`). A user who is on no list of a project MUST NOT see that project in a project list and MUST NOT read its tasks through the OpenRegister object API.
 
 #### Scenario: A non-member does not see the project
-@e2e exclude Read rules are evaluated by OpenRegister; the person-level case is asserted by PHPUnit (PlanninqRegisterSchemaTest::testProjectAuthorizationEnforcesMembershipForRead) on the register descriptor, and the group case by tests/e2e/project-roles.spec.ts under the open change projects-members-and-roles
 
 - **GIVEN** project "Vergunningen" has members Anna and Bram
 - **WHEN** Carla, who is on no list of that project and is not an admin, lists projects
@@ -53,7 +52,6 @@ Because OpenRegister checks `create` before the object exists, the create rule o
 The project board (`src/views/ProjectBoard.vue:6-14`) MUST show "You do not have access to this project" with "You are not a member of this project." when the project read answered 403, when OpenRegister hid the project (404), or when the loaded project gives the user no role in person or through a group (`src/utils/projectRole.js:189`). It MUST NOT show an empty board in that case.
 
 #### Scenario: Following a link to someone else's project
-@e2e exclude The group variant is driven by tests/e2e/project-roles.spec.ts "roles decide what each person sees" under the open change projects-members-and-roles; the person-level variant has no e2e
 
 - **GIVEN** Carla is not on project "Vergunningen"
 - **WHEN** she opens a link to its board
