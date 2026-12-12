@@ -12,7 +12,7 @@ The task detail view MUST provide a Comments tab on its `CnObjectSidebar`, backe
 - GIVEN a project member has the task detail open on the Comments tab
 - WHEN the member writes "Waiting on the API contract" and submits
 - THEN the comment MUST be stored via the OpenRegister notes API (ICommentsManager-backed)
-- AND it MUST appear in the tab with the member's display name, avatar, and the date and time it was written (the shared CnNotesTab shows the full date and time, the same in every fleet app's Comments tab)
+- AND it MUST appear in the tab with the member's display name and the date and time it was written, led by the comment icon (the shared CnNotesTab draws every fleet app's Comments tab this way: the full date and time, no avatar)
 
 #### Scenario: Edit and delete own comment only
 - GIVEN a task has a comment by `alice` and a comment by `bob`
