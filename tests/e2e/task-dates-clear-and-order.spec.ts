@@ -96,3 +96,33 @@ test('a start date after the due date is refused with a message and not saved', 
 	await expect.poll(() => stored(task, 'startDate'), { timeout: 15_000 }).toBe('2026-10-01')
 	await expect(page.getByText('The start date is after the due date.')).toHaveCount(0)
 })
+
+test('a start and due date set on the task page place the bar on the timeline', async ({ page }) => {
+	// @e2e task-dates::the-start-date-places-the-timeline-bar
+	const title = `Balk ${RUN}`
+	const task = await createObject(api, 'task', { title, project, column, columnOrder: 0, status: 'open' })
+	made.push(['task', task])
+
+	await page.goto(new URL(`projects/${project}/tasks/${task}`, PLANNINQ_ROOT).toString())
+	const due = inputByTestId(page, 'task-due-date')
+	await expect(due).toBeVisible({ timeout: 30_000 })
+	await due.fill('2026-10-10')
+	await due.blur()
+	await expect.poll(() => stored(task, 'dueDate'), { timeout: 15_000 }).toBe('2026-10-10')
+	const start = inputByTestId(page, 'task-start-date')
+	await start.fill('2026-10-01')
+	await start.blur()
+	await expect.poll(() => stored(task, 'startDate'), { timeout: 15_000 }).toBe('2026-10-01')
+
+	await page.goto(new URL(`projects/${project}/timeline`, PLANNINQ_ROOT).toString())
+	const bar = page.locator(`[data-testid="timeline-bar"][data-task-id="${task}"]`)
+	await expect(bar).toBeVisible({ timeout: 30_000 })
+	await expect(bar).toHaveAttribute('aria-label', `${title}, from October 1 to October 10`)
+	const box = await bar.boundingBox()
+	const first = await page.locator('.project-timeline__tick[data-date="2026-10-01"]').boundingBox()
+	const last = await page.locator('.project-timeline__tick[data-date="2026-10-10"]').boundingBox()
+	expect(box && first && last).toBeTruthy()
+	// The bar starts on the first day's column and ends with the tenth day's.
+	expect(Math.abs(box!.x - first!.x)).toBeLessThanOrEqual(1)
+	expect(Math.abs((box!.x + box!.width) - (last!.x + last!.width))).toBeLessThanOrEqual(1)
+})
