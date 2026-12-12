@@ -18,7 +18,6 @@ The project owner, or an admin, MUST be able to upload a plan saved from Microso
 - **AND** the project has no new objects yet
 
 #### Scenario: A member who is not the owner cannot import
-@e2e exclude The e2e suite runs as the admin only; the hidden button is asserted by tests/vitest/msprojectImport.spec.js "offers the import to the owner and to an admin only" and the refused request by ProjectImportControllerTest::testMemberWhoIsNotOwnerIsRefused
 
 - **GIVEN** a project member who is not the project owner
 - **WHEN** they open the project's timeline

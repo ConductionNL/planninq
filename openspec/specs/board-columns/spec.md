@@ -98,7 +98,6 @@ the setting is empty. Tier: MVP.
 
 #### Scenario: The admin changed the defaults
 
-@e2e exclude needs an admin setting change mid-suite; covered by PHPUnit on BoardColumnService and ProjectController (tests/unit/Service/BoardColumnServiceTest.php)
 
 - **GIVEN** an admin set the default columns to Intake, Work and Closed
 - **WHEN** a user creates a project
