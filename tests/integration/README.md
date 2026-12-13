@@ -92,7 +92,10 @@ stored result and reads it back through OpenRegister, then deletes the project a
 | `POST /api/tasks/{id}/duplicate` | 201 "Copy of …", reopened, in the same project, with its own copy of the subtask | unknown id 404; non-member |
 | `DELETE /api/tasks/{id}` | `?subtasks=detach` deletes 1 and leaves the child without a parent; the default deletes the copy with its subtask (2) | unknown choice 400 `planninq-invalid-choice`; non-member |
 | `POST /api/columns/{id}/remove` | `{moved: 1}`, the card takes the target lane's status, the lane is gone | foreign target 400 `planninq-invalid-target`; non-member; removed lane 404 |
+| `POST /api/projects/{id}/copy` | 201 with the asked title and the caller as owner; a copy of every task (none of them the source's); `parts.tasks: false` copies no task | no title 400; unknown id 404; non-member answered like a missing project (404) |
 
-43 requests, 71 assertions; green three times on NC34 + OpenRegister main (sqlite, `php -S`). Mutation-checked:
-lane status not applied on removal, lane order not saved, subtasks not copied, detach keeping the parent: 5 red.
+53 requests, 89 assertions; green three times on NC34 + OpenRegister main (sqlite, `php -S`). Mutation-checked:
+lane status not applied on removal, lane order not saved, subtasks not copied, detach keeping the parent: 5 red; copy ignoring the requested parts: 1 red.
+`POST /api/projects/{id}/leave` is not in it yet: on the sqlite sandbox OpenRegister's RBAC lookup for a non-admin
+caller needs `JSON_CONTAINS` and answers 500, so it could not be verified there; add it on a PostgreSQL stack.
 Generator: `cov/tools/newman-flows/gen_pq.py` on the state branch.
