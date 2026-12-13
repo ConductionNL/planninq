@@ -5,12 +5,12 @@
  * E2E coverage for logged hours living on humaniq's TimeEntry
  * (plannedtimeentry-reads-humaniqs-hours, task 5.3).
  *
- *   @e2e plannedtimeentry-reads-humaniqs-hours::logging-time-writes-one-humaniq-time-entry
- *   @e2e plannedtimeentry-reads-humaniqs-hours::the-timesheet-shows-the-humaniq-hours
  *   @e2e time-hours-owner::logging-time-writes-one-humaniq-time-entry
  *   @e2e time-hours-owner::the-timesheet-shows-the-humaniq-hours
- *   @e2e plannedtimeentry-reads-humaniqs-hours::no-humaniq-no-empty-widget
- *   @e2e plannedtimeentry-reads-humaniqs-hours::no-humaniq-logging-time-says-why
+ *   @e2e time-hours-owner::logging-time-writes-one-humaniq-time-entry
+ *   @e2e time-hours-owner::the-timesheet-shows-the-humaniq-hours
+ *   @e2e time-hours-owner::no-humaniq-no-empty-widget
+ *   @e2e time-hours-owner::no-humaniq-logging-time-says-why
  *   @e2e exclude plannedtimeentry-reads-humaniqs-hours::a-rate-stays-in-planninq tests/vitest/loggedHours.spec.js writes the rate to plannedTimeEntry only, against the real schemas
  *   @e2e exclude plannedtimeentry-reads-humaniqs-hours::an-hour-changed-in-humaniq-shows-in-planninq needs an HR officer role in humaniq; tests/vitest/loggedHours.spec.js joins a changed hours value on the next read
  *   @e2e exclude plannedtimeentry-reads-humaniqs-hours::migration-converts-minutes-to-hours a repair step, covered by its PHPUnit test (5.2)

@@ -5,7 +5,7 @@
  * E2E coverage for the admin settings in the shared shell
  * (adopt-cnapproot-manifest-shell, 3.1).
  *
- *   @e2e planninq-app-shell::admin-settings-render-and-save-through-the-shared-shell
+ *   @e2e app-shell-manifest::admin-settings-render-and-save-through-the-shared-shell
  *
  * The admin settings page is admin-only, so this spec uses the admin session
  * the project's storage state carries. It puts the setting back as it found it.

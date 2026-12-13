@@ -13,6 +13,13 @@ selection list. When a project is completed or archived, the project and its tas
 entries MUST get an archive action date from that category, so OpenRegister can put them on a
 destruction list.
 
+#### Scenario: Planninq records carry a retention category
+- **GIVEN** an instance with a selection list
+- **WHEN** an administrator picks a selection-list category for projects in the Retention section of the admin settings and saves
+- **THEN** the pick comes back from the server
+- **AND** a non-admin is refused by the endpoint
+- **AND** without a selection list the section says so and offers nothing to pick
+
 #### Scenario: An archived project reaches a destruction list
 
 - **GIVEN** an admin set the category with a retention of one year for projects, tasks and time entries
