@@ -2,7 +2,7 @@
 	"info": {
 		"_postman_id": "b756b765-08d0-512e-b9ce-3dc5191ee6c9",
 		"name": "Planninq API: seeded success paths",
-		"description": "Creates its own project, two lanes and four tasks, then drives planninq's own board and task actions to a stored result and reads each back: card order across lanes (tasks/order), lane order (columns/order), task copy with its subtasks (tasks/{id}/duplicate), task delete with the subtask choice (DELETE tasks/{id}), lane removal with its cards moved (columns/{id}/remove), project copy with and without its tasks (projects/{id}/copy), phase order (phases/move) and task dates with the blocking check (schedule). Each action also asserts its refusals: invalid input 400 with the reason code, unknown id 404, a non-member and an anonymous caller refused. Deletes the project again in teardown.",
+		"description": "Creates its own project, two lanes and four tasks, then drives planninq's own board and task actions to a stored result and reads each back: card order across lanes (tasks/order), lane order (columns/order), task copy with its subtasks (tasks/{id}/duplicate), task delete with the subtask choice (DELETE tasks/{id}), lane removal with its cards moved (columns/{id}/remove), project copy with and without its tasks (projects/{id}/copy), phase order (phases/move) and task dates with the blocking check (schedule), an action task added to a log entry (log-entries/{id}/actions). Each action also asserts its refusals: invalid input 400 with the reason code, unknown id 404, a non-member and an anonymous caller refused. Deletes the project again in teardown.",
 		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
 	},
 	"item": [
@@ -4671,6 +4671,507 @@
 			]
 		},
 		{
+			"name": "60 log entry actions",
+			"item": [
+				{
+					"name": "create a decision log entry",
+					"protocolProfileBehavior": {
+						"disableCookies": true
+					},
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"answers 201\", function () {",
+									"    pm.response.to.have.status(201);",
+									"});",
+									"pm.collectionVariables.set(\"fl_entry\", pm.response.json().id);"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "OCS-APIRequest",
+								"value": "true"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/index.php/apps/openregister/api/objects/planninq/projectLogEntry",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"index.php",
+								"apps",
+								"openregister",
+								"api",
+								"objects",
+								"planninq",
+								"projectLogEntry"
+							]
+						},
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "username",
+									"value": "{{admin_user}}",
+									"type": "string"
+								},
+								{
+									"key": "password",
+									"value": "{{admin_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"body": {
+							"mode": "raw",
+							"raw": "{\"title\": \"Newman decision\", \"project\": \"{{fl_project}}\", \"type\": \"decision\", \"date\": \"2027-01-04\", \"status\": \"open\"}"
+						}
+					}
+				},
+				{
+					"name": "POST log-entries/{id}/actions adds an action task to the entry",
+					"protocolProfileBehavior": {
+						"disableCookies": true
+					},
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"answers 201\", function () {",
+									"    pm.response.to.have.status(201);",
+									"});",
+									"",
+									"pm.test(\"the task is an action of the entry's project, linked on the entry\", function () {",
+									"    const b = pm.response.json();",
+									"    pm.expect(b.task.id).to.be.a(\"string\").and.not.empty;",
+									"    pm.expect(b.task.title).to.equal(\"Newman follow-up\");",
+									"    pm.expect(b.task.issueType).to.equal(\"action\");",
+									"    pm.expect(b.task.project).to.equal(pm.collectionVariables.get(\"fl_project\"));",
+									"    pm.expect(b.entry.actions).to.include(b.task.id);",
+									"    pm.collectionVariables.set(\"fl_action\", b.task.id);",
+									"});"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "OCS-APIRequest",
+								"value": "true"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/index.php/apps/planninq/api/log-entries/{{fl_entry}}/actions",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"index.php",
+								"apps",
+								"planninq",
+								"api",
+								"log-entries",
+								"{{fl_entry}}",
+								"actions"
+							]
+						},
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "username",
+									"value": "{{admin_user}}",
+									"type": "string"
+								},
+								{
+									"key": "password",
+									"value": "{{admin_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"body": {
+							"mode": "raw",
+							"raw": "{\"task\": {\"title\": \"Newman follow-up\", \"status\": \"open\", \"project\": \"{{missing_id}}\", \"issueType\": \"bug\"}}"
+						}
+					}
+				},
+				{
+					"name": "the entry stores the action link",
+					"protocolProfileBehavior": {
+						"disableCookies": true
+					},
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"answers 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"linked\", function () {",
+									"    pm.expect(pm.response.json().actions).to.include(pm.collectionVariables.get(\"fl_action\"));",
+									"});"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "OCS-APIRequest",
+								"value": "true"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/index.php/apps/openregister/api/objects/planninq/projectLogEntry/{{fl_entry}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"index.php",
+								"apps",
+								"openregister",
+								"api",
+								"objects",
+								"planninq",
+								"projectLogEntry",
+								"{{fl_entry}}"
+							]
+						},
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "username",
+									"value": "{{admin_user}}",
+									"type": "string"
+								},
+								{
+									"key": "password",
+									"value": "{{admin_token}}",
+									"type": "string"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "POST log-entries/{id}/actions on an unknown entry is 404",
+					"protocolProfileBehavior": {
+						"disableCookies": true
+					},
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"answers 404\", function () {",
+									"    pm.response.to.have.status(404);",
+									"});",
+									"",
+									"pm.test(\"an error body\", function () {",
+									"    pm.expect(pm.response.json().error).to.be.a(\"string\").and.not.empty;",
+									"});"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "OCS-APIRequest",
+								"value": "true"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/index.php/apps/planninq/api/log-entries/{{missing_id}}/actions",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"index.php",
+								"apps",
+								"planninq",
+								"api",
+								"log-entries",
+								"{{missing_id}}",
+								"actions"
+							]
+						},
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "username",
+									"value": "{{admin_user}}",
+									"type": "string"
+								},
+								{
+									"key": "password",
+									"value": "{{admin_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"body": {
+							"mode": "raw",
+							"raw": "{\"task\": {\"title\": \"x\", \"status\": \"open\"}}"
+						}
+					}
+				},
+				{
+					"name": "POST log-entries/{id}/actions (non-member) is refused",
+					"protocolProfileBehavior": {
+						"disableCookies": true
+					},
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"answers 403 or 404\", function () {",
+									"    pm.expect(pm.response.code).to.be.oneOf([403, 404]);",
+									"});",
+									"",
+									"pm.test(\"an error body\", function () {",
+									"    pm.expect(pm.response.json().error).to.be.a(\"string\").and.not.empty;",
+									"});"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "OCS-APIRequest",
+								"value": "true"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/index.php/apps/planninq/api/log-entries/{{fl_entry}}/actions",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"index.php",
+								"apps",
+								"planninq",
+								"api",
+								"log-entries",
+								"{{fl_entry}}",
+								"actions"
+							]
+						},
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "username",
+									"value": "{{reach_user}}",
+									"type": "string"
+								},
+								{
+									"key": "password",
+									"value": "{{user_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"body": {
+							"mode": "raw",
+							"raw": "{\"task\": {\"title\": \"x\", \"status\": \"open\"}}"
+						}
+					}
+				},
+				{
+					"name": "the refused call added no action",
+					"protocolProfileBehavior": {
+						"disableCookies": true
+					},
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"answers 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"still one action\", function () {",
+									"    pm.expect(pm.response.json().actions).to.have.lengthOf(1);",
+									"});"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "OCS-APIRequest",
+								"value": "true"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/index.php/apps/openregister/api/objects/planninq/projectLogEntry/{{fl_entry}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"index.php",
+								"apps",
+								"openregister",
+								"api",
+								"objects",
+								"planninq",
+								"projectLogEntry",
+								"{{fl_entry}}"
+							]
+						},
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "username",
+									"value": "{{admin_user}}",
+									"type": "string"
+								},
+								{
+									"key": "password",
+									"value": "{{admin_token}}",
+									"type": "string"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "delete the log entry",
+					"protocolProfileBehavior": {
+						"disableCookies": true
+					},
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"answers 200 or 204\", function () {",
+									"    pm.expect(pm.response.code).to.be.oneOf([200, 204]);",
+									"});"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "OCS-APIRequest",
+								"value": "true"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/index.php/apps/openregister/api/objects/planninq/projectLogEntry/{{fl_entry}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"index.php",
+								"apps",
+								"openregister",
+								"api",
+								"objects",
+								"planninq",
+								"projectLogEntry",
+								"{{fl_entry}}"
+							]
+						},
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "username",
+									"value": "{{admin_user}}",
+									"type": "string"
+								},
+								{
+									"key": "password",
+									"value": "{{admin_token}}",
+									"type": "string"
+								}
+							]
+						}
+					}
+				}
+			]
+		},
+		{
 			"name": "99 teardown",
 			"item": [
 				{
@@ -5147,6 +5648,14 @@
 		},
 		{
 			"key": "fl_edge",
+			"value": ""
+		},
+		{
+			"key": "fl_entry",
+			"value": ""
+		},
+		{
+			"key": "fl_action",
 			"value": ""
 		}
 	]
