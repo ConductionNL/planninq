@@ -6,9 +6,9 @@
  * the navigation is the manifest's menu[] rendered by CnAppRoot, and the
  * routes come from its pages[].
  *
- *   @e2e planninq-app-shell::navigation-renders-from-the-manifest
- *   @e2e planninq-app-shell::all-five-routes-remain-reachable
- *   @e2e planninq-app-shell::unknown-route-falls-back-to-dashboard
+ *   @e2e app-shell-manifest::navigation-renders-from-the-manifest
+ *   @e2e app-shell-manifest::all-five-routes-remain-reachable
+ *   @e2e app-shell-manifest::unknown-route-falls-back-to-dashboard
  *
  * Runs as a regular user the spec creates, in a context of its own with an
  * empty storage state, so the admin-only menu entries must be absent.
