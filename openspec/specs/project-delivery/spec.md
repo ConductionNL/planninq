@@ -37,14 +37,12 @@ Budget fields default to `0`, meaning "no budget was agreed". A zero budget MUST
 NOT be rendered as a figure, because `€ 0` reads as a decision somebody made.
 
 #### Scenario: An internal project needs none of it
-@e2e exclude Schema shape, asserted by PHPUnit (PlanninqRegisterSchemaTest) against the register descriptor
 - GIVEN a project created with only a title
 - WHEN it is stored
 - THEN it MUST validate
 - AND its list entry MUST show neither a budget nor a billable marker
 
 #### Scenario: A client project carries its terms
-@e2e exclude Schema shape, asserted by PHPUnit against the register descriptor
 - GIVEN a project with a client, `billable: true` and a budget of 56000
 - WHEN it is stored
 - THEN every one of those values MUST round-trip
