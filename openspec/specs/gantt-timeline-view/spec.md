@@ -48,7 +48,6 @@ persist a separate copy of dependency state; it reads and renders what already e
 - **THEN** an edge MUST be drawn between their bars sourced from the existing dependency link
 - **AND** no new dependency object MUST be created by viewing the timeline
 
-@e2e exclude edge sourcing asserted by the controller/view unit tests (reads dependency links, no writes).
 
 ### Requirement: Several projects can be viewed on one timeline
 
