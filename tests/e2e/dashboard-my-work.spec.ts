@@ -6,6 +6,7 @@
  * (openspec/specs/dashboard-my-work).
  *
  *   @e2e dashboard-my-work::dashboard-kpi-cards
+ *   @e2e dashboard-my-work::display-my-work
  *   @e2e dashboard-my-work::quick-status-update-from-my-work
  *   @e2e dashboard-my-work::navigate-to-task-detail-from-my-work
  *   @e2e dashboard-my-work::empty-my-work
@@ -109,6 +110,36 @@ test.describe('Dashboard and My tasks', () => {
 					await expect(rows.filter({ hasText: `${title} ${RUN}` })).toHaveCount(1)
 				}
 			}
+		} finally {
+			await removeObjects(api, made)
+			await api.dispose()
+		}
+	})
+
+	test('My tasks groups my tasks into Overdue, This week and Later, most urgent first', async ({ page }) => {
+		const api = await adminApi()
+		const made: Array<[string, string]> = []
+		try {
+			const project = await createObject(api, 'project', { title: `Groups ${RUN}`, status: 'active', owner: ADMIN_USER, members: [ADMIN_USER], startDate: '2026-01-01', endDate: '2027-12-31' })
+			made.push(['project', project])
+			const task = async (title: string, data: object) => {
+				made.push(['task', await createObject(api, 'task', { title: `${title} ${RUN}`, status: 'open', project, assignedTo: ADMIN_USER, ...data })])
+			}
+			// Created out of priority order on purpose.
+			await task('Overdue low', { dueDate: day(-5), priority: 'low' })
+			await task('Overdue urgent', { dueDate: day(-2), priority: 'urgent' })
+			await task('Today task', { dueDate: day(0), priority: 'high' })
+			await task('Someday task', { dueDate: day(40), priority: 'normal' })
+			await task('Running task', { dueDate: day(40), priority: 'normal', status: 'in_progress' })
+
+			await page.goto(MY_TASKS)
+			const overdue = page.getByTestId('my-work-group-overdue').getByTestId('my-work-row').filter({ hasText: RUN })
+			await expect(overdue).toHaveCount(2, { timeout: 30_000 })
+			await expect(overdue.nth(0)).toContainText(`Overdue urgent ${RUN}`)
+			await expect(overdue.nth(1)).toContainText(`Overdue low ${RUN}`)
+			await expect(page.getByTestId('my-work-group-week').getByTestId('my-work-row').filter({ hasText: RUN })).toHaveCount(1)
+			await expect(page.getByTestId('my-work-group-week')).toContainText(`Today task ${RUN}`)
+			await expect(page.getByTestId('my-work-group-later').getByTestId('my-work-row').filter({ hasText: RUN })).toHaveCount(2)
 		} finally {
 			await removeObjects(api, made)
 			await api.dispose()
