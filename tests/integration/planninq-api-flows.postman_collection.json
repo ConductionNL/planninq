@@ -6815,6 +6815,675 @@
 			]
 		},
 		{
+			"name": "86 timetable upsert and publish",
+			"item": [
+				{
+					"name": "a delivery creates its valid lesson and rejects the reversed one",
+					"protocolProfileBehavior": {
+						"disableCookies": true
+					},
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.collectionVariables.set(\"tt_source\", \"newman-\" + Date.now() + \"-\" + Math.floor(Math.random() * 1e6));"
+								]
+							}
+						},
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"one created, one rejected as invalid-dates\", function () {",
+									"    pm.response.to.have.status(200);",
+									"    const b = pm.response.json();",
+									"    pm.expect(b.sourceSystem).to.equal(pm.collectionVariables.get(\"tt_source\"));",
+									"    pm.expect(b.processed).to.equal(2);",
+									"    pm.expect(b.created).to.equal(1);",
+									"    pm.expect(b.updated).to.equal(0);",
+									"    pm.expect(b.unchanged).to.equal(0);",
+									"    pm.expect(b.rejected).to.have.lengthOf(1);",
+									"    pm.expect(b.rejected[0]).to.include({ externalRef: \"nm-2\", errorCode: \"invalid-dates\" });",
+									"    pm.expect(b.sessionIds).to.have.lengthOf(1);",
+									"    pm.collectionVariables.set(\"tt_session\", b.sessionIds[0]);",
+									"});"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "OCS-APIRequest",
+								"value": "true"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/index.php/apps/planninq/api/timetable/sessions/upsert",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"index.php",
+								"apps",
+								"planninq",
+								"api",
+								"timetable",
+								"sessions",
+								"upsert"
+							]
+						},
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "username",
+									"value": "{{admin_user}}",
+									"type": "string"
+								},
+								{
+									"key": "password",
+									"value": "{{admin_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"body": {
+							"mode": "raw",
+							"raw": "{\"sourceSystem\": \"{{tt_source}}\", \"sessions\": [{\"externalRef\": \"nm-1\", \"subject\": \"Maths\", \"startsAt\": \"2026-03-02T09:00:00+01:00\", \"endsAt\": \"2026-03-02T10:00:00+01:00\", \"status\": \"draft\"}, {\"externalRef\": \"nm-2\", \"subject\": \"Art\", \"startsAt\": \"2026-03-02T11:00:00+01:00\", \"endsAt\": \"2026-03-02T10:00:00+01:00\"}]}"
+						}
+					}
+				},
+				{
+					"name": "the same delivery again is unchanged",
+					"protocolProfileBehavior": {
+						"disableCookies": true
+					},
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"unchanged, same lesson id\", function () {",
+									"    pm.response.to.have.status(200);",
+									"    const b = pm.response.json();",
+									"    pm.expect(b.unchanged).to.equal(1);",
+									"    pm.expect(b.created + b.updated).to.equal(0);",
+									"    pm.expect(b.sessionIds).to.eql([pm.collectionVariables.get(\"tt_session\")]);",
+									"});"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "OCS-APIRequest",
+								"value": "true"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/index.php/apps/planninq/api/timetable/sessions/upsert",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"index.php",
+								"apps",
+								"planninq",
+								"api",
+								"timetable",
+								"sessions",
+								"upsert"
+							]
+						},
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "username",
+									"value": "{{admin_user}}",
+									"type": "string"
+								},
+								{
+									"key": "password",
+									"value": "{{admin_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"body": {
+							"mode": "raw",
+							"raw": "{\"sourceSystem\": \"{{tt_source}}\", \"sessions\": [{\"externalRef\": \"nm-1\", \"subject\": \"Maths\", \"startsAt\": \"2026-03-02T09:00:00+01:00\", \"endsAt\": \"2026-03-02T10:00:00+01:00\", \"status\": \"draft\"}]}"
+						}
+					}
+				},
+				{
+					"name": "a changed lesson is updated in place",
+					"protocolProfileBehavior": {
+						"disableCookies": true
+					},
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"updated, same lesson id\", function () {",
+									"    pm.response.to.have.status(200);",
+									"    const b = pm.response.json();",
+									"    pm.expect(b.updated).to.equal(1);",
+									"    pm.expect(b.created).to.equal(0);",
+									"    pm.expect(b.sessionIds).to.eql([pm.collectionVariables.get(\"tt_session\")]);",
+									"});"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "OCS-APIRequest",
+								"value": "true"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/index.php/apps/planninq/api/timetable/sessions/upsert",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"index.php",
+								"apps",
+								"planninq",
+								"api",
+								"timetable",
+								"sessions",
+								"upsert"
+							]
+						},
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "username",
+									"value": "{{admin_user}}",
+									"type": "string"
+								},
+								{
+									"key": "password",
+									"value": "{{admin_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"body": {
+							"mode": "raw",
+							"raw": "{\"sourceSystem\": \"{{tt_source}}\", \"sessions\": [{\"externalRef\": \"nm-1\", \"subject\": \"Mathematics\", \"startsAt\": \"2026-03-02T09:00:00+01:00\", \"endsAt\": \"2026-03-02T10:00:00+01:00\", \"status\": \"draft\"}]}"
+						}
+					}
+				},
+				{
+					"name": "publish the source's drafts in the window",
+					"protocolProfileBehavior": {
+						"disableCookies": true
+					},
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"publishes the one draft\", function () {",
+									"    pm.response.to.have.status(200);",
+									"    const b = pm.response.json();",
+									"    pm.expect(b).to.include({ contractVersion: 1, published: 1 });",
+									"    pm.expect(b.sourceSystem).to.equal(pm.collectionVariables.get(\"tt_source\"));",
+									"    pm.expect(b.failed).to.eql([]);",
+									"});"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "OCS-APIRequest",
+								"value": "true"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/index.php/apps/planninq/api/timetable/sessions/publish",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"index.php",
+								"apps",
+								"planninq",
+								"api",
+								"timetable",
+								"sessions",
+								"publish"
+							]
+						},
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "username",
+									"value": "{{admin_user}}",
+									"type": "string"
+								},
+								{
+									"key": "password",
+									"value": "{{admin_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"body": {
+							"mode": "raw",
+							"raw": "{\"sourceSystem\": \"{{tt_source}}\", \"from\": \"2026-03-01\", \"to\": \"2026-03-03\"}"
+						}
+					}
+				},
+				{
+					"name": "the published lesson is stored as scheduled",
+					"protocolProfileBehavior": {
+						"disableCookies": true
+					},
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"status scheduled, subject kept\", function () {",
+									"    pm.response.to.have.status(200);",
+									"    const b = pm.response.json();",
+									"    pm.expect(b.status).to.equal(\"scheduled\");",
+									"    pm.expect(b.subject).to.equal(\"Mathematics\");",
+									"});"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "OCS-APIRequest",
+								"value": "true"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/index.php/apps/openregister/api/objects/planninq/{{tt_schema}}/{{tt_session}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"index.php",
+								"apps",
+								"openregister",
+								"api",
+								"objects",
+								"planninq",
+								"{{tt_schema}}",
+								"{{tt_session}}"
+							]
+						},
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "username",
+									"value": "{{admin_user}}",
+									"type": "string"
+								},
+								{
+									"key": "password",
+									"value": "{{admin_token}}",
+									"type": "string"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "publishing again finds no drafts",
+					"protocolProfileBehavior": {
+						"disableCookies": true
+					},
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"publishes nothing\", function () {",
+									"    pm.response.to.have.status(200);",
+									"    pm.expect(pm.response.json().published).to.equal(0);",
+									"});"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "OCS-APIRequest",
+								"value": "true"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/index.php/apps/planninq/api/timetable/sessions/publish",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"index.php",
+								"apps",
+								"planninq",
+								"api",
+								"timetable",
+								"sessions",
+								"publish"
+							]
+						},
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "username",
+									"value": "{{admin_user}}",
+									"type": "string"
+								},
+								{
+									"key": "password",
+									"value": "{{admin_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"body": {
+							"mode": "raw",
+							"raw": "{\"sourceSystem\": \"{{tt_source}}\", \"from\": \"2026-03-01\", \"to\": \"2026-03-03\"}"
+						}
+					}
+				},
+				{
+					"name": "a draft cannot replace the published lesson",
+					"protocolProfileBehavior": {
+						"disableCookies": true
+					},
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"rejected as already-published\", function () {",
+									"    pm.response.to.have.status(200);",
+									"    const b = pm.response.json();",
+									"    pm.expect(b.rejected).to.have.lengthOf(1);",
+									"    pm.expect(b.rejected[0]).to.include({ externalRef: \"nm-1\", errorCode: \"already-published\" });",
+									"    pm.expect(b.sessionIds).to.eql([]);",
+									"});"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "OCS-APIRequest",
+								"value": "true"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/index.php/apps/planninq/api/timetable/sessions/upsert",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"index.php",
+								"apps",
+								"planninq",
+								"api",
+								"timetable",
+								"sessions",
+								"upsert"
+							]
+						},
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "username",
+									"value": "{{admin_user}}",
+									"type": "string"
+								},
+								{
+									"key": "password",
+									"value": "{{admin_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"body": {
+							"mode": "raw",
+							"raw": "{\"sourceSystem\": \"{{tt_source}}\", \"sessions\": [{\"externalRef\": \"nm-1\", \"subject\": \"Mathematics\", \"startsAt\": \"2026-03-02T09:00:00+01:00\", \"endsAt\": \"2026-03-02T10:00:00+01:00\", \"status\": \"draft\"}]}"
+						}
+					}
+				},
+				{
+					"name": "a reversed publish window is 400",
+					"protocolProfileBehavior": {
+						"disableCookies": true
+					},
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"answers 400 with the window rule\", function () {",
+									"    pm.response.to.have.status(400);",
+									"    pm.expect(pm.response.json().error).to.include(\"start before the end\");",
+									"});"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "OCS-APIRequest",
+								"value": "true"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/index.php/apps/planninq/api/timetable/sessions/publish",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"index.php",
+								"apps",
+								"planninq",
+								"api",
+								"timetable",
+								"sessions",
+								"publish"
+							]
+						},
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "username",
+									"value": "{{admin_user}}",
+									"type": "string"
+								},
+								{
+									"key": "password",
+									"value": "{{admin_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"body": {
+							"mode": "raw",
+							"raw": "{\"sourceSystem\": \"{{tt_source}}\", \"from\": \"2026-03-03\", \"to\": \"2026-03-01\"}"
+						}
+					}
+				},
+				{
+					"name": "delete the lesson",
+					"protocolProfileBehavior": {
+						"disableCookies": true
+					},
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"deleted\", function () {",
+									"    pm.expect(pm.response.code).to.be.oneOf([200, 204]);",
+									"});"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "OCS-APIRequest",
+								"value": "true"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/index.php/apps/openregister/api/objects/planninq/{{tt_schema}}/{{tt_session}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"index.php",
+								"apps",
+								"openregister",
+								"api",
+								"objects",
+								"planninq",
+								"{{tt_schema}}",
+								"{{tt_session}}"
+							]
+						},
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "username",
+									"value": "{{admin_user}}",
+									"type": "string"
+								},
+								{
+									"key": "password",
+									"value": "{{admin_token}}",
+									"type": "string"
+								}
+							]
+						}
+					}
+				}
+			]
+		},
+		{
 			"name": "90 ship a release",
 			"item": [
 				{
@@ -8723,6 +9392,18 @@
 		{
 			"key": "fl_pf_key",
 			"value": ""
+		},
+		{
+			"key": "tt_source",
+			"value": ""
+		},
+		{
+			"key": "tt_session",
+			"value": ""
+		},
+		{
+			"key": "tt_schema",
+			"value": "timetableSession"
 		}
 	]
 }
