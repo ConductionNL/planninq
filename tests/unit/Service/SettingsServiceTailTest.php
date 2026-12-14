@@ -43,6 +43,7 @@ use Psr\Log\LoggerInterface;
  * @covers \OCA\Planninq\Service\SettingsService
  * @uses   \OCA\Planninq\Service\BoardViewPreferenceService
  * @uses   \OCA\Planninq\Service\CreationPolicyService
+ * @uses   \OCA\Planninq\Service\DefaultViewPreferenceService
  * @uses   \OCA\Planninq\Service\DueReminderWindowService
  * @uses   \OCA\Planninq\Service\ProjectPolicySchemaService
  * @uses   \OCA\Planninq\Service\RunningTimerPreferenceService
