@@ -44,6 +44,13 @@ Their anonymous and non-admin refusals are still asserted. `PUT /api/settings/re
 success path in `planninq-api-flows` (folder `70 retention settings`), which reads the current pick
 first and puts it back at the end.
 
+`planninq-api-flows` folder `80 leave a project` gives `POST /api/projects/{projectId}/leave` its success
+path: the only member is refused (422), a second manager is added, the owner leaves and the project passes
+to that manager. Folder `90 ship a release` does the same for `POST /api/releases/{releaseId}/ship`: an
+unknown choice and a same or unknown target are refused (400), `move` moves the unfinished tasks only,
+`keep` leaves them. A non-member leave is not asserted there: on SQLite the non-admin RBAC read uses
+`JSON_CONTAINS` and answers 500, which says nothing about planninq.
+
 Folder `10 seeded project: success paths` in the write collection creates its own project through
 `POST /api/projects` plus a dated task, reads the project timeline, the multi-project timeline, the flow
 and the case-handover status as the owner, checks that a non-member is refused on that real project,
