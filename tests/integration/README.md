@@ -39,8 +39,10 @@ missing-fields refusal. `00 setup` creates its own non-admin user and app passwo
 revokes them; no demo data is needed.
 
 Admin calls left out on purpose, because an empty body would change the shared instance's
-configuration: `POST/PUT /api/settings`, `POST /api/settings/load`, `POST /api/setup/config`,
-`PUT /api/settings/retention`. Their anonymous and non-admin refusals are still asserted.
+configuration: `POST/PUT /api/settings`, `POST /api/settings/load`, `POST /api/setup/config`.
+Their anonymous and non-admin refusals are still asserted. `PUT /api/settings/retention` has its
+success path in `planninq-api-flows` (folder `70 retention settings`), which reads the current pick
+first and puts it back at the end.
 
 Folder `10 seeded project: success paths` in the write collection creates its own project through
 `POST /api/projects` plus a dated task, reads the project timeline, the multi-project timeline, the flow
