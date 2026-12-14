@@ -1805,7 +1805,11 @@ OC.L10N.register(
         "The filter: assignee, label, priority, due date and blocked, each with is or is not and its values": "Filtri: i caktuari, etiketa, përparësia, afati dhe e bllokuar, secili me është ose nuk është dhe vlerat e tij",
         "Comments and files": "Komente dhe skedarë",
         "No columns yet": "Ende nuk ka kolona",
-        "WIP limit ({limit}) exceeded": "Kufiri WIP ({limit}) u tejkalua"
+        "WIP limit ({limit}) exceeded": "Kufiri WIP ({limit}) u tejkalua",
+        "No tasks due this week": "Nuk ka detyra me afat këtë javë",
+        "Tomorrow": "Nesër",
+        "Default project view": "Pamja e paracaktuar e projektit",
+        "A link that names a view still opens that view.": "Një lidhje që emërton një pamje e hap ende atë pamje."
     },
     "nplurals=2; plural=(n != 1);"
 )

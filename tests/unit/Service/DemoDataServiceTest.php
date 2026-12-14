@@ -28,6 +28,7 @@ require_once __DIR__ . '/../Support/RecordedGolden.php';
 
 use DateTimeImmutable;
 use OCA\Planninq\Service\DemoDataService;
+use OCA\Planninq\Tests\Support\FunctionShadow;
 use OCP\App\IAppManager;
 use OCP\AppFramework\Utility\ITimeFactory;
 use OCP\IUser;
@@ -223,6 +224,29 @@ class DemoDataServiceTest extends TestCase {
 			self::assertNull($this->imported);
 		}
 	}//end testInstallRefusesWithoutASignedInUser()
+
+	/**
+	 * A shipped dataset that cannot be read is refused by name, and nothing is imported.
+	 *
+	 * @return void
+	 */
+	public function testAnUnreadableDatasetIsRefusedAndNothingIsImported(): void {
+		FunctionShadow::override(
+			'file_get_contents',
+			static fn (array $args, callable $real): string|false => (str_ends_with((string)$args[0], '.json') === true ? false : $real(...$args))
+		);
+
+		try {
+			$this->service(uid: 'admin')->install();
+			self::fail('An unreadable dataset must be refused.');
+		} catch (RuntimeException $exception) {
+			self::assertStringStartsWith('The demo dataset could not be read: ', $exception->getMessage());
+		} finally {
+			FunctionShadow::reset();
+		}
+
+		self::assertNull($this->imported);
+	}//end testAnUnreadableDatasetIsRefusedAndNothingIsImported()
 
 	/**
 	 * Fitting a descriptor, recorded on the code before its helpers changed.

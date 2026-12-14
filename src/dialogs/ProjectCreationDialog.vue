@@ -435,6 +435,6 @@ export default {
 
 .project-creation-dialog__error {
 	font-size: 12px;
-	color: var(--color-error);
+	color: var(--color-error-text, var(--color-error));
 }
 </style>

@@ -1805,7 +1805,11 @@ OC.L10N.register(
         "The filter: assignee, label, priority, due date and blocked, each with is or is not and its values": "O filtro: responsável, etiqueta, prioridade, data limite e bloqueada, cada um com é ou não é e os seus valores",
         "Comments and files": "Comentários e ficheiros",
         "No columns yet": "Ainda não há colunas",
-        "WIP limit ({limit}) exceeded": "Limite de WIP ({limit}) excedido"
+        "WIP limit ({limit}) exceeded": "Limite de WIP ({limit}) excedido",
+        "No tasks due this week": "Não há tarefas com prazo esta semana",
+        "Tomorrow": "Amanhã",
+        "Default project view": "Vista predefinida do projeto",
+        "A link that names a view still opens that view.": "Uma ligação que indica uma vista continua a abrir essa vista."
     },
     "nplurals=2; plural=(n != 1);"
 )

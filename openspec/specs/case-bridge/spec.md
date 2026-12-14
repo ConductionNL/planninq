@@ -31,7 +31,6 @@ tasks, and a metadata file describing the project, to that case without changing
 record the handover on the project with each file's checksum. Tier: Enterprise.
 
 #### Scenario: Hand over a finished project
-@e2e exclude Needs Dossiq installed next to planninq; asserted by CaseHandoverControllerTest::testOwnerHandsOverFilesAndMetadataUnchanged and testChecksumMismatchFailsThatFile
 
 - **GIVEN** a project linked to a case holds three files on its tasks, and its owner may write to the case
 - **WHEN** the owner chooses "Hand over to case" in the project settings

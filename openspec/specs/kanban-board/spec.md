@@ -539,7 +539,7 @@ The task detail surface SHALL let a project member set a task's status to `block
 - [ ] Empty columns show a CnEmptyState with a "+ Add task" button; clicking pre-selects that column in the task form
 - [ ] A board with no columns shows a CnEmptyState with an "Add column" button (visible to creator/admin)
 - [ ] View toggle (kanban ↔ list) is available in the project toolbar; selected view persists in the URL hash
-- [ ] List view shows tasks as a sortable table: title, assignee, due date, status, priority, labels
+- [x] List view shows tasks as a sortable table: title, assignee, due date, status, priority, labels
 - [ ] Switching views preserves active filters
 - [ ] Clicking a task in list view navigates to task detail; back button returns to list view
 - [x] A blocked task shows a Blocked mark and its blocked reason on the card and on the list-view row, and the board can be filtered to blocked or unblocked tasks (openspec/changes/blocked-task-reason-and-filter)

@@ -1805,7 +1805,11 @@ OC.L10N.register(
         "The filter: assignee, label, priority, due date and blocked, each with is or is not and its values": "Sían: ábyrgðaraðili, merki, forgangur, skiladagur og læst, hvert með er eða er ekki og gildum þess",
         "Comments and files": "Athugasemdir og skrár",
         "No columns yet": "Engir dálkar enn",
-        "WIP limit ({limit}) exceeded": "Farið yfir WIP-mörk ({limit})"
+        "WIP limit ({limit}) exceeded": "Farið yfir WIP-mörk ({limit})",
+        "No tasks due this week": "Engin verkefni á gjalddaga í þessari viku",
+        "Tomorrow": "Á morgun",
+        "Default project view": "Sjálfgefin verkefnasýn",
+        "A link that names a view still opens that view.": "Tengill sem tilgreinir sýn opnar áfram þá sýn."
     },
     "nplurals=2; plural=(n != 1);"
 )

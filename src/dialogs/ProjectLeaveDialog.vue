@@ -104,6 +104,6 @@ export default {
 <style scoped>
 .project-leave-dialog__warning {
 	font-weight: 500;
-	color: var(--color-error);
+	color: var(--color-error-text, var(--color-error));
 }
 </style>

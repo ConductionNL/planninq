@@ -180,7 +180,7 @@
     }
   },
   "LabelEditDialog": {
-    "styleHash": "a2c85c03ddfbb2e077e73a26c2b21cbe368fa44ff2ae6932decf04c3376e6663",
+    "styleHash": "1df6c1d82ae69ea4f4946108eb8d3f11dfe5c101b6553f03fbf9c987743190be",
     "idle": {
       "html": "<cn-dialog :name=\"Create label\" data-on=\"onClosing\"><stub-slot name=\"actions\"><nc-button :disabled=\"false\" data-on=\"onClick\"><stub-slot name=\"default\">Cancel</stub-slot></nc-button><nc-button :disabled=\"true\" :variant=\"primary\" data-on=\"onClick\"><stub-slot name=\"default\"> Create</stub-slot></nc-button></stub-slot><stub-slot name=\"default\"><div class=\"label-edit-dialog__body\"><div class=\"label-edit-dialog__field\"><nc-text-field :error=\"true\" :helperText=\"Title is required\" :label=\"Title\" :modelValue :required data-on=\"onUpdate:modelValue\"></nc-text-field></div><div class=\"label-edit-dialog__field\"><label class=\"label-edit-dialog__label\" for=\"label-color\">Color</label><div class=\"label-edit-dialog__color-row\"><input id=\"label-color-swatch\" type=\"color\" class=\"label-edit-dialog__swatch\" aria-label=\"Pick a color\" value=\"#4376FC\"><nc-text-field :error=\"false\" :helperText=\"Six-digit hex code, e.g. #4376FC\" :id=\"label-color\" :label=\"Hex color\" :modelValue=\"#4376FC\" data-on=\"onUpdate:modelValue\"></nc-text-field></div></div><div class=\"label-edit-dialog__field\"><nc-text-field :label=\"Description (optional)\" :modelValue data-on=\"onUpdate:modelValue\"></nc-text-field></div></div></stub-slot></cn-dialog>",
       "clicks": [

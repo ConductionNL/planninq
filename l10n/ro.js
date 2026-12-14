@@ -1805,7 +1805,11 @@ OC.L10N.register(
         "The filter: assignee, label, priority, due date and blocked, each with is or is not and its values": "Filtrul: responsabil, etichetă, prioritate, termen și blocată, fiecare cu este sau nu este și valorile sale",
         "Comments and files": "Comentarii și fișiere",
         "No columns yet": "Încă nu există coloane",
-        "WIP limit ({limit}) exceeded": "Limita WIP ({limit}) a fost depășită"
+        "WIP limit ({limit}) exceeded": "Limita WIP ({limit}) a fost depășită",
+        "No tasks due this week": "Nicio sarcină scadentă săptămâna aceasta",
+        "Tomorrow": "Mâine",
+        "Default project view": "Vizualizare implicită a proiectului",
+        "A link that names a view still opens that view.": "Un link care indică o vizualizare deschide în continuare acea vizualizare."
     },
     "nplurals=2; plural=(n != 1);"
 )

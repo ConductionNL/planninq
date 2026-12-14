@@ -13,6 +13,13 @@ define('PHPUNIT_RUN', 1);
 // Include Composer's autoloader.
 $autoloader = require __DIR__ . '/../vendor/autoload.php';
 
+// Namespaced pass-through shadows (tests/Support/function-shadows/) let a test
+// force the failure branch of a class_exists/file read call. They must be
+// declared before any lib class runs: PHP caches where an unqualified call
+// resolves the first time it runs.
+require_once __DIR__ . '/Support/FunctionShadow.php';
+\OCA\Planninq\Tests\Support\FunctionShadow::loadShadows();
+
 /**
  * Tell whether a Nextcloud root is an INSTALLED instance, not just a source tree.
  *

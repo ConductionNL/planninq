@@ -945,7 +945,7 @@ export default {
 	top: 0;
 	bottom: 0;
 	width: 2px;
-	background: var(--color-error);
+	background: var(--color-element-error, var(--color-error));
 	z-index: 2;
 }
 

@@ -1805,7 +1805,11 @@ OC.L10N.register(
         "The filter: assignee, label, priority, due date and blocked, each with is or is not and its values": "Il filter: persuna responsabla, etichetta, prioritad, termin e bloccà, mintgamain cun è u n'è betg e sias valurs",
         "Comments and files": "Commentaris e datotecas",
         "No columns yet": "Anc naginas colonnas",
-        "WIP limit ({limit}) exceeded": "La limita WIP ({limit}) è surpassada"
+        "WIP limit ({limit}) exceeded": "La limita WIP ({limit}) è surpassada",
+        "No tasks due this week": "Naginas incumbensas cun termin quest'emna",
+        "Tomorrow": "Damaun",
+        "Default project view": "Vista da standard dal project",
+        "A link that names a view still opens that view.": "Ina colliaziun che numna ina vista avra vinavant quella vista."
     },
     "nplurals=2; plural=(n != 1);"
 )

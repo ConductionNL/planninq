@@ -606,6 +606,32 @@ class SettingsServiceTest extends TestCase {
 	}//end testRunningTimerRoundTrips()
 
 	/**
+	 * The default project view saved through the user settings comes back from
+	 * getSettings(); an unknown view leaves it as it was.
+	 *
+	 * @return void
+	 *
+	 * @spec openspec/specs/admin-user-settings/spec.md#requirement-user-settings-dialog-mvp
+	 */
+	public function testDefaultViewRoundTrips(): void {
+		$values = $this->userValues();
+		$user   = $this->createMock(originalClassName: IUser::class);
+		$user->method('getUID')->willReturn('anna');
+		$this->userSession->method('getUser')->willReturn($user);
+		$this->appManager->method('isInstalled')->willReturn(false);
+
+		self::assertSame(expected: 'board', actual: $this->service->getSettings()['default_view']);
+
+		$settings = $this->service->updateUserSettings(userId: 'anna', data: ['default_view' => 'list']);
+		self::assertSame(expected: 'list', actual: $settings['default_view']);
+		self::assertSame(expected: 'list', actual: $values->stored['anna/default_view']);
+
+		$settings = $this->service->updateUserSettings(userId: 'anna', data: ['default_view' => 'kanban']);
+		self::assertSame(expected: 'list', actual: $settings['default_view']);
+
+	}//end testDefaultViewRoundTrips()
+
+	/**
 	 * A malformed running timer is refused and the running one is kept.
 	 *
 	 * @return void

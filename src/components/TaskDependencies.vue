@@ -383,7 +383,7 @@ export default {
 	padding: 6px 10px;
 	margin-bottom: 12px;
 	border-radius: var(--border-radius);
-	background-color: var(--color-error, #e9322d);
+	background-color: var(--color-element-error, var(--color-error, #e9322d));
 	color: var(--color-primary-text, #fff);
 	font-size: 13px;
 }

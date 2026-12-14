@@ -35,8 +35,6 @@ API with the caller's own rights.
 - **WHEN** they call GET /apps/planninq/api/projects/{projectId}/timeline
 - **THEN** no task, dependency or other object is created, updated or deleted
 
-@e2e exclude the read/windowing/unscheduled-split is unit-tested against seeded tasks; a Playwright timeline smoke follows once seed data lands.
-
 ### Requirement: The timeline renders the existing dependency links, not a new copy
 
 The timeline MUST draw dependency edges between task bars using the dependency links that
@@ -50,7 +48,6 @@ persist a separate copy of dependency state; it reads and renders what already e
 - **THEN** an edge MUST be drawn between their bars sourced from the existing dependency link
 - **AND** no new dependency object MUST be created by viewing the timeline
 
-@e2e exclude edge sourcing asserted by the controller/view unit tests (reads dependency links, no writes).
 
 ### Requirement: Several projects can be viewed on one timeline
 

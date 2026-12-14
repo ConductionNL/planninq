@@ -652,7 +652,7 @@ export default {
 
 .pq-projects-widget__error {
 	margin: 0;
-	color: var(--color-error);
+	color: var(--color-error-text, var(--color-error));
 }
 
 .pq-projects-widget__actions {

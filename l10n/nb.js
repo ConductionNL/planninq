@@ -1805,7 +1805,11 @@ OC.L10N.register(
         "The filter: assignee, label, priority, due date and blocked, each with is or is not and its values": "Filteret: ansvarlig, etikett, prioritet, forfallsdato og blokkert, hver med er eller er ikke og verdiene sine",
         "Comments and files": "Kommentarer og filer",
         "No columns yet": "Ingen kolonner ennå",
-        "WIP limit ({limit}) exceeded": "WIP-grensen ({limit}) er overskredet"
+        "WIP limit ({limit}) exceeded": "WIP-grensen ({limit}) er overskredet",
+        "No tasks due this week": "Ingen oppgaver med frist denne uken",
+        "Tomorrow": "I morgen",
+        "Default project view": "Standardvisning for prosjekter",
+        "A link that names a view still opens that view.": "En lenke som angir en visning, åpner fortsatt den visningen."
     },
     "nplurals=2; plural=(n != 1);"
 )

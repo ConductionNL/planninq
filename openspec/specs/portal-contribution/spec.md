@@ -196,7 +196,7 @@ note, and its overview MUST list them as rows with their status in words and
 a sub line: while planned or being installed the address, when it goes into
 use and the warranty; once in use the address, when it was placed and the note.
 
-#### Scenario: Wilma on the day of the commissioning
+#### Scenario: Wilma on the day of the commissioning (client sees what was installed at their address)
 
 - GIVEN Wilma Brands signed in on the installer's portal, her heat pump being installed and in use from today, her solar panels in use since June 2024
 - WHEN she opens `/mijn`
@@ -220,7 +220,7 @@ the sentence "{name} is coming, with {names}" in the reader's language and the
 note the planner wrote for the client; without a coming visit the block MUST
 leave the page.
 
-#### Scenario: Wilma on the day of the commissioning
+#### Scenario: Wilma on the day of the commissioning (client sees who comes on the next visit)
 
 - GIVEN Wilma Brands' survey and both mounting days done, and the commissioning today open, assigned to Kees Rozendaal with Niek van Doorn and Youssef Haddaoui, its client note "eerste monteur warmtepompen, F-gassen gecertificeerd · hij belt een half uur voor hij er is"
 - WHEN she opens her project page in Dutch
@@ -240,13 +240,13 @@ project it, and the project page MUST show the next visit still to come (status
 open or in progress, earliest start first) with its date and title and those
 texts as a list under it; without a coming visit the block MUST leave the page.
 
-#### Scenario: Wilma on the day of the commissioning
+#### Scenario: Wilma on the day of the commissioning (client sees what to prepare for the next visit)
 
 - GIVEN Wilma Brands' commissioning today open, with five points such as "De meterkast is bereikbaar en er is een vrije groep (dat hebben we op dag 2 al gedaan)."
 - WHEN she opens her project page in Dutch
 - THEN "Wat je kunt voorbereiden" shows the commissioning, dated today, with the five points under it
 
-#### Scenario: in English
+#### Scenario: in English (client sees what to prepare for the next visit)
 
 - WHEN the page is in English
 - THEN the block is headed "What you can prepare"; the points stay as the planner wrote them
@@ -276,7 +276,7 @@ block.
 - GIVEN a spreadsheet attached to the project that the list does not name
 - THEN the provider does not answer it
 
-#### Scenario: in English
+#### Scenario: in English (client opens the documents of their project)
 
 - WHEN the page is in English
 - THEN the card is headed "Documents" and the quote's line reads "pdf · November 4 · 6 pages" with "Signed"
@@ -307,7 +307,7 @@ that line. planninq's internal
 - GIVEN a money line on a project of another client
 - THEN Wilma does not see it
 
-#### Scenario: in English
+#### Scenario: in English (client reads the money of their project)
 
 - WHEN the page is in English
 - THEN the card is headed "Money and subsidy"; the lines read as the office wrote them
@@ -382,4 +382,3 @@ Planninq MUST declare `installation.accessNote`, a text the client writes, and c
 - GIVEN the fault at Schoolstraat 9 is done at Van Laar's heat pump, whose access note reads "Achterom, de sleutel ligt bij de buren op nummer 7"
 - WHEN Youssef opens that task in Planninq
 - THEN the task's fields show "Installatie" (the heat pump · Schoolstraat 9) and "Toegang voor de monteur" with that note, as board zuidwaard/PnJob 'Toegang'; a task without an installation shows neither, and an installation without a note shows no access row
-- @e2e exclude pinned by tests/vitest/taskInstallation.spec.js; checked live on Nextcloud 34 + PostgreSQL 16 as Youssef

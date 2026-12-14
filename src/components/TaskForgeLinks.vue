@@ -293,7 +293,7 @@ export default {
 }
 
 .task-forge-links__state.is-closed {
-	border-color: var(--color-error);
+	border-color: var(--color-error-text, var(--color-error));
 }
 
 .task-forge-links__empty {

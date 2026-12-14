@@ -70,7 +70,6 @@ A task with at least one blocker whose status is not `done` or `cancelled` MUST 
 - THEN "Deploy" MUST no longer show the Blocked badge on board or detail
 
 #### Scenario: Blocked task can still be moved
-@e2e exclude board drag layer not yet built (tasks#REQ-Task-CRUD); the badge is derived-only and never gates a write — soft-signal invariant covered by Vitest/PHPUnit (no status write)
 - GIVEN "Deploy" shows the Blocked indicator
 - WHEN a member drags "Deploy" to another column
 - THEN the move MUST succeed (the indicator never hard-blocks)
@@ -87,7 +86,6 @@ A task with at least one blocker whose status is not `done` or `cancelled` MUST 
 Deleting a task MUST also delete every dependency edge in which it participates (as blocker or blocked), alongside the existing TimeEntry cascade. Moving a task to another project MUST remove its dependency edges (the same-project invariant holds by construction).
 
 #### Scenario: Task delete removes its edges
-@e2e exclude cascade contract, covered by PHPUnit (testRemoveEdgesForTaskCascades); the task-delete UI caller is not yet built (tasks#REQ-Task-CRUD)
 - GIVEN "Fix login" blocks "Deploy"
 - WHEN "Fix login" is deleted (per the tasks spec's delete flow)
 - THEN the edge MUST be deleted

@@ -32,7 +32,7 @@ export const PX_PER_DAY = { day: 44, week: 18, month: 6 }
 export const STATUS_COLORS = {
 	open: 'var(--color-primary-element-light, #cfe0ff)',
 	in_progress: 'var(--color-primary-element, #4376FC)',
-	blocked: 'var(--color-error, #e9322d)',
+	blocked: 'var(--color-element-error, var(--color-error, #e9322d))',
 	done: 'var(--color-success, #2fb344)',
 	cancelled: 'var(--color-text-maxcontrast, #767676)',
 }

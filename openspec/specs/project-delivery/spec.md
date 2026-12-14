@@ -37,14 +37,12 @@ Budget fields default to `0`, meaning "no budget was agreed". A zero budget MUST
 NOT be rendered as a figure, because `€ 0` reads as a decision somebody made.
 
 #### Scenario: An internal project needs none of it
-@e2e exclude Schema shape, asserted by PHPUnit (PlanninqRegisterSchemaTest) against the register descriptor
 - GIVEN a project created with only a title
 - WHEN it is stored
 - THEN it MUST validate
 - AND its list entry MUST show neither a budget nor a billable marker
 
 #### Scenario: A client project carries its terms
-@e2e exclude Schema shape, asserted by PHPUnit against the register descriptor
 - GIVEN a project with a client, `billable: true` and a budget of 56000
 - WHEN it is stored
 - THEN every one of those values MUST round-trip
@@ -152,7 +150,6 @@ of which are indistinguishable from a real answer.
 - THEN only that client's projects MUST be rendered
 
 #### Scenario: A failed read is reported, not rendered as empty
-@e2e exclude Failure path, asserted by Vitest and by the component's error branch
 - GIVEN the object API returns an error
 - WHEN the leaf loads
 - THEN it MUST show an error message
@@ -171,7 +168,6 @@ A project owner (the project's manager until projects-members-and-roles adds a m
 
 #### Scenario: Members do not see the money
 
-@e2e exclude The e2e suite signs in as the admin only; asserted by PlanninqRegisterSchemaTest::testFinanceLineSchemaAndItsRules, FinanceLineListenerTest::testTheOwnersLineIsStampedForTheOwnerAndThePortfolioManagers and tests/vitest/finance.spec.js "owner, portfolio managers and admins see the amounts; members do not"
 - **GIVEN** a project member with the role "Member"
 - **WHEN** the member opens /projects/:id/finance
 - **THEN** the tab shows the billing model and the planned dates

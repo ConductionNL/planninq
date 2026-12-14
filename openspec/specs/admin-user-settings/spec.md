@@ -34,7 +34,7 @@ No OpenRegister entities. Settings are stored in Nextcloud's native config stora
 | `notify_overdue` | bool string | `true` | Notify when a task is overdue (V1) |
 | `notify_commented` | bool string | `true` | Notify when someone comments on my task (V1) |
 | `notify_status_changed` | bool string | `false` | Notify when a task's status changes (V1) |
-| `default_view` | string: `my-work`, `kanban`, `backlog` | `my-work` | Landing view after opening a project |
+| `default_view` | string: `board`, `list`, `week` | `board` | View a project opens in when its link names none |
 | `items_per_page` | integer string | `25` | Items per page in backlog view (V1) |
 
 ## Requirements
@@ -50,8 +50,8 @@ The system MUST provide an admin settings page under Nextcloud Administration �
 
 #### Scenario: View admin settings
 - GIVEN a Nextcloud admin opens Administration → Planninq
-- THEN the system MUST render a CnVersionInfoCard as the first section (app name, version, update status)
-- AND the system MUST show a CnSettingsSection for "Default Project Configuration"
+- THEN the system MUST show a CnSettingsSection for "Default Project Configuration"
+- AND the system MUST render a CnVersionInfoCard after the Algemeen tab's sections (app name, version, update status)
 - AND the section MUST show the current `default_columns` value as an editable list
 
 #### Scenario: CnVersionInfoCard — update available
@@ -81,7 +81,7 @@ The system MUST provide a user settings dialog via NcAppSettingsDialog, accessib
 - THEN the system MUST open an NcAppSettingsDialog (NOT NcDialog)
 - AND the dialog MUST contain at minimum:
   - A notification preferences section with toggles for `notify_assigned` and `notify_due_reminder`
-  - A display preferences section with the `default_view` selector
+  - A display preferences section with the `default_view` selector: Board, List or Week, as the board's view switch names them
 
 #### Scenario: Toggle task assignment notifications
 - GIVEN the user settings dialog is open
@@ -91,15 +91,16 @@ The system MUST provide a user settings dialog via NcAppSettingsDialog, accessib
 
 #### Scenario: Change default view
 - GIVEN the user settings dialog is open
-- WHEN the user selects "Kanban" as their default view
-- THEN the system MUST save `default_view = kanban` via OCP\IConfig
-- AND the next time the user opens a project, the board view MUST be shown by default
+- WHEN the user selects "List" as their default view
+- THEN the system MUST save `default_view = list` via OCP\IConfig
+- AND the next time the user opens a project without a view in its link, the list view MUST be shown
+- AND a link that names a view (`?view=board`, `?view=week`) MUST still open that view
 
 #### Scenario: Settings persist across sessions
-- GIVEN a user has set `notify_assigned = false` and `default_view = kanban`
+- GIVEN a user has set `notify_assigned = false` and `default_view = list`
 - WHEN the user closes Planninq and returns in a new browser session
 - THEN the notification toggle MUST still be off
-- AND the default view MUST still be "Kanban"
+- AND the default view MUST still be "List"
 
 ### Requirement: Due reminder toggle write-through to OpenRegister [MVP]
 The `notify_due_reminder` user setting MUST be written through to the OpenRegister notification engine's override-only per-(schema, rule) user preference for (`task`, `taskDueSoon`):
@@ -148,7 +149,7 @@ The admin settings page MUST expose the due-date reminder lead time as an editab
 - AND no value MUST be persisted
 
 ### Requirement: Label management section [MVP]
-The Planninq admin settings page MUST contain a "Label Management" CnSettingsSection listing every app-wide label with its color chip, title, optional description, and a usage count (number of tasks whose `labels` array contains the label's UUID). The section MUST offer create, edit, and delete actions. CnVersionInfoCard remains the first section on the page.
+The Planninq admin settings page MUST contain a "Label Management" CnSettingsSection listing every app-wide label with its color chip, title, optional description, and a usage count (number of tasks whose `labels` array contains the label's UUID). The section MUST offer create, edit, and delete actions. CnVersionInfoCard stays on the Algemeen tab, after its sections.
 
 #### Scenario: View labels with usage counts
 - GIVEN a Nextcloud admin opens Administration → Planninq

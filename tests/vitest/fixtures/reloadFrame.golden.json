@@ -38,7 +38,7 @@
 	},
 	"components/TaskForgeLinks": {
 		"templateHash": "6bbf2bf0b49e37c5e74ee2beea509d075b031fd80a0de410033b6ec0a7126e60",
-		"styleHash": "b7fa71a51d6b9180910d1a8c7afbf1d0983061f75ddc7c1386fd06c47adf9439",
+		"styleHash": "b9e337a85609afe43ae36a39d0445734d604b7aab96523238a32150d8281a54a",
 		"mounted": [
 			[
 				"load([])"

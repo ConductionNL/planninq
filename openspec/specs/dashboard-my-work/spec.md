@@ -53,8 +53,8 @@ The system MUST provide a "My Work" view showing all tasks assigned to the curre
 - WHEN the user opens the My Work view
 - THEN the system MUST display tasks in three groups:
   1. **Overdue** — dueDate < today, status != done (highlighted in red)
-  2. **Due this week** — dueDate within next 7 days, status != done
-  3. **Everything else** — open tasks with no due date or due date > 7 days
+  2. **Due this week** — dueDate from today through this week's Sunday, status != done
+  3. **Later** — open tasks with no due date or due after this week (the my-work spec's name for this group)
 - AND within each group, tasks MUST be sorted by priority (urgent → high → normal → low)
 
 #### Scenario: Quick status update from My Work
@@ -112,7 +112,7 @@ The system MUST guide new users who have no projects or tasks yet.
 - [ ] Dashboard shows tasks due within 7 days, sorted by due date ascending
 - [ ] "Due this week" section shows CnEmptyState when no tasks are due this week
 - [ ] New user with no projects sees a CnEmptyState with a "Create project" button; KPI cards show 0
-- [ ] My Work groups tasks into Overdue, Due this week, Everything else
+- [ ] My Work groups tasks into Overdue, Due this week, Later
 - [ ] Within each group, tasks are sorted by priority (urgent → high → normal → low)
 - [ ] Tasks in My Work show: project name (badge), title, due date, status indicator, priority dot
 - [ ] Status can be updated inline from My Work without full navigation

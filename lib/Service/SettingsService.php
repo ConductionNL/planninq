@@ -501,6 +501,7 @@ class SettingsService {
 			$userSettings[self::DASHBOARD_ORDER_KEY] = $this->getDashboardProjectOrder(userId: $user->getUID());
 			$userSettings[BoardViewPreferenceService::KEY] = $this->boardViews()->views(userId: $user->getUID());
 			$userSettings[RunningTimerPreferenceService::KEY] = $this->runningTimer()->get(userId: $user->getUID());
+			$userSettings[DefaultViewPreferenceService::KEY]   = $this->defaultView()->get(userId: $user->getUID());
 		}
 
 		return array_merge(
@@ -579,6 +580,10 @@ class SettingsService {
 			$this->runningTimer()->save(userId: $userId, value: $data[RunningTimerPreferenceService::KEY]);
 		}
 
+		if (array_key_exists(DefaultViewPreferenceService::KEY, $data) === true) {
+			$this->defaultView()->save(userId: $userId, value: $data[DefaultViewPreferenceService::KEY]);
+		}
+
 		$view = ($data['board_view'] ?? null);
 		if (is_array($view) === true && is_string($view['project'] ?? null) === true) {
 			$this->boardViews()->save(userId: $userId, projectId: $view['project'], view: $view);
@@ -586,6 +591,17 @@ class SettingsService {
 
 		return $this->getSettings();
 	}//end updateUserSettings()
+
+	/**
+	 * The per-person default project view store, on this service's IConfig.
+	 *
+	 * @return DefaultViewPreferenceService
+	 *
+	 * @spec openspec/specs/admin-user-settings/spec.md#requirement-user-settings-dialog-mvp
+	 */
+	private function defaultView(): DefaultViewPreferenceService {
+		return new DefaultViewPreferenceService(config: $this->config);
+	}//end defaultView()
 
 	/**
 	 * The per-person board view store, on this service's IConfig.

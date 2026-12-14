@@ -1805,7 +1805,11 @@ OC.L10N.register(
         "The filter: assignee, label, priority, due date and blocked, each with is or is not and its values": "Filter: täitja, silt, prioriteet, tähtaeg ja blokeeritud, igaüks väärtusega on või ei ole ja oma väärtustega",
         "Comments and files": "Kommentaarid ja failid",
         "No columns yet": "Veerge veel pole",
-        "WIP limit ({limit}) exceeded": "WIP-piirang ({limit}) on ületatud"
+        "WIP limit ({limit}) exceeded": "WIP-piirang ({limit}) on ületatud",
+        "No tasks due this week": "Sel nädalal pole ühtegi ülesande tähtaega",
+        "Tomorrow": "Homme",
+        "Default project view": "Projekti vaikevaade",
+        "A link that names a view still opens that view.": "Link, mis nimetab vaate, avab endiselt selle vaate."
     },
     "nplurals=2; plural=(n != 1);"
 )

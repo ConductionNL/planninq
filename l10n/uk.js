@@ -1805,7 +1805,11 @@ OC.L10N.register(
         "The filter: assignee, label, priority, due date and blocked, each with is or is not and its values": "Фільтр: виконавець, мітка, пріоритет, термін і заблоковано, кожен з «дорівнює» або «не дорівнює» та його значеннями",
         "Comments and files": "Коментарі та файли",
         "No columns yet": "Стовпців поки немає",
-        "WIP limit ({limit}) exceeded": "Ліміт WIP ({limit}) перевищено"
+        "WIP limit ({limit}) exceeded": "Ліміт WIP ({limit}) перевищено",
+        "No tasks due this week": "Цього тижня немає завдань із терміном",
+        "Tomorrow": "Завтра",
+        "Default project view": "Типовий вигляд проєкту",
+        "A link that names a view still opens that view.": "Посилання, що вказує вигляд, і далі відкриває цей вигляд."
     },
     "nplurals=2; plural=(n != 1);"
 )

@@ -225,3 +225,68 @@ export function movePinned(order, id = '', step = 1) {
 function isMove(list, move) {
 	return move.from >= 0 && move.to >= 0 && move.to < list.length
 }
+
+/**
+ * The user's open tasks due from today through the next six days, earliest
+ * due first (then by title), for the dashboard's "Due this week" panel.
+ * Overdue tasks are left out: My tasks lists them under Overdue.
+ *
+ * @param {Array<object>} tasks The user's tasks.
+ * @param {Date} [today] Today.
+ * @return {Array<object>}
+ *
+ * @spec openspec/specs/dashboard-my-work/spec.md#scenario-tasks-due-this-week
+ */
+export function dueThisWeek(tasks, today = new Date()) {
+	const start = dayOf(today)
+	const end = new Date(start)
+	end.setDate(start.getDate() + 6)
+	const due = (task) => dayOf(task?.dueDate)
+	return (tasks || [])
+		.filter((task) => isOpenTask(task) && due(task) !== null && due(task) >= start && due(task) <= end)
+		.sort((a, b) => due(a) - due(b) || String(a?.title ?? '').localeCompare(String(b?.title ?? '')))
+}
+
+/**
+ * Whether a task is due today or tomorrow, which the dashboard highlights.
+ *
+ * @param {object} task The task.
+ * @param {Date} [today] Today.
+ * @return {'today'|'tomorrow'|''}
+ *
+ * @spec openspec/specs/dashboard-my-work/spec.md#scenario-tasks-due-this-week
+ */
+export function dueSoonLabel(task, today = new Date()) {
+	const due = dayOf(task?.dueDate)
+	if (due === null) {
+		return ''
+	}
+	const days = Math.round((due - dayOf(today)) / 86400000)
+	return { 0: 'today', 1: 'tomorrow' }[days] || ''
+}
+
+/**
+ * Done and total tasks per project id, cancelled tasks left out, for the
+ * progress bars under My projects.
+ *
+ * @param {Array<object>} tasks Every task the user can read.
+ * @return {Map<string, {done: number, total: number}>}
+ *
+ * @spec openspec/specs/dashboard-my-work/spec.md#scenario-recent-projects-list
+ */
+export function progressByProject(tasks) {
+	const progress = new Map()
+	for (const task of tasks || []) {
+		const id = typeof task?.project === 'object' ? task.project?.id : task?.project
+		if (!id || task.status === 'cancelled') {
+			continue
+		}
+		const row = progress.get(String(id)) || { done: 0, total: 0 }
+		row.total++
+		if (task.status === 'done') {
+			row.done++
+		}
+		progress.set(String(id), row)
+	}
+	return progress
+}
