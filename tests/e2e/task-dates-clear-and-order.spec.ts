@@ -85,8 +85,12 @@ test('a start date after the due date is refused with a message and not saved', 
 	await start.fill('2026-10-12')
 	await start.blur()
 	await expect(page.getByText('The start date is after the due date.')).toBeVisible()
-	// Nothing saved: give a save the time it would take, then read the task.
-	await page.waitForLoadState('networkidle').catch(() => undefined)
+	// Nothing saved: no write about the task goes out in the time a save would
+	// take (not networkidle: Nextcloud keeps polling, ADR-074 rule 4), then read the task.
+	const wrote = await page
+		.waitForRequest((req) => req.method() !== 'GET' && req.url().includes(task), { timeout: 3_000 })
+		.then(() => true, () => false)
+	expect(wrote, 'a refused start date is not saved').toBe(false)
 	expect(await stored(task, 'startDate')).toBe('')
 	expect(await stored(task, 'dueDate')).toBe('2026-10-10')
 

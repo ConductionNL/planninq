@@ -74,6 +74,23 @@ case "$SEED_MODE" in
 		;;
 esac
 
+# ── Malware scanner ──────────────────────────────────────────────────────────
+# OpenRegister refuses every upload with 503 until files_antivirus runs with a
+# working scanner (REQ-UMS-001). The Newman suite attaches a phase's concluding
+# document, so without a scanner "file attached" gets 503 and the phase close
+# that needs the document gets 422. OpenRegister ships the CI recipe (a ClamAV
+# daemon container plus files_antivirus in daemon mode) and its own seeds call
+# it; this runs the same script from the OpenRegister checkout next to this
+# app. CI only: it starts a Docker container and changes app config.
+if [ "${GITHUB_ACTIONS:-}" = "true" ] || [ "${CI:-}" = "true" ]; then
+	AV_SCRIPT="${APP_DIR}/../openregister/tests/integration/ci/files-antivirus.sh"
+	if [ ! -f "$AV_SCRIPT" ]; then
+		echo "::error::${AV_SCRIPT} not found: OpenRegister must be checked out next to planninq for uploads to work."
+		exit 1
+	fi
+	bash "$AV_SCRIPT"
+fi
+
 # ── Target resolution ────────────────────────────────────────────────────────
 # The shared workflow's "Seed test data" step exports BASE_URL / NEXTCLOUD_URL /
 # NC_BASE_URL / ADMIN_USER / ADMIN_PASSWORD / NC_ADMIN_USER / NC_ADMIN_PASS
