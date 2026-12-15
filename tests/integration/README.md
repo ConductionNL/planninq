@@ -58,6 +58,8 @@ deletes it and checks it is gone.
 
 Folder `95 MS Project import` in `planninq-api-flows` gives `POST /api/projects/{projectId}/import/msproject` (and `/preview`) their success path on a project of its own: the preview counts the plan and stores no task, the import creates 2 phases, 8 tasks and subtasks and 3 links and reads them back, a second import updates in place (no task twice), a missing file (400 `noFile`), a file that is no plan (422 `notAPlan`), an unknown project (404), a non-owner (403) and an anonymous caller (401) are refused. The upload reads `tests/fixtures/msproject/contractor-plan.xml` relative to the working directory, so run newman from the repository root (`--working-dir .`).
 
+Folder `96 board import` gives `GET /api/import/boards` and `POST /api/import/boards/{tool}` their success path: the Jira CSV (3 lanes, 4 tasks) and the Trello JSON (3 lanes, 3 tasks, the closed list and the untitled card left out and named in `losses`) each create a project that is read back through OpenRegister (tasks, lanes) and deleted again. A missing file (400), an unknown tool and a file of the wrong format (422), a non-admin (403) and an anonymous caller (401) are refused. Assignees named in the exports have no account on a clean instance, which the losses list says.
+
 Request budget exceptions (Nextcloud core setup calls, the store routes, which ask the remote
 registry on every call, and project create/delete, which save or delete object by object) are dated in `tests/performance/budget.json`.
 
