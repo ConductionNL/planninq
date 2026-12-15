@@ -58,10 +58,17 @@ class HealthCheckExecutor {
 class MetricsEngine {
 }//end class
 
+/**
+ * Analysis-only stub: decides whether a caller may read the metrics endpoint.
+ */
+class MetricsAccessGuard {
+}//end class
+
 namespace OCA\OpenRegister\AppHost\Controller;
 
 use OCA\OpenRegister\AppHost\Observability\HealthCheckExecutor;
 use OCA\OpenRegister\AppHost\Observability\ManifestLoader;
+use OCA\OpenRegister\AppHost\Observability\MetricsAccessGuard;
 use OCA\OpenRegister\AppHost\Observability\MetricsEngine;
 use OCA\OpenRegister\AppHost\Service\PublicPageResolver;
 use OCP\AppFramework\Controller;
@@ -194,12 +201,14 @@ class GenericMetricsController extends Controller {
 	 * @param IRequest $request The current request.
 	 * @param ManifestLoader $manifestLoader The observability manifest loader.
 	 * @param MetricsEngine $engine The metrics engine.
+	 * @param MetricsAccessGuard|null $accessGuard The metrics access guard.
 	 */
 	public function __construct(
 		string $appName,
 		IRequest $request,
 		private readonly ManifestLoader $manifestLoader,
 		private readonly MetricsEngine $engine,
+		private readonly ?MetricsAccessGuard $accessGuard = null,
 	) {
 		parent::__construct($appName, $request);
 	}//end __construct()
