@@ -333,7 +333,11 @@
 										:data-title="task.title"
 										:data-task-id="task.id"
 										:draggable="readOnly ? 'false' : 'true'"
+										role="button"
+										tabindex="0"
 										@click="navigateToTask(task)"
+										@keydown.enter.self="navigateToTask(task)"
+										@keydown.space.self.prevent="navigateToTask(task)"
 										@dragstart="onDragStart(task)"
 										@dragend="onDragEnd"
 										@drop.stop="onDrop(column, task, row.key)">
