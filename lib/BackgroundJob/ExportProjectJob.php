@@ -228,11 +228,13 @@ class ExportProjectJob extends QueuedJob {
 			return $this->deliver(request: $request, started: $this->time->getDateTime());
 		} catch (\Throwable $e) {
 			// The export gate refused before any file was placed; anything else may have left one.
-			if ($e instanceof ProjectExportException === false) {
-				$this->remove(file: $request->target);
-			} else {
+			if ($e instanceof ProjectExportException === true) {
 				// A refusal after the project was read still names the project by its title.
 				$request->adopt(content: ['title' => $e->getProjectTitle()]);
+			}
+
+			if ($e instanceof ProjectExportException === false) {
+				$this->remove(file: $request->target);
 			}
 
 			$this->fail(request: $request, reason: self::reasonOf(error: $e), error: $e);
