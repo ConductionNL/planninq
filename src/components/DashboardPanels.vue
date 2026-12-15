@@ -297,8 +297,12 @@ export default {
 		},
 
 		/**
+		 * Whether the task is due today or tomorrow, which the list highlights.
+		 *
 		 * @param {object} task A task.
 		 * @return {'today'|'tomorrow'|''}
+		 *
+		 * @spec openspec/specs/dashboard-my-work/spec.md#scenario-tasks-due-this-week
 		 */
 		dueLabel(task) {
 			return dueSoonLabel(task)
@@ -327,6 +331,8 @@ export default {
 		/**
 		 * @param {object} task A task.
 		 * @return {string} The title of the task's project.
+		 *
+		 * @spec openspec/specs/dashboard-my-work/spec.md#scenario-tasks-due-this-week
 		 */
 		projectTitle(task) {
 			const id = typeof task.project === 'object' ? task.project?.id : task.project
@@ -336,6 +342,8 @@ export default {
 		/**
 		 * @param {object} task A task.
 		 * @return {object} The task detail route, back to the dashboard.
+		 *
+		 * @spec openspec/specs/dashboard-my-work/spec.md#scenario-tasks-due-this-week
 		 */
 		taskRoute(task) {
 			const id = typeof task.project === 'object' ? task.project?.id : task.project
