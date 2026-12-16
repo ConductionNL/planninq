@@ -89,12 +89,12 @@ class ReleaseShipGuardListener implements IEventListener {
 		}
 
 		if ($event instanceof ObjectCreatingEvent === true) {
-			$this->keep(event: $event, object: $event->getObject(), stored: ['status' => 'planned', 'releasedAt' => null]);
+			$this->keep(event: $event, stored: ['status' => 'planned', 'releasedAt' => null]);
 			return;
 		}
 
 		if ($event instanceof ObjectUpdatingEvent === true) {
-			$this->keep(event: $event, object: $event->getNewObject(), stored: (array)$event->getOldObject()?->getObject());
+			$this->keep(event: $event, stored: (array)$event->getOldObject()?->getObject());
 		}
 	}//end handle()
 
@@ -102,12 +102,12 @@ class ReleaseShipGuardListener implements IEventListener {
 	 * Restore `releasedAt`, and `status` when it moves into released.
 	 *
 	 * @param ObjectCreatingEvent|ObjectUpdatingEvent $event  The pre-save event.
-	 * @param object                                  $object The release being written.
 	 * @param array<string,mixed>                     $stored The stored release, or the defaults of a new one.
 	 *
 	 * @return void
 	 */
-	private function keep(ObjectCreatingEvent|ObjectUpdatingEvent $event, object $object, array $stored): void {
+	private function keep(ObjectCreatingEvent|ObjectUpdatingEvent $event, array $stored): void {
+		$object = self::subjectOf(event: $event);
 		$isRelease = $this->scopeResolver->planninqSchemaSlug(
 			registerId: (string)($object->getRegister() ?? ''),
 			schemaId: (string)($object->getSchema() ?? '')
@@ -141,4 +141,19 @@ class ReleaseShipGuardListener implements IEventListener {
 
 		return ($this->userSession->getUser() !== null && (class_exists($class) === false || $class::isActive() === false));
 	}//end byPerson()
+
+	/**
+	 * The object a pre-save event writes: the new object on an update.
+	 *
+	 * @param ObjectCreatingEvent|ObjectUpdatingEvent $event The pre-save event.
+	 *
+	 * @return object
+	 */
+	private static function subjectOf(ObjectCreatingEvent|ObjectUpdatingEvent $event): object {
+		if ($event instanceof ObjectUpdatingEvent === true) {
+			return $event->getNewObject();
+		}
+
+		return $event->getObject();
+	}//end subjectOf()
 }//end class

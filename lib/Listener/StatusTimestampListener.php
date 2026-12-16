@@ -98,7 +98,7 @@ abstract class StatusTimestampListener implements IEventListener {
 	 */
 	public function handle(Event $event): void {
 		if ($event instanceof ObjectCreatingEvent === true) {
-			$this->apply(event: $event, object: $event->getObject(), oldStatus: null);
+			$this->apply(event: $event, oldStatus: null);
 			return;
 		}
 
@@ -109,7 +109,7 @@ abstract class StatusTimestampListener implements IEventListener {
 				$oldStatus = (((array)$old->getObject())['status'] ?? null);
 			}
 
-			$this->apply(event: $event, object: $event->getNewObject(), oldStatus: $oldStatus);
+			$this->apply(event: $event, oldStatus: $oldStatus);
 		}
 	}//end handle()
 
@@ -117,12 +117,12 @@ abstract class StatusTimestampListener implements IEventListener {
 	 * Merge the timestamp into the save when the status crosses the stamped set.
 	 *
 	 * @param ObjectCreatingEvent|ObjectUpdatingEvent $event     The pre-save event.
-	 * @param object                                  $object    The object being saved.
 	 * @param mixed                                   $oldStatus The stored status, null on create.
 	 *
 	 * @return void
 	 */
-	private function apply(ObjectCreatingEvent|ObjectUpdatingEvent $event, object $object, mixed $oldStatus): void {
+	private function apply(ObjectCreatingEvent|ObjectUpdatingEvent $event, mixed $oldStatus): void {
+		$object = self::subjectOf(event: $event);
 		$slug = $this->scopeResolver->planninqSchemaSlug(
 			registerId: (string)($object->getRegister() ?? ''),
 			schemaId: (string)($object->getSchema() ?? '')
@@ -145,4 +145,19 @@ abstract class StatusTimestampListener implements IEventListener {
 
 		$event->setModifiedData(array_merge($event->getModifiedData(), [$this->timestampField() => $stamp]));
 	}//end apply()
+
+	/**
+	 * The object a pre-save event writes: the new object on an update.
+	 *
+	 * @param ObjectCreatingEvent|ObjectUpdatingEvent $event The pre-save event.
+	 *
+	 * @return object
+	 */
+	private static function subjectOf(ObjectCreatingEvent|ObjectUpdatingEvent $event): object {
+		if ($event instanceof ObjectUpdatingEvent === true) {
+			return $event->getNewObject();
+		}
+
+		return $event->getObject();
+	}//end subjectOf()
 }//end class
