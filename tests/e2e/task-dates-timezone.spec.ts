@@ -40,7 +40,13 @@ test.describe('Task dates in the viewer time zone', () => {
 		made.push(['column', column])
 		for (const [order, [key, dueDate]] of [['today', '2026-09-30'], ['earlier', '2026-09-29']].entries()) {
 			const id = await createObject(api, 'task', {
-				title: `Zone ${key} ${run}`, status: 'open', priority: 'normal', project, column, columnOrder: order, dueDate,
+				title: `Zone ${key} ${run}`,
+				status: 'open',
+				priority: 'normal',
+				project,
+				column,
+				columnOrder: order,
+				dueDate,
 			})
 			made.push(['task', id])
 		}

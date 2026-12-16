@@ -12,8 +12,8 @@
  */
 
 import { expect, test } from '@playwright/test'
-import { adminApi, createObject, ADMIN_USER, OBJECTS, removeObjects } from './portfolio-api.ts'
 import { PLANNINQ_ROOT } from './nav.ts'
+import { ADMIN_USER, adminApi, createObject, OBJECTS, removeObjects } from './portfolio-api.ts'
 
 test.describe('Task comments', () => {
 	test.describe.configure({ timeout: 120_000 })
