@@ -107,7 +107,7 @@ class ReleaseShipGuardListener implements IEventListener {
 	 * @return void
 	 */
 	private function keep(ObjectCreatingEvent|ObjectUpdatingEvent $event, array $stored): void {
-		$object = self::subjectOf(event: $event);
+		$object = EventSubject::of(event: $event);
 		$isRelease = $this->scopeResolver->planninqSchemaSlug(
 			registerId: (string)($object->getRegister() ?? ''),
 			schemaId: (string)($object->getSchema() ?? '')
@@ -141,19 +141,4 @@ class ReleaseShipGuardListener implements IEventListener {
 
 		return ($this->userSession->getUser() !== null && (class_exists($class) === false || $class::isActive() === false));
 	}//end byPerson()
-
-	/**
-	 * The object a pre-save event writes: the new object on an update.
-	 *
-	 * @param ObjectCreatingEvent|ObjectUpdatingEvent $event The pre-save event.
-	 *
-	 * @return object
-	 */
-	private static function subjectOf(ObjectCreatingEvent|ObjectUpdatingEvent $event): object {
-		if ($event instanceof ObjectUpdatingEvent === true) {
-			return $event->getNewObject();
-		}
-
-		return $event->getObject();
-	}//end subjectOf()
 }//end class

@@ -122,7 +122,7 @@ abstract class StatusTimestampListener implements IEventListener {
 	 * @return void
 	 */
 	private function apply(ObjectCreatingEvent|ObjectUpdatingEvent $event, mixed $oldStatus): void {
-		$object = self::subjectOf(event: $event);
+		$object = EventSubject::of(event: $event);
 		$slug = $this->scopeResolver->planninqSchemaSlug(
 			registerId: (string)($object->getRegister() ?? ''),
 			schemaId: (string)($object->getSchema() ?? '')
@@ -145,19 +145,4 @@ abstract class StatusTimestampListener implements IEventListener {
 
 		$event->setModifiedData(array_merge($event->getModifiedData(), [$this->timestampField() => $stamp]));
 	}//end apply()
-
-	/**
-	 * The object a pre-save event writes: the new object on an update.
-	 *
-	 * @param ObjectCreatingEvent|ObjectUpdatingEvent $event The pre-save event.
-	 *
-	 * @return object
-	 */
-	private static function subjectOf(ObjectCreatingEvent|ObjectUpdatingEvent $event): object {
-		if ($event instanceof ObjectUpdatingEvent === true) {
-			return $event->getNewObject();
-		}
-
-		return $event->getObject();
-	}//end subjectOf()
 }//end class
