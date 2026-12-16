@@ -78,7 +78,7 @@ Vrij en open source onder de EUPL-1.2-licentie.
          navigations (matching openregister and docudesk, which validate). -->
     <!-- @spec openspec/specs/platform-baseline/spec.md#requirement-the-app-runs-on-the-customers-own-server-req-plb-004 -->
     <dependencies>
-        <php min-version="8.3"/>
+        <php min-version="8.4"/>
         <nextcloud min-version="32" max-version="35"/>
         <!-- App dependency (not expressible in app-info.xsd): OpenRegister
              (data layer for the task/project/column/timeEntry/label/dependency

@@ -28,8 +28,8 @@ jobs:
     uses: ConductionNL/.github/.github/workflows/quality.yml@main
     with:
       app-name: planninq
-      php-version: "8.3"
-      php-test-versions: '["8.3", "8.4"]'
+      php-version: "8.4"
+      php-test-versions: '["8.4"]'
       # appinfo/info.xml declares <nextcloud min-version="32" max-version="34"/>
       # and `nextcloud/ocp` is now `^34.0` — the stubs the analysers resolve
       # against. Both sides name the same server, so the test matrix names it
