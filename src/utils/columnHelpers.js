@@ -333,6 +333,19 @@ const PRIORITY_RANK = { low: 0, normal: 1, high: 2, urgent: 3 }
 const STATUS_RANK = { open: 0, in_progress: 1, blocked: 2, done: 3, cancelled: 4 }
 
 /**
+ * How each list-view column reads its sort value from a row. Every reader
+ * returns null for an empty value, so it sorts last in either direction.
+ */
+const LIST_SORT_READERS = {
+	title: (row, task) => (task.title ? String(task.title) : null),
+	column: (row) => row.lane ?? null,
+	assignee: (row, task, names) => (task.assignedTo ? String(names[task.assignedTo] || task.assignedTo) : null),
+	dueDate: (row, task) => (task.dueDate ? String(task.dueDate) : null),
+	status: (row, task) => STATUS_RANK[task.status || 'open'] ?? null,
+	priority: (row, task) => PRIORITY_RANK[task.priority || 'normal'] ?? null,
+}
+
+/**
  * The value a list-view row sorts on for one column; an empty value is null,
  * so it sorts last in either direction.
  *
@@ -342,23 +355,8 @@ const STATUS_RANK = { open: 0, in_progress: 1, blocked: 2, done: 3, cancelled: 4
  * @return {string|number|null}
  */
 function listSortValue(row, key, names) {
-	const task = row.task || {}
-	switch (key) {
-		case 'title':
-			return task.title ? String(task.title) : null
-		case 'column':
-			return row.lane ?? null
-		case 'assignee':
-			return task.assignedTo ? String(names[task.assignedTo] || task.assignedTo) : null
-		case 'dueDate':
-			return task.dueDate ? String(task.dueDate) : null
-		case 'status':
-			return STATUS_RANK[task.status || 'open'] ?? null
-		case 'priority':
-			return PRIORITY_RANK[task.priority || 'normal'] ?? null
-		default:
-			return null
-	}
+	const read = Object.hasOwn(LIST_SORT_READERS, key) ? LIST_SORT_READERS[key] : null
+	return read ? read(row, row.task || {}, names) : null
 }
 
 /**
