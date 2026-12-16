@@ -8711,7 +8711,7 @@
 								{
 									"key": "file",
 									"type": "file",
-									"src": "tests/fixtures/msproject/contractor-plan.xml"
+									"src": "../fixtures/msproject/contractor-plan.xml"
 								}
 							]
 						}
@@ -8869,7 +8869,7 @@
 								{
 									"key": "file",
 									"type": "file",
-									"src": "tests/fixtures/msproject/contractor-plan.xml"
+									"src": "../fixtures/msproject/contractor-plan.xml"
 								}
 							]
 						}
@@ -9027,7 +9027,7 @@
 								{
 									"key": "file",
 									"type": "file",
-									"src": "tests/fixtures/msproject/contractor-plan.xml"
+									"src": "../fixtures/msproject/contractor-plan.xml"
 								}
 							]
 						}
@@ -9248,7 +9248,7 @@
 								{
 									"key": "file",
 									"type": "file",
-									"src": "tests/fixtures/caseHandover.golden.json"
+									"src": "../fixtures/caseHandover.golden.json"
 								}
 							]
 						}
@@ -9324,7 +9324,7 @@
 								{
 									"key": "file",
 									"type": "file",
-									"src": "tests/fixtures/msproject/contractor-plan.xml"
+									"src": "../fixtures/msproject/contractor-plan.xml"
 								}
 							]
 						}
@@ -9397,7 +9397,7 @@
 								{
 									"key": "file",
 									"type": "file",
-									"src": "tests/fixtures/msproject/contractor-plan.xml"
+									"src": "../fixtures/msproject/contractor-plan.xml"
 								}
 							]
 						}
@@ -9474,7 +9474,7 @@
 								{
 									"key": "file",
 									"type": "file",
-									"src": "tests/fixtures/msproject/contractor-plan.xml"
+									"src": "../fixtures/msproject/contractor-plan.xml"
 								}
 							]
 						}
@@ -9538,7 +9538,7 @@
 								{
 									"key": "file",
 									"type": "file",
-									"src": "tests/fixtures/msproject/contractor-plan.xml"
+									"src": "../fixtures/msproject/contractor-plan.xml"
 								}
 							]
 						}
@@ -9804,7 +9804,7 @@
 								{
 									"key": "file",
 									"type": "file",
-									"src": "tests/fixtures/board-import/jira-export.csv"
+									"src": "../fixtures/board-import/jira-export.csv"
 								}
 							]
 						}
@@ -9961,7 +9961,7 @@
 								{
 									"key": "file",
 									"type": "file",
-									"src": "tests/fixtures/board-import/Vergunningen.json"
+									"src": "../fixtures/board-import/Vergunningen.json"
 								}
 							]
 						}
@@ -10260,7 +10260,7 @@
 								{
 									"key": "file",
 									"type": "file",
-									"src": "tests/fixtures/board-import/Vergunningen.json"
+									"src": "../fixtures/board-import/Vergunningen.json"
 								}
 							]
 						}
@@ -10335,7 +10335,7 @@
 								{
 									"key": "file",
 									"type": "file",
-									"src": "tests/fixtures/board-import/jira-export.csv"
+									"src": "../fixtures/board-import/jira-export.csv"
 								}
 							]
 						}
@@ -10410,7 +10410,7 @@
 								{
 									"key": "file",
 									"type": "file",
-									"src": "tests/fixtures/board-import/Vergunningen.json"
+									"src": "../fixtures/board-import/Vergunningen.json"
 								}
 							]
 						}
@@ -10537,7 +10537,7 @@
 								{
 									"key": "file",
 									"type": "file",
-									"src": "tests/fixtures/board-import/Vergunningen.json"
+									"src": "../fixtures/board-import/Vergunningen.json"
 								}
 							]
 						}

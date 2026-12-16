@@ -23,6 +23,8 @@ newman run tests/integration/planninq.postman_collection.json \
 The variable names (`base_url`, `admin_user`, `admin_password`) match what the CI workflow passes.
 In CI the server runs on `http://localhost:8080` (PHP built-in server); locally use `http://nextcloud.local`.
 
+File uploads name their fixture relative to this directory (`../fixtures/...`), because CI runs newman from `tests/integration`. Run newman from there too, or an upload request fails with "file load error".
+
 ## Structure
 
 Add your Postman collection JSON files to this directory. The CI runner picks up
