@@ -47,6 +47,7 @@ use OCP\EventDispatcher\IEventListener;
  * @spec openspec/changes/archive/2026-11-24-retention-on-planninq-records/tasks.md#task-1.1
  */
 abstract class StatusTimestampListener implements IEventListener {
+	use ReadsEventSubject;
 
 	/**
 	 * Constructor.
@@ -122,7 +123,7 @@ abstract class StatusTimestampListener implements IEventListener {
 	 * @return void
 	 */
 	private function apply(ObjectCreatingEvent|ObjectUpdatingEvent $event, mixed $oldStatus): void {
-		$object = EventSubject::of(event: $event);
+		$object = self::subjectOf(event: $event);
 		$slug = $this->scopeResolver->planninqSchemaSlug(
 			registerId: (string)($object->getRegister() ?? ''),
 			schemaId: (string)($object->getSchema() ?? '')

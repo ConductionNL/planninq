@@ -64,6 +64,7 @@ use Psr\Log\LoggerInterface;
  * @spec openspec/changes/portfolio-status-overview/tasks.md#task-1.2
  */
 class ProjectStatusListener implements IEventListener {
+	use ReadsEventSubject;
 
 	/**
 	 * Error code of a refused report write.
@@ -136,7 +137,7 @@ class ProjectStatusListener implements IEventListener {
 	 * @return void
 	 */
 	private function route(ObjectCreatingEvent|ObjectUpdatingEvent|ObjectDeletingEvent $event, ?array $oldData): void {
-		$object = EventSubject::of(event: $event);
+		$object = self::subjectOf(event: $event);
 		$slug   = $this->scopeResolver->planninqSchemaSlug(
 			registerId: (string)($object->getRegister() ?? ''),
 			schemaId: (string)($object->getSchema() ?? '')
@@ -183,7 +184,7 @@ class ProjectStatusListener implements IEventListener {
 	 * @return void
 	 */
 	private function onReport(ObjectCreatingEvent|ObjectUpdatingEvent|ObjectDeletingEvent $event, ?array $oldData): void {
-		$object = EventSubject::of(event: $event);
+		$object = self::subjectOf(event: $event);
 		$data   = (array)$object->getObject();
 		if ($this->isMembersOnly(data: $data, oldData: $oldData) === true) {
 			// A members-only rewrite by the membership sync: nothing to check or copy.

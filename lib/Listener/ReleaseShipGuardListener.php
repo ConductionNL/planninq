@@ -47,6 +47,7 @@ use OCP\IUserSession;
  * @spec openspec/changes/backlog-releases-roadmap/tasks.md#task-2.1
  */
 class ReleaseShipGuardListener implements IEventListener {
+	use ReadsEventSubject;
 
 	/**
 	 * The status only the ship action sets.
@@ -107,7 +108,7 @@ class ReleaseShipGuardListener implements IEventListener {
 	 * @return void
 	 */
 	private function keep(ObjectCreatingEvent|ObjectUpdatingEvent $event, array $stored): void {
-		$object = EventSubject::of(event: $event);
+		$object = self::subjectOf(event: $event);
 		$isRelease = $this->scopeResolver->planninqSchemaSlug(
 			registerId: (string)($object->getRegister() ?? ''),
 			schemaId: (string)($object->getSchema() ?? '')

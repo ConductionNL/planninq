@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Planninq EventSubject
+ * Planninq ReadsEventSubject
  *
  * The object an OpenRegister pre-save or pre-delete event is about: the new
  * object on an update, the event's object otherwise. Shared by the listeners
@@ -35,7 +35,7 @@ use OCA\OpenRegister\Event\ObjectUpdatingEvent;
 /**
  * Reads the object an event writes or deletes.
  */
-final class EventSubject {
+trait ReadsEventSubject {
 	/**
 	 * The object an event writes or deletes: the new object on an update.
 	 *
@@ -45,11 +45,11 @@ final class EventSubject {
 	 *
 	 * @spec openspec/changes/backlog-releases-roadmap/tasks.md#task-2.1
 	 */
-	public static function of(ObjectCreatingEvent|ObjectUpdatingEvent|ObjectDeletingEvent $event): object {
+	private static function subjectOf(ObjectCreatingEvent|ObjectUpdatingEvent|ObjectDeletingEvent $event): object {
 		if ($event instanceof ObjectUpdatingEvent === true) {
 			return $event->getNewObject();
 		}
 
 		return $event->getObject();
-	}//end of()
-}//end class
+	}//end subjectOf()
+}//end trait
