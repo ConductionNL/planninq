@@ -4,6 +4,7 @@ on:
   push:
     branches: [main, 'stable*', feature/**, bugfix/**, hotfix/**]
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
     branches: [main, 'stable*']
   workflow_dispatch:
 
@@ -12,7 +13,7 @@ permissions:
 
 jobs:
   quality:
-    if: (github.event_name != 'pull_request' || github.head_ref != 'development')
+    if: (github.event_name != 'pull_request' || github.event.pull_request.draft == false) && (github.event_name != 'pull_request' || github.head_ref != 'development')
     # ConductionNL, NOT Conduction. Commit 5f4069ac ("org rename", 2026-06-01)
     # pointed every reusable-workflow call in this repo at `Conduction/.github`,
     # an org that does not exist. Actions cannot resolve it, so from that date
@@ -189,6 +190,7 @@ jobs:
   # real translation for every key in l10n/en.json. Dependency-free pure Node
   # so it runs in a bare node container without an npm install.
   l10n-parity:
+    if: github.event_name != 'pull_request' || github.event.pull_request.draft == false
     runs-on: ubuntu-latest
     # Observed over 17 runs: median 0.2 min, max 0.7 min.
     timeout-minutes: 15

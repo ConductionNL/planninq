@@ -64,6 +64,7 @@ use Psr\Log\LoggerInterface;
  * @spec openspec/changes/portfolio-status-overview/tasks.md#task-1.2
  */
 class ProjectStatusListener implements IEventListener {
+	use ReadsEventSubject;
 
 	/**
 	 * Error code of a refused report write.
@@ -112,7 +113,7 @@ class ProjectStatusListener implements IEventListener {
 	 */
 	public function handle(Event $event): void {
 		if ($event instanceof ObjectCreatingEvent === true || $event instanceof ObjectDeletingEvent === true) {
-			$this->route(event: $event, object: $event->getObject(), oldData: null);
+			$this->route(event: $event, oldData: null);
 			return;
 		}
 
@@ -123,7 +124,7 @@ class ProjectStatusListener implements IEventListener {
 				$oldData = (array)$old->getObject();
 			}
 
-			$this->route(event: $event, object: $event->getNewObject(), oldData: $oldData);
+			$this->route(event: $event, oldData: $oldData);
 		}
 	}//end handle()
 
@@ -131,13 +132,13 @@ class ProjectStatusListener implements IEventListener {
 	 * Send the event to the report handler or the project guard.
 	 *
 	 * @param ObjectCreatingEvent|ObjectUpdatingEvent|ObjectDeletingEvent $event   The event.
-	 * @param object                                                      $object  The object being written or deleted.
 	 * @param array<string,mixed>|null                                    $oldData The stored data on an update.
 	 *
 	 * @return void
 	 */
-	private function route(ObjectCreatingEvent|ObjectUpdatingEvent|ObjectDeletingEvent $event, object $object, ?array $oldData): void {
-		$slug = $this->scopeResolver->planninqSchemaSlug(
+	private function route(ObjectCreatingEvent|ObjectUpdatingEvent|ObjectDeletingEvent $event, ?array $oldData): void {
+		$object = self::subjectOf(event: $event);
+		$slug   = $this->scopeResolver->planninqSchemaSlug(
 			registerId: (string)($object->getRegister() ?? ''),
 			schemaId: (string)($object->getSchema() ?? '')
 		);
@@ -148,7 +149,7 @@ class ProjectStatusListener implements IEventListener {
 		}
 
 		if ($slug === ProjectHealthService::REPORT_SCHEMA) {
-			$this->onReport(event: $event, object: $object, oldData: $oldData);
+			$this->onReport(event: $event, oldData: $oldData);
 		}
 	}//end route()
 
@@ -178,13 +179,13 @@ class ProjectStatusListener implements IEventListener {
 	 * Refuse a report write by anyone but the owner, else copy the newest report onto the project.
 	 *
 	 * @param ObjectCreatingEvent|ObjectUpdatingEvent|ObjectDeletingEvent $event   The event.
-	 * @param object                                                      $object  The report.
 	 * @param array<string,mixed>|null                                    $oldData The stored report on an update.
 	 *
 	 * @return void
 	 */
-	private function onReport(ObjectCreatingEvent|ObjectUpdatingEvent|ObjectDeletingEvent $event, object $object, ?array $oldData): void {
-		$data = (array)$object->getObject();
+	private function onReport(ObjectCreatingEvent|ObjectUpdatingEvent|ObjectDeletingEvent $event, ?array $oldData): void {
+		$object = self::subjectOf(event: $event);
+		$data   = (array)$object->getObject();
 		if ($this->isMembersOnly(data: $data, oldData: $oldData) === true) {
 			// A members-only rewrite by the membership sync: nothing to check or copy.
 			return;

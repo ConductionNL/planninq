@@ -47,6 +47,7 @@ use OCP\EventDispatcher\IEventListener;
  * @spec openspec/changes/archive/2026-11-24-retention-on-planninq-records/tasks.md#task-1.1
  */
 abstract class StatusTimestampListener implements IEventListener {
+	use ReadsEventSubject;
 
 	/**
 	 * Constructor.
@@ -98,7 +99,7 @@ abstract class StatusTimestampListener implements IEventListener {
 	 */
 	public function handle(Event $event): void {
 		if ($event instanceof ObjectCreatingEvent === true) {
-			$this->apply(event: $event, object: $event->getObject(), oldStatus: null);
+			$this->apply(event: $event, oldStatus: null);
 			return;
 		}
 
@@ -109,7 +110,7 @@ abstract class StatusTimestampListener implements IEventListener {
 				$oldStatus = (((array)$old->getObject())['status'] ?? null);
 			}
 
-			$this->apply(event: $event, object: $event->getNewObject(), oldStatus: $oldStatus);
+			$this->apply(event: $event, oldStatus: $oldStatus);
 		}
 	}//end handle()
 
@@ -117,12 +118,12 @@ abstract class StatusTimestampListener implements IEventListener {
 	 * Merge the timestamp into the save when the status crosses the stamped set.
 	 *
 	 * @param ObjectCreatingEvent|ObjectUpdatingEvent $event     The pre-save event.
-	 * @param object                                  $object    The object being saved.
 	 * @param mixed                                   $oldStatus The stored status, null on create.
 	 *
 	 * @return void
 	 */
-	private function apply(ObjectCreatingEvent|ObjectUpdatingEvent $event, object $object, mixed $oldStatus): void {
+	private function apply(ObjectCreatingEvent|ObjectUpdatingEvent $event, mixed $oldStatus): void {
+		$object = self::subjectOf(event: $event);
 		$slug = $this->scopeResolver->planninqSchemaSlug(
 			registerId: (string)($object->getRegister() ?? ''),
 			schemaId: (string)($object->getSchema() ?? '')

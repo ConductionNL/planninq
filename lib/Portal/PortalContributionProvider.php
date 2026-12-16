@@ -231,6 +231,85 @@ class PortalContributionProvider {
 	public const GROUP_CLIENT = 'My project';
 
 	/**
+	 * The rows of a client's appointments, after the block's own
+	 * collection, label and any limit or sort.
+	 *
+	 * @var array<string, mixed>
+	 */
+	private const APPOINTMENT_ROWS = [
+		'display' => 'rows',
+		'dateField' => 'startDate',
+		'titleFields' => ['title'],
+		'subtitleField' => 'description',
+		'statusField' => 'status',
+		'statusTones' => [
+			'open' => 'neutral',
+			'in_progress' => 'warning',
+			'done' => 'success',
+		],
+		'hideWhenEmpty' => true,
+	];
+
+	/**
+	 * The cards of a client's project, after the block's collection, label and limit.
+	 *
+	 * @var array<string, mixed>
+	 */
+	private const PROJECT_CARDS = [
+		'display' => 'cards',
+		'titleFields' => ['title'],
+		'subtitleFields' => ['description'],
+		'statusField' => 'status',
+		'statusTones' => [
+			'active' => 'warning',
+			'completed' => 'success',
+		],
+	];
+
+	/**
+	 * A client's installations as rows, up to the block's own extras.
+	 *
+	 * @var array<string, mixed>
+	 */
+	private const INSTALLATION_ROWS = [
+		'type' => 'collection',
+		'collection' => 'clientInstallations',
+		'label' => 'Your installations',
+		'display' => 'rows',
+		'titleFields' => ['title'],
+		'statusField' => 'status',
+		'statusTones' => [
+			'planned' => 'neutral',
+			'installing' => 'warning',
+			'in_use' => 'success',
+			'out_of_use' => 'neutral',
+		],
+		'subtitleTemplate' => self::INSTALLATION_LINE_NEW,
+		'subtitleTemplates' => [
+			'in_use' => self::INSTALLATION_LINE_IN_USE,
+			'out_of_use' => self::INSTALLATION_LINE_IN_USE,
+		],
+	];
+
+	/**
+	 * The client's next visit that is still to come, as one row.
+	 *
+	 * @var array<string, mixed>
+	 */
+	private const NEXT_VISIT_ROW = [
+		'display' => 'rows',
+		'limit' => 1,
+		'sort' => [
+			'field' => 'startDate',
+			'direction' => 'asc',
+		],
+		'rowsWhen' => [
+			'field' => 'status',
+			'in' => ['open', 'in_progress'],
+		],
+	];
+
+	/**
 	 * The `client` manifest, as clientContribution() returns it.
 	 *
 	 * @var array<string, mixed>
@@ -256,31 +335,14 @@ class PortalContributionProvider {
 							'field' => 'startDate',
 							'direction' => 'desc',
 						],
-						'display' => 'rows',
-						'dateField' => 'startDate',
-						'titleFields' => ['title'],
-						'subtitleField' => 'description',
-						'statusField' => 'status',
-						'statusTones' => [
-							'open' => 'neutral',
-							'in_progress' => 'warning',
-							'done' => 'success',
-						],
-						'hideWhenEmpty' => true,
+						...self::APPOINTMENT_ROWS,
 					],
 					[
 						'type' => 'collection',
 						'collection' => 'clientProjects',
 						'label' => 'My project',
 						'limit' => 1,
-						'display' => 'cards',
-						'titleFields' => ['title'],
-						'subtitleFields' => ['description'],
-						'statusField' => 'status',
-						'statusTones' => [
-							'active' => 'warning',
-							'completed' => 'success',
-						],
+						...self::PROJECT_CARDS,
 					],
 					[
 						'type' => 'cta',
@@ -297,23 +359,7 @@ class PortalContributionProvider {
 					// What the company installed at the client's address and
 					// looks after (board zuidwaard/PtOverview, 'Je installaties').
 					[
-						'type' => 'collection',
-						'collection' => 'clientInstallations',
-						'label' => 'Your installations',
-						'display' => 'rows',
-						'titleFields' => ['title'],
-						'statusField' => 'status',
-						'statusTones' => [
-							'planned' => 'neutral',
-							'installing' => 'warning',
-							'in_use' => 'success',
-							'out_of_use' => 'neutral',
-						],
-						'subtitleTemplate' => self::INSTALLATION_LINE_NEW,
-						'subtitleTemplates' => [
-							'in_use' => self::INSTALLATION_LINE_IN_USE,
-							'out_of_use' => self::INSTALLATION_LINE_IN_USE,
-						],
+						...self::INSTALLATION_ROWS,
 						'hideWhenEmpty' => true,
 					],
 				],
@@ -329,23 +375,7 @@ class PortalContributionProvider {
 				'detailsSection' => true,
 				'blocks' => [
 					[
-						'type' => 'collection',
-						'collection' => 'clientInstallations',
-						'label' => 'Your installations',
-						'display' => 'rows',
-						'titleFields' => ['title'],
-						'statusField' => 'status',
-						'statusTones' => [
-							'planned' => 'neutral',
-							'installing' => 'warning',
-							'in_use' => 'success',
-							'out_of_use' => 'neutral',
-						],
-						'subtitleTemplate' => self::INSTALLATION_LINE_NEW,
-						'subtitleTemplates' => [
-							'in_use' => self::INSTALLATION_LINE_IN_USE,
-							'out_of_use' => self::INSTALLATION_LINE_IN_USE,
-						],
+						...self::INSTALLATION_ROWS,
 						'headLink' => [
 							'label' => 'My project',
 							'page' => 'clientProjects',
@@ -375,14 +405,7 @@ class PortalContributionProvider {
 					[
 						'type' => 'collection',
 						'collection' => 'clientProjects',
-						'display' => 'cards',
-						'titleFields' => ['title'],
-						'subtitleFields' => ['description'],
-						'statusField' => 'status',
-						'statusTones' => [
-							'active' => 'warning',
-							'completed' => 'success',
-						],
+						...self::PROJECT_CARDS,
 					],
 					['type' => 'detail', 'collection' => 'clientProjects'],
 					[
@@ -406,16 +429,7 @@ class PortalContributionProvider {
 						'type' => 'collection',
 						'collection' => 'clientVisits',
 						'label' => 'What you can prepare',
-						'display' => 'rows',
-						'limit' => 1,
-						'sort' => [
-							'field' => 'startDate',
-							'direction' => 'asc',
-						],
-						'rowsWhen' => [
-							'field' => 'status',
-							'in' => ['open', 'in_progress'],
-						],
+						...self::NEXT_VISIT_ROW,
 						'dateField' => 'startDate',
 						'titleFields' => ['title'],
 						'listField' => 'clientPreparation',
@@ -428,16 +442,7 @@ class PortalContributionProvider {
 						'type' => 'collection',
 						'collection' => 'clientVisits',
 						'label' => 'Who is coming',
-						'display' => 'rows',
-						'limit' => 1,
-						'sort' => [
-							'field' => 'startDate',
-							'direction' => 'asc',
-						],
-						'rowsWhen' => [
-							'field' => 'status',
-							'in' => ['open', 'in_progress'],
-						],
+						...self::NEXT_VISIT_ROW,
 						'avatarField' => 'assignedTo',
 						'titleTemplate' => '{assignedTo} is coming, with {sharedWith}',
 						'titleFields' => ['assignedTo'],
@@ -448,17 +453,7 @@ class PortalContributionProvider {
 						'type' => 'collection',
 						'collection' => 'clientAppointments',
 						'label' => 'Your appointments',
-						'display' => 'rows',
-						'dateField' => 'startDate',
-						'titleFields' => ['title'],
-						'subtitleField' => 'description',
-						'statusField' => 'status',
-						'statusTones' => [
-							'open' => 'neutral',
-							'in_progress' => 'warning',
-							'done' => 'success',
-						],
-						'hideWhenEmpty' => true,
+						...self::APPOINTMENT_ROWS,
 					],
 					// The papers of the project: quote, mandate, drawings,
 					// manuals (board zuidwaard/PtProject "Documenten").
