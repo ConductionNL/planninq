@@ -280,11 +280,12 @@ class ProjectActionService {
 
 		return $this->support->asSystem(
 			writes: function () use ($task, $title, $children, $reporter): array {
-				$copy   = $this->copyOf(task: $task, title: $title, parent: null);
+				$copy   = $this->copyOf(task: $task, title: $title);
 				$copy   = $this->support->save(schema: 'task', id: null, data: $copy + ['reporter' => $reporter]);
 				$copyId = (string)$copy['id'];
 				foreach ($children as $child) {
-					$subtask = $this->copyOf(task: $child['data'], title: (string)($child['data']['title'] ?? ''), parent: $copyId);
+					$subtask = $this->copyOf(task: $child['data'], title: (string)($child['data']['title'] ?? ''));
+					$subtask['parent'] = $copyId;
 					$this->support->save(schema: 'task', id: null, data: $subtask + ['reporter' => $reporter]);
 				}
 
@@ -296,13 +297,12 @@ class ProjectActionService {
 	/**
 	 * The data of a copied task.
 	 *
-	 * @param array<string,mixed> $task   The original.
-	 * @param string              $title  The copy's title.
-	 * @param string|null         $parent The copy's parent, for a subtask.
+	 * @param array<string,mixed> $task  The original.
+	 * @param string              $title The copy's title.
 	 *
 	 * @return array<string,mixed>
 	 */
-	private function copyOf(array $task, string $title, ?string $parent): array {
+	private function copyOf(array $task, string $title): array {
 		$copy = ['title' => $title, 'status' => 'open', 'priority' => 'normal'];
 		foreach (self::COPIED_FIELDS as $field) {
 			if (isset($task[$field]) === true && $task[$field] !== '' && $task[$field] !== []) {
@@ -312,10 +312,6 @@ class ProjectActionService {
 
 		if (is_array($task['checklist'] ?? null) === true && $task['checklist'] !== []) {
 			$copy['checklist'] = array_map(static fn ($item): array => array_merge((array)$item, ['done' => false]), $task['checklist']);
-		}
-
-		if ($parent !== null) {
-			$copy['parent'] = $parent;
 		}
 
 		return $copy;
