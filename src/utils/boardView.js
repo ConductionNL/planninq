@@ -110,6 +110,24 @@ export function normaliseView(stored) {
 }
 
 /**
+ * The board's view state before anything is chosen or loaded.
+ *
+ * @return {object} Initial view, folded swimlanes, assignee names, list sort and phone column.
+ *
+ * @spec openspec/changes/boards-card-display/tasks.md#task-3.1
+ */
+export function initialViewState() {
+	return {
+		boardView: normaliseView(null),
+		boardViewChosen: false,
+		collapsedSwimlanes: {},
+		personNames: {},
+		listSort: { key: '', dir: 'asc' },
+		phoneChosenColumn: null,
+	}
+}
+
+/**
  * The colour of a card's edge, or null for none.
  *
  * @param {object} task The task.
