@@ -124,11 +124,7 @@ abstract class StatusTimestampListener implements IEventListener {
 	 */
 	private function apply(ObjectCreatingEvent|ObjectUpdatingEvent $event, mixed $oldStatus): void {
 		$object = self::subjectOf(event: $event);
-		$slug = $this->scopeResolver->planninqSchemaSlug(
-			registerId: (string)($object->getRegister() ?? ''),
-			schemaId: (string)($object->getSchema() ?? '')
-		);
-		if ($slug !== $this->schemaSlug()) {
+		if ($this->slugOf(object: $object) !== $this->schemaSlug()) {
 			return;
 		}
 
@@ -146,4 +142,18 @@ abstract class StatusTimestampListener implements IEventListener {
 
 		$event->setModifiedData(array_merge($event->getModifiedData(), [$this->timestampField() => $stamp]));
 	}//end apply()
+
+	/**
+	 * The planninq schema slug of the saved object.
+	 *
+	 * @param object $object The object being saved.
+	 *
+	 * @return string
+	 */
+	private function slugOf(object $object): string {
+		return $this->scopeResolver->planninqSchemaSlug(
+			registerId: (string)($object->getRegister() ?? ''),
+			schemaId: (string)($object->getSchema() ?? '')
+		);
+	}//end slugOf()
 }//end class
