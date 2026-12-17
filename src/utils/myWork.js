@@ -277,16 +277,34 @@ export function dueSoonLabel(task, today = new Date()) {
 export function progressByProject(tasks) {
 	const progress = new Map()
 	for (const task of tasks || []) {
-		const id = typeof task?.project === 'object' ? task.project?.id : task?.project
-		if (!id || task.status === 'cancelled') {
+		const id = countedProjectId(task)
+		if (id === null) {
 			continue
 		}
-		const row = progress.get(String(id)) || { done: 0, total: 0 }
-		row.total++
-		if (task.status === 'done') {
-			row.done++
-		}
-		progress.set(String(id), row)
+		progress.set(id, tally(progress.get(id), task.status === 'done'))
 	}
 	return progress
+}
+
+/**
+ * A project's progress with one more counted task.
+ *
+ * @param {{done: number, total: number}|undefined} row The progress so far, if any.
+ * @param {boolean} done Whether the task is done.
+ * @return {{done: number, total: number}}
+ */
+function tally(row = { done: 0, total: 0 }, done) {
+	return { done: row.done + Number(done), total: row.total + 1 }
+}
+
+/**
+ * The project id a task counts towards in the progress bars, or null for a
+ * task without a project or a cancelled one.
+ *
+ * @param {object} task The task.
+ * @return {string|null}
+ */
+function countedProjectId(task) {
+	const id = typeof task?.project === 'object' ? task.project?.id : task?.project
+	return id && task.status !== 'cancelled' ? String(id) : null
 }
