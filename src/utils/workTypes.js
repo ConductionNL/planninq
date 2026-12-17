@@ -17,6 +17,23 @@
  * @spec openspec/changes/archive/2026-11-24-time-timer-and-work-type/tasks.md#task-2.3
  */
 export function workTypeNames(raw) {
+	const list = storedList(raw)
+	const names = []
+	for (const name of list) {
+		if (isNewName(name, names)) {
+			names.push(name.trim())
+		}
+	}
+	return names
+}
+
+/**
+ * The stored setting as a list: parsed when it is JSON text, empty when it is no list.
+ *
+ * @param {string|Array|undefined} raw The `work_types` setting.
+ * @return {Array}
+ */
+function storedList(raw) {
 	let list = raw
 	if (typeof raw === 'string') {
 		try {
@@ -25,16 +42,22 @@ export function workTypeNames(raw) {
 			return []
 		}
 	}
-	if (!Array.isArray(list)) {
-		return []
+	return Array.isArray(list) ? list : []
+}
+
+/**
+ * Whether a name is a non-blank string not yet in the list, ignoring case.
+ *
+ * @param {unknown} name The candidate.
+ * @param {Array<string>} names The names kept so far.
+ * @return {boolean}
+ */
+function isNewName(name, names) {
+	if (typeof name !== 'string' || name.trim() === '') {
+		return false
 	}
-	const names = []
-	for (const name of list) {
-		if (typeof name === 'string' && name.trim() !== '' && !names.some((n) => n.toLowerCase() === name.trim().toLowerCase())) {
-			names.push(name.trim())
-		}
-	}
-	return names
+	const lower = name.trim().toLowerCase()
+	return !names.some((n) => n.toLowerCase() === lower)
 }
 
 /**

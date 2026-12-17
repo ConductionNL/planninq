@@ -33,6 +33,27 @@ const PATTERNS = [
  * @spec openspec/changes/archive/2026-09-30-integration-code-forge-links/tasks.md#task-2.1
  */
 export function parseForgeUrl(value) {
+	const url = httpUrl(value)
+	if (url === null) {
+		return null
+	}
+	const path = url.pathname.replace(/\/+$/, '')
+	for (const pattern of PATTERNS) {
+		const m = path.match(pattern.re)
+		if (m) {
+			return forgeLink(url, { ...pattern, m })
+		}
+	}
+	return { kind: 'link', url: url.toString(), repository: '', reference: '', externalId: '' }
+}
+
+/**
+ * The pasted text as an http(s) URL.
+ *
+ * @param {string} value The pasted text
+ * @return {URL|null} null when it is not an http(s) address
+ */
+function httpUrl(value) {
 	let url
 	try {
 		url = new URL(String(value ?? '').trim())
@@ -42,21 +63,25 @@ export function parseForgeUrl(value) {
 	if (url.protocol !== 'https:' && url.protocol !== 'http:') {
 		return null
 	}
-	const path = url.pathname.replace(/\/+$/, '')
-	for (const { re, kind, ref } of PATTERNS) {
-		const m = path.match(re)
-		if (m) {
-			const reference = ref(m)
-			return {
-				kind,
-				url: url.toString(),
-				repository: m[1],
-				reference,
-				externalId: `${url.host}:${m[1]}:${kind}:${reference}`,
-			}
-		}
+	return url
+}
+
+/**
+ * The link one forge pattern reads from a matched path.
+ *
+ * @param {URL} url The address
+ * @param {{kind: string, ref: (m: Array<string>) => string, m: Array<string>}} match The pattern that matched, with its match
+ * @return {{kind: string, url: string, repository: string, reference: string, externalId: string}}
+ */
+function forgeLink(url, { kind, ref, m }) {
+	const reference = ref(m)
+	return {
+		kind,
+		url: url.toString(),
+		repository: m[1],
+		reference,
+		externalId: `${url.host}:${m[1]}:${kind}:${reference}`,
 	}
-	return { kind: 'link', url: url.toString(), repository: '', reference: '', externalId: '' }
 }
 
 /**

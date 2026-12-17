@@ -4,6 +4,7 @@ on:
   push:
     branches: [main, 'stable*', feature/**, bugfix/**, hotfix/**]
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
     branches: [main, 'stable*']
   workflow_dispatch:
 
@@ -12,7 +13,7 @@ permissions:
 
 jobs:
   quality:
-    if: (github.event_name != 'pull_request' || github.head_ref != 'development')
+    if: (github.event_name != 'pull_request' || github.event.pull_request.draft == false) && (github.event_name != 'pull_request' || github.head_ref != 'development')
     # ConductionNL, NOT Conduction. Commit 5f4069ac ("org rename", 2026-06-01)
     # pointed every reusable-workflow call in this repo at `Conduction/.github`,
     # an org that does not exist. Actions cannot resolve it, so from that date
@@ -28,8 +29,8 @@ jobs:
     uses: ConductionNL/.github/.github/workflows/quality.yml@main
     with:
       app-name: planninq
-      php-version: "8.3"
-      php-test-versions: '["8.3", "8.4"]'
+      php-version: "8.4"
+      php-test-versions: '["8.4"]'
       # appinfo/info.xml declares <nextcloud min-version="32" max-version="34"/>
       # and `nextcloud/ocp` is now `^34.0` — the stubs the analysers resolve
       # against. Both sides name the same server, so the test matrix names it
@@ -189,6 +190,7 @@ jobs:
   # real translation for every key in l10n/en.json. Dependency-free pure Node
   # so it runs in a bare node container without an npm install.
   l10n-parity:
+    if: github.event_name != 'pull_request' || github.event.pull_request.draft == false
     runs-on: ubuntu-latest
     # Observed over 17 runs: median 0.2 min, max 0.7 min.
     timeout-minutes: 15
