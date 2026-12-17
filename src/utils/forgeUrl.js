@@ -41,7 +41,7 @@ export function parseForgeUrl(value) {
 	for (const pattern of PATTERNS) {
 		const m = path.match(pattern.re)
 		if (m) {
-			return forgeLink(url, pattern, m)
+			return forgeLink(url, { ...pattern, m })
 		}
 	}
 	return { kind: 'link', url: url.toString(), repository: '', reference: '', externalId: '' }
@@ -70,11 +70,10 @@ function httpUrl(value) {
  * The link one forge pattern reads from a matched path.
  *
  * @param {URL} url The address
- * @param {{kind: string, ref: (m: Array<string>) => string}} pattern The pattern that matched
- * @param {Array<string>} m The match
+ * @param {{kind: string, ref: (m: Array<string>) => string, m: Array<string>}} match The pattern that matched, with its match
  * @return {{kind: string, url: string, repository: string, reference: string, externalId: string}}
  */
-function forgeLink(url, { kind, ref }, m) {
+function forgeLink(url, { kind, ref, m }) {
 	const reference = ref(m)
 	return {
 		kind,

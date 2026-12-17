@@ -962,7 +962,7 @@ export default {
 		 * @spec openspec/changes/boards-list-toggle/tasks.md#task-1.2
 		 */
 		listRows() {
-			return sortBoardListRows(boardListRows(this.visibleTasks, this.columns), this.listSort, this.personNames)
+			return sortBoardListRows(boardListRows(this.visibleTasks, this.columns), { ...this.listSort, names: this.personNames })
 		},
 
 		/**
@@ -1654,7 +1654,7 @@ export default {
 		 * @spec openspec/changes/archive/2026-12-05-add-week-view-to-planning-board/tasks.md#task-2.3
 		 */
 		setView(view) {
-			this.$router.replace({ query: pageViewQuery(this.$route.query, view, this.defaultView) })
+			this.$router.replace({ query: pageViewQuery(this.$route.query, { view, fallback: this.defaultView }) })
 			if (view === 'list') {
 				this.loadPersonNames()
 			}

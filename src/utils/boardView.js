@@ -59,14 +59,13 @@ export function pageView(query, fallback) {
  * set it.
  *
  * @param {object|null|undefined} query The current route query.
- * @param {string} view The view to show.
- * @param {string} [fallback] The person's default view (the board when not given).
+ * @param {{view: string, fallback: (string|undefined)}} choice The view to show and the person's default view (the board when not given).
  * @return {object}
  *
  * @spec openspec/changes/archive/2026-12-05-add-week-view-to-planning-board/tasks.md#task-2.3
  * @spec openspec/specs/admin-user-settings/spec.md#requirement-user-settings-dialog-mvp
  */
-export function pageViewQuery(query, view, fallback) {
+export function pageViewQuery(query, { view, fallback } = {}) {
 	const next = { ...(query || {}) }
 	if (PAGE_VIEWS.includes(view) && view !== defaultPageView(fallback)) {
 		next.view = view

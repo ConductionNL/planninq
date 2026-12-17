@@ -36,17 +36,17 @@ describe('pageView with a default view', () => {
 
 describe('pageViewQuery with a default view', () => {
 	it('names the board in the link when the board is not the default', () => {
-		expect(pageViewQuery({ view: 'list', label: 'bug' }, 'board', 'list')).toEqual({ label: 'bug', view: 'board' })
+		expect(pageViewQuery({ view: 'list', label: 'bug' }, { view: 'board', fallback: 'list' })).toEqual({ label: 'bug', view: 'board' })
 	})
 
 	it('drops the view when switching to the default', () => {
-		expect(pageViewQuery({ view: 'board' }, 'list', 'list')).toEqual({})
+		expect(pageViewQuery({ view: 'board' }, { view: 'list', fallback: 'list' })).toEqual({})
 	})
 
 	it('reads back what it writes for every default', () => {
 		for (const fallback of PAGE_VIEWS) {
 			for (const view of PAGE_VIEWS) {
-				expect(pageView(pageViewQuery({ due: 'overdue' }, view, fallback), fallback)).toBe(view)
+				expect(pageView(pageViewQuery({ due: 'overdue' }, { view, fallback }), fallback)).toBe(view)
 			}
 		}
 	})

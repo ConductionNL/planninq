@@ -109,11 +109,7 @@ class ReleaseShipGuardListener implements IEventListener {
 	 */
 	private function keep(ObjectCreatingEvent|ObjectUpdatingEvent $event, array $stored): void {
 		$object = self::subjectOf(event: $event);
-		$isRelease = $this->scopeResolver->planninqSchemaSlug(
-			registerId: (string)($object->getRegister() ?? ''),
-			schemaId: (string)($object->getSchema() ?? '')
-		) === 'projectRelease';
-		if ($isRelease === false) {
+		if ($this->isRelease(object: $object) === false) {
 			return;
 		}
 
@@ -131,6 +127,20 @@ class ReleaseShipGuardListener implements IEventListener {
 			$event->setModifiedData(array_merge($event->getModifiedData(), $changes));
 		}
 	}//end keep()
+
+	/**
+	 * Whether the saved object is a planninq project release.
+	 *
+	 * @param object $object The object being saved.
+	 *
+	 * @return bool
+	 */
+	private function isRelease(object $object): bool {
+		return $this->scopeResolver->planninqSchemaSlug(
+			registerId: (string)($object->getRegister() ?? ''),
+			schemaId: (string)($object->getSchema() ?? '')
+		) === 'projectRelease';
+	}//end isRelease()
 
 	/**
 	 * Whether a signed-in person writes, not occ, cron or a system operation.

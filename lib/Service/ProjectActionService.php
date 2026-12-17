@@ -285,8 +285,7 @@ class ProjectActionService {
 				$copyId = (string)$copy['id'];
 				foreach ($children as $child) {
 					$subtask = $this->copyOf(task: $child['data'], title: (string)($child['data']['title'] ?? ''));
-					$subtask['parent'] = $copyId;
-					$this->support->save(schema: 'task', id: null, data: $subtask + ['reporter' => $reporter]);
+					$this->support->save(schema: 'task', id: null, data: ['parent' => $copyId] + $subtask + ['reporter' => $reporter]);
 				}
 
 				return $copy;
