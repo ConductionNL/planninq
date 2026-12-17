@@ -337,12 +337,15 @@ const STATUS_RANK = { open: 0, in_progress: 1, blocked: 2, done: 3, cancelled: 4
  * returns null for an empty value, so it sorts last in either direction.
  */
 const LIST_SORT_READERS = {
-	title: (row, task) => (task.title ? String(task.title) : null),
+	title: (row) => (row.task?.title ? String(row.task.title) : null),
 	column: (row) => row.lane ?? null,
-	assignee: (row, task, names) => (task.assignedTo ? String(names[task.assignedTo] || task.assignedTo) : null),
-	dueDate: (row, task) => (task.dueDate ? String(task.dueDate) : null),
-	status: (row, task) => STATUS_RANK[task.status || 'open'] ?? null,
-	priority: (row, task) => PRIORITY_RANK[task.priority || 'normal'] ?? null,
+	assignee: (row, names) => {
+		const id = row.task?.assignedTo
+		return id ? String(names[id] || id) : null
+	},
+	dueDate: (row) => (row.task?.dueDate ? String(row.task.dueDate) : null),
+	status: (row) => STATUS_RANK[row.task?.status || 'open'] ?? null,
+	priority: (row) => PRIORITY_RANK[row.task?.priority || 'normal'] ?? null,
 }
 
 /**
@@ -350,13 +353,60 @@ const LIST_SORT_READERS = {
  * so it sorts last in either direction.
  *
  * @param {{task: object, column: object}} row The row.
- * @param {string} key   title, column, assignee, dueDate, status or priority.
- * @param {object} names User id to display name, for the assignee.
+ * @param {{key: string, names: object}} sort The column (title, column, assignee, dueDate, status or priority) and user id to display name, for the assignee.
  * @return {string|number|null}
  */
-function listSortValue(row, key, names) {
+function listSortValue(row, { key, names }) {
 	const read = Object.hasOwn(LIST_SORT_READERS, key) ? LIST_SORT_READERS[key] : null
-	return read ? read(row, row.task || {}, names) : null
+	return read ? read(row, names) : null
+}
+
+/**
+ * Each lane's position in board order, by column id, in the order the rows
+ * first name it.
+ *
+ * @param {Array<{column: object}>} rows The rows in board order.
+ * @return {Map<string, number>}
+ */
+function laneOrder(rows) {
+	const laneIndex = new Map()
+	rows.forEach((row) => {
+		const id = idOf(row.column)
+		if (!laneIndex.has(id)) {
+			laneIndex.set(id, laneIndex.size)
+		}
+	})
+	return laneIndex
+}
+
+/**
+ * Two non-empty sort values compared: numbers by difference, text by locale,
+ * case-insensitive and with numbers in natural order.
+ *
+ * @param {string|number} a The first value.
+ * @param {string|number} b The second value.
+ * @return {number}
+ */
+function compareSortValues(a, b) {
+	return typeof a === 'number'
+		? a - b
+		: a.localeCompare(b, undefined, { sensitivity: 'base', numeric: true })
+}
+
+/**
+ * The comparator for decorated list rows: empty values last either way,
+ * equal rows in board order.
+ *
+ * @param {number} factor 1 for ascending, -1 for descending.
+ * @return {function(object, object): number}
+ */
+function decoratedRowOrder(factor) {
+	return (a, b) => {
+		if (a.value === null || b.value === null) {
+			return (a.value === null) - (b.value === null) || a.index - b.index
+		}
+		return compareSortValues(a.value, b.value) * factor || a.index - b.index
+	}
 }
 
 /**
@@ -365,37 +415,35 @@ function listSortValue(row, key, names) {
  * (lane, then card). Without a known key the board order is returned as is.
  *
  * @param {Array<{task: object, column: object}>} rows The rows in board order.
- * @param {{key: string, dir: string}} sort The column and `asc` or `desc`.
- * @param {object} [names] User id to display name, for the assignee column.
+ * @param {{key: string, dir: string, names: object}} sort The column, `asc` or `desc`, and user id to display name for the assignee column.
  * @return {Array<{task: object, column: object}>}
  *
  * @spec openspec/specs/kanban-board/spec.md
  */
-export function sortBoardListRows(rows = [], sort = {}, names = {}) {
-	const keys = ['title', 'column', 'assignee', 'dueDate', 'status', 'priority']
-	if (!keys.includes(sort?.key)) {
+export function sortBoardListRows(rows = [], sort = {}) {
+	const reading = sortReading(sort)
+	if (reading === null) {
 		return rows
 	}
-	const factor = sort.dir === 'desc' ? -1 : 1
-	const laneIndex = new Map()
-	rows.forEach((row) => {
-		const id = idOf(row.column)
-		if (!laneIndex.has(id)) {
-			laneIndex.set(id, laneIndex.size)
-		}
-	})
+	const laneIndex = laneOrder(rows)
 	const decorated = rows.map((row, index) => {
 		const ranked = { ...row, lane: laneIndex.get(idOf(row.column)) }
-		return { row, index, value: listSortValue(ranked, sort.key, names || {}) }
+		return { row, index, value: listSortValue(ranked, reading) }
 	})
-	decorated.sort((a, b) => {
-		if (a.value === null || b.value === null) {
-			return (a.value === null) - (b.value === null) || a.index - b.index
-		}
-		const diff = typeof a.value === 'number'
-			? a.value - b.value
-			: a.value.localeCompare(b.value, undefined, { sensitivity: 'base', numeric: true })
-		return diff * factor || a.index - b.index
-	})
+	decorated.sort(decoratedRowOrder(reading.factor))
 	return decorated.map((entry) => entry.row)
+}
+
+/**
+ * What a list sort reads: its known column key, the display names for the
+ * assignee and the direction as a factor; null when the column is unknown.
+ *
+ * @param {{key: string, dir: string, names: object}|null} sort The requested sort.
+ * @return {{key: string, names: object, factor: number}|null}
+ */
+function sortReading(sort) {
+	if (!Object.hasOwn(LIST_SORT_READERS, String(sort?.key))) {
+		return null
+	}
+	return { key: sort.key, names: sort.names || {}, factor: sort.dir === 'desc' ? -1 : 1 }
 }

@@ -494,20 +494,10 @@ class SettingsService {
 			$settings[$key] = $this->appConfig->getValueString(AppIdentity::APP_ID, $key, '');
 		}
 
-		$user = $this->userSession->getUser();
-		$userSettings = [];
-		if ($user !== null) {
-			$userSettings['notify_due_reminder'] = $this->isNotifyDueReminderEnabled(userId: $user->getUID());
-			$userSettings[self::DASHBOARD_ORDER_KEY] = $this->getDashboardProjectOrder(userId: $user->getUID());
-			$userSettings[BoardViewPreferenceService::KEY] = $this->boardViews()->views(userId: $user->getUID());
-			$userSettings[RunningTimerPreferenceService::KEY] = $this->runningTimer()->get(userId: $user->getUID());
-			$userSettings[DefaultViewPreferenceService::KEY]   = $this->defaultView()->get(userId: $user->getUID());
-		}
-
 		return array_merge(
 			$settings,
 			$this->getAdminSettings(),
-			$userSettings,
+			$this->currentUserSettings(),
 			[
 				'openregisters' => $this->isOpenRegisterAvailable(),
 				'isAdmin' => $this->isCurrentUserAdmin(),
@@ -518,6 +508,27 @@ class SettingsService {
 			$this->mailIntakeSettings()
 		);
 	}//end getSettings()
+
+	/**
+	 * The signed-in user's personal settings, or none when nobody is signed in.
+	 *
+	 * @return array<string,mixed>
+	 */
+	private function currentUserSettings(): array {
+		$user = $this->userSession->getUser();
+		if ($user === null) {
+			return [];
+		}
+
+		$userId = $user->getUID();
+		return [
+			'notify_due_reminder'                  => $this->isNotifyDueReminderEnabled(userId: $userId),
+			self::DASHBOARD_ORDER_KEY              => $this->getDashboardProjectOrder(userId: $userId),
+			BoardViewPreferenceService::KEY        => $this->boardViews()->views(userId: $userId),
+			RunningTimerPreferenceService::KEY     => $this->runningTimer()->get(userId: $userId),
+			DefaultViewPreferenceService::KEY      => $this->defaultView()->get(userId: $userId),
+		];
+	}//end currentUserSettings()
 
 	/**
 	 * The mail intake settings for the current user: every key for an admin,
@@ -566,14 +577,7 @@ class SettingsService {
 		}
 
 		if (array_key_exists(self::DASHBOARD_ORDER_KEY, $data) === true) {
-			$order = $data[self::DASHBOARD_ORDER_KEY];
-			if (is_string($order) === true) {
-				$order = json_decode($order, true);
-			}
-
-			if (is_array($order) === true) {
-				$this->setDashboardProjectOrder(userId: $userId, order: $order);
-			}
+			$this->saveDashboardOrder(userId: $userId, order: $data[self::DASHBOARD_ORDER_KEY]);
 		}
 
 		if (array_key_exists(RunningTimerPreferenceService::KEY, $data) === true) {
@@ -591,6 +595,24 @@ class SettingsService {
 
 		return $this->getSettings();
 	}//end updateUserSettings()
+
+	/**
+	 * Store a dashboard project order given as a list or as its JSON; anything else is ignored.
+	 *
+	 * @param string $userId The user UID.
+	 * @param mixed  $order  The order, a list of project ids or its JSON.
+	 *
+	 * @return void
+	 */
+	private function saveDashboardOrder(string $userId, mixed $order): void {
+		if (is_string($order) === true) {
+			$order = json_decode($order, true);
+		}
+
+		if (is_array($order) === true) {
+			$this->setDashboardProjectOrder(userId: $userId, order: $order);
+		}
+	}//end saveDashboardOrder()
 
 	/**
 	 * The per-person default project view store, on this service's IConfig.

@@ -203,8 +203,7 @@ class ProjectStatusListener implements IEventListener {
 			return;
 		}
 
-		$saving = $this->savingOf(event: $event, data: $data);
-		$this->copy(reportId: (string)($object->getUuid() ?? ''), projectId: $projectId, oldProject: $oldProject, saving: $saving);
+		$this->copy(report: $object, projectId: $projectId, oldProject: $oldProject, saving: $this->savingOf(event: $event, data: $data));
 	}//end onReport()
 
 	/**
@@ -273,14 +272,15 @@ class ProjectStatusListener implements IEventListener {
 	/**
 	 * Copy the newest report onto the report's project, and onto the project it left.
 	 *
-	 * @param string                   $reportId   The report UUID.
+	 * @param object                   $report     The report object.
 	 * @param string                   $projectId  The report's project.
 	 * @param string                   $oldProject The project it was in before this update, or ''.
 	 * @param array<string,mixed>|null $saving     The report's new data, null when it is being deleted.
 	 *
 	 * @return void
 	 */
-	private function copy(string $reportId, string $projectId, string $oldProject, ?array $saving): void {
+	private function copy(object $report, string $projectId, string $oldProject, ?array $saving): void {
+		$reportId = (string)($report->getUuid() ?? '');
 		$this->health->refresh(projectId: $projectId, reportId: $reportId, saving: $saving);
 		if ($oldProject !== '' && $oldProject !== $projectId) {
 			$this->health->refresh(projectId: $oldProject, reportId: $reportId, saving: null);

@@ -157,14 +157,26 @@ class ProjectReferenceLookup {
 		}
 
 		$words = (self::WORDS[$locale] ?? self::WORDS['nl']);
-		if ($today === '') {
-			$today = (new DateTimeImmutable('now', new DateTimeZone('Europe/Amsterdam')))->format('Y-m-d');
-		}
-
-		$next = $this->nextFacts(next: $this->nextTask(tasks: $tasks, today: $today), words: $words, today: $today);
+		$today = self::dayOr(today: $today);
+		$next  = $this->nextFacts(next: $this->nextTask(tasks: $tasks, today: $today), words: $words, today: $today);
 
 		return $this->view(project: $project, phases: $phases, nextFacts: $next, words: $words);
 	}//end answer()
+
+	/**
+	 * The given day, or today in Amsterdam when none is given.
+	 *
+	 * @param string $today Today as Y-m-d, or empty.
+	 *
+	 * @return string Y-m-d.
+	 */
+	private static function dayOr(string $today): string {
+		if ($today !== '') {
+			return $today;
+		}
+
+		return (new DateTimeImmutable('now', new DateTimeZone('Europe/Amsterdam')))->format('Y-m-d');
+	}//end dayOr()
 
 	/**
 	 * The one project with this reference whose client lives at this postcode.
