@@ -333,7 +333,11 @@
 										:data-title="task.title"
 										:data-task-id="task.id"
 										:draggable="readOnly ? 'false' : 'true'"
+										role="button"
+										tabindex="0"
 										@click="navigateToTask(task)"
+										@keydown.enter.self="navigateToTask(task)"
+										@keydown.space.self.prevent="navigateToTask(task)"
 										@dragstart="onDragStart(task)"
 										@dragend="onDragEnd"
 										@drop.stop="onDrop(column, task, row.key)">
@@ -610,7 +614,7 @@ import { useSettingsStore } from '../store/modules/settings.js'
 import { useProjectsStore } from '../store/projects.js'
 import { backlogTasks, moveToBacklogPatch } from '../utils/backlogHelpers.js'
 import { applySavedFilter, canManageSavedFilter, decodeFilter, matchesFilter, withFilterQuery } from '../utils/boardFilter.js'
-import { cardEdge, defaultPageView, epicTitles, groupTasksBySwimlane, newCardFields, normaliseView, pageView, pageViewQuery, swimlanePatch } from '../utils/boardView.js'
+import { cardEdge, defaultPageView, epicTitles, groupTasksBySwimlane, initialViewState, newCardFields, normaliseView, pageView, pageViewQuery, swimlanePatch } from '../utils/boardView.js'
 import { columnRules, hasRuleEffects, ruleEffects } from '../utils/columnAutomation.js'
 import {
 	boardListRows,
@@ -740,18 +744,8 @@ export default {
 			quickAddTitles: {},
 			/** @type {string} Id of the lane whose quick add is saving. */
 			quickAdding: '',
-			/** @type {{colour: string, group: string}} This person's view of this board. */
-			boardView: normaliseView(null),
-			/** @type {boolean} Whether the person chose a view before their stored one had loaded. */
-			boardViewChosen: false,
-			/** @type {object} Swimlane key to true while that row is folded. */
-			collapsedSwimlanes: {},
-			/** @type {object} User id to display name, for assignee rows. */
-			personNames: {},
-			/** @type {{key: string, dir: string}} The list view's sort column and direction; no key keeps board order. */
-			listSort: { key: '', dir: 'asc' },
-			/** @type {string|null} The column a phone shows, as picked in the switcher. */
-			phoneChosenColumn: null,
+			// The person's board view, folded swimlanes, assignee names, list sort and phone column.
+			...initialViewState(),
 		}
 	},
 
@@ -958,7 +952,7 @@ export default {
 		 * @spec openspec/changes/boards-list-toggle/tasks.md#task-1.2
 		 */
 		listRows() {
-			return sortBoardListRows(boardListRows(this.visibleTasks, this.columns), this.listSort, this.personNames)
+			return sortBoardListRows(boardListRows(this.visibleTasks, this.columns), { ...this.listSort, names: this.personNames })
 		},
 
 		/**
@@ -1650,7 +1644,7 @@ export default {
 		 * @spec openspec/changes/archive/2026-12-05-add-week-view-to-planning-board/tasks.md#task-2.3
 		 */
 		setView(view) {
-			this.$router.replace({ query: pageViewQuery(this.$route.query, view, this.defaultView) })
+			this.$router.replace({ query: pageViewQuery(this.$route.query, { view, fallback: this.defaultView }) })
 			if (view === 'list') {
 				this.loadPersonNames()
 			}

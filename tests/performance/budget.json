@@ -62,6 +62,18 @@
 			"budgetMs": 150,
 			"expires": "2027-03-01",
 			"reason": "Creating a project validates the key, saves the project and its default board columns in OpenRegister (291-295 ms measured); needs the columns saved in one batch."
+		},
+		{
+			"request": "POST /index.php/apps/planninq/api/projects/*/import/msproject",
+			"budgetMs": 130,
+			"expires": "2027-03-01",
+			"reason": "Importing a plan writes its phases, tasks, subtasks and links to OpenRegister object by object (207-237 ms measured for a 10-task plan); needs a bulk save in OpenRegister to fit 100 ms."
+		},
+		{
+			"request": "POST /index.php/apps/planninq/api/import/boards/*",
+			"budgetMs": 150,
+			"expires": "2027-03-01",
+			"reason": "Importing a Jira or Trello export creates the project, its lanes and every task in OpenRegister object by object (123-153 ms measured for a 3-4 task board); needs a bulk save in OpenRegister to fit 100 ms."
 		}
 	]
 }

@@ -30,7 +30,11 @@
 					data-testid="task-card"
 					:data-title="task.title"
 					:draggable="canMove(task) ? 'true' : 'false'"
+					role="button"
+					tabindex="0"
 					@click="$emit('open', task)"
+					@keydown.enter.self="$emit('open', task)"
+					@keydown.space.self.prevent="$emit('open', task)"
 					@dragstart="dragged = task"
 					@dragend="onDragEnd">
 					<TaskCard :task="task" :project="projectsById[task.project] || null" />
