@@ -1117,6 +1117,14 @@
 									"    pm.expect(b).to.have.property(\"checks\");",
 									"    pm.expect(b).to.have.property(\"status\");",
 									"    pm.expect(b).to.have.property(\"version\");",
+									"});",
+									"pm.test('health reports ok, the app name and a database check', function () {",
+									"    const b = pm.response.json();",
+									"    pm.expect(b.status).to.equal('ok');",
+									"    pm.expect(b.app).to.equal('planninq');",
+									"    pm.expect(b.version).to.be.a('string').that.is.not.empty;",
+									"    pm.expect(b.checks).to.be.an('object');",
+									"    pm.expect(b.checks.database).to.equal('ok');",
 									"});"
 								]
 							}
@@ -1320,6 +1328,15 @@
 									"    pm.expect(b).to.have.property(\"kindNames\");",
 									"    pm.expect(b).to.have.property(\"kinds\");",
 									"    pm.expect(b).to.have.property(\"outcome\");",
+									"});",
+									"pm.test('the store answers outcome ok with list-shaped cards, kinds and installed', function () {",
+									"    const b = pm.response.json();",
+									"    pm.expect(b.outcome).to.equal('ok');",
+									"    pm.expect(b.cards).to.be.an('array');",
+									"    pm.expect(b.kinds).to.be.an('array');",
+									"    pm.expect(b.installed).to.be.an('array');",
+									"    pm.expect(b.builtIn).to.be.an('array');",
+									"    pm.expect(b.kindNames).to.be.an('object');",
 									"});"
 								]
 							}
@@ -1830,6 +1847,12 @@
 									"    pm.expect(Array.isArray(b)).to.equal(false);",
 									"    pm.expect(b).to.have.property(\"categories\");",
 									"    pm.expect(b).to.have.property(\"picks\");",
+									"});",
+									"pm.test('categories is a list and picks has the three object kinds', function () {",
+									"    const b = pm.response.json();",
+									"    pm.expect(b.categories).to.be.an('array');",
+									"    pm.expect(b.picks).to.be.an('object');",
+									"    pm.expect(b.picks).to.have.all.keys('project', 'task', 'plannedTimeEntry');",
 									"});"
 								]
 							}
@@ -2023,6 +2046,9 @@
 									"    pm.expect(b).to.be.an('object');",
 									"    pm.expect(Array.isArray(b)).to.equal(false);",
 									"    pm.expect(b).to.have.property(\"allowed\");",
+									"});",
+									"pm.test('the policy answer is a boolean', function () {",
+									"    pm.expect(pm.response.json().allowed).to.be.a('boolean');",
 									"});"
 								]
 							}
@@ -2213,6 +2239,11 @@
 									"    pm.expect(Array.isArray(b)).to.equal(false);",
 									"    pm.expect(b).to.have.property(\"available\");",
 									"    pm.expect(b).to.have.property(\"valid\");",
+									"});",
+									"pm.test('valid and available are booleans', function () {",
+									"    const b = pm.response.json();",
+									"    pm.expect(b.valid).to.be.a('boolean');",
+									"    pm.expect(b.available).to.be.a('boolean');",
 									"});"
 								]
 							}
@@ -2402,6 +2433,15 @@
 									"    pm.expect(b).to.be.an('object');",
 									"    pm.expect(Array.isArray(b)).to.equal(false);",
 									"    pm.expect(b).to.have.property(\"labels\");",
+									"});",
+									"pm.test('every label has an id, a title and a hex colour', function () {",
+									"    const b = pm.response.json();",
+									"    pm.expect(b.labels).to.be.an('array');",
+									"    b.labels.forEach(function (l) {",
+									"        pm.expect(l.id).to.be.a('string');",
+									"        pm.expect(l.title).to.be.a('string').that.is.not.empty;",
+									"        pm.expect(l.color).to.match(/^#[0-9A-Fa-f]{6}$/);",
+									"    });",
 									"});"
 								]
 							}
@@ -2594,6 +2634,12 @@
 									"    pm.expect(b).to.be.an('object');",
 									"    pm.expect(Array.isArray(b)).to.equal(false);",
 									"    pm.expect(b).to.have.property(\"tools\");",
+									"});",
+									"pm.test('the import tools are listed with id, label and format; Jira CSV and Trello are offered', function () {",
+									"    const b = pm.response.json();",
+									"    pm.expect(b.tools).to.be.an('array').that.is.not.empty;",
+									"    b.tools.forEach(function (t) { pm.expect(t.id).to.be.a('string'); pm.expect(t.label).to.be.a('string'); pm.expect(t.format).to.be.oneOf(['csv', 'json']); });",
+									"    pm.expect(b.tools.map(function (t) { return t.id; })).to.include.members(['jira-csv', 'trello']);",
 									"});"
 								]
 							}
@@ -3189,6 +3235,12 @@
 									"    pm.expect(b).to.have.property(\"dependencies\");",
 									"    pm.expect(b).to.have.property(\"projects\");",
 									"    pm.expect(b).to.have.property(\"skipped\");",
+									"});",
+									"pm.test('projects, dependencies and skipped are lists', function () {",
+									"    const b = pm.response.json();",
+									"    pm.expect(b.projects).to.be.an('array');",
+									"    pm.expect(b.dependencies).to.be.an('array');",
+									"    pm.expect(b.skipped).to.be.an('array');",
 									"});"
 								]
 							}
