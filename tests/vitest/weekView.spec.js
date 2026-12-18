@@ -28,17 +28,17 @@ describe('pageView', () => {
 
 describe('pageViewQuery', () => {
 	it('sets the view and keeps the filters', () => {
-		expect(pageViewQuery({ label: 'bug', assignee: 'me' }, 'week')).toEqual({ label: 'bug', assignee: 'me', view: 'week' })
+		expect(pageViewQuery({ label: 'bug', assignee: 'me' }, { view: 'week' })).toEqual({ label: 'bug', assignee: 'me', view: 'week' })
 	})
 
 	it('drops the view for the board and for an unknown view', () => {
-		expect(pageViewQuery({ view: 'week', label: 'bug' }, 'board')).toEqual({ label: 'bug' })
-		expect(pageViewQuery({ view: 'list' }, 'nonsense')).toEqual({})
+		expect(pageViewQuery({ view: 'week', label: 'bug' }, { view: 'board' })).toEqual({ label: 'bug' })
+		expect(pageViewQuery({ view: 'list' }, { view: 'nonsense' })).toEqual({})
 	})
 
 	it('reads back what it writes, so a reload returns to the same view', () => {
 		for (const view of PAGE_VIEWS) {
-			expect(pageView(pageViewQuery({ due: 'overdue' }, view))).toBe(view)
+			expect(pageView(pageViewQuery({ due: 'overdue' }, { view }))).toBe(view)
 		}
 	})
 })

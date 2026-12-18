@@ -11,6 +11,7 @@
  *   @e2e project-phases::a-member-uploads-a-document-to-a-phase
  *   @e2e project-phases::closing-without-a-document-explains-what-is-needed
  *   @e2e project-phases::closing-with-a-concluding-document-completes-the-phase
+ *   @e2e project-phases::a-removed-concluding-document-is-flagged
  *
  * The API scenarios carry `@e2e exclude` notes in the spec: they are Newman
  * requests in tests/integration/planninq.postman_collection.json and
@@ -97,6 +98,49 @@ test.describe('Project phases', () => {
 
 			await expect(row.getByTestId('phase-status')).toHaveText('Completed')
 			await expect(row.getByTestId('phase-document')).toContainText('Ontwerpbesluit.pdf')
+		} finally {
+			await removeObjects(api, made)
+			await api.dispose()
+		}
+	})
+
+	// @e2e project-phases::a-removed-concluding-document-is-flagged
+	test('a completed phase whose concluding document was removed afterwards is flagged', async ({ page }) => {
+		const api = await adminApi()
+		const made: Array<[string, string]> = []
+		try {
+			const projectId = await openFixtureProjectBoard(page)
+			const title = `Ontwerp ${RUN} gone`
+			const phase = await createObject(api, 'projectPhase', { title, project: projectId, order: 902 })
+			made.push(['projectPhase', phase])
+			const phaseUrl = `/index.php/apps/openregister/api/objects/planninq/projectPhase/${phase}`
+			const started = await api.patch(phaseUrl, { data: { status: 'in_progress' } })
+			expect(started.ok(), `start phase: ${started.status()}`).toBe(true)
+			await page.getByTestId('project-tab-phases').click()
+
+			// Close the phase with an uploaded concluding document.
+			const row = page.getByTestId('phase-row').filter({ hasText: title })
+			await row.getByTestId('phase-close').click()
+			await page.getByTestId('phase-close-upload').setInputFiles({ name: 'Ontwerpbesluit.pdf', mimeType: 'application/pdf', buffer: Buffer.from('%PDF-1.4\n%%EOF\n') })
+			await expect(switchByTestId(page, 'phase-close-file')).toContainText('Ontwerpbesluit.pdf')
+			await page.getByTestId('phase-close-confirm').click()
+			await expect(row.getByTestId('phase-status')).toHaveText('Completed')
+			await expect(row.getByTestId('phase-document')).toContainText('Ontwerpbesluit.pdf')
+			await expect(row.getByTestId('phase-document-missing')).toHaveCount(0)
+
+			// The file is removed afterwards; a member opening the phases page sees the flag.
+			const listed = await api.get(`${phaseUrl}/files`)
+			const files = (await listed.json()).results ?? []
+			expect(files.length).toBeGreaterThan(0)
+			for (const file of files) {
+				const removed = await api.delete(`${phaseUrl}/files/${file.id}`)
+				expect(removed.ok(), `remove file: ${removed.status()}`).toBe(true)
+			}
+			await page.reload()
+			const reopened = page.getByTestId('phase-row').filter({ hasText: title })
+			await expect(reopened.getByTestId('phase-status')).toHaveText('Completed')
+			await expect(reopened.getByTestId('phase-document-missing')).toHaveText('Concluding document missing')
+			await expect(reopened.getByTestId('phase-document')).toHaveCount(0)
 		} finally {
 			await removeObjects(api, made)
 			await api.dispose()

@@ -29,6 +29,14 @@ test('the Portfolio landing renders the capacity summary of the user\'s projects
 		await expect(row.getByTestId('capacity-person-name')).toBeVisible()
 		// The seeded fixtures add their own open tasks, so the admin's count is at least ours.
 		await expect.poll(async () => Number(await row.getByTestId('capacity-open').innerText())).toBeGreaterThanOrEqual(3)
+
+		// The summary is per project: the project's own row carries its member and open counts.
+		await page.getByTestId('capacity-view-project').click()
+		const projectRow = page.getByTestId('capacity-project-row').filter({ hasText: `Landing ${RUN}` })
+		await expect(projectRow).toHaveCount(1)
+		await expect(projectRow.locator('td').nth(0)).toHaveText('1')
+		await expect(projectRow.locator('td').nth(1)).toHaveText('3')
+		await expect(projectRow.locator('td').nth(2)).toHaveText('0')
 	} finally {
 		await removeObjects(api, made)
 		await api.dispose()
