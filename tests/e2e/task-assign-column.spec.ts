@@ -6,6 +6,7 @@
  * kanban column.
  *
  *   @e2e tasks::assign-task-to-column
+ *   @e2e kanban-board::drag-task-from-backlog-to-board
  *
  * The task's column is stored, not only drawn: a second, independent browser
  * session (a fresh context that loads the board from the server) finds the
