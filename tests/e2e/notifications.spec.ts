@@ -18,6 +18,7 @@
 import type { APIRequestContext } from '@playwright/test'
 
 import { expect, test } from '@playwright/test'
+import { runJobQueue } from './job-queue.ts'
 import { inputByTestId, openPlanninqSettingsDialog, PLANNINQ_ROOT } from './nav.ts'
 import { ADMIN_USER, adminApi, createObject, OBJECTS, removeObjects } from './portfolio-api.ts'
 
@@ -32,8 +33,9 @@ const NOTIFICATIONS = '/ocs/v2.php/apps/notifications/api/v2/notifications?forma
 async function subjects(api: APIRequestContext): Promise<string[]> {
 	// OpenRegister hands the notification to a queued job. An instance that
 	// runs jobs on page loads (AJAX mode, as CI and php -S rigs do) never
-	// runs them for an API-only test, so each read runs the queue once.
-	await api.get('/cron.php')
+	// runs them for an API-only test, and one /cron.php call runs only the
+	// job checked longest ago, so each read walks the whole queue.
+	await runJobQueue(api)
 	const res = await api.get(NOTIFICATIONS)
 	if (!res.ok()) {
 		return []
@@ -55,6 +57,8 @@ async function setSwitch(api: APIRequestContext, on: boolean): Promise<void> {
 
 test.describe('Assignment notifications', () => {
 	test('assigning, creating with and clearing an assignee, with the switch on and off', async () => {
+		// Each read walks the job queue (see job-queue.ts), so this needs more than the default 30 s.
+		test.setTimeout(240_000)
 		const api = await adminApi()
 		const made: Array<[string, string]> = []
 		try {
