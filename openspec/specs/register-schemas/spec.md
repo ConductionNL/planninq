@@ -31,6 +31,7 @@ The register file MUST declare exactly the schemas `task`, `project`, `column`, 
 - AND the key `example` MUST NOT be present
 
 #### Scenario: Task schema has required fields declared
+- @e2e exclude schema declaration in a JSON file with no screen, covered by PHPUnit (tests/unit/Settings/RegisterRequiredFieldsTest.php::testTaskRequiresTitleAndStatusWithOpenDefault)
 
 - GIVEN the `task` schema definition
 - WHEN its `required` array is inspected
@@ -45,6 +46,7 @@ The register file MUST declare exactly the schemas `task`, `project`, `column`, 
 - AND the `status` property MUST declare the enum `["active","archived","completed"]` with default `"active"`
 
 #### Scenario: Column schema has required fields declared
+- @e2e exclude schema declaration in a JSON file with no screen, covered by PHPUnit (tests/unit/Settings/RegisterRequiredFieldsTest.php::testColumnRequiresTitleProjectOrderWithActiveType)
 
 - GIVEN the `column` schema definition
 - WHEN its `required` array is inspected
@@ -58,6 +60,7 @@ The register file MUST declare exactly the schemas `task`, `project`, `column`, 
 - THEN it MUST contain `task`, `user`, `duration`, and `date`
 
 #### Scenario: Label schema has required fields declared
+- @e2e exclude schema declaration in a JSON file with no screen, covered by PHPUnit (tests/unit/Settings/RegisterRequiredFieldsTest.php::testLabelRequiresTitleAndColorWithBrandDefault)
 
 - GIVEN the `label` schema definition
 - WHEN its `required` array is inspected
@@ -65,6 +68,7 @@ The register file MUST declare exactly the schemas `task`, `project`, `column`, 
 - AND the `color` property MUST declare the default `"#4376FC"`
 
 #### Scenario: Dependency schema has required fields declared
+- @e2e exclude schema declaration in a JSON file with no screen, covered by PHPUnit (tests/unit/Settings/RegisterRequiredFieldsTest.php::testDependencyRequiresBlockerAndBlockedAsUuids)
 
 - GIVEN the `dependency` schema definition
 - WHEN its `required` array is inspected
