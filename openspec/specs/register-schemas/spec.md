@@ -116,12 +116,16 @@ Re-importing the register file MUST NOT create duplicate schema definitions or d
 
 #### Scenario: Re-import does not duplicate schemas
 
+- @e2e exclude an API contract with no screen; covered by tests/integration/planninq-api-schema-validation.postman_collection.json folder 'Re-import is idempotent': the schema count and register version are the same after a forced re-import (newman)
+
 - GIVEN Planninq has been installed and the register has been imported once
 - WHEN the app is reloaded and `RegisterImportService` runs the import again (same version)
 - THEN the number of schemas in the `planninq` register MUST remain the number the register file declares
 - AND no additional schema versions MUST be created
 
 #### Scenario: Re-import does not duplicate seed objects
+
+- @e2e exclude an API contract with no screen; covered by tests/integration/planninq-api-schema-validation.postman_collection.json folder 'Re-import is idempotent': the Label count is the same after a forced re-import (newman)
 
 - GIVEN the seed data has been loaded on first install
 - WHEN a re-import is triggered (e.g. by a version bump in a subsequent release)

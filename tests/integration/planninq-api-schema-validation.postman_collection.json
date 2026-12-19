@@ -39,6 +39,36 @@
 			"key": "schema_label_id",
 			"value": "",
 			"type": "string"
+		},
+		{
+			"key": "before_schemas",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "before_version",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "before_labels",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "after_schemas",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "after_version",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "after_labels",
+			"value": "",
+			"type": "string"
 		}
 	],
 	"item": [
@@ -219,6 +249,189 @@
 								"type": "text/javascript",
 								"exec": [
 									"pm.test('removed', function () { pm.expect(pm.response.code).to.be.oneOf([200, 204]); });"
+								]
+							}
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Re-import is idempotent",
+			"item": [
+				{
+					"name": "Count the register's schemas before",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "OCS-APIRequest",
+								"value": "true",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": "{{base_url}}/index.php/apps/openregister/api/registers?_limit=200",
+						"description": ""
+					},
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test('schemas counted', function () {",
+									"const reg = pm.response.json().results.filter(function (r) { return r.slug === 'planninq'; })[0];",
+									"pm.expect(reg, 'the planninq register exists').to.be.an('object');",
+									"pm.collectionVariables.set('before_schemas', String(reg.schemas.length));",
+									"pm.collectionVariables.set('before_version', String(reg.version));",
+									"});"
+								]
+							}
+						}
+					]
+				},
+				{
+					"name": "Count the seed labels before",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "OCS-APIRequest",
+								"value": "true",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": "{{base_url}}/index.php/apps/openregister/api/objects/planninq/label?_limit=500",
+						"description": ""
+					},
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test('labels counted', function () {",
+									"const body = pm.response.json();",
+									"pm.collectionVariables.set('before_labels', String(body.total !== undefined ? body.total : body.results.length));",
+									"});"
+								]
+							}
+						}
+					]
+				},
+				{
+					"name": "Import the register file again",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "OCS-APIRequest",
+								"value": "true",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": "{{base_url}}/index.php/apps/planninq/api/settings/load",
+						"description": "The admin 'Load configuration' action: a forced re-import of lib/Settings/planninq_register.json.",
+						"body": {
+							"mode": "raw",
+							"raw": "{}"
+						}
+					},
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test('the re-import reports success', function () { pm.response.to.have.status(200); pm.expect(pm.response.json().success).to.equal(true); });"
+								]
+							}
+						}
+					]
+				},
+				{
+					"name": "Count the register's schemas after",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "OCS-APIRequest",
+								"value": "true",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": "{{base_url}}/index.php/apps/openregister/api/registers?_limit=200",
+						"description": ""
+					},
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test('the re-import added no schema', function () {",
+									"const reg = pm.response.json().results.filter(function (r) { return r.slug === 'planninq'; })[0];",
+									"pm.expect(reg, 'the planninq register exists').to.be.an('object');",
+									"pm.collectionVariables.set('after_schemas', String(reg.schemas.length));",
+									"pm.collectionVariables.set('after_version', String(reg.version));",
+									"pm.expect(pm.collectionVariables.get('after_schemas')).to.equal(pm.collectionVariables.get('before_schemas'));",
+									"pm.expect(pm.collectionVariables.get('after_version')).to.equal(pm.collectionVariables.get('before_version'));",
+									"});"
+								]
+							}
+						}
+					]
+				},
+				{
+					"name": "Count the seed labels after",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "OCS-APIRequest",
+								"value": "true",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": "{{base_url}}/index.php/apps/openregister/api/objects/planninq/label?_limit=500",
+						"description": ""
+					},
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test('the re-import added no label', function () {",
+									"const body = pm.response.json();",
+									"pm.collectionVariables.set('after_labels', String(body.total !== undefined ? body.total : body.results.length));",
+									"pm.expect(pm.collectionVariables.get('after_labels')).to.equal(pm.collectionVariables.get('before_labels'));",
+									"});"
 								]
 							}
 						}

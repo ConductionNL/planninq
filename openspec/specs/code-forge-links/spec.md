@@ -41,6 +41,8 @@ A project member MUST be able to paste a URL onto a task as a code link; the sys
 
 #### Scenario: A member cannot remove an integration link
 
+- @e2e exclude the menu entry is gated by a pure rule the task page applies (`v-if="mayRemove(link)"`); covered by tests/vitest/forgeUrl.spec.js 'a member removes only a link added by hand, an admin any' (vitest)
+
 
 - **GIVEN** a link written by integriq on VC-12
 - **WHEN** a project member who is not an admin opens its menu

@@ -19,6 +19,8 @@ The Portfolio menu MUST have a finance sub-page that, for a chosen portfolio, li
 
 #### Scenario: A project outside your reach is not totalled
 
+- @e2e exclude the totals and the empty-state condition are computed by `portfolioFinance`; covered by tests/vitest/portfolioFinance.spec.js 'totals nothing for a member who holds no role on the portfolio' and 'totals only the projects whose money the viewer may see' (vitest)
+
 
 - **GIVEN** a user who is a member but not a manager of one project in "Ruimte", and holds no role on the portfolio
 - **WHEN** the user opens /portfolio/finance and picks "Ruimte"
