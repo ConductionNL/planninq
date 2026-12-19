@@ -50,6 +50,8 @@ the task page which time was logged under a different project. Tier: V1.
 
 #### Scenario: Time logged before a move
 
+- @e2e exclude the sum per earlier project is computed by `timeLoggedElsewhere`, which the task page renders as '{time} logged under {project}'; covered by tests/vitest/taskMove.spec.js 'sums the time booked under other projects, per project' (vitest)
+
 - **GIVEN** Bram logged two hours on a task in "Vergunningen", which was then moved to "Handhaving"
 - **WHEN** a member opens the task page
 - **THEN** the time section shows "2h logged under Vergunningen"
