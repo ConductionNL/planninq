@@ -195,4 +195,24 @@ class TaskCalendarExportListenerTest extends TestCase {
 		$listener->handle(new ObjectCreatedEvent($this->task(self::TASK)));
 		$this->assertSame([], $this->objects->saved);
 	}//end testExportFailureDoesNotThrow()
+
+	/**
+	 * A failing calendar write on a task change is logged as a warning and does not reach the save.
+	 *
+	 * @return void
+	 *
+	 * @spec openspec/specs/caldav-export/spec.md#requirement-the-exported-vtodo-follows-the-task-one-way
+	 */
+	public function testAFailedExportIsLoggedAndDoesNotBlockTheSave(): void {
+		$this->export        = $this->makeExport(on: ['alice', 'bob']);
+		$logger              = $this->createMock(LoggerInterface::class);
+		$logger->expects($this->once())->method('warning')->with($this->stringContains('task calendar export'));
+		$listener            = new TaskCalendarExportListener($this->makeScope(), $this->export, $logger);
+		$this->backend->fail = true;
+
+		$changed = ['title' => 'Export to CSV, revised'] + self::TASK;
+		$listener->handle(new ObjectUpdatedEvent($this->task($changed), $this->task(self::TASK)));
+
+		$this->assertSame([], $this->objects->saved);
+	}//end testAFailedExportIsLoggedAndDoesNotBlockTheSave()
 }//end class
