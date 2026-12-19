@@ -73,9 +73,10 @@ The system MUST allow authenticated users to create, read, update, and delete ta
 #### Scenario: Assignment notification sent
 - GIVEN UserA is a member of a project
 - WHEN UserB assigns a task to UserA
-- THEN the system MUST create a Nextcloud notification for UserA with subject `task_assigned`
-- AND the notification MUST only be sent if UserA has `notify_assigned = true` in their user settings
-- AND UserA MUST NOT receive a notification if they assigned the task to themselves
+- THEN UserA MUST receive a Nextcloud notification "Task "<title>" was assigned to you" (nl "Taak "<title>" is aan jou toegewezen"), declared as the task schema's OpenRegister notification rules `taskAssignedOnCreate` (on create) and `taskAssigned` (when `assignedTo` changes)
+- AND the notification MUST only be sent if UserA has `notify_assigned = true` in their user settings: switching it off writes a per-user override that disables both rules for UserA
+- AND UserA MUST NOT receive a notification if they assigned the task to themselves (the rules' recipient leaves the actor out)
+- @e2e exclude The notification is OpenRegister's rule engine with no planninq screen; covered by tests/unit/Settings/PlanninqRegisterSchemaTest.php testAssignmentRulesUseCanonicalDialect (both rules, the subject, the assignee recipient with excludeActor) and tests/unit/Service/NotificationSwitchServiceTest.php testNotifyAssignedOffWritesOverrideForBothRules / testNotifyAssignedOnClearsOverride (phpunit)
 
 #### Scenario: Delete a task
 - GIVEN a task without logged time exists in a project

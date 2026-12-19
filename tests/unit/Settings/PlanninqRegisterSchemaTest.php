@@ -696,7 +696,8 @@ class PlanninqRegisterSchemaTest extends TestCase {
 	public function testAssignmentRulesUseCanonicalDialect(): void {
 		$task  = $this->register['components']['schemas']['task'];
 		$rules = $task['x-openregister-notifications'];
-		$to    = [['kind' => 'field', 'field' => 'assignedTo']];
+		// Assigning a task to yourself tells nobody (tasks spec): the actor is left out.
+		$to    = [['kind' => 'field', 'field' => 'assignedTo', 'excludeActor' => true]];
 
 		self::assertSame(['type' => 'created'], $rules['taskAssignedOnCreate']['trigger']);
 		self::assertSame(['type' => 'updated', 'condition' => ['field' => 'assignedTo', 'operator' => 'changed']], $rules['taskAssigned']['trigger']);
@@ -738,15 +739,20 @@ class PlanninqRegisterSchemaTest extends TestCase {
 	public function testEmailRulesMirrorInAppRules(): void {
 		$rules = $this->register['components']['schemas']['task']['x-openregister-notifications'];
 		$pairs = [
-			'taskAssignedOnCreateEmail' => ['taskAssignedOnCreate', \OCA\Planninq\Notification\AssignmentEmailRecipientResolver::class],
-			'taskAssignedEmail'         => ['taskAssigned', \OCA\Planninq\Notification\AssignmentEmailRecipientResolver::class],
-			'taskDueSoonEmail'          => ['taskDueSoon', \OCA\Planninq\Notification\DueSoonEmailRecipientResolver::class],
+			'taskAssignedOnCreateEmail' => ['taskAssignedOnCreate', \OCA\Planninq\Notification\AssignmentEmailRecipientResolver::class, true],
+			'taskAssignedEmail'         => ['taskAssigned', \OCA\Planninq\Notification\AssignmentEmailRecipientResolver::class, true],
+			'taskDueSoonEmail'          => ['taskDueSoon', \OCA\Planninq\Notification\DueSoonEmailRecipientResolver::class, false],
 		];
-		foreach ($pairs as $mail => [$twin, $resolver]) {
+		foreach ($pairs as $mail => [$twin, $resolver, $excludesActor]) {
 			self::assertSame($rules[$twin]['trigger'], $rules[$mail]['trigger'], $mail);
 			self::assertSame($rules[$twin]['subject'], $rules[$mail]['subject'], $mail);
 			self::assertSame(['email'], $rules[$mail]['channels'], $mail);
-			self::assertSame([['kind' => 'expression', 'resolver' => $resolver]], $rules[$mail]['recipients'], $mail);
+			$expected = ['kind' => 'expression', 'resolver' => $resolver];
+			if ($excludesActor === true) {
+				$expected['excludeActor'] = true;
+			}
+
+			self::assertSame([$expected], $rules[$mail]['recipients'], $mail);
 			self::assertTrue(is_subclass_of($resolver, \OCA\OpenRegister\Notifications\Service\Notification\RecipientResolverInterface::class), $resolver);
 		}
 

@@ -208,7 +208,8 @@
             "recipients": [
               {
                 "kind": "field",
-                "field": "assignedTo"
+                "field": "assignedTo",
+                "excludeActor": true
               }
             ],
             "subject": {
@@ -231,7 +232,8 @@
             "recipients": [
               {
                 "kind": "field",
-                "field": "assignedTo"
+                "field": "assignedTo",
+                "excludeActor": true
               }
             ],
             "subject": {
@@ -250,7 +252,8 @@
             "recipients": [
               {
                 "kind": "expression",
-                "resolver": "OCA\\Planninq\\Notification\\AssignmentEmailRecipientResolver"
+                "resolver": "OCA\\Planninq\\Notification\\AssignmentEmailRecipientResolver",
+                "excludeActor": true
               }
             ],
             "subject": {
@@ -273,7 +276,8 @@
             "recipients": [
               {
                 "kind": "expression",
-                "resolver": "OCA\\Planninq\\Notification\\AssignmentEmailRecipientResolver"
+                "resolver": "OCA\\Planninq\\Notification\\AssignmentEmailRecipientResolver",
+                "excludeActor": true
               }
             ],
             "subject": {
