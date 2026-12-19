@@ -99,24 +99,35 @@ test.describe('Board columns', () => {
 	test('a lane over its WIP limit says so and still takes the card', async ({ page }) => {
 		const board = await openBoard(page)
 		const review = lane(board, 'Review')
-		// Review has a WIP limit of 2 in the seed; fill it to three.
+		// Review has a WIP limit of 2 in the seed; fill it to three. The seed puts
+		// two cards in To do and one in In progress, so take To do first and
+		// then In progress: three movable cards always exist after seeding.
+		const movedFrom: Record<string, string> = {}
 		for (let i = 0; i < 3; i++) {
-			const card = lane(board, 'To do').getByTestId('task-card').first()
+			let source = 'To do'
+			let card = lane(board, source).getByTestId('task-card').first()
+			if (await card.count() === 0) {
+				source = 'In progress'
+				card = lane(board, source).getByTestId('task-card').first()
+			}
 			if (await card.count() === 0) {
 				break
 			}
+			movedFrom[(await card.getAttribute('data-title')) ?? ''] = source
 			await card.getByRole('button', { name: 'Move task to another column' }).click()
 			await page.getByRole('menuitem', { name: 'Review' }).click()
 		}
-		const count = await review.getByTestId('task-card').count()
-		test.skip(count <= 2, 'the seed holds fewer than three movable cards')
-		await expect(review.getByTestId('column-count')).toContainText(`${count} / 2`)
+		// After seeding a short lane is a regression, so assert instead of skipping.
+		await expect(review.getByTestId('task-card')).toHaveCount(3)
+		await expect(review.getByTestId('column-count')).toContainText('3 / 2')
 		await expect(review.getByTestId('column-count')).toContainText('over limit')
 
-		// Put the cards back in To do for the other tests.
+		// Put each card back in the lane it came from for the other tests.
 		while (await review.getByTestId('task-card').count() > 0) {
-			await review.getByTestId('task-card').first().getByRole('button', { name: 'Move task to another column' }).click()
-			await page.getByRole('menuitem', { name: 'To do' }).click()
+			const card = review.getByTestId('task-card').first()
+			const target = movedFrom[(await card.getAttribute('data-title')) ?? ''] ?? 'To do'
+			await card.getByRole('button', { name: 'Move task to another column' }).click()
+			await page.getByRole('menuitem', { name: target }).click()
 		}
 	})
 
@@ -124,7 +135,8 @@ test.describe('Board columns', () => {
 	test('Move up puts a card above its neighbour, also after a reload', async ({ page }) => {
 		const board = await openBoard(page)
 		const cards = lane(board, 'To do').getByTestId('task-card')
-		test.skip(await cards.count() < 2, 'the seed holds fewer than two cards in To do')
+		// The seed puts two cards in To do; fewer is a regression, not an absence.
+		expect(await cards.count()).toBeGreaterThanOrEqual(2)
 		const second = await cards.nth(1).getAttribute('data-title')
 		await cards.nth(1).getByRole('button', { name: 'Move task to another column' }).click()
 		await page.getByRole('menuitem', { name: 'Move up' }).click()

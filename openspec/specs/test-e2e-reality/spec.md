@@ -57,3 +57,4 @@ regression and MUST fail the test, not skip it.
   task link, label section) is no longer present
 - THEN the spec MUST fail (hard `expect`), not silently skip via a
   `test.skip((await X.count()) === 0, …)` guard
+- @e2e exclude A rule about the Playwright sources, with no screen of its own; covered by tests/vitest/e2eNoCountSkips.spec.js 'no Playwright spec skips because an element count is too low', which scans every tests/e2e spec for a test.skip() whose condition is an element count (vitest)
