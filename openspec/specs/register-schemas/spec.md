@@ -83,6 +83,8 @@ OpenRegister MUST enforce `required` constraints declared in each schema when ob
 
 #### Scenario: Task creation without title is rejected
 
+- @e2e exclude an API contract with no screen; covered by tests/integration/planninq-api-schema-validation.postman_collection.json 'Task creation without a title is rejected' (newman)
+
 - GIVEN the `task` schema is registered in OpenRegister
 - WHEN the API receives a POST request to create a task without a `title` field
 - THEN OpenRegister MUST return HTTP 400
@@ -90,12 +92,16 @@ OpenRegister MUST enforce `required` constraints declared in each schema when ob
 
 #### Scenario: Task creation with invalid status enum is rejected
 
+- @e2e exclude an API contract with no screen; covered by tests/integration/planninq-api-schema-validation.postman_collection.json 'Task creation with an unknown status is rejected' (newman)
+
 - GIVEN the `task` schema is registered in OpenRegister
 - WHEN the API receives a POST request with `status: "unknown"`
 - THEN OpenRegister MUST return HTTP 400
 - AND the response MUST contain a validation error referencing `status`
 
 #### Scenario: Label creation without color defaults to #4376FC
+
+- @e2e exclude an API contract with no screen; covered by tests/integration/planninq-api-schema-validation.postman_collection.json 'A label without a colour gets the default colour' (newman)
 
 - GIVEN the `label` schema is registered in OpenRegister
 - WHEN the API receives a POST request with only a `title` field (no `color`)
