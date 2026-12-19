@@ -1,0 +1,230 @@
+{
+	"info": {
+		"name": "Planninq API: register schema validation",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"description": "register-schemas: what OpenRegister does with the planninq schemas on write (required, enum, default). Needs the planninq register and an admin."
+	},
+	"auth": {
+		"type": "basic",
+		"basic": [
+			{
+				"key": "username",
+				"value": "{{admin_user}}",
+				"type": "string"
+			},
+			{
+				"key": "password",
+				"value": "{{admin_password}}",
+				"type": "string"
+			}
+		]
+	},
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8080",
+			"type": "string"
+		},
+		{
+			"key": "admin_user",
+			"value": "admin",
+			"type": "string"
+		},
+		{
+			"key": "admin_password",
+			"value": "admin",
+			"type": "string"
+		},
+		{
+			"key": "schema_label_id",
+			"value": "",
+			"type": "string"
+		}
+	],
+	"item": [
+		{
+			"name": "Schema validation",
+			"item": [
+				{
+					"name": "Task creation without a title is rejected",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "OCS-APIRequest",
+								"value": "true",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": "{{base_url}}/index.php/apps/openregister/api/objects/planninq/task",
+						"description": "A task without a title must answer 400 naming the title.",
+						"body": {
+							"mode": "raw",
+							"raw": "{\"status\":\"open\"}"
+						}
+					},
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test('refused with 400', function () { pm.response.to.have.status(400); });",
+									"pm.test('the error names the property', function () {",
+									"    const errors = pm.response.json().errors;",
+									"    pm.expect(errors.map(function (e) { return e.property; })).to.include('title');",
+									"    pm.expect(errors.map(function (e) { return e.keyword; })).to.include('required');",
+									"});"
+								]
+							}
+						}
+					]
+				},
+				{
+					"name": "Task creation with an unknown status is rejected",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "OCS-APIRequest",
+								"value": "true",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": "{{base_url}}/index.php/apps/openregister/api/objects/planninq/task",
+						"description": "A status outside the enum must answer 400 naming the status.",
+						"body": {
+							"mode": "raw",
+							"raw": "{\"title\":\"Newman bad status\",\"status\":\"unknown\"}"
+						}
+					},
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test('refused with 400', function () { pm.response.to.have.status(400); });",
+									"pm.test('the error names the property', function () {",
+									"    const errors = pm.response.json().errors;",
+									"    pm.expect(errors.map(function (e) { return e.property; })).to.include('status');",
+									"    pm.expect(errors.map(function (e) { return e.keyword; })).to.include('enum');",
+									"});"
+								]
+							}
+						}
+					]
+				},
+				{
+					"name": "A label without a colour gets the default colour",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "OCS-APIRequest",
+								"value": "true",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": "{{base_url}}/index.php/apps/openregister/api/objects/planninq/label",
+						"description": "The schema default #4376FC is stored and returned.",
+						"body": {
+							"mode": "raw",
+							"raw": "{\"title\":\"Newman default colour\"}"
+						}
+					},
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test('created', function () { pm.expect(pm.response.code).to.be.oneOf([200, 201]); });",
+									"pm.test('the answer carries the default colour', function () { pm.expect(pm.response.json().color).to.equal('#4376FC'); });",
+									"pm.collectionVariables.set('schema_label_id', pm.response.json().id);"
+								]
+							}
+						}
+					]
+				},
+				{
+					"name": "Read the stored label: the default is stored, not only answered",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "OCS-APIRequest",
+								"value": "true",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": "{{base_url}}/index.php/apps/openregister/api/objects/planninq/label/{{schema_label_id}}",
+						"description": "A second read shows the default was persisted."
+					},
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test('the stored label has the default colour', function () { pm.response.to.have.status(200); pm.expect(pm.response.json().color).to.equal('#4376FC'); });"
+								]
+							}
+						}
+					]
+				},
+				{
+					"name": "Remove the label",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "OCS-APIRequest",
+								"value": "true",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": "{{base_url}}/index.php/apps/openregister/api/objects/planninq/label/{{schema_label_id}}",
+						"description": "Cleanup."
+					},
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test('removed', function () { pm.expect(pm.response.code).to.be.oneOf([200, 204]); });"
+								]
+							}
+						}
+					]
+				}
+			]
+		}
+	]
+}
