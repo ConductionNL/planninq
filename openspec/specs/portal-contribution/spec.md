@@ -145,6 +145,8 @@ health, board or case fields.
 
 #### Scenario: Wilma follows her heat pump
 
+- @e2e exclude the portal renders inside portaliq, planninq owns the manifest contract it renders from; covered by tests/unit/Portal/PortalContributionProviderTest.php::testClientReadsTheirProjectsAndFollowsThemThroughTheProject (phpunit): the three collections read the client's projects and, one hop through them, the phases and visits
+
 - GIVEN a project whose `client` is the pipelinq client of Wilma Brands, with six phases and five tasks
 - AND Wilma's portal account (audience `customer`) holding `claims.planninq.clientRef` with that client's uuid
 - WHEN she opens "Mijn project"
@@ -152,6 +154,8 @@ health, board or case fields.
 - AND nothing of another client's projects
 
 #### Scenario: no claim, no rows
+
+- @e2e exclude the portal renders inside portaliq, planninq owns the manifest contract it renders from; covered by tests/unit/Portal/PortalContributionProviderTest.php::testClientReadsTheirProjectsAndFollowsThemThroughTheProject (phpunit): every collection is scoped on the `clientRef` claim, which portaliq reads as no rows without it
 
 - GIVEN a `client` or `customer` account without `claims.planninq.clientRef`
 - WHEN it reads any of the three collections
@@ -168,6 +172,8 @@ projects.
 
 #### Scenario: Wilma on the day of the commissioning
 
+- @e2e exclude the portal renders inside portaliq, planninq owns the manifest contract it renders from; covered by tests/unit/Portal/PortalContributionProviderTest.php::testClientOverviewIsTheHomePage (phpunit): one home page, greeting first, the latest three visits newest first, every status in words
+
 - GIVEN Wilma Brands signed in on the installer's portal, her heat pump project active, a visit yesterday, one today and one tomorrow
 - WHEN she opens `/mijn`
 - THEN it greets her by her first name
@@ -182,6 +188,8 @@ their status in words ("Klaar", "Nu bezig", "Nog te doen"), and its visits
 under "Je afspraken" as dated rows.
 
 #### Scenario: Wilma opens Mijn project
+
+- @e2e exclude the portal renders inside portaliq, planninq owns the manifest contract it renders from; covered by tests/unit/Portal/PortalContributionProviderTest.php::testClientProjectPageReadsAsSteps (phpunit): the project as a card, its phases and visits as dated rows with their status in words
 
 - GIVEN Wilma's heat pump project with six phases, four done and the commissioning today
 - WHEN she opens "Mijn project"
@@ -198,12 +206,16 @@ use and the warranty; once in use the address, when it was placed and the note.
 
 #### Scenario: Wilma on the day of the commissioning (client sees what was installed at their address)
 
+- @e2e exclude the portal renders inside portaliq, planninq owns the manifest contract it renders from; covered by tests/unit/Portal/PortalContributionProviderTest.php::testClientOverviewListsTheirInstallations (phpunit)
+
 - GIVEN Wilma Brands signed in on the installer's portal, her heat pump being installed and in use from today, her solar panels in use since June 2024
 - WHEN she opens `/mijn`
 - THEN "Je installaties" lists "Warmtepomp Thermoflux 8 kW, buffervat 200 l" as "In aanbouw" with "Dijkweg 14 · in bedrijf vanaf" today "· garantie 5 jaar"
 - AND "Zonnepanelen, 12 stuks 430 Wp" as "In gebruik" with "Dijkweg 14 · geplaatst" in June 2024 "· opbrengst dit jaar 4.620 kWh"
 
 #### Scenario: another client's installation stays out
+
+- @e2e exclude the portal renders inside portaliq, planninq owns the manifest contract it renders from; covered by tests/unit/Portal/PortalContributionProviderTest.php::testClientOverviewListsTheirInstallations (phpunit): the installations are read on the client claim itself, so another client's never reach the list
 
 - GIVEN Garage Van Rijn's planned roof panels
 - WHEN Wilma opens `/mijn`
@@ -222,12 +234,16 @@ leave the page.
 
 #### Scenario: Wilma on the day of the commissioning (client sees who comes on the next visit)
 
+- @e2e exclude the portal renders inside portaliq, planninq owns the manifest contract it renders from; covered by tests/unit/Portal/PortalContributionProviderTest.php::testClientProjectPageSaysWhoComes (phpunit): names only, as `render: user` columns, never user ids
+
 - GIVEN Wilma Brands' survey and both mounting days done, and the commissioning today open, assigned to Kees Rozendaal with Niek van Doorn and Youssef Haddaoui, its client note "eerste monteur warmtepompen, F-gassen gecertificeerd · hij belt een half uur voor hij er is"
 - WHEN she opens her project page in Dutch
 - THEN "Wie er komt" shows "KR", "Kees Rozendaal komt, met Niek van Doorn en Youssef Haddaoui" and that note
 - AND no user id of the three reaches her browser
 
 #### Scenario: in English
+
+- @e2e exclude the portal renders inside portaliq, planninq owns the manifest contract it renders from; covered by tests/unit/Portal/PortalContributionProviderTest.php::testClientProjectPageSaysWhoComes and tests/unit/Portal/PortalManifestWordsTest.php::testEnglishPortalReadsEnglish (phpunit)
 
 - WHEN the page is in English
 - THEN the block reads "Who is coming" and "Kees Rozendaal is coming, with Niek van Doorn and Youssef Haddaoui"
@@ -242,11 +258,15 @@ texts as a list under it; without a coming visit the block MUST leave the page.
 
 #### Scenario: Wilma on the day of the commissioning (client sees what to prepare for the next visit)
 
+- @e2e exclude the portal renders inside portaliq, planninq owns the manifest contract it renders from; covered by tests/unit/Portal/PortalContributionProviderTest.php::testClientProjectPageListsWhatToPrepare (phpunit)
+
 - GIVEN Wilma Brands' commissioning today open, with five points such as "De meterkast is bereikbaar en er is een vrije groep (dat hebben we op dag 2 al gedaan)."
 - WHEN she opens her project page in Dutch
 - THEN "Wat je kunt voorbereiden" shows the commissioning, dated today, with the five points under it
 
 #### Scenario: in English (client sees what to prepare for the next visit)
+
+- @e2e exclude the portal renders inside portaliq, planninq owns the manifest contract it renders from; covered by tests/unit/Portal/PortalManifestWordsTest.php::testEnglishPortalReadsEnglish and tests/unit/Portal/PortalContributionProviderTest.php::testClientProjectPageListsWhatToPrepare (phpunit)
 
 - WHEN the page is in English
 - THEN the block is headed "What you can prepare"; the points stay as the planner wrote them
@@ -266,6 +286,8 @@ block.
 
 #### Scenario: Wilma's papers
 
+- @e2e exclude the portal renders inside portaliq, planninq owns the manifest contract it renders from; covered by tests/unit/Portal/ClientProjectDocumentsTest.php::testListsTheNamedFilesWithTheirLineAndStatus (phpunit): only the listed papers with their file, in order, with line and status
+
 - GIVEN Wilma Brands' project with five listed PDFs, the quote signed with six pages
 - WHEN she opens her project page in Dutch
 - THEN "Documenten" lists the five, the quote as "Offerte OFF-2026-0146, getekend" with "pdf · 4 november · 6 blz." and "Getekend"
@@ -273,10 +295,14 @@ block.
 
 #### Scenario: an internal file
 
+- @e2e exclude the portal renders inside portaliq, planninq owns the manifest contract it renders from; covered by tests/unit/Portal/ClientProjectDocumentsTest.php::testListsTheNamedFilesWithTheirLineAndStatus (phpunit): the unlisted spreadsheet is not answered
+
 - GIVEN a spreadsheet attached to the project that the list does not name
 - THEN the provider does not answer it
 
 #### Scenario: in English (client opens the documents of their project)
+
+- @e2e exclude the portal renders inside portaliq, planninq owns the manifest contract it renders from; covered by tests/unit/Portal/ClientProjectDocumentsTest.php::testEnglishPutsTheMonthFirst (phpunit)
 
 - WHEN the page is in English
 - THEN the card is headed "Documents" and the quote's line reads "pdf · November 4 · 6 pages" with "Signed"
@@ -297,6 +323,8 @@ that line. planninq's internal
 
 #### Scenario: Wilma's money
 
+- @e2e exclude the portal renders inside portaliq, planninq owns the manifest contract it renders from; covered by tests/unit/Portal/PortalContributionProviderTest.php::testClientProjectPageShowsMoneyAndSubsidy (phpunit)
+
 - GIVEN Wilma Brands' project with six money lines
 - WHEN she opens her project page in Dutch
 - THEN "Geld en subsidie" lists "Offerte, geaccepteerd 4 november" with "€ 16.400 incl. btw", the deposit, the final invoice, the extra thermostat with "€ 185, open tot 12 december", "Subsidie ISDE 2026" with "€ 2.850 verwacht", and "Wie vraagt aan" with "Zuidwaard, met je machtiging van 4 november"
@@ -304,10 +332,14 @@ that line. planninq's internal
 
 #### Scenario: another client's project
 
+- @e2e exclude the portal renders inside portaliq, planninq owns the manifest contract it renders from; covered by tests/unit/Portal/PortalContributionProviderTest.php::testClientProjectPageShowsMoneyAndSubsidy (phpunit): the money is read through the client's own projects (`via` on project.client)
+
 - GIVEN a money line on a project of another client
 - THEN Wilma does not see it
 
 #### Scenario: in English (client reads the money of their project)
+
+- @e2e exclude the portal renders inside portaliq, planninq owns the manifest contract it renders from; covered by tests/unit/Portal/PortalManifestWordsTest.php::testEnglishPortalReadsEnglish and tests/unit/Portal/PortalContributionProviderTest.php::testClientProjectPageShowsMoneyAndSubsidy (phpunit)
 
 - WHEN the page is in English
 - THEN the card is headed "Money and subsidy"; the lines read as the office wrote them
@@ -322,11 +354,15 @@ NOT carry amounts, surnames, addresses or internal fields. Every other case MUST
 a postcode that does not match MUST NOT read the project's phases or tasks.
 
 #### Scenario: Wilma Brands on the day of the commissioning
+
+- @e2e exclude the portal renders inside portaliq, planninq owns the manifest contract it renders from; covered by tests/unit/Service/ProjectReferenceLookupTest.php::testTheRightPairShowsTheProject (phpunit)
 - GIVEN project Warmtepomp Dijkweg 14 with `clientReference` ZI-2026-0917 for a client at 2999 DA
 - WHEN the provider is asked for ZI-2026-0917 and 2999DA in Dutch
 - THEN it answers Stand "Inbedrijfstelling en uitleg", Volgende afspraak "Vandaag: ..." and Monteur "Kees"
 
 #### Scenario: Another postcode
+
+- @e2e exclude the portal renders inside portaliq, planninq owns the manifest contract it renders from; covered by tests/unit/Service/ProjectReferenceLookupTest.php::testEveryMissIsNull and testAMissReadsNothingMore (phpunit)
 - GIVEN the same project
 - WHEN the provider is asked for ZI-2026-0917 and 2999DB
 - THEN it answers null
@@ -340,11 +376,15 @@ MUST read them in Dutch and an English one in English. Identifiers, field names 
 be translated.
 
 #### Scenario: Wilma Brands reads Mijn Zuidwaard in English
+
+- @e2e exclude the portal renders inside portaliq, planninq owns the manifest contract it renders from; covered by tests/unit/Portal/PortalManifestWordsTest.php::testEnglishPortalReadsEnglish (phpunit)
 - GIVEN a portal with locales nl and en
 - WHEN the client's overview is read with `?lang=en`
 - THEN the blocks read "Your appointments", "My project" and "Everything about your project", and an active project reads "Under way"
 
 #### Scenario: The same overview in Dutch
+
+- @e2e exclude the portal renders inside portaliq, planninq owns the manifest contract it renders from; covered by tests/unit/Portal/PortalManifestWordsTest.php::testDutchPortalReadsDutch (phpunit)
 - GIVEN the same portal
 - WHEN the overview is read in Dutch
 - THEN the blocks read "Je afspraken", "Mijn project" and "Alles over je project", and an active project reads "Loopt"
@@ -379,6 +419,8 @@ Planninq MUST declare `installation.accessNote`, a text the client writes, and c
 - @e2e exclude pinned by PortalContributionProviderTest and the portal contribution golden; checked live on Nextcloud 34 + PostgreSQL 16
 
 #### Scenario: The technician reads how to get in on the job
+
+- @e2e exclude the rows are computed by a pure helper the task page renders; covered by tests/vitest/taskInstallation.spec.js (vitest)
 - GIVEN the fault at Schoolstraat 9 is done at Van Laar's heat pump, whose access note reads "Achterom, de sleutel ligt bij de buren op nummer 7"
 - WHEN Youssef opens that task in Planninq
 - THEN the task's fields show "Installatie" (the heat pump · Schoolstraat 9) and "Toegang voor de monteur" with that note, as board zuidwaard/PnJob 'Toegang'; a task without an installation shows neither, and an installation without a note shows no access row
