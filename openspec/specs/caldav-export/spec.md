@@ -42,6 +42,7 @@ For every user with the export on, the system MUST write a VTODO for each task a
 - **GIVEN** "Export to CSV" assigned to Anna, both Anna and Ben with the export on
 - **WHEN** a project member reassigns the task to Ben
 - **THEN** the VTODO is gone from Anna's "Planninq" list and present in Ben's
+- @e2e exclude Needs two accounts with the Nextcloud Tasks app the CI e2e run does not have; covered by tests/unit/Listener/TaskCalendarExportListenerTest.php::testReassignmentMovesTheVtodo on the real listener and export service (phpunit)
 
 #### Scenario: An edit in the Tasks app is replaced by the next planninq change
 
@@ -55,6 +56,7 @@ For every user with the export on, the system MUST write a VTODO for each task a
 - **GIVEN** a user with the export on whose calendar write fails
 - **WHEN** a project member changes a task assigned to them
 - **THEN** the task change is saved and the failure is logged
+- @e2e exclude A failing CalDAV write cannot be provoked on the e2e stack; covered by tests/unit/Listener/TaskCalendarExportListenerTest.php::testAFailedExportIsLoggedAndDoesNotBlockTheSave (phpunit)
 
 ### Requirement: The task stores the UID of its VTODO
 

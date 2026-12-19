@@ -52,6 +52,7 @@ The zip MUST hold `comments.json` with every comment on the project's tasks; the
 - **WHEN** the export runs
 - **THEN** the zip is written without that file
 - **AND** `manifest.json` lists the file under `skipped` with the reason "no read access"
+- @e2e exclude Needs an attachment another account owns, which the CI e2e run does not have; covered by tests/unit/Service/ProjectExportServiceTest.php::testAnUnreadableFileIsSkipped (phpunit)
 
 ### Requirement: The export honours OpenRegister's export permission
 

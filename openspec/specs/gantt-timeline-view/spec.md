@@ -28,12 +28,14 @@ API with the caller's own rights.
 - **GIVEN** a caller with no access to a project
 - **WHEN** they request that project's timeline
 - **THEN** the system MUST NOT return its tasks (RBAC-scoped through `ObjectService`)
+- @e2e exclude Needs a second account without access the CI e2e run does not have; covered by tests/unit/Controller/TimelineControllerTest.php::testInaccessibleProjectReturns403 (phpunit)
 
 #### Scenario: The timeline endpoint writes nothing
 
 - **GIVEN** a project member
 - **WHEN** they call GET /apps/planninq/api/projects/{projectId}/timeline
 - **THEN** no task, dependency or other object is created, updated or deleted
+- @e2e exclude An API property with no screen; covered by tests/unit/Controller/TimelineControllerTest.php::testTimelineEndpointWritesNothing (phpunit)
 
 ### Requirement: The timeline renders the existing dependency links, not a new copy
 
