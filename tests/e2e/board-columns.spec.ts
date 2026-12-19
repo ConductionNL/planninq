@@ -23,7 +23,7 @@
  */
 
 import { expect, test } from '@playwright/test'
-import { PLANNINQ_ROOT, inputByTestId, openFixtureProjectBoard } from './nav.ts'
+import { inputByTestId, openFixtureProjectBoard, PLANNINQ_ROOT } from './nav.ts'
 import { ADMIN_USER, adminApi, createObject, removeObjects } from './portfolio-api.ts'
 
 const RUN = Date.now().toString(36).slice(-6)
