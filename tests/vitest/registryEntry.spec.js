@@ -60,18 +60,34 @@ function acceptedKinds() {
 	return [...block.matchAll(/^\t'?([a-z-]+)'?:/gm)].map((match) => match[1])
 }
 
+/**
+ * The component a registry entry renders. Entries are async components that
+ * load their SFC on first render, so a page's code stays out of
+ * planninq-main.js; this runs that loader.
+ *
+ * @param {{ component: object }} entry Registry entry.
+ * @return {Promise<object>}
+ */
+async function loaded(entry) {
+	expect(typeof entry.component.__asyncLoader).toBe('function')
+	const resolved = await entry.component.__asyncLoader()
+	return resolved?.default ?? resolved
+}
+
 describe('component registry', () => {
-	it('resolves every custom manifest page to a page entry of the same name', () => {
+	it('resolves every custom manifest page to a page entry of the same name', async () => {
 		const custom = manifest.pages.filter((page) => page.type === 'custom')
 		expect(custom.length).toBeGreaterThan(0)
 		for (const page of custom) {
-			expect(registry[page.component], page.id).toEqual({ kind: 'page', component: { name: page.component } })
+			const entry = registry[page.component]
+			expect(entry?.kind, page.id).toBe('page')
+			expect(await loaded(entry), page.id).toEqual({ name: page.component })
 		}
 	})
 
-	it('tags the timetable components as slots and everything else as pages', () => {
+	it('tags the timetable components as slots and everything else as pages', async () => {
 		for (const [name, entry] of Object.entries(registry)) {
-			expect(entry.component).toEqual({ name })
+			expect(await loaded(entry)).toEqual({ name })
 			expect(entry.kind, name).toBe(SLOTS.includes(name) ? 'section' : 'page')
 		}
 		expect(Object.keys(registry)).toHaveLength(29)
