@@ -72,6 +72,7 @@ any registered schema/register pair without duplicating fetch plumbing.
 - WHEN `configure({ baseUrl, schemaBaseUrl })` is called
 - THEN the store MUST persist `baseUrl` and `schemaBaseUrl` for use by
   subsequent fetches
+- @e2e exclude A store action with no screen of its own; covered by tests/vitest/legacyObjectStore.spec.js 'keeps the base URLs configure() is given' (vitest)
 
 #### Scenario: Register an object type
 
