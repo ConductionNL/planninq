@@ -117,15 +117,55 @@ final class RegisterRequiredFieldsTest extends TestCase {
 	}//end testDependencyRequiresBlockerAndBlockedAsUuids()
 
 	/**
-	 * The placeholder `example` schema never ships; the core schemas do.
+	 * The placeholder `example` schema never ships; the core schemas do, and
+	 * the retired `timeEntry` schema is replaced by `plannedTimeEntry`.
+	 *
+	 * @spec openspec/specs/register-schemas/spec.md#scenario-register-file-contains-required-schemas
 	 *
 	 * @return void
 	 */
 	public function testNoExampleSchemaAndCoreSchemasPresent(): void {
 		$this->assertArrayNotHasKey('example', $this->schemas);
+		$this->assertArrayNotHasKey('timeEntry', $this->schemas);
 
-		foreach (['task', 'project', 'column', 'label', 'dependency'] as $key) {
+		foreach (['task', 'project', 'column', 'plannedTimeEntry', 'label', 'dependency'] as $key) {
 			$this->assertArrayHasKey($key, $this->schemas);
 		}
 	}//end testNoExampleSchemaAndCoreSchemasPresent()
+
+	/**
+	 * Project requires title and status; status covers the request flow and defaults to active.
+	 *
+	 * @spec openspec/specs/register-schemas/spec.md#scenario-project-schema-has-required-fields-declared
+	 *
+	 * @return void
+	 */
+	public function testProjectRequiresTitleAndStatusWithActiveDefault(): void {
+		$project = $this->schemas['project'];
+
+		$this->assertContains('title', $project['required']);
+		$this->assertContains('status', $project['required']);
+		$this->assertSame(
+			['active', 'archived', 'completed', 'cancelled', 'requested', 'rejected'],
+			$project['properties']['status']['enum']
+		);
+		$this->assertSame('active', $project['properties']['status']['default']);
+	}//end testProjectRequiresTitleAndStatusWithActiveDefault()
+
+	/**
+	 * A planned time entry requires its task (a uuid) and its user.
+	 *
+	 * @spec openspec/specs/register-schemas/spec.md#scenario-plannedtimeentry-schema-has-required-fields-declared
+	 *
+	 * @return void
+	 */
+	public function testPlannedTimeEntryRequiresTaskAndUser(): void {
+		$entry = $this->schemas['plannedTimeEntry'];
+
+		$this->assertContains('task', $entry['required']);
+		$this->assertContains('user', $entry['required']);
+		$this->assertSame('string', $entry['properties']['task']['type']);
+		$this->assertSame('uuid', $entry['properties']['task']['format']);
+		$this->assertSame('string', $entry['properties']['user']['type']);
+	}//end testPlannedTimeEntryRequiresTaskAndUser()
 }//end class
