@@ -122,6 +122,7 @@ test.describe('ADR-111 demo data', () => {
 		)
 	})
 
+	// @e2e first-time-setup::the-status-ids-match-the-manifest
 	test('setup status reports the demo-data step, so the wizard can offer it', async ({
 		page,
 	}) => {
@@ -148,6 +149,7 @@ test.describe('ADR-111 demo data', () => {
 		).not.toContain('load-demo-data')
 	})
 
+	// @e2e first-time-setup::an-unknown-dataset-is-refused
 	test('a card that names an unknown dataset loads nothing', async ({
 		page,
 	}) => {

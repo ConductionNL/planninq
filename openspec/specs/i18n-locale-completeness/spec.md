@@ -25,6 +25,7 @@ silently.
 - WHEN `npm run check:l10n` runs in CI
 - THEN the pipeline MUST fail, naming the missing key and every required
   locale that lacks it
+- @e2e exclude A CI gate with no screen; covered by tests/vitest/l10nParityGate.spec.js 'fails on a new English key no locale has, naming the key and every locale that lacks it', which runs the real check-l10n-parity.js (vitest)
 
 #### Scenario: All required locales are at parity
 
@@ -32,6 +33,7 @@ silently.
   translation for every key in `l10n/en.json`
 - WHEN `npm run check:l10n` runs
 - THEN it MUST exit 0
+- @e2e exclude A CI gate with no screen; covered by tests/vitest/l10nParityGate.spec.js 'exits 0 when every required locale translates every key' and by `npm run check:l10n` on the real catalogues in CI (vitest)
 
 #### Scenario: A locale carries an English-fallback value for a translatable key
 

@@ -362,6 +362,7 @@ class SetupControllerTest extends TestCase {
 
 		$this->assertSame(400, $response->getStatus());
 		$this->assertStringContainsString('atlantis', $response->getData()['message']);
+		$this->assertFalse($response->getData()['success']);
 	}
 
 	public function testAFailedCardLoadStoresNothing(): void {
@@ -377,5 +378,6 @@ class SetupControllerTest extends TestCase {
 		$response = $this->controllerPosting(['dataset' => 'demo'])->runAction('load-demo-data');
 
 		$this->assertSame(500, $response->getStatus());
+		$this->assertFalse($response->getData()['success']);
 	}
 }

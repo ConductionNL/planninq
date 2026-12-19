@@ -31,7 +31,7 @@ The `demo-data` setup step MUST be a cards choice step with `loadAction: load-de
 - GIVEN a dataset was stored through `/api/setup/config`
 - WHEN `/api/setup/action/load-demo-data` is called without a body
 - THEN the stored dataset is loaded
-- @e2e tests/e2e/spec-coverage/demo-data-setup-step.spec.ts
+- @e2e exclude A server path with no screen of its own (the current wizard card always posts its dataset; only an older wizard calls without a body); covered by tests/Unit/Controller/SetupControllerTest.php::testLoadReportsHowMuchLanded, which loads the stored pick with no body (phpunit)
 
 #### Scenario: A failed load leaves the step open
 
@@ -39,6 +39,7 @@ The `demo-data` setup step MUST be a cards choice step with `loadAction: load-de
 - WHEN the server answers
 - THEN the answer carries `success: false`
 - AND no pick or decision is stored
+- @e2e exclude A failing import cannot be provoked on the live e2e stack; covered by tests/Unit/Controller/SetupControllerTest.php::testAFailedLoadIsReportedAndLeavesTheStepUNDECIDED and ::testAFailedCardLoadStoresNothing (phpunit)
 
 ### Requirement: Setup status reports every manifest step
 
