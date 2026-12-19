@@ -35,14 +35,15 @@ silently.
 - THEN it MUST exit 0
 - @e2e exclude A CI gate with no screen; covered by tests/vitest/l10nParityGate.spec.js 'exits 0 when every required locale translates every key' and by `npm run check:l10n` on the real catalogues in CI (vitest)
 
-#### Scenario: A locale carries an English-fallback value for a translatable key
+#### Scenario: A locale carries a value identical to the English source
 
-- GIVEN a required locale is missing a translation for a key that has a real
-  equivalent in that language (not a cognate/proper noun/acronym)
+- GIVEN a required locale carries a value equal to the English source for a
+  key (a cognate, proper noun or acronym, such as "CSV" or "Planninq")
 - WHEN the parity check runs
-- THEN the key MUST NOT be silently accepted merely because a same-valued
-  key exists — the backfill in this change replaces the placeholder gap with
-  an actual translation, not a copy of the English string
+- THEN the key MUST count as translated and the check MUST NOT fail on it
+- AND a key that is absent or empty in that same locale MUST still fail the
+  check, so only a written value passes
+- @e2e exclude A CI gate with no screen; covered by tests/vitest/l10nParityGate.spec.js 'accepts a value identical to English as translated, while a missing key in the same locale still fails', which runs the real check-l10n-parity.js (vitest)
 
 ### Requirement: Every translated string in the source has a catalogue entry
 

@@ -95,4 +95,26 @@ describe('l10n parity gate', () => {
 		expect(status).toBe(1)
 		expect(out).toContain('empty:   "Projects"')
 	})
+
+	it('accepts a value identical to English as translated, while a missing key in the same locale still fails', () => {
+		const identicalOnly = runGate({
+			en: { CSV: 'CSV', Projects: 'Projects' },
+			nl: { CSV: 'CSV', Projects: 'Projecten' },
+			de: { CSV: 'CSV', Projects: 'Projekte' },
+		})
+		expect(identicalOnly.status).toBe(0)
+		expect(identicalOnly.out).toContain('OK')
+		rmSync(dir, { recursive: true, force: true })
+		dir = null
+
+		const withGap = runGate({
+			en: { CSV: 'CSV', Projects: 'Projects' },
+			nl: { CSV: 'CSV' },
+			de: { CSV: 'CSV', Projects: 'Projekte' },
+		})
+		expect(withGap.status).toBe(1)
+		expect(withGap.out).toMatch(/ nl: 1 missing key/)
+		expect(withGap.out).toContain('missing: "Projects"')
+		expect(withGap.out).not.toContain('missing: "CSV"')
+	})
 })

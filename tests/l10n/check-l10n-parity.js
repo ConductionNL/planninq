@@ -25,8 +25,8 @@
  *   3. no value is empty / whitespace-only (no UNTRANSLATED placeholders);
  *      for plural arrays, no element may be empty.
  *
- * Values identical to English are allowed (cognates / proper nouns / acronyms
- * are legitimately the same) and only counted.
+ * Values identical to English are accepted as translated (cognates / proper
+ * nouns / acronyms are legitimately the same); only absent or empty values fail.
  *
  * Sparse override locales (en, en_US and any other regional en_*) are skipped.
  *
