@@ -48,6 +48,8 @@ record the handover on the project with each file's checksum. Tier: Enterprise.
 
 #### Scenario: The case app is not installed
 
+- @e2e exclude the CI stack has no case app, so the absent state is the gate itself; covered by tests/vitest/caseBridge.spec.js 'handoverOffered' is hidden without the case app, without a case link, or for anyone else (vitest)
+
 - **GIVEN** the case app is not installed on the instance
 - **WHEN** a project owner opens the project settings
 - **THEN** no "Hand over to case" action is shown
