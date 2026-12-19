@@ -184,6 +184,31 @@ class LoggedHoursHandoverListenerTest extends TestCase {
 	}//end testOtherObjectsAndEventsAreIgnored()
 
 	/**
+	 * A rate a project owner sets on a logged entry is a planninq field: the
+	 * register declares it on the plannedTimeEntry, and the update writes
+	 * nothing to the humaniq entry the row points at.
+	 *
+	 * @return void
+	 *
+	 * @spec openspec/specs/time-hours-owner/spec.md#requirement-logged-hours-are-stored-once-on-humaniqs-time-entry
+	 */
+	public function testARateSetOnALoggedEntryStaysInPlanninq(): void {
+		$register = json_decode((string)file_get_contents(__DIR__.'/../../../lib/Settings/planninq_register.json'), true);
+		self::assertArrayHasKey(key: 'hourlyRate', array: $register['components']['schemas'][LoggedHoursMover::SCHEMA]['properties']);
+
+		$ownerId = LoggedHoursMover::ownerUuid(plannedId: self::ENTRY);
+		$owner   = ['date' => '2026-11-20', 'hours' => 1.5, 'userId' => 'carla', 'domainObjectType' => 'planninq:task', 'domainObjectRef' => self::TASK];
+		$this->objects->seed(LoggedHoursMover::OWNER_SCHEMA, $ownerId, $owner);
+
+		$before = ['timeEntry' => $ownerId] + self::SENT;
+		$after  = ['hourlyRate' => 85] + $before;
+		$this->listener()->handle(new ObjectUpdatedEvent($this->entry(data: $after), $this->entry(data: $before)));
+
+		self::assertSame(expected: [], actual: $this->objects->saves, message: 'a rate change writes nothing');
+		self::assertSame(expected: $owner, actual: $this->objects->rows[LoggedHoursMover::OWNER_SCHEMA][$ownerId], message: 'the humaniq entry is unchanged');
+	}//end testARateSetOnALoggedEntryStaysInPlanninq()
+
+	/**
 	 * When OpenRegister cannot be resolved the listener logs and writes nothing.
 	 *
 	 * @return void
