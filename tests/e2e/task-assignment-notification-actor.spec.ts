@@ -6,39 +6,38 @@
  *
  *   @e2e tasks::assignment-notification-sent
  *
- * A second user assigns a task to the admin: the admin gets a notification.
- * The admin assigning a task to themselves gets none.
+ * A second user assigns a task to the admin: the admin sees the notification
+ * in Nextcloud's notifications menu. The admin assigning a task to themselves
+ * sees none.
  */
 
-import type { APIRequestContext } from '@playwright/test'
+import type { APIRequestContext, Page } from '@playwright/test'
 
 import { expect, test } from '@playwright/test'
+import { runJobQueue } from './job-queue.ts'
 import { ADMIN_USER, adminApi, createObject, OBJECTS, removeObjects } from './portfolio-api.ts'
 import { idOf, JSON_HEADERS, userApi } from './time-fixtures.ts'
 
 const RUN = Date.now().toString(36).slice(-6)
 const PASSWORD = `Planninq-e2e-${RUN}!`
-const NOTIFICATIONS = '/ocs/v2.php/apps/notifications/api/v2/notifications?format=json'
 
 /**
- * The subjects of the admin's current notifications. Each read runs the job queue once,
- * because OpenRegister delivers the notification through a queued job.
+ * Run the job queue, reload and open the notifications menu in the header.
  *
- * @param api The admin context.
+ * @param page The admin's page.
+ * @param api  A request context to run the queue with.
  */
-async function subjects(api: APIRequestContext): Promise<string[]> {
-	await api.get('/cron.php')
-	const res = await api.get(NOTIFICATIONS)
-	if (!res.ok()) {
-		return []
-	}
-	const body = await res.json()
-	return (body?.ocs?.data ?? []).map((row: { subject?: string }) => String(row.subject ?? ''))
+async function openNotifications(page: Page, api: APIRequestContext): Promise<void> {
+	await runJobQueue(api)
+	await page.goto('/index.php/apps/dashboard/')
+	const trigger = page.locator('#notifications').getByRole('button').first()
+	await expect(trigger).toBeVisible({ timeout: 30_000 })
+	await trigger.click()
 }
 
 test.describe('Assignment notification, who gets it', () => {
-	test('someone else assigning notifies the assignee, assigning to yourself does not', async () => {
-		test.setTimeout(150_000)
+	test('someone else assigning notifies the assignee, assigning to yourself does not', async ({ page }) => {
+		test.setTimeout(240_000)
 		const admin = await adminApi()
 		const bob = `assigner-${RUN}`
 		const made: Array<[string, string]> = []
@@ -58,16 +57,20 @@ test.describe('Assignment notification, who gets it', () => {
 			const assigned = await bobApi.patch(`${OBJECTS}/task/${task}`, { data: { assignedTo: ADMIN_USER }, headers: JSON_HEADERS })
 			expect(assigned.ok(), `assign: ${assigned.status()}`).toBe(true)
 
-			// THEN the admin gets a task_assigned notification that names the task.
-			await expect.poll(async () => (await subjects(admin)).some((s) => s.includes(`Door Bob ${RUN}`)), { timeout: 60_000 }).toBe(true)
+			// THEN the admin's notifications menu shows the assignment, naming the task.
+			await expect(async () => {
+				await openNotifications(page, admin)
+				await expect(page.getByText(`Task "Door Bob ${RUN}" was assigned to you`)).toBeVisible({ timeout: 5_000 })
+			}).toPass({ timeout: 120_000 })
 
 			// AND the admin assigning a task to themselves is not notified.
 			const own = await createObject(admin, 'task', { title: `Zelf ${RUN}`, status: 'open', project })
 			made.push(['task', own])
-			await admin.patch(`${OBJECTS}/task/${own}`, { data: { assignedTo: ADMIN_USER } })
-			await subjects(admin)
-			await new Promise((resolve) => setTimeout(resolve, 8_000))
-			expect((await subjects(admin)).some((s) => s.includes(`Zelf ${RUN}`))).toBe(false)
+			expect((await admin.patch(`${OBJECTS}/task/${own}`, { data: { assignedTo: ADMIN_USER } })).ok()).toBe(true)
+			await runJobQueue(admin)
+			await openNotifications(page, admin)
+			await expect(page.getByText(`Task "Door Bob ${RUN}" was assigned to you`)).toBeVisible()
+			await expect(page.getByText(`Zelf ${RUN}`)).toHaveCount(0)
 		} finally {
 			await bobApi?.dispose()
 			await removeObjects(admin, made)
