@@ -85,6 +85,7 @@ The reminder lead time MUST be configurable by a Nextcloud admin via the `IAppCo
 - THEN it MUST be 24 hours
 
 #### Scenario: Admin changes the lead time
+@e2e exclude covered by tests/unit/Service/LeadTimeChangeScenarioTest.php::testAdminChangesTheLeadTime (phpunit)
 - GIVEN a Nextcloud admin opens Administration → Planninq
 - WHEN the admin sets the due-date reminder lead time to 48 hours and saves
 - THEN `due_reminder_lead_hours = 48` MUST be stored via IAppConfig
