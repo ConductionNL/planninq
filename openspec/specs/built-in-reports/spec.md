@@ -35,18 +35,16 @@ The report has no overdue count. A user sees overdue work only as the earliest d
 - **THEN** Due soonest lists them in the order 1, 2, 3 November
 - **AND** a task with status blocked is not in that table
 
-### Requirement: Time spent sums logged minutes and splits them per person
+### Requirement: Time spent sums logged hours and splits them per person
 
-The Time spent report (`src/manifest.json:319-339`, page `TimeSpentReport`) MUST show the number of time entries and the sum of their `duration` over the `plannedTimeEntry` schema, labelled Minutes logged because `duration` is stored in minutes. It MUST show a Per person bar chart of the summed duration grouped by `user`, with the ten largest and an other bucket, and a Most recent table of up to 8 entries with date, person, minutes and description. The two counts and the table MUST link to the Timesheet.
-
-The report does not group or filter time by project, although its card on the Reports page says "the projects they went to".
+The Time spent report (`src/manifest.json`, page `TimeSpentReport`) MUST read the hours where they live once, on humaniq's `TimeEntry`, filtered to entries booked on a planninq task (`domainObjectType: planninq:task`). It MUST show the number of those entries and the sum of their `hours`, labelled Hours. It MUST show a Per person bar chart of the summed `hours` grouped by `userId`, with the ten largest and an other bucket, and a Most recent table of up to 8 entries with date, person, hours and description. The two counts and the table MUST link to the Timesheet. Without humaniq these widgets do not render.
 
 #### Scenario: Minutes per person
 
-- **GIVEN** Anna logged 90 minutes and Bram logged 30 minutes
+- **GIVEN** Anna logged 90 minutes (1.5 hours) and Bram logged 30 minutes (0.5 hours) on planninq tasks
 - **WHEN** a user opens `/reports/time`
-- **THEN** Minutes logged shows 120
-- **AND** the Per person chart shows a bar of 90 for Anna and 30 for Bram
+- **THEN** Hours shows 2.00
+- **AND** the Per person chart shows a bar of 1.5 for Anna and 0.5 for Bram
 
 ### Requirement: The time report splits minutes per project
 
