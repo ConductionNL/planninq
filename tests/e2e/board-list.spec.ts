@@ -34,7 +34,7 @@ test.describe('Board as a list', () => {
 		await expect(page.getByTestId('task-card').first()).toBeVisible()
 		const chips = page.getByTestId('label-filter-chip')
 		// 'All labels' plus the seeded E2E Bug label: two chips at least after seeding.
-		expect(await chips.count()).toBeGreaterThanOrEqual(2)
+		await expect(chips.nth(1)).toBeVisible()
 		await chips.nth(1).click()
 		const cards = await page.getByTestId('task-card').count()
 		await page.getByTestId('view-list').click()
