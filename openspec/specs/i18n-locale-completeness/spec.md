@@ -50,6 +50,8 @@ Every literal string the frontend passes to `t('planninq', ...)` MUST have an en
 
 #### Scenario: A new string is used in a component without a catalogue entry
 
+- @e2e exclude covered by tests/vitest/l10nSourceCoverage.spec.js 'fails on a component string without a catalogue entry, naming the file and the string' (vitest)
+
 - **GIVEN** a component calls `t('planninq', 'Go to projects')`
 - **AND** `l10n/en.json` has no entry for it
 - **WHEN** the unit tests run

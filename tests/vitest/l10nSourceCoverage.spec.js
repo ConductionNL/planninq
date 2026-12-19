@@ -47,6 +47,25 @@ function literals(text) {
 	return found
 }
 
+/**
+ * Every translated literal of the given files that the English catalogue lacks, as "file: string".
+ *
+ * @param {Array<{path: string, text: string}>} files The source files with their text.
+ * @param {object} english The English catalogue's translations.
+ * @return {Array<string>}
+ */
+function missingEntries(files, english) {
+	const missing = new Set()
+	for (const { path, text } of files) {
+		for (const key of literals(text)) {
+			if (!Object.hasOwn(english, key)) {
+				missing.add(`${path}: ${key}`)
+			}
+		}
+	}
+	return [...missing]
+}
+
 describe('l10n source coverage', () => {
 	it('finds the strings it scans for (control)', () => {
 		expect(literals("t('planninq', 'Due: {date}') this.t('planninq', 'Search\\u2026')")).toEqual(['Due: {date}', 'Search…'])
@@ -54,14 +73,20 @@ describe('l10n source coverage', () => {
 
 	it('has an English catalogue entry for every translated literal in src/', () => {
 		const english = JSON.parse(readFileSync(join(ROOT, 'l10n', 'source', 'en.json'), 'utf8')).translations
-		const missing = new Set()
-		for (const file of sources(join(ROOT, 'src'))) {
-			for (const key of literals(readFileSync(file, 'utf8'))) {
-				if (!(key in english)) {
-					missing.add(`${file.slice(ROOT.length + 1)}: ${key}`)
-				}
-			}
+		const files = sources(join(ROOT, 'src')).map((file) => ({ path: file.slice(ROOT.length + 1), text: readFileSync(file, 'utf8') }))
+		expect(missingEntries(files, english)).toEqual([])
+	})
+
+	/**
+	 * @spec openspec/specs/i18n-locale-completeness/spec.md#scenario-a-new-string-is-used-in-a-component-without-a-catalogue-entry
+	 */
+	it('fails on a component string without a catalogue entry, naming the file and the string', () => {
+		const component = {
+			path: 'src/views/ProjectsLink.vue',
+			text: "<template><a>{{ t('planninq', 'Go to projects') }}</a></template>\n<script>export default { computed: { title() { return t('planninq', 'Projects') } } }</script>",
 		}
-		expect([...missing]).toEqual([])
+		const english = { Projects: 'Projects' }
+		expect(missingEntries([component], english)).toEqual(['src/views/ProjectsLink.vue: Go to projects'])
+		expect(missingEntries([component], { ...english, 'Go to projects': 'Go to projects' })).toEqual([])
 	})
 })
