@@ -220,6 +220,25 @@ class DemoDatasetTest extends TestCase {
 	}//end testAtLeastThreeObjectsPerSchema()
 
 	/**
+	 * The demo data holds a timetable lesson carrying every required field of its schema.
+	 *
+	 * @return void
+	 *
+	 * @spec openspec/specs/school-timetable/spec.md#requirement-a-timetable-session-schema-carries-the-schools-own-ids-req-001
+	 */
+	public function testDemoDataCoversTheTimetableSessionSchema(): void {
+		$required = $this->register['components']['schemas']['timetableSession']['required'];
+		$lessons  = $this->bySchema('timetableSession');
+
+		self::assertNotEmpty($lessons, 'the demo data must hold at least one timetableSession');
+		foreach ($lessons as $lesson) {
+			foreach ($required as $field) {
+				self::assertNotEmpty(($lesson[$field] ?? null), $lesson['@self']['slug'].' lacks '.$field);
+			}
+		}
+	}//end testDemoDataCoversTheTimetableSessionSchema()
+
+	/**
 	 * A task sits in a column of its own project whose status matches the task's.
 	 *
 	 * @return void
