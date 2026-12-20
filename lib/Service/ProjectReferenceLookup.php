@@ -154,7 +154,8 @@ class ProjectReferenceLookup {
 			$today = (new DateTimeImmutable('now', new DateTimeZone('Europe/Amsterdam')))->format('Y-m-d');
 		}
 
-		return $this->view(project: $project, phases: $phases, tasks: $tasks, words: $words, today: $today);
+		$next = $this->nextFacts(next: $this->nextTask(tasks: $tasks, today: $today), words: $words, today: $today);
+		return $this->view(project: $project, phases: $phases, words: $words, nextFacts: $next);
 	}//end answer()
 
 	/**
@@ -226,15 +227,14 @@ class ProjectReferenceLookup {
 	/**
 	 * The page: title, facts and the steps.
 	 *
-	 * @param array<string, mixed>             $project The project.
-	 * @param array<int, array<string, mixed>> $phases  Its phases.
-	 * @param array<int, array<string, mixed>> $tasks   Its tasks.
-	 * @param array<string, string>            $words   The words.
-	 * @param string                           $today   Today as Y-m-d.
+	 * @param array<string, mixed>              $project   The project.
+	 * @param array<int, array<string, mixed>>  $phases    Its phases.
+	 * @param array<string, string>             $words     The words.
+	 * @param array<int, array<string, string>> $nextFacts The next-appointment facts.
 	 *
 	 * @return array<string, mixed>
 	 */
-	private function view(array $project, array $phases, array $tasks, array $words, string $today): array {
+	private function view(array $project, array $phases, array $words, array $nextFacts): array {
 		usort($phases, static fn (array $a, array $b): int => ((int)($a['order'] ?? 0) <=> (int)($b['order'] ?? 0)));
 
 		$facts = [['label' => $words['reference'], 'value' => (string)$project['clientReference']]];
@@ -243,7 +243,7 @@ class ProjectReferenceLookup {
 			$facts[] = ['label' => $words['stage'], 'value' => $stage];
 		}
 
-		$facts = array_merge($facts, $this->nextFacts(next: $this->nextTask(tasks: $tasks, today: $today), words: $words, today: $today));
+		$facts = array_merge($facts, $nextFacts);
 
 		$answer = ['title' => (string)($project['title'] ?? ''), 'facts' => $facts, 'sections' => []];
 		$steps  = $this->steps(phases: $phases, words: $words);
