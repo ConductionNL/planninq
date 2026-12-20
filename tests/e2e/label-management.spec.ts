@@ -97,6 +97,7 @@ function taskLabelChips(page: Page) {
 }
 
 test.describe('Label management — admin settings', () => {
+	// @e2e test-e2e-reality::fresh-ci-environment-exercises-label-management
 	// @e2e admin-user-settings::view-labels-with-usage-counts
 	test('View labels with usage counts', async ({ page }) => {
 		const res = await page.goto(SETTINGS_URL)

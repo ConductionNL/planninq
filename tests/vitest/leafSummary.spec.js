@@ -37,4 +37,17 @@ describe('projects leaf copy on a case', () => {
 		const sfc = readFileSync(new URL('../../src/integrations/CnProjectsWidget.vue', import.meta.url), 'utf8')
 		expect(sfc).toContain("isCaseHost(this.host)) {\n\t\t\t\treturn t('planninq', 'No projects for this case yet')")
 	})
+
+	it('says "klant" on a client host, in Dutch', () => {
+		const nl = JSON.parse(readFileSync(new URL('../../l10n/source/nl.json', import.meta.url), 'utf8')).translations
+		expect(nl['No projects for this client yet']).toBe('Nog geen projecten voor deze klant')
+		const sfc = readFileSync(new URL('../../src/integrations/CnProjectsWidget.vue', import.meta.url), 'utf8')
+		expect(sfc).toContain("if (this.isHostScoped) {\n\t\t\t\treturn t('planninq', 'No projects for this client yet')")
+	})
+
+	it('names the two header actions in Dutch as the Gekoppeld card shows them', () => {
+		const nl = JSON.parse(readFileSync(new URL('../../l10n/source/nl.json', import.meta.url), 'utf8')).translations
+		expect(nl['New project']).toBe('Nieuw project')
+		expect(nl['Open in Planninq']).toBe('Openen in Planninq')
+	})
 })
