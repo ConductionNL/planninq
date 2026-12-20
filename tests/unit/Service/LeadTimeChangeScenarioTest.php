@@ -46,6 +46,7 @@ use Psr\Log\LoggerInterface;
  * @covers \OCA\Planninq\Service\DueReminderWindowService
  * @uses   \OCA\Planninq\Service\CreationPolicyService
  * @uses   \OCA\Planninq\Service\ProjectPolicySchemaService
+ * @uses   \OCA\Planninq\Service\SettingValueValidator
  */
 class LeadTimeChangeScenarioTest extends TestCase {
 
