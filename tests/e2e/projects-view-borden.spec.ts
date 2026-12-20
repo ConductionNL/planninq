@@ -8,8 +8,8 @@
  *   @e2e cross-project-view::a-user-saves-a-view-of-two-projects
  *   @e2e cross-project-view::the-project-picker-offers-only-member-projects
  *
- * The suite signs in as the admin only. Sharing with a second person and a
- * viewer outside a project need a second account and are covered by the
+ * The suite signs in as the admin only. Sharing with a second person is in
+ * projects-view-shared.spec.ts; a viewer outside a project is covered by the
  * Newman folder "Cross-project Views" and PHPUnit (see the spec's notes).
  */
 

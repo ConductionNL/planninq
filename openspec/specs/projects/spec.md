@@ -59,16 +59,11 @@ The system MUST allow authenticated users to create, read, update, and archive p
 - THEN the system MUST return a 403 Forbidden response
 - AND the project MUST NOT appear in UserC's project list
 
-#### Scenario: Procest bridge — case creates project
-- GIVEN the Procest bridge is enabled in admin settings
-- WHEN a Procest case creates a linked Planninq project
-- THEN the project MUST have `caseReference` set to the Procest case UUID
-- AND a label `[Case: {caseNumber}]` MUST be applied to the project
-
 #### Scenario: OpenRegister not installed
+- @e2e exclude the CI stack always has OpenRegister, so the absent state is read from the shell; covered by tests/vitest/openRegisterGate.spec.js (vitest)
 - GIVEN Planninq is installed but OpenRegister is not
 - WHEN any user opens Planninq
-- THEN the system MUST show a centered NcEmptyContent (no sidebar, no navigation) with an appropriate message
+- THEN the system MUST show a centered NcEmptyContent (no sidebar, no navigation) titled "OpenRegister is required" with the description "This app needs OpenRegister to store and manage data. Please install OpenRegister from the app store to get started."
 - AND admin users MUST see an "Install OpenRegister" button linking to the Nextcloud App Store
 
 #### Scenario: Edit project metadata
@@ -221,8 +216,9 @@ Default columns MUST be created by the frontend store immediately after project 
 All user-visible strings in project-related components MUST be wrapped in `t('planninq', '...')`.
 
 #### Scenario: Translation completeness
+- @e2e exclude A CI gate with no screen; covered by tests/vitest/l10nSourceCoverage.spec.js 'fails on a component string without a catalogue entry, naming the file and the string' and tests/vitest/l10nParityGate.spec.js (vitest)
 - GIVEN a developer adds a new user-visible string to any project component
-- THEN the string MUST be added to both `l10n/en.json` and `l10n/nl.json` before the change is merged
+- THEN the string MUST be added to the English and Dutch catalogues before the change is merged
 - AND the Dutch translation MUST be a human-readable translation (not a placeholder copy of English)
 
 ---
@@ -254,14 +250,6 @@ All async operations in the project store MUST surface loading and error states 
 ### Requirement: OpenRegister Gate [MVP]
 
 The OpenRegister gate check MUST occur in the App root component (`App.vue`) before any project view is rendered.
-
-#### Scenario: OpenRegister absent
-- GIVEN `App.vue` checks for OpenRegister on mount
-- WHEN OpenRegister is not installed
-- THEN the entire app MUST render `NcEmptyContent` (no sidebar, no navigation) with:
-  - Title: "OpenRegister is required"
-  - Description: "Planninq requires OpenRegister to store its data."
-  - Action button (admin only): "Install OpenRegister" linking to the Nextcloud App Store
 
 ---
 
@@ -328,7 +316,7 @@ The system MUST provide a navigable Backlog route per project that renders insid
 ## Notes
 
 - Project deletion is a destructive operation — requires confirmation dialog and admin permission
-- Procest bridge integration (V1): the `caseReference` field allows a Procest case to own a Planninq project; task completions may mirror back to the case status
+- The `caseReference` field links a project to a case in the case app (see the case-bridge spec)
 - Admin setting `default_columns` defines which columns are created when a new project is initialized
 - Future: project templates (V1) will pre-populate columns, labels, and default tasks from a template
 - Implementation uses `thin-client` + `useObjectStore` architecture: all state is fetched from OpenRegister; no local database tables

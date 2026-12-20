@@ -38,6 +38,7 @@ planninq's styles SHALL use Nextcloud theme variables for colours, fonts and rad
 - GIVEN a component in `src/` with a literal hex colour in its styles
 - WHEN the style lint runs
 - THEN it reports the colour and the build of that change is red
+- @e2e exclude A lint rule with no screen; covered by tests/vitest/stylelintPlatformBaseline.spec.js 'reports a literal hex colour and a custom property defined as one' on the real stylelint config (vitest)
 
 ### Requirement: Pages mirror in a right-to-left language (REQ-PLB-003)
 
@@ -52,6 +53,7 @@ planninq SHALL lay out every page with logical CSS properties (`inline-start`, `
 - GIVEN a change that adds `margin-left` to a component in `src/`
 - WHEN the style lint runs
 - THEN it reports the property and names the logical one to use instead
+- @e2e exclude A lint rule with no screen; covered by tests/vitest/stylelintPlatformBaseline.spec.js 'names the logical property to use instead of a physical margin' on the real stylelint config (vitest)
 
 ### Requirement: The app runs on the customer's own server (REQ-PLB-004)
 
@@ -61,6 +63,7 @@ planninq SHALL install and run as a Nextcloud app on a server the customer opera
 - GIVEN a Nextcloud server with OpenRegister and no route to any Conduction service
 - WHEN an administrator enables planninq and a user creates a project and a task
 - THEN the app enables, its pages load, and the project and task are saved in the local register
+- @e2e exclude The CI e2e run cannot cut its own network; covered by tests/Unit/Platform/PlatformBaselineTest.php::testOpenRegisterIsTheOnlyAppDependency and ::testLibHoldsNoHttpClientAndNoSignInCode, which assert OpenRegister is the only dependency and lib/ opens no outgoing connection (phpunit)
 
 ### Requirement: Sign-in is the Nextcloud sign-in (REQ-PLB-005)
 
@@ -70,6 +73,7 @@ planninq SHALL have no login form, password store or session of its own. Every p
 - GIVEN an instance where users sign in through SAML or OpenID Connect
 - WHEN a signed-in user opens planninq
 - THEN planninq opens without asking for credentials and acts as that user
+- @e2e exclude Needs a SAML or OpenID Connect provider the CI e2e run does not have; planninq holds no login, password or session code, asserted by tests/Unit/Platform/PlatformBaselineTest.php::testLibHoldsNoHttpClientAndNoSignInCode (phpunit)
 
 ### Requirement: The second factor guards every planninq route (REQ-PLB-006)
 
@@ -84,6 +88,7 @@ planninq SHALL NOT offer a route that a user can reach with a password alone whe
 - GIVEN a controller method registered in `appinfo/routes.php` with no Nextcloud access attribute
 - WHEN the route-auth gate runs
 - THEN the gate fails on that method
+- @e2e exclude A source-tree gate with no screen; covered by tests/Unit/Platform/PlatformBaselineTest.php::testEveryRoutedMethodDeclaresItsAccess (phpunit) and the hydra route-auth gate
 
 ### Requirement: Security risks show in the Nextcloud administration overview (REQ-PLB-007)
 
@@ -102,11 +107,13 @@ planninq's own code SHALL NOT open outgoing HTTP connections. Webhooks and link 
 - GIVEN an administrator registers a webhook for planninq task events with the target `http://10.0.0.5/hook`
 - WHEN a task is moved on a board
 - THEN OpenRegister refuses to deliver the webhook and logs the blocked target, and no request reaches `10.0.0.5`
+- @e2e exclude The outbound guard is OpenRegister's (spec openregister/notificatie-engine) and is tested there; planninq's side, that lib/ opens no connection of its own, is asserted by tests/Unit/Platform/PlatformBaselineTest.php::testLibHoldsNoHttpClientAndNoSignInCode (phpunit)
 
 #### Scenario: An HTTP client is added to planninq
 - GIVEN a change that injects `OCP\Http\Client\IClientService` into a class under `lib/`
 - WHEN the platform unit test runs
 - THEN it fails and names the class
+- @e2e exclude A source-tree check with no screen; covered by tests/Unit/Platform/PlatformBaselineTest.php::testLibHoldsNoHttpClientAndNoSignInCode, which names the file (phpunit)
 
 ### Requirement: Every feature is open source with no paid tier (REQ-PLB-009)
 
@@ -116,23 +123,29 @@ planninq SHALL ship every feature under the EUPL-1.2 licence that `appinfo/info.
 - GIVEN planninq built from the public repository and enabled on a server with no licence key configured
 - WHEN an administrator opens every page and setting the app offers
 - THEN no page or action says it needs a paid plan, a licence key or an upgrade
+- @e2e exclude No licence key, plan or tier switch exists in lib/ or src/, asserted by tests/Unit/Platform/PlatformBaselineTest.php::testNoFeatureSitsBehindALicenceOrTier and the EUPL-1.2 licence check in ::testOpenRegisterIsTheOnlyAppDependency (phpunit)
 
 #### Scenario: A feature gate is added to the code
 - GIVEN a change that makes a feature depend on a licence key, a plan or a tier value in `lib/` or `src/`
 - WHEN the platform unit test runs
 - THEN it fails and names the file
+- @e2e exclude A source-tree check with no screen; covered by tests/Unit/Platform/PlatformBaselineTest.php::testNoFeatureSitsBehindALicenceOrTier, which names the file (phpunit)
 
 ### Requirement: Projects and tasks are read and written through the REST API (REQ-PLB-010)
 
 A client with a Nextcloud app password SHALL read and write planninq projects and tasks through OpenRegister's objects API, under `/apps/openregister/api/objects/planninq/<schema>`. The register's access rules SHALL apply: a member sees the tasks of their projects, and a non-member sees none.
 
 #### Scenario: A client creates and reads a task
+
+- @e2e exclude an API contract with no screen; covered by tests/integration/planninq.postman_collection.json folder 'REST API (platform-baseline)': 'Create a task with the app password', 'Read the task back with the app password' and 'The task is on the project's list' (newman)
 - GIVEN a project member with an app password
 - WHEN their client sends `POST /apps/openregister/api/objects/planninq/task` with a title and the project
 - THEN the answer is 201 and the task is on the project board
 - AND a `GET` of the same task returns it
 
 #### Scenario: A non-member gets no tasks
+
+- @e2e exclude an API contract with no screen; covered by tests/integration/planninq.postman_collection.json folder 'REST API (platform-baseline)': 'A non-member's list holds no task of the project' (newman)
 - GIVEN a user who is not a member of project "Vergunningen"
 - WHEN their client sends `GET /apps/openregister/api/objects/planninq/task`
 - THEN no task of "Vergunningen" is in the answer

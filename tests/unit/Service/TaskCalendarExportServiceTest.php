@@ -107,6 +107,47 @@ class TaskCalendarExportServiceTest extends TestCase {
 	}//end testSwitchOnExportsExistingTasks()
 
 	/**
+	 * Three assigned tasks, export off: switching it on and running the queued job fills one "Planninq" list
+	 * with exactly those three VTODOs, each carrying its due date.
+	 *
+	 * @return void
+	 *
+	 * @spec openspec/specs/caldav-export/spec.md#scenario-switching-the-export-on-fills-the-planninq-list
+	 */
+	public function testSwitchingTheExportOnFillsThePlanninqList(): void {
+		$export = $this->makeExport(assigned: [
+			't1' => self::TASK,
+			't2' => ['title' => 'Import from CSV', 'project' => 'p1', 'assignedTo' => 'alice', 'dueDate' => '2026-10-20'],
+			't3' => ['title' => 'Plan demo', 'project' => 'p2', 'assignedTo' => 'alice', 'dueDate' => '2026-11-02'],
+			't4' => ['title' => 'Someone else', 'project' => 'p1', 'assignedTo' => 'bob', 'dueDate' => '2026-11-03'],
+		]);
+		$this->assertFalse($export->isOn(userId: 'alice'));
+		$this->assertSame([], $this->backend->lists);
+
+		$export->apply(userId: 'alice', data: [TaskCalendarExportService::SWITCH_KEY => true]);
+		$this->assertSame([], $this->backend->lists, 'Nothing is written before the background job runs.');
+		$this->assertCount(1, $this->queued);
+
+		[$jobClass, $argument] = $this->queued[0];
+		$this->assertSame(TaskCalendarBackfillJob::class, $jobClass);
+		$job = new TaskCalendarBackfillJob($this->createMock(ITimeFactory::class), $export);
+		$this->assertSame(3, $job->backfill(argument: $argument));
+
+		$this->assertSame([['principals/users/alice', 'planninq', ['components' => 'VTODO', '{DAV:}displayname' => 'Planninq']]], $this->backend->created);
+		$list = $this->backend->lists['principals/users/alice'];
+		$this->assertCount(3, $this->backend->objects[$list]);
+		$expected = ['t1' => ['Export to CSV', '20261016'], 't2' => ['Import from CSV', '20261020'], 't3' => ['Plan demo', '20261102']];
+		foreach ($expected as $taskId => [$title, $due]) {
+			$ics = (string)$this->vtodo(user: 'alice', taskId: $taskId);
+			$this->assertStringContainsString('BEGIN:VTODO', $ics);
+			$this->assertStringContainsString('SUMMARY:' . $title, $ics);
+			$this->assertStringContainsString('DUE;VALUE=DATE:' . $due, $ics);
+		}
+
+		$this->assertNull($this->vtodo(user: 'alice', taskId: 't4'));
+	}//end testSwitchingTheExportOnFillsThePlanninqList()
+
+	/**
 	 * Switching off deletes the list; the backfill of a switched-off user writes nothing.
 	 *
 	 * @return void

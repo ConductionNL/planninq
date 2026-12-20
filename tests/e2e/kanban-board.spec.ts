@@ -47,6 +47,7 @@ async function openFirstBoard(page) {
 }
 
 test.describe('Kanban board — due date warning badge', () => {
+	// @e2e test-e2e-reality::fresh-ci-environment-exercises-the-kanban-board-badge-scenarios
 	// @e2e kanban-board::approaching-task-shows-yellow-badge
 	// @e2e kanban-board::overdue-task-shows-red-badge
 	test('approaching tasks show a "Due soon" badge and overdue tasks show an "Overdue" badge', async ({

@@ -20,6 +20,8 @@ cards or issues MUST become tasks.
 
 #### Scenario: Import a Jira project
 
+- @e2e exclude the import is a server call on an uploaded file with no state a browser adds; covered by tests/unit/Service/BoardExportImportServiceTest.php::testAJiraExportBecomesAProject, which asserts the three columns, each issue's column and status and the file order (phpunit)
+
 - **GIVEN** an admin with a Jira project export in CSV with the statuses "To Do", "In Progress" and "Done"
 - **WHEN** they import it on the planninq admin page
 - **THEN** a project exists with those three columns

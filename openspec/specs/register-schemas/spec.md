@@ -17,20 +17,20 @@ This spec defines the requirements for the Planninq OpenRegister schema definiti
 
 ## Requirements
 
-### Requirement: All 5 schemas defined [MVP]
+### Requirement: The core schemas are defined [MVP]
 
-The register file MUST declare exactly the schemas `task`, `project`, `column`, `timeEntry`, `label`, and `dependency` in `components/schemas` (six schemas after this change). The placeholder `example` schema MUST NOT be present.
-
-(Modification: adds `dependency` to the previously exact set of 5; the register now declares 6 schemas. All existing scenarios of this requirement remain valid with the enlarged key set.)
+The register file MUST declare at least the core schemas `task`, `project`, `column`, `plannedTimeEntry`, `label`, and `dependency` in `components/schemas`. The placeholder `example` schema MUST NOT be present, and neither may the retired `timeEntry` schema: logged hours live on humaniq's `TimeEntry` and planninq keeps a `plannedTimeEntry` (see the time-hours-owner spec). Later changes add further schemas; the full list is in the project-delivery spec.
 
 #### Scenario: Register file contains required schemas
+- @e2e exclude schema declaration in a JSON file with no screen, covered by PHPUnit (tests/unit/Settings/RegisterRequiredFieldsTest.php::testNoExampleSchemaAndCoreSchemasPresent)
 
 - GIVEN the file `lib/Settings/planninq_register.json` is loaded
 - WHEN its `components.schemas` keys are enumerated
-- THEN the keys MUST include `task`, `project`, `column`, `timeEntry`, `label`, and `dependency`
-- AND the key `example` MUST NOT be present
+- THEN the keys MUST include `task`, `project`, `column`, `plannedTimeEntry`, `label`, and `dependency`
+- AND the keys `example` and `timeEntry` MUST NOT be present
 
 #### Scenario: Task schema has required fields declared
+- @e2e exclude schema declaration in a JSON file with no screen, covered by PHPUnit (tests/unit/Settings/RegisterRequiredFieldsTest.php::testTaskRequiresTitleAndStatusWithOpenDefault)
 
 - GIVEN the `task` schema definition
 - WHEN its `required` array is inspected
@@ -38,26 +38,31 @@ The register file MUST declare exactly the schemas `task`, `project`, `column`, 
 - AND the `status` property MUST declare the enum `["open","in_progress","blocked","done","cancelled"]` with default `"open"`
 
 #### Scenario: Project schema has required fields declared
+- @e2e exclude schema declaration in a JSON file with no screen, covered by PHPUnit (tests/unit/Settings/RegisterRequiredFieldsTest.php::testProjectRequiresTitleAndStatusWithActiveDefault)
 
 - GIVEN the `project` schema definition
 - WHEN its `required` array is inspected
 - THEN it MUST contain `title` and `status`
-- AND the `status` property MUST declare the enum `["active","archived","completed"]` with default `"active"`
+- AND the `status` property MUST declare the enum `["active","archived","completed","cancelled","requested","rejected"]` with default `"active"` (`requested` and `rejected` belong to the project request flow)
 
 #### Scenario: Column schema has required fields declared
+- @e2e exclude schema declaration in a JSON file with no screen, covered by PHPUnit (tests/unit/Settings/RegisterRequiredFieldsTest.php::testColumnRequiresTitleProjectOrderWithActiveType)
 
 - GIVEN the `column` schema definition
 - WHEN its `required` array is inspected
 - THEN it MUST contain `title`, `project`, and `order`
 - AND the `type` property MUST declare the enum `["active","done"]` with default `"active"`
 
-#### Scenario: TimeEntry schema has required fields declared
+#### Scenario: PlannedTimeEntry schema has required fields declared
+- @e2e exclude schema declaration in a JSON file with no screen, covered by PHPUnit (tests/unit/Settings/RegisterRequiredFieldsTest.php::testPlannedTimeEntryRequiresTaskAndUser)
 
-- GIVEN the `timeEntry` schema definition
+- GIVEN the `plannedTimeEntry` schema definition
 - WHEN its `required` array is inspected
-- THEN it MUST contain `task`, `user`, `duration`, and `date`
+- THEN it MUST contain `task` and `user`
+- AND `task` MUST be declared as `type: string` with `format: uuid`
 
 #### Scenario: Label schema has required fields declared
+- @e2e exclude schema declaration in a JSON file with no screen, covered by PHPUnit (tests/unit/Settings/RegisterRequiredFieldsTest.php::testLabelRequiresTitleAndColorWithBrandDefault)
 
 - GIVEN the `label` schema definition
 - WHEN its `required` array is inspected
@@ -65,6 +70,7 @@ The register file MUST declare exactly the schemas `task`, `project`, `column`, 
 - AND the `color` property MUST declare the default `"#4376FC"`
 
 #### Scenario: Dependency schema has required fields declared
+- @e2e exclude schema declaration in a JSON file with no screen, covered by PHPUnit (tests/unit/Settings/RegisterRequiredFieldsTest.php::testDependencyRequiresBlockerAndBlockedAsUuids)
 
 - GIVEN the `dependency` schema definition
 - WHEN its `required` array is inspected
@@ -77,6 +83,8 @@ OpenRegister MUST enforce `required` constraints declared in each schema when ob
 
 #### Scenario: Task creation without title is rejected
 
+- @e2e exclude an API contract with no screen; covered by tests/integration/planninq-api-schema-validation.postman_collection.json 'Task creation without a title is rejected' (newman)
+
 - GIVEN the `task` schema is registered in OpenRegister
 - WHEN the API receives a POST request to create a task without a `title` field
 - THEN OpenRegister MUST return HTTP 400
@@ -84,12 +92,16 @@ OpenRegister MUST enforce `required` constraints declared in each schema when ob
 
 #### Scenario: Task creation with invalid status enum is rejected
 
+- @e2e exclude an API contract with no screen; covered by tests/integration/planninq-api-schema-validation.postman_collection.json 'Task creation with an unknown status is rejected' (newman)
+
 - GIVEN the `task` schema is registered in OpenRegister
 - WHEN the API receives a POST request with `status: "unknown"`
 - THEN OpenRegister MUST return HTTP 400
 - AND the response MUST contain a validation error referencing `status`
 
 #### Scenario: Label creation without color defaults to #4376FC
+
+- @e2e exclude an API contract with no screen; covered by tests/integration/planninq-api-schema-validation.postman_collection.json 'A label without a colour gets the default colour' (newman)
 
 - GIVEN the `label` schema is registered in OpenRegister
 - WHEN the API receives a POST request with only a `title` field (no `color`)
@@ -104,12 +116,16 @@ Re-importing the register file MUST NOT create duplicate schema definitions or d
 
 #### Scenario: Re-import does not duplicate schemas
 
+- @e2e exclude an API contract with no screen; covered by tests/integration/planninq-api-schema-validation.postman_collection.json folder 'Re-import is idempotent': the schema count and register version are the same after a forced re-import (newman)
+
 - GIVEN Planninq has been installed and the register has been imported once
-- WHEN the app is reloaded and `SettingsService` runs the import again (same version)
-- THEN the number of schemas in the `planninq` register MUST remain exactly 5
+- WHEN the app is reloaded and `RegisterImportService` runs the import again (same version)
+- THEN the number of schemas in the `planninq` register MUST remain the number the register file declares
 - AND no additional schema versions MUST be created
 
 #### Scenario: Re-import does not duplicate seed objects
+
+- @e2e exclude an API contract with no screen; covered by tests/integration/planninq-api-schema-validation.postman_collection.json folder 'Re-import is idempotent': the Label count is the same after a forced re-import (newman)
 
 - GIVEN the seed data has been loaded on first install
 - WHEN a re-import is triggered (e.g. by a version bump in a subsequent release)
@@ -120,24 +136,26 @@ Re-importing the register file MUST NOT create duplicate schema definitions or d
 
 ### Requirement: Version-based skip logic [MVP]
 
-The import MUST be skipped when the stored register version matches the file version, to avoid unnecessary processing on every app request.
+The import MUST be skipped when the stored register version matches the file version, to avoid unnecessary processing on every app request. The comparison is OpenRegister's: `ConfigurationService::importFromApp()` skips an unforced import whose version equals the stored one. Planninq's part (`RegisterImportService`) is to hand it the register file's own `info.version`, unforced on a normal load and forced only on an explicit reload, and to report the version that was applied.
 
 #### Scenario: Import skipped when version unchanged
+- @e2e exclude install-time import with no screen, covered by PHPUnit (tests/unit/Service/RegisterImportVersionTest.php::testALoadPassesTheFileVersionUnforced)
 
-- GIVEN the `planninq` register is already stored in OpenRegister with version `0.2.0`
-- AND the file `lib/Settings/planninq_register.json` declares version `0.2.0`
-- WHEN `SettingsService` checks whether to import
-- THEN the import MUST be skipped
-- AND no API calls to OpenRegister MUST be made
+- GIVEN the `planninq` register is already stored in OpenRegister with the version the file declares
+- AND the file `lib/Settings/planninq_register.json` declares that version in `info.version`
+- WHEN `RegisterImportService::load()` runs
+- THEN it MUST hand OpenRegister's importer that exact version with `force: false`
+- AND the importer then skips the import because the version is unchanged
 
 #### Scenario: Import triggered when version bumped
+- @e2e exclude install-time import with no screen, covered by PHPUnit (tests/unit/Service/RegisterImportVersionTest.php::testABumpedFileVersionIsHandedOnAndReported)
 
-- GIVEN the `planninq` register is stored with version `0.1.0`
-- AND the file `lib/Settings/planninq_register.json` declares version `0.2.0`
-- WHEN `SettingsService` checks whether to import
-- THEN the import MUST be executed
-- AND all 5 schemas MUST be upserted in OpenRegister
-- AND the stored version MUST be updated to `0.2.0` after successful import
+- GIVEN the `planninq` register is stored with an older version
+- AND the file `lib/Settings/planninq_register.json` declares a newer version in `info.version`
+- WHEN `RegisterImportService::load()` runs
+- THEN it MUST hand OpenRegister's importer the newer version, so the importer upserts every schema
+- AND the result MUST report the newer version as applied
+- AND an explicit reload MUST force the import whatever the stored version
 
 ---
 
@@ -154,10 +172,9 @@ On a fresh install the register import MUST create the five default labels, Bug,
 
 ## Acceptance Criteria
 
-- [ ] `lib/Settings/planninq_register.json` contains schemas `task`, `project`, `column`, `timeEntry`, `label` and no `example` schema
+- [ ] `lib/Settings/planninq_register.json` contains schemas `task`, `project`, `column`, `plannedTimeEntry`, `label`, `dependency` and no `example` or `timeEntry` schema
 - [ ] Each schema has the correct `required` array and property definitions as specified in design.md
-- [ ] Register file version is `0.2.0`
-- [ ] `SettingsService` bumps trigger an import when `0.1.0` is stored and `0.2.0` is in the file
+- [ ] `RegisterImportService` hands the register file's `info.version` to OpenRegister's importer, so a bumped version triggers an import
 - [ ] After a fresh install, all seed objects are present and queryable via the OpenRegister API
 - [ ] Re-importing does not create duplicate objects (verified by checking object count before and after a manual re-import)
 - [ ] Task creation via the API without `title` returns HTTP 400

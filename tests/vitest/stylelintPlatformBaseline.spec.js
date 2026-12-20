@@ -72,6 +72,15 @@ describe('csstools/use-logical', () => {
 		expect(found.every((p) => p.severity === 'error')).toBe(true)
 	})
 
+	it('names the logical property to use instead of a physical margin', async () => {
+		const found = await problems('.a {\n\tmargin-left: 4px;\n}\n')
+
+		expect(found).toHaveLength(1)
+		expect(found[0].severity).toBe('error')
+		expect(found[0].text).toContain('"margin-left"')
+		expect(found[0].text).toContain('"margin-inline-start"')
+	})
+
 	it('allows the logical forms', async () => {
 		const found = await problems('.a {\n\tmargin-inline-start: 4px;\n\tpadding-inline-end: 2px;\n\tinset-inline-start: 0;\n}\n')
 

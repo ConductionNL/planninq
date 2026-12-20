@@ -16,3 +16,4 @@ buttons. After a failed read it SHALL report neither a count nor an empty state.
 
 - **GIVEN** a dossiq case detail page whose case has no projects
 - **THEN** the projects card shows a 0 badge beside its title, the two actions in its header and the library empty state
+- @e2e exclude The library card is drawn by dossiq's case page, which the planninq CI stack does not install; planninq's part, the count 0, the two actions and the empty state the leaf hands to the host through onHeader, is covered by tests/vitest/leafHeader.spec.js 'reports a zero count, the actions and the empty state for no projects' (vitest)
