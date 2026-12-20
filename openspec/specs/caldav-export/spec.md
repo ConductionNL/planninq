@@ -14,6 +14,7 @@ The personal settings MUST offer a switch "Show my tasks in Nextcloud Tasks" tha
 - **GIVEN** a user assigned to three planninq tasks, with the export switched off
 - **WHEN** they switch on "Show my tasks in Nextcloud Tasks" in the planninq personal settings
 - **THEN** after the background job runs, the Nextcloud Tasks app shows a "Planninq" list with those three tasks and their due dates
+- @e2e exclude The CI e2e stack has no Nextcloud Tasks app and does not run background jobs; covered by tests/unit/Service/TaskCalendarExportServiceTest.php::testSwitchingTheExportOnFillsThePlanninqList on the real export service and backfill job (phpunit)
 
 #### Scenario: Switching the export off removes the list
 
