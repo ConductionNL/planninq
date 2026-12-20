@@ -35,8 +35,8 @@ describe('sortBoardListRows', () => {
 
 	it('sorts assignees by display name and puts unassigned last either way', () => {
 		const names = { zoe: 'Anna Zoe', adam: 'Bert Adam' }
-		expect(ids(sortBoardListRows(rows, { key: 'assignee', dir: 'asc' }, names))).toEqual(['t1', 't4', 't3', 't2'])
-		expect(ids(sortBoardListRows(rows, { key: 'assignee', dir: 'desc' }, names))).toEqual(['t3', 't1', 't4', 't2'])
+		expect(ids(sortBoardListRows(rows, { key: 'assignee', dir: 'asc', names }))).toEqual(['t1', 't4', 't3', 't2'])
+		expect(ids(sortBoardListRows(rows, { key: 'assignee', dir: 'desc', names }))).toEqual(['t3', 't1', 't4', 't2'])
 	})
 
 	it('sorts due dates with equal dates in board order and no date last', () => {

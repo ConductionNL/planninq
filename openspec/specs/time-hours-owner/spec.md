@@ -20,11 +20,13 @@ When a user logs time on a planninq task, the system SHALL write the hours to hu
 - **THEN** the system SHALL create one humaniq `TimeEntry` of 1.5 hours on that task, with the uuid the repair step would derive for that row
 - **AND** it SHALL point the `plannedTimeEntry`'s `timeEntry` reference at it
 - **AND** a `plannedTimeEntry` created already carrying a `timeEntry` reference, or without minutes, SHALL NOT cause a write
+- @e2e exclude A server-side listener on another client's write, with no planninq screen; covered by tests/unit/Listener/LoggedHoursHandoverListenerTest.php::testHoursCreatedOnTheRowAreBookedOnHumaniq, ::testARowThatReferencesAnEntryIsLeftAlone and ::testARowWithoutHoursIsLeftAlone (phpunit)
 
 #### Scenario: A rate stays in planninq
 - **WHEN** a project owner sets an hourly rate on a logged entry
 - **THEN** the system SHALL store the rate on the `plannedTimeEntry`
 - **AND** the humaniq `TimeEntry` MUST NOT change
+- @e2e exclude The humaniq entry is not shown on the rate edit; covered by tests/unit/Listener/LoggedHoursHandoverListenerTest.php::testARateSetOnALoggedEntryStaysInPlanninq, which asserts the register field and that the update writes nothing to humaniq (phpunit)
 
 ### Requirement: Planninq pages read the hours from humaniq
 
@@ -58,7 +60,9 @@ A repair step SHALL move every existing `timeEntry` row to one humaniq `TimeEntr
 #### Scenario: Migration converts minutes to hours
 - **WHEN** the repair step runs on an entry with `duration` 45
 - **THEN** the system SHALL create a humaniq `TimeEntry` with `hours` 0.75 and a `plannedTimeEntry` that references it
+- @e2e exclude A one-shot repair step with no screen; covered by tests/unit/Repair/MoveLoggedHoursToHumaniqTest.php::testFortyFiveMinutesBecomeThreeQuartersOfAnHour (phpunit)
 
 #### Scenario: Running the repair twice changes nothing
 - **WHEN** the repair step runs a second time
 - **THEN** the system SHALL create no further `TimeEntry` or `plannedTimeEntry` objects
+- @e2e exclude A one-shot repair step with no screen; covered by tests/unit/Repair/MoveLoggedHoursToHumaniqTest.php::testASecondRunCreatesNothing (phpunit)

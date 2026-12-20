@@ -208,7 +208,8 @@
             "recipients": [
               {
                 "kind": "field",
-                "field": "assignedTo"
+                "field": "assignedTo",
+                "excludeActor": true
               }
             ],
             "subject": {
@@ -231,7 +232,8 @@
             "recipients": [
               {
                 "kind": "field",
-                "field": "assignedTo"
+                "field": "assignedTo",
+                "excludeActor": true
               }
             ],
             "subject": {
@@ -250,7 +252,8 @@
             "recipients": [
               {
                 "kind": "expression",
-                "resolver": "OCA\\Planninq\\Notification\\AssignmentEmailRecipientResolver"
+                "resolver": "OCA\\Planninq\\Notification\\AssignmentEmailRecipientResolver",
+                "excludeActor": true
               }
             ],
             "subject": {
@@ -273,7 +276,8 @@
             "recipients": [
               {
                 "kind": "expression",
-                "resolver": "OCA\\Planninq\\Notification\\AssignmentEmailRecipientResolver"
+                "resolver": "OCA\\Planninq\\Notification\\AssignmentEmailRecipientResolver",
+                "excludeActor": true
               }
             ],
             "subject": {
@@ -460,6 +464,7 @@
           "installation": {
             "title": "Installation",
             "type": "string",
+            "description": "The installation this work is about, such as the heat pump a client reports a fault on.",
             "format": "uuid",
             "nullable": true,
             "$ref": "installation",
@@ -468,6 +473,7 @@
           "photos": {
             "title": "Photos",
             "type": "array",
+            "description": "Photos of the work, such as the ones a client sends with a fault report.",
             "items": {
               "type": "file"
             },
@@ -1086,12 +1092,12 @@
               "type": "object",
               "required": ["file", "title"],
               "properties": {
-                "file": { "type": "string", "minLength": 1, "maxLength": 255 },
-                "title": { "type": "string", "minLength": 1, "maxLength": 200 },
-                "date": { "type": "string", "format": "date" },
-                "status": { "type": "string", "enum": ["signed", "final", "read"] },
-                "pages": { "type": "integer", "minimum": 1 },
-                "version": { "type": "integer", "minimum": 1 }
+                "file": { "title": "File", "description": "The name of a file attached to this project.", "type": "string", "minLength": 1, "maxLength": 255 },
+                "title": { "title": "Title", "description": "The name the client sees for this document.", "type": "string", "minLength": 1, "maxLength": 200 },
+                "date": { "title": "Date", "description": "The date on the document.", "type": "string", "format": "date" },
+                "status": { "title": "Status", "description": "Whether the document is signed, final or for reading.", "type": "string", "enum": ["signed", "final", "read"] },
+                "pages": { "title": "Pages", "description": "How many pages the document has.", "type": "integer", "minimum": 1 },
+                "version": { "title": "Version", "description": "The version number of the document.", "type": "integer", "minimum": 1 }
               }
             }
           },
@@ -5581,11 +5587,13 @@
         "properties": {
           "title": {
             "title": "Name",
-            "type": "string"
+            "type": "string",
+            "description": "The name the client and the team know the installation by."
           },
           "client": {
             "title": "Client",
             "type": "string",
+            "description": "The client who owns the installation.",
             "format": "uuid",
             "nullable": true,
             "x-external-register": "pipelinq"
@@ -5593,17 +5601,20 @@
           "project": {
             "title": "Project",
             "type": "string",
+            "description": "The project in which the installation was placed.",
             "format": "uuid",
             "nullable": true,
             "$ref": "project"
           },
           "address": {
             "title": "Address",
-            "type": "string"
+            "type": "string",
+            "description": "Where the installation is."
           },
           "status": {
             "title": "Status",
             "type": "string",
+            "description": "Where the installation stands: planned, being installed, in use or out of use.",
             "enum": [
               "planned",
               "installing",
@@ -5621,18 +5632,21 @@
           "installedOn": {
             "title": "Installed on",
             "type": "string",
+            "description": "The day the installation was placed.",
             "format": "date",
             "nullable": true
           },
           "inServiceFrom": {
             "title": "In use from",
             "type": "string",
+            "description": "The day the installation went into use.",
             "format": "date",
             "nullable": true
           },
           "warrantyYears": {
             "title": "Warranty in years",
             "type": "integer",
+            "description": "How many years of warranty the installation has.",
             "minimum": 0,
             "nullable": true
           },
@@ -5695,12 +5709,14 @@
           "project": {
             "title": "Project",
             "type": "string",
+            "description": "The project this money line belongs to.",
             "format": "uuid",
             "$ref": "project"
           },
           "title": {
             "title": "Name",
             "type": "string",
+            "description": "What the line is about, as the client reads it.",
             "maxLength": 200
           },
           "value": {
@@ -5713,17 +5729,20 @@
           "amount": {
             "title": "Amount",
             "type": "number",
+            "description": "The amount, when the line has one.",
             "nullable": true
           },
           "note": {
             "title": "Note",
             "type": "string",
+            "description": "A short note the client reads beside the line.",
             "maxLength": 500,
             "nullable": true
           },
           "callout": {
             "title": "Note under the money lines",
             "type": "string",
+            "description": "A text the client reads once, under all the money lines of the project.",
             "maxLength": 500,
             "nullable": true,
             "x-notes": "A text the client reads under all the money lines of the project, as a callout (when the subsidy is paid out). Shown once, after the lines; the line itself does not repeat it."
@@ -5731,6 +5750,7 @@
           "order": {
             "title": "Order",
             "type": "integer",
+            "description": "Where the line appears among the project's money lines; a lower number comes first.",
             "minimum": 0,
             "default": 0
           }

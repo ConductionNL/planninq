@@ -90,15 +90,18 @@ The chip set MUST contain, in order:
 - "Active" with filter value `active`
 - "Archived" with filter value `archived`
 - "Completed" with filter value `completed`
+- "Requested" with filter value `requested`
+- "Templates" with the template filter value
 
 All chip labels MUST be translatable (ADR-007).
 
 #### Scenario: Filter chip definitions
 - GIVEN the project list view is rendered
 - WHEN the status-filter chips are computed
-- THEN there MUST be exactly four chips
-- AND their values MUST be `null`, `active`, `archived`, `completed` in that order
-- AND their labels MUST be the translated "All", "Active", "Archived", "Completed"
+- THEN there MUST be exactly six chips
+- AND their values MUST be `null`, `active`, `archived`, `completed`, `requested` and the template value, in that order
+- AND their labels MUST be the translated "All", "Active", "Archived", "Completed", "Requested", "Templates"
+- AND pressing Active, Archived or Completed MUST list only projects with that status
 
 ### Requirement: Project member count display (REQ-PXD-004)
 The project list item MUST surface the number of members on the project as a

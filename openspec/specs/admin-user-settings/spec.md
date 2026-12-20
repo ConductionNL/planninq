@@ -55,10 +55,12 @@ The system MUST provide an admin settings page under Nextcloud Administration �
 - AND the section MUST show the current `default_columns` value as an editable list
 
 #### Scenario: CnVersionInfoCard — update available
-- GIVEN a newer version of Planninq is available in the Nextcloud App Store
+- GIVEN Planninq's configuration was imported for another version than the installed app, or never imported
 - WHEN the admin views the Planninq admin settings
-- THEN CnVersionInfoCard MUST display the current version and an "Update available" indicator
-- AND the indicator MUST link to the Nextcloud App Store entry for Planninq
+- THEN CnVersionInfoCard MUST display the installed version and the configured version
+- AND it MUST show an enabled "Update" indicator and the "Import configuration again" action next to it
+- AND when the configured version equals the installed version the card MUST show "Up to date" instead, not enabled
+- AND the card MUST NOT be drawn on the other tabs
 
 #### Scenario: Configure default columns
 - GIVEN the admin is in the "Default Project Configuration" section
@@ -260,7 +262,7 @@ a change of the fragment opens the tab it names.
 - [ ] Admin settings page appears under Nextcloud Administration with link "Planninq"
 - [ ] Non-admin users cannot access the admin settings page (403 response; section not shown in navigation)
 - [ ] The first admin tab carries CnVersionInfoCard (after its sections) showing app name, version, and update status
-- [ ] CnVersionInfoCard shows an "Update available" indicator and App Store link when a newer version exists
+- [ ] CnVersionInfoCard shows an "Update" indicator and the re-import action while the configuration is behind the installed version
 - [ ] Admin can configure default columns via an editable ordered list
 - [ ] Admin can trigger OpenRegister initialization from the settings page
 - [ ] NcAppSettingsDialog opens from the Planninq navigation — uses NcAppSettingsDialog NOT NcDialog
@@ -273,6 +275,7 @@ a change of the fragment opens the tab it names.
 ## Notes
 
 - CnVersionInfoCard sits on the first admin tab, after its sections; the version also stands in the head's path line (admin-settings-tabs, board PlAdmin).
+- The card is nextcloud-vue's shared CnVersionInfoCard: its update status compares the configured version (stamped on each configuration import) with the installed version. A newer release in the App Store is shown by Nextcloud's own Apps page; a store link in the card would be a nextcloud-vue change for every app (coordinator decision 20 Dec 2026, as for hermiq on 5 Dec).
 - CnSettingsSection wraps each logical settings group with an action slot, loading/error/empty states, and a footer.
 - The Procest bridge settings section (V1) adds a toggle and base URL field in a dedicated CnSettingsSection.
 - The `SUBJECT_SETTING_MAP` in NotificationService maps each notification subject key (e.g., `task_assigned`) to its corresponding user setting key (e.g., `notify_assigned`). Before sending any notification, the service checks the user's preference.

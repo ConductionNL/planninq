@@ -97,6 +97,7 @@ function taskLabelChips(page: Page) {
 }
 
 test.describe('Label management — admin settings', () => {
+	// @e2e test-e2e-reality::fresh-ci-environment-exercises-label-management
 	// @e2e admin-user-settings::view-labels-with-usage-counts
 	test('View labels with usage counts', async ({ page }) => {
 		const res = await page.goto(SETTINGS_URL)
@@ -108,9 +109,22 @@ test.describe('Label management — admin settings', () => {
 		const section = page.getByText(/Label management/i)
 		await expect(section.first()).toBeVisible()
 
-		// Seed label "E2E Bug" listed with a usage count (attached to a task).
-		await expect(page.getByText(/E2E Bug/i).first()).toBeVisible()
-		await expect(page.getByText(/used by \d+ tasks?/i).first()).toBeVisible()
+		// Seed label "E2E Bug" is carried by exactly one task: its row shows the
+		// singular usage text and a chip in the label's own colour.
+		const row = labelRow(page, FIXTURE.labelTitle)
+		await expect(row).toHaveCount(1)
+		await expect(row.locator('.label-mgmt__usage')).toHaveText('used by 1 task')
+		await expect(row.locator('.label-mgmt__chip')).toHaveCSS('background-color', 'rgb(228, 87, 46)')
+
+		// Every row states its usage, and the rows are listed by title.
+		const rows = page.locator('.label-mgmt__item')
+		await expect(rows.first()).toBeVisible()
+		const titles = await rows.locator('.label-mgmt__title').allTextContents()
+		expect(titles.length).toBeGreaterThan(1)
+		expect(titles).toEqual([...titles].sort((a, b) => a.localeCompare(b, 'en', { sensitivity: 'base' })))
+		for (const usage of await rows.locator('.label-mgmt__usage').allTextContents()) {
+			expect(usage).toMatch(/^used by \d+ tasks?$/)
+		}
 	})
 
 	// @e2e admin-user-settings::create-a-label
