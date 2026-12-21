@@ -163,7 +163,9 @@ final class OpenRegisterSystemScope {
 		}
 
 		try {
-			$context = (new ReflectionClass(self::CONTEXT))->newInstance();
+			/** @var class-string $class */
+			$class   = self::CONTEXT;
+			$context = (new ReflectionClass($class))->newInstance();
 		} catch (Throwable) {
 			return null;
 		}
