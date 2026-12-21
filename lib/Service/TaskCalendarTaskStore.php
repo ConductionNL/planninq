@@ -46,11 +46,6 @@ use Psr\Log\LoggerInterface;
 class TaskCalendarTaskStore {
 
 	/**
-	 * OpenRegister's system scope for the calendarEventUid write-back.
-	 */
-	private const OR_SYSTEM_CONTEXT = 'OCA\\OpenRegister\\Service\\SystemOperationContext';
-
-	/**
 	 * OpenRegister's object service.
 	 */
 	private const OBJECT_SERVICE = 'OCA\\OpenRegister\\Service\\ObjectService';
@@ -65,10 +60,12 @@ class TaskCalendarTaskStore {
 	 *
 	 * @param ContainerInterface $container Lazy OpenRegister resolution.
 	 * @param LoggerInterface    $logger    Diagnostics.
+	 * @param OpenRegisterSystemScope $systemScope OpenRegister's system-operation scope, through its contract.
 	 */
 	public function __construct(
 		private ContainerInterface $container,
 		private LoggerInterface $logger,
+		private readonly OpenRegisterSystemScope $systemScope = new OpenRegisterSystemScope(),
 	) {
 	}//end __construct()
 
@@ -182,8 +179,8 @@ class TaskCalendarTaskStore {
 	 * @spec openspec/changes/archive/2026-09-30-planning-calendar/tasks.md#task-2.3
 	 */
 	public function storeUid(string $taskId, array $task, string $uid): void {
-		$class = self::OR_SYSTEM_CONTEXT;
-		if (class_exists($class) === false) {
+		$scope = $this->systemScope;
+		if ($scope->available() === false) {
 			return;
 		}
 
@@ -191,7 +188,7 @@ class TaskCalendarTaskStore {
 		$task['calendarEventUid'] = $uid;
 		try {
 			$objectService = $this->container->get(self::OBJECT_SERVICE);
-			$class::run(
+			$scope->run(
 				static fn () => $objectService->saveObject(
 					object: $task,
 					options: new ObjectSaveOptions(
