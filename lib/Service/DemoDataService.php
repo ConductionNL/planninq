@@ -214,14 +214,10 @@ class DemoDataService {
 		$today    = $this->timeFactory->now();
 		$data     = $this->prepare(data: $data, operator: $operator, today: new DateTimeImmutable($today->format('Y-m-d')));
 
+		$importVersion = $this->appManager->getAppVersion(AppIdentity::APP_ID);
 		$result = (new OpenRegisterAppImport())->run(
 			importer: $this->configurationService(),
-			import: [
-				'appId'   => self::CONFIG_APP_ID,
-				'data'    => $data,
-				'version' => $this->appManager->getAppVersion(AppIdentity::APP_ID),
-				'force'   => true,
-			]
+			import: ['appId' => self::CONFIG_APP_ID, 'data' => $data, 'version' => $importVersion, 'force' => true]
 		);
 
 		return $this->reportImport(objects: $objects, result: $result);
