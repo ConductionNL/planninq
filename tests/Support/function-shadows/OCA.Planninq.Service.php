@@ -37,6 +37,19 @@ if (function_exists('OCA\\Planninq\\Service\\class_exists') === false) {
 	}
 }
 
+if (function_exists('OCA\\Planninq\\Service\\interface_exists') === false) {
+	/**
+	 * Shadow of \interface_exists().
+	 *
+	 * @param mixed ...$args The call's arguments.
+	 *
+	 * @return mixed
+	 */
+	function interface_exists(mixed ...$args): mixed {
+		return FunctionShadow::call('interface_exists', $args);
+	}
+}
+
 if (function_exists('OCA\\Planninq\\Service\\file_get_contents') === false) {
 	/**
 	 * Shadow of \file_get_contents().

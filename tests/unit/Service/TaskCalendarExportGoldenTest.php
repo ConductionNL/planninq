@@ -45,6 +45,7 @@ use RuntimeException;
  * @covers \OCA\Planninq\Service\TaskCalendarExportService
  * @covers \OCA\Planninq\Service\TaskCalendarTaskStore
  * @uses   \OCA\Planninq\Service\TaskVtodoBuilder
+ * @uses \OCA\Planninq\Service\OpenRegisterSystemScope
  */
 class TaskCalendarExportGoldenTest extends TestCase {
 	use CalendarExportFixture;
