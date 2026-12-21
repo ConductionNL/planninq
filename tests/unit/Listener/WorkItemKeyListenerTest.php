@@ -344,7 +344,7 @@ class WorkItemKeyListenerTest extends TestCase {
 			$this->entity(slug: 'project', uuid: self::VERG, data: ['nextTaskNumber' => 50] + $old),
 			$this->entity(slug: 'project', uuid: self::VERG, data: $old)
 		);
-		SystemOperationContext::run(fn () => $this->listener()->handle($system));
+		(new SystemOperationContext())->run(fn () => $this->listener()->handle($system));
 		self::assertSame([], $system->getModifiedData());
 	}//end testAClientCannotWriteTheCounter()
 
@@ -440,7 +440,7 @@ class WorkItemKeyListenerTest extends TestCase {
 
 	/**
 	 * Run an operation with the system scope reading as inactive, even inside
-	 * SystemOperationContext::run(), as OpenRegister's anonymous evaluation makes it.
+	 * (new SystemOperationContext())->run(), as OpenRegister's anonymous evaluation makes it.
 	 *
 	 * @param callable $operation The operation.
 	 *

@@ -90,7 +90,7 @@ class ProjectStatusListenerTest extends TestCase {
 				$uuid = $options->uuid;
 				$silent = $options->policy->silent ?? false;
 				$_validation = $options->policy->validation ?? true;
-				$this->asSystem[] = SystemOperationContext::isActive();
+				$this->asSystem[] = (new SystemOperationContext())->isActive();
 				return parent::saveObject($object, new ObjectSaveOptions(target: $options->target, uuid: $uuid, extend: $options->extend, uploadedFiles: $options->uploadedFiles, policy: $options->policy, actor: $options->actor), $_rbac, $_multitenancy);
 			}
 		};
@@ -296,7 +296,7 @@ class ProjectStatusListenerTest extends TestCase {
 		self::assertSame([], $untouched->getModifiedData(), 'an update that leaves health alone is not modified');
 
 		$system = new ObjectUpdatingEvent($this->project(data: ['healthMoney' => 'onTrack'] + $stored), $this->project(data: $stored));
-		SystemOperationContext::run(fn () => $this->listener(actor: 'carol')->handle($system));
+		(new SystemOperationContext())->run(fn () => $this->listener(actor: 'carol')->handle($system));
 		self::assertSame([], $system->getModifiedData(), 'the system copy passes');
 	}//end testAPersonCannotWriteTheHealthFields()
 	/**

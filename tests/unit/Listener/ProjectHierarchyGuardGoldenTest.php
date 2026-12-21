@@ -193,7 +193,7 @@ class ProjectHierarchyGuardGoldenTest extends TestCase {
 		$logger   = $this->logger();
 		$listener = $this->listener(who: $who, logger: $logger);
 		if ($system === true) {
-			SystemOperationContext::run(static fn () => $listener->handle($event));
+			(new SystemOperationContext())->run(static fn () => $listener->handle($event));
 		} else {
 			$listener->handle($event);
 		}

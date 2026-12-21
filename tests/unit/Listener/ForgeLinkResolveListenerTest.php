@@ -246,7 +246,7 @@ class ForgeLinkResolveListenerTest extends TestCase {
 		self::assertSame('integriq', $event->getModifiedData()['source'] ?? null);
 
 		$system = new ObjectCreatingEvent($this->link(data: self::LINK));
-		SystemOperationContext::run(fn () => $this->listener(actor: 'alice')->handle($system));
+		(new SystemOperationContext())->run(fn () => $this->listener(actor: 'alice')->handle($system));
 		self::assertSame('integriq', $system->getModifiedData()['source'] ?? null);
 	}//end testTheIntegrationKeepsItsSource()
 

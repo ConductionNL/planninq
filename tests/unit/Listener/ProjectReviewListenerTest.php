@@ -67,7 +67,7 @@ class ProjectReviewListenerTest extends TestCase {
 		$this->objects = new InMemoryObjectService();
 		$this->columns = $this->createMock(originalClassName: BoardColumnService::class);
 		$this->columns->method('createDefaultColumns')->willReturnCallback(function (): array {
-			$this->columnCalls[] = SystemOperationContext::isActive();
+			$this->columnCalls[] = (new SystemOperationContext())->isActive();
 			return [];
 		});
 	}//end setUp()
@@ -228,7 +228,7 @@ class ProjectReviewListenerTest extends TestCase {
 	public function testASystemWriteAddsAHandover(): void {
 		$old   = ['status' => 'active'] + $this->request();
 		$event = new ObjectUpdatingEvent($this->entity(data: ['caseHandovers' => [['by' => 'rik']]] + $old), $this->entity(data: $old));
-		SystemOperationContext::run(fn () => $this->listener()->handle($event));
+		(new SystemOperationContext())->run(fn () => $this->listener()->handle($event));
 		self::assertSame([], $event->getModifiedData());
 	}//end testASystemWriteAddsAHandover()
 }//end class
