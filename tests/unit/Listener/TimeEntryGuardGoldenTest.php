@@ -45,6 +45,7 @@ use PHPUnit\Framework\TestCase;
  * @uses   \OCA\Planninq\Listener\TaskScopeResolver
  * @uses   \OCA\Planninq\Service\ObjectRows
  * @uses \OCA\Planninq\Service\SystemObjectReader
+ * @uses   \OCA\Planninq\Service\OpenRegisterSystemScope
  */
 class TimeEntryGuardGoldenTest extends TestCase {
 	use MembershipFixture;

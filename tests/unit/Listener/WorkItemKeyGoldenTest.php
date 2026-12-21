@@ -51,6 +51,7 @@ use Psr\Log\AbstractLogger;
  * @uses   \OCA\Planninq\Listener\TaskScopeResolver
  * @uses   \OCA\Planninq\Service\ObjectRows
  * @uses \OCA\Planninq\Service\SystemObjectReader
+ * @uses   \OCA\Planninq\Service\OpenRegisterSystemScope
  */
 class WorkItemKeyGoldenTest extends TestCase {
 	use MembershipFixture;

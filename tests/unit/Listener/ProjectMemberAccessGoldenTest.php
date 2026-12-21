@@ -47,6 +47,7 @@ use Psr\Log\NullLogger;
  * @uses   \OCA\Planninq\Service\ForgeLinkService
  * @uses   \OCA\Planninq\Service\ObjectRows
  * @uses \OCA\Planninq\Service\SystemObjectReader
+ * @uses   \OCA\Planninq\Service\OpenRegisterSystemScope
  */
 class ProjectMemberAccessGoldenTest extends TestCase {
 	use MembershipFixture;

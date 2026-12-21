@@ -31,6 +31,7 @@ use RuntimeException;
  * @uses   \OCA\Planninq\Service\MailIntake\MimeMessageParser
  * @uses   \OCA\Planninq\Service\MailIntake\IncomingMail
  * @uses \OCA\Planninq\Service\MailIntake\MimeCharset
+ * @uses   \OCA\Planninq\Service\MailIntake\ImapLogin
  */
 class ImapClientTest extends TestCase {
 
