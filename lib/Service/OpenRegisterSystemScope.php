@@ -75,7 +75,9 @@ final class OpenRegisterSystemScope {
 	 * @spec openspec/changes/archive/2026-11-24-adopt-cnapproot-manifest-shell/tasks.md#task-5.1
 	 */
 	public function available(): bool {
-		return interface_exists(self::CONTRACT) === true || $this->hasLegacy(method: 'run') === true;
+		return interface_exists(self::CONTRACT) === true
+			|| $this->hasLegacy(method: 'run') === true
+			|| $this->sharedInstance() !== null;
 	}//end available()
 
 	/**
@@ -95,6 +97,11 @@ final class OpenRegisterSystemScope {
 
 		if ($this->hasLegacy(method: 'run') === true) {
 			return call_user_func([self::CONTEXT, 'run'], $operation);
+		}
+
+		$shared = $this->sharedInstance();
+		if ($shared !== null) {
+			return $shared->run($operation);
 		}
 
 		return $operation();
@@ -117,7 +124,7 @@ final class OpenRegisterSystemScope {
 			return call_user_func([self::CONTEXT, 'isActive']) === true;
 		}
 
-		return false;
+		return $this->sharedInstance()?->isActive() === true;
 	}//end isActive()
 
 	/**
@@ -141,6 +148,30 @@ final class OpenRegisterSystemScope {
 			false => null,
 		};
 	}//end contract()
+
+	/**
+	 * OpenRegister's scope class as an instance, when no container resolved the contract.
+	 *
+	 * The depth lives in a per-request static, so a fresh instance sees the same scope as the shared service.
+	 *
+	 * @return object|null The instance, or null when the class is absent or has no usable constructor.
+	 */
+	private function sharedInstance(): ?object {
+		if (class_exists(self::CONTEXT) === false) {
+			return null;
+		}
+
+		try {
+			$context = new (self::CONTEXT)();
+		} catch (Throwable) {
+			return null;
+		}
+
+		return match (method_exists($context, 'run') === true && method_exists($context, 'isActive') === true) {
+			true => $context,
+			false => null,
+		};
+	}//end sharedInstance()
 
 	/**
 	 * Whether an OpenRegister from before the contract offers the static method.

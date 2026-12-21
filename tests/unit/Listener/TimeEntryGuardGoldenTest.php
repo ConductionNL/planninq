@@ -149,7 +149,7 @@ class TimeEntryGuardGoldenTest extends TestCase {
 		$event->setModifiedData(['note' => 'kept']);
 		$listener = $this->listener(who: $who);
 		if ($system === true) {
-			SystemOperationContext::run(static fn () => $listener->handle($event));
+			(new SystemOperationContext())->run(static fn () => $listener->handle($event));
 		} else {
 			$listener->handle($event);
 		}

@@ -183,7 +183,7 @@ class WorkItemKeyGoldenTest extends TestCase {
 		$queued   = [];
 		$listener = $this->listener(uid: $uid, logger: $logger, queued: $queued);
 		if ($system === true) {
-			SystemOperationContext::run(static fn () => $listener->handle($event));
+			(new SystemOperationContext())->run(static fn () => $listener->handle($event));
 		} else {
 			$listener->handle($event);
 		}
