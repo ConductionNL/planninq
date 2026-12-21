@@ -33,6 +33,7 @@ declare(strict_types=1);
 namespace OCA\Planninq\Service;
 
 use Psr\Container\ContainerInterface;
+use ReflectionClass;
 use Throwable;
 
 /**
@@ -157,13 +158,13 @@ final class OpenRegisterSystemScope {
 	 * @return object|null The instance, or null when the class is absent or has no usable constructor.
 	 */
 	private function sharedInstance(): ?object {
-		if (class_exists(self::CONTEXT) === false) {
+		$class = (string)constant(self::class . '::CONTEXT');
+		if (class_exists($class) === false) {
 			return null;
 		}
 
 		try {
-			$class   = (string)constant(self::class . '::CONTEXT');
-			$context = new $class();
+			$context = (new ReflectionClass($class))->newInstance();
 		} catch (Throwable) {
 			return null;
 		}
