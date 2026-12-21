@@ -38,6 +38,7 @@ use Psr\Log\LoggerInterface;
 
 /**
  * @covers \OCA\Planninq\Service\DemoDataService
+ * @uses   \OCA\Planninq\Service\OpenRegisterAppImport
  */
 final class DemoDataInstallGoldenTest extends TestCase {
 
