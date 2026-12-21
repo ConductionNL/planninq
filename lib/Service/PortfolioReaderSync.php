@@ -128,8 +128,7 @@ class PortfolioReaderSync {
 			$calls = new ObjectServiceCalls(
 				objectService: $objectService,
 				register: ProjectMembershipServiceInterface::REGISTER,
-				schema: ProjectMembershipServiceInterface::PROJECT_SCHEMA,
-				systemScope: $this->systemScope
+				schema: ProjectMembershipServiceInterface::PROJECT_SCHEMA, systemScope: $this->systemScope
 			);
 		}
 

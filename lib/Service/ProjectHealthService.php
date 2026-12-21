@@ -253,8 +253,7 @@ class ProjectHealthService {
 			$calls = new ObjectServiceCalls(
 				objectService: $this->container->get('OCA\\OpenRegister\\Service\\ObjectService'),
 				register: ProjectMembershipService::REGISTER,
-				schema: ProjectMembershipService::PROJECT_SCHEMA,
-				systemScope: $this->systemScope
+				schema: ProjectMembershipService::PROJECT_SCHEMA, systemScope: $this->systemScope
 			);
 			if ($calls->hasSystemScope() === false) {
 				$this->logger->warning('Planninq: OpenRegister has no system-operation scope, so a project status was not copied', ['project' => $projectId]);
