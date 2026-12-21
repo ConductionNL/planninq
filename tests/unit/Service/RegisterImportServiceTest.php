@@ -37,6 +37,7 @@ use ReflectionMethod;
 
 /**
  * @covers \OCA\Planninq\Service\RegisterImportService
+ * @uses   \OCA\Planninq\Service\OpenRegisterAppImport
  *
  * @spec openspec/changes/retrofit-2026-05-24-annotate-planix/tasks.md#task-2
  */
