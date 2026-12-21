@@ -33,7 +33,6 @@ declare(strict_types=1);
 namespace OCA\Planninq\Service;
 
 use Psr\Container\ContainerInterface;
-use ReflectionClass;
 use Throwable;
 
 /**
@@ -164,7 +163,7 @@ final class OpenRegisterSystemScope {
 		}
 
 		try {
-			$context = (new ReflectionClass($class))->newInstance();
+			$context = new $class();
 		} catch (Throwable) {
 			return null;
 		}
