@@ -42,6 +42,7 @@ use OCA\Planninq\Tests\Unit\Support\LegacyObjectArgs;
 /**
  * @covers \OCA\Planninq\Service\CaseHandoverService
  * @uses   \OCA\Planninq\Exception\CaseHandoverException
+ * @uses \OCA\Planninq\Service\OpenRegisterSystemScope
  */
 final class CaseHandoverGoldenTest extends TestCase {
 

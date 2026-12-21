@@ -33,7 +33,8 @@ test.describe('Board as a list', () => {
 		await openFixtureProjectBoard(page)
 		await expect(page.getByTestId('task-card').first()).toBeVisible()
 		const chips = page.getByTestId('label-filter-chip')
-		test.skip(await chips.count() < 2, 'the seed carries no label to filter by')
+		// 'All labels' plus the seeded E2E Bug label: two chips at least after seeding.
+		await expect(chips.nth(1)).toBeVisible()
 		await chips.nth(1).click()
 		const cards = await page.getByTestId('task-card').count()
 		await page.getByTestId('view-list').click()

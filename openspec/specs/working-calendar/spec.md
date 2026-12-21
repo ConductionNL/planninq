@@ -28,6 +28,7 @@ The admin settings MUST let an admin choose the working weekdays (default Monday
 - **GIVEN** an admin client
 - **WHEN** it posts `non_working_days` with a value that is not a list of dated entries
 - **THEN** the stored value is unchanged and the rejection is logged
+- @e2e exclude An admin API call with no screen (the settings page sends only well-formed lists); covered by tests/unit/Service/WorkingCalendarServiceTest.php::testNonWorkingDaysRejectsMalformedValue (phpunit)
 
 ### Requirement: Dates set on the timeline land on working days
 

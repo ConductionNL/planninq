@@ -48,6 +48,7 @@ The system MUST turn a mail sent to a project's address, or to the mailbox with 
 - **GIVEN** a message whose task was created but which was not yet moved out of the inbox
 - **WHEN** the intake job runs again
 - **THEN** no second task is created and the message is moved to "Processed"
+- @e2e exclude The intake is a background job reading an IMAP mailbox the CI e2e run does not have, with no screen; covered by tests/unit/Service/MailIntakeServiceTest.php::testSameMessageIdCreatesNoSecondTask (phpunit)
 
 ### Requirement: Mail that may not create a task is set aside
 
@@ -58,12 +59,14 @@ The system MUST NOT create a task from a mail whose sender is not a member of th
 - **GIVEN** a mail to planninq+VC@gemeente.nl from an address that belongs to no Nextcloud user
 - **WHEN** the intake job runs
 - **THEN** no task is created, the mail is in "Rejected" and no reply is sent
+- @e2e exclude The intake is a background job reading an IMAP mailbox the CI e2e run does not have, with no screen; covered by tests/unit/Service/MailIntakeServiceTest.php::testNonMemberSenderIsRejectedWithoutReply (phpunit)
 
 #### Scenario: A mail with a failed signature check is rejected
 
 - **GIVEN** "Only accept mail that passed SPF and DKIM" on, and a mail from Anna's address whose authentication results show a DKIM failure
 - **WHEN** the intake job runs
 - **THEN** no task is created and the mail is in "Rejected"
+- @e2e exclude The intake is a background job reading an IMAP mailbox the CI e2e run does not have, with no screen; covered by tests/unit/Service/MailIntakeServiceTest.php::testFailedDkimIsRejected (phpunit)
 
 #### Scenario: A member mailing an unknown project is told so
 
@@ -71,3 +74,4 @@ The system MUST NOT create a task from a mail whose sender is not a member of th
 - **WHEN** the intake job runs
 - **THEN** no task is created
 - **AND** Anna gets a reply "No project has the key XYZ."
+- @e2e exclude The intake is a background job reading an IMAP mailbox the CI e2e run does not have, with no screen; covered by tests/unit/Service/MailIntakeServiceTest.php::testUnknownProjectRepliesToMember (phpunit)

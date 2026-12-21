@@ -285,6 +285,8 @@ class ProjectActionServiceTest extends TestCase {
 
 	/**
 	 * A run of new dates is written whole, or not at all when it would break a blocking link or leave the project.
+	 *
+	 * @spec openspec/specs/gantt-timeline-view/spec.md#scenario-a-run-that-breaks-a-link-writes-nothing
 	 */
 	public function testAScheduleRunIsWrittenWholeOrNotAtAll(): void {
 		$this->objects->seed('task', 'design', ['title' => 'Design', 'status' => 'open', 'project' => 'proj-a', 'startDate' => '2026-11-02', 'dueDate' => '2026-11-06']);
@@ -330,6 +332,8 @@ class ProjectActionServiceTest extends TestCase {
 
 	/**
 	 * A checked run is written in order and stops at the first write that fails, reporting it; the tasks before it stay moved.
+	 *
+	 * @spec openspec/specs/gantt-timeline-view/spec.md#scenario-a-write-run-stops-at-the-first-failure-and-reports-it
 	 */
 	public function testAScheduleRunStopsAtTheFirstFailedWriteAndReportsIt(): void {
 		$this->objects->seed('task', 'design', ['title' => 'Design', 'status' => 'open', 'project' => 'proj-a', 'startDate' => '2026-11-02', 'dueDate' => '2026-11-06']);

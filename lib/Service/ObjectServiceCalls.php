@@ -45,23 +45,18 @@ use RuntimeException;
 final class ObjectServiceCalls {
 
 	/**
-	 * OpenRegister's system-operation scope, absent on older OpenRegister versions.
-	 *
-	 * @var string
-	 */
-	private const OR_SYSTEM_CONTEXT = 'OCA\\OpenRegister\\Service\\SystemOperationContext';
-
-	/**
 	 * Constructor.
 	 *
 	 * @param object $objectService OpenRegister's ObjectService.
 	 * @param string $register      The register slug.
 	 * @param string $schema        The schema slug.
+	 * @param OpenRegisterSystemScope $systemScope OpenRegister's system-operation scope, through its contract.
 	 */
 	public function __construct(
 		private object $objectService,
 		private string $register,
 		private string $schema,
+		private readonly OpenRegisterSystemScope $systemScope = new OpenRegisterSystemScope(),
 	) {
 	}//end __construct()
 
@@ -117,7 +112,7 @@ final class ObjectServiceCalls {
 	 * @spec openspec/changes/archive/2026-11-24-adopt-cnapproot-manifest-shell/tasks.md#task-5.1
 	 */
 	public function hasSystemScope(): bool {
-		return class_exists(self::OR_SYSTEM_CONTEXT);
+		return $this->systemScope->available();
 	}//end hasSystemScope()
 
 	/**
@@ -140,14 +135,14 @@ final class ObjectServiceCalls {
 			throw new RuntimeException('OpenRegister has no system-operation scope.');
 		}
 
-		$class         = self::OR_SYSTEM_CONTEXT;
+		$scope         = $this->systemScope;
 		$objectService = $this->objectService;
 		$options       = new OpenRegisterValue\ObjectSaveOptions(
 			target: $this->target(),
 			uuid: $uuid,
 			policy: new OpenRegisterValue\SavePolicy(silent: true, validation: false)
 		);
-		$class::run(
+		$scope->run(
 			static fn () => $objectService->saveObject(object: $data, options: $options, _rbac: false, _multitenancy: false)
 		);
 	}//end saveInSystemScope()

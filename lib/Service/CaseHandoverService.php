@@ -90,12 +90,6 @@ class CaseHandoverService {
 	 */
 	private const METADATA_FILE = 'project-metadata.json';
 
-	/**
-	 * OpenRegister's system-operation scope, by name.
-	 *
-	 * @var string
-	 */
-	private const OR_SYSTEM_CONTEXT = 'OCA\\OpenRegister\\Service\\SystemOperationContext';
 
 	/**
 	 * Constructor.
@@ -104,12 +98,14 @@ class CaseHandoverService {
 	 * @param IAppManager        $appManager  Tells whether the case app is installed.
 	 * @param IUserSession       $userSession The acting user.
 	 * @param LoggerInterface    $logger      The logger.
+	 * @param OpenRegisterSystemScope $systemScope OpenRegister's system-operation scope, through its contract.
 	 */
 	public function __construct(
 		private ContainerInterface $container,
 		private IAppManager $appManager,
 		private IUserSession $userSession,
 		private LoggerInterface $logger,
+		private readonly OpenRegisterSystemScope $systemScope = new OpenRegisterSystemScope(),
 	) {
 	}//end __construct()
 
@@ -463,9 +459,9 @@ class CaseHandoverService {
 			object: $data,
 			options: new ObjectSaveOptions(target: new ObjectFindTarget(register: self::REGISTER, schema: 'project'), uuid: $projectId)
 		);
-		$class         = self::OR_SYSTEM_CONTEXT;
-		if (class_exists($class) === true) {
-			$class::run($save);
+		$scope         = $this->systemScope;
+		if ($scope->available() === true) {
+			$scope->run($save);
 			return;
 		}
 

@@ -35,6 +35,7 @@ use Random\Randomizer;
  * stored reports with and without the report being saved.
  *
  * @covers \OCA\Planninq\Service\ProjectHealthService
+ * @uses \OCA\Planninq\Service\OpenRegisterSystemScope
  */
 class ProjectHealthGoldenTest extends TestCase {
 

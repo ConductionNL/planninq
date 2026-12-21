@@ -61,6 +61,13 @@ class ProjectReferenceLookup {
 	private const OBJECT_SERVICE = 'OCA\\OpenRegister\\Service\\ObjectService';
 
 	/**
+	 * The register this lookup reads.
+	 *
+	 * @var string
+	 */
+	private const REGISTER = 'planninq';
+
+	/**
 	 * Where the client a project names lives.
 	 *
 	 * @var string[]
@@ -142,21 +149,34 @@ class ProjectReferenceLookup {
 				return null;
 			}
 
-			$phases = $this->rows(register: 'planninq', schema: 'projectPhase', filters: ['project' => $project['id']]);
-			$tasks  = $this->rows(register: 'planninq', schema: 'task', filters: ['project' => $project['id']]);
+			$phases = $this->rows(schema: 'projectPhase', filters: ['project' => $project['id']]);
+			$tasks  = $this->rows(schema: 'task', filters: ['project' => $project['id']]);
 		} catch (Throwable $e) {
 			$this->logger->warning('Planninq: a reference lookup could not read', ['exception' => $e->getMessage()]);
 			return null;
 		}
 
 		$words = (self::WORDS[$locale] ?? self::WORDS['nl']);
-		if ($today === '') {
-			$today = (new DateTimeImmutable('now', new DateTimeZone('Europe/Amsterdam')))->format('Y-m-d');
+		$today = self::dayOr(today: $today);
+		$next  = $this->nextFacts(next: $this->nextTask(tasks: $tasks, today: $today), words: $words, today: $today);
+
+		return $this->view(project: $project, phases: $phases, nextFacts: $next, words: $words);
+	}//end answer()
+
+	/**
+	 * The given day, or today in Amsterdam when none is given.
+	 *
+	 * @param string $today Today as Y-m-d, or empty.
+	 *
+	 * @return string Y-m-d.
+	 */
+	private static function dayOr(string $today): string {
+		if ($today !== '') {
+			return $today;
 		}
 
-		$next = $this->nextFacts(next: $this->nextTask(tasks: $tasks, today: $today), words: $words, today: $today);
-		return $this->view(project: $project, phases: $phases, words: $words, nextFacts: $next);
-	}//end answer()
+		return (new DateTimeImmutable('now', new DateTimeZone('Europe/Amsterdam')))->format('Y-m-d');
+	}//end dayOr()
 
 	/**
 	 * The one project with this reference whose client lives at this postcode.
@@ -167,7 +187,7 @@ class ProjectReferenceLookup {
 	 * @return array<string, mixed>|null The project's data with its `id`.
 	 */
 	private function projectFor(string $reference, string $postcode): ?array {
-		$found = $this->rows(register: 'planninq', schema: 'project', filters: ['clientReference' => $reference]);
+		$found = $this->rows(schema: 'project', filters: ['clientReference' => $reference]);
 		if (count($found) !== 1 || strtoupper((string)($found[0]['clientReference'] ?? '')) !== $reference) {
 			return null;
 		}
@@ -227,14 +247,14 @@ class ProjectReferenceLookup {
 	/**
 	 * The page: title, facts and the steps.
 	 *
-	 * @param array<string, mixed>              $project   The project.
-	 * @param array<int, array<string, mixed>>  $phases    Its phases.
-	 * @param array<string, string>             $words     The words.
-	 * @param array<int, array<string, string>> $nextFacts The next-appointment facts.
+	 * @param array<string, mixed>                            $project   The project.
+	 * @param array<int, array<string, mixed>>                $phases    Its phases.
+	 * @param array<int, array{label: string, value: string}> $nextFacts The next appointment facts.
+	 * @param array<string, string>                           $words     The words.
 	 *
 	 * @return array<string, mixed>
 	 */
-	private function view(array $project, array $phases, array $words, array $nextFacts): array {
+	private function view(array $project, array $phases, array $nextFacts, array $words): array {
 		usort($phases, static fn (array $a, array $b): int => ((int)($a['order'] ?? 0) <=> (int)($b['order'] ?? 0)));
 
 		$facts = [['label' => $words['reference'], 'value' => (string)$project['clientReference']]];
@@ -392,17 +412,16 @@ class ProjectReferenceLookup {
 	}//end steps()
 
 	/**
-	 * The rows of one schema matching the filters, read as the system, as plain data with `id`.
+	 * The rows of one planninq schema matching the filters, read as the system, as plain data with `id`.
 	 *
-	 * @param string               $register The register slug.
-	 * @param string               $schema   The schema slug.
-	 * @param array<string, mixed> $filters  The filters.
+	 * @param string               $schema  The schema slug.
+	 * @param array<string, mixed> $filters The filters.
 	 *
 	 * @return array<int, array<string, mixed>>
 	 */
-	private function rows(string $register, string $schema, array $filters): array {
+	private function rows(string $schema, array $filters): array {
 		$results = $this->container->get(self::OBJECT_SERVICE)->searchObjectsBySlug(
-			target: new RegisterSchemaSlugs(register: $register, schema: $schema),
+			target: new RegisterSchemaSlugs(register: self::REGISTER, schema: $schema),
 			filters: $filters,
 			_rbac: false,
 			_multitenancy: false

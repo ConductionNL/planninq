@@ -116,10 +116,10 @@ behavior.
 - AND the URL MUST reflect the active filter (for shareable filtered views)
 
 #### Scenario: Drag task from backlog to board
-- GIVEN the backlog panel is open alongside the board
-- WHEN a user drags a task from the backlog into a board column
+- GIVEN the backlog tab lists a task
+- WHEN a user chooses a column in the task's "Task actions" menu (backlog rows are not draggable)
 - THEN the system MUST assign the task to that column
-- AND the task MUST disappear from the backlog panel
+- AND the task MUST disappear from the backlog list
 
 #### Scenario: Delete column with tasks
 - GIVEN a column contains one or more tasks

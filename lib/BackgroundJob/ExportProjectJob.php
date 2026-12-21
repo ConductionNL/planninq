@@ -227,21 +227,35 @@ class ExportProjectJob extends QueuedJob {
 		try {
 			return $this->deliver(request: $request, started: $this->time->getDateTime());
 		} catch (\Throwable $e) {
-			// The export gate refused before any file was placed; anything else may have left one.
-			if ($e instanceof ProjectExportException === false) {
-				$this->remove(file: $request->target);
-			} else {
-				// A refusal after the project was read still names the project by its title.
-				$request->adopt(content: ['title' => $e->getProjectTitle()]);
-			}
-
-			$this->fail(request: $request, reason: self::reasonOf(error: $e), error: $e);
+			$this->settleFailure(request: $request, error: $e);
 		} finally {
 			$request->removeLocal();
 		}
 
 		return null;
 	}//end exportAs()
+
+	/**
+	 * Settle a failed export: name the project on a refusal, remove a placed zip otherwise, and report it.
+	 *
+	 * @param ExportRequest $request The export.
+	 * @param \Throwable    $error   Why it failed.
+	 *
+	 * @return void
+	 */
+	private function settleFailure(ExportRequest $request, \Throwable $error): void {
+		// The export gate refused before any file was placed; anything else may have left one.
+		if ($error instanceof ProjectExportException === true) {
+			// A refusal after the project was read still names the project by its title.
+			$request->adopt(content: ['title' => $error->getProjectTitle()]);
+		}
+
+		if ($error instanceof ProjectExportException === false) {
+			$this->remove(file: $request->target);
+		}
+
+		$this->fail(request: $request, reason: self::reasonOf(error: $error), error: $error);
+	}//end settleFailure()
 
 	/**
 	 * Why an export failed, as the notification and the audit trail name it.

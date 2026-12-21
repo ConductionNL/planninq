@@ -43,7 +43,13 @@ test.describe('Project delivery terms in the list', () => {
 		try {
 			const title = `Klant ${RUN}`
 			const id = await createObject(api, 'project', {
-				title, status: 'active', managers: [ADMIN_USER], members: [ADMIN_USER], billable: true, budgetAmount: 56000, billingModel: 'fixedPrice',
+				title,
+				status: 'active',
+				managers: [ADMIN_USER],
+				members: [ADMIN_USER],
+				billable: true,
+				budgetAmount: 56000,
+				billingModel: 'fixedPrice',
 			})
 			made.push(['project', id])
 			const stored = await (await api.get(`/index.php/apps/openregister/api/objects/planninq/project/${id}`)).json()
@@ -52,7 +58,7 @@ test.describe('Project delivery terms in the list', () => {
 			await page.goto(new URL('projects', PLANNINQ_ROOT).toString())
 			const row = page.locator('li', { hasText: title })
 			await expect(row).toContainText('Billable')
-			await expect(row.getByLabel(/^Budget:/)).toContainText(/56[.,  ]?000/)
+			await expect(row.getByLabel(/^Budget:/)).toContainText(/56[.,\u202f\u00a0]?000/)
 		} finally {
 			await removeObjects(api, made)
 			await api.dispose()

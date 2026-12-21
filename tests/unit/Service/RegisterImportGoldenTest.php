@@ -35,6 +35,7 @@ use OCA\Planninq\Tests\Unit\Support\LegacyObjectArgs;
 
 /**
  * @covers \OCA\Planninq\Service\RegisterImportService
+ * @uses   \OCA\Planninq\Service\OpenRegisterAppImport
  */
 final class RegisterImportGoldenTest extends TestCase {
 

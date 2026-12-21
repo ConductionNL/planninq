@@ -20,35 +20,47 @@
 // dashboard widget TYPE resolves against the library's own widget catalog via
 // registerDashboardWidget() in main.js; this registry is for page components
 // and slot overrides only.
-import TimetableScenarioCompare from './components/TimetableScenarioCompare.vue'
-import TimetableScenarioSections from './components/TimetableScenarioSections.vue'
-import TimetableWishDialog from './dialogs/TimetableWishDialog.vue'
-import Boards from './views/Boards.vue'
-import MyCalendar from './views/MyCalendar.vue'
-import MyReports from './views/MyReports.vue'
-import MyWork from './views/MyWork.vue'
-import Portfolio from './views/Portfolio.vue'
-import PortfolioFinance from './views/PortfolioFinance.vue'
-import PortfolioFlow from './views/PortfolioFlow.vue'
-import PortfolioStatus from './views/PortfolioStatus.vue'
-import PortfolioTimeline from './views/PortfolioTimeline.vue'
-import ProjectBacklog from './views/ProjectBacklog.vue'
-import ProjectBoard from './views/ProjectBoard.vue'
-import ProjectCalendar from './views/ProjectCalendar.vue'
-import ProjectFinance from './views/ProjectFinance.vue'
-import ProjectFlow from './views/ProjectFlow.vue'
-import ProjectList from './views/ProjectList.vue'
-import ProjectLog from './views/ProjectLog.vue'
-import ProjectOverview from './views/ProjectOverview.vue'
-import ProjectPhases from './views/ProjectPhases.vue'
-import ProjectRisks from './views/ProjectRisks.vue'
-import ProjectStatus from './views/ProjectStatus.vue'
-import ProjectsView from './views/ProjectsView.vue'
-import ProjectTimeline from './views/ProjectTimeline.vue'
-import ProjectWiki from './views/ProjectWiki.vue'
-import ReportPage from './views/ReportPage.vue'
-import TaskDetail from './views/TaskDetail.vue'
-import Timesheet from './views/Timesheet.vue'
+import { defineAsyncComponent } from 'vue'
+
+/**
+ * One registry component, loaded on first render (PERF-HANDOFF fleet lazy
+ * registry, pipelinq#4543): keeps every page out of planninq-main.js, so a
+ * page downloads only its own code.
+ *
+ * @param {() => Promise<object>} loader Dynamic import of the component's SFC.
+ * @return {object} An async component.
+ */
+const lazy = (loader) => defineAsyncComponent(loader)
+
+const TimetableScenarioCompare = lazy(() => import('./components/TimetableScenarioCompare.vue'))
+const TimetableScenarioSections = lazy(() => import('./components/TimetableScenarioSections.vue'))
+const TimetableWishDialog = lazy(() => import('./dialogs/TimetableWishDialog.vue'))
+const Boards = lazy(() => import('./views/Boards.vue'))
+const MyCalendar = lazy(() => import('./views/MyCalendar.vue'))
+const MyReports = lazy(() => import('./views/MyReports.vue'))
+const MyWork = lazy(() => import('./views/MyWork.vue'))
+const Portfolio = lazy(() => import('./views/Portfolio.vue'))
+const PortfolioFinance = lazy(() => import('./views/PortfolioFinance.vue'))
+const PortfolioFlow = lazy(() => import('./views/PortfolioFlow.vue'))
+const PortfolioStatus = lazy(() => import('./views/PortfolioStatus.vue'))
+const PortfolioTimeline = lazy(() => import('./views/PortfolioTimeline.vue'))
+const ProjectBacklog = lazy(() => import('./views/ProjectBacklog.vue'))
+const ProjectBoard = lazy(() => import('./views/ProjectBoard.vue'))
+const ProjectCalendar = lazy(() => import('./views/ProjectCalendar.vue'))
+const ProjectFinance = lazy(() => import('./views/ProjectFinance.vue'))
+const ProjectFlow = lazy(() => import('./views/ProjectFlow.vue'))
+const ProjectList = lazy(() => import('./views/ProjectList.vue'))
+const ProjectLog = lazy(() => import('./views/ProjectLog.vue'))
+const ProjectOverview = lazy(() => import('./views/ProjectOverview.vue'))
+const ProjectPhases = lazy(() => import('./views/ProjectPhases.vue'))
+const ProjectRisks = lazy(() => import('./views/ProjectRisks.vue'))
+const ProjectStatus = lazy(() => import('./views/ProjectStatus.vue'))
+const ProjectsView = lazy(() => import('./views/ProjectsView.vue'))
+const ProjectTimeline = lazy(() => import('./views/ProjectTimeline.vue'))
+const ProjectWiki = lazy(() => import('./views/ProjectWiki.vue'))
+const ReportPage = lazy(() => import('./views/ReportPage.vue'))
+const TaskDetail = lazy(() => import('./views/TaskDetail.vue'))
+const Timesheet = lazy(() => import('./views/Timesheet.vue'))
 
 /**
  * A routed page component — the target of a manifest `type:"custom"` page.

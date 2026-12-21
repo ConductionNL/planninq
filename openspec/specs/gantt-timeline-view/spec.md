@@ -28,12 +28,14 @@ API with the caller's own rights.
 - **GIVEN** a caller with no access to a project
 - **WHEN** they request that project's timeline
 - **THEN** the system MUST NOT return its tasks (RBAC-scoped through `ObjectService`)
+- @e2e exclude Needs a second account without access the CI e2e run does not have; covered by tests/unit/Controller/TimelineControllerTest.php::testInaccessibleProjectReturns403 (phpunit)
 
 #### Scenario: The timeline endpoint writes nothing
 
 - **GIVEN** a project member
 - **WHEN** they call GET /apps/planninq/api/projects/{projectId}/timeline
 - **THEN** no task, dependency or other object is created, updated or deleted
+- @e2e exclude An API property with no screen; covered by tests/unit/Controller/TimelineControllerTest.php::testTimelineEndpointWritesNothing (phpunit)
 
 ### Requirement: The timeline renders the existing dependency links, not a new copy
 
@@ -151,11 +153,15 @@ stopped at and how many were written. The timeline MUST tell the member where th
 
 #### Scenario: A run that breaks a link writes nothing
 
+- @e2e exclude server-side run check, covered by tests/unit/Service/ProjectActionServiceTest.php::testAScheduleRunIsWrittenWholeOrNotAtAll (phpunit)
+
 - **GIVEN** task Design blocking task Build, which starts Monday 9 November 2026
 - **WHEN** a member's run moves Design's due date to Tuesday 10 November and leaves Build alone
 - **THEN** the server refuses the run with a conflict and Design keeps its due date
 
 #### Scenario: A write run stops at the first failure and reports it
+
+- @e2e exclude a refused OpenRegister write cannot be staged in the browser suite; covered by tests/unit/Service/ProjectActionServiceTest.php::testAScheduleRunStopsAtTheFirstFailedWriteAndReportsIt (phpunit) and the timeline message by tests/vitest/scheduling.spec.js 'write run stops at the first failure and reports it' (vitest)
 
 - **GIVEN** a run moving Design, Build and Test, and OpenRegister refuses the write of Build
 - **WHEN** the member chooses "Move all"

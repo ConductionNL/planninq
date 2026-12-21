@@ -72,6 +72,7 @@ any registered schema/register pair without duplicating fetch plumbing.
 - WHEN `configure({ baseUrl, schemaBaseUrl })` is called
 - THEN the store MUST persist `baseUrl` and `schemaBaseUrl` for use by
   subsequent fetches
+- @e2e exclude A store action with no screen of its own; covered by tests/vitest/legacyObjectStore.spec.js 'keeps the base URLs configure() is given' (vitest)
 
 #### Scenario: Register an object type
 
@@ -79,6 +80,7 @@ any registered schema/register pair without duplicating fetch plumbing.
 - WHEN `registerObjectType(type, schema, register)` is called
 - THEN the store MUST record the `{ schema, register }` pair under `type`
 - AND it MUST initialise an empty objects array for that type if none exists
+- @e2e exclude A store action with no screen of its own; covered by tests/vitest/legacyObjectStore.spec.js 'records a registered type and gives it an empty list once' (vitest)
 
 #### Scenario: Fetch a typed collection
 
@@ -92,6 +94,7 @@ any registered schema/register pair without duplicating fetch plumbing.
   issuing a request
 - AND on a network/parse error it MUST log the error and return an empty array
 - AND it MUST toggle the per-type `loading` flag around the request
+- @e2e exclude Store behaviour on unregistered types and network errors cannot be provoked on the e2e stack; covered by tests/vitest/legacyObjectStore.spec.js (the fetch, raw-answer, unregistered-type and network-error cases) (vitest)
 
 ---
 
@@ -112,6 +115,7 @@ configured data layer.
 - AND it MUST await `settingsStore.fetchSettings()` so OpenRegister
   availability and admin flags are known before render
 - AND it MUST return the settings and object store handles
+- @e2e exclude A boot routine with no screen of its own; covered by tests/vitest/initializeStores.spec.js 'configures both object stores against OpenRegister, then loads the settings' (vitest)
 
 #### Notes
 

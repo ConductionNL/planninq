@@ -43,6 +43,7 @@ declare(strict_types=1);
 
 namespace OCA\Planninq\Listener;
 
+use OCA\Planninq\Service\OpenRegisterSystemScope;
 use OCA\OpenRegister\Event\ObjectCreatingEvent;
 use OCA\OpenRegister\Event\ObjectUpdatingEvent;
 use OCA\Planninq\Kernel\Contracts\TaskScopeResolverInterface;
@@ -90,12 +91,6 @@ class TimeEntryGuardListener implements IEventListener {
 	 */
 	private const MANAGER_GROUPS = ['ownerGroups', 'managerGroups'];
 
-	/**
-	 * OpenRegister's system-operation flag, set during imports.
-	 *
-	 * @var string
-	 */
-	private const OR_SYSTEM_CONTEXT = 'OCA\\OpenRegister\\Service\\SystemOperationContext';
 
 	/**
 	 * Constructor.
@@ -104,12 +99,14 @@ class TimeEntryGuardListener implements IEventListener {
 	 * @param TaskScopeResolverInterface        $scopeResolver Tells a planninq time entry from any other object.
 	 * @param IUserSession                      $userSession   The caller.
 	 * @param IGroupManager                     $groupManager  Tells an admin and the caller's groups.
+	 * @param OpenRegisterSystemScope $systemScope OpenRegister's system-operation scope, through its contract.
 	 */
 	public function __construct(
 		private ProjectMembershipServiceInterface $membership,
 		private TaskScopeResolverInterface $scopeResolver,
 		private IUserSession $userSession,
 		private IGroupManager $groupManager,
+		private readonly OpenRegisterSystemScope $systemScope = new OpenRegisterSystemScope(),
 	) {
 	}//end __construct()
 
@@ -338,8 +335,8 @@ class TimeEntryGuardListener implements IEventListener {
 	 */
 	private function caller(): ?IUser {
 		$user  = $this->userSession->getUser();
-		$class = self::OR_SYSTEM_CONTEXT;
-		if ($user === null || (class_exists($class) === true && $class::isActive() === true)) {
+		$scope = $this->systemScope;
+		if ($user === null || ($scope->available() === true && $scope->isActive() === true)) {
 			return null;
 		}
 
