@@ -50,12 +50,14 @@ class PortfolioReaderSync {
 	 * @param FinanceLineService                $finance    Keeps the access copies on the projects' finance lines.
 	 * @param OpenRegisterObjects               $openRegister Locates OpenRegister's ObjectService.
 	 * @param LoggerInterface                   $logger     The logger.
+	 * @param OpenRegisterSystemScope           $systemScope OpenRegister's system-operation scope, through its contract.
 	 */
 	public function __construct(
 		private ProjectMembershipServiceInterface $membership,
 		private FinanceLineService $finance,
 		private OpenRegisterObjects $openRegister,
 		private LoggerInterface $logger,
+		private readonly OpenRegisterSystemScope $systemScope = new OpenRegisterSystemScope(),
 	) {
 	}//end __construct()
 
@@ -126,7 +128,8 @@ class PortfolioReaderSync {
 			$calls = new ObjectServiceCalls(
 				objectService: $objectService,
 				register: ProjectMembershipServiceInterface::REGISTER,
-				schema: ProjectMembershipServiceInterface::PROJECT_SCHEMA
+				schema: ProjectMembershipServiceInterface::PROJECT_SCHEMA,
+				systemScope: $this->systemScope
 			);
 		}
 

@@ -54,6 +54,7 @@ declare(strict_types=1);
 
 namespace OCA\Planninq\Listener;
 
+use OCA\Planninq\Service\OpenRegisterSystemScope;
 use OCA\OpenRegister\Event\ObjectCreatingEvent;
 use OCA\OpenRegister\Event\ObjectUpdatingEvent;
 use OCA\Planninq\Kernel\Contracts\TaskScopeResolverInterface;
@@ -99,12 +100,6 @@ class ProjectMemberAccessListener implements IEventListener {
 		'wikiPage',
 	];
 
-	/**
-	 * OpenRegister's ambient system-operation marker, by name.
-	 *
-	 * @var string
-	 */
-	private const OR_SYSTEM_CONTEXT = 'OCA\\OpenRegister\\Service\\SystemOperationContext';
 
 	/**
 	 * Constructor.
@@ -114,6 +109,7 @@ class ProjectMemberAccessListener implements IEventListener {
 	 * @param IUserSession $userSession The acting user.
 	 * @param IGroupManager $groupManager Tells whether the acting user is an admin.
 	 * @param LoggerInterface $logger The logger.
+	 * @param OpenRegisterSystemScope $systemScope OpenRegister's system-operation scope, through its contract.
 	 */
 	public function __construct(
 		private ProjectMembershipServiceInterface $membership,
@@ -121,6 +117,7 @@ class ProjectMemberAccessListener implements IEventListener {
 		private IUserSession $userSession,
 		private IGroupManager $groupManager,
 		private LoggerInterface $logger,
+		private readonly OpenRegisterSystemScope $systemScope = new OpenRegisterSystemScope(),
 	) {
 	}//end __construct()
 
@@ -399,8 +396,8 @@ class ProjectMemberAccessListener implements IEventListener {
 	 * @return bool
 	 */
 	private function isSystemOperation(): bool {
-		$class = self::OR_SYSTEM_CONTEXT;
+		$scope = $this->systemScope;
 
-		return (class_exists($class) === true && $class::isActive() === true);
+		return ($scope->available() === true && $scope->isActive() === true);
 	}//end isSystemOperation()
 }//end class

@@ -60,12 +60,6 @@ class ProjectHealthService {
 	 */
 	public const STATUSES = ['onTrack', 'atRisk', 'offTrack'];
 
-	/**
-	 * OpenRegister's system-operation scope, by name, so planninq has no compile-time dependency on it.
-	 *
-	 * @var string
-	 */
-	private const OR_SYSTEM_CONTEXT = 'OCA\\OpenRegister\\Service\\SystemOperationContext';
 
 	/**
 	 * Constructor.
@@ -73,11 +67,13 @@ class ProjectHealthService {
 	 * @param ProjectMembershipServiceInterface $membership Reads reports and projects as the system.
 	 * @param ContainerInterface                $container  Resolves OpenRegister's ObjectService for the write.
 	 * @param LoggerInterface                   $logger     The logger.
+	 * @param OpenRegisterSystemScope $systemScope OpenRegister's system-operation scope, through its contract.
 	 */
 	public function __construct(
 		private ProjectMembershipServiceInterface $membership,
 		private ContainerInterface $container,
 		private LoggerInterface $logger,
+		private readonly OpenRegisterSystemScope $systemScope = new OpenRegisterSystemScope(),
 	) {
 	}//end __construct()
 
@@ -257,7 +253,8 @@ class ProjectHealthService {
 			$calls = new ObjectServiceCalls(
 				objectService: $this->container->get('OCA\\OpenRegister\\Service\\ObjectService'),
 				register: ProjectMembershipService::REGISTER,
-				schema: ProjectMembershipService::PROJECT_SCHEMA
+				schema: ProjectMembershipService::PROJECT_SCHEMA,
+				systemScope: $this->systemScope
 			);
 			if ($calls->hasSystemScope() === false) {
 				$this->logger->warning('Planninq: OpenRegister has no system-operation scope, so a project status was not copied', ['project' => $projectId]);
@@ -284,9 +281,9 @@ class ProjectHealthService {
 	 * @spec openspec/changes/portfolio-status-overview/tasks.md#task-1.2
 	 */
 	public function isSystemOperation(): bool {
-		$class = self::OR_SYSTEM_CONTEXT;
+		$scope = $this->systemScope;
 
-		return (class_exists($class) === true && $class::isActive() === true);
+		return ($scope->available() === true && $scope->isActive() === true);
 	}//end isSystemOperation()
 
 	/**

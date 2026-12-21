@@ -45,25 +45,20 @@ use OCP\IUserSession;
 class ProjectActionSupport {
 
 	/**
-	 * OpenRegister's system-operation scope, by name.
-	 *
-	 * @var string
-	 */
-	private const OR_SYSTEM_CONTEXT = 'OCA\\OpenRegister\\Service\\SystemOperationContext';
-
-	/**
 	 * Constructor.
 	 *
 	 * @param ProjectMembershipService $membership   Reads projects as the system.
 	 * @param OpenRegisterObjects      $objects      Finds OpenRegister's ObjectService when it is installed.
 	 * @param IUserSession             $userSession  The caller.
 	 * @param IGroupManager            $groupManager The caller's groups and admin status.
+	 * @param OpenRegisterSystemScope $systemScope OpenRegister's system-operation scope, through its contract.
 	 */
 	public function __construct(
 		private ProjectMembershipService $membership,
 		private OpenRegisterObjects $objects,
 		private IUserSession $userSession,
 		private IGroupManager $groupManager,
+		private readonly OpenRegisterSystemScope $systemScope = new OpenRegisterSystemScope(),
 	) {
 	}//end __construct()
 
@@ -250,9 +245,9 @@ class ProjectActionSupport {
 	 * @spec openspec/specs/projects/spec.md
 	 */
 	public function asSystem(callable $writes): mixed {
-		$class = self::OR_SYSTEM_CONTEXT;
-		if (class_exists($class) === true) {
-			return $class::run($writes);
+		$scope = $this->systemScope;
+		if ($scope->available() === true) {
+			return $scope->run($writes);
 		}
 
 		return $writes();

@@ -46,6 +46,7 @@ declare(strict_types=1);
 
 namespace OCA\Planninq\Listener;
 
+use OCA\Planninq\Service\OpenRegisterSystemScope;
 use OCA\OpenRegister\Event\ObjectCreatingEvent;
 use OCA\OpenRegister\Event\ObjectDeletingEvent;
 use OCA\OpenRegister\Event\ObjectUpdatingEvent;
@@ -74,12 +75,6 @@ class ProjectHierarchyGuardListener implements IEventListener {
 	 */
 	public const PORTFOLIO_SCHEMA = 'projectPortfolio';
 
-	/**
-	 * OpenRegister's system-operation scope, by name.
-	 *
-	 * @var string
-	 */
-	private const OR_SYSTEM_CONTEXT = 'OCA\\OpenRegister\\Service\\SystemOperationContext';
 
 	/**
 	 * Error code of a parent that makes a project its own ancestor.
@@ -117,6 +112,7 @@ class ProjectHierarchyGuardListener implements IEventListener {
 	 * @param ProjectRulesService               $rules         Checks a new parent and custom field values.
 	 * @param TaskScopeResolverInterface        $scopeResolver Tells a planninq schema from any other object.
 	 * @param LoggerInterface                   $logger        The logger.
+	 * @param OpenRegisterSystemScope $systemScope OpenRegister's system-operation scope, through its contract.
 	 *
 	 * @spec openspec/changes/archive/2026-11-24-adopt-cnapproot-manifest-shell/tasks.md#task-5.1
 	 */
@@ -126,6 +122,7 @@ class ProjectHierarchyGuardListener implements IEventListener {
 		private ProjectRulesService $rules,
 		private TaskScopeResolverInterface $scopeResolver,
 		private LoggerInterface $logger,
+		private readonly OpenRegisterSystemScope $systemScope = new OpenRegisterSystemScope(),
 	) {
 	}//end __construct()
 
@@ -501,8 +498,8 @@ class ProjectHierarchyGuardListener implements IEventListener {
 	 * @return bool
 	 */
 	private function isSystemOperation(): bool {
-		$class = self::OR_SYSTEM_CONTEXT;
+		$scope = $this->systemScope;
 
-		return (class_exists($class) === true && $class::isActive() === true);
+		return ($scope->available() === true && $scope->isActive() === true);
 	}//end isSystemOperation()
 }//end class
