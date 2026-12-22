@@ -253,31 +253,58 @@ class WorkItemKeyService {
 				return [];
 			}
 
-			$next = (int)($project[self::COUNTER] ?? 0);
-			if ($next < 1) {
-				$next = ($this->highestNumber(projectId: $projectId, key: $key) + 1);
-			}
-
+			$next = $this->counterStart(project: $project, projectId: $projectId, key: $key);
 			$keys = [];
 			for ($offset = 0; $offset < $count; $offset++) {
 				$keys[] = $key . '-' . ($next + $offset);
 			}
 
-			self::$counterWrites[$projectId] = true;
-			try {
-				$this->writeAsSystem(
-					target: ['schema' => ProjectMembershipServiceInterface::PROJECT_SCHEMA, 'uuid' => $projectId],
-					data: array_merge($project, [self::COUNTER => ($next + $count)])
-				);
-			} finally {
-				unset(self::$counterWrites[$projectId]);
-			}
+			$this->storeCounter(project: $project, projectId: $projectId, value: ($next + $count));
 
 			return $keys;
 		} finally {
 			$this->locking->releaseLock($path, ILockingProvider::LOCK_EXCLUSIVE);
 		}
 	}//end reserve()
+
+	/**
+	 * First number to hand out: the stored counter, or one past the highest used.
+	 *
+	 * @param array<string,mixed> $project   The project data.
+	 * @param string              $projectId The project UUID.
+	 * @param string              $key       The normalised project key.
+	 *
+	 * @return int The first number.
+	 */
+	private function counterStart(array $project, string $projectId, string $key): int {
+		$next = (int)($project[self::COUNTER] ?? 0);
+		if ($next < 1) {
+			$next = ($this->highestNumber(projectId: $projectId, key: $key) + 1);
+		}
+
+		return $next;
+	}//end counterStart()
+
+	/**
+	 * Write the project's counter without re-triggering the counter listener.
+	 *
+	 * @param array<string,mixed> $project   The project data.
+	 * @param string              $projectId The project UUID.
+	 * @param int                 $value     The new counter value.
+	 *
+	 * @return void
+	 */
+	private function storeCounter(array $project, string $projectId, int $value): void {
+		self::$counterWrites[$projectId] = true;
+		try {
+			$this->writeAsSystem(
+				target: ['schema' => ProjectMembershipServiceInterface::PROJECT_SCHEMA, 'uuid' => $projectId],
+				data: array_merge($project, [self::COUNTER => $value])
+			);
+		} finally {
+			unset(self::$counterWrites[$projectId]);
+		}
+	}//end storeCounter()
 
 	/**
 	 * Take the lock, waiting a moment for a create that holds it.
