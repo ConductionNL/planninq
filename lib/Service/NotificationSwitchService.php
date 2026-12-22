@@ -187,6 +187,19 @@ class NotificationSwitchService {
 			return;
 		}
 
+		$this->writeAssignedOverride(preferences: $preferences, userId: $userId, override: $override);
+	}//end setAssigned()
+
+	/**
+	 * Write the override for both assignment rules, logging a failed write.
+	 *
+	 * @param object     $preferences OpenRegister's preference service.
+	 * @param string     $userId      The user.
+	 * @param array|null $override    The override value, null to clear it.
+	 *
+	 * @return void
+	 */
+	private function writeAssignedOverride(object $preferences, string $userId, ?array $override): void {
 		foreach (self::ASSIGNED_RULES as $rule) {
 			try {
 				$preferences->storeOverride(
@@ -203,7 +216,7 @@ class NotificationSwitchService {
 				);
 			}
 		}
-	}//end setAssigned()
+	}//end writeAssignedOverride()
 
 	/**
 	 * OpenRegister's preference service, or null without OpenRegister.

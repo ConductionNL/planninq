@@ -156,6 +156,19 @@ class FlowController extends Controller {
 			return new JSONResponse(['error' => 'Portfolio not found or not accessible.'], Http::STATUS_FORBIDDEN);
 		}
 
+		return new JSONResponse($this->portfolioBody(objectService: $objectService, portfolioId: $portfolioId, window: $window));
+	}//end forPortfolio()
+
+	/**
+	 * The per-project flows and combined summary of a portfolio.
+	 *
+	 * @param object $objectService OpenRegister's ObjectService.
+	 * @param string $portfolioId   The portfolio's UUID.
+	 * @param array  $window        The first and last day.
+	 *
+	 * @return array The response body.
+	 */
+	private function portfolioBody(object $objectService, string $portfolioId, array $window): array {
 		$projects = $this->portfolioProjects(objectService: $objectService, portfolioId: $portfolioId);
 		$flows    = array_map(
 			fn (array $project): array => array_merge(
@@ -165,16 +178,14 @@ class FlowController extends Controller {
 			array_slice($projects, 0, self::MAX_PROJECTS)
 		);
 
-		return new JSONResponse(
-			[
-				'portfolioId' => $portfolioId,
-				'window' => ['from' => $window[0]->format('Y-m-d'), 'to' => $window[1]->format('Y-m-d')],
-				'projects' => $flows,
-				'skipped' => max(0, count($projects) - self::MAX_PROJECTS),
-				'summary' => $this->flow->summarise(finished: array_merge([], ...array_column($flows, 'finished'))),
-			]
-		);
-	}//end forPortfolio()
+		return [
+			'portfolioId' => $portfolioId,
+			'window' => ['from' => $window[0]->format('Y-m-d'), 'to' => $window[1]->format('Y-m-d')],
+			'projects' => $flows,
+			'skipped' => max(0, count($projects) - self::MAX_PROJECTS),
+			'summary' => $this->flow->summarise(finished: array_merge([], ...array_column($flows, 'finished'))),
+		];
+	}//end portfolioBody()
 
 	/**
 	 * A signed-in user and OpenRegister's ObjectService, or the error answer.
