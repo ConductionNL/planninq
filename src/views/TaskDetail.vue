@@ -1429,15 +1429,31 @@ export default {
 			}
 			const type = 'task'
 			const key = `${type}::${uuid}`
-			if (this.liveHandle && this.liveKey === key) {
-				return
-			}
-			if (this.livePendingKey === key) {
-				// A subscribe for this exact task is already in flight —
-				// re-subscribing here would leak the first handle + watcher.
+			if (this.liveSubscriptionCurrent(key)) {
 				return
 			}
 			this.releaseLiveSubscription()
+			await this.subscribeLive({ objectStore, type, uuid, key })
+		},
+
+		/**
+		 * Whether this task is already subscribed, or a subscribe for it is in flight
+		 * (re-subscribing then would leak the first handle and watcher).
+		 *
+		 * @param {string} key The subscription key, `type::uuid`.
+		 * @return {boolean}
+		 */
+		liveSubscriptionCurrent(key) {
+			return Boolean(this.liveHandle && this.liveKey === key) || this.livePendingKey === key
+		},
+
+		/**
+		 * Subscribe to the task and bridge its refetched data into the active task.
+		 *
+		 * @param {{objectStore: object, type: string, uuid: string, key: string}} target The store and the task to follow.
+		 * @return {Promise<void>}
+		 */
+		async subscribeLive({ objectStore, type, uuid, key }) {
 			try {
 				// Ensure the 'task' type is registered (with slug hints).
 				this.projectsStore._objectStore()
