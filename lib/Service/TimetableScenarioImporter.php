@@ -181,29 +181,45 @@ class TimetableScenarioImporter {
 			$subject  = (string)($session['subject'] ?? '');
 			$activity = $group.':'.$subject;
 			$counts[$activity] = (($counts[$activity] ?? 0) + 1);
+			$key  = $activity.':'.$counts[$activity];
 			$slot = $this->slotOf(session: $session, periods: $periods);
 			$room = (string)($session['roomReference'] ?? '');
-			$week['lessons'][] = [
-				'key'      => $activity.':'.$counts[$activity],
-				'activity' => $activity,
-				'group'    => $group,
-				'subject'  => $subject,
-				'teacher'  => (string)($session['teacherUserId'] ?? ($session['teacherReference'] ?? '')),
-				'roomType' => '',
-				'length'   => ($slot['length'] ?? 1),
-			];
+			$week['lessons'][]    = $this->lessonRow(session: $session, group: $group, subject: $subject, key: $key, length: ($slot['length'] ?? 1));
 			$week['rooms'][$room] = ['reference' => $room, 'capacity' => 0, 'type' => ''];
 			if ($slot === null) {
-				$week['unplaced'][] = ['lesson' => $activity.':'.$counts[$activity], 'wish' => null, 'reason' => 'offGrid'];
+				$week['unplaced'][] = ['lesson' => $key, 'wish' => null, 'reason' => 'offGrid'];
 				continue;
 			}
 
-			$week['placements'][] = ['lesson' => $activity.':'.$counts[$activity], 'period' => $slot['period'], 'room' => $room];
+			$week['placements'][] = ['lesson' => $key, 'period' => $slot['period'], 'room' => $room];
 		}//end foreach
 
 		$week['rooms'] = array_values($week['rooms']);
 		return $week;
 	}//end weekOf()
+
+	/**
+	 * One lesson row of a week, as the timetable input reads it.
+	 *
+	 * @param array<string,mixed> $session The stored lesson.
+	 * @param string              $group   The group the lesson is for.
+	 * @param string              $subject The subject taught.
+	 * @param string              $key     The unique lesson key.
+	 * @param int                 $length  The length in periods.
+	 *
+	 * @return array<string,mixed>
+	 */
+	private function lessonRow(array $session, string $group, string $subject, string $key, int $length): array {
+		return [
+			'key'      => $key,
+			'activity' => $group.':'.$subject,
+			'group'    => $group,
+			'subject'  => $subject,
+			'teacher'  => (string)($session['teacherUserId'] ?? ($session['teacherReference'] ?? '')),
+			'roomType' => '',
+			'length'   => $length,
+		];
+	}//end lessonRow()
 
 	/**
 	 * The period key and length of a stored lesson, or null when it does not start and end on period times.
