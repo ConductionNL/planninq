@@ -193,7 +193,7 @@ class ProjectHierarchyGuardListenerTest extends TestCase {
 			$this->entity(slug: 'project', uuid: self::PROJECT, data: ['portfolioReaders' => ['noor']] + $old),
 			$this->entity(slug: 'project', uuid: self::PROJECT, data: $old)
 		);
-		SystemOperationContext::run(fn () => $this->listener()->handle($event));
+		(new SystemOperationContext())->run(fn () => $this->listener()->handle($event));
 		self::assertSame([], $event->getModifiedData());
 	}//end testASystemWriteIsTrusted()
 

@@ -3,8 +3,9 @@
 /**
  * Test stub of OpenRegister's SystemOperationContext.
  *
- * Same static API as lib/Service/SystemOperationContext.php in
- * ConductionNL/openregister (run() and isActive() with a depth counter), so
+ * Same API as lib/Service/SystemOperationContext.php in
+ * ConductionNL/openregister (instance run() and isActive() over a per-request
+ * static depth counter, since openregister 23323cda), so
  * planninq's system-scoped writes can be tested without OpenRegister.
  *
  * @category Test
@@ -45,7 +46,7 @@ final class SystemOperationContext {
 	 *
 	 * @return mixed Whatever the callable returns.
 	 */
-	public static function run(callable $operation) {
+	public function run(callable $operation) {
 		self::$depth++;
 
 		try {
@@ -60,7 +61,7 @@ final class SystemOperationContext {
 	 *
 	 * @return bool
 	 */
-	public static function isActive(): bool {
+	public function isActive(): bool {
 		return self::$depth > 0;
 	}//end isActive()
 }//end class

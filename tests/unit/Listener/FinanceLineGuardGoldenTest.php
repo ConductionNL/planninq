@@ -49,6 +49,7 @@ use Psr\Log\AbstractLogger;
  * @uses   \OCA\Planninq\Listener\TaskScopeResolver
  * @uses   \OCA\Planninq\Service\ObjectRows
  * @uses \OCA\Planninq\Service\SystemObjectReader
+ * @uses   \OCA\Planninq\Service\OpenRegisterSystemScope
  */
 class FinanceLineGuardGoldenTest extends TestCase {
 	use MembershipFixture;
@@ -178,7 +179,7 @@ class FinanceLineGuardGoldenTest extends TestCase {
 		$logger   = $this->logger();
 		$listener = $this->listener(who: $who, logger: $logger);
 		if ($system === true) {
-			SystemOperationContext::run(static fn () => $listener->handle($event));
+			(new SystemOperationContext())->run(static fn () => $listener->handle($event));
 		} else {
 			$listener->handle($event);
 		}

@@ -79,12 +79,6 @@ class FinanceLineService {
 	 */
 	public const KEPT_FIELDS = ['financeReaders', 'projectOwner', 'portfolio'];
 
-	/**
-	 * OpenRegister's ambient system-operation marker, by name.
-	 *
-	 * @var string
-	 */
-	private const OR_SYSTEM_CONTEXT = 'OCA\\OpenRegister\\Service\\SystemOperationContext';
 
 	/**
 	 * Constructor.
@@ -92,11 +86,13 @@ class FinanceLineService {
 	 * @param ProjectMembershipServiceInterface $membership Reads projects and lines as the system.
 	 * @param ContainerInterface                $container  Resolves OpenRegister's ObjectService for the system write.
 	 * @param LoggerInterface                   $logger     The logger.
+	 * @param OpenRegisterSystemScope $systemScope OpenRegister's system-operation scope, through its contract.
 	 */
 	public function __construct(
 		private ProjectMembershipServiceInterface $membership,
 		private ContainerInterface $container,
 		private LoggerInterface $logger,
+		private readonly OpenRegisterSystemScope $systemScope = new OpenRegisterSystemScope(),
 	) {
 	}//end __construct()
 
@@ -235,9 +231,9 @@ class FinanceLineService {
 	 * @spec openspec/changes/portfolio-finance/tasks.md#task-1.1
 	 */
 	public function isSystemOperation(): bool {
-		$class = self::OR_SYSTEM_CONTEXT;
+		$scope = $this->systemScope;
 
-		return (class_exists($class) === true && $class::isActive() === true);
+		return ($scope->available() === true && $scope->isActive() === true);
 	}//end isSystemOperation()
 
 	/**
@@ -249,7 +245,7 @@ class FinanceLineService {
 	 * @return int 1 when written, 0 when the write failed.
 	 */
 	private function write(string $uuid, array $data): int {
-		$class = self::OR_SYSTEM_CONTEXT;
+		$scope = $this->systemScope;
 		try {
 			$objectService = $this->container->get('OCA\\OpenRegister\\Service\\ObjectService');
 			$save          = static fn () => $objectService->saveObject(
@@ -262,8 +258,8 @@ class FinanceLineService {
 				_rbac: false,
 				_multitenancy: false
 			);
-			if (class_exists($class) === true) {
-				$class::run($save);
+			if ($scope->available() === true) {
+				$scope->run($save);
 				return 1;
 			}
 

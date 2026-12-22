@@ -72,12 +72,6 @@ class WorkItemKeyService {
 	 */
 	private const LOCK_WAIT = 20000;
 
-	/**
-	 * OpenRegister's system-operation scope.
-	 *
-	 * @var string
-	 */
-	private const OR_SYSTEM_CONTEXT = 'OCA\\OpenRegister\\Service\\SystemOperationContext';
 
 	/**
 	 * Projects whose counter this request is writing right now, uuid => true.
@@ -96,12 +90,14 @@ class WorkItemKeyService {
 	 * @param ContainerInterface                $container  Resolves OpenRegister's ObjectService.
 	 * @param ILockingProvider                  $locking    The per-project counter lock.
 	 * @param LoggerInterface                   $logger     The logger.
+	 * @param OpenRegisterSystemScope $systemScope OpenRegister's system-operation scope, through its contract.
 	 */
 	public function __construct(
 		private ProjectMembershipServiceInterface $membership,
 		private ContainerInterface $container,
 		private ILockingProvider $locking,
 		private LoggerInterface $logger,
+		private readonly OpenRegisterSystemScope $systemScope = new OpenRegisterSystemScope(),
 	) {
 	}//end __construct()
 
@@ -365,14 +361,14 @@ class WorkItemKeyService {
 			_multitenancy: false
 		);
 
-		$class = self::OR_SYSTEM_CONTEXT;
-		if (class_exists($class) === false) {
+		$scope = $this->systemScope;
+		if ($scope->available() === false) {
 			$this->logger->warning('Planninq: OpenRegister has no system-operation scope; task numbers written without it', ['schema' => $schema]);
 			$write();
 			return;
 		}
 
-		$class::run($write);
+		$scope->run($write);
 	}//end writeAsSystem()
 
 	/**

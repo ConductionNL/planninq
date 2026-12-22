@@ -32,6 +32,7 @@ declare(strict_types=1);
 
 namespace OCA\Planninq\Listener;
 
+use OCA\Planninq\Service\OpenRegisterSystemScope;
 use OCA\OpenRegister\Event\ObjectCreatingEvent;
 use OCA\OpenRegister\Event\ObjectUpdatingEvent;
 use OCA\Planninq\Kernel\Contracts\TaskScopeResolverInterface;
@@ -56,22 +57,18 @@ class ReleaseShipGuardListener implements IEventListener {
 	 */
 	private const RELEASED = 'released';
 
-	/**
-	 * OpenRegister's system-operation scope, by name.
-	 *
-	 * @var string
-	 */
-	private const OR_SYSTEM_CONTEXT = 'OCA\\OpenRegister\\Service\\SystemOperationContext';
 
 	/**
 	 * Constructor.
 	 *
 	 * @param TaskScopeResolverInterface $scopeResolver Tells a planninq release from any other object.
 	 * @param IUserSession               $userSession   Tells a person's write from occ, cron and repair steps.
+	 * @param OpenRegisterSystemScope $systemScope OpenRegister's system-operation scope, through its contract.
 	 */
 	public function __construct(
 		private TaskScopeResolverInterface $scopeResolver,
 		private IUserSession $userSession,
+		private readonly OpenRegisterSystemScope $systemScope = new OpenRegisterSystemScope(),
 	) {
 	}//end __construct()
 
@@ -148,8 +145,8 @@ class ReleaseShipGuardListener implements IEventListener {
 	 * @return bool
 	 */
 	private function byPerson(): bool {
-		$class = self::OR_SYSTEM_CONTEXT;
+		$scope = $this->systemScope;
 
-		return ($this->userSession->getUser() !== null && (class_exists($class) === false || $class::isActive() === false));
+		return ($this->userSession->getUser() !== null && ($scope->available() === false || $scope->isActive() === false));
 	}//end byPerson()
 }//end class

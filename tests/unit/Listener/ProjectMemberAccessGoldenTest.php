@@ -47,6 +47,7 @@ use Psr\Log\NullLogger;
  * @uses   \OCA\Planninq\Service\ForgeLinkService
  * @uses   \OCA\Planninq\Service\ObjectRows
  * @uses \OCA\Planninq\Service\SystemObjectReader
+ * @uses   \OCA\Planninq\Service\OpenRegisterSystemScope
  */
 class ProjectMemberAccessGoldenTest extends TestCase {
 	use MembershipFixture;
@@ -125,7 +126,7 @@ class ProjectMemberAccessGoldenTest extends TestCase {
 		$event->setModifiedData(['note' => 'kept']);
 		$listener = $this->listener(who: $who);
 		if ($system === true) {
-			SystemOperationContext::run(static fn () => $listener->handle($event));
+			(new SystemOperationContext())->run(static fn () => $listener->handle($event));
 		} else {
 			$listener->handle($event);
 		}

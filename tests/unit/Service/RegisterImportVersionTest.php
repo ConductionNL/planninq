@@ -35,6 +35,7 @@ use Psr\Log\LoggerInterface;
  * forced on an explicit reload, and to answer the version that was applied.
  *
  * @covers \OCA\Planninq\Service\RegisterImportService
+ * @uses   \OCA\Planninq\Service\OpenRegisterAppImport
  */
 final class RegisterImportVersionTest extends TestCase {
 
