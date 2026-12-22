@@ -418,34 +418,45 @@ export default {
 				return
 			}
 			try {
-				// Ensure the 'project' type is registered (with slug hints).
-				this.projectsStore._objectStore()
-				const epoch = this.liveEpoch
-				this.livePendingType = type
-				const handle = await objectStore.subscribe(type)
-				this.livePendingType = ''
-				if (this.liveEpoch !== epoch) {
-					// Released while awaiting (component destroyed) — drop the
-					// now-stale subscription instead of leaking it.
-					objectStore.unsubscribe(handle)
-					return
-				}
-				this.liveHandle = handle
-				// Bridge: event → plugin refetch → collections.project →
-				// projectsStore.projects (which this template renders).
-				this.liveUnwatch = this.$watch(
-					() => objectStore.collections[type],
-					(fresh) => {
-						if (this.liveHandle) {
-							this.projectsStore.applyLiveProjects(fresh)
-						}
-					},
-				)
+				await this.subscribeProjects(objectStore, type)
 			} catch (e) {
 				this.livePendingType = ''
 				this.liveHandle = null
 				console.warn('[ProjectList] live subscription failed:', e?.message ?? e)
 			}
+		},
+
+		/**
+		 * Subscribe to the project collection and bridge its refetched data into the store.
+		 *
+		 * @param {object} objectStore The object store.
+		 * @param {string} type The object type to follow.
+		 * @return {Promise<void>}
+		 */
+		async subscribeProjects(objectStore, type) {
+			// Ensure the 'project' type is registered (with slug hints).
+			this.projectsStore._objectStore()
+			const epoch = this.liveEpoch
+			this.livePendingType = type
+			const handle = await objectStore.subscribe(type)
+			this.livePendingType = ''
+			if (this.liveEpoch !== epoch) {
+				// Released while awaiting (component destroyed) — drop the
+				// now-stale subscription instead of leaking it.
+				objectStore.unsubscribe(handle)
+				return
+			}
+			this.liveHandle = handle
+			// Bridge: event → plugin refetch → collections.project →
+			// projectsStore.projects (which this template renders).
+			this.liveUnwatch = this.$watch(
+				() => objectStore.collections[type],
+				(fresh) => {
+					if (this.liveHandle) {
+						this.projectsStore.applyLiveProjects(fresh)
+					}
+				},
+			)
 		},
 
 		/**
