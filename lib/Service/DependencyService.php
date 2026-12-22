@@ -588,38 +588,70 @@ class DependencyService {
 	private function assertProjectMember(object $objectService, string $projectId): void {
 		$user = $this->userSession->getUser();
 		if ($user === null) {
-			throw new DependencyValidationException(
-				message: 'Authentication required.',
-				code: DependencyValidationException::CODE_UNAUTHENTICATED
-			);
+			$this->refuse(message: 'Authentication required.', code: DependencyValidationException::CODE_UNAUTHENTICATED);
 		}
 
-		$uid = $user->getUID();
+		$project  = $this->findProject(objectService: $objectService, projectId: $projectId);
+		$groupIds = $this->userGroupIds(user: $user);
 
+		if ((new ProjectRoles())->mayWrite(project: $project, uid: $user->getUID(), groupIds: $groupIds) === false) {
+			$this->refuse(message: 'You are not a member of this project.', code: DependencyValidationException::CODE_FORBIDDEN);
+		}
+
+	}//end assertProjectMember()
+
+	/**
+	 * Throw a dependency validation refusal.
+	 *
+	 * @param string $message Refusal text.
+	 * @param int    $code    Exception code.
+	 *
+	 * @return never
+	 *
+	 * @throws DependencyValidationException Always.
+	 */
+	private function refuse(string $message, int $code): never {
+		throw new DependencyValidationException(message: $message, code: $code);
+
+	}//end refuse()
+
+	/**
+	 * Load a project object or refuse with not-found.
+	 *
+	 * @param object $objectService The OR ObjectService.
+	 * @param string $projectId     UUID of the project.
+	 *
+	 * @return array<string,mixed> The project data.
+	 *
+	 * @throws DependencyValidationException When the project does not exist.
+	 */
+	private function findProject(object $objectService, string $projectId): array {
 		$objectService->setRegister(self::REGISTER);
 		$objectService->setSchema('project');
 		$entity = $objectService->find(id: $projectId, options: new ObjectFindOptions(register: self::REGISTER, schema: 'project'));
 		if ($entity === null) {
-			throw new DependencyValidationException(
-				message: 'Project not found.',
-				code: DependencyValidationException::CODE_NOT_FOUND
-			);
+			$this->refuse(message: 'Project not found.', code: DependencyValidationException::CODE_NOT_FOUND);
 		}
 
-		$project  = $entity->getObject();
-		$groupIds = [];
-		if ($this->groupManager !== null) {
-			$groupIds = $this->groupManager->getUserGroupIds($user);
+		return $entity->getObject();
+
+	}//end findProject()
+
+	/**
+	 * Group ids of a user, empty when no group manager is available.
+	 *
+	 * @param object $user The Nextcloud user.
+	 *
+	 * @return array<int,string> Group ids.
+	 */
+	private function userGroupIds(object $user): array {
+		if ($this->groupManager === null) {
+			return [];
 		}
 
-		if ((new ProjectRoles())->mayWrite(project: $project, uid: $uid, groupIds: $groupIds) === false) {
-			throw new DependencyValidationException(
-				message: 'You are not a member of this project.',
-				code: DependencyValidationException::CODE_FORBIDDEN
-			);
-		}
+		return $this->groupManager->getUserGroupIds($user);
 
-	}//end assertProjectMember()
+	}//end userGroupIds()
 
 	/**
 	 * Render a cycle path of task UUIDs as a human-readable title chain.
