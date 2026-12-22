@@ -31,6 +31,7 @@ use OCA\Planninq\Event\TimetableSessionsQueryEvent;
 use OCA\Planninq\Event\TimetableUpsertRequestedEvent;
 use OCA\Planninq\Kernel\AppIdentity;
 use OCA\Planninq\Listener\ProjectPrincipalCleanupListener;
+use OCA\Planninq\Listener\SetupStatusStateListener;
 use OCA\Planninq\Listener\RegisterProjectsLeafListener;
 use OCA\Planninq\Listener\ProjectActivityListener;
 use OCA\Planninq\Listener\TaskActivityListener;
@@ -48,6 +49,7 @@ use OCP\AppFramework\App;
 use OCP\AppFramework\Bootstrap\IBootContext;
 use OCP\AppFramework\Bootstrap\IBootstrap;
 use OCP\AppFramework\Bootstrap\IRegistrationContext;
+use OCP\AppFramework\Http\Events\BeforeTemplateRenderedEvent;
 use OCP\EventDispatcher\IEventDispatcher;
 use OCP\Group\Events\GroupDeletedEvent;
 use OCP\User\Events\UserDeletedEvent;
@@ -146,6 +148,8 @@ class Application extends App implements IBootstrap {
 		// A deleted account or group leaves every project (projects-members-and-roles task 5.3).
 		// Both are OCP events, so no load-order hazard.
 		$context->registerEventListener(event: UserDeletedEvent::class, listener: ProjectPrincipalCleanupListener::class);
+		// Speed: an administrator's SPA page carries the setup status the shell reads (nextcloud-vue useSetupStatus).
+		$context->registerEventListener(event: BeforeTemplateRenderedEvent::class, listener: SetupStatusStateListener::class);
 		$context->registerEventListener(event: GroupDeletedEvent::class, listener: ProjectPrincipalCleanupListener::class);
 
 		// NOTE: the task-lifecycle Activity listener is subscribed from boot(),
