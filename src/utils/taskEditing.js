@@ -88,6 +88,21 @@ export function newLaneTask(fields, projectId, column, laneTasks = []) {
  * @spec openspec/changes/tasks-assignment-priority-labels/tasks.md#task-2.1
  */
 export function editPatch(task, draft) {
+	const patch = changedFields(task, draft)
+	if (draft && 'dueDate' in draft) {
+		Object.assign(patch, datesPatch(task, draft))
+	}
+	return Object.assign(patch, peoplePatch(task, draft, patch))
+}
+
+/**
+ * The editable fields whose draft value differs from the stored task.
+ *
+ * @param {object} task  The stored task.
+ * @param {object} draft The dialog's values.
+ * @return {object}
+ */
+function changedFields(task, draft) {
 	const patch = {}
 	for (const field of EDITABLE_FIELDS) {
 		const value = field === 'title' ? String(draft?.[field] ?? '').trim() : (draft?.[field] ?? '')
@@ -95,14 +110,24 @@ export function editPatch(task, draft) {
 			patch[field] = value
 		}
 	}
-	if (draft && 'dueDate' in draft) {
-		Object.assign(patch, datesPatch(task, draft))
-	}
-	if (draft && 'assignedTo' in draft) {
-		Object.assign(patch, responsiblePatch(task, draft.assignedTo))
-		Object.assign(patch, sharedWithPatch({ ...task, ...patch }, draft.sharedWith || []))
-	}
 	return patch
+}
+
+/**
+ * The responsible and shared-with changes, only when the dialog showed people.
+ *
+ * @param {object} task  The stored task.
+ * @param {object} draft The dialog's values.
+ * @param {object} patch The changes collected so far.
+ * @return {object}
+ */
+function peoplePatch(task, draft, patch) {
+	if (!draft || !('assignedTo' in draft)) {
+		return {}
+	}
+	const responsible = responsiblePatch(task, draft.assignedTo)
+	const shared = sharedWithPatch({ ...task, ...patch, ...responsible }, draft.sharedWith || [])
+	return { ...responsible, ...shared }
 }
 
 /**
