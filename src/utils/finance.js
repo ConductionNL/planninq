@@ -383,6 +383,28 @@ export function projectMoney(project, lines, entries, options = {}) {
 }
 
 /**
+ * Group finance lines by their project id; a line of a project outside the portfolio makes the result inconsistent.
+ *
+ * @param {Array<object>} projects The portfolio's projects.
+ * @param {Array<object>} lines The finance lines.
+ * @return {{byProject: object, consistent: boolean}} The lines per project id and whether every line belonged here.
+ */
+function groupLinesByProject(projects, lines) {
+	const ids = new Set((projects || []).map((project) => project.id))
+	const byProject = {}
+	let consistent = true
+	for (const line of lines || []) {
+		const id = typeof line?.project === 'object' ? line?.project?.id : line?.project
+		if (!ids.has(id)) {
+			consistent = false
+			continue
+		}
+		(byProject[id] ||= []).push(line)
+	}
+	return { byProject, consistent }
+}
+
+/**
  * Money across a portfolio: a row per project whose money the viewer may see,
  * the totals, how many projects were left out, and whether every line belongs
  * to one of the portfolio's projects (a line from elsewhere means the filter
@@ -399,17 +421,7 @@ export function projectMoney(project, lines, entries, options = {}) {
  * @spec openspec/changes/portfolio-finance/tasks.md#task-3.4
  */
 export function portfolioFinance({ projects, lines, entriesByProject, user }) {
-	const ids = new Set((projects || []).map((project) => project.id))
-	const byProject = {}
-	let consistent = true
-	for (const line of lines || []) {
-		const id = typeof line?.project === 'object' ? line?.project?.id : line?.project
-		if (!ids.has(id)) {
-			consistent = false
-			continue
-		}
-		(byProject[id] ||= []).push(line)
-	}
+	const { byProject, consistent } = groupLinesByProject(projects, lines)
 
 	const visible = (projects || []).filter((project) => canSeeProjectMoney(project, user))
 	const rows = visible.map((project) => ({
