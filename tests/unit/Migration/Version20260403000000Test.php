@@ -25,10 +25,8 @@ namespace OCA\Planninq\Tests\Unit\Migration;
 use Closure;
 use OCA\Planninq\Migration\Version20260403000000;
 use OCP\Migration\IOutput;
-use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 
-#[CoversClass(\OCA\Planninq\Migration\Version20260403000000::class)]
 final class Version20260403000000Test extends TestCase {
 
 	public function testChangeSchemaLeavesTheSchemaUntouched(): void {
