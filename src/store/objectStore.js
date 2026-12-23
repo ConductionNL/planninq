@@ -1,4 +1,4 @@
-/**
+/*!
  * Planninq object store instance.
  *
  * Created via `createObjectStore` (@conduction/nextcloud-vue >= beta.212) so
@@ -17,6 +17,7 @@
  *
  * @spec openspec/specs/realtime-updates/spec.md
  */
+
 import { createObjectStore } from '@conduction/nextcloud-vue'
 
 export const useObjectStore = createObjectStore('planninq-objects')

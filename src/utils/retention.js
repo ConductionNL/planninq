@@ -1,7 +1,8 @@
-/**
+/*!
  * SPDX-FileCopyrightText: 2026 Conduction B.V. <info@conduction.nl>
  * SPDX-License-Identifier: EUPL-1.2
  */
+
 /**
  * The admin's retention category per schema (retention-on-planninq-records
  * task 2.1): reading and saving GET/PUT /api/settings/retention, and the

@@ -1,4 +1,4 @@
-/**
+/*!
  * SPDX-FileCopyrightText: 2026 Conduction B.V. <info@conduction.nl>
  * SPDX-License-Identifier: EUPL-1.2
  *
@@ -10,6 +10,7 @@
  *
  * @spec openspec/changes/projects-wiki/specs/project-wiki/spec.md#requirement-a-page-keeps-its-history-and-one-writer-at-a-time
  */
+
 import { describe, expect, it, vi } from 'vitest'
 import { lockHolder } from '../../src/api/wikiPages.js'
 import { createEditingSession, openedUpdated, startTextEditor } from '../../src/utils/wikiEditing.js'

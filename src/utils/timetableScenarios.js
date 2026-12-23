@@ -1,4 +1,4 @@
-/**
+/*!
  * Helpers for the timetable scenario page (timetabling-generator, section 5.3).
  *
  * SPDX-License-Identifier: EUPL-1.2

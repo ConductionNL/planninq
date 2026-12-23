@@ -1,7 +1,8 @@
-/**
+/*!
  * SPDX-FileCopyrightText: 2026 Conduction B.V. <info@conduction.nl>
  * SPDX-License-Identifier: EUPL-1.2
  */
+
 /**
  * Edge cases of the timetable scenario helpers: missing metrics, wishes that
  * are not in the input, default reasons and weights.

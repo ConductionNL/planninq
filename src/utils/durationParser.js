@@ -1,4 +1,4 @@
-/**
+/*!
  * Duration parsing/formatting helpers for the time-tracking MVP.
  *
  * The estimate input accepts the natural formats named in

@@ -1,4 +1,4 @@
-/**
+/*!
  * The project wiki API client: listing a project's pages, creating and
  * updating a page (with the version it was read at), deleting, locking and
  * unlocking it, its history newest first, restoring a version and the lock
@@ -9,6 +9,7 @@
  *
  * @spec openspec/changes/projects-wiki/specs/project-wiki/spec.md
  */
+
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 const server = vi.hoisted(() => ({ answers: [], calls: [] }))
