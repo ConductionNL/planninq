@@ -47,7 +47,7 @@ class AppHostUiFactoriesTest extends TestCase {
 	 */
 	private function factories(): array {
 		$factories = [];
-		$context   = $this->createMock(originalClassName: IRegistrationContext::class);
+		$context   = $this->createMock(type: IRegistrationContext::class);
 		$context->method('registerService')->willReturnCallback(
 			static function (string $name, \Closure $factory) use (&$factories): void {
 				$factories[$name] = $factory;
@@ -73,11 +73,11 @@ class AppHostUiFactoriesTest extends TestCase {
 
 		require_once __DIR__ . '/fixtures/openregister-generic-controllers.php';
 		$services  = [
-			'OCP\\IRequest'     => $this->createMock(originalClassName: IRequest::class),
-			'OCP\\IConfig'      => $this->createMock(originalClassName: IConfig::class),
-			'OCP\\IUserSession' => $this->createMock(originalClassName: IUserSession::class),
+			'OCP\\IRequest'     => $this->createMock(type: IRequest::class),
+			'OCP\\IConfig'      => $this->createMock(type: IConfig::class),
+			'OCP\\IUserSession' => $this->createMock(type: IUserSession::class),
 		];
-		$container = $this->createMock(originalClassName: ContainerInterface::class);
+		$container = $this->createMock(type: ContainerInterface::class);
 		$container->method('get')->willReturnCallback(static fn (string $id): object => $services[$id]);
 
 		$factories = $this->factories();

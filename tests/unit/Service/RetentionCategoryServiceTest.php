@@ -33,14 +33,14 @@ use OCA\Planninq\Service\RetentionCategoryService;
 use OCP\App\IAppManager;
 use OCP\IAppConfig;
 use OCP\Migration\IOutput;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\UsesClass;
 use PHPUnit\Framework\TestCase;
 use Psr\Container\ContainerInterface;
 use Psr\Log\LoggerInterface;
 
-/**
- * @covers \OCA\Planninq\Service\RetentionCategoryService
- * @uses   \OCA\Planninq\Repair\ApplyRetentionCategories
- */
+#[CoversClass(\OCA\Planninq\Service\RetentionCategoryService::class)]
+#[UsesClass(\OCA\Planninq\Repair\ApplyRetentionCategories::class)]
 class RetentionCategoryServiceTest extends TestCase {
 
 	/**
@@ -202,7 +202,7 @@ class RetentionCategoryServiceTest extends TestCase {
 			// phpcs:enable
 		};
 
-		$container = $this->createMock(originalClassName: ContainerInterface::class);
+		$container = $this->createMock(type: ContainerInterface::class);
 		$container->method('get')->willReturnCallback(
 			static fn (string $id): object => match ($id) {
 				'OCA\\OpenRegister\\Db\\RegisterMapper' => $registerMapper,
@@ -212,10 +212,10 @@ class RetentionCategoryServiceTest extends TestCase {
 				default => throw new \RuntimeException('unexpected service: ' . $id),
 			}
 		);
-		$appManager = $this->createMock(originalClassName: IAppManager::class);
+		$appManager = $this->createMock(type: IAppManager::class);
 		$appManager->method('isInstalled')->willReturn($installed);
 
-		$appConfig = $this->createMock(originalClassName: IAppConfig::class);
+		$appConfig = $this->createMock(type: IAppConfig::class);
 		$appConfig->method('getValueString')->willReturnCallback(
 			fn (string $app, string $key, string $default = ''): string => ($this->config[$key] ?? $default)
 		);
@@ -230,7 +230,7 @@ class RetentionCategoryServiceTest extends TestCase {
 			appManager: $appManager,
 			container: $container,
 			appConfig: $appConfig,
-			logger: $this->createMock(originalClassName: LoggerInterface::class)
+			logger: $this->createMock(type: LoggerInterface::class)
 		);
 	}//end service()
 
@@ -379,7 +379,7 @@ class RetentionCategoryServiceTest extends TestCase {
 		$this->setUp();
 		self::assertArrayNotHasKey(key: 'classification', array: $this->schemas[10]->getArchive());
 
-		$output = $this->createMock(originalClassName: IOutput::class);
+		$output = $this->createMock(type: IOutput::class);
 		$output->expects($this->never())->method('warning');
 		(new ApplyRetentionCategories(retention: $service))->run($output);
 
@@ -428,11 +428,11 @@ class RetentionCategoryServiceTest extends TestCase {
 	 * @return void
 	 */
 	public function testAFailingOpenRegisterIsLoggedAndAnswersNothing(): void {
-		$container = $this->createMock(originalClassName: ContainerInterface::class);
+		$container = $this->createMock(type: ContainerInterface::class);
 		$container->method('get')->willThrowException(new \RuntimeException('register offline'));
-		$appManager = $this->createMock(originalClassName: IAppManager::class);
+		$appManager = $this->createMock(type: IAppManager::class);
 		$appManager->method('isInstalled')->willReturn(true);
-		$logger = $this->createMock(originalClassName: LoggerInterface::class);
+		$logger = $this->createMock(type: LoggerInterface::class);
 		$logger->expects($this->exactly(2))->method('warning')->willReturnCallback(
 			static function (string $message, array $context): void {
 				self::assertContains(
@@ -445,7 +445,7 @@ class RetentionCategoryServiceTest extends TestCase {
 		$service = new RetentionCategoryService(
 			appManager: $appManager,
 			container: $container,
-			appConfig: $this->createMock(originalClassName: IAppConfig::class),
+			appConfig: $this->createMock(type: IAppConfig::class),
 			logger: $logger
 		);
 

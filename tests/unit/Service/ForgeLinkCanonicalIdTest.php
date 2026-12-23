@@ -23,15 +23,16 @@ declare(strict_types=1);
 namespace OCA\Planninq\Tests\Unit\Service;
 
 use OCA\Planninq\Service\ForgeLinkService;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Psr\Container\ContainerInterface;
 use Psr\Log\NullLogger;
 
 /**
  * One stored form per forge id format.
- *
- * @covers \OCA\Planninq\Service\ForgeLinkService
  */
+#[CoversClass(\OCA\Planninq\Service\ForgeLinkService::class)]
 class ForgeLinkCanonicalIdTest extends TestCase {
 
 	/**
@@ -66,15 +67,15 @@ class ForgeLinkCanonicalIdTest extends TestCase {
 	/**
 	 * Every format is stored in its one form, and that form is stable.
 	 *
-	 * @dataProvider ids
 	 *
 	 * @param string $sent     The id as sent.
 	 * @param string $expected The stored form.
 	 *
 	 * @return void
 	 */
+	#[DataProvider('ids')]
 	public function testEachFormatHasOneStoredForm(string $sent, string $expected): void {
-		$service = new ForgeLinkService(container: $this->createMock(originalClassName: ContainerInterface::class), logger: new NullLogger());
+		$service = new ForgeLinkService(container: $this->createMock(type: ContainerInterface::class), logger: new NullLogger());
 
 		self::assertSame(expected: $expected, actual: $service->canonicalId(id: $sent));
 		self::assertSame(expected: $expected, actual: $service->canonicalId(id: $expected));

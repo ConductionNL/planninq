@@ -289,7 +289,7 @@ class LocalSearchSolverTest extends TestCase {
 		$first = $this->solver(iterations: 50)->solve(input: $input, seconds: 20, seed: 5);
 		$next  = $this->solver(iterations: 50)->solve(input: $input, seconds: 20, seed: 6, start: $first->placements);
 
-		self::assertLessThanOrEqual(expected: $first->cost, actual: $next->cost);
+		self::assertLessThanOrEqual(maximum: $first->cost, actual: $next->cost);
 	}//end testAStepContinuesFromTheBestSoFar()
 
 	/**
@@ -323,7 +323,7 @@ class LocalSearchSolverTest extends TestCase {
 		$began  = microtime(true);
 		$result = $this->solver(iterations: 200)->solve(input: $input, seconds: 50, seed: 1);
 
-		self::assertLessThan(expected: 60.0, actual: (microtime(true) - $began));
+		self::assertLessThan(maximum: 60.0, actual: (microtime(true) - $began));
 		self::assertCount(expectedCount: 600, haystack: $result->placements);
 		self::assertSame(expected: 0, actual: $result->metrics['clashes']);
 		self::assertSame(expected: 0, actual: $result->metrics['hardWishesBroken']);

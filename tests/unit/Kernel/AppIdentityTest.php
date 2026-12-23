@@ -22,13 +22,13 @@ namespace OCA\Planninq\Tests\Unit\Kernel;
 
 use OCA\Planninq\AppInfo\Application;
 use OCA\Planninq\Kernel\AppIdentity;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 
 /**
  * The app id is the one the application registers under.
- *
- * @covers \OCA\Planninq\Kernel\AppIdentity
  */
+#[CoversClass(\OCA\Planninq\Kernel\AppIdentity::class)]
 final class AppIdentityTest extends TestCase {
 
 	/**

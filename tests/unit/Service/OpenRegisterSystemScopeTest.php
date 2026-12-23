@@ -43,7 +43,7 @@ class OpenRegisterSystemScopeTest extends TestCase {
 			. 'public function isActive(): bool { return $this->active; } }'
 		);
 		$context   = new \OCA\OpenRegister\Service\SystemOperationContext();
-		$container = $this->createMock(originalClassName: ContainerInterface::class);
+		$container = $this->createMock(type: ContainerInterface::class);
 		$container->method('get')->with(OpenRegisterSystemScope::CONTRACT)->willReturn($context);
 
 		$scope = new OpenRegisterSystemScope(container: $container);

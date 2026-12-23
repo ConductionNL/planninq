@@ -18,11 +18,10 @@ declare(strict_types=1);
 namespace OCA\Planninq\Tests\Unit\Timetabling;
 
 use OCA\Planninq\Timetabling\WeekGrid;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 
-/**
- * @covers \OCA\Planninq\Timetabling\WeekGrid
- */
+#[CoversClass(\OCA\Planninq\Timetabling\WeekGrid::class)]
 class WeekGridTest extends TestCase {
 
 	/**

@@ -116,15 +116,15 @@ final class WorkTypeRenameJobTest extends TestCase {
 	 * @return WorkTypeRenameJob
 	 */
 	private function job(?object $objectService): WorkTypeRenameJob {
-		$objects = $this->createMock(originalClassName: OpenRegisterObjects::class);
+		$objects = $this->createMock(type: OpenRegisterObjects::class);
 		$objects->method('objectService')->willReturn($objectService);
 
 		return new WorkTypeRenameJob(
-			time: $this->createMock(originalClassName: ITimeFactory::class),
+			time: $this->createMock(type: ITimeFactory::class),
 			workTypes: new WorkTypeService(
-				jobs: $this->createMock(originalClassName: IJobList::class),
+				jobs: $this->createMock(type: IJobList::class),
 				objects: $objects,
-				logger: $this->createMock(originalClassName: LoggerInterface::class),
+				logger: $this->createMock(type: LoggerInterface::class),
 			),
 		);
 	}//end job()

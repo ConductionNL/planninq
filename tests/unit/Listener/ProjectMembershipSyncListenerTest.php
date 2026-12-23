@@ -42,19 +42,19 @@ use OCA\Planninq\Tests\Unit\Support\InMemoryObjectService;
 use OCA\Planninq\Tests\Unit\Support\MembershipFixture;
 use OCA\Planninq\Service\TaskReportReaderService;
 use OCP\App\IAppManager;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\UsesClass;
 use PHPUnit\Framework\TestCase;
 use Psr\Log\LoggerInterface;
 
-/**
- * @covers \OCA\Planninq\Listener\ProjectMembershipSyncListener
- * @covers \OCA\Planninq\Service\ProjectMembershipService
- * @uses \OCA\Planninq\Listener\TaskScopeResolver
- * @uses \OCA\Planninq\Service\FinanceLineService
- * @uses \OCA\Planninq\Service\TaskReportReaderService
- * @uses \OCA\Planninq\Service\ObjectRows
- * @uses \OCA\Planninq\Service\SystemObjectReader
- * @uses \OCA\Planninq\Service\OpenRegisterSystemScope
- */
+#[CoversClass(\OCA\Planninq\Listener\ProjectMembershipSyncListener::class)]
+#[CoversClass(\OCA\Planninq\Service\ProjectMembershipService::class)]
+#[UsesClass(\OCA\Planninq\Listener\TaskScopeResolver::class)]
+#[UsesClass(\OCA\Planninq\Service\FinanceLineService::class)]
+#[UsesClass(\OCA\Planninq\Service\TaskReportReaderService::class)]
+#[UsesClass(\OCA\Planninq\Service\ObjectRows::class)]
+#[UsesClass(\OCA\Planninq\Service\SystemObjectReader::class)]
+#[UsesClass(\OCA\Planninq\Service\OpenRegisterSystemScope::class)]
 class ProjectMembershipSyncListenerTest extends TestCase {
 	use MembershipFixture;
 
@@ -86,8 +86,8 @@ class ProjectMembershipSyncListenerTest extends TestCase {
 	 */
 	private function listener(): ProjectMembershipSyncListener {
 		$membership = $this->membershipService();
-		$logger     = $this->createMock(originalClassName: LoggerInterface::class);
-		$apps       = $this->createMock(originalClassName: IAppManager::class);
+		$logger     = $this->createMock(type: LoggerInterface::class);
+		$apps       = $this->createMock(type: IAppManager::class);
 		$apps->method('isInstalled')->willReturn(true);
 
 		return new ProjectMembershipSyncListener(

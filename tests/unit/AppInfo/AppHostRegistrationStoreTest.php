@@ -54,7 +54,7 @@ class AppHostRegistrationStoreTest extends TestCase {
 	#[PreserveGlobalState(false)]
 	public function testRegisterStoreBindsThroughALeafAdoption(): void {
 		$registered = [];
-		$context    = $this->createMock(originalClassName: IRegistrationContext::class);
+		$context    = $this->createMock(type: IRegistrationContext::class);
 		$context->method('registerService')->willReturnCallback(
 			static function (string $name) use (&$registered): void {
 				$registered[] = $name;
@@ -90,7 +90,7 @@ class AppHostRegistrationStoreTest extends TestCase {
 		}
 
 		require_once __DIR__ . '/fixtures/openregister-failing-bootstrap.php';
-		$context = $this->createMock(originalClassName: IRegistrationContext::class);
+		$context = $this->createMock(type: IRegistrationContext::class);
 		$context->expects(self::never())->method('registerService');
 
 		(new AppHostRegistration())->registerStore(context: $context);

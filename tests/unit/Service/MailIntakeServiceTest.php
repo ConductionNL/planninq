@@ -33,6 +33,8 @@ use OCP\IUser;
 use OCP\IUserManager;
 use OCP\Mail\IMailer;
 use OCP\Mail\IMessage;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\UsesClass;
 use PHPUnit\Framework\TestCase;
 use Psr\Log\LoggerInterface;
 use RuntimeException;
@@ -41,11 +43,10 @@ use OCA\Planninq\Tests\Unit\Support\LegacyObjectArgs;
 /**
  * Anna (anna@gemeente.nl) is a member of project VC, "Vergunningen Centrum".
  * The mailbox is planninq@gemeente.nl.
- *
- * @covers \OCA\Planninq\Service\MailIntakeService
- * @uses \OCA\Planninq\Service\MailIntake\IncomingMail
- * @uses \OCA\Planninq\Service\MailIntake\MailCorrespondent
  */
+#[CoversClass(\OCA\Planninq\Service\MailIntakeService::class)]
+#[UsesClass(\OCA\Planninq\Service\MailIntake\IncomingMail::class)]
+#[UsesClass(\OCA\Planninq\Service\MailIntake\MailCorrespondent::class)]
 class MailIntakeServiceTest extends TestCase {
 
 	private const PROJECT = '0b8e2f4a-6c1d-4e3f-9a7b-5c6d7e8f9a0b';

@@ -27,14 +27,13 @@ namespace OCA\Planninq\Tests\Unit\Portal;
 use OCA\Planninq\Portal\PortalContributionProvider;
 use OCA\Planninq\Portal\PortalManifestWords;
 use OCP\IL10N;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 
 require_once __DIR__ . '/CatalogueContainer.php';
 
-/**
- * @covers \OCA\Planninq\Portal\PortalManifestWords
- * @covers \OCA\Planninq\Portal\PortalContributionProvider
- */
+#[CoversClass(\OCA\Planninq\Portal\PortalManifestWords::class)]
+#[CoversClass(\OCA\Planninq\Portal\PortalContributionProvider::class)]
 final class PortalManifestWordsTest extends TestCase {
 	use CatalogueContainer;
 

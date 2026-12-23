@@ -33,6 +33,8 @@ use OCA\Planninq\Service\FlowReplay;
 use OCP\AppFramework\Utility\ITimeFactory;
 use OCP\ICache;
 use OCP\ICacheFactory;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\UsesClass;
 use PHPUnit\Framework\TestCase;
 use Psr\Container\ContainerInterface;
 use Psr\Log\LoggerInterface;
@@ -42,12 +44,11 @@ use Psr\Log\LoggerInterface;
  * done without completedAt, moves outside the board) directly and through
  * FlowHistoryService on a cold and a warm cache, and compares every result
  * with the fixture. Set PLANNINQ_GOLDEN_RECORD=1 to rewrite the fixture.
- *
- * @covers \OCA\Planninq\Service\FlowReplay
- * @covers \OCA\Planninq\Service\FlowHistoryService
- * @covers \OCA\Planninq\Service\FlowBoard
- * @uses   \OCA\Planninq\Service\FlowProjectQuery
  */
+#[CoversClass(\OCA\Planninq\Service\FlowReplay::class)]
+#[CoversClass(\OCA\Planninq\Service\FlowHistoryService::class)]
+#[CoversClass(\OCA\Planninq\Service\FlowBoard::class)]
+#[UsesClass(\OCA\Planninq\Service\FlowProjectQuery::class)]
 class FlowReplayGoldenTest extends TestCase {
 
 	private const FIXTURE = __DIR__ . '/fixtures/flow-replay.golden.json';
@@ -251,13 +252,13 @@ class FlowReplayGoldenTest extends TestCase {
 	 */
 	private function service(array $board, string $now): FlowHistoryService {
 		$histories = $board['histories'];
-		$mapper    = $this->createMock(originalClassName: AuditTrailMapper::class);
+		$mapper    = $this->createMock(type: AuditTrailMapper::class);
 		$mapper->method('findChangesForObject')->willReturnCallback(
 			static fn (string $objectUuid, int $limit = 1000): array => ($histories[$objectUuid] ?? [])
 		);
 
 		$store = [];
-		$cache = $this->createMock(originalClassName: ICache::class);
+		$cache = $this->createMock(type: ICache::class);
 		$cache->method('get')->willReturnCallback(static function (string $key) use (&$store) {
 			return ($store[$key] ?? null);
 		});
@@ -265,13 +266,13 @@ class FlowReplayGoldenTest extends TestCase {
 			$store[$key] = $value;
 			return true;
 		});
-		$factory = $this->createMock(originalClassName: ICacheFactory::class);
+		$factory = $this->createMock(type: ICacheFactory::class);
 		$factory->method('createDistributed')->willReturn($cache);
 
-		$container = $this->createMock(originalClassName: ContainerInterface::class);
+		$container = $this->createMock(type: ContainerInterface::class);
 		$container->method('get')->with(AuditTrailMapper::class)->willReturn($mapper);
 
-		$time = $this->createMock(originalClassName: ITimeFactory::class);
+		$time = $this->createMock(type: ITimeFactory::class);
 		$time->method('now')->willReturn(new DateTimeImmutable($now, new DateTimeZone('UTC')));
 
 		return new FlowHistoryService(
@@ -279,7 +280,7 @@ class FlowReplayGoldenTest extends TestCase {
 			cacheFactory: $factory,
 			timeFactory: $time,
 			replay: new FlowReplay(),
-			logger: $this->createMock(originalClassName: LoggerInterface::class)
+			logger: $this->createMock(type: LoggerInterface::class)
 		);
 	}//end service()
 

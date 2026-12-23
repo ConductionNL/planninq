@@ -24,6 +24,8 @@ namespace OCA\Planninq\Tests\Unit\Service;
 
 use OCA\Planninq\Service\RegisterImportService;
 use OCA\Planninq\Service\SettingsService;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\UsesClass;
 use PHPUnit\Framework\TestCase;
 use Psr\Container\ContainerInterface;
 use Psr\Log\LoggerInterface;
@@ -33,10 +35,9 @@ use Psr\Log\LoggerInterface;
  * version it is given with the stored one unless forced). Planninq's part is
  * to pass the register file's own `info.version`, unforced on a normal load,
  * forced on an explicit reload, and to answer the version that was applied.
- *
- * @covers \OCA\Planninq\Service\RegisterImportService
- * @uses   \OCA\Planninq\Service\OpenRegisterAppImport
  */
+#[CoversClass(\OCA\Planninq\Service\RegisterImportService::class)]
+#[UsesClass(\OCA\Planninq\Service\OpenRegisterAppImport::class)]
 final class RegisterImportVersionTest extends TestCase {
 
 	/**
@@ -99,7 +100,7 @@ final class RegisterImportVersionTest extends TestCase {
 	 * @return RegisterImportService
 	 */
 	private function service(): RegisterImportService {
-		$settings = $this->createMock(originalClassName: SettingsService::class);
+		$settings = $this->createMock(type: SettingsService::class);
 		$settings->method('isOpenRegisterAvailable')->willReturn(true);
 
 		$test     = $this;
@@ -128,7 +129,7 @@ final class RegisterImportVersionTest extends TestCase {
 			}
 		};
 
-		$container = $this->createMock(originalClassName: ContainerInterface::class);
+		$container = $this->createMock(type: ContainerInterface::class);
 		$container->method('get')->willReturnCallback(
 			fn (string $id): object => ($id === 'OCA\OpenRegister\Service\ConfigurationService') ? $importer : throw new \RuntimeException('no '.$id)
 		);
@@ -136,7 +137,7 @@ final class RegisterImportVersionTest extends TestCase {
 		return new RegisterImportService(
 			settingsService: $settings,
 			container: $container,
-			logger: $this->createMock(originalClassName: LoggerInterface::class)
+			logger: $this->createMock(type: LoggerInterface::class)
 		);
 	}//end service()
 

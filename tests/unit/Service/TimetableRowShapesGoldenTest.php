@@ -24,6 +24,7 @@ namespace OCA\Planninq\Tests\Unit\Service;
 
 use OCA\Planninq\Service\TimetableScenarioImporter;
 use OCA\Planninq\Service\TimetableSessionRows;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 use ReflectionClass;
 
@@ -33,10 +34,9 @@ use ReflectionClass;
  * shape, and finds the period slot of lessons (on, between and across period
  * times, unreadable times, other days), and compares every answer with the
  * fixture. Set PLANNINQ_GOLDEN_RECORD=1 to rewrite the fixture.
- *
- * @covers \OCA\Planninq\Service\TimetableSessionRows
- * @covers \OCA\Planninq\Service\TimetableScenarioImporter
  */
+#[CoversClass(\OCA\Planninq\Service\TimetableSessionRows::class)]
+#[CoversClass(\OCA\Planninq\Service\TimetableScenarioImporter::class)]
 class TimetableRowShapesGoldenTest extends TestCase {
 
 	private const FIXTURE = __DIR__ . '/fixtures/timetable-row-shapes.golden.json';

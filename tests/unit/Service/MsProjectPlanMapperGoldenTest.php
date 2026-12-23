@@ -23,6 +23,7 @@ declare(strict_types=1);
 namespace OCA\Planninq\Tests\Unit\Service;
 
 use OCA\Planninq\Service\MsProjectPlanMapper;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 use Random\Engine\Mt19937;
 use Random\Randomizer;
@@ -32,10 +33,9 @@ use Random\Randomizer;
  * missing dates, notes and names, repeated UIDs, links of every type with and
  * without lag, to phases and to unknown tasks) and compares the result with
  * the fixture. Set PLANNINQ_GOLDEN_RECORD=1 to rewrite the fixture.
- *
- * @covers \OCA\Planninq\Service\MsProjectPlanMapper
- * @covers \OCA\Planninq\Service\MsProjectOutlineWalk
  */
+#[CoversClass(\OCA\Planninq\Service\MsProjectPlanMapper::class)]
+#[CoversClass(\OCA\Planninq\Service\MsProjectOutlineWalk::class)]
 class MsProjectPlanMapperGoldenTest extends TestCase {
 
 	private const FIXTURE = __DIR__ . '/fixtures/msproject-plan-mapper.golden.json';

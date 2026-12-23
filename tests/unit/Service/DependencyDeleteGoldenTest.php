@@ -34,6 +34,8 @@ use OCP\App\IAppManager;
 use OCP\IGroupManager;
 use OCP\IUser;
 use OCP\IUserSession;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\UsesClass;
 use PHPUnit\Framework\TestCase;
 use Psr\Container\ContainerInterface;
 use Psr\Log\NullLogger;
@@ -42,12 +44,11 @@ use OCA\OpenRegister\Kernel\Contracts\Value\ObjectFindOptions;
 
 /**
  * Records who may delete which edge: the lookups made, the answer and the delete.
- *
- * @covers \OCA\Planninq\Service\DependencyService
- * @uses   \OCA\Planninq\Service\DependencyRepository
- * @uses   \OCA\Planninq\Service\ProjectRoles
- * @uses   \OCA\Planninq\Exception\DependencyValidationException
  */
+#[CoversClass(\OCA\Planninq\Service\DependencyService::class)]
+#[UsesClass(\OCA\Planninq\Service\DependencyRepository::class)]
+#[UsesClass(\OCA\Planninq\Service\ProjectRoles::class)]
+#[UsesClass(\OCA\Planninq\Exception\DependencyValidationException::class)]
 class DependencyDeleteGoldenTest extends TestCase {
 
 	private const FIXTURE = __DIR__ . '/fixtures/dependency-delete.golden.json';
@@ -456,18 +457,18 @@ class DependencyDeleteGoldenTest extends TestCase {
 	 * @return DependencyService
 	 */
 	private function service(InMemoryObjectService $objects, string $actor, bool $groups=true): DependencyService {
-		$container = $this->createMock(originalClassName: ContainerInterface::class);
+		$container = $this->createMock(type: ContainerInterface::class);
 		$container->method('get')->willReturn($objects);
-		$appManager = $this->createMock(originalClassName: IAppManager::class);
+		$appManager = $this->createMock(type: IAppManager::class);
 		$appManager->method('isInstalled')->willReturn(true);
 
-		$user = $this->createMock(originalClassName: IUser::class);
+		$user = $this->createMock(type: IUser::class);
 		$user->method('getUID')->willReturn($actor);
-		$session = $this->createMock(originalClassName: IUserSession::class);
+		$session = $this->createMock(type: IUserSession::class);
 		$session->method('getUser')->willReturn($actor === '' ? null : $user);
 		$groupManager = null;
 		if ($groups === true) {
-			$groupManager = $this->createMock(originalClassName: IGroupManager::class);
+			$groupManager = $this->createMock(type: IGroupManager::class);
 			$groupManager->method('getUserGroupIds')->willReturnCallback(
 				static fn (IUser $who): array => ($who->getUID() === 'grouped' ? ['team'] : [])
 			);

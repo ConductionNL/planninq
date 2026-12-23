@@ -31,6 +31,8 @@ use OCP\IConfig;
 use OCP\IGroupManager;
 use OCP\IUser;
 use OCP\IUserSession;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\UsesClass;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Psr\Container\ContainerInterface;
@@ -39,16 +41,15 @@ use Psr\Log\LoggerInterface;
 /**
  * The remaining branches of SettingsService: a bad stored lead time, the
  * due-reminder toggle, the register key and who sees the mail intake settings.
- *
- * @covers \OCA\Planninq\Service\SettingsService
- * @uses   \OCA\Planninq\Service\BoardViewPreferenceService
- * @uses   \OCA\Planninq\Service\CreationPolicyService
- * @uses   \OCA\Planninq\Service\DefaultViewPreferenceService
- * @uses   \OCA\Planninq\Service\DueReminderWindowService
- * @uses   \OCA\Planninq\Service\ProjectPolicySchemaService
- * @uses   \OCA\Planninq\Service\RunningTimerPreferenceService
- * @uses   \OCA\Planninq\Service\SettingValueValidator
  */
+#[CoversClass(\OCA\Planninq\Service\SettingsService::class)]
+#[UsesClass(\OCA\Planninq\Service\BoardViewPreferenceService::class)]
+#[UsesClass(\OCA\Planninq\Service\CreationPolicyService::class)]
+#[UsesClass(\OCA\Planninq\Service\DefaultViewPreferenceService::class)]
+#[UsesClass(\OCA\Planninq\Service\DueReminderWindowService::class)]
+#[UsesClass(\OCA\Planninq\Service\ProjectPolicySchemaService::class)]
+#[UsesClass(\OCA\Planninq\Service\RunningTimerPreferenceService::class)]
+#[UsesClass(\OCA\Planninq\Service\SettingValueValidator::class)]
 final class SettingsServiceTailTest extends TestCase {
 
 	/**

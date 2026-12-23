@@ -65,17 +65,17 @@ class FlowControllerTest extends TestCase {
 	 * @return FlowController
 	 */
 	private function controller(?object $objectService, bool $signedIn = true): FlowController {
-		$session = $this->createMock(originalClassName: IUserSession::class);
-		$session->method('getUser')->willReturn($signedIn === true ? $this->createMock(originalClassName: IUser::class) : null);
+		$session = $this->createMock(type: IUserSession::class);
+		$session->method('getUser')->willReturn($signedIn === true ? $this->createMock(type: IUser::class) : null);
 
-		$mapper = $this->createMock(originalClassName: AuditTrailMapper::class);
+		$mapper = $this->createMock(type: AuditTrailMapper::class);
 		$mapper->method('findChangesForObject')->willReturnCallback(
 			function (string $objectUuid, int $limit = 1000): array {
 				$this->historyReads[] = $objectUuid;
 				return [['created' => '2026-09-01 10:00:00', 'changed' => ['column' => ['old' => null, 'new' => 'c1'], 'status' => ['old' => null, 'new' => 'open']]]];
 			}
 		);
-		$container = $this->createMock(originalClassName: ContainerInterface::class);
+		$container = $this->createMock(type: ContainerInterface::class);
 		$container->method('get')->willReturnCallback(
 			static function (string $id) use ($objectService, $mapper): object {
 				if ($id === AuditTrailMapper::class) {
@@ -90,20 +90,20 @@ class FlowControllerTest extends TestCase {
 			}
 		);
 
-		$cache = $this->createMock(originalClassName: ICache::class);
+		$cache = $this->createMock(type: ICache::class);
 		$cache->method('get')->willReturnCallback(fn (string $key) => ($this->store[$key] ?? null));
 		$cache->method('set')->willReturnCallback(function (string $key, mixed $value, int $ttl = 0): bool {
 			$this->store[$key] = $value;
 			return true;
 		});
-		$factory = $this->createMock(originalClassName: ICacheFactory::class);
+		$factory = $this->createMock(type: ICacheFactory::class);
 		$factory->method('createDistributed')->willReturn($cache);
-		$time = $this->createMock(originalClassName: ITimeFactory::class);
+		$time = $this->createMock(type: ITimeFactory::class);
 		$time->method('now')->willReturn(new DateTimeImmutable('2026-09-30 12:00:00', new DateTimeZone('UTC')));
-		$logger = $this->createMock(originalClassName: LoggerInterface::class);
+		$logger = $this->createMock(type: LoggerInterface::class);
 
 		return new FlowController(
-			request: $this->createMock(originalClassName: IRequest::class),
+			request: $this->createMock(type: IRequest::class),
 			userSession: $session,
 			container: $container,
 			flow: new FlowHistoryService(container: $container, cacheFactory: $factory, timeFactory: $time, replay: new FlowReplay(), logger: $logger),

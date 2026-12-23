@@ -33,12 +33,11 @@ use OCA\Planninq\Listener\TaskDependencyCleanupListener;
 use OCA\Planninq\Listener\TaskScopeResolver;
 use OCA\Planninq\Service\DependencyService;
 use OCP\EventDispatcher\Event;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 use Psr\Log\LoggerInterface;
 
-/**
- * @covers \OCA\Planninq\Listener\TaskDependencyCleanupListener
- */
+#[CoversClass(\OCA\Planninq\Listener\TaskDependencyCleanupListener::class)]
 class TaskDependencyCleanupListenerTest extends TestCase {
 
 	/**
@@ -53,7 +52,7 @@ class TaskDependencyCleanupListenerTest extends TestCase {
 		return new TaskDependencyCleanupListener(
 			dependencyService: $service,
 			scopeResolver: $resolver,
-			logger: $this->createMock(originalClassName: LoggerInterface::class),
+			logger: $this->createMock(type: LoggerInterface::class),
 		);
 
 	}//end listener()
@@ -122,10 +121,10 @@ class TaskDependencyCleanupListenerTest extends TestCase {
 	 * @return void
 	 */
 	public function testCascadesForAPlanninqTask(): void {
-		$resolver = $this->createMock(originalClassName: TaskScopeResolver::class);
+		$resolver = $this->createMock(type: TaskScopeResolver::class);
 		$resolver->method('isPlanninqTask')->willReturn(true);
 
-		$service = $this->createMock(originalClassName: DependencyService::class);
+		$service = $this->createMock(type: DependencyService::class);
 		$service->expects(self::once())
 			->method('removeEdgesForTask')
 			->with('task-uuid')
@@ -141,10 +140,10 @@ class TaskDependencyCleanupListenerTest extends TestCase {
 	 * @return void
 	 */
 	public function testATaskWithoutUuidRemovesNothing(): void {
-		$resolver = $this->createMock(originalClassName: TaskScopeResolver::class);
+		$resolver = $this->createMock(type: TaskScopeResolver::class);
 		$resolver->method('isPlanninqTask')->willReturn(true);
 
-		$service = $this->createMock(originalClassName: DependencyService::class);
+		$service = $this->createMock(type: DependencyService::class);
 		$service->expects(self::never())->method('removeEdgesForTask');
 
 		$this->listener($service, $resolver)->handle($this->deletingEvent(''));
@@ -157,10 +156,10 @@ class TaskDependencyCleanupListenerTest extends TestCase {
 	 * @return void
 	 */
 	public function testARefusedDeleteKeepsTheEdges(): void {
-		$resolver = $this->createMock(originalClassName: TaskScopeResolver::class);
+		$resolver = $this->createMock(type: TaskScopeResolver::class);
 		$resolver->method('isPlanninqTask')->willReturn(true);
 
-		$service = $this->createMock(originalClassName: DependencyService::class);
+		$service = $this->createMock(type: DependencyService::class);
 		$service->expects(self::never())->method('removeEdgesForTask');
 
 		$event = $this->deletingEvent('task-uuid');
@@ -175,10 +174,10 @@ class TaskDependencyCleanupListenerTest extends TestCase {
 	 * @return void
 	 */
 	public function testIgnoresObjectsThatAreNotPlanninqTasks(): void {
-		$resolver = $this->createMock(originalClassName: TaskScopeResolver::class);
+		$resolver = $this->createMock(type: TaskScopeResolver::class);
 		$resolver->method('isPlanninqTask')->willReturn(false);
 
-		$service = $this->createMock(originalClassName: DependencyService::class);
+		$service = $this->createMock(type: DependencyService::class);
 		$service->expects(self::never())->method('removeEdgesForTask');
 
 		$this->listener($service, $resolver)->handle($this->deletingEvent('other-uuid'));
@@ -194,10 +193,10 @@ class TaskDependencyCleanupListenerTest extends TestCase {
 	 * @return void
 	 */
 	public function testASwallowedFailureDoesNotBlockTheDelete(): void {
-		$resolver = $this->createMock(originalClassName: TaskScopeResolver::class);
+		$resolver = $this->createMock(type: TaskScopeResolver::class);
 		$resolver->method('isPlanninqTask')->willReturn(true);
 
-		$service = $this->createMock(originalClassName: DependencyService::class);
+		$service = $this->createMock(type: DependencyService::class);
 		$service->method('removeEdgesForTask')->willThrowException(new \RuntimeException('boom'));
 
 		$this->listener($service, $resolver)->handle($this->deletingEvent('task-uuid'));
@@ -211,10 +210,10 @@ class TaskDependencyCleanupListenerTest extends TestCase {
 	 * @return void
 	 */
 	public function testAProjectChangeRemovesTheEdges(): void {
-		$resolver = $this->createMock(originalClassName: TaskScopeResolver::class);
+		$resolver = $this->createMock(type: TaskScopeResolver::class);
 		$resolver->method('isPlanninqTask')->with(registerId: '1', schemaId: '2')->willReturn(true);
 
-		$service = $this->createMock(originalClassName: DependencyService::class);
+		$service = $this->createMock(type: DependencyService::class);
 		$service->expects(self::exactly(2))
 			->method('removeEdgesForTask')
 			->with('task-uuid')
@@ -232,10 +231,10 @@ class TaskDependencyCleanupListenerTest extends TestCase {
 	 * @return void
 	 */
 	public function testAnUpdateWithinTheProjectKeepsTheEdges(): void {
-		$resolver = $this->createMock(originalClassName: TaskScopeResolver::class);
+		$resolver = $this->createMock(type: TaskScopeResolver::class);
 		$resolver->method('isPlanninqTask')->willReturn(true);
 
-		$service = $this->createMock(originalClassName: DependencyService::class);
+		$service = $this->createMock(type: DependencyService::class);
 		$service->expects(self::never())->method('removeEdgesForTask');
 
 		$listener = $this->listener($service, $resolver);
@@ -251,10 +250,10 @@ class TaskDependencyCleanupListenerTest extends TestCase {
 	 * @return void
 	 */
 	public function testARefusedMoveKeepsTheEdges(): void {
-		$resolver = $this->createMock(originalClassName: TaskScopeResolver::class);
+		$resolver = $this->createMock(type: TaskScopeResolver::class);
 		$resolver->method('isPlanninqTask')->willReturn(true);
 
-		$service = $this->createMock(originalClassName: DependencyService::class);
+		$service = $this->createMock(type: DependencyService::class);
 		$service->expects(self::never())->method('removeEdgesForTask');
 
 		$event = $this->updatingEvent(['project' => 'vergunningen'], ['project' => 'handhaving']);
@@ -269,10 +268,10 @@ class TaskDependencyCleanupListenerTest extends TestCase {
 	 * @return void
 	 */
 	public function testAMovedObjectThatIsNotAPlanninqTaskIsIgnored(): void {
-		$resolver = $this->createMock(originalClassName: TaskScopeResolver::class);
+		$resolver = $this->createMock(type: TaskScopeResolver::class);
 		$resolver->method('isPlanninqTask')->willReturn(false);
 
-		$service = $this->createMock(originalClassName: DependencyService::class);
+		$service = $this->createMock(type: DependencyService::class);
 		$service->expects(self::never())->method('removeEdgesForTask');
 
 		$this->listener($service, $resolver)->handle($this->updatingEvent(['project' => 'a'], ['project' => 'b']));
@@ -285,10 +284,10 @@ class TaskDependencyCleanupListenerTest extends TestCase {
 	 * @return void
 	 */
 	public function testIgnoresUnrelatedEvents(): void {
-		$resolver = $this->createMock(originalClassName: TaskScopeResolver::class);
+		$resolver = $this->createMock(type: TaskScopeResolver::class);
 		$resolver->expects(self::never())->method('isPlanninqTask');
 
-		$service = $this->createMock(originalClassName: DependencyService::class);
+		$service = $this->createMock(type: DependencyService::class);
 		$service->expects(self::never())->method('removeEdgesForTask');
 
 		$this->listener($service, $resolver)->handle(new Event());

@@ -34,16 +34,16 @@ use OCP\Files\File;
 use OCP\Files\Folder;
 use OCP\IUser;
 use OCP\IUserSession;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\UsesClass;
 use PHPUnit\Framework\TestCase;
 use Psr\Container\ContainerInterface;
 use Psr\Log\LoggerInterface;
 use OCA\Planninq\Tests\Unit\Support\LegacyObjectArgs;
 
-/**
- * @covers \OCA\Planninq\Service\CaseHandoverService
- * @uses   \OCA\Planninq\Exception\CaseHandoverException
- * @uses \OCA\Planninq\Service\OpenRegisterSystemScope
- */
+#[CoversClass(\OCA\Planninq\Service\CaseHandoverService::class)]
+#[UsesClass(\OCA\Planninq\Exception\CaseHandoverException::class)]
+#[UsesClass(\OCA\Planninq\Service\OpenRegisterSystemScope::class)]
 final class CaseHandoverGoldenTest extends TestCase {
 
 	private const FIXTURE = __DIR__ . '/../../fixtures/caseHandover.golden.json';
@@ -98,20 +98,20 @@ final class CaseHandoverGoldenTest extends TestCase {
 	 */
 	private function record(array $setup): array {
 		$calls = [];
-		$apps  = $this->createMock(originalClassName: IAppManager::class);
+		$apps  = $this->createMock(type: IAppManager::class);
 		$apps->method('isInstalled')->willReturnCallback(static fn (string $app): bool => in_array($app, $setup['apps'], true));
-		$user = $this->createMock(originalClassName: IUser::class);
+		$user = $this->createMock(type: IUser::class);
 		$user->method('getUID')->willReturn('alice');
-		$session = $this->createMock(originalClassName: IUserSession::class);
+		$session = $this->createMock(type: IUserSession::class);
 		$session->method('getUser')->willReturn($setup['user'] === null ? null : $user);
 
 		$objects   = $this->objectService(setup: $setup, calls: $calls);
 		$files     = $this->fileService(setup: $setup, calls: $calls);
-		$container = $this->createMock(originalClassName: ContainerInterface::class);
+		$container = $this->createMock(type: ContainerInterface::class);
 		$container->method('get')->willReturnCallback(
 			static fn (string $id): object => str_ends_with($id, 'FileService') === true ? $files : $objects
 		);
-		$logger = $this->createMock(originalClassName: LoggerInterface::class);
+		$logger = $this->createMock(type: LoggerInterface::class);
 		foreach (['info', 'warning', 'error'] as $level) {
 			$logger->method($level)->willReturnCallback(
 				static function (string $message, array $context = []) use (&$calls, $level): void {
@@ -270,7 +270,7 @@ final class CaseHandoverGoldenTest extends TestCase {
 	 */
 	private function fileService(array $setup, array &$calls): object {
 		$files = [
-			'p1' => [$this->createMock(originalClassName: Folder::class), $this->file(name: 'Plan.pdf', content: 'plan'), $this->file(name: 'notes.txt', content: 'notes')],
+			'p1' => [$this->createMock(type: Folder::class), $this->file(name: 'Plan.pdf', content: 'plan'), $this->file(name: 'notes.txt', content: 'notes')],
 			't1' => [$this->file(name: 'Draft.txt', content: 'draft')],
 			't2' => [$this->file(name: 'Spec', content: '')],
 			't3' => [],
@@ -353,7 +353,7 @@ final class CaseHandoverGoldenTest extends TestCase {
 	 * @return File
 	 */
 	private function file(string $name, string $content): File {
-		$file = $this->createMock(originalClassName: File::class);
+		$file = $this->createMock(type: File::class);
 		$file->method('getName')->willReturn($name);
 		$file->method('getContent')->willReturn($content);
 		return $file;
