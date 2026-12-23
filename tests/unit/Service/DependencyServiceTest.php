@@ -487,16 +487,17 @@ class DependencyServiceTest extends TestCase {
 		$this->container->method('get')->willReturn($objectService);
 		$this->setUser('alice');
 
-		$this->expectException(DependencyValidationException::class);
-		$this->expectExceptionMessageMatches('/cycle/i');
 		try {
 			// Add C→A → cycle C → A → B → C.
 			$this->service()->create('C', 'A');
+			self::fail('A cycle must be refused.');
 		} catch (DependencyValidationException $e) {
+			self::assertMatchesRegularExpression('/cycle/i', $e->getMessage());
 			self::assertStringContainsString('Charlie', $e->getMessage());
 			self::assertStringContainsString('Alpha', $e->getMessage());
-			throw $e;
 		}
+
+		self::assertSame([], $objectService->savedObjects, 'a refused cycle stores no edge');
 	}//end testCreateRejectsCycleWithPath()
 
 	/**
