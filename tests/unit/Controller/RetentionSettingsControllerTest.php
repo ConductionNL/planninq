@@ -26,11 +26,10 @@ use OCA\Planninq\Service\RetentionCategoryService;
 use OCA\Planninq\Service\SettingsService;
 use OCP\AppFramework\Http;
 use OCP\IRequest;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 
-/**
- * @covers \OCA\Planninq\Controller\RetentionSettingsController
- */
+#[CoversClass(\OCA\Planninq\Controller\RetentionSettingsController::class)]
 class RetentionSettingsControllerTest extends TestCase {
 
 	/**
@@ -43,9 +42,9 @@ class RetentionSettingsControllerTest extends TestCase {
 	 * @return RetentionSettingsController
 	 */
 	private function controller(bool $admin, RetentionCategoryService $retention, mixed $picks = []): RetentionSettingsController {
-		$settings = $this->createMock(originalClassName: SettingsService::class);
+		$settings = $this->createMock(type: SettingsService::class);
 		$settings->method('isCurrentUserAdmin')->willReturn($admin);
-		$request = $this->createMock(originalClassName: IRequest::class);
+		$request = $this->createMock(type: IRequest::class);
 		$request->method('getParam')->with('picks', [])->willReturn($picks);
 
 		return new RetentionSettingsController(request: $request, retention: $retention, settingsService: $settings);
@@ -57,7 +56,7 @@ class RetentionSettingsControllerTest extends TestCase {
 	 * @return void
 	 */
 	public function testANonAdminIsRefused(): void {
-		$retention = $this->createMock(originalClassName: RetentionCategoryService::class);
+		$retention = $this->createMock(type: RetentionCategoryService::class);
 		$retention->expects($this->never())->method('categories');
 		$retention->expects($this->never())->method('save');
 
@@ -74,7 +73,7 @@ class RetentionSettingsControllerTest extends TestCase {
 	 * @return void
 	 */
 	public function testTheAdminReadsTheCategoriesAndThePick(): void {
-		$retention = $this->createMock(originalClassName: RetentionCategoryService::class);
+		$retention = $this->createMock(type: RetentionCategoryService::class);
 		$retention->method('categories')->willReturn(
 			[['category' => 'B1', 'description' => 'Projectdossier', 'period' => 'P1Y', 'action' => 'vernietigen']]
 		);
@@ -93,7 +92,7 @@ class RetentionSettingsControllerTest extends TestCase {
 	 * @return void
 	 */
 	public function testTheAdminSavesThePick(): void {
-		$retention = $this->createMock(originalClassName: RetentionCategoryService::class);
+		$retention = $this->createMock(type: RetentionCategoryService::class);
 		$retention->expects($this->once())->method('save')->with(['project' => 'B1', 'task' => 'B1'])
 			->willReturn(['picks' => ['project' => 'B1', 'task' => 'B1', 'plannedTimeEntry' => ''], 'refused' => [], 'applied' => true]);
 
@@ -109,7 +108,7 @@ class RetentionSettingsControllerTest extends TestCase {
 	 * @return void
 	 */
 	public function testARefusedOrMalformedPickAnswersBadRequest(): void {
-		$retention = $this->createMock(originalClassName: RetentionCategoryService::class);
+		$retention = $this->createMock(type: RetentionCategoryService::class);
 		$retention->method('save')->willReturn(
 			['picks' => ['project' => '', 'task' => '', 'plannedTimeEntry' => ''], 'refused' => ['task'], 'applied' => false]
 		);
@@ -119,7 +118,7 @@ class RetentionSettingsControllerTest extends TestCase {
 		self::assertSame(expected: ['task'], actual: $response->getData()['refused']);
 		self::assertSame(expected: 'Not a category of the selection list.', actual: $response->getData()['error']);
 
-		$never = $this->createMock(originalClassName: RetentionCategoryService::class);
+		$never = $this->createMock(type: RetentionCategoryService::class);
 		$never->expects($this->never())->method('save');
 		self::assertSame(expected: Http::STATUS_BAD_REQUEST, actual: $this->controller(admin: true, retention: $never, picks: 'B1')->update()->getStatus());
 	}//end testARefusedOrMalformedPickAnswersBadRequest()

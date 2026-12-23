@@ -66,7 +66,7 @@ class TimetableSessionsQueryListenerTest extends TestCase {
 		parent::setUp();
 
 		$this->objectService = new InMemoryTimetableObjectService();
-		$container = $this->createMock(originalClassName: ContainerInterface::class);
+		$container = $this->createMock(type: ContainerInterface::class);
 		$container->method('get')->willReturn($this->objectService);
 
 		$this->listener = new TimetableSessionsQueryListener(

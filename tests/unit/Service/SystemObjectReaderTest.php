@@ -124,11 +124,11 @@ class SystemObjectReaderTest extends TestCase {
 	 */
 	public function testAnObjectWithoutUuidGivesNoRow(): void {
 		$entity = InMemoryObjectService::entity(uuid: '', data: ['title' => 'Fix login'], register: '1', schema: '2');
-		$objects = $this->createMock(originalClassName: InMemoryObjectService::class);
+		$objects = $this->createMock(type: InMemoryObjectService::class);
 		$objects->expects($this->once())->method('find')->willReturn($entity);
-		$resolver = $this->createMock(originalClassName: \OCA\Planninq\Listener\TaskScopeResolver::class);
+		$resolver = $this->createMock(type: \OCA\Planninq\Listener\TaskScopeResolver::class);
 		$resolver->method('isObjectOfSchema')->willReturn(true);
-		$container = $this->createMock(originalClassName: ContainerInterface::class);
+		$container = $this->createMock(type: ContainerInterface::class);
 		$container->method('get')->willReturnCallback(
 			static fn (string $id): object => ($id === \OCA\Planninq\Listener\TaskScopeResolver::class ? $resolver : $objects)
 		);
@@ -142,7 +142,7 @@ class SystemObjectReaderTest extends TestCase {
 	 * @return void
 	 */
 	public function testWithoutOpenRegisterTheReadAnswersNull(): void {
-		$container = $this->createMock(originalClassName: ContainerInterface::class);
+		$container = $this->createMock(type: ContainerInterface::class);
 		$container->method('get')->willThrowException(new \RuntimeException('not installed'));
 
 		$reader = new SystemObjectReader(container: $container, logger: new NullLogger());

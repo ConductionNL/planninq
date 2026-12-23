@@ -34,6 +34,10 @@ use OCP\BackgroundJob\IJobList;
 use OCP\IConfig;
 use OCP\IL10N;
 use OCP\IURLGenerator;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\PreserveGlobalState;
+use PHPUnit\Framework\Attributes\RunInSeparateProcess;
+use PHPUnit\Framework\Attributes\UsesClass;
 use PHPUnit\Framework\TestCase;
 use Psr\Container\ContainerInterface;
 use Psr\Log\LoggerInterface;
@@ -41,12 +45,11 @@ use RuntimeException;
 
 /**
  * Records apply(), backfill() and TaskCalendarTaskStore::tasksOf() over a set of inputs.
- *
- * @covers \OCA\Planninq\Service\TaskCalendarExportService
- * @covers \OCA\Planninq\Service\TaskCalendarTaskStore
- * @uses   \OCA\Planninq\Service\TaskVtodoBuilder
- * @uses \OCA\Planninq\Service\OpenRegisterSystemScope
  */
+#[CoversClass(\OCA\Planninq\Service\TaskCalendarExportService::class)]
+#[CoversClass(\OCA\Planninq\Service\TaskCalendarTaskStore::class)]
+#[UsesClass(\OCA\Planninq\Service\TaskVtodoBuilder::class)]
+#[UsesClass(\OCA\Planninq\Service\OpenRegisterSystemScope::class)]
 class TaskCalendarExportGoldenTest extends TestCase {
 	use CalendarExportFixture;
 
@@ -190,10 +193,10 @@ class TaskCalendarExportGoldenTest extends TestCase {
 					return $this->answer;
 				}
 			};
-			$container = $this->createMock(originalClassName: ContainerInterface::class);
+			$container = $this->createMock(type: ContainerInterface::class);
 			$container->method('get')->willReturn($search);
 			$logged = [];
-			$logger = $this->createMock(originalClassName: LoggerInterface::class);
+			$logger = $this->createMock(type: LoggerInterface::class);
 			$logger->method('warning')->willReturnCallback(static function (string $message, array $context = []) use (&$logged): void {
 				$logged[] = $message . ' ' . json_encode($context);
 			});
@@ -300,11 +303,11 @@ class TaskCalendarExportGoldenTest extends TestCase {
 	/**
 	 * The DAV backend as the container answers it, with the DAV app's class present.
 	 *
-	 * @runInSeparateProcess
-	 * @preserveGlobalState  disabled
 	 *
 	 * @return void
 	 */
+	#[RunInSeparateProcess]
+	#[PreserveGlobalState(false)]
 	public function testDavBackendMatchesTheRecording(): void {
 		if (class_exists(self::DAV_BACKEND) === false) {
 			require_once __DIR__ . '/../../stubs/dav/CalDavBackend.php';
@@ -377,7 +380,7 @@ class TaskCalendarExportGoldenTest extends TestCase {
 	 * @return array<string,mixed>
 	 */
 	private function resolveBackend(mixed $answer): array {
-		$container = $this->createMock(originalClassName: ContainerInterface::class);
+		$container = $this->createMock(type: ContainerInterface::class);
 		$container->method('get')->willReturnCallback(static function () use ($answer): mixed {
 			if ($answer instanceof RuntimeException) {
 				throw $answer;
@@ -386,7 +389,7 @@ class TaskCalendarExportGoldenTest extends TestCase {
 			return $answer;
 		});
 		$logged = [];
-		$logger = $this->createMock(originalClassName: LoggerInterface::class);
+		$logger = $this->createMock(type: LoggerInterface::class);
 		foreach (['debug', 'warning'] as $level) {
 			$logger->method($level)->willReturnCallback(static function (string $message, array $context=[]) use (&$logged, $level): void {
 				$logged[] = [$level, $message, $context];
@@ -394,11 +397,11 @@ class TaskCalendarExportGoldenTest extends TestCase {
 		}
 
 		$export = new TaskCalendarExportService(
-			config: $this->createMock(originalClassName: IConfig::class),
+			config: $this->createMock(type: IConfig::class),
 			container: $container,
-			urls: $this->createMock(originalClassName: IURLGenerator::class),
-			jobs: $this->createMock(originalClassName: IJobList::class),
-			l10n: $this->createMock(originalClassName: IL10N::class),
+			urls: $this->createMock(type: IURLGenerator::class),
+			jobs: $this->createMock(type: IJobList::class),
+			l10n: $this->createMock(type: IL10N::class),
 			builder: new TaskVtodoBuilder(),
 			store: new TaskCalendarTaskStore($container, $logger),
 			logger: $logger

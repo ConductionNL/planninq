@@ -26,6 +26,8 @@
 declare(strict_types=1);
 
 namespace OCA\OpenRegister\Event {
+
+use PHPUnit\Framework\Attributes\CoversNothing;
 	if (class_exists(ObjectEventSubscription::class) === false) {
 		/**
 		 * Records subscriptions; same static signature as OpenRegister's
@@ -66,9 +68,7 @@ namespace OCA\Planninq\Tests\Unit\AppInfo {
 	use OCP\EventDispatcher\IEventDispatcher;
 	use PHPUnit\Framework\TestCase;
 
-	/**
-	 * @coversNothing
-	 */
+	#[CoversNothing]
 	class ObjectListenerTableGoldenTest extends TestCase {
 
 		private const FIXTURE = __DIR__ . '/../../fixtures/objectListenerTable.golden.json';
@@ -108,7 +108,7 @@ namespace OCA\Planninq\Tests\Unit\AppInfo {
 			$this->resetRecord();
 			$app = (new \ReflectionClass(Application::class))->newInstanceWithoutConstructor();
 			foreach ($steps as $step) {
-				(new \ReflectionMethod(Application::class, $step))->invoke($app, $this->createMock(originalClassName: IEventDispatcher::class));
+				(new \ReflectionMethod(Application::class, $step))->invoke($app, $this->createMock(type: IEventDispatcher::class));
 			}
 
 			return $this->byEvent();
@@ -152,9 +152,9 @@ namespace OCA\Planninq\Tests\Unit\AppInfo {
 			$this->resetRecord();
 			// The declared return type differs per Nextcloud version.
 			$serverType = (new \ReflectionMethod(\OCP\AppFramework\Bootstrap\IBootContext::class, 'getServerContainer'))->getReturnType();
-			$server     = $this->createMock(originalClassName: (string)$serverType);
-			$server->method('get')->willReturn($this->createMock(originalClassName: IEventDispatcher::class));
-			$context = $this->createMock(originalClassName: \OCP\AppFramework\Bootstrap\IBootContext::class);
+			$server     = $this->createMock(type: (string)$serverType);
+			$server->method('get')->willReturn($this->createMock(type: IEventDispatcher::class));
+			$context = $this->createMock(type: \OCP\AppFramework\Bootstrap\IBootContext::class);
 			$context->method('getServerContainer')->willReturn($server);
 			(new \ReflectionClass(Application::class))->newInstanceWithoutConstructor()->boot($context);
 			return $this->byEvent();

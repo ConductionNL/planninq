@@ -27,17 +27,18 @@ use OCA\Planninq\Service\FlowHistoryService;
 use OCA\Planninq\Service\FlowReplay;
 use OCP\AppFramework\Utility\ITimeFactory;
 use OCP\ICacheFactory;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\UsesClass;
 use PHPUnit\Framework\TestCase;
 use Psr\Container\ContainerInterface;
 use Psr\Log\NullLogger;
 
 /**
  * Records window() for a fixed set of requested bounds at a fixed now.
- *
- * @covers \OCA\Planninq\Service\FlowHistoryService
- * @uses   \OCA\Planninq\Service\FlowReplay
- * @uses   \OCA\Planninq\Service\FlowProjectQuery
  */
+#[CoversClass(\OCA\Planninq\Service\FlowHistoryService::class)]
+#[UsesClass(\OCA\Planninq\Service\FlowReplay::class)]
+#[UsesClass(\OCA\Planninq\Service\FlowProjectQuery::class)]
 class FlowWindowGoldenTest extends TestCase {
 
 	private const FIXTURE = __DIR__ . '/fixtures/flow-window.golden.json';
@@ -48,11 +49,11 @@ class FlowWindowGoldenTest extends TestCase {
 	 * @return void
 	 */
 	public function testTheWindowMatchesTheGoldenRecording(): void {
-		$time = $this->createMock(originalClassName: ITimeFactory::class);
+		$time = $this->createMock(type: ITimeFactory::class);
 		$time->method('now')->willReturn(new DateTimeImmutable('2026-11-03T15:30:00Z'));
 		$service = new FlowHistoryService(
-			container: $this->createMock(originalClassName: ContainerInterface::class),
-			cacheFactory: $this->createMock(originalClassName: ICacheFactory::class),
+			container: $this->createMock(type: ContainerInterface::class),
+			cacheFactory: $this->createMock(type: ICacheFactory::class),
 			timeFactory: $time,
 			replay: new FlowReplay(),
 			logger: new NullLogger()

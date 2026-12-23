@@ -49,9 +49,9 @@ class BoardFilterOwnerListenerTest extends TestCase {
 	private const FILTER = ['project' => '00000000-0000-4000-8000-000000000001', 'name' => 'Overdue legal work', 'owner' => 'anna', 'shared' => true, 'criteria' => ['due' => ['op' => 'is', 'values' => ['overdue']]]];
 
 	private function listener(string $actor): BoardFilterOwnerListener {
-		$user = $this->createMock(originalClassName: IUser::class);
+		$user = $this->createMock(type: IUser::class);
 		$user->method('getUID')->willReturn($actor);
-		$session = $this->createMock(originalClassName: IUserSession::class);
+		$session = $this->createMock(type: IUserSession::class);
 		$session->method('getUser')->willReturn($actor === '' ? null : $user);
 
 		return new BoardFilterOwnerListener(scopeResolver: $this->scopeResolver(), userSession: $session);

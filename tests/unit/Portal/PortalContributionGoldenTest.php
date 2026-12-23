@@ -27,14 +27,14 @@ declare(strict_types=1);
 namespace OCA\Planninq\Tests\Unit\Portal;
 
 use OCA\Planninq\Portal\PortalContributionProvider;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\UsesClass;
 use PHPUnit\Framework\TestCase;
 
 require_once __DIR__ . '/CatalogueContainer.php';
 
-/**
- * @covers \OCA\Planninq\Portal\PortalContributionProvider
- * @uses   \OCA\Planninq\Portal\PortalManifestWords
- */
+#[CoversClass(\OCA\Planninq\Portal\PortalContributionProvider::class)]
+#[UsesClass(\OCA\Planninq\Portal\PortalManifestWords::class)]
 final class PortalContributionGoldenTest extends TestCase {
 	use CatalogueContainer;
 

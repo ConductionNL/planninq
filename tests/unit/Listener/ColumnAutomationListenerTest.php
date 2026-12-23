@@ -75,11 +75,11 @@ class ColumnAutomationListenerTest extends TestCase {
 	}//end setUp()
 
 	private function listener(string $actor = 'ben'): ColumnAutomationListener {
-		$user = $this->createMock(originalClassName: IUser::class);
+		$user = $this->createMock(type: IUser::class);
 		$user->method('getUID')->willReturn($actor);
-		$session = $this->createMock(originalClassName: IUserSession::class);
+		$session = $this->createMock(type: IUserSession::class);
 		$session->method('getUser')->willReturn($actor === '' ? null : $user);
-		$logger = $this->createMock(originalClassName: LoggerInterface::class);
+		$logger = $this->createMock(type: LoggerInterface::class);
 		$logger->method('warning')->willReturnCallback(function (string $message, array $context = []): void {
 			$this->logged[] = [$message, $context];
 		});

@@ -32,17 +32,17 @@ use OCA\Planninq\Service\WorkItemKeyService;
 use OCP\IRequest;
 use OCP\IUser;
 use OCP\IUserSession;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\UsesClass;
 use PHPUnit\Framework\TestCase;
 use Psr\Container\ContainerInterface;
 use Psr\Log\LoggerInterface;
 use OCA\Planninq\Tests\Unit\Support\LegacyObjectArgs;
 
-/**
- * @covers \OCA\Planninq\Controller\ProjectController
- * @uses   \OCA\Planninq\Service\ProjectRoles
- * @uses \OCA\Planninq\Service\ObjectServiceCalls
- * @uses \OCA\Planninq\Service\OpenRegisterSystemScope
- */
+#[CoversClass(\OCA\Planninq\Controller\ProjectController::class)]
+#[UsesClass(\OCA\Planninq\Service\ProjectRoles::class)]
+#[UsesClass(\OCA\Planninq\Service\ObjectServiceCalls::class)]
+#[UsesClass(\OCA\Planninq\Service\OpenRegisterSystemScope::class)]
 final class ProjectLeaveGoldenTest extends TestCase {
 
 	private const FIXTURE = __DIR__ . '/../../fixtures/projectLeave.golden.json';
@@ -91,9 +91,9 @@ final class ProjectLeaveGoldenTest extends TestCase {
 	private function record(?string $uid, array $setup): array {
 		[$project, $mode] = $setup;
 		$calls            = [];
-		$user             = $this->createMock(originalClassName: IUser::class);
+		$user             = $this->createMock(type: IUser::class);
 		$user->method('getUID')->willReturn((string)$uid);
-		$session = $this->createMock(originalClassName: IUserSession::class);
+		$session = $this->createMock(type: IUserSession::class);
 		$session->method('getUser')->willReturn($uid === null ? null : $user);
 
 		$objects   = new class($project, $mode, $calls) {
@@ -153,7 +153,7 @@ final class ProjectLeaveGoldenTest extends TestCase {
 				return ProjectLeaveGoldenTest::entity(data: $args['object']);
 			}
 		};
-		$container = $this->createMock(originalClassName: ContainerInterface::class);
+		$container = $this->createMock(type: ContainerInterface::class);
 		$container->method('get')->willReturnCallback(
 			static function (string $id) use (&$calls, $mode, $objects): object {
 				$calls[] = ['container.get', $id];
@@ -189,7 +189,7 @@ final class ProjectLeaveGoldenTest extends TestCase {
 				return $objects;
 			}
 		);
-		$logger = $this->createMock(originalClassName: LoggerInterface::class);
+		$logger = $this->createMock(type: LoggerInterface::class);
 		foreach (['info', 'warning', 'error'] as $level) {
 			$logger->method($level)->willReturnCallback(
 				static function (string $message, array $context = []) use (&$calls, $level): void {
@@ -199,13 +199,13 @@ final class ProjectLeaveGoldenTest extends TestCase {
 		}
 
 		$controller = new ProjectController(
-			request: $this->createMock(originalClassName: IRequest::class),
-			settingsService: $this->createMock(originalClassName: SettingsService::class),
+			request: $this->createMock(type: IRequest::class),
+			settingsService: $this->createMock(type: SettingsService::class),
 			userSession: $session,
 			container: $container,
 			logger: $logger,
-			boardColumns: $this->createMock(originalClassName: BoardColumnService::class),
-			keys: $this->createMock(originalClassName: WorkItemKeyService::class),
+			boardColumns: $this->createMock(type: BoardColumnService::class),
+			keys: $this->createMock(type: WorkItemKeyService::class),
 		);
 		$response   = $controller->leaveProject('project-uuid-1');
 		$calls[]    = ['response', $response->getStatus(), $response->getData()];

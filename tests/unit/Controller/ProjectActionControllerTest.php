@@ -43,16 +43,16 @@ class ProjectActionControllerTest extends TestCase {
 
 	protected function setUp(): void {
 		parent::setUp();
-		$this->actions  = $this->createMock(originalClassName: ProjectActionService::class);
-		$this->planning = $this->createMock(originalClassName: PlanningActionService::class);
+		$this->actions  = $this->createMock(type: ProjectActionService::class);
+		$this->planning = $this->createMock(type: PlanningActionService::class);
 	}//end setUp()
 
 	private function controller(): ProjectActionController {
 		return new ProjectActionController(
-			request: $this->createMock(originalClassName: IRequest::class),
+			request: $this->createMock(type: IRequest::class),
 			actions: $this->actions,
 			planning: $this->planning,
-			logger: $this->createMock(originalClassName: LoggerInterface::class)
+			logger: $this->createMock(type: LoggerInterface::class)
 		);
 	}//end controller()
 

@@ -36,16 +36,16 @@ use OCA\Planninq\Service\ProjectMembershipService;
 use OCA\Planninq\Tests\Unit\Support\InMemoryObjectService;
 use OCA\Planninq\Tests\Unit\Support\MembershipFixture;
 use OCP\Migration\IOutput;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\UsesClass;
 use PHPUnit\Framework\TestCase;
 use Psr\Log\LoggerInterface;
 
-/**
- * @covers \OCA\Planninq\Repair\BackfillProjectMembers
- * @covers \OCA\Planninq\Service\ProjectMembershipService
- * @uses   \OCA\Planninq\Listener\TaskScopeResolver
- * @uses   \OCA\Planninq\Service\ObjectRows
- * @uses \OCA\Planninq\Service\SystemObjectReader
- */
+#[CoversClass(\OCA\Planninq\Repair\BackfillProjectMembers::class)]
+#[CoversClass(\OCA\Planninq\Service\ProjectMembershipService::class)]
+#[UsesClass(\OCA\Planninq\Listener\TaskScopeResolver::class)]
+#[UsesClass(\OCA\Planninq\Service\ObjectRows::class)]
+#[UsesClass(\OCA\Planninq\Service\SystemObjectReader::class)]
 class BackfillProjectMembersTest extends TestCase {
 	use MembershipFixture;
 
@@ -80,7 +80,7 @@ class BackfillProjectMembersTest extends TestCase {
 	private function step(bool $openRegisterInstalled = true): BackfillProjectMembers {
 		return new BackfillProjectMembers(
 			membership: $this->membershipService(openRegisterInstalled: $openRegisterInstalled),
-			logger: $this->createMock(originalClassName: LoggerInterface::class)
+			logger: $this->createMock(type: LoggerInterface::class)
 		);
 	}//end step()
 
@@ -90,7 +90,7 @@ class BackfillProjectMembersTest extends TestCase {
 	 * @return void
 	 */
 	public function testFillsMembersOnEveryChildOfEveryProject(): void {
-		$this->step()->run($this->createMock(originalClassName: IOutput::class));
+		$this->step()->run($this->createMock(type: IOutput::class));
 
 		self::assertSame(['alice', 'bob'], $this->objects->rows['task']['ta']['members']);
 		self::assertSame(['dave', 'erin'], $this->objects->rows['task']['tb']['members']);
@@ -113,7 +113,7 @@ class BackfillProjectMembersTest extends TestCase {
 		$this->schemaSlugs['27'] = 'dependency';
 		$this->objects->seed('dependency', 'edge-old', ['blocker' => 'ta', 'blocked' => 'ta2', 'type' => 'blocks']);
 
-		$this->step()->run($this->createMock(originalClassName: IOutput::class));
+		$this->step()->run($this->createMock(type: IOutput::class));
 
 		self::assertSame('proj-a', $this->objects->rows['dependency']['edge-old']['project']);
 		self::assertSame(['alice', 'bob'], $this->objects->rows['dependency']['edge-old']['members']);
@@ -125,7 +125,7 @@ class BackfillProjectMembersTest extends TestCase {
 	 * @return void
 	 */
 	public function testKeepsTheRestOfTheRow(): void {
-		$this->step()->run($this->createMock(originalClassName: IOutput::class));
+		$this->step()->run($this->createMock(type: IOutput::class));
 
 		self::assertSame(
 			['task' => 'ta', 'user' => 'bob', 'duration' => 60, 'members' => ['alice', 'bob']],
@@ -139,7 +139,7 @@ class BackfillProjectMembersTest extends TestCase {
 	 * @return void
 	 */
 	public function testLeavesOrphansAlone(): void {
-		$this->step()->run($this->createMock(originalClassName: IOutput::class));
+		$this->step()->run($this->createMock(type: IOutput::class));
 
 		self::assertArrayNotHasKey('members', $this->objects->rows['task']['orphan']);
 	}//end testLeavesOrphansAlone()
@@ -150,10 +150,10 @@ class BackfillProjectMembersTest extends TestCase {
 	 * @return void
 	 */
 	public function testSecondRunWritesNothing(): void {
-		$this->step()->run($this->createMock(originalClassName: IOutput::class));
+		$this->step()->run($this->createMock(type: IOutput::class));
 		$afterFirst = count($this->objects->saves);
 
-		$this->step()->run($this->createMock(originalClassName: IOutput::class));
+		$this->step()->run($this->createMock(type: IOutput::class));
 
 		self::assertSame(6, $afterFirst);
 		self::assertSame($afterFirst, count($this->objects->saves));
@@ -165,7 +165,7 @@ class BackfillProjectMembersTest extends TestCase {
 	 * @return void
 	 */
 	public function testReadsEveryProjectAsTheSystem(): void {
-		$this->step()->run($this->createMock(originalClassName: IOutput::class));
+		$this->step()->run($this->createMock(type: IOutput::class));
 
 		$projectSearch = array_values(array_filter($this->objects->searches, static fn (array $s): bool => $s['schema'] === 'project'));
 		self::assertCount(1, $projectSearch);
@@ -179,7 +179,7 @@ class BackfillProjectMembersTest extends TestCase {
 	 * @return void
 	 */
 	public function testReportsTheCount(): void {
-		$output = $this->createMock(originalClassName: IOutput::class);
+		$output = $this->createMock(type: IOutput::class);
 		$output->expects($this->once())->method('info')->with($this->stringContains('6'));
 
 		$this->step()->run($output);
@@ -191,7 +191,7 @@ class BackfillProjectMembersTest extends TestCase {
 	 * @return void
 	 */
 	public function testSkipsWithoutOpenRegister(): void {
-		$output = $this->createMock(originalClassName: IOutput::class);
+		$output = $this->createMock(type: IOutput::class);
 		$output->expects($this->once())->method('warning');
 
 		$this->step(openRegisterInstalled: false)->run($output);
@@ -206,7 +206,7 @@ class BackfillProjectMembersTest extends TestCase {
 	 */
 	public function testNeverThrows(): void {
 		$this->objects->failingSaves = ['ta', 'ca'];
-		$output = $this->createMock(originalClassName: IOutput::class);
+		$output = $this->createMock(type: IOutput::class);
 
 		$this->step()->run($output);
 
@@ -252,15 +252,15 @@ class BackfillProjectMembersTest extends TestCase {
 	 * @return void
 	 */
 	public function testAFailureWarnsAndLogsAndNeverThrows(): void {
-		$membership = $this->createMock(originalClassName: ProjectMembershipService::class);
+		$membership = $this->createMock(type: ProjectMembershipService::class);
 		$membership->method('isAvailable')->willReturn(true);
 		$membership->method('syncAll')->willThrowException(new \RuntimeException('sync gone'));
-		$logger = $this->createMock(originalClassName: LoggerInterface::class);
+		$logger = $this->createMock(type: LoggerInterface::class);
 		$logger->expects(self::once())->method('error')->with(
 			'Planninq: members back-fill failed; members may not see existing tasks until it runs again',
 			['exception' => 'sync gone']
 		);
-		$output = $this->createMock(originalClassName: IOutput::class);
+		$output = $this->createMock(type: IOutput::class);
 		$output->expects(self::once())->method('warning')->with(self::stringContains('sync gone'));
 		$output->expects(self::never())->method('info');
 

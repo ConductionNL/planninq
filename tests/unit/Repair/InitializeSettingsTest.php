@@ -28,6 +28,7 @@ use OCA\Planninq\Repair\InitializeSettings;
 use OCA\Planninq\Service\RegisterImportService;
 use OCA\Planninq\Service\SettingsService;
 use OCP\Migration\IOutput;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Psr\Log\LoggerInterface;
 use RuntimeException;
@@ -45,12 +46,11 @@ class InitializeSettingsTest extends TestCase {
 	 * @param array<int,array<int,mixed>> $expected The output and log lines, in order.
 	 *
 	 * @return void
-	 *
-	 * @dataProvider outcomes
 	 */
+	#[DataProvider('outcomes')]
 	public function testEveryOutcome(bool $available, ?array $result, array $expected): void {
 		$lines  = [];
-		$output = $this->createMock(originalClassName: IOutput::class);
+		$output = $this->createMock(type: IOutput::class);
 		foreach (['info', 'warning'] as $level) {
 			$output->method($level)->willReturnCallback(
 				static function (string $message) use ($level, &$lines): void {
@@ -59,7 +59,7 @@ class InitializeSettingsTest extends TestCase {
 			);
 		}
 
-		$logger = $this->createMock(originalClassName: LoggerInterface::class);
+		$logger = $this->createMock(type: LoggerInterface::class);
 		foreach (['warning', 'error'] as $level) {
 			$logger->method($level)->willReturnCallback(
 				static function (string $message, array $context=[]) use ($level, &$lines): void {
@@ -68,9 +68,9 @@ class InitializeSettingsTest extends TestCase {
 			);
 		}
 
-		$settings = $this->createMock(originalClassName: SettingsService::class);
+		$settings = $this->createMock(type: SettingsService::class);
 		$settings->method('isOpenRegisterAvailable')->willReturn($available);
-		$import = $this->createMock(originalClassName: RegisterImportService::class);
+		$import = $this->createMock(type: RegisterImportService::class);
 		if ($result === null) {
 			$import->method('load')->willThrowException(new RuntimeException('database gone'));
 		} else {
@@ -128,9 +128,9 @@ class InitializeSettingsTest extends TestCase {
 	}//end outcomes()
 	public function testGetNameDescribesTheStep(): void {
 		$step = new InitializeSettings(
-			settingsService: $this->createMock(originalClassName: SettingsService::class),
-			registerImport: $this->createMock(originalClassName: RegisterImportService::class),
-			logger: $this->createMock(originalClassName: LoggerInterface::class)
+			settingsService: $this->createMock(type: SettingsService::class),
+			registerImport: $this->createMock(type: RegisterImportService::class),
+			logger: $this->createMock(type: LoggerInterface::class)
 		);
 
 		self::assertStringContainsString('register and schemas', $step->getName());
