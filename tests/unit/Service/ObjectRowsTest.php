@@ -26,13 +26,14 @@ namespace OCA\Planninq\Tests\Unit\Service;
 
 use OCA\OpenRegister\Contract\RegisterSchemaSlugs;
 use OCA\Planninq\Service\ObjectRows;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 
 /**
- * @covers \OCA\Planninq\Service\ObjectRows
  *
  * @spec openspec/changes/archive/2026-11-28-plannedtimeentry-reads-humaniqs-hours/tasks.md
  */
+#[CoversClass(\OCA\Planninq\Service\ObjectRows::class)]
 class ObjectRowsTest extends TestCase {
 
 	/**

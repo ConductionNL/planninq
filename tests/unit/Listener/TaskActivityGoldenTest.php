@@ -37,16 +37,17 @@ use OCP\Activity\IEvent;
 use OCP\Activity\IManager as IActivityManager;
 use OCP\IUser;
 use OCP\IUserSession;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\UsesClass;
 use PHPUnit\Framework\TestCase;
 use Psr\Log\AbstractLogger;
 use OCA\OpenRegister\Kernel\Contracts\Value\ObjectFindOptions;
 
 /**
  * Records every published activity and log line over task changes, audiences and actors.
- *
- * @covers \OCA\Planninq\Listener\TaskActivityListener
- * @uses   \OCA\Planninq\Listener\TaskScopeResolver
  */
+#[CoversClass(\OCA\Planninq\Listener\TaskActivityListener::class)]
+#[UsesClass(\OCA\Planninq\Listener\TaskScopeResolver::class)]
 class TaskActivityGoldenTest extends TestCase {
 	use MembershipFixture;
 
@@ -276,7 +277,7 @@ class TaskActivityGoldenTest extends TestCase {
 	 */
 	private function listener(string $uid, AbstractLogger $logger, string $fails, array &$published): TaskActivityListener {
 		$calls = [];
-		$event = $this->createMock(originalClassName: IEvent::class);
+		$event = $this->createMock(type: IEvent::class);
 		foreach (['setApp', 'setType', 'setAuthor', 'setTimestamp', 'setSubject', 'setObject', 'setAffectedUser'] as $setter) {
 			$event->method($setter)->willReturnCallback(static function (...$args) use ($event, $setter, $fails, &$calls): IEvent {
 				if ($setter === 'setSubject' && $fails === 'subject') {
@@ -288,7 +289,7 @@ class TaskActivityGoldenTest extends TestCase {
 			});
 		}
 
-		$manager = $this->createMock(originalClassName: IActivityManager::class);
+		$manager = $this->createMock(type: IActivityManager::class);
 		$manager->method('generateEvent')->willReturnCallback(static function () use ($event, $fails, &$calls): IEvent {
 			if ($fails === 'generate') {
 				throw new \RuntimeException('no event');
@@ -305,9 +306,9 @@ class TaskActivityGoldenTest extends TestCase {
 			$published[] = $calls;
 		});
 
-		$user = $this->createMock(originalClassName: IUser::class);
+		$user = $this->createMock(type: IUser::class);
 		$user->method('getUID')->willReturn($uid);
-		$session = $this->createMock(originalClassName: IUserSession::class);
+		$session = $this->createMock(type: IUserSession::class);
 		$session->method('getUser')->willReturn($uid === '' ? null : $user);
 
 		return new TaskActivityListener(

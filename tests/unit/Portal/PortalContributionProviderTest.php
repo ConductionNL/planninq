@@ -45,6 +45,7 @@ namespace OCA\Planninq\Tests\Unit\Portal;
 
 use OCA\Planninq\Portal\PortalContributionProvider;
 use OCA\Planninq\Service\ProjectReferenceLookup;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 use Psr\Container\ContainerInterface;
 use ReflectionClass;
@@ -53,10 +54,10 @@ use RuntimeException;
 /**
  * Pin the declarative portal contribution manifest.
  *
- * @covers \OCA\Planninq\Portal\PortalContributionProvider
  *
  * @spec openspec/changes/portal-contribution/specs/portal-contribution/spec.md
  */
+#[CoversClass(\OCA\Planninq\Portal\PortalContributionProvider::class)]
 final class PortalContributionProviderTest extends TestCase {
 
 	/**

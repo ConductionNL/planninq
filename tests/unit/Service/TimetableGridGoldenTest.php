@@ -24,13 +24,13 @@ namespace OCA\Planninq\Tests\Unit\Service;
 
 use OCA\Planninq\Service\TimetableGridService;
 use OCP\IAppConfig;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 
 /**
  * Records normaliseGrid() for a fixed set of submitted grids.
- *
- * @covers \OCA\Planninq\Service\TimetableGridService
  */
+#[CoversClass(\OCA\Planninq\Service\TimetableGridService::class)]
 class TimetableGridGoldenTest extends TestCase {
 
 	private const FIXTURE = __DIR__ . '/fixtures/timetable-grid.golden.json';
@@ -78,7 +78,7 @@ class TimetableGridGoldenTest extends TestCase {
 			'json-number' => '7',
 		];
 
-		$service  = new TimetableGridService(appConfig: $this->createMock(originalClassName: IAppConfig::class));
+		$service  = new TimetableGridService(appConfig: $this->createMock(type: IAppConfig::class));
 		$recorded = [];
 		foreach ($raws as $name => $raw) {
 			$recorded[$name] = $service->normaliseGrid(raw: $raw);

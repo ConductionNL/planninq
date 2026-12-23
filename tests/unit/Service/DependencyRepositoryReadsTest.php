@@ -31,6 +31,8 @@ use OCA\OpenRegister\Contract\RegisterSchemaSlugs;
 use OCA\Planninq\Exception\DependencyValidationException;
 use OCA\Planninq\Service\DependencyRepository;
 use OCP\App\IAppManager;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\UsesClass;
 use PHPUnit\Framework\TestCase;
 use Psr\Container\ContainerInterface;
 use Psr\Log\LoggerInterface;
@@ -38,10 +40,9 @@ use OCA\OpenRegister\Kernel\Contracts\Value\ObjectFindOptions;
 
 /**
  * Tests for DependencyRepository's lookups and result normalisation.
- *
- * @covers \OCA\Planninq\Service\DependencyRepository
- * @uses   \OCA\Planninq\Exception\DependencyValidationException
  */
+#[CoversClass(\OCA\Planninq\Service\DependencyRepository::class)]
+#[UsesClass(\OCA\Planninq\Exception\DependencyValidationException::class)]
 class DependencyRepositoryReadsTest extends TestCase {
 
 	/**
@@ -53,12 +54,12 @@ class DependencyRepositoryReadsTest extends TestCase {
 	 * @return DependencyRepository
 	 */
 	private function repository(?ContainerInterface $container = null, ?LoggerInterface $logger = null): DependencyRepository {
-		$appManager = $this->createMock(originalClassName: IAppManager::class);
+		$appManager = $this->createMock(type: IAppManager::class);
 		$appManager->method('isInstalled')->willReturn(true);
 
 		return new DependencyRepository(
-			container: ($container ?? $this->createMock(originalClassName: ContainerInterface::class)),
-			logger: ($logger ?? $this->createMock(originalClassName: LoggerInterface::class)),
+			container: ($container ?? $this->createMock(type: ContainerInterface::class)),
+			logger: ($logger ?? $this->createMock(type: LoggerInterface::class)),
 			appManager: $appManager,
 		);
 	}//end repository()
@@ -151,13 +152,13 @@ class DependencyRepositoryReadsTest extends TestCase {
 	 * @return void
 	 */
 	public function testAContainerFailureIsReportedAsUnavailable(): void {
-		$container = $this->createMock(originalClassName: ContainerInterface::class);
+		$container = $this->createMock(type: ContainerInterface::class);
 		$container->expects(self::once())
 			->method('get')
 			->with('OCA\\OpenRegister\\Service\\ObjectService')
 			->willThrowException(new \RuntimeException('boom'));
 
-		$logger = $this->createMock(originalClassName: LoggerInterface::class);
+		$logger = $this->createMock(type: LoggerInterface::class);
 		$logger->expects(self::once())
 			->method('error')
 			->with('Planninq: OpenRegister ObjectService unavailable', ['exception' => 'boom']);

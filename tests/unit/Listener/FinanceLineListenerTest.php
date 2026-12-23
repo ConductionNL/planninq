@@ -79,16 +79,16 @@ class FinanceLineListenerTest extends TestCase {
 	 * @param array<int,string> $groups The caller's groups besides admin.
 	 */
 	private function listener(string $actor, bool $isAdmin = false, array $groups = []): FinanceLineListener {
-		$user = $this->createMock(originalClassName: IUser::class);
+		$user = $this->createMock(type: IUser::class);
 		$user->method('getUID')->willReturn($actor);
-		$session = $this->createMock(originalClassName: IUserSession::class);
+		$session = $this->createMock(type: IUserSession::class);
 		$session->method('getUser')->willReturn($actor === '' ? null : $user);
-		$groupManager = $this->createMock(originalClassName: IGroupManager::class);
+		$groupManager = $this->createMock(type: IGroupManager::class);
 		$groupManager->method('isAdmin')->willReturnCallback(static fn (string $uid): bool => ($isAdmin === true && $uid === $actor));
 		$groupManager->method('isInGroup')->willReturnCallback(static fn (string $uid, string $group): bool => ($uid === $actor && in_array($group, $groups, true) === true));
 
 		$membership = $this->membershipService();
-		$logger     = $this->createMock(originalClassName: LoggerInterface::class);
+		$logger     = $this->createMock(type: LoggerInterface::class);
 
 		return new FinanceLineListener(
 			finance: new FinanceLineService(membership: $membership, container: $this->container(), logger: $logger),

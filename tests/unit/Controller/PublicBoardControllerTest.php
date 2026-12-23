@@ -29,14 +29,14 @@ use OCP\AppFramework\Http\Attribute\NoCSRFRequired;
 use OCP\AppFramework\Http\Attribute\PublicPage;
 use OCP\AppFramework\Http\TemplateResponse;
 use OCP\IRequest;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 use ReflectionMethod;
 
 /**
  * The public board page: an empty, chrome-less shell marked noindex.
- *
- * @covers \OCA\Planninq\Controller\PublicBoardController
  */
+#[CoversClass(\OCA\Planninq\Controller\PublicBoardController::class)]
 class PublicBoardControllerTest extends TestCase {
 
 	/**
@@ -45,7 +45,7 @@ class PublicBoardControllerTest extends TestCase {
 	 * @return TemplateResponse
 	 */
 	private function page(): TemplateResponse {
-		$controller = new PublicBoardController(request: $this->createMock(originalClassName: IRequest::class));
+		$controller = new PublicBoardController(request: $this->createMock(type: IRequest::class));
 
 		return $controller->show(anchor: 'Ab12Cd34');
 	}//end page()

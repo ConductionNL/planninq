@@ -28,15 +28,15 @@ namespace OCA\Planninq\Tests\Unit\Service;
 
 use OCA\Planninq\Service\RegisterImportService;
 use OCA\Planninq\Service\SettingsService;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\UsesClass;
 use PHPUnit\Framework\TestCase;
 use Psr\Container\ContainerInterface;
 use Psr\Log\LoggerInterface;
 use OCA\Planninq\Tests\Unit\Support\LegacyObjectArgs;
 
-/**
- * @covers \OCA\Planninq\Service\RegisterImportService
- * @uses   \OCA\Planninq\Service\OpenRegisterAppImport
- */
+#[CoversClass(\OCA\Planninq\Service\RegisterImportService::class)]
+#[UsesClass(\OCA\Planninq\Service\OpenRegisterAppImport::class)]
 final class RegisterImportGoldenTest extends TestCase {
 
 	private const FIXTURE = __DIR__ . '/../../fixtures/registerImport.golden.json';
@@ -84,14 +84,14 @@ final class RegisterImportGoldenTest extends TestCase {
 	private function record(string $method, array $setup): array {
 		[$orThere, $importerMode, $reply, $mapperMode] = $setup;
 		$calls    = [];
-		$settings = $this->createMock(originalClassName: SettingsService::class);
+		$settings = $this->createMock(type: SettingsService::class);
 		$settings->method('isOpenRegisterAvailable')->willReturn($orThere);
 
 		$services  = [
 			'OCA\OpenRegister\Service\ConfigurationService' => $this->importer(mode: $importerMode, reply: $reply, calls: $calls),
 			'OCA\OpenRegister\Db\RegisterMapper'            => $this->mapper(mode: $mapperMode, calls: $calls),
 		];
-		$container = $this->createMock(originalClassName: ContainerInterface::class);
+		$container = $this->createMock(type: ContainerInterface::class);
 		$container->method('get')->willReturnCallback(
 			static function (string $id) use ($services, &$calls): object {
 				$calls[] = ['get', $id];
@@ -103,7 +103,7 @@ final class RegisterImportGoldenTest extends TestCase {
 			}
 		);
 
-		$logger = $this->createMock(originalClassName: LoggerInterface::class);
+		$logger = $this->createMock(type: LoggerInterface::class);
 		foreach (['info', 'warning', 'error'] as $level) {
 			$logger->method($level)->willReturnCallback(
 				static function (string $message, array $context = []) use (&$calls, $level): void {

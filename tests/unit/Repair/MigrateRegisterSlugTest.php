@@ -25,6 +25,7 @@ use OCP\IAppConfig;
 use OCP\IDBConnection;
 use OCP\Migration\IOutput;
 use OCP\Migration\IRepairStep;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 use Psr\Log\LoggerInterface;
 use ReflectionClass;
@@ -32,11 +33,11 @@ use ReflectionClass;
 /**
  * The register-slug migration, exercised against a mocked connection.
  *
- * @covers \OCA\Planninq\Repair\MigrateRegisterSlug
- * @covers \OCA\Planninq\Repair\MigrateRegisterSlugDecisions
  *
  * @spec openspec/specs/register-schemas/spec.md
  */
+#[CoversClass(\OCA\Planninq\Repair\MigrateRegisterSlug::class)]
+#[CoversClass(\OCA\Planninq\Repair\MigrateRegisterSlugDecisions::class)]
 final class MigrateRegisterSlugTest extends TestCase {
 
 	/**

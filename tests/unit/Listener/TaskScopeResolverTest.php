@@ -26,14 +26,13 @@ declare(strict_types=1);
 namespace OCA\Planninq\Tests\Unit\Listener;
 
 use OCA\Planninq\Listener\TaskScopeResolver;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 use Psr\Container\ContainerInterface;
 use Psr\Log\LoggerInterface;
 use OCA\OpenRegister\Kernel\Contracts\Value\ObjectFindOptions;
 
-/**
- * @covers \OCA\Planninq\Listener\TaskScopeResolver
- */
+#[CoversClass(\OCA\Planninq\Listener\TaskScopeResolver::class)]
 class TaskScopeResolverTest extends TestCase {
 
 	private const REGISTER_MAPPER = 'OCA\\OpenRegister\\Db\\RegisterMapper';
@@ -109,7 +108,7 @@ class TaskScopeResolverTest extends TestCase {
 	 * @return ContainerInterface
 	 */
 	private function container(array $services): ContainerInterface {
-		$container = $this->createMock(originalClassName: ContainerInterface::class);
+		$container = $this->createMock(type: ContainerInterface::class);
 		$container->method('get')->willReturnCallback(
 			static function (string $id) use ($services): object {
 				if (array_key_exists($id, $services) === false) {
@@ -238,7 +237,7 @@ class TaskScopeResolverTest extends TestCase {
 	private function resolver(array $services, ?LoggerInterface $logger = null): TaskScopeResolver {
 		return new TaskScopeResolver(
 			container: $this->container(services: $services),
-			logger: ($logger ?? $this->createMock(originalClassName: LoggerInterface::class)),
+			logger: ($logger ?? $this->createMock(type: LoggerInterface::class)),
 		);
 
 	}//end resolver()
@@ -309,7 +308,7 @@ class TaskScopeResolverTest extends TestCase {
 	 * @return void
 	 */
 	public function testFailingLookupIsLoggedAndNotATask(): void {
-		$logger = $this->createMock(originalClassName: LoggerInterface::class);
+		$logger = $this->createMock(type: LoggerInterface::class);
 		$logger->expects($this->once())->method('debug')->with(
 			'Planninq: could not resolve OpenRegister slug',
 			['service' => self::REGISTER_MAPPER, 'id' => '9', 'exception' => 'not found: 9']
@@ -475,7 +474,7 @@ class TaskScopeResolverTest extends TestCase {
 	 * @return void
 	 */
 	public function testProjectMembersLookupFailureIsLogged(): void {
-		$logger = $this->createMock(originalClassName: LoggerInterface::class);
+		$logger = $this->createMock(type: LoggerInterface::class);
 		$logger->expects($this->once())->method('debug')->with(
 			'Planninq: could not resolve project members for task activity',
 			['project' => 'p-1', 'exception' => 'boom']

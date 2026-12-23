@@ -112,14 +112,14 @@ class SettingsControllerTest extends TestCase {
 	protected function setUp(): void {
 		parent::setUp();
 
-		$this->request = $this->createMock(originalClassName: IRequest::class);
-		$this->settingsService = $this->createMock(originalClassName: SettingsService::class);
-		$this->registerImport = $this->createMock(originalClassName: RegisterImportService::class);
-		$this->userSession = $this->createMock(originalClassName: IUserSession::class);
-		$this->riskScale = $this->createMock(originalClassName: RiskScaleService::class);
-		$this->taskExport = $this->createMock(originalClassName: \OCA\Planninq\Service\TaskCalendarExportService::class);
-		$this->jobs = $this->createMock(originalClassName: \OCP\BackgroundJob\IJobList::class);
-		$this->workingCalendar = new \OCA\Planninq\Service\WorkingCalendarService($this->appConfig(), $this->createMock(originalClassName: \Psr\Log\LoggerInterface::class));
+		$this->request = $this->createMock(type: IRequest::class);
+		$this->settingsService = $this->createMock(type: SettingsService::class);
+		$this->registerImport = $this->createMock(type: RegisterImportService::class);
+		$this->userSession = $this->createMock(type: IUserSession::class);
+		$this->riskScale = $this->createMock(type: RiskScaleService::class);
+		$this->taskExport = $this->createMock(type: \OCA\Planninq\Service\TaskCalendarExportService::class);
+		$this->jobs = $this->createMock(type: \OCP\BackgroundJob\IJobList::class);
+		$this->workingCalendar = new \OCA\Planninq\Service\WorkingCalendarService($this->appConfig(), $this->createMock(type: \Psr\Log\LoggerInterface::class));
 
 		$this->controller = new SettingsController(
 			request: $this->request,
@@ -133,8 +133,8 @@ class SettingsControllerTest extends TestCase {
 			workingCalendar: $this->workingCalendar,
 			workTypes: new \OCA\Planninq\Service\WorkTypeService(
 				jobs: $this->jobs,
-				objects: $this->createMock(originalClassName: \OCA\Planninq\Service\OpenRegisterObjects::class),
-				logger: $this->createMock(originalClassName: \Psr\Log\LoggerInterface::class),
+				objects: $this->createMock(type: \OCA\Planninq\Service\OpenRegisterObjects::class),
+				logger: $this->createMock(type: \Psr\Log\LoggerInterface::class),
 			),
 		);
 
@@ -177,7 +177,7 @@ class SettingsControllerTest extends TestCase {
 	 * @return void
 	 */
 	public function testUpdateUserDelegatesToService(): void {
-		$user = $this->createMock(originalClassName: IUser::class);
+		$user = $this->createMock(type: IUser::class);
 		$user->method('getUID')->willReturn('alice');
 		$this->userSession->method('getUser')->willReturn($user);
 
@@ -201,7 +201,7 @@ class SettingsControllerTest extends TestCase {
 	 * @return void
 	 */
 	public function testUpdateUserAppliesTheTaskExportSwitch(): void {
-		$user = $this->createMock(originalClassName: IUser::class);
+		$user = $this->createMock(type: IUser::class);
 		$user->method('getUID')->willReturn('alice');
 		$this->userSession->method('getUser')->willReturn($user);
 		$this->request->method('getParams')->willReturn(['export_tasks_to_caldav' => true]);
@@ -231,7 +231,7 @@ class SettingsControllerTest extends TestCase {
 			'isAdmin' => false,
 		];
 
-		$user = $this->createMock(originalClassName: IUser::class);
+		$user = $this->createMock(type: IUser::class);
 		$user->method('getUID')->willReturn('alice');
 		$this->userSession->method('getUser')->willReturn($user);
 
@@ -511,7 +511,7 @@ class SettingsControllerTest extends TestCase {
 	 * @return IAppConfig
 	 */
 	private function appConfig(): IAppConfig {
-		$config = $this->createMock(originalClassName: IAppConfig::class);
+		$config = $this->createMock(type: IAppConfig::class);
 		$config->method('getValueString')->willReturnCallback(
 			fn (string $app, string $key, string $default = ''): string => ($this->stored[$key] ?? $default)
 		);
@@ -532,7 +532,7 @@ class SettingsControllerTest extends TestCase {
 	 * @return void
 	 */
 	public function testTheSettingsCarryTheTimetableGrid(): void {
-		$user = $this->createMock(originalClassName: IUser::class);
+		$user = $this->createMock(type: IUser::class);
 		$user->method('getUID')->willReturn('alice');
 		$this->userSession->method('getUser')->willReturn($user);
 		$this->settingsService->method('getSettings')->willReturn(['isAdmin' => true]);
@@ -563,7 +563,7 @@ class SettingsControllerTest extends TestCase {
 	 * @return void
 	 */
 	public function testAMemberReadsTheWorkingCalendar(): void {
-		$user = $this->createMock(originalClassName: IUser::class);
+		$user = $this->createMock(type: IUser::class);
 		$user->method('getUID')->willReturn('alice');
 		$this->userSession->method('getUser')->willReturn($user);
 		$this->settingsService->method('isCurrentUserAdmin')->willReturn(true);

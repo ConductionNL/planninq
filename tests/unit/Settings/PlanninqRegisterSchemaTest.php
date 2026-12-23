@@ -1099,7 +1099,7 @@ class PlanninqRegisterSchemaTest extends TestCase {
 				static fn (array $row): bool => ($row['@self']['schema'] ?? '') === 'timetableSession'
 			)
 		);
-		self::assertGreaterThanOrEqual(expected: 1, actual: count($rows));
+		self::assertGreaterThanOrEqual(minimum: 1, actual: count($rows));
 
 		$required = $this->register['components']['schemas']['timetableSession']['required'];
 		foreach ($rows as $row) {

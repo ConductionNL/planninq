@@ -35,20 +35,21 @@ use OCA\Planninq\Tests\Unit\Support\MembershipFixture;
 use OCP\IGroupManager;
 use OCP\IUser;
 use OCP\IUserSession;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\UsesClass;
 use PHPUnit\Framework\TestCase;
 use Psr\Log\NullLogger;
 
 /**
  * Records refusal, error and stamped lists over schemas, targets, write kinds and actors.
- *
- * @covers \OCA\Planninq\Listener\ProjectMemberAccessListener
- * @uses   \OCA\Planninq\Service\ProjectMembershipService
- * @uses   \OCA\Planninq\Listener\TaskScopeResolver
- * @uses   \OCA\Planninq\Service\ForgeLinkService
- * @uses   \OCA\Planninq\Service\ObjectRows
- * @uses \OCA\Planninq\Service\SystemObjectReader
- * @uses   \OCA\Planninq\Service\OpenRegisterSystemScope
  */
+#[CoversClass(\OCA\Planninq\Listener\ProjectMemberAccessListener::class)]
+#[UsesClass(\OCA\Planninq\Service\ProjectMembershipService::class)]
+#[UsesClass(\OCA\Planninq\Listener\TaskScopeResolver::class)]
+#[UsesClass(\OCA\Planninq\Service\ForgeLinkService::class)]
+#[UsesClass(\OCA\Planninq\Service\ObjectRows::class)]
+#[UsesClass(\OCA\Planninq\Service\SystemObjectReader::class)]
+#[UsesClass(\OCA\Planninq\Service\OpenRegisterSystemScope::class)]
 class ProjectMemberAccessGoldenTest extends TestCase {
 	use MembershipFixture;
 
@@ -193,12 +194,12 @@ class ProjectMemberAccessGoldenTest extends TestCase {
 	 */
 	private function listener(array $who): ProjectMemberAccessListener {
 		[$uid, $admin, $groupIds] = $who;
-		$user = $this->createMock(originalClassName: IUser::class);
+		$user = $this->createMock(type: IUser::class);
 		$user->method('getUID')->willReturn($uid);
-		$session = $this->createMock(originalClassName: IUserSession::class);
+		$session = $this->createMock(type: IUserSession::class);
 		$session->method('getUser')->willReturn($uid === '' ? null : $user);
 
-		$groups = $this->createMock(originalClassName: IGroupManager::class);
+		$groups = $this->createMock(type: IGroupManager::class);
 		$groups->method('isAdmin')->willReturnCallback(static fn (string $id): bool => ($admin === true && $id === $uid));
 		$groups->method('getUserGroupIds')->willReturnCallback(static fn (IUser $member): array => ($member->getUID() === $uid ? $groupIds : []));
 

@@ -24,6 +24,8 @@ namespace OCA\Planninq\Tests\Unit\Timetabling;
 
 use OCA\Planninq\Timetabling\SolverInput;
 use OCA\Planninq\Timetabling\TimetableScorer;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\UsesClass;
 use PHPUnit\Framework\TestCase;
 use Random\Engine\Mt19937;
 use Random\Randomizer;
@@ -33,13 +35,12 @@ use Random\Randomizer;
  * rooms, rooms of the wrong type, lessons that run off the grid and double
  * bookings, and compares the metrics, broken wishes and clashes with the
  * fixture. Set PLANNINQ_GOLDEN_RECORD=1 to rewrite the fixture.
- *
- * @covers \OCA\Planninq\Timetabling\TimetableScorer
- * @uses   \OCA\Planninq\Timetabling\SolverInput
- * @uses   \OCA\Planninq\Timetabling\WeekGrid
- * @uses   \OCA\Planninq\Timetabling\ScoringRun
- * @uses   \OCA\Planninq\Timetabling\WishChecker
  */
+#[CoversClass(\OCA\Planninq\Timetabling\TimetableScorer::class)]
+#[UsesClass(\OCA\Planninq\Timetabling\SolverInput::class)]
+#[UsesClass(\OCA\Planninq\Timetabling\WeekGrid::class)]
+#[UsesClass(\OCA\Planninq\Timetabling\ScoringRun::class)]
+#[UsesClass(\OCA\Planninq\Timetabling\WishChecker::class)]
 class TimetableScorerGoldenTest extends TestCase {
 
 	private const FIXTURE = __DIR__ . '/fixtures/timetable-scorer.golden.json';

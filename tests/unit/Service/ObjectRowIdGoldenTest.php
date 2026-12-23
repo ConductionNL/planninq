@@ -25,6 +25,8 @@ namespace OCA\Planninq\Tests\Unit\Service;
 use OCA\Planninq\Controller\TimelineController;
 use OCA\Planninq\Service\DependencyRepository;
 use OCA\Planninq\Service\LabelService;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\CoversTrait;
 use PHPUnit\Framework\TestCase;
 use ReflectionClass;
 use RuntimeException;
@@ -35,12 +37,11 @@ use RuntimeException;
  * that throw or answer null, '' or a number), array rows (with and without
  * `@self`) and other values, and compares every answer with the fixture.
  * Set PLANNINQ_GOLDEN_RECORD=1 to rewrite the fixture.
- *
- * @covers \OCA\Planninq\Controller\TimelineController
- * @covers \OCA\Planninq\Service\DependencyRepository
- * @covers \OCA\Planninq\Service\LabelService
- * @covers \OCA\Planninq\Service\ReadsObjectRowId
  */
+#[CoversClass(\OCA\Planninq\Controller\TimelineController::class)]
+#[CoversClass(\OCA\Planninq\Service\DependencyRepository::class)]
+#[CoversClass(\OCA\Planninq\Service\LabelService::class)]
+#[CoversTrait(\OCA\Planninq\Service\ReadsObjectRowId::class)]
 class ObjectRowIdGoldenTest extends TestCase {
 
 	private const FIXTURE = __DIR__ . '/fixtures/object-row-id.golden.json';

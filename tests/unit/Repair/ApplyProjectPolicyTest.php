@@ -29,13 +29,13 @@ use OCA\Planninq\Repair\ApplyProjectPolicy;
 use OCA\Planninq\Service\CreationPolicyService;
 use OCA\Planninq\Service\ProjectPolicySchemaService;
 use OCP\Migration\IOutput;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 
 /**
  * Tests for ApplyProjectPolicy.
- *
- * @covers \OCA\Planninq\Repair\ApplyProjectPolicy
  */
+#[CoversClass(\OCA\Planninq\Repair\ApplyProjectPolicy::class)]
 class ApplyProjectPolicyTest extends TestCase {
 
 	/**
@@ -49,10 +49,10 @@ class ApplyProjectPolicyTest extends TestCase {
 	 * @return ApplyProjectPolicy
 	 */
 	private function step(array $groups, bool $applied, ?array &$written = null): ApplyProjectPolicy {
-		$policy = $this->createMock(originalClassName: CreationPolicyService::class);
+		$policy = $this->createMock(type: CreationPolicyService::class);
 		$policy->method('reviewerGroups')->willReturn($groups);
 
-		$schema = $this->createMock(originalClassName: ProjectPolicySchemaService::class);
+		$schema = $this->createMock(type: ProjectPolicySchemaService::class);
 		$schema->method('apply')->willReturnCallback(
 			static function (array $groups) use ($applied, &$written): bool {
 				$written = $groups;
@@ -80,7 +80,7 @@ class ApplyProjectPolicyTest extends TestCase {
 	 * @return void
 	 */
 	public function testASuccessfulWriteIsSilent(): void {
-		$output = $this->createMock(originalClassName: IOutput::class);
+		$output = $this->createMock(type: IOutput::class);
 		$output->expects($this->never())->method('warning');
 
 		$this->step(groups: ['reviewers', 'board'], applied: true, written: $written)->run($output);
@@ -95,7 +95,7 @@ class ApplyProjectPolicyTest extends TestCase {
 	 * @return void
 	 */
 	public function testARefusedWriteWarns(): void {
-		$output = $this->createMock(originalClassName: IOutput::class);
+		$output = $this->createMock(type: IOutput::class);
 		$output->expects($this->once())->method('warning')->with($this->stringContains('were not written'));
 
 		$this->step(groups: ['reviewers'], applied: false)->run($output);
