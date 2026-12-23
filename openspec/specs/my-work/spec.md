@@ -79,3 +79,4 @@ tasks and on the planninq dashboard. Tier: V1.
 - **THEN** "Handhaving" is listed
 - **AND** "Vergunningen 2025" is not listed
 - **AND** choosing "Handhaving" opens the project in planninq
+- @e2e exclude The widget itself is OpenRegister's and renders on the Nextcloud dashboard, outside planninq's UI; planninq's half (the leaf declares the user-dashboard surface, and that surface lists only active projects) is covered by tests/Unit/Listener/RegisterProjectsLeafListenerTest.php::testTheDescriptorWritesItsSurfacesOut (phpunit) and tests/vitest/projectScope.spec.js (vitest)
