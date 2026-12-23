@@ -41,6 +41,7 @@ The system MUST reject, server-side, any dependency that would make a project's 
 - WHEN a member attempts to add "B" blocked by "A"
 - THEN the system MUST reject it with an error naming the cycle
 - AND no edge MUST be stored
+- @e2e exclude Server-side graph validation with no screen; covered by tests/unit/Service/DependencyServiceTest.php::testCreateRejectsCycleWithPath (phpunit)
 
 #### Scenario: Transitive cycle rejected with path
 @e2e exclude graph validation contract, covered by Newman 422-with-path assertion
@@ -90,6 +91,7 @@ Deleting a task MUST also delete every dependency edge in which it participates 
 - WHEN "Fix login" is deleted (per the tasks spec's delete flow)
 - THEN the edge MUST be deleted
 - AND "Deploy" MUST no longer be blocked nor list the dependency
+- @e2e exclude Cascade runs inside the task delete with no screen of its own; covered by tests/unit/Service/DependencyServiceTest.php::testRemoveEdgesForTaskCascades (phpunit)
 
 #### Scenario: Project move removes edges
 @e2e exclude cascade contract, covered by Newman after a project-move call
