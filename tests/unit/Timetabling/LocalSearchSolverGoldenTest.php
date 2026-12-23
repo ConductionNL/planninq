@@ -27,27 +27,28 @@ use OCA\Planninq\Timetabling\PlacementOptions;
 use OCA\Planninq\Timetabling\SolverInput;
 use OCA\Planninq\Timetabling\TimetableScorer;
 use OCA\Planninq\Timetabling\WishChecker;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\UsesClass;
 use PHPUnit\Framework\TestCase;
 
 /**
  * Solves seeded weeks (hard and soft wishes of every kind, impossible wishes,
  * a continued start) with a fixed move count and compares every result field
  * with the fixture. Set PLANNINQ_GOLDEN_RECORD=1 to rewrite the fixture.
- *
- * @covers \OCA\Planninq\Timetabling\LocalSearchSolver
- * @uses   \OCA\Planninq\Timetabling\PlacementOptions
- * @uses   \OCA\Planninq\Timetabling\PlacementCandidate
- * @uses   \OCA\Planninq\Timetabling\SearchOutcome
- * @uses   \OCA\Planninq\Timetabling\SearchState
- * @uses   \OCA\Planninq\Timetabling\SeededRandom
- * @uses   \OCA\Planninq\Timetabling\SolveRun
- * @uses   \OCA\Planninq\Timetabling\SolverInput
- * @uses   \OCA\Planninq\Timetabling\SolverResult
- * @uses   \OCA\Planninq\Timetabling\TimetableScorer
- * @uses   \OCA\Planninq\Timetabling\WeekGrid
- * @uses   \OCA\Planninq\Timetabling\ScoringRun
- * @uses   \OCA\Planninq\Timetabling\WishChecker
  */
+#[CoversClass(\OCA\Planninq\Timetabling\LocalSearchSolver::class)]
+#[UsesClass(\OCA\Planninq\Timetabling\PlacementOptions::class)]
+#[UsesClass(\OCA\Planninq\Timetabling\PlacementCandidate::class)]
+#[UsesClass(\OCA\Planninq\Timetabling\SearchOutcome::class)]
+#[UsesClass(\OCA\Planninq\Timetabling\SearchState::class)]
+#[UsesClass(\OCA\Planninq\Timetabling\SeededRandom::class)]
+#[UsesClass(\OCA\Planninq\Timetabling\SolveRun::class)]
+#[UsesClass(\OCA\Planninq\Timetabling\SolverInput::class)]
+#[UsesClass(\OCA\Planninq\Timetabling\SolverResult::class)]
+#[UsesClass(\OCA\Planninq\Timetabling\TimetableScorer::class)]
+#[UsesClass(\OCA\Planninq\Timetabling\WeekGrid::class)]
+#[UsesClass(\OCA\Planninq\Timetabling\ScoringRun::class)]
+#[UsesClass(\OCA\Planninq\Timetabling\WishChecker::class)]
 class LocalSearchSolverGoldenTest extends TestCase {
 
 	private const FIXTURE = __DIR__ . '/fixtures/local-search-solver.golden.json';

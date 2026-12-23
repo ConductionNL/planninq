@@ -24,11 +24,10 @@ namespace OCA\Planninq\Tests\Unit\Service;
 
 use DateTimeImmutable;
 use OCA\Planninq\Service\ScenarioDraftRun;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 
-/**
- * @covers \OCA\Planninq\Service\ScenarioDraftRun
- */
+#[CoversClass(\OCA\Planninq\Service\ScenarioDraftRun::class)]
 final class ScenarioDraftRunTest extends TestCase {
 
 	public function testKeepsIdAndScenarioAndStartsEmpty(): void {

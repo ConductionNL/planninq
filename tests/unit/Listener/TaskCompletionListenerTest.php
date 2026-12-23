@@ -44,7 +44,7 @@ class TaskCompletionListenerTest extends TestCase {
 	private const NOW = '2026-09-28T21:30:00+00:00';
 
 	private function listener(): TaskCompletionListener {
-		$time = $this->createMock(originalClassName: ITimeFactory::class);
+		$time = $this->createMock(type: ITimeFactory::class);
 		$time->method('getDateTime')->willReturn(new \DateTime(self::NOW));
 
 		return new TaskCompletionListener(scopeResolver: $this->scopeResolver(), timeFactory: $time);

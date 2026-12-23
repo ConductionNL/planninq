@@ -47,17 +47,17 @@ use OCA\Planninq\Tests\Unit\Support\MembershipFixture;
 use OCP\IGroupManager;
 use OCP\IUser;
 use OCP\IUserSession;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\UsesClass;
 use PHPUnit\Framework\TestCase;
 use Psr\Log\LoggerInterface;
 
-/**
- * @covers \OCA\Planninq\Listener\ProjectMemberAccessListener
- * @covers \OCA\Planninq\Service\ProjectMembershipService
- * @uses \OCA\Planninq\Listener\TaskScopeResolver
- * @uses \OCA\Planninq\Service\ObjectRows
- * @uses \OCA\Planninq\Service\SystemObjectReader
- * @uses \OCA\Planninq\Service\OpenRegisterSystemScope
- */
+#[CoversClass(\OCA\Planninq\Listener\ProjectMemberAccessListener::class)]
+#[CoversClass(\OCA\Planninq\Service\ProjectMembershipService::class)]
+#[UsesClass(\OCA\Planninq\Listener\TaskScopeResolver::class)]
+#[UsesClass(\OCA\Planninq\Service\ObjectRows::class)]
+#[UsesClass(\OCA\Planninq\Service\SystemObjectReader::class)]
+#[UsesClass(\OCA\Planninq\Service\OpenRegisterSystemScope::class)]
 class ProjectMemberAccessListenerTest extends TestCase {
 	use MembershipFixture;
 
@@ -86,12 +86,12 @@ class ProjectMemberAccessListenerTest extends TestCase {
 	 * @return ProjectMemberAccessListener
 	 */
 	private function listener(string $actor, bool $isAdmin = false, array $groupIds = []): ProjectMemberAccessListener {
-		$user = $this->createMock(originalClassName: IUser::class);
+		$user = $this->createMock(type: IUser::class);
 		$user->method('getUID')->willReturn($actor);
-		$session = $this->createMock(originalClassName: IUserSession::class);
+		$session = $this->createMock(type: IUserSession::class);
 		$session->method('getUser')->willReturn($actor === '' ? null : $user);
 
-		$groups = $this->createMock(originalClassName: IGroupManager::class);
+		$groups = $this->createMock(type: IGroupManager::class);
 		$groups->method('isAdmin')->willReturnCallback(static fn (string $uid): bool => ($isAdmin === true && $uid === $actor));
 		$groups->method('getUserGroupIds')->willReturn($groupIds);
 
@@ -100,7 +100,7 @@ class ProjectMemberAccessListenerTest extends TestCase {
 			scopeResolver: $this->scopeResolver(),
 			userSession: $session,
 			groupManager: $groups,
-			logger: $this->createMock(originalClassName: LoggerInterface::class)
+			logger: $this->createMock(type: LoggerInterface::class)
 		);
 	}//end listener()
 

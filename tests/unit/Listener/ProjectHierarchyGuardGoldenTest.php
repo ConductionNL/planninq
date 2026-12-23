@@ -40,24 +40,25 @@ use OCA\Planninq\Tests\Unit\Support\MembershipFixture;
 use OCP\IGroupManager;
 use OCP\IUser;
 use OCP\IUserSession;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\UsesClass;
 use PHPUnit\Framework\TestCase;
 use Psr\Log\AbstractLogger;
 
 /**
  * Records errors, stops, modified data, writes and log lines over writes and actors.
- *
- * @covers \OCA\Planninq\Listener\ProjectHierarchyGuardListener
- * @uses   \OCA\Planninq\Service\ProjectMembershipService
- * @uses   \OCA\Planninq\Service\ProjectRulesService
- * @uses   \OCA\Planninq\Service\FinanceLineService
- * @uses   \OCA\Planninq\Listener\TaskScopeResolver
- * @uses   \OCA\Planninq\Service\ObjectRows
- * @uses \OCA\Planninq\Service\ObjectServiceCalls
- * @uses \OCA\Planninq\Service\OpenRegisterObjects
- * @uses \OCA\Planninq\Service\PortfolioReaderSync
- * @uses \OCA\Planninq\Service\SystemObjectReader
- * @uses \OCA\Planninq\Service\OpenRegisterSystemScope
  */
+#[CoversClass(\OCA\Planninq\Listener\ProjectHierarchyGuardListener::class)]
+#[UsesClass(\OCA\Planninq\Service\ProjectMembershipService::class)]
+#[UsesClass(\OCA\Planninq\Service\ProjectRulesService::class)]
+#[UsesClass(\OCA\Planninq\Service\FinanceLineService::class)]
+#[UsesClass(\OCA\Planninq\Listener\TaskScopeResolver::class)]
+#[UsesClass(\OCA\Planninq\Service\ObjectRows::class)]
+#[UsesClass(\OCA\Planninq\Service\ObjectServiceCalls::class)]
+#[UsesClass(\OCA\Planninq\Service\OpenRegisterObjects::class)]
+#[UsesClass(\OCA\Planninq\Service\PortfolioReaderSync::class)]
+#[UsesClass(\OCA\Planninq\Service\SystemObjectReader::class)]
+#[UsesClass(\OCA\Planninq\Service\OpenRegisterSystemScope::class)]
 class ProjectHierarchyGuardGoldenTest extends TestCase {
 	use MembershipFixture;
 
@@ -270,11 +271,11 @@ class ProjectHierarchyGuardGoldenTest extends TestCase {
 	 */
 	private function listener(array $who, AbstractLogger $logger): ProjectHierarchyGuardListener {
 		[$uid, $admin, $groupIds] = $who;
-		$user = $this->createMock(originalClassName: IUser::class);
+		$user = $this->createMock(type: IUser::class);
 		$user->method('getUID')->willReturn($uid);
-		$session = $this->createMock(originalClassName: IUserSession::class);
+		$session = $this->createMock(type: IUserSession::class);
 		$session->method('getUser')->willReturn($uid === '' ? null : $user);
-		$groups = $this->createMock(originalClassName: IGroupManager::class);
+		$groups = $this->createMock(type: IGroupManager::class);
 		$groups->method('isAdmin')->willReturnCallback(static fn (string $id): bool => ($admin === true && $id === $uid));
 		$groups->method('getUserGroupIds')->willReturnCallback(static fn (IUser $member): array => ($member->getUID() === $uid ? $groupIds : []));
 

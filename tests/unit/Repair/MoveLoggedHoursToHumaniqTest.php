@@ -35,18 +35,20 @@ use OCA\Planninq\Service\LoggedHoursMover;
 use OCA\Planninq\Tests\Unit\Support\InMemoryObjectService;
 use OCP\App\IAppManager;
 use OCP\Migration\IOutput;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\UsesClass;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Psr\Container\ContainerInterface;
 use Psr\Log\LoggerInterface;
 
 /**
- * @covers \OCA\Planninq\Repair\MoveLoggedHoursToHumaniq
- * @uses \OCA\Planninq\Service\ObjectRows
- * @uses \OCA\Planninq\Service\LoggedHoursMover
  *
  * @spec openspec/changes/archive/2026-11-28-plannedtimeentry-reads-humaniqs-hours/specs/time-hours-owner/spec.md#requirement-existing-entries-move-once-without-loss
  */
+#[CoversClass(\OCA\Planninq\Repair\MoveLoggedHoursToHumaniq::class)]
+#[UsesClass(\OCA\Planninq\Service\ObjectRows::class)]
+#[UsesClass(\OCA\Planninq\Service\LoggedHoursMover::class)]
 class MoveLoggedHoursToHumaniqTest extends TestCase {
 
 	/**

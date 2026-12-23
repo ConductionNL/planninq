@@ -106,7 +106,7 @@ trait MembershipFixture {
 		$schemaMapper = $this->slugMapper(slugs: $this->schemaSlugs);
 		$objects = $this->objects;
 
-		$container = $this->createMock(originalClassName: ContainerInterface::class);
+		$container = $this->createMock(type: ContainerInterface::class);
 		$container->method('get')->willReturnCallback(
 			fn (string $id): object => match ($id) {
 				'OCA\\OpenRegister\\Db\\RegisterMapper' => $registerMapper,
@@ -130,7 +130,7 @@ trait MembershipFixture {
 	protected function scopeResolver(): TaskScopeResolver {
 		return new TaskScopeResolver(
 			container: $this->container(),
-			logger: $this->createMock(originalClassName: LoggerInterface::class)
+			logger: $this->createMock(type: LoggerInterface::class)
 		);
 	}//end scopeResolver()
 
@@ -140,7 +140,7 @@ trait MembershipFixture {
 	 * @return IAppManager
 	 */
 	protected function installedApps(): IAppManager {
-		$appManager = $this->createMock(originalClassName: IAppManager::class);
+		$appManager = $this->createMock(type: IAppManager::class);
 		$appManager->method('isInstalled')->willReturnCallback(static fn (string $app): bool => $app === 'openregister');
 
 		return $appManager;
@@ -154,7 +154,7 @@ trait MembershipFixture {
 	 * @return ProjectMembershipService
 	 */
 	protected function membershipService(bool $openRegisterInstalled = true): ProjectMembershipService {
-		$appManager = $this->createMock(originalClassName: IAppManager::class);
+		$appManager = $this->createMock(type: IAppManager::class);
 		$appManager->method('isInstalled')->willReturnCallback(
 			static fn (string $app): bool => ($app === 'openregister' && $openRegisterInstalled === true)
 		);
@@ -162,7 +162,7 @@ trait MembershipFixture {
 		return new ProjectMembershipService(
 			container: $this->container(),
 			appManager: $appManager,
-			logger: $this->createMock(originalClassName: LoggerInterface::class)
+			logger: $this->createMock(type: LoggerInterface::class)
 		);
 	}//end membershipService()
 
@@ -174,7 +174,7 @@ trait MembershipFixture {
 	protected function forgeLinkService(): ForgeLinkService {
 		return new ForgeLinkService(
 			container: $this->container(),
-			logger: $this->createMock(originalClassName: LoggerInterface::class)
+			logger: $this->createMock(type: LoggerInterface::class)
 		);
 	}//end forgeLinkService()
 

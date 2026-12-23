@@ -27,6 +27,8 @@ use OCA\Planninq\Service\MailIntake\MailboxConnector;
 use OCA\Planninq\Service\MailIntake\MailIntakeSettings;
 use OCA\Planninq\Service\MailIntakeService;
 use OCP\AppFramework\Utility\ITimeFactory;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\UsesClass;
 use PHPUnit\Framework\TestCase;
 use Psr\Log\LoggerInterface;
 use ReflectionMethod;
@@ -34,10 +36,9 @@ use RuntimeException;
 
 /**
  * The job over doubles of the settings, the connector and the intake.
- *
- * @covers \OCA\Planninq\BackgroundJob\MailIntakeJob
- * @uses \OCA\Planninq\Service\MailIntake\IncomingMail
  */
+#[CoversClass(\OCA\Planninq\BackgroundJob\MailIntakeJob::class)]
+#[UsesClass(\OCA\Planninq\Service\MailIntake\IncomingMail::class)]
 class MailIntakeJobTest extends TestCase {
 
 	/**

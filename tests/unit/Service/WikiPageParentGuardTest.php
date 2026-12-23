@@ -24,13 +24,13 @@ namespace OCA\Planninq\Tests\Unit\Service;
 
 use OCA\Planninq\Service\ProjectMembershipService;
 use OCA\Planninq\Service\WikiPageParentGuard;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 
 /**
  * The guard walks the stored parent chain and refuses cycles, other projects and unknown parents.
- *
- * @covers \OCA\Planninq\Service\WikiPageParentGuard
  */
+#[CoversClass(\OCA\Planninq\Service\WikiPageParentGuard::class)]
 class WikiPageParentGuardTest extends TestCase {
 
 	/**

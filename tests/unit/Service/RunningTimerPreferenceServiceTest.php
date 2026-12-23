@@ -46,7 +46,7 @@ final class RunningTimerPreferenceServiceTest extends TestCase {
 	 * @return RunningTimerPreferenceService
 	 */
 	private function service(): RunningTimerPreferenceService {
-		$config = $this->createMock(originalClassName: IConfig::class);
+		$config = $this->createMock(type: IConfig::class);
 		$config->method('getUserValue')->willReturnCallback(
 			function (string $user, string $app, string $key, mixed $default = ''): string {
 				if (array_key_exists($user . '/' . $key, $this->values) === true) {

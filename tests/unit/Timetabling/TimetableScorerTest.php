@@ -182,7 +182,7 @@ class TimetableScorerTest extends TestCase {
 		sort($kinds);
 		self::assertSame(expected: ['group', 'room', 'roomType', 'teacher'], actual: $kinds);
 		self::assertSame(expected: 4, actual: $score['metrics']['clashes']);
-		self::assertGreaterThanOrEqual(expected: 4 * TimetableScorer::CLASH_COST, actual: TimetableScorer::cost(metrics: $score['metrics']));
+		self::assertGreaterThanOrEqual(minimum: 4 * TimetableScorer::CLASH_COST, actual: TimetableScorer::cost(metrics: $score['metrics']));
 
 		$off = $this->cleanWeek();
 		$off[3] = $this->at('3A:Maths:1', 'mon-4', 'r-2');

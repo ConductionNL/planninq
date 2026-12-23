@@ -76,7 +76,7 @@ class PortfolioReaderSyncTest extends TestCase {
 	 * @return PortfolioReaderSync
 	 */
 	private function sync(?LoggerInterface $logger = null): PortfolioReaderSync {
-		$logger     = ($logger ?? $this->createMock(originalClassName: LoggerInterface::class));
+		$logger     = ($logger ?? $this->createMock(type: LoggerInterface::class));
 		$membership = $this->membershipService();
 
 		return new PortfolioReaderSync(
@@ -126,7 +126,7 @@ class PortfolioReaderSyncTest extends TestCase {
 	 */
 	public function testARefusedWriteIsLoggedAndCopiesNothing(): void {
 		$this->objects->failingSaves = [self::PROJECT];
-		$logger = $this->createMock(originalClassName: LoggerInterface::class);
+		$logger = $this->createMock(type: LoggerInterface::class);
 		$logger->expects($this->once())->method('error');
 
 		$this->sync(logger: $logger)->managersChanged(portfolioId: self::PORTFOLIO, managers: ['noor']);
@@ -140,13 +140,13 @@ class PortfolioReaderSyncTest extends TestCase {
 	 * @return void
 	 */
 	public function testWithoutTheObjectServiceNothingIsWritten(): void {
-		$logger = $this->createMock(originalClassName: LoggerInterface::class);
+		$logger = $this->createMock(type: LoggerInterface::class);
 		$logger->expects($this->once())->method('warning')->with(
 			'Planninq: OpenRegister has no system-operation scope; portfolio readers were not updated',
 			['project' => self::PROJECT]
 		);
 		$membership = $this->membershipService();
-		$missing    = $this->createMock(originalClassName: OpenRegisterObjects::class);
+		$missing    = $this->createMock(type: OpenRegisterObjects::class);
 		$missing->method('objectService')->willReturn(null);
 		$sync = new PortfolioReaderSync(
 			membership: $membership,

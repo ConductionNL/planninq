@@ -25,15 +25,16 @@ declare(strict_types=1);
 namespace OCA\Planninq\Tests\Unit\Service;
 
 use OCA\Planninq\Service\ResolvesScopedObjectService;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 use Psr\Container\ContainerInterface;
 use RuntimeException;
 
 /**
- * @covers \OCA\Planninq\Service\ResolvesScopedObjectService
  *
  * @spec openspec/changes/school-timetable-target/specs/school-timetable/spec.md#requirement-upsert-is-idempotent-by-source-and-occurrence-id-req-002
  */
+#[CoversClass(\OCA\Planninq\Service\ResolvesScopedObjectService::class)]
 class ResolvesScopedObjectServiceTest extends TestCase {
 
 	/**

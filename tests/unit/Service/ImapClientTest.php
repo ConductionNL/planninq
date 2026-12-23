@@ -23,16 +23,16 @@ namespace OCA\Planninq\Tests\Unit\Service;
 use OCA\Planninq\Service\ImapClient;
 use OCA\Planninq\Service\MailIntake\ImapLogin;
 use OCA\Planninq\Service\MailIntake\ImapTransport;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\UsesClass;
 use PHPUnit\Framework\TestCase;
 use RuntimeException;
 
-/**
- * @covers \OCA\Planninq\Service\ImapClient
- * @uses   \OCA\Planninq\Service\MailIntake\MimeMessageParser
- * @uses   \OCA\Planninq\Service\MailIntake\IncomingMail
- * @uses \OCA\Planninq\Service\MailIntake\MimeCharset
- * @uses   \OCA\Planninq\Service\MailIntake\ImapLogin
- */
+#[CoversClass(\OCA\Planninq\Service\ImapClient::class)]
+#[UsesClass(\OCA\Planninq\Service\MailIntake\MimeMessageParser::class)]
+#[UsesClass(\OCA\Planninq\Service\MailIntake\IncomingMail::class)]
+#[UsesClass(\OCA\Planninq\Service\MailIntake\MimeCharset::class)]
+#[UsesClass(\OCA\Planninq\Service\MailIntake\ImapLogin::class)]
 class ImapClientTest extends TestCase {
 
 	/**

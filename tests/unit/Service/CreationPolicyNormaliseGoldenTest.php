@@ -26,13 +26,13 @@ use OCA\Planninq\Service\CreationPolicyService;
 use OCP\IAppConfig;
 use OCP\IGroupManager;
 use OCP\IUserSession;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 
 /**
  * Records normalise() for every policy key against a set of submitted values.
- *
- * @covers \OCA\Planninq\Service\CreationPolicyService
  */
+#[CoversClass(\OCA\Planninq\Service\CreationPolicyService::class)]
 class CreationPolicyNormaliseGoldenTest extends TestCase {
 
 	private const FIXTURE = __DIR__ . '/fixtures/creation-policy-normalise.golden.json';
@@ -54,12 +54,12 @@ class CreationPolicyNormaliseGoldenTest extends TestCase {
 	 * @return void
 	 */
 	public function testNormaliseMatchesTheRecording(): void {
-		$groups = $this->createMock(originalClassName: IGroupManager::class);
+		$groups = $this->createMock(type: IGroupManager::class);
 		$groups->method('groupExists')->willReturnCallback(static fn (string $gid): bool => in_array($gid, ['staff', 'board'], true));
 		$service = new CreationPolicyService(
-			appConfig: $this->createMock(originalClassName: IAppConfig::class),
+			appConfig: $this->createMock(type: IAppConfig::class),
 			groupManager: $groups,
-			userSession: $this->createMock(originalClassName: IUserSession::class)
+			userSession: $this->createMock(type: IUserSession::class)
 		);
 
 		$recorded = [];

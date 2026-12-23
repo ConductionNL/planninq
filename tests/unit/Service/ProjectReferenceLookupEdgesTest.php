@@ -22,6 +22,7 @@ namespace OCA\Planninq\Tests\Unit\Service;
 
 use OCA\Planninq\Service\ProjectReferenceLookup;
 use OCP\IUserManager;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 use Psr\Container\ContainerInterface;
 use Psr\Log\LoggerInterface;
@@ -111,10 +112,10 @@ class FakeEntityLookupObjectService {
 /**
  * The edges of the reference lookup: failures, finished projects, later days and entity rows.
  *
- * @covers \OCA\Planninq\Service\ProjectReferenceLookup
  *
  * @spec openspec/changes/a-client-follows-their-project-by-reference-and-postcode/tasks.md#task-2
  */
+#[CoversClass(\OCA\Planninq\Service\ProjectReferenceLookup::class)]
 final class ProjectReferenceLookupEdgesTest extends TestCase {
 
 	/**

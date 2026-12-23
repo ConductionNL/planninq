@@ -20,6 +20,8 @@ namespace OCA\Planninq\Tests\Unit\Service;
 use OCA\Planninq\Service\ProjectMembershipService;
 use OCA\Planninq\Service\TaskReportReaderService;
 use OCP\App\IAppManager;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\UsesClass;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Psr\Container\ContainerInterface;
@@ -27,10 +29,8 @@ use Psr\Log\LoggerInterface;
 use RuntimeException;
 use OCA\OpenRegister\Kernel\Contracts\Value\ObjectSaveOptions;
 
-/**
- * @covers \OCA\Planninq\Service\TaskReportReaderService
- * @uses   \OCA\Planninq\Service\ProjectMembershipService
- */
+#[CoversClass(\OCA\Planninq\Service\TaskReportReaderService::class)]
+#[UsesClass(\OCA\Planninq\Service\ProjectMembershipService::class)]
 class TaskReportReaderServiceTest extends TestCase {
 
 	/**
@@ -127,16 +127,16 @@ class TaskReportReaderServiceTest extends TestCase {
 				return $object;
 			}
 		};
-		$container = $this->createMock(originalClassName: ContainerInterface::class);
+		$container = $this->createMock(type: ContainerInterface::class);
 		$container->method('get')->with('OCA\\OpenRegister\\Service\\ObjectService')->willReturn($objects);
-		$apps = $this->createMock(originalClassName: IAppManager::class);
+		$apps = $this->createMock(type: IAppManager::class);
 		$apps->method('isInstalled')->with('openregister')->willReturn($installed);
 
 		return new TaskReportReaderService(
 			membership: $this->membership,
 			container: $container,
 			appManager: $apps,
-			logger: $this->createMock(originalClassName: LoggerInterface::class)
+			logger: $this->createMock(type: LoggerInterface::class)
 		);
 	}//end service()
 

@@ -33,16 +33,18 @@ use OCA\Planninq\Exception\DependencyValidationException;
 use OCA\Planninq\Service\DependencyService;
 use OCP\AppFramework\Http;
 use OCP\IRequest;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\UsesClass;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Psr\Log\LoggerInterface;
 
 /**
  * Tests for DependencyController.
- *
- * @covers \OCA\Planninq\Controller\DependencyController
- * @uses   \OCA\Planninq\Exception\DependencyValidationException
  */
+#[CoversClass(\OCA\Planninq\Controller\DependencyController::class)]
+#[UsesClass(\OCA\Planninq\Exception\DependencyValidationException::class)]
 class DependencyControllerTest extends TestCase {
 
 	/**
@@ -73,10 +75,10 @@ class DependencyControllerTest extends TestCase {
 	 */
 	protected function setUp(): void {
 		parent::setUp();
-		$this->service = $this->createMock(originalClassName: DependencyService::class);
-		$this->logger = $this->createMock(originalClassName: LoggerInterface::class);
+		$this->service = $this->createMock(type: DependencyService::class);
+		$this->logger = $this->createMock(type: LoggerInterface::class);
 		$this->controller = new DependencyController(
-			request: $this->createMock(originalClassName: IRequest::class),
+			request: $this->createMock(type: IRequest::class),
 			dependencyService: $this->service,
 			logger: $this->logger,
 		);
@@ -141,9 +143,8 @@ class DependencyControllerTest extends TestCase {
 	 * @param int $status The expected HTTP status.
 	 *
 	 * @return void
-	 *
-	 * @dataProvider codeProvider
 	 */
+	#[DataProvider('codeProvider')]
 	public function testCreateMapsValidationCodes(int $code, int $status): void {
 		$this->service->method('create')->willThrowException(new DependencyValidationException('A task cannot block itself.', $code));
 		$this->logger->expects($this->never())->method('error');
@@ -194,9 +195,8 @@ class DependencyControllerTest extends TestCase {
 	 * @param int $status The expected HTTP status.
 	 *
 	 * @return void
-	 *
-	 * @dataProvider codeProvider
 	 */
+	#[DataProvider('codeProvider')]
 	public function testDestroyMapsValidationCodes(int $code, int $status): void {
 		$this->service->method('delete')->willThrowException(new DependencyValidationException('Not a member of this project.', $code));
 		$this->logger->expects($this->never())->method('error');
