@@ -27,13 +27,14 @@ declare(strict_types=1);
 namespace OCA\Planninq\Tests\Unit\Service\MailIntake;
 
 use OCA\Planninq\Service\MailIntake\MimeCharset;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 
 /**
- * @covers \OCA\Planninq\Service\MailIntake\MimeCharset
  *
  * @spec openspec/changes/archive/2026-11-24-tasks-create-by-email/tasks.md#task-2.1
  */
+#[CoversClass(\OCA\Planninq\Service\MailIntake\MimeCharset::class)]
 class MimeCharsetTest extends TestCase {
 
 	/**

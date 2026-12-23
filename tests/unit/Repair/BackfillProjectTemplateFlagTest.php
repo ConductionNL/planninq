@@ -64,7 +64,7 @@ class BackfillProjectTemplateFlagTest extends TestCase {
 		return new BackfillProjectTemplateFlag(
 			container: $this->container(),
 			membership: $this->membershipService(openRegisterInstalled: $openRegisterInstalled),
-			logger: $this->createMock(originalClassName: LoggerInterface::class)
+			logger: $this->createMock(type: LoggerInterface::class)
 		);
 	}//end step()
 
@@ -74,7 +74,7 @@ class BackfillProjectTemplateFlagTest extends TestCase {
 	 * @return void
 	 */
 	public function testOnlyProjectsWithoutAFlagAreWrittenFalse(): void {
-		$this->step()->run($this->createMock(originalClassName: IOutput::class));
+		$this->step()->run($this->createMock(type: IOutput::class));
 
 		self::assertFalse(condition: $this->objects->rows['project']['proj-old']['isTemplate']);
 		self::assertFalse(condition: $this->objects->rows['project']['proj-null']['isTemplate']);
@@ -94,10 +94,10 @@ class BackfillProjectTemplateFlagTest extends TestCase {
 	 * @return void
 	 */
 	public function testASecondRunWritesNothing(): void {
-		$this->step()->run($this->createMock(originalClassName: IOutput::class));
+		$this->step()->run($this->createMock(type: IOutput::class));
 		$this->objects->saves = [];
 
-		$this->step()->run($this->createMock(originalClassName: IOutput::class));
+		$this->step()->run($this->createMock(type: IOutput::class));
 
 		self::assertSame(expected: [], actual: $this->objects->saves);
 	}//end testASecondRunWritesNothing()
@@ -109,7 +109,7 @@ class BackfillProjectTemplateFlagTest extends TestCase {
 	 */
 	public function testARefusedSaveDoesNotStopTheRest(): void {
 		$this->objects->failingSaves = ['proj-old'];
-		$output = $this->createMock(originalClassName: IOutput::class);
+		$output = $this->createMock(type: IOutput::class);
 		$output->expects(self::once())->method('info')->with('Marked 1 project(s) as not a template.');
 
 		$this->step()->run($output);
@@ -124,7 +124,7 @@ class BackfillProjectTemplateFlagTest extends TestCase {
 	 * @return void
 	 */
 	public function testWithoutOpenRegisterItSkips(): void {
-		$output = $this->createMock(originalClassName: IOutput::class);
+		$output = $this->createMock(type: IOutput::class);
 		$output->expects(self::once())->method('warning');
 
 		$this->step(openRegisterInstalled: false)->run($output);
@@ -138,12 +138,12 @@ class BackfillProjectTemplateFlagTest extends TestCase {
 	 * @return void
 	 */
 	public function testAnUnresolvableObjectServiceWarnsAndLogs(): void {
-		$container = $this->createMock(originalClassName: ContainerInterface::class);
+		$container = $this->createMock(type: ContainerInterface::class);
 		$container->method('get')->willThrowException(new \RuntimeException('no ObjectService'));
-		$output = $this->createMock(originalClassName: IOutput::class);
+		$output = $this->createMock(type: IOutput::class);
 		$output->expects(self::once())->method('warning')->with('Could not mark Planninq projects as not a template: no ObjectService');
 		$output->expects(self::never())->method('info');
-		$logger = $this->createMock(originalClassName: LoggerInterface::class);
+		$logger = $this->createMock(type: LoggerInterface::class);
 		$logger->expects(self::once())->method('error')->with(
 			self::stringContains('template flag back-fill failed'),
 			['exception' => 'no ObjectService']

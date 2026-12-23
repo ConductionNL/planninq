@@ -27,13 +27,13 @@ namespace OCA\Planninq\Tests\Unit\Service;
 
 use InvalidArgumentException;
 use OCA\Planninq\Service\BoardExportMapper;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 
 /**
  * Each sample export maps to a project, its columns and its tasks.
- *
- * @covers \OCA\Planninq\Service\BoardExportMapper
  */
+#[CoversClass(\OCA\Planninq\Service\BoardExportMapper::class)]
 class BoardExportMapperTest extends TestCase {
 
 	/**

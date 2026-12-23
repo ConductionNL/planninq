@@ -34,6 +34,7 @@ use OCP\AppFramework\Http\Attribute\NoAdminRequired;
 use OCP\IRequest;
 use OCP\IUser;
 use OCP\IUserSession;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 use Psr\Log\LoggerInterface;
 use ReflectionMethod;
@@ -41,9 +42,8 @@ use RuntimeException;
 
 /**
  * The upload reaches the import as name and content, refusals become 4xx, and both endpoints are admin-only.
- *
- * @covers \OCA\Planninq\Controller\BoardImportController
  */
+#[CoversClass(\OCA\Planninq\Controller\BoardImportController::class)]
 class BoardImportControllerTest extends TestCase {
 
 	/**

@@ -29,14 +29,14 @@ declare(strict_types=1);
 namespace OCA\Planninq\Tests\Unit\Middleware\Support;
 
 use OCA\Planninq\Middleware\Support\StandardProtocolPaths;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 /**
  * Tests for StandardProtocolPaths.
- *
- * @covers \OCA\Planninq\Middleware\Support\StandardProtocolPaths
  */
+#[CoversClass(\OCA\Planninq\Middleware\Support\StandardProtocolPaths::class)]
 class StandardProtocolPathsTest extends TestCase {
 
 	/**

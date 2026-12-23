@@ -24,11 +24,10 @@ namespace OCA\Planninq\Tests\Unit\BackgroundJob;
 
 use OCA\Planninq\BackgroundJob\ExportRequest;
 use OCP\IUser;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 
-/**
- * @covers \OCA\Planninq\BackgroundJob\ExportRequest
- */
+#[CoversClass(\OCA\Planninq\BackgroundJob\ExportRequest::class)]
 class ExportRequestTest extends TestCase {
 
 	/**

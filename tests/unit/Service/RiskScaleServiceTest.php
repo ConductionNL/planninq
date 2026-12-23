@@ -35,12 +35,11 @@ use OCA\Planninq\Service\RiskScaleService;
 use OCA\Planninq\Tests\Unit\Support\InMemoryObjectService;
 use OCA\Planninq\Tests\Unit\Support\MembershipFixture;
 use OCP\App\IAppManager;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 use Psr\Log\LoggerInterface;
 
-/**
- * @covers \OCA\Planninq\Service\RiskScaleService
- */
+#[CoversClass(\OCA\Planninq\Service\RiskScaleService::class)]
 class RiskScaleServiceTest extends TestCase {
 	use MembershipFixture;
 
@@ -66,13 +65,13 @@ class RiskScaleServiceTest extends TestCase {
 	 * @return RiskScaleService
 	 */
 	private function service(): RiskScaleService {
-		$appManager = $this->createMock(originalClassName: IAppManager::class);
+		$appManager = $this->createMock(type: IAppManager::class);
 		$appManager->method('isInstalled')->willReturn(true);
 
 		return new RiskScaleService(
 			container: $this->container(),
 			appManager: $appManager,
-			logger: $this->createMock(originalClassName: LoggerInterface::class)
+			logger: $this->createMock(type: LoggerInterface::class)
 		);
 	}//end service()
 

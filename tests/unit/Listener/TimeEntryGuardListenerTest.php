@@ -64,11 +64,11 @@ class TimeEntryGuardListenerTest extends TestCase {
 	 * @return TimeEntryGuardListener
 	 */
 	private function listener(string $actor, bool $isAdmin = false, array $groupIds = []): TimeEntryGuardListener {
-		$user = $this->createMock(originalClassName: IUser::class);
+		$user = $this->createMock(type: IUser::class);
 		$user->method('getUID')->willReturn($actor);
-		$session = $this->createMock(originalClassName: IUserSession::class);
+		$session = $this->createMock(type: IUserSession::class);
 		$session->method('getUser')->willReturn($actor === '' ? null : $user);
-		$groups = $this->createMock(originalClassName: IGroupManager::class);
+		$groups = $this->createMock(type: IGroupManager::class);
 		$groups->method('isAdmin')->willReturnCallback(static fn (string $uid): bool => ($isAdmin === true && $uid === $actor));
 		$groups->method('getUserGroupIds')->willReturn($groupIds);
 

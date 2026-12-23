@@ -33,18 +33,19 @@ use OCA\Planninq\Tests\Unit\Support\InMemoryObjectService;
 use OCA\Planninq\Tests\Unit\Support\MembershipFixture;
 use OCP\IUser;
 use OCP\IUserSession;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\UsesClass;
 use PHPUnit\Framework\TestCase;
 use Psr\Log\AbstractLogger;
 
 /**
  * Records the modified data and the skipped-rule log lines over moves, columns and movers.
- *
- * @covers \OCA\Planninq\Listener\ColumnAutomationListener
- * @uses   \OCA\Planninq\Service\ProjectMembershipService
- * @uses   \OCA\Planninq\Listener\TaskScopeResolver
- * @uses   \OCA\Planninq\Service\ObjectRows
- * @uses \OCA\Planninq\Service\SystemObjectReader
  */
+#[CoversClass(\OCA\Planninq\Listener\ColumnAutomationListener::class)]
+#[UsesClass(\OCA\Planninq\Service\ProjectMembershipService::class)]
+#[UsesClass(\OCA\Planninq\Listener\TaskScopeResolver::class)]
+#[UsesClass(\OCA\Planninq\Service\ObjectRows::class)]
+#[UsesClass(\OCA\Planninq\Service\SystemObjectReader::class)]
 class ColumnAutomationGoldenTest extends TestCase {
 	use MembershipFixture;
 
@@ -228,9 +229,9 @@ class ColumnAutomationGoldenTest extends TestCase {
 	 * @return ColumnAutomationListener
 	 */
 	private function listener(string $uid, AbstractLogger $logger): ColumnAutomationListener {
-		$user = $this->createMock(originalClassName: IUser::class);
+		$user = $this->createMock(type: IUser::class);
 		$user->method('getUID')->willReturn($uid);
-		$session = $this->createMock(originalClassName: IUserSession::class);
+		$session = $this->createMock(type: IUserSession::class);
 		$session->method('getUser')->willReturn($uid === '' ? null : $user);
 
 		return new ColumnAutomationListener(

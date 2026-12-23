@@ -37,22 +37,24 @@ use OCA\Planninq\Service\WorkflowColumnSync;
 use OCA\Planninq\Tests\Unit\Support\InMemoryObjectService;
 use OCA\Planninq\Tests\Unit\Support\MembershipFixture;
 use OCP\App\IAppManager;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\UsesClass;
 use PHPUnit\Framework\TestCase;
 use Psr\Log\LoggerInterface;
 use Symfony\Component\Console\Tester\CommandTester;
 
 /**
- * @covers \OCA\Planninq\Service\WorkflowColumnSync
- * @covers \OCA\Planninq\Listener\WorkflowColumnSyncListener
- * @covers \OCA\Planninq\Command\ResyncWorkflow
- * @uses   \OCA\Planninq\Listener\TaskScopeResolver
- * @uses   \OCA\Planninq\Service\ProjectMembershipService
- * @uses   \OCA\Planninq\Service\ObjectRows
- * @uses   \OCA\Planninq\Service\OpenRegisterObjects
- * @uses   \OCA\Planninq\Service\SystemObjectReader
  *
  * @spec openspec/changes/archive/2026-11-24-projects-templates-shared-workflow/specs/shared-workflow/spec.md#requirement-an-admin-defines-workflows-that-projects-share
  */
+#[CoversClass(\OCA\Planninq\Service\WorkflowColumnSync::class)]
+#[CoversClass(\OCA\Planninq\Listener\WorkflowColumnSyncListener::class)]
+#[CoversClass(\OCA\Planninq\Command\ResyncWorkflow::class)]
+#[UsesClass(\OCA\Planninq\Listener\TaskScopeResolver::class)]
+#[UsesClass(\OCA\Planninq\Service\ProjectMembershipService::class)]
+#[UsesClass(\OCA\Planninq\Service\ObjectRows::class)]
+#[UsesClass(\OCA\Planninq\Service\OpenRegisterObjects::class)]
+#[UsesClass(\OCA\Planninq\Service\SystemObjectReader::class)]
 class WorkflowColumnSyncTest extends TestCase {
 	use MembershipFixture;
 
@@ -86,7 +88,7 @@ class WorkflowColumnSyncTest extends TestCase {
 	 * @return WorkflowColumnSync
 	 */
 	private function sync(bool $openRegister = true): WorkflowColumnSync {
-		$installed = $this->createMock(originalClassName: IAppManager::class);
+		$installed = $this->createMock(type: IAppManager::class);
 		$installed->method('isInstalled')->willReturn($openRegister);
 
 		return new WorkflowColumnSync(

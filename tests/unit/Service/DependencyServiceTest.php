@@ -109,11 +109,11 @@ class DependencyServiceTest extends TestCase {
 	 */
 	protected function setUp(): void {
 		parent::setUp();
-		$this->container = $this->createMock(originalClassName: ContainerInterface::class);
-		$this->userSession = $this->createMock(originalClassName: IUserSession::class);
-		$this->groupManager = $this->createMock(originalClassName: IGroupManager::class);
-		$this->logger = $this->createMock(originalClassName: LoggerInterface::class);
-		$this->appManager = $this->createMock(originalClassName: IAppManager::class);
+		$this->container = $this->createMock(type: ContainerInterface::class);
+		$this->userSession = $this->createMock(type: IUserSession::class);
+		$this->groupManager = $this->createMock(type: IGroupManager::class);
+		$this->logger = $this->createMock(type: LoggerInterface::class);
+		$this->appManager = $this->createMock(type: IAppManager::class);
 		$this->appManager->method('isInstalled')->willReturn(true);
 		$this->graph = new DependencyGraph();
 	}//end setUp()
@@ -624,7 +624,7 @@ class DependencyServiceTest extends TestCase {
 	 * @return void
 	 */
 	public function testObjectServiceRefusesWhenOpenRegisterIsNotInstalled(): void {
-		$appManager = $this->createMock(originalClassName: IAppManager::class);
+		$appManager = $this->createMock(type: IAppManager::class);
 		$appManager->method('isInstalled')->willReturn(false);
 
 		// The container must never be consulted: proving the guard runs FIRST
@@ -673,7 +673,7 @@ class DependencyServiceTest extends TestCase {
 	 * @return void
 	 */
 	private function setUser(string $uid): void {
-		$user = $this->createMock(originalClassName: IUser::class);
+		$user = $this->createMock(type: IUser::class);
 		$user->method('getUID')->willReturn($uid);
 		$this->userSession->method('getUser')->willReturn($user);
 	}//end setUser()

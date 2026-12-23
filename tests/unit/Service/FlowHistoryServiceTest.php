@@ -196,7 +196,7 @@ class FlowHistoryServiceTest extends TestCase {
 	 */
 	public function testPastDaysComeFromTheCacheTheSecondTime(): void {
 		$histories = $this->histories();
-		$mapper = $this->createMock(originalClassName: AuditTrailMapper::class);
+		$mapper = $this->createMock(type: AuditTrailMapper::class);
 		$mapper->expects(self::exactly(3))
 			->method('findChangesForObject')
 			->willReturnCallback(static fn (string $objectUuid, int $limit = 1000): array => $histories[$objectUuid]);
@@ -224,7 +224,7 @@ class FlowHistoryServiceTest extends TestCase {
 	public function testTodayIsRecomputedFromTheTasksThatMayFinishToday(): void {
 		$histories = $this->histories();
 		$read = [];
-		$mapper = $this->createMock(originalClassName: AuditTrailMapper::class);
+		$mapper = $this->createMock(type: AuditTrailMapper::class);
 		$mapper->method('findChangesForObject')->willReturnCallback(
 			static function (string $objectUuid, int $limit = 1000) use ($histories, &$read): array {
 				$read[] = $objectUuid;
@@ -281,7 +281,7 @@ class FlowHistoryServiceTest extends TestCase {
 			}
 		};
 
-		$service = $this->service(mapper: $this->createMock(originalClassName: AuditTrailMapper::class), now: '2026-11-21 12:00:00');
+		$service = $this->service(mapper: $this->createMock(type: AuditTrailMapper::class), now: '2026-11-21 12:00:00');
 
 		$this->assertTrue(condition: $service->canRead(objectService: $objects, schema: 'project', id: 'p1'));
 		$this->assertFalse(condition: $service->canRead(objectService: $objects, schema: 'projectPortfolio', id: 'refused'));
@@ -299,7 +299,7 @@ class FlowHistoryServiceTest extends TestCase {
 	 */
 	private function service(AuditTrailMapper $mapper, string $now): FlowHistoryService {
 		$store = [];
-		$cache = $this->createMock(originalClassName: ICache::class);
+		$cache = $this->createMock(type: ICache::class);
 		$cache->method('get')->willReturnCallback(static function (string $key) use (&$store) {
 			return ($store[$key] ?? null);
 		});
@@ -307,13 +307,13 @@ class FlowHistoryServiceTest extends TestCase {
 			$store[$key] = $value;
 			return true;
 		});
-		$factory = $this->createMock(originalClassName: ICacheFactory::class);
+		$factory = $this->createMock(type: ICacheFactory::class);
 		$factory->method('createDistributed')->willReturn($cache);
 
-		$container = $this->createMock(originalClassName: ContainerInterface::class);
+		$container = $this->createMock(type: ContainerInterface::class);
 		$container->method('get')->with(AuditTrailMapper::class)->willReturn($mapper);
 
-		$time = $this->createMock(originalClassName: ITimeFactory::class);
+		$time = $this->createMock(type: ITimeFactory::class);
 		$time->method('now')->willReturn(new DateTimeImmutable($now, new DateTimeZone('UTC')));
 
 		return new FlowHistoryService(
@@ -321,7 +321,7 @@ class FlowHistoryServiceTest extends TestCase {
 			cacheFactory: $factory,
 			timeFactory: $time,
 			replay: new FlowReplay(),
-			logger: $this->createMock(originalClassName: LoggerInterface::class)
+			logger: $this->createMock(type: LoggerInterface::class)
 		);
 	}//end service()
 

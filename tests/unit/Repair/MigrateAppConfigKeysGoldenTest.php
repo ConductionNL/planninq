@@ -28,12 +28,11 @@ namespace OCA\Planninq\Tests\Unit\Repair;
 use OCA\Planninq\Repair\MigrateAppConfigKeys;
 use OCP\IAppConfig;
 use OCP\Migration\IOutput;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 use Psr\Log\LoggerInterface;
 
-/**
- * @covers \OCA\Planninq\Repair\MigrateAppConfigKeys
- */
+#[CoversClass(\OCA\Planninq\Repair\MigrateAppConfigKeys::class)]
 final class MigrateAppConfigKeysGoldenTest extends TestCase {
 
 	private const FIXTURE = __DIR__ . '/../../fixtures/migrateAppConfigKeys.golden.json';
@@ -80,7 +79,7 @@ final class MigrateAppConfigKeysGoldenTest extends TestCase {
 	private function record(array $setup): array {
 		[$keys, $values, $failing] = $setup;
 		$calls  = [];
-		$config = $this->createMock(originalClassName: IAppConfig::class);
+		$config = $this->createMock(type: IAppConfig::class);
 		$config->method('getKeys')->willReturnCallback(
 			static function (string $app) use (&$calls, $keys): array {
 				$calls[] = ['getKeys', $app];
@@ -108,13 +107,13 @@ final class MigrateAppConfigKeysGoldenTest extends TestCase {
 			}
 		);
 
-		$logger = $this->createMock(originalClassName: LoggerInterface::class);
+		$logger = $this->createMock(type: LoggerInterface::class);
 		$logger->method('warning')->willReturnCallback(
 			static function (string $message, array $context = []) use (&$calls): void {
 				$calls[] = ['log.warning', $message, $context];
 			}
 		);
-		$output = $this->createMock(originalClassName: IOutput::class);
+		$output = $this->createMock(type: IOutput::class);
 		$output->method('info')->willReturnCallback(
 			static function (string $message) use (&$calls): void {
 				$calls[] = ['output.info', $message];

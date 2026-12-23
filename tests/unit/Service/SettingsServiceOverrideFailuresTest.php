@@ -36,19 +36,20 @@ use OCP\IAppConfig;
 use OCP\IConfig;
 use OCP\IGroupManager;
 use OCP\IUserSession;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\UsesClass;
 use PHPUnit\Framework\TestCase;
 use Psr\Container\ContainerInterface;
 use Psr\Log\LoggerInterface;
 
 /**
  * Tests for SettingsService::writeDueReminderOverride() when OpenRegister fails.
- *
- * @covers \OCA\Planninq\Service\SettingsService
- * @uses   \OCA\Planninq\Service\CreationPolicyService
- * @uses   \OCA\Planninq\Service\DueReminderWindowService
- * @uses   \OCA\Planninq\Service\ProjectPolicySchemaService
- * @uses   \OCA\Planninq\Service\SettingValueValidator
  */
+#[CoversClass(\OCA\Planninq\Service\SettingsService::class)]
+#[UsesClass(\OCA\Planninq\Service\CreationPolicyService::class)]
+#[UsesClass(\OCA\Planninq\Service\DueReminderWindowService::class)]
+#[UsesClass(\OCA\Planninq\Service\ProjectPolicySchemaService::class)]
+#[UsesClass(\OCA\Planninq\Service\SettingValueValidator::class)]
 class SettingsServiceOverrideFailuresTest extends TestCase {
 
 	/**
@@ -60,14 +61,14 @@ class SettingsServiceOverrideFailuresTest extends TestCase {
 	 * @return SettingsService
 	 */
 	private function service(ContainerInterface $container, LoggerInterface $logger): SettingsService {
-		$appManager = $this->createMock(originalClassName: IAppManager::class);
+		$appManager = $this->createMock(type: IAppManager::class);
 		$appManager->method('isInstalled')->willReturnMap([['openregister', true]]);
-		$appConfig = $this->createMock(originalClassName: IAppConfig::class);
-		$userSession = $this->createMock(originalClassName: IUserSession::class);
+		$appConfig = $this->createMock(type: IAppConfig::class);
+		$userSession = $this->createMock(type: IUserSession::class);
 
 		return new SettingsService(
 			appConfig: $appConfig,
-			config: $this->createMock(originalClassName: IConfig::class),
+			config: $this->createMock(type: IConfig::class),
 			appManager: $appManager,
 			container: $container,
 			userSession: $userSession,
@@ -76,7 +77,7 @@ class SettingsServiceOverrideFailuresTest extends TestCase {
 			policySchema: new ProjectPolicySchemaService(appManager: $appManager, container: $container, logger: $logger),
 			creationPolicy: new CreationPolicyService(
 				appConfig: $appConfig,
-				groupManager: $this->createMock(originalClassName: IGroupManager::class),
+				groupManager: $this->createMock(type: IGroupManager::class),
 				userSession: $userSession
 			),
 		);
@@ -88,14 +89,14 @@ class SettingsServiceOverrideFailuresTest extends TestCase {
 	 * @return void
 	 */
 	public function testAnUnresolvablePreferenceServiceSkipsTheOverride(): void {
-		$container = $this->createMock(originalClassName: ContainerInterface::class);
+		$container = $this->createMock(type: ContainerInterface::class);
 		$container->expects(self::once())
 			->method('get')
 			->with('OCA\OpenRegister\Notifications\Service\Notification\NotificationPreferenceService')
 			->willThrowException(new \RuntimeException('not registered'));
 
 		$infos = [];
-		$logger = $this->createMock(originalClassName: LoggerInterface::class);
+		$logger = $this->createMock(type: LoggerInterface::class);
 		$logger->method('info')->willReturnCallback(
 			static function (string $message, array $context = []) use (&$infos): void {
 				$infos[] = [$message, $context];
@@ -130,10 +131,10 @@ class SettingsServiceOverrideFailuresTest extends TestCase {
 			}
 		};
 
-		$container = $this->createMock(originalClassName: ContainerInterface::class);
+		$container = $this->createMock(type: ContainerInterface::class);
 		$container->method('get')->willReturn($preferences);
 
-		$logger = $this->createMock(originalClassName: LoggerInterface::class);
+		$logger = $this->createMock(type: LoggerInterface::class);
 		$logger->expects(self::once())
 			->method('warning')
 			->with('Planninq: failed to write notify_due_reminder OR override', ['user' => 'ben', 'exception' => 'refused']);
