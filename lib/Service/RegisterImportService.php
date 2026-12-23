@@ -209,11 +209,10 @@ class RegisterImportService {
 	 */
 	private function applyDefinition(array $configData, bool $force): array {
 		$configurationService = $this->container->get('OCA\OpenRegister\Service\ConfigurationService');
-		$result = $configurationService->importFromApp(
-			appId: AppIdentity::APP_ID,
-			data: $configData,
-			version: ($configData['info']['version'] ?? '0.0.0'),
-			force: $force
+		$importVersion = ($configData['info']['version'] ?? '0.0.0');
+		$result = (new OpenRegisterAppImport())->run(
+			importer: $configurationService,
+			import: ['appId' => AppIdentity::APP_ID, 'data' => $configData, 'version' => $importVersion, 'force' => $force]
 		);
 
 		$this->forgetCachedRegister();

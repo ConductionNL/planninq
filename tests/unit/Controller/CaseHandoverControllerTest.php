@@ -60,6 +60,7 @@ use Psr\Log\LoggerInterface;
  * @uses   \OCA\Planninq\Controller\ProjectOwnerGuard
  * @uses   \OCA\Planninq\Service\ObjectRows
  * @uses \OCA\Planninq\Service\SystemObjectReader
+ * @uses \OCA\Planninq\Service\OpenRegisterSystemScope
  */
 class CaseHandoverControllerTest extends TestCase {
 	use MembershipFixture;

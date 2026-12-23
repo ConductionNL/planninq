@@ -21,6 +21,7 @@ declare(strict_types=1);
 namespace OCA\Planninq\Tests\Unit\Service;
 
 use OCA\Planninq\Service\ImapClient;
+use OCA\Planninq\Service\MailIntake\ImapLogin;
 use OCA\Planninq\Service\MailIntake\ImapTransport;
 use PHPUnit\Framework\TestCase;
 use RuntimeException;
@@ -30,6 +31,7 @@ use RuntimeException;
  * @uses   \OCA\Planninq\Service\MailIntake\MimeMessageParser
  * @uses   \OCA\Planninq\Service\MailIntake\IncomingMail
  * @uses \OCA\Planninq\Service\MailIntake\MimeCharset
+ * @uses   \OCA\Planninq\Service\MailIntake\ImapLogin
  */
 class ImapClientTest extends TestCase {
 
@@ -162,7 +164,7 @@ class ImapClientTest extends TestCase {
 	public function testOpenLogsInAndSelectsTheFolder(): void {
 		$server = $this->server(server: self::OPENED."* 4 EXISTS\r\nP0004 OK NOOP completed\r\n");
 
-		$client = ImapClient::open(transport: $server, username: 'intake', password: 'gehe"im', folder: 'INBOX', startTls: false);
+		$client = ImapClient::open(transport: $server, login: new ImapLogin(username: 'intake', password: 'gehe"im', folder: 'INBOX'), startTls: false);
 
 		$this->assertSame(
 			expected: ["P0001 LOGIN \"intake\" \"gehe\\\"im\"\r\n", "P0002 CAPABILITY\r\n", "P0003 SELECT INBOX\r\n"],
@@ -182,7 +184,7 @@ class ImapClientTest extends TestCase {
 			."P0002 OK LOGIN completed\r\n* CAPABILITY IMAP4rev1\r\nP0003 OK done\r\n* 0 EXISTS\r\nP0004 OK done\r\n";
 		$server = $this->server(server: $script);
 
-		$client = ImapClient::open(transport: $server, username: 'intake', password: 'pw', folder: 'INBOX', startTls: true);
+		$client = ImapClient::open(transport: $server, login: new ImapLogin(username: 'intake', password: 'pw', folder: 'INBOX'), startTls: true);
 
 		$this->assertInstanceOf(expected: ImapClient::class, actual: $client);
 		$this->assertSame(expected: "P0001 STARTTLS\r\n", actual: $server->sent[0]);
@@ -199,7 +201,7 @@ class ImapClientTest extends TestCase {
 		$server = $this->server(server: "* OK ready\r\nP0001 NO [AUTHENTICATIONFAILED] Invalid credentials\r\n");
 
 		try {
-			ImapClient::open(transport: $server, username: 'intake', password: 's3cret-pw', folder: 'INBOX', startTls: false);
+			ImapClient::open(transport: $server, login: new ImapLogin(username: 'intake', password: 's3cret-pw', folder: 'INBOX'), startTls: false);
 			$this->fail(message: 'A refused login must throw.');
 		} catch (RuntimeException $e) {
 			$this->assertSame(expected: 'The mail server refused the login.', actual: $e->getMessage());
@@ -220,7 +222,7 @@ class ImapClientTest extends TestCase {
 		$this->expectException(exception: RuntimeException::class);
 		$this->expectExceptionMessage(message: 'The mail server refused the connection.');
 		try {
-			ImapClient::open(transport: $server, username: 'intake', password: 'pw', folder: 'INBOX', startTls: false);
+			ImapClient::open(transport: $server, login: new ImapLogin(username: 'intake', password: 'pw', folder: 'INBOX'), startTls: false);
 		} finally {
 			$this->assertSame(expected: [], actual: $server->sent);
 			$this->assertTrue(condition: $server->closed);
@@ -239,7 +241,7 @@ class ImapClientTest extends TestCase {
 			."* CAPABILITY IMAP4rev1\r\nP0002 OK\r\n* 0 EXISTS\r\nP0003 OK\r\n"
 		);
 
-		ImapClient::open(transport: $server, username: 'intake', password: $password, folder: 'INBOX', startTls: false);
+		ImapClient::open(transport: $server, login: new ImapLogin(username: 'intake', password: $password, folder: 'INBOX'), startTls: false);
 
 		$this->assertSame(expected: 'P0001 LOGIN "intake" {'.strlen($password)."}\r\n", actual: $server->sent[0]);
 		$this->assertSame(expected: $password."\r\n", actual: $server->sent[1]);
@@ -255,7 +257,7 @@ class ImapClientTest extends TestCase {
 			.self::fetched(sequence: 1, uid: 3, raw: self::message(subject: 'First'), tag: 5)
 			.self::fetched(sequence: 2, uid: 5, raw: self::message(subject: 'Second'), tag: 7);
 		$server = $this->server(server: $script);
-		$client = ImapClient::open(transport: $server, username: 'intake', password: 'pw', folder: 'INBOX', startTls: false);
+		$client = ImapClient::open(transport: $server, login: new ImapLogin(username: 'intake', password: 'pw', folder: 'INBOX'), startTls: false);
 
 		$mails = $client->unseen(limit: 2);
 
@@ -286,7 +288,7 @@ class ImapClientTest extends TestCase {
 			.'* 1 FETCH (UID 4 RFC822.SIZE '.(ImapClient::MAX_MESSAGE_BYTES + 1).")\r\nP0005 OK\r\n"
 			.'* 1 FETCH (UID 4 BODY[HEADER] {'.strlen($headers)."}\r\n".$headers.")\r\nP0006 OK\r\n";
 		$server = $this->server(server: $script);
-		$client = ImapClient::open(transport: $server, username: 'intake', password: 'pw', folder: 'INBOX', startTls: false);
+		$client = ImapClient::open(transport: $server, login: new ImapLogin(username: 'intake', password: 'pw', folder: 'INBOX'), startTls: false);
 
 		$mails = $client->unseen(limit: 50);
 
@@ -302,7 +304,7 @@ class ImapClientTest extends TestCase {
 	 */
 	public function testNoUnseenMessagesFetchNothing(): void {
 		$server = $this->server(server: self::OPENED."* SEARCH\r\nP0004 OK\r\n");
-		$client = ImapClient::open(transport: $server, username: 'intake', password: 'pw', folder: 'INBOX', startTls: false);
+		$client = ImapClient::open(transport: $server, login: new ImapLogin(username: 'intake', password: 'pw', folder: 'INBOX'), startTls: false);
 
 		$this->assertSame(expected: [], actual: $client->unseen(limit: 50));
 		$this->assertCount(expectedCount: 4, haystack: $server->sent);
@@ -315,7 +317,7 @@ class ImapClientTest extends TestCase {
 	 */
 	public function testMoveUsesMoveWhenTheServerOffersIt(): void {
 		$server = $this->server(server: self::OPENED."P0004 NO [ALREADYEXISTS] Mailbox exists\r\nP0005 OK MOVE completed\r\n");
-		$client = ImapClient::open(transport: $server, username: 'intake', password: 'pw', folder: 'INBOX', startTls: false);
+		$client = ImapClient::open(transport: $server, login: new ImapLogin(username: 'intake', password: 'pw', folder: 'INBOX'), startTls: false);
 
 		$client->move(uid: '12', folder: 'Processed');
 
@@ -331,7 +333,7 @@ class ImapClientTest extends TestCase {
 		$script = "* OK ready\r\nP0001 OK\r\n* CAPABILITY IMAP4rev1\r\nP0002 OK\r\n* 1 EXISTS\r\nP0003 OK\r\n"
 			."P0004 OK CREATE completed\r\nP0005 OK COPY\r\nP0006 OK STORE\r\n* 1 EXPUNGE\r\nP0007 OK EXPUNGE\r\n";
 		$server = $this->server(server: $script);
-		$client = ImapClient::open(transport: $server, username: 'intake', password: 'pw', folder: 'INBOX', startTls: false);
+		$client = ImapClient::open(transport: $server, login: new ImapLogin(username: 'intake', password: 'pw', folder: 'INBOX'), startTls: false);
 
 		$client->move(uid: '7', folder: 'Rejected');
 
@@ -355,7 +357,7 @@ class ImapClientTest extends TestCase {
 		$script = "* OK ready\r\nP0001 OK\r\n* CAPABILITY IMAP4rev1 UIDPLUS\r\nP0002 OK\r\n* 1 EXISTS\r\nP0003 OK\r\n"
 			."P0004 OK\r\nP0005 OK\r\nP0006 OK\r\nP0007 OK\r\n";
 		$server = $this->server(server: $script);
-		$client = ImapClient::open(transport: $server, username: 'intake', password: 'pw', folder: 'INBOX', startTls: false);
+		$client = ImapClient::open(transport: $server, login: new ImapLogin(username: 'intake', password: 'pw', folder: 'INBOX'), startTls: false);
 
 		$client->move(uid: '7', folder: 'Processed');
 
@@ -369,7 +371,7 @@ class ImapClientTest extends TestCase {
 	 */
 	public function testARefusedMoveThrows(): void {
 		$server = $this->server(server: self::OPENED."P0004 OK\r\nP0005 NO [TRYCREATE] no such mailbox\r\n");
-		$client = ImapClient::open(transport: $server, username: 'intake', password: 'pw', folder: 'INBOX', startTls: false);
+		$client = ImapClient::open(transport: $server, login: new ImapLogin(username: 'intake', password: 'pw', folder: 'INBOX'), startTls: false);
 
 		$this->expectException(exception: RuntimeException::class);
 		$this->expectExceptionMessage(message: 'The mail server refused a command.');
@@ -383,7 +385,7 @@ class ImapClientTest extends TestCase {
 	 */
 	public function testMoveRefusesSomethingThatIsNotAUid(): void {
 		$server = $this->server(server: self::OPENED);
-		$client = ImapClient::open(transport: $server, username: 'intake', password: 'pw', folder: 'INBOX', startTls: false);
+		$client = ImapClient::open(transport: $server, login: new ImapLogin(username: 'intake', password: 'pw', folder: 'INBOX'), startTls: false);
 
 		try {
 			$client->move(uid: '1:*', folder: 'Processed');
@@ -405,7 +407,7 @@ class ImapClientTest extends TestCase {
 			server: "* OK ready\r\nP0001 OK\r\n* CAPABILITY IMAP4rev1 MOVE\r\nP0002 OK\r\n"
 			."* 0 EXISTS\r\nP0003 OK\r\nP0004 OK\r\nP0005 OK\r\n"
 		);
-		$client = ImapClient::open(transport: $server, username: 'intake', password: 'pw', folder: 'Taken & meldingen', startTls: false);
+		$client = ImapClient::open(transport: $server, login: new ImapLogin(username: 'intake', password: 'pw', folder: 'Taken & meldingen'), startTls: false);
 		$client->move(uid: '2', folder: 'Afgehandeld é');
 
 		$this->assertSame(expected: "P0003 SELECT \"Taken &- meldingen\"\r\n", actual: $server->sent[2]);
@@ -419,7 +421,7 @@ class ImapClientTest extends TestCase {
 	 */
 	public function testCloseLogsOutOnce(): void {
 		$server = $this->server(server: self::OPENED."* BYE logging out\r\nP0004 OK LOGOUT completed\r\n");
-		$client = ImapClient::open(transport: $server, username: 'intake', password: 'pw', folder: 'INBOX', startTls: false);
+		$client = ImapClient::open(transport: $server, login: new ImapLogin(username: 'intake', password: 'pw', folder: 'INBOX'), startTls: false);
 
 		$client->close();
 		$client->close();
@@ -481,7 +483,7 @@ class ImapClientTest extends TestCase {
 		};
 
 		try {
-			ImapClient::open(transport: $transport, username: 'intake', password: 'pw', folder: 'INBOX', startTls: false);
+			ImapClient::open(transport: $transport, login: new ImapLogin(username: 'intake', password: 'pw', folder: 'INBOX'), startTls: false);
 			$this->fail(message: 'An unexpected failure must throw.');
 		} catch (RuntimeException $e) {
 			$this->assertSame(expected: 'The mailbox could not be opened.', actual: $e->getMessage());
@@ -498,7 +500,7 @@ class ImapClientTest extends TestCase {
 	 */
 	public function testUnseenWithoutALimitAsksNothing(): void {
 		$server = $this->server(server: self::OPENED);
-		$client = ImapClient::open(transport: $server, username: 'intake', password: 'pw', folder: 'INBOX', startTls: false);
+		$client = ImapClient::open(transport: $server, login: new ImapLogin(username: 'intake', password: 'pw', folder: 'INBOX'), startTls: false);
 
 		$this->assertSame(expected: [], actual: $client->unseen(limit: 0));
 		$this->assertCount(expectedCount: 3, haystack: $server->sent);
@@ -512,7 +514,7 @@ class ImapClientTest extends TestCase {
 	public function testAMessageWithoutASizeIsSkipped(): void {
 		$script = self::OPENED."* SEARCH 4\r\nP0004 OK\r\n* 1 RECENT\r\nP0005 OK\r\n";
 		$server = $this->server(server: $script);
-		$client = ImapClient::open(transport: $server, username: 'intake', password: 'pw', folder: 'INBOX', startTls: false);
+		$client = ImapClient::open(transport: $server, login: new ImapLogin(username: 'intake', password: 'pw', folder: 'INBOX'), startTls: false);
 
 		$this->assertSame(expected: [], actual: $client->unseen(limit: 5));
 		$this->assertCount(expectedCount: 5, haystack: $server->sent);
@@ -527,7 +529,7 @@ class ImapClientTest extends TestCase {
 		$script = self::OPENED."* SEARCH 4\r\nP0004 OK\r\n* 1 FETCH (UID 4 RFC822.SIZE 10)\r\nP0005 OK\r\n"
 			."* 1 FETCH (UID 4 FLAGS ())\r\nP0006 OK\r\n";
 		$server = $this->server(server: $script);
-		$client = ImapClient::open(transport: $server, username: 'intake', password: 'pw', folder: 'INBOX', startTls: false);
+		$client = ImapClient::open(transport: $server, login: new ImapLogin(username: 'intake', password: 'pw', folder: 'INBOX'), startTls: false);
 
 		$this->assertSame(expected: [], actual: $client->unseen(limit: 5));
 		$this->assertSame(expected: "P0006 UID FETCH 4 (UID BODY.PEEK[])\r\n", actual: $server->sent[5]);
@@ -540,7 +542,7 @@ class ImapClientTest extends TestCase {
 	 */
 	public function testAByeDuringACommandThrows(): void {
 		$server = $this->server(server: self::OPENED."* BYE shutting down\r\n");
-		$client = ImapClient::open(transport: $server, username: 'intake', password: 'pw', folder: 'INBOX', startTls: false);
+		$client = ImapClient::open(transport: $server, login: new ImapLogin(username: 'intake', password: 'pw', folder: 'INBOX'), startTls: false);
 
 		$this->expectException(exception: RuntimeException::class);
 		$this->expectExceptionMessage(message: 'The mail server closed the session.');
@@ -556,7 +558,7 @@ class ImapClientTest extends TestCase {
 		$server = $this->server(server: "* OK ready\r\nP0001 NO no literals\r\n");
 
 		try {
-			ImapClient::open(transport: $server, username: 'intake', password: 'wachtwoord€', folder: 'INBOX', startTls: false);
+			ImapClient::open(transport: $server, login: new ImapLogin(username: 'intake', password: 'wachtwoord€', folder: 'INBOX'), startTls: false);
 			$this->fail(message: 'A refused literal must throw.');
 		} catch (RuntimeException $e) {
 			$this->assertSame(expected: 'The mail server refused a command.', actual: $e->getMessage());
@@ -575,7 +577,7 @@ class ImapClientTest extends TestCase {
 		$script = self::OPENED."* SEARCH 4\r\nP0004 OK\r\n* 1 FETCH (UID 4 RFC822.SIZE 10)\r\nP0005 OK\r\n"
 			.'* 1 FETCH (UID 4 BODY[] {'.(ImapClient::MAX_MESSAGE_BYTES + 1048577)."}\r\n";
 		$server = $this->server(server: $script);
-		$client = ImapClient::open(transport: $server, username: 'intake', password: 'pw', folder: 'INBOX', startTls: false);
+		$client = ImapClient::open(transport: $server, login: new ImapLogin(username: 'intake', password: 'pw', folder: 'INBOX'), startTls: false);
 
 		$this->expectException(exception: RuntimeException::class);
 		$this->expectExceptionMessage(message: 'The mail server sent more than a message may hold.');
@@ -589,7 +591,7 @@ class ImapClientTest extends TestCase {
 	 */
 	public function testAnEmptyFolderNameIsRefused(): void {
 		$server = $this->server(server: self::OPENED);
-		$client = ImapClient::open(transport: $server, username: 'intake', password: 'pw', folder: 'INBOX', startTls: false);
+		$client = ImapClient::open(transport: $server, login: new ImapLogin(username: 'intake', password: 'pw', folder: 'INBOX'), startTls: false);
 
 		try {
 			$client->move(uid: '3', folder: '');

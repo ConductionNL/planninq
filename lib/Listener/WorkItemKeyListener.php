@@ -31,6 +31,7 @@ declare(strict_types=1);
 
 namespace OCA\Planninq\Listener;
 
+use OCA\Planninq\Service\OpenRegisterSystemScope;
 use OCA\OpenRegister\Event\ObjectCreatingEvent;
 use OCA\OpenRegister\Event\ObjectUpdatingEvent;
 use OCA\Planninq\BackgroundJob\NumberProjectTasks;
@@ -78,12 +79,6 @@ class WorkItemKeyListener implements IEventListener {
 	 */
 	public const ERROR_BUSY = 'planninq-task-key-busy';
 
-	/**
-	 * OpenRegister's system-operation scope.
-	 *
-	 * @var string
-	 */
-	private const OR_SYSTEM_CONTEXT = 'OCA\\OpenRegister\\Service\\SystemOperationContext';
 
 	/**
 	 * Constructor.
@@ -93,6 +88,7 @@ class WorkItemKeyListener implements IEventListener {
 	 * @param IJobList                   $jobList       Queues the numbering of existing tasks.
 	 * @param LoggerInterface            $logger        The logger.
 	 * @param IUserSession               $userSession   Tells a person's write from occ, cron and repair steps.
+	 * @param OpenRegisterSystemScope $systemScope OpenRegister's system-operation scope, through its contract.
 	 */
 	public function __construct(
 		private WorkItemKeyService $keys,
@@ -100,6 +96,7 @@ class WorkItemKeyListener implements IEventListener {
 		private IJobList $jobList,
 		private LoggerInterface $logger,
 		private IUserSession $userSession,
+		private readonly OpenRegisterSystemScope $systemScope = new OpenRegisterSystemScope(),
 	) {
 	}//end __construct()
 
@@ -462,8 +459,8 @@ class WorkItemKeyListener implements IEventListener {
 	 * @return bool
 	 */
 	private function isSystemOperation(): bool {
-		$class = self::OR_SYSTEM_CONTEXT;
+		$scope = $this->systemScope;
 
-		return (class_exists($class) === true && $class::isActive() === true);
+		return ($scope->available() === true && $scope->isActive() === true);
 	}//end isSystemOperation()
 }//end class

@@ -67,9 +67,7 @@ class ImapConnector implements MailboxConnector {
 
 		return ImapClient::open(
 			transport: $transport,
-			username: $username,
-			password: $password,
-			folder: $folder,
+			login: new ImapLogin(username: $username, password: $password, folder: $folder),
 			startTls: ($encryption === 'tls'),
 		);
 	}//end connect()

@@ -53,6 +53,7 @@ use Psr\Log\LoggerInterface;
  * @uses \OCA\Planninq\Service\TaskReportReaderService
  * @uses \OCA\Planninq\Service\ObjectRows
  * @uses \OCA\Planninq\Service\SystemObjectReader
+ * @uses \OCA\Planninq\Service\OpenRegisterSystemScope
  */
 class ProjectMembershipSyncListenerTest extends TestCase {
 	use MembershipFixture;

@@ -37,6 +37,7 @@ declare(strict_types=1);
 
 namespace OCA\Planninq\Listener;
 
+use OCA\Planninq\Service\OpenRegisterSystemScope;
 use OCA\OpenRegister\Event\ObjectUpdatedEvent;
 use OCA\OpenRegister\Event\ObjectUpdatingEvent;
 use OCA\Planninq\Kernel\Contracts\TaskScopeResolverInterface;
@@ -53,13 +54,6 @@ use Psr\Log\LoggerInterface;
  * @template-implements IEventListener<Event>
  */
 class ProjectReviewListener implements IEventListener {
-
-	/**
-	 * OpenRegister's system-operation scope.
-	 *
-	 * @var string
-	 */
-	private const OR_SYSTEM_CONTEXT = 'OCA\\OpenRegister\\Service\\SystemOperationContext';
 
 	/**
 	 * The review fields, written only in the reviewing save.
@@ -83,6 +77,7 @@ class ProjectReviewListener implements IEventListener {
 	 * @param IUserSession               $userSession   The reviewer.
 	 * @param ITimeFactory               $timeFactory   The review time.
 	 * @param LoggerInterface            $logger        The logger.
+	 * @param OpenRegisterSystemScope $systemScope OpenRegister's system-operation scope, through its contract.
 	 */
 	public function __construct(
 		private TaskScopeResolverInterface $scopeResolver,
@@ -90,6 +85,7 @@ class ProjectReviewListener implements IEventListener {
 		private IUserSession $userSession,
 		private ITimeFactory $timeFactory,
 		private LoggerInterface $logger,
+		private readonly OpenRegisterSystemScope $systemScope = new OpenRegisterSystemScope(),
 	) {
 	}//end __construct()
 
@@ -165,8 +161,8 @@ class ProjectReviewListener implements IEventListener {
 	 * @return void
 	 */
 	private function keepAuditFields(ObjectUpdatingEvent $event, bool $reviewing): void {
-		$class = self::OR_SYSTEM_CONTEXT;
-		if ($this->userSession->getUser() === null || (class_exists($class) === true && $class::isActive() === true)) {
+		$scope = $this->systemScope;
+		if ($this->userSession->getUser() === null || ($scope->available() === true && $scope->isActive() === true)) {
 			return;
 		}
 
@@ -220,13 +216,13 @@ class ProjectReviewListener implements IEventListener {
 	 * @spec openspec/changes/projects-lifecycle-policy/tasks.md#task-3.4
 	 */
 	private function createBoard(string $projectId): void {
-		$class = self::OR_SYSTEM_CONTEXT;
-		if ($projectId === '' || class_exists($class) === false) {
+		$scope = $this->systemScope;
+		if ($projectId === '' || $scope->available() === false) {
 			$this->logger->warning('Planninq: approved project got no board columns', ['project' => $projectId]);
 			return;
 		}
 
 		$columns = $this->columns;
-		$class::run(static fn () => $columns->createDefaultColumns(projectId: $projectId));
+		$scope->run(static fn () => $columns->createDefaultColumns(projectId: $projectId));
 	}//end createBoard()
 }//end class

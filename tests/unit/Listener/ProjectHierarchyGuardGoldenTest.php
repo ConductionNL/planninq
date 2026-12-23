@@ -56,6 +56,7 @@ use Psr\Log\AbstractLogger;
  * @uses \OCA\Planninq\Service\OpenRegisterObjects
  * @uses \OCA\Planninq\Service\PortfolioReaderSync
  * @uses \OCA\Planninq\Service\SystemObjectReader
+ * @uses \OCA\Planninq\Service\OpenRegisterSystemScope
  */
 class ProjectHierarchyGuardGoldenTest extends TestCase {
 	use MembershipFixture;
@@ -192,7 +193,7 @@ class ProjectHierarchyGuardGoldenTest extends TestCase {
 		$logger   = $this->logger();
 		$listener = $this->listener(who: $who, logger: $logger);
 		if ($system === true) {
-			SystemOperationContext::run(static fn () => $listener->handle($event));
+			(new SystemOperationContext())->run(static fn () => $listener->handle($event));
 		} else {
 			$listener->handle($event);
 		}

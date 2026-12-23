@@ -31,6 +31,7 @@ use RuntimeException;
  * @covers \OCA\Planninq\Service\MailIntake\ImapConnector
  * @uses   \OCA\Planninq\Service\MailIntake\SocketImapTransport
  * @uses   \OCA\Planninq\Service\ImapClient
+ * @uses   \OCA\Planninq\Service\MailIntake\ImapLogin
  */
 class ImapConnectorTest extends TestCase {
 
