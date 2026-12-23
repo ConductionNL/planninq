@@ -26,6 +26,7 @@ use OCA\Planninq\Controller\TimelineController;
 use OCA\Planninq\Service\DependencyRepository;
 use OCA\Planninq\Service\LabelService;
 use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\CoversTrait;
 use PHPUnit\Framework\TestCase;
 use ReflectionClass;
 use RuntimeException;
@@ -40,7 +41,7 @@ use RuntimeException;
 #[CoversClass(\OCA\Planninq\Controller\TimelineController::class)]
 #[CoversClass(\OCA\Planninq\Service\DependencyRepository::class)]
 #[CoversClass(\OCA\Planninq\Service\LabelService::class)]
-#[CoversClass(\OCA\Planninq\Service\ReadsObjectRowId::class)]
+#[CoversTrait(\OCA\Planninq\Service\ReadsObjectRowId::class)]
 class ObjectRowIdGoldenTest extends TestCase {
 
 	private const FIXTURE = __DIR__ . '/fixtures/object-row-id.golden.json';

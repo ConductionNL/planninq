@@ -28,9 +28,10 @@ use OCA\OpenRegister\Event\ObjectDeletingEvent;
 use OCA\OpenRegister\Event\ObjectUpdatingEvent;
 use OCA\Planninq\Listener\ReadsEventSubject;
 use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\CoversTrait;
 use PHPUnit\Framework\TestCase;
 
-#[CoversClass(\OCA\Planninq\Listener\ReadsEventSubject::class)]
+#[CoversTrait(\OCA\Planninq\Listener\ReadsEventSubject::class)]
 final class ReadsEventSubjectTest extends TestCase {
 
 	private function reader(): object {

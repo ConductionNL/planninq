@@ -40,6 +40,7 @@ use OCA\Planninq\Tests\Unit\Support\MembershipFixture;
 use OCP\App\IAppManager;
 use OCP\IUserSession;
 use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\UsesTrait;
 use PHPUnit\Framework\Attributes\UsesClass;
 use PHPUnit\Framework\TestCase;
 use Psr\Container\ContainerInterface;
@@ -64,7 +65,7 @@ use OCA\OpenRegister\Kernel\Contracts\Value\ObjectSaveOptions;
 #[UsesClass(\OCA\Planninq\Service\ProjectMembershipService::class)]
 #[UsesClass(\OCA\Planninq\Service\DependencyRepository::class)]
 #[UsesClass(\OCA\Planninq\Service\DependencyGraph::class)]
-#[UsesClass(\OCA\Planninq\Service\ReadsObjectRowId::class)]
+#[UsesTrait(\OCA\Planninq\Service\ReadsObjectRowId::class)]
 #[UsesClass(\OCA\Planninq\Listener\TaskScopeResolver::class)]
 #[UsesClass(\OCA\Planninq\Service\ObjectRows::class)]
 #[UsesClass(\OCA\Planninq\Service\ObjectServiceCalls::class)]

@@ -28,6 +28,7 @@ use OCA\Planninq\Controller\RunsProjectAction;
 use OCA\Planninq\Exception\ProjectActionException;
 use OCP\AppFramework\Http\JSONResponse;
 use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\CoversTrait;
 use PHPUnit\Framework\Attributes\UsesClass;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
@@ -37,7 +38,7 @@ use Psr\Log\LoggerInterface;
  *
  * @spec openspec/changes/boards-configurable-columns/tasks.md#task-3.2
  */
-#[CoversClass(\OCA\Planninq\Controller\RunsProjectAction::class)]
+#[CoversTrait(\OCA\Planninq\Controller\RunsProjectAction::class)]
 #[UsesClass(\OCA\Planninq\Exception\ProjectActionException::class)]
 class RunsProjectActionTest extends TestCase {
 
