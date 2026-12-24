@@ -408,6 +408,27 @@ final class LocalSearchSolver implements TimetableSolver {
 	 * @return SolverResult
 	 */
 	private function result(SolveRun $run, SearchOutcome $outcome): SolverResult {
+		$placements = $outcome->state->placements();
+		$score      = $this->scorer->score(input: $run->input, placements: $placements);
+		return new SolverResult(
+			placements: $placements,
+			unplaced: $this->unplaced(run: $run, outcome: $outcome),
+			brokenWishes: $score['brokenWishes'],
+			metrics: $score['metrics'],
+			cost: $this->scorer->costOf(metrics: $score['metrics']),
+			iterations: $outcome->iterations
+		);
+	}//end result()
+
+	/**
+	 * The lessons left without a place, each with the wish that blocked it and the reason.
+	 *
+	 * @param SolveRun      $run     The input and the hard wishes that narrowed each lesson's options.
+	 * @param SearchOutcome $outcome The final state and the lessons the repair took off.
+	 *
+	 * @return array<int,array{lesson:string,wish:mixed,reason:string}>
+	 */
+	private function unplaced(SolveRun $run, SearchOutcome $outcome): array {
 		$unplaced = [];
 		foreach ($run->input->lessons as $lesson) {
 			$key = (string)$lesson['key'];
@@ -416,26 +437,25 @@ final class LocalSearchSolver implements TimetableSolver {
 			}
 
 			$wish       = ($outcome->repaired[$key] ?? ($run->built['blockers'][$key][0] ?? null));
-			$unplaced[] = [
-				'lesson' => $key,
-				'wish'   => $wish,
-				'reason' => match (true) {
-					isset($outcome->repaired[$key]) => 'hardWish',
-					$wish !== null         => 'hardWishPeriods',
-					default                => 'noFreePlace',
-				},
-			];
+			$unplaced[] = ['lesson' => $key, 'wish' => $wish, 'reason' => $this->reasonOf(wish: $wish, repaired: isset($outcome->repaired[$key]))];
 		}
 
-		$placements = $outcome->state->placements();
-		$score      = $this->scorer->score(input: $run->input, placements: $placements);
-		return new SolverResult(
-			placements: $placements,
-			unplaced: $unplaced,
-			brokenWishes: $score['brokenWishes'],
-			metrics: $score['metrics'],
-			cost: $this->scorer->costOf(metrics: $score['metrics']),
-			iterations: $outcome->iterations
-		);
-	}//end result()
+		return $unplaced;
+	}//end unplaced()
+
+	/**
+	 * Why a lesson stayed unplaced: a hard wish took it off, a hard wish left no period, or no place was free.
+	 *
+	 * @param mixed $wish     The wish that blocked the lesson, if any.
+	 * @param bool  $repaired Whether the repair took the lesson off for that wish.
+	 *
+	 * @return string The reason.
+	 */
+	private function reasonOf(mixed $wish, bool $repaired): string {
+		return match (true) {
+			$repaired      => 'hardWish',
+			$wish !== null => 'hardWishPeriods',
+			default        => 'noFreePlace',
+		};
+	}//end reasonOf()
 }//end class
