@@ -25,6 +25,7 @@ namespace OCA\Planninq\Tests\Unit\AppInfo;
 use OCA\Planninq\AppInfo\Application;
 use OCP\AppFramework\Bootstrap\IRegistrationContext;
 use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\UsesClass;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -37,6 +38,7 @@ use PHPUnit\Framework\TestCase;
  * Set PLANNINQ_GOLDEN_RECORD=1 to rewrite the fixture.
  */
 #[CoversClass(\OCA\Planninq\AppInfo\AppHostRegistration::class)]
+#[UsesClass(\OCA\Planninq\AppInfo\OpenRegisterAutoloader::class)]
 class AppHostRegistrationGoldenTest extends TestCase {
 
 	private const FIXTURE = __DIR__ . '/fixtures/apphost-registration.golden.json';
