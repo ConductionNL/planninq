@@ -214,31 +214,60 @@ final class LocalSearchSolver implements TimetableSolver {
 	 * @return array{0:array<int,array<string,string>>,1:int} The best placements and the moves tried.
 	 */
 	private function anneal(SolveRun $run, SearchState $state): array {
-		$options = $run->built['options'];
-		$movable = array_values(array_filter(array_keys($options), static fn ($key): bool => $options[$key] !== []));
+		$movable = $this->movable(options: $run->built['options']);
 		$cost    = $this->cost(input: $run->input, state: $state);
 		$best    = [$cost, $state->placements()];
 		$tried   = 0;
-		if ($movable === []) {
-			return [$best[1], $tried];
-		}
-
-		while ($this->hasTime(run: $run, tried: $tried) === true) {
+		while ($movable !== [] && $this->hasTime(run: $run, tried: $tried) === true) {
 			$tried++;
-			$key  = (string)$movable[$run->random->below(max: count($movable))];
-			$next = $this->tryMove(state: $state, move: ['run' => $run, 'key' => $key, 'cost' => $cost, 'progress' => ($tried / $this->iterations)]);
-			if ($next === null) {
-				continue;
-			}
-
-			$cost = $next;
-			if ($cost < $best[0]) {
-				$best = [$cost, $state->placements()];
+			$next = $this->tryMove(state: $state, move: $this->pick(run: $run, keys: $movable) + ['cost' => $cost, 'progress' => $tried / $this->iterations]);
+			if ($next !== null) {
+				$cost = $next;
+				$best = $this->better(best: $best, current: [$cost, $state]);
 			}
 		}
 
 		return [$best[1], $tried];
 	}//end anneal()
+
+	/**
+	 * The lesson keys that have at least one option, so a move can be tried for them.
+	 *
+	 * @param array<string,array<int,mixed>> $options The options per lesson key.
+	 *
+	 * @return array<int,string> The keys.
+	 */
+	private function movable(array $options): array {
+		return array_values(array_filter(array_keys($options), static fn ($key): bool => $options[$key] !== []));
+	}//end movable()
+
+	/**
+	 * The run and a random one of the lesson keys, the start of a move.
+	 *
+	 * @param SolveRun          $run  The run, for its random numbers.
+	 * @param array<int,string> $keys The keys, not empty.
+	 *
+	 * @return array{run:SolveRun,key:string} The run and the key.
+	 */
+	private function pick(SolveRun $run, array $keys): array {
+		return ['run' => $run, 'key' => (string)$keys[$run->random->below(max: count($keys))]];
+	}//end pick()
+
+	/**
+	 * The better of the best state so far and the current one: the best is replaced only when the current costs less.
+	 *
+	 * @param array{0:int,1:array<int,array<string,string>>} $best    The best cost and its placements.
+	 * @param array{0:int,1:SearchState}                     $current The current cost and state.
+	 *
+	 * @return array{0:int,1:array<int,array<string,string>>} The best cost and its placements.
+	 */
+	private function better(array $best, array $current): array {
+		if ($current[0] < $best[0]) {
+			return [$current[0], $current[1]->placements()];
+		}
+
+		return $best;
+	}//end better()
 
 	/**
 	 * Whether the search may try another move: moves and time are both left.
