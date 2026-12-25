@@ -326,7 +326,7 @@ class ProjectActionService {
 	private function copyOf(array $task, string $title): array {
 		$copy = ['title' => $title, 'status' => 'open', 'priority' => 'normal'];
 		foreach (self::COPIED_FIELDS as $field) {
-			if (isset($task[$field]) === true && $task[$field] !== '' && $task[$field] !== []) {
+			if ($this->hasValue(task: $task, field: $field) === true) {
 				$copy[$field] = $task[$field];
 			}
 		}
@@ -337,6 +337,18 @@ class ProjectActionService {
 
 		return $copy;
 	}//end copyOf()
+
+	/**
+	 * Whether a task field holds something worth copying.
+	 *
+	 * @param array<string,mixed> $task  The original.
+	 * @param string              $field The field.
+	 *
+	 * @return bool
+	 */
+	private function hasValue(array $task, string $field): bool {
+		return isset($task[$field]) === true && $task[$field] !== '' && $task[$field] !== [];
+	}//end hasValue()
 
 	/**
 	 * The release value the shipped release's unfinished tasks get.
@@ -378,21 +390,47 @@ class ProjectActionService {
 	 * @throws ProjectActionException When one may not go.
 	 */
 	private function assertMayDeleteTasks(array $tasks, ?string $owner): void {
-		$user = $this->support->caller();
-		$uid  = $user->getUID();
 		foreach ($tasks as $task) {
-			if ($this->support->isAdmin(user: $user) === false && $owner !== $uid && ($task['data']['reporter'] ?? null) !== $uid) {
-				throw new ProjectActionException(
-					reason: 'planninq-task-delete-not-allowed',
-					status: 403,
-					message: 'Only the reporter, the project owner or an admin can delete this task.'
-				);
-			}
-
-			if ($this->membership->rows(schema: 'plannedTimeEntry', filters: ['task' => $task['id']]) !== []) {
-				throw new ProjectActionException(reason: 'planninq-task-has-logged-time', status: 409, message: 'This task has logged time. Cancel it instead.');
-			}
+			$this->assertCallerMayDelete(task: $task, owner: $owner);
+			$this->assertNoLoggedTime(taskId: $task['id']);
 		}
 	}//end assertMayDeleteTasks()
+
+	/**
+	 * Refuse unless the caller is an admin, the project owner or the task's reporter.
+	 *
+	 * @param array{id:string,data:array<string,mixed>} $task  The task that would go.
+	 * @param string|null                               $owner The project owner.
+	 *
+	 * @return void
+	 *
+	 * @throws ProjectActionException When the caller may not delete it.
+	 */
+	private function assertCallerMayDelete(array $task, ?string $owner): void {
+		$user = $this->support->caller();
+		$uid  = $user->getUID();
+		if ($this->support->isAdmin(user: $user) === false && $owner !== $uid && ($task['data']['reporter'] ?? null) !== $uid) {
+			throw new ProjectActionException(
+				reason: 'planninq-task-delete-not-allowed',
+				status: 403,
+				message: 'Only the reporter, the project owner or an admin can delete this task.'
+			);
+		}
+	}//end assertCallerMayDelete()
+
+	/**
+	 * Refuse a task that has planned time logged against it.
+	 *
+	 * @param string $taskId The task UUID.
+	 *
+	 * @return void
+	 *
+	 * @throws ProjectActionException When time is logged.
+	 */
+	private function assertNoLoggedTime(string $taskId): void {
+		if ($this->membership->rows(schema: 'plannedTimeEntry', filters: ['task' => $taskId]) !== []) {
+			throw new ProjectActionException(reason: 'planninq-task-has-logged-time', status: 409, message: 'This task has logged time. Cancel it instead.');
+		}
+	}//end assertNoLoggedTime()
 
 }//end class
