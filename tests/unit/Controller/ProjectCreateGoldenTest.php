@@ -32,15 +32,16 @@ use OCA\Planninq\Service\WorkItemKeyService;
 use OCP\IRequest;
 use OCP\IUser;
 use OCP\IUserSession;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\UsesClass;
 use PHPUnit\Framework\TestCase;
 use Psr\Container\ContainerInterface;
 use Psr\Log\LoggerInterface;
 use OCA\Planninq\Tests\Unit\Support\LegacyObjectArgs;
 
-/**
- * @covers \OCA\Planninq\Controller\ProjectController
- * @uses \OCA\Planninq\Service\ObjectServiceCalls
- */
+#[CoversClass(\OCA\Planninq\Controller\ProjectController::class)]
+#[UsesClass(\OCA\Planninq\Service\ObjectServiceCalls::class)]
+#[UsesClass(\OCA\Planninq\Service\OpenRegisterSystemScope::class)]
 final class ProjectCreateGoldenTest extends TestCase {
 
 	private const FIXTURE = __DIR__ . '/../../fixtures/projectCreate.golden.json';
@@ -124,7 +125,7 @@ final class ProjectCreateGoldenTest extends TestCase {
 	 * @return IRequest
 	 */
 	private function request(array $setup, array &$calls): IRequest {
-		$request = $this->createMock(originalClassName: IRequest::class);
+		$request = $this->createMock(type: IRequest::class);
 		$request->method('getParams')->willReturnCallback(
 			static function () use (&$calls, $setup): array {
 				$calls[] = ['getParams'];
@@ -141,7 +142,7 @@ final class ProjectCreateGoldenTest extends TestCase {
 	 * @return SettingsService
 	 */
 	private function settings(array $setup, array &$calls): SettingsService {
-		$settings = $this->createMock(originalClassName: SettingsService::class);
+		$settings = $this->createMock(type: SettingsService::class);
 		$settings->method('canCurrentUserCreateProject')->willReturnCallback(
 			static function () use (&$calls, $setup): bool {
 				$calls[] = ['canCreate'];
@@ -164,9 +165,9 @@ final class ProjectCreateGoldenTest extends TestCase {
 	 * @return IUserSession
 	 */
 	private function session(array $setup, array &$calls): IUserSession {
-		$user = $this->createMock(originalClassName: IUser::class);
+		$user = $this->createMock(type: IUser::class);
 		$user->method('getUID')->willReturn((string)$setup['user']);
-		$session = $this->createMock(originalClassName: IUserSession::class);
+		$session = $this->createMock(type: IUserSession::class);
 		$session->method('getUser')->willReturnCallback(
 			static function () use (&$calls, $setup, $user): ?IUser {
 				$calls[] = ['getUser'];
@@ -243,7 +244,7 @@ final class ProjectCreateGoldenTest extends TestCase {
 				};
 			}
 		};
-		$container = $this->createMock(originalClassName: ContainerInterface::class);
+		$container = $this->createMock(type: ContainerInterface::class);
 		$container->method('get')->willReturnCallback(
 			static function (string $id) use (&$calls, $setup, $objects): object {
 				$calls[] = ['container.get', $id];
@@ -263,7 +264,7 @@ final class ProjectCreateGoldenTest extends TestCase {
 	 * @return LoggerInterface
 	 */
 	private function logger(array &$calls): LoggerInterface {
-		$logger = $this->createMock(originalClassName: LoggerInterface::class);
+		$logger = $this->createMock(type: LoggerInterface::class);
 		foreach (['info', 'warning', 'error'] as $level) {
 			$logger->method($level)->willReturnCallback(
 				static function (string $message, array $context = []) use (&$calls, $level): void {
@@ -282,7 +283,7 @@ final class ProjectCreateGoldenTest extends TestCase {
 	 * @return BoardColumnService
 	 */
 	private function columns(array $setup, array &$calls): BoardColumnService {
-		$columns = $this->createMock(originalClassName: BoardColumnService::class);
+		$columns = $this->createMock(type: BoardColumnService::class);
 		$columns->method('createDefaultColumns')->willReturnCallback(
 			static function (string $projectId) use (&$calls, $setup): array {
 				$calls[] = ['createDefaultColumns', $projectId];
@@ -303,7 +304,7 @@ final class ProjectCreateGoldenTest extends TestCase {
 	 * @return WorkItemKeyService
 	 */
 	private function keys(array $setup, array &$calls): WorkItemKeyService {
-		$keys = $this->createMock(originalClassName: WorkItemKeyService::class);
+		$keys = $this->createMock(type: WorkItemKeyService::class);
 		$keys->method('normalise')->willReturnCallback(
 			static function (mixed $key) use (&$calls): string {
 				$calls[] = ['normalise', $key];

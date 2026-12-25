@@ -39,15 +39,15 @@ use OCP\Comments\ICommentsManager;
 use OCP\IUserManager;
 use OCA\OpenRegister\Contract\RegisterSchemaSlugs;
 use OCA\OpenRegister\Kernel\Contracts\Value\ObjectFindOptions;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\UsesClass;
 use Psr\Log\LoggerInterface;
 use PHPUnit\Framework\TestCase;
 use ZipArchive;
 
-/**
- * @covers \OCA\Planninq\Service\ProjectExportService
- * @covers \OCA\Planninq\Service\ProjectExportArchive
- * @uses \OCA\Planninq\Exception\ProjectExportException
- */
+#[CoversClass(\OCA\Planninq\Service\ProjectExportService::class)]
+#[CoversClass(\OCA\Planninq\Service\ProjectExportArchive::class)]
+#[UsesClass(\OCA\Planninq\Exception\ProjectExportException::class)]
 class ProjectExportServiceTest extends TestCase {
 	use ProjectExportFixture;
 

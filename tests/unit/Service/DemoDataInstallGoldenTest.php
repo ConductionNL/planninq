@@ -32,13 +32,14 @@ use OCP\App\IAppManager;
 use OCP\AppFramework\Utility\ITimeFactory;
 use OCP\IUser;
 use OCP\IUserSession;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\UsesClass;
 use PHPUnit\Framework\TestCase;
 use Psr\Container\ContainerInterface;
 use Psr\Log\LoggerInterface;
 
-/**
- * @covers \OCA\Planninq\Service\DemoDataService
- */
+#[CoversClass(\OCA\Planninq\Service\DemoDataService::class)]
+#[UsesClass(\OCA\Planninq\Service\OpenRegisterAppImport::class)]
 final class DemoDataInstallGoldenTest extends TestCase {
 
 	private const FIXTURE = __DIR__ . '/../../fixtures/demoDataInstall.golden.json';
@@ -159,13 +160,13 @@ final class DemoDataInstallGoldenTest extends TestCase {
 	 * @return DemoDataService
 	 */
 	private function service(bool $signedIn, bool $orThere, object $importer, array &$log): DemoDataService {
-		$apps = $this->createMock(originalClassName: IAppManager::class);
+		$apps = $this->createMock(type: IAppManager::class);
 		$apps->method('getAppPath')->willReturn($this->appPath);
 		$apps->method('getAppVersion')->willReturn('1.2.3');
 		$apps->method('getInstalledApps')->willReturn($orThere === true ? ['openregister'] : []);
-		$container = $this->createMock(originalClassName: ContainerInterface::class);
+		$container = $this->createMock(type: ContainerInterface::class);
 		$container->method('get')->willReturn($importer);
-		$logger = $this->createMock(originalClassName: LoggerInterface::class);
+		$logger = $this->createMock(type: LoggerInterface::class);
 		foreach (['info', 'warning', 'error', 'debug'] as $level) {
 			$logger->method($level)->willReturnCallback(
 				static function (string $message, array $context = []) use (&$log, $level): void {
@@ -174,11 +175,11 @@ final class DemoDataInstallGoldenTest extends TestCase {
 			);
 		}
 
-		$user = $this->createMock(originalClassName: IUser::class);
+		$user = $this->createMock(type: IUser::class);
 		$user->method('getUID')->willReturn('admin');
-		$session = $this->createMock(originalClassName: IUserSession::class);
+		$session = $this->createMock(type: IUserSession::class);
 		$session->method('getUser')->willReturn($signedIn === true ? $user : null);
-		$time = $this->createMock(originalClassName: ITimeFactory::class);
+		$time = $this->createMock(type: ITimeFactory::class);
 		$time->method('now')->willReturn(new \DateTimeImmutable('2026-10-05T15:30:00+00:00'));
 
 		return new DemoDataService(appManager: $apps, container: $container, logger: $logger, userSession: $session, timeFactory: $time);

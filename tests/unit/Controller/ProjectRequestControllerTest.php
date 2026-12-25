@@ -56,23 +56,23 @@ class ProjectRequestControllerTest extends TestCase {
 	protected function setUp(): void {
 		parent::setUp();
 		$this->objects = new InMemoryObjectService();
-		$this->columns = $this->createMock(originalClassName: BoardColumnService::class);
+		$this->columns = $this->createMock(type: BoardColumnService::class);
 	}//end setUp()
 
 	private function controller(bool $mayCreate, bool $mayRequest, array $params): ProjectController {
-		$request = $this->createMock(originalClassName: IRequest::class);
+		$request = $this->createMock(type: IRequest::class);
 		$request->method('getParams')->willReturn($params);
 
-		$user = $this->createMock(originalClassName: IUser::class);
+		$user = $this->createMock(type: IUser::class);
 		$user->method('getUID')->willReturn('rik');
-		$session = $this->createMock(originalClassName: IUserSession::class);
+		$session = $this->createMock(type: IUserSession::class);
 		$session->method('getUser')->willReturn($user);
 
-		$settings = $this->createMock(originalClassName: SettingsService::class);
+		$settings = $this->createMock(type: SettingsService::class);
 		$settings->method('canCurrentUserCreateProject')->willReturn($mayCreate);
 		$settings->method('canCurrentUserRequestProject')->willReturn($mayRequest);
 
-		$logger = $this->createMock(originalClassName: LoggerInterface::class);
+		$logger = $this->createMock(type: LoggerInterface::class);
 
 		return new ProjectController(
 			request: $request,

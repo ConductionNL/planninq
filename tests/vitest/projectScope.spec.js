@@ -101,6 +101,15 @@ describe('guardRows — the defence against a filter that did not run', () => {
 		expect(kept.map((r) => r.id)).toEqual(['p1', 'p2'])
 	})
 
+	it('lists only the active projects on the Nextcloud dashboard (user-dashboard surface)', () => {
+		const projects = [
+			{ id: 'p1', status: 'active', title: 'Handhaving' },
+			{ id: 'p2', status: 'closed', title: 'Vergunningen 2025' },
+		]
+		expect(scopeParams('user-dashboard', '')).toEqual({ status: 'active' })
+		expect(guardRows(projects, 'user-dashboard', '').map((r) => r.title)).toEqual(['Handhaving'])
+	})
+
 	it('survives a non-array and null rows', () => {
 		expect(guardRows(undefined, 'detail-page', 'client-7')).toEqual([])
 		expect(guardRows([null], 'detail-page', 'client-7')).toEqual([])

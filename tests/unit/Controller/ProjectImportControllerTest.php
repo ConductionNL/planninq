@@ -52,28 +52,28 @@ use OCP\IGroupManager;
 use OCP\IRequest;
 use OCP\IUser;
 use OCP\IUserSession;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\UsesClass;
 use PHPUnit\Framework\TestCase;
 use Psr\Log\LoggerInterface;
 use OCA\OpenRegister\Kernel\Contracts\Value\ObjectFindTarget;
 use OCA\OpenRegister\Kernel\Contracts\Value\ObjectSaveOptions;
 use OCA\OpenRegister\Kernel\Contracts\Value\SavePolicy;
 
-/**
- * @covers \OCA\Planninq\Controller\ProjectImportController
- * @covers \OCA\Planninq\Service\MsProjectImportService
- * @uses \OCA\Planninq\Service\DependencyGraph
- * @uses \OCA\Planninq\Service\DependencyRepository
- * @uses \OCA\Planninq\Service\DependencyService
- * @uses \OCA\Planninq\Service\MsProjectPlanMapper
- * @uses \OCA\Planninq\Service\MsProjectOutlineWalk
- * @uses \OCA\Planninq\Service\MsProjectPlanParser
- * @uses \OCA\Planninq\Service\ProjectMembershipService
- * @uses \OCA\Planninq\Exception\MsProjectImportException
- * @uses   \OCA\Planninq\Listener\TaskScopeResolver
- * @uses   \OCA\Planninq\Controller\ProjectOwnerGuard
- * @uses   \OCA\Planninq\Service\ObjectRows
- * @uses \OCA\Planninq\Service\SystemObjectReader
- */
+#[CoversClass(\OCA\Planninq\Controller\ProjectImportController::class)]
+#[CoversClass(\OCA\Planninq\Service\MsProjectImportService::class)]
+#[UsesClass(\OCA\Planninq\Service\DependencyGraph::class)]
+#[UsesClass(\OCA\Planninq\Service\DependencyRepository::class)]
+#[UsesClass(\OCA\Planninq\Service\DependencyService::class)]
+#[UsesClass(\OCA\Planninq\Service\MsProjectPlanMapper::class)]
+#[UsesClass(\OCA\Planninq\Service\MsProjectOutlineWalk::class)]
+#[UsesClass(\OCA\Planninq\Service\MsProjectPlanParser::class)]
+#[UsesClass(\OCA\Planninq\Service\ProjectMembershipService::class)]
+#[UsesClass(\OCA\Planninq\Exception\MsProjectImportException::class)]
+#[UsesClass(\OCA\Planninq\Listener\TaskScopeResolver::class)]
+#[UsesClass(\OCA\Planninq\Controller\ProjectOwnerGuard::class)]
+#[UsesClass(\OCA\Planninq\Service\ObjectRows::class)]
+#[UsesClass(\OCA\Planninq\Service\SystemObjectReader::class)]
 class ProjectImportControllerTest extends TestCase {
 	use \OCA\Planninq\Tests\Unit\Support\RecordedGolden;
 	use MembershipFixture;

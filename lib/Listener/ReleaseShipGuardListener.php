@@ -32,6 +32,7 @@ declare(strict_types=1);
 
 namespace OCA\Planninq\Listener;
 
+use OCA\Planninq\Service\OpenRegisterSystemScope;
 use OCA\OpenRegister\Event\ObjectCreatingEvent;
 use OCA\OpenRegister\Event\ObjectUpdatingEvent;
 use OCA\Planninq\Kernel\Contracts\TaskScopeResolverInterface;
@@ -47,6 +48,7 @@ use OCP\IUserSession;
  * @spec openspec/changes/backlog-releases-roadmap/tasks.md#task-2.1
  */
 class ReleaseShipGuardListener implements IEventListener {
+	use ReadsEventSubject;
 
 	/**
 	 * The status only the ship action sets.
@@ -55,22 +57,18 @@ class ReleaseShipGuardListener implements IEventListener {
 	 */
 	private const RELEASED = 'released';
 
-	/**
-	 * OpenRegister's system-operation scope, by name.
-	 *
-	 * @var string
-	 */
-	private const OR_SYSTEM_CONTEXT = 'OCA\\OpenRegister\\Service\\SystemOperationContext';
 
 	/**
 	 * Constructor.
 	 *
 	 * @param TaskScopeResolverInterface $scopeResolver Tells a planninq release from any other object.
 	 * @param IUserSession               $userSession   Tells a person's write from occ, cron and repair steps.
+	 * @param OpenRegisterSystemScope $systemScope OpenRegister's system-operation scope, through its contract.
 	 */
 	public function __construct(
 		private TaskScopeResolverInterface $scopeResolver,
 		private IUserSession $userSession,
+		private readonly OpenRegisterSystemScope $systemScope = new OpenRegisterSystemScope(),
 	) {
 	}//end __construct()
 
@@ -89,12 +87,12 @@ class ReleaseShipGuardListener implements IEventListener {
 		}
 
 		if ($event instanceof ObjectCreatingEvent === true) {
-			$this->keep(event: $event, object: $event->getObject(), stored: ['status' => 'planned', 'releasedAt' => null]);
+			$this->keep(event: $event, stored: ['status' => 'planned', 'releasedAt' => null]);
 			return;
 		}
 
 		if ($event instanceof ObjectUpdatingEvent === true) {
-			$this->keep(event: $event, object: $event->getNewObject(), stored: (array)$event->getOldObject()?->getObject());
+			$this->keep(event: $event, stored: (array)$event->getOldObject()?->getObject());
 		}
 	}//end handle()
 
@@ -102,17 +100,13 @@ class ReleaseShipGuardListener implements IEventListener {
 	 * Restore `releasedAt`, and `status` when it moves into released.
 	 *
 	 * @param ObjectCreatingEvent|ObjectUpdatingEvent $event  The pre-save event.
-	 * @param object                                  $object The release being written.
 	 * @param array<string,mixed>                     $stored The stored release, or the defaults of a new one.
 	 *
 	 * @return void
 	 */
-	private function keep(ObjectCreatingEvent|ObjectUpdatingEvent $event, object $object, array $stored): void {
-		$isRelease = $this->scopeResolver->planninqSchemaSlug(
-			registerId: (string)($object->getRegister() ?? ''),
-			schemaId: (string)($object->getSchema() ?? '')
-		) === 'projectRelease';
-		if ($isRelease === false) {
+	private function keep(ObjectCreatingEvent|ObjectUpdatingEvent $event, array $stored): void {
+		$object = self::subjectOf(event: $event);
+		if ($this->isRelease(object: $object) === false) {
 			return;
 		}
 
@@ -132,13 +126,27 @@ class ReleaseShipGuardListener implements IEventListener {
 	}//end keep()
 
 	/**
+	 * Whether the saved object is a planninq project release.
+	 *
+	 * @param object $object The object being saved.
+	 *
+	 * @return bool
+	 */
+	private function isRelease(object $object): bool {
+		return $this->scopeResolver->planninqSchemaSlug(
+			registerId: (string)($object->getRegister() ?? ''),
+			schemaId: (string)($object->getSchema() ?? '')
+		) === 'projectRelease';
+	}//end isRelease()
+
+	/**
 	 * Whether a signed-in person writes, not occ, cron or a system operation.
 	 *
 	 * @return bool
 	 */
 	private function byPerson(): bool {
-		$class = self::OR_SYSTEM_CONTEXT;
+		$scope = $this->systemScope;
 
-		return ($this->userSession->getUser() !== null && (class_exists($class) === false || $class::isActive() === false));
+		return ($this->userSession->getUser() !== null && ($scope->available() === false || $scope->isActive() === false));
 	}//end byPerson()
 }//end class

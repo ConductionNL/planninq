@@ -24,6 +24,8 @@ namespace OCA\Planninq\Tests\Unit\Service;
 
 use OCA\Planninq\Service\ProjectHealthService;
 use OCA\Planninq\Service\ProjectMembershipService;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\UsesClass;
 use PHPUnit\Framework\TestCase;
 use Psr\Container\ContainerInterface;
 use Psr\Log\NullLogger;
@@ -33,9 +35,9 @@ use Random\Randomizer;
 /**
  * Records healthFromReport() for seeded reports and newestReport() for seeded
  * stored reports with and without the report being saved.
- *
- * @covers \OCA\Planninq\Service\ProjectHealthService
  */
+#[CoversClass(\OCA\Planninq\Service\ProjectHealthService::class)]
+#[UsesClass(\OCA\Planninq\Service\OpenRegisterSystemScope::class)]
 class ProjectHealthGoldenTest extends TestCase {
 
 	private const FIXTURE = __DIR__ . '/fixtures/project-health.golden.json';
@@ -109,9 +111,9 @@ class ProjectHealthGoldenTest extends TestCase {
 	 * @return ProjectHealthService
 	 */
 	private function service(array $rows): ProjectHealthService {
-		$membership = $this->createMock(originalClassName: ProjectMembershipService::class);
+		$membership = $this->createMock(type: ProjectMembershipService::class);
 		$membership->method('rows')->willReturn($rows);
 
-		return new ProjectHealthService(membership: $membership, container: $this->createMock(originalClassName: ContainerInterface::class), logger: new NullLogger());
+		return new ProjectHealthService(membership: $membership, container: $this->createMock(type: ContainerInterface::class), logger: new NullLogger());
 	}//end service()
 }//end class

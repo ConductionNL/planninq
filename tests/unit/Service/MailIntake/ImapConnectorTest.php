@@ -24,14 +24,15 @@ use OCA\Planninq\Service\ImapClient;
 use OCA\Planninq\Service\MailIntake\ImapConnector;
 use OCA\Planninq\Service\MailIntake\ImapTransport;
 use OCA\Planninq\Service\MailIntake\MailIntakeSettings;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\UsesClass;
 use PHPUnit\Framework\TestCase;
 use RuntimeException;
 
-/**
- * @covers \OCA\Planninq\Service\MailIntake\ImapConnector
- * @uses   \OCA\Planninq\Service\MailIntake\SocketImapTransport
- * @uses   \OCA\Planninq\Service\ImapClient
- */
+#[CoversClass(\OCA\Planninq\Service\MailIntake\ImapConnector::class)]
+#[UsesClass(\OCA\Planninq\Service\MailIntake\SocketImapTransport::class)]
+#[UsesClass(\OCA\Planninq\Service\ImapClient::class)]
+#[UsesClass(\OCA\Planninq\Service\MailIntake\ImapLogin::class)]
 class ImapConnectorTest extends TestCase {
 
 	/**
@@ -64,7 +65,7 @@ class ImapConnectorTest extends TestCase {
 	 * @return ImapConnector
 	 */
 	private function connector(array $lines, array &$opened, array &$sent): ImapConnector {
-		$transport = $this->createMock(originalClassName: ImapTransport::class);
+		$transport = $this->createMock(type: ImapTransport::class);
 		$transport->method('readLine')->willReturnOnConsecutiveCalls(...$lines);
 		$transport->method('write')->willReturnCallback(static function (string $data) use (&$sent): void {
 			$sent[] = $data;

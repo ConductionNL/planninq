@@ -25,6 +25,7 @@ namespace OCA\Planninq\Tests\Unit\Service;
 use DateTimeImmutable;
 use DateTimeZone;
 use OCA\Planninq\Service\TaskVtodoBuilder;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -32,9 +33,8 @@ use PHPUnit\Framework\TestCase;
  * text with separators, line breaks and multi-byte characters past the fold
  * width, non-scalar values) with seeded metadata, and compares the VCALENDAR
  * text with the fixture. Set PLANNINQ_GOLDEN_RECORD=1 to rewrite the fixture.
- *
- * @covers \OCA\Planninq\Service\TaskVtodoBuilder
  */
+#[CoversClass(\OCA\Planninq\Service\TaskVtodoBuilder::class)]
 class TaskVtodoBuilderGoldenTest extends TestCase {
 
 	private const FIXTURE = __DIR__ . '/fixtures/task-vtodo-builder.golden.json';

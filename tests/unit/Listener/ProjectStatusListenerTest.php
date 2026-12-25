@@ -90,7 +90,7 @@ class ProjectStatusListenerTest extends TestCase {
 				$uuid = $options->uuid;
 				$silent = $options->policy->silent ?? false;
 				$_validation = $options->policy->validation ?? true;
-				$this->asSystem[] = SystemOperationContext::isActive();
+				$this->asSystem[] = (new SystemOperationContext())->isActive();
 				return parent::saveObject($object, new ObjectSaveOptions(target: $options->target, uuid: $uuid, extend: $options->extend, uploadedFiles: $options->uploadedFiles, policy: $options->policy, actor: $options->actor), $_rbac, $_multitenancy);
 			}
 		};
@@ -98,15 +98,15 @@ class ProjectStatusListenerTest extends TestCase {
 	}//end setUp()
 
 	private function listener(string $actor, bool $isAdmin = false): ProjectStatusListener {
-		$user = $this->createMock(originalClassName: IUser::class);
+		$user = $this->createMock(type: IUser::class);
 		$user->method('getUID')->willReturn($actor);
-		$session = $this->createMock(originalClassName: IUserSession::class);
+		$session = $this->createMock(type: IUserSession::class);
 		$session->method('getUser')->willReturn($actor === '' ? null : $user);
-		$groups = $this->createMock(originalClassName: IGroupManager::class);
+		$groups = $this->createMock(type: IGroupManager::class);
 		$groups->method('isAdmin')->willReturnCallback(static fn (string $uid): bool => ($isAdmin === true && $uid === $actor));
 
 		$membership = $this->membershipService();
-		$logger     = $this->createMock(originalClassName: LoggerInterface::class);
+		$logger     = $this->createMock(type: LoggerInterface::class);
 
 		return new ProjectStatusListener(
 			health: new ProjectHealthService(membership: $membership, container: $this->container(), logger: $logger),
@@ -296,7 +296,7 @@ class ProjectStatusListenerTest extends TestCase {
 		self::assertSame([], $untouched->getModifiedData(), 'an update that leaves health alone is not modified');
 
 		$system = new ObjectUpdatingEvent($this->project(data: ['healthMoney' => 'onTrack'] + $stored), $this->project(data: $stored));
-		SystemOperationContext::run(fn () => $this->listener(actor: 'carol')->handle($system));
+		(new SystemOperationContext())->run(fn () => $this->listener(actor: 'carol')->handle($system));
 		self::assertSame([], $system->getModifiedData(), 'the system copy passes');
 	}//end testAPersonCannotWriteTheHealthFields()
 	/**

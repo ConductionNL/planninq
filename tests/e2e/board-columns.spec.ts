@@ -19,10 +19,14 @@
  *
  * The fixture seed (fixtures/seed.ts) creates one project owned by the admin,
  * with its four default columns and tasks placed in To do and In progress.
+ * The WIP-limit test builds its own project with a limited Review column.
  */
 
 import { expect, test } from '@playwright/test'
-import { inputByTestId, openFixtureProjectBoard } from './nav.ts'
+import { inputByTestId, openFixtureProjectBoard, PLANNINQ_ROOT } from './nav.ts'
+import { ADMIN_USER, adminApi, createObject, removeObjects } from './portfolio-api.ts'
+
+const RUN = Date.now().toString(36).slice(-6)
 
 async function openBoard(page) {
 	await openFixtureProjectBoard(page)
@@ -96,27 +100,38 @@ test.describe('Board columns', () => {
 	})
 
 	// @e2e board-columns::go-over-the-limit
+	//
+	// Its own project, so the limit and the cards do not depend on the fixture
+	// board: the seed only fills missing columns, and a fresh install's default
+	// Review column carries no WIP limit.
 	test('a lane over its WIP limit says so and still takes the card', async ({ page }) => {
-		const board = await openBoard(page)
-		const review = lane(board, 'Review')
-		// Review has a WIP limit of 2 in the seed; fill it to three.
-		for (let i = 0; i < 3; i++) {
-			const card = lane(board, 'To do').getByTestId('task-card').first()
-			if (await card.count() === 0) {
-				break
+		const api = await adminApi()
+		const made: Array<[string, string]> = []
+		try {
+			const project = await createObject(api, 'project', { title: `WIP ${RUN}`, status: 'active', owner: ADMIN_USER, members: [ADMIN_USER] })
+			made.push(['project', project])
+			const todo = await createObject(api, 'column', { title: 'To do', project, order: 0, type: 'active', status: 'open' })
+			made.push(['column', todo])
+			made.push(['column', await createObject(api, 'column', { title: 'Review', project, order: 1, wipLimit: 2, type: 'active', status: 'in_progress' })])
+			for (let i = 0; i < 3; i++) {
+				made.push(['task', await createObject(api, 'task', { title: `WIP card ${i} ${RUN}`, project, column: todo, columnOrder: i, status: 'open' })])
 			}
-			await card.getByRole('button', { name: 'Move task to another column' }).click()
-			await page.getByRole('menuitem', { name: 'Review' }).click()
-		}
-		const count = await review.getByTestId('task-card').count()
-		test.skip(count <= 2, 'the seed holds fewer than three movable cards')
-		await expect(review.getByTestId('column-count')).toContainText(`${count} / 2`)
-		await expect(review.getByTestId('column-count')).toContainText('over limit')
 
-		// Put the cards back in To do for the other tests.
-		while (await review.getByTestId('task-card').count() > 0) {
-			await review.getByTestId('task-card').first().getByRole('button', { name: 'Move task to another column' }).click()
-			await page.getByRole('menuitem', { name: 'To do' }).click()
+			await page.goto(new URL(`projects/${project}`, PLANNINQ_ROOT).toString())
+			const board = page.locator('[data-cy="kanban-board"]')
+			const todoCards = lane(board, 'To do').getByTestId('task-card')
+			const review = lane(board, 'Review')
+			await expect(todoCards).toHaveCount(3, { timeout: 30_000 })
+			for (let i = 0; i < 3; i++) {
+				await todoCards.first().getByRole('button', { name: 'Move task to another column' }).click()
+				await page.getByRole('menuitem', { name: 'Review' }).click()
+				await expect(review.getByTestId('task-card')).toHaveCount(i + 1)
+			}
+			await expect(review.getByTestId('column-count')).toContainText('3 / 2')
+			await expect(review.getByTestId('column-count')).toContainText('over limit')
+		} finally {
+			await removeObjects(api, made)
+			await api.dispose()
 		}
 	})
 
@@ -124,7 +139,8 @@ test.describe('Board columns', () => {
 	test('Move up puts a card above its neighbour, also after a reload', async ({ page }) => {
 		const board = await openBoard(page)
 		const cards = lane(board, 'To do').getByTestId('task-card')
-		test.skip(await cards.count() < 2, 'the seed holds fewer than two cards in To do')
+		// The seed puts two cards in To do; fewer is a regression, not an absence.
+		await expect(cards.nth(1)).toBeVisible()
 		const second = await cards.nth(1).getAttribute('data-title')
 		await cards.nth(1).getByRole('button', { name: 'Move task to another column' }).click()
 		await page.getByRole('menuitem', { name: 'Move up' }).click()

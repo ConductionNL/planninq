@@ -22,6 +22,7 @@ declare(strict_types=1);
 
 namespace OCA\Planninq\Service;
 
+use OCA\Planninq\Service\MailIntake\ImapLogin;
 use OCA\Planninq\Service\MailIntake\ImapTransport;
 use OCA\Planninq\Service\MailIntake\IncomingMail;
 use OCA\Planninq\Service\MailIntake\MailboxClient;
@@ -88,9 +89,7 @@ final class ImapClient implements MailboxClient {
 	 * Greet the server, secure the connection when asked, log in and select the folder.
 	 *
 	 * @param ImapTransport $transport The connection, before the server's greeting.
-	 * @param string        $username  The login name.
-	 * @param string        $password  The password.
-	 * @param string        $folder    The folder to read, e.g. INBOX.
+	 * @param ImapLogin     $login     The login name, password and folder to read.
 	 * @param bool          $startTls  Whether to upgrade the connection with STARTTLS first.
 	 *
 	 * @return self
@@ -101,16 +100,14 @@ final class ImapClient implements MailboxClient {
 	 */
 	public static function open(
 		ImapTransport $transport,
-		string $username,
-		#[SensitiveParameter] string $password,
-		string $folder,
+		ImapLogin $login,
 		bool $startTls,
 	): self {
 		$client = new self(transport: $transport);
 		try {
 			$client->secure(startTls: $startTls);
-			$client->authenticate(username: $username, password: $password);
-			$client->command(command: 'SELECT '.self::mailbox(name: $folder));
+			$client->authenticate(username: $login->username, password: $login->password);
+			$client->command(command: 'SELECT '.self::mailbox(name: $login->folder));
 		} catch (Throwable $e) {
 			$client->abort(reason: $e);
 		}

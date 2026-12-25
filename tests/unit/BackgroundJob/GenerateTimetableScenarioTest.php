@@ -18,14 +18,14 @@ use OCA\Planninq\BackgroundJob\GenerateTimetableScenario;
 use OCA\Planninq\Service\TimetableGenerationService;
 use OCP\AppFramework\Utility\ITimeFactory;
 use OCP\BackgroundJob\IJobList;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 use ReflectionMethod;
 
 /**
  * Each run does one generation step and re-queues itself while work is left.
- *
- * @covers \OCA\Planninq\BackgroundJob\GenerateTimetableScenario
  */
+#[CoversClass(\OCA\Planninq\BackgroundJob\GenerateTimetableScenario::class)]
 class GenerateTimetableScenarioTest extends TestCase {
 
 	/**
@@ -37,7 +37,7 @@ class GenerateTimetableScenarioTest extends TestCase {
 	 * @return GenerateTimetableScenario The job.
 	 */
 	private function job(TimetableGenerationService $generation, IJobList $jobList): GenerateTimetableScenario {
-		return new GenerateTimetableScenario(time: $this->createMock(originalClassName: ITimeFactory::class), generation: $generation, jobList: $jobList);
+		return new GenerateTimetableScenario(time: $this->createMock(type: ITimeFactory::class), generation: $generation, jobList: $jobList);
 	}//end job()
 
 	/**
@@ -46,9 +46,9 @@ class GenerateTimetableScenarioTest extends TestCase {
 	 * @return void
 	 */
 	public function testNoScenarioDoesNothing(): void {
-		$generation = $this->createMock(originalClassName: TimetableGenerationService::class);
+		$generation = $this->createMock(type: TimetableGenerationService::class);
 		$generation->expects($this->never())->method('step');
-		$jobList = $this->createMock(originalClassName: IJobList::class);
+		$jobList = $this->createMock(type: IJobList::class);
 		$jobList->expects($this->never())->method('add');
 		$job = $this->job(generation: $generation, jobList: $jobList);
 
@@ -64,9 +64,9 @@ class GenerateTimetableScenarioTest extends TestCase {
 	 * @return void
 	 */
 	public function testAFinishedScenarioIsNotRequeued(): void {
-		$generation = $this->createMock(originalClassName: TimetableGenerationService::class);
+		$generation = $this->createMock(type: TimetableGenerationService::class);
 		$generation->expects($this->once())->method('step')->with('s-9')->willReturn(false);
-		$jobList = $this->createMock(originalClassName: IJobList::class);
+		$jobList = $this->createMock(type: IJobList::class);
 		$jobList->expects($this->never())->method('add');
 
 		$this->assertFalse(condition: $this->job(generation: $generation, jobList: $jobList)->runStep(argument: ['scenario' => 's-9']));
@@ -78,9 +78,9 @@ class GenerateTimetableScenarioTest extends TestCase {
 	 * @return void
 	 */
 	public function testRunDoesAStepAndRequeues(): void {
-		$generation = $this->createMock(originalClassName: TimetableGenerationService::class);
+		$generation = $this->createMock(type: TimetableGenerationService::class);
 		$generation->expects($this->once())->method('step')->with('42')->willReturn(true);
-		$jobList = $this->createMock(originalClassName: IJobList::class);
+		$jobList = $this->createMock(type: IJobList::class);
 		$jobList->expects($this->once())->method('add')->with(GenerateTimetableScenario::class, ['scenario' => '42']);
 
 		$run = new ReflectionMethod(GenerateTimetableScenario::class, 'run');

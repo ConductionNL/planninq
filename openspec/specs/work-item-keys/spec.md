@@ -49,6 +49,7 @@ NOT get the same key. Tier: V1.
 - **GIVEN** an import creates a task with key "PLX-7" in project "VERG"
 - **WHEN** the create finishes
 - **THEN** the task's key is still "PLX-7"
+- @e2e exclude A server-side create listener with no screen of its own; covered by tests/unit/Listener/WorkItemKeyListenerTest.php::testAnIncomingKeyIsKept (phpunit)
 
 ### Requirement: Existing tasks are numbered when a project first gets a key
 

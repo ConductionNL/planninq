@@ -112,6 +112,10 @@ class WorkItemKeyServiceTest extends TestCase {
 			'class_exists',
 			static fn (array $args, callable $real): bool => ($args[0] === 'OCA\\OpenRegister\\Service\\SystemOperationContext' ? false : $real(...$args))
 		);
+		FunctionShadow::override(
+			'interface_exists',
+			static fn (array $args, callable $real): bool => ($args[0] === 'OCA\\OpenRegister\\Kernel\\Contracts\\SystemOperationContextInterface' ? false : $real(...$args))
+		);
 
 		$keys = new WorkItemKeyService(membership: $membership, container: $container, locking: new InMemoryLockingProvider(), logger: $logger);
 		(new ReflectionMethod(WorkItemKeyService::class, 'writeAsSystem'))->invoke($keys, ['schema' => 'task', 'uuid' => 't-1'], ['key' => 'VERG-8']);

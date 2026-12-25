@@ -116,10 +116,10 @@ behavior.
 - AND the URL MUST reflect the active filter (for shareable filtered views)
 
 #### Scenario: Drag task from backlog to board
-- GIVEN the backlog panel is open alongside the board
-- WHEN a user drags a task from the backlog into a board column
+- GIVEN the backlog tab lists a task
+- WHEN a user chooses a column in the task's "Task actions" menu (backlog rows are not draggable)
 - THEN the system MUST assign the task to that column
-- AND the task MUST disappear from the backlog panel
+- AND the task MUST disappear from the backlog list
 
 #### Scenario: Delete column with tasks
 - GIVEN a column contains one or more tasks
@@ -223,8 +223,6 @@ The function MUST accept a task object and return:
 - `"overdue"` when the due date is in the past (before today)
 
 Date comparison MUST use date-only values (ignore time component) to align with the `dueDate` field type (iCalendar `DUE`, type: `date`).
-
-<!-- @e2e exclude Pure helper covered by the dueDateStatus vitest unit suite (tests/vitest/dueDateStatus.spec.js); no UI surface to drive in Playwright. -->
 
 #### Scenario: Task with no due date
 - GIVEN a task has no `dueDate` set (null or undefined)

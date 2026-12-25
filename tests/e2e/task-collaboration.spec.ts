@@ -51,6 +51,7 @@ async function openFirstTaskDetail(page) {
 }
 
 test.describe('Task collaboration sidebar', () => {
+	// @e2e test-e2e-reality::fresh-ci-environment-exercises-task-collaboration
 	test('Add a comment to a task; edit and delete own comment only', async ({
 		page,
 	}) => {

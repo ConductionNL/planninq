@@ -34,16 +34,18 @@ require_once __DIR__ . '/../Support/InMemoryObjectService.php';
 use OCA\OpenRegister\Kernel\Contracts\Value\ObjectSaveOptions;
 use OCA\Planninq\Service\LoggedHoursMover;
 use OCA\Planninq\Tests\Unit\Support\InMemoryObjectService;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\UsesClass;
 use PHPUnit\Framework\TestCase;
 use Psr\Container\ContainerInterface;
 use Psr\Log\LoggerInterface;
 
 /**
- * @covers \OCA\Planninq\Service\LoggedHoursMover
- * @uses   \OCA\Planninq\Service\ObjectRows
  *
  * @spec openspec/changes/archive/2026-11-28-plannedtimeentry-reads-humaniqs-hours/specs/time-hours-owner/spec.md#requirement-logged-hours-are-stored-once-on-humaniqs-time-entry
  */
+#[CoversClass(\OCA\Planninq\Service\LoggedHoursMover::class)]
+#[UsesClass(\OCA\Planninq\Service\ObjectRows::class)]
 class LoggedHoursMoverTest extends TestCase {
 
 	/**
@@ -97,7 +99,7 @@ class LoggedHoursMoverTest extends TestCase {
 		$objects = new InMemoryObjectService();
 		$mover = new LoggedHoursMover(
 			container: $this->containerAnswering(service: $objects),
-			logger: $this->createMock(originalClassName: LoggerInterface::class)
+			logger: $this->createMock(type: LoggerInterface::class)
 		);
 
 		$moved = $mover->moveRow(row: ['id' => 'row-1', 'data' => ['duration' => 90, 'user' => 'anna', 'task' => 'task-1']]);
@@ -129,12 +131,12 @@ class LoggedHoursMoverTest extends TestCase {
 	 * @return void
 	 */
 	public function testMoveRowWithoutOpenRegisterLogsAndLeavesTheRow(): void {
-		$container = $this->createMock(originalClassName: ContainerInterface::class);
+		$container = $this->createMock(type: ContainerInterface::class);
 		$container->expects($this->once())
 			->method('get')
 			->with(LoggedHoursMover::OBJECT_SERVICE)
 			->willThrowException(new \RuntimeException('no openregister'));
-		$logger = $this->createMock(originalClassName: LoggerInterface::class);
+		$logger = $this->createMock(type: LoggerInterface::class);
 		$logger->expects($this->once())
 			->method('error')
 			->with(
@@ -175,7 +177,7 @@ class LoggedHoursMoverTest extends TestCase {
 				return null;
 			}
 		};
-		$logger = $this->createMock(originalClassName: LoggerInterface::class);
+		$logger = $this->createMock(type: LoggerInterface::class);
 		$logger->expects($this->once())
 			->method('error')
 			->with(
@@ -246,7 +248,7 @@ class LoggedHoursMoverTest extends TestCase {
 	 * @return ContainerInterface
 	 */
 	private function containerAnswering(object $service): ContainerInterface {
-		$container = $this->createMock(originalClassName: ContainerInterface::class);
+		$container = $this->createMock(type: ContainerInterface::class);
 		$container->method('get')->with(LoggedHoursMover::OBJECT_SERVICE)->willReturn($service);
 		return $container;
 	}//end containerAnswering()
@@ -258,8 +260,8 @@ class LoggedHoursMoverTest extends TestCase {
 	 */
 	private function mover(): LoggedHoursMover {
 		return new LoggedHoursMover(
-			container: $this->createMock(originalClassName: ContainerInterface::class),
-			logger: $this->createMock(originalClassName: LoggerInterface::class)
+			container: $this->createMock(type: ContainerInterface::class),
+			logger: $this->createMock(type: LoggerInterface::class)
 		);
 	}//end mover()
 }//end class

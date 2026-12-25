@@ -39,19 +39,21 @@ use OCA\Planninq\Tests\Unit\Support\MembershipFixture;
 use OCP\BackgroundJob\IJobList;
 use OCP\IUser;
 use OCP\IUserSession;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\UsesClass;
 use PHPUnit\Framework\TestCase;
 use Psr\Log\AbstractLogger;
 
 /**
  * Records errors, stops, modified data, writes, queued jobs and log lines over writes and callers.
- *
- * @covers \OCA\Planninq\Listener\WorkItemKeyListener
- * @uses   \OCA\Planninq\Service\WorkItemKeyService
- * @uses   \OCA\Planninq\Service\ProjectMembershipService
- * @uses   \OCA\Planninq\Listener\TaskScopeResolver
- * @uses   \OCA\Planninq\Service\ObjectRows
- * @uses \OCA\Planninq\Service\SystemObjectReader
  */
+#[CoversClass(\OCA\Planninq\Listener\WorkItemKeyListener::class)]
+#[UsesClass(\OCA\Planninq\Service\WorkItemKeyService::class)]
+#[UsesClass(\OCA\Planninq\Service\ProjectMembershipService::class)]
+#[UsesClass(\OCA\Planninq\Listener\TaskScopeResolver::class)]
+#[UsesClass(\OCA\Planninq\Service\ObjectRows::class)]
+#[UsesClass(\OCA\Planninq\Service\SystemObjectReader::class)]
+#[UsesClass(\OCA\Planninq\Service\OpenRegisterSystemScope::class)]
 class WorkItemKeyGoldenTest extends TestCase {
 	use MembershipFixture;
 
@@ -183,7 +185,7 @@ class WorkItemKeyGoldenTest extends TestCase {
 		$queued   = [];
 		$listener = $this->listener(uid: $uid, logger: $logger, queued: $queued);
 		if ($system === true) {
-			SystemOperationContext::run(static fn () => $listener->handle($event));
+			(new SystemOperationContext())->run(static fn () => $listener->handle($event));
 		} else {
 			$listener->handle($event);
 		}
@@ -262,11 +264,11 @@ class WorkItemKeyGoldenTest extends TestCase {
 	 * @return WorkItemKeyListener
 	 */
 	private function listener(string $uid, AbstractLogger $logger, array &$queued): WorkItemKeyListener {
-		$user = $this->createMock(originalClassName: IUser::class);
+		$user = $this->createMock(type: IUser::class);
 		$user->method('getUID')->willReturn($uid);
-		$session = $this->createMock(originalClassName: IUserSession::class);
+		$session = $this->createMock(type: IUserSession::class);
 		$session->method('getUser')->willReturn($uid === '' ? null : $user);
-		$jobList = $this->createMock(originalClassName: IJobList::class);
+		$jobList = $this->createMock(type: IJobList::class);
 		$jobList->method('add')->willReturnCallback(static function ($job, $argument=null) use (&$queued): void {
 			$queued[] = [$job, $argument];
 		});

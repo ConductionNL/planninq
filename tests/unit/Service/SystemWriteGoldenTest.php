@@ -39,6 +39,9 @@ use OCA\Planninq\Tests\Unit\Support\InMemoryTimetableObjectService;
 use OCA\Planninq\Tests\Unit\Support\MembershipFixture;
 use OCP\App\IAppManager;
 use OCP\IUserSession;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\UsesTrait;
+use PHPUnit\Framework\Attributes\UsesClass;
 use PHPUnit\Framework\TestCase;
 use Psr\Container\ContainerInterface;
 use Psr\Log\AbstractLogger;
@@ -51,23 +54,23 @@ use OCA\OpenRegister\Kernel\Contracts\Value\ObjectSaveOptions;
  * Records what TimetableSessionService::save(), ProjectHealthService::refresh(),
  * BoardColumnService::assignColumns() and DependencyService::createImported()
  * return, write and log, for each answer OpenRegister can give.
- *
- * @covers \OCA\Planninq\Service\TimetableSessionService
- * @covers \OCA\Planninq\Service\ProjectHealthService
- * @covers \OCA\Planninq\Service\BoardColumnService
- * @covers \OCA\Planninq\Service\DependencyService
- * @uses   \OCA\Planninq\Service\TimetableSessionRows
- * @uses   \OCA\Planninq\Service\TimetableRowRules
- * @uses   \OCA\Planninq\Service\TimetableSessionQuery
- * @uses   \OCA\Planninq\Service\ProjectMembershipService
- * @uses   \OCA\Planninq\Service\DependencyRepository
- * @uses   \OCA\Planninq\Service\DependencyGraph
- * @uses   \OCA\Planninq\Service\ReadsObjectRowId
- * @uses   \OCA\Planninq\Listener\TaskScopeResolver
- * @uses   \OCA\Planninq\Service\ObjectRows
- * @uses \OCA\Planninq\Service\ObjectServiceCalls
- * @uses \OCA\Planninq\Service\SystemObjectReader
  */
+#[CoversClass(\OCA\Planninq\Service\TimetableSessionService::class)]
+#[CoversClass(\OCA\Planninq\Service\ProjectHealthService::class)]
+#[CoversClass(\OCA\Planninq\Service\BoardColumnService::class)]
+#[CoversClass(\OCA\Planninq\Service\DependencyService::class)]
+#[UsesClass(\OCA\Planninq\Service\TimetableSessionRows::class)]
+#[UsesClass(\OCA\Planninq\Service\TimetableRowRules::class)]
+#[UsesClass(\OCA\Planninq\Service\TimetableSessionQuery::class)]
+#[UsesClass(\OCA\Planninq\Service\ProjectMembershipService::class)]
+#[UsesClass(\OCA\Planninq\Service\DependencyRepository::class)]
+#[UsesClass(\OCA\Planninq\Service\DependencyGraph::class)]
+#[UsesTrait(\OCA\Planninq\Service\ReadsObjectRowId::class)]
+#[UsesClass(\OCA\Planninq\Listener\TaskScopeResolver::class)]
+#[UsesClass(\OCA\Planninq\Service\ObjectRows::class)]
+#[UsesClass(\OCA\Planninq\Service\ObjectServiceCalls::class)]
+#[UsesClass(\OCA\Planninq\Service\SystemObjectReader::class)]
+#[UsesClass(\OCA\Planninq\Service\OpenRegisterSystemScope::class)]
 class SystemWriteGoldenTest extends TestCase {
 	use MembershipFixture;
 
@@ -385,7 +388,7 @@ class SystemWriteGoldenTest extends TestCase {
 	 * @return TimetableSessionService
 	 */
 	private function timetableService(InMemoryTimetableObjectService $objects): TimetableSessionService {
-		$container = $this->createMock(originalClassName: ContainerInterface::class);
+		$container = $this->createMock(type: ContainerInterface::class);
 		$container->method('get')->willReturn($objects);
 
 		return new TimetableSessionService(container: $container, logger: $this->logger());
@@ -471,9 +474,9 @@ class SystemWriteGoldenTest extends TestCase {
 	 * @return BoardColumnService
 	 */
 	private function boardService(bool $installed): BoardColumnService {
-		$settings = $this->createMock(originalClassName: SettingsService::class);
+		$settings = $this->createMock(type: SettingsService::class);
 		$settings->method('getAdminSettings')->willReturn(['default_columns' => '["Intake","Work","Closed"]']);
-		$appManager = $this->createMock(originalClassName: IAppManager::class);
+		$appManager = $this->createMock(type: IAppManager::class);
 		$appManager->method('isInstalled')->willReturn($installed);
 
 		return new BoardColumnService(
@@ -491,13 +494,13 @@ class SystemWriteGoldenTest extends TestCase {
 	 * @return DependencyService
 	 */
 	private function dependencyService(): DependencyService {
-		$appManager = $this->createMock(originalClassName: IAppManager::class);
+		$appManager = $this->createMock(type: IAppManager::class);
 		$appManager->method('isInstalled')->willReturn(true);
 
 		return new DependencyService(
 			repository: new DependencyRepository(container: $this->container(), logger: $this->logger(), appManager: $appManager),
 			graph: new DependencyGraph(),
-			userSession: $this->createMock(originalClassName: IUserSession::class),
+			userSession: $this->createMock(type: IUserSession::class),
 			logger: $this->logger()
 		);
 	}//end dependencyService()

@@ -24,15 +24,15 @@ use OCA\Planninq\Service\MailIntake\MailboxClient;
 use OCA\Planninq\Service\MailIntake\MailboxConnectionTest;
 use OCA\Planninq\Service\MailIntake\MailboxConnector;
 use OCA\Planninq\Service\MailIntake\MailIntakeSettings;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 use Psr\Log\LoggerInterface;
 use RuntimeException;
 
 /**
  * The test opens the folder with the stored password and counts it, or says why not.
- *
- * @covers \OCA\Planninq\Service\MailIntake\MailboxConnectionTest
  */
+#[CoversClass(\OCA\Planninq\Service\MailIntake\MailboxConnectionTest::class)]
 class MailboxConnectionTestTest extends TestCase {
 
 	/**

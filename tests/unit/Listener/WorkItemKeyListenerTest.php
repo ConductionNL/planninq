@@ -84,16 +84,16 @@ class WorkItemKeyListenerTest extends TestCase {
 			membership: $this->membershipService(),
 			container: $this->container(),
 			locking: $this->locks,
-			logger: $this->createMock(originalClassName: LoggerInterface::class)
+			logger: $this->createMock(type: LoggerInterface::class)
 		);
 	}//end keys()
 
 	private function listener(string $actor = ''): WorkItemKeyListener {
-		$user = $this->createMock(originalClassName: IUser::class);
+		$user = $this->createMock(type: IUser::class);
 		$user->method('getUID')->willReturn($actor);
-		$session = $this->createMock(originalClassName: IUserSession::class);
+		$session = $this->createMock(type: IUserSession::class);
 		$session->method('getUser')->willReturn($actor === '' ? null : $user);
-		$jobList = $this->createMock(originalClassName: IJobList::class);
+		$jobList = $this->createMock(type: IJobList::class);
 		$jobList->method('add')->willReturnCallback(function ($job, $argument = null): void {
 			$this->queued[] = [$job, $argument];
 		});
@@ -102,7 +102,7 @@ class WorkItemKeyListenerTest extends TestCase {
 			keys: $this->keys(),
 			scopeResolver: $this->scopeResolver(),
 			jobList: $jobList,
-			logger: $this->createMock(originalClassName: LoggerInterface::class),
+			logger: $this->createMock(type: LoggerInterface::class),
 			userSession: $session
 		);
 	}//end listener()
@@ -344,7 +344,7 @@ class WorkItemKeyListenerTest extends TestCase {
 			$this->entity(slug: 'project', uuid: self::VERG, data: ['nextTaskNumber' => 50] + $old),
 			$this->entity(slug: 'project', uuid: self::VERG, data: $old)
 		);
-		SystemOperationContext::run(fn () => $this->listener()->handle($system));
+		(new SystemOperationContext())->run(fn () => $this->listener()->handle($system));
 		self::assertSame([], $system->getModifiedData());
 	}//end testAClientCannotWriteTheCounter()
 
@@ -378,7 +378,7 @@ class WorkItemKeyListenerTest extends TestCase {
 		$this->objects->seed('task', 't4', ['title' => 'Fourth', 'status' => 'done', 'project' => self::HAND]);
 		$this->objects->seed('task', 'x', ['title' => 'Elsewhere', 'status' => 'open', 'project' => self::VERG]);
 
-		$job = new NumberProjectTasks(time: $this->createMock(originalClassName: ITimeFactory::class), keys: $this->keys());
+		$job = new NumberProjectTasks(time: $this->createMock(type: ITimeFactory::class), keys: $this->keys());
 		$job->numberProject(argument: ['project' => self::HAND]);
 
 		self::assertSame('HAND-1', $this->stored(slug: 'task', uuid: 't1')['key']);
@@ -440,7 +440,7 @@ class WorkItemKeyListenerTest extends TestCase {
 
 	/**
 	 * Run an operation with the system scope reading as inactive, even inside
-	 * SystemOperationContext::run(), as OpenRegister's anonymous evaluation makes it.
+	 * (new SystemOperationContext())->run(), as OpenRegister's anonymous evaluation makes it.
 	 *
 	 * @param callable $operation The operation.
 	 *

@@ -39,18 +39,20 @@ use OCA\Planninq\Listener\LoggedHoursHandoverListener;
 use OCA\Planninq\Service\LoggedHoursMover;
 use OCA\Planninq\Tests\Unit\Support\InMemoryObjectService;
 use OCP\App\IAppManager;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\UsesClass;
 use PHPUnit\Framework\TestCase;
 use Psr\Container\ContainerInterface;
 use Psr\Log\LoggerInterface;
 use RuntimeException;
 
 /**
- * @covers \OCA\Planninq\Listener\LoggedHoursHandoverListener
- * @uses \OCA\Planninq\Service\LoggedHoursMover
- * @uses \OCA\Planninq\Service\ObjectRows
  *
  * @spec openspec/changes/archive/2026-11-28-plannedtimeentry-reads-humaniqs-hours/specs/time-hours-owner/spec.md#requirement-logged-hours-are-stored-once-on-humaniqs-time-entry
  */
+#[CoversClass(\OCA\Planninq\Listener\LoggedHoursHandoverListener::class)]
+#[UsesClass(\OCA\Planninq\Service\LoggedHoursMover::class)]
+#[UsesClass(\OCA\Planninq\Service\ObjectRows::class)]
 class LoggedHoursHandoverListenerTest extends TestCase {
 
 	/**
@@ -184,14 +186,39 @@ class LoggedHoursHandoverListenerTest extends TestCase {
 	}//end testOtherObjectsAndEventsAreIgnored()
 
 	/**
+	 * A rate a project owner sets on a logged entry is a planninq field: the
+	 * register declares it on the plannedTimeEntry, and the update writes
+	 * nothing to the humaniq entry the row points at.
+	 *
+	 * @return void
+	 *
+	 * @spec openspec/specs/time-hours-owner/spec.md#requirement-logged-hours-are-stored-once-on-humaniqs-time-entry
+	 */
+	public function testARateSetOnALoggedEntryStaysInPlanninq(): void {
+		$register = json_decode((string)file_get_contents(__DIR__.'/../../../lib/Settings/planninq_register.json'), true);
+		self::assertArrayHasKey(key: 'hourlyRate', array: $register['components']['schemas'][LoggedHoursMover::SCHEMA]['properties']);
+
+		$ownerId = LoggedHoursMover::ownerUuid(plannedId: self::ENTRY);
+		$owner   = ['date' => '2026-11-20', 'hours' => 1.5, 'userId' => 'carla', 'domainObjectType' => 'planninq:task', 'domainObjectRef' => self::TASK];
+		$this->objects->seed(LoggedHoursMover::OWNER_SCHEMA, $ownerId, $owner);
+
+		$before = ['timeEntry' => $ownerId] + self::SENT;
+		$after  = ['hourlyRate' => 85] + $before;
+		$this->listener()->handle(new ObjectUpdatedEvent($this->entry(data: $after), $this->entry(data: $before)));
+
+		self::assertSame(expected: [], actual: $this->objects->saves, message: 'a rate change writes nothing');
+		self::assertSame(expected: $owner, actual: $this->objects->rows[LoggedHoursMover::OWNER_SCHEMA][$ownerId], message: 'the humaniq entry is unchanged');
+	}//end testARateSetOnALoggedEntryStaysInPlanninq()
+
+	/**
 	 * When OpenRegister cannot be resolved the listener logs and writes nothing.
 	 *
 	 * @return void
 	 */
 	public function testAnUnreachableObjectServiceIsLogged(): void {
-		$container = $this->createMock(originalClassName: ContainerInterface::class);
+		$container = $this->createMock(type: ContainerInterface::class);
 		$container->method('get')->willThrowException(new RuntimeException('gone'));
-		$logger = $this->createMock(originalClassName: LoggerInterface::class);
+		$logger = $this->createMock(type: LoggerInterface::class);
 		$logger->expects($this->once())->method('error');
 
 		$this->listener(container: $container, logger: $logger)->handle(event: new ObjectCreatedEvent(object: $this->entry(data: self::SENT)));
@@ -208,7 +235,7 @@ class LoggedHoursHandoverListenerTest extends TestCase {
 	 * @return LoggedHoursHandoverListener
 	 */
 	private function listener(?ContainerInterface $container = null, ?LoggerInterface $logger = null): LoggedHoursHandoverListener {
-		$resolver = $this->createMock(originalClassName: TaskScopeResolverInterface::class);
+		$resolver = $this->createMock(type: TaskScopeResolverInterface::class);
 		$resolver->method('planninqSchemaSlug')->willReturnCallback(
 			function (string $registerId, string $schemaId): string {
 				if ($registerId === '1') {
@@ -219,17 +246,17 @@ class LoggedHoursHandoverListenerTest extends TestCase {
 			}
 		);
 
-		$appManager = $this->createMock(originalClassName: IAppManager::class);
+		$appManager = $this->createMock(type: IAppManager::class);
 		$appManager->method('isEnabledForAnyone')->willReturnCallback(
 			fn (string $app): bool => ($app === 'humaniq' && $this->humaniq)
 		);
 
 		if ($container === null) {
-			$container = $this->createMock(originalClassName: ContainerInterface::class);
+			$container = $this->createMock(type: ContainerInterface::class);
 			$container->method('get')->willReturn($this->objects);
 		}
 
-		$logger = ($logger ?? $this->createMock(originalClassName: LoggerInterface::class));
+		$logger = ($logger ?? $this->createMock(type: LoggerInterface::class));
 
 		return new LoggedHoursHandoverListener(
 			scopeResolver: $resolver,

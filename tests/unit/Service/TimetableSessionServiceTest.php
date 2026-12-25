@@ -69,7 +69,7 @@ class TimetableSessionServiceTest extends TestCase {
 		parent::setUp();
 
 		$this->objectService = new InMemoryTimetableObjectService();
-		$container = $this->createMock(originalClassName: ContainerInterface::class);
+		$container = $this->createMock(type: ContainerInterface::class);
 		$container->method('get')->willReturn($this->objectService);
 
 		$this->service = new TimetableSessionService(container: $container, logger: new NullLogger());
@@ -473,6 +473,26 @@ class TimetableSessionServiceTest extends TestCase {
 	}//end testInvalidRowsAreRejectedAndTheRestLands()
 
 	/**
+	 * A lesson that ends before it starts is rejected with invalid-dates and nothing is saved.
+	 *
+	 * @return void
+	 *
+	 * @spec openspec/specs/school-timetable/spec.md#requirement-upsert-validates-before-it-writes-req-003
+	 */
+	public function testALessonThatEndsBeforeItStartsIsRejected(): void {
+		$reversed = $this->batch()[0];
+		$reversed['endsAt'] = '2026-09-28T08:10:00+02:00';
+
+		$result = $this->service->upsert(sourceSystem: 'roster-zermelo', sessions: [$reversed]);
+
+		self::assertSame(expected: [['zm-1001', 'invalid-dates']], actual: array_map(static fn(array $r): array => [$r['externalRef'], $r['errorCode']], $result['rejected']));
+		self::assertSame(expected: 0, actual: $result['created']);
+		self::assertSame(expected: [], actual: $this->objectService->saves, message: 'a rejected row is never saved');
+		self::assertSame(expected: [], actual: ($this->objectService->rows['timetableSession'] ?? []));
+
+	}//end testALessonThatEndsBeforeItStartsIsRejected()
+
+	/**
 	 * A save OpenRegister refuses is reported as save-failed, not counted as created.
 	 *
 	 * @return void
@@ -504,7 +524,7 @@ class TimetableSessionServiceTest extends TestCase {
 	 * @return void
 	 */
 	public function testAllInvalidBatchDoesNotTouchOpenRegister(): void {
-		$container = $this->createMock(originalClassName: ContainerInterface::class);
+		$container = $this->createMock(type: ContainerInterface::class);
 		$container->expects($this->never())->method('get');
 		$service = new TimetableSessionService(container: $container, logger: new NullLogger());
 
@@ -650,7 +670,7 @@ class TimetableSessionServiceTest extends TestCase {
 	 * @return void
 	 */
 	public function testMissingOpenRegisterIsAnError(): void {
-		$container = $this->createMock(originalClassName: ContainerInterface::class);
+		$container = $this->createMock(type: ContainerInterface::class);
 		$container->method('get')->willThrowException(new RuntimeException('no such service'));
 		$service = new TimetableSessionService(container: $container, logger: new NullLogger());
 

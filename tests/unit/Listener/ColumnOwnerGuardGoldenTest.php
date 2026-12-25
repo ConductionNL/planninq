@@ -36,18 +36,20 @@ use OCA\Planninq\Tests\Unit\Support\MembershipFixture;
 use OCP\IGroupManager;
 use OCP\IUser;
 use OCP\IUserSession;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\UsesClass;
 use PHPUnit\Framework\TestCase;
 use Psr\Log\NullLogger;
 
 /**
  * Records refusal and error over column states, write kinds and actors.
- *
- * @covers \OCA\Planninq\Listener\ColumnOwnerGuardListener
- * @uses   \OCA\Planninq\Service\ProjectMembershipService
- * @uses   \OCA\Planninq\Listener\TaskScopeResolver
- * @uses   \OCA\Planninq\Service\ObjectRows
- * @uses \OCA\Planninq\Service\SystemObjectReader
  */
+#[CoversClass(\OCA\Planninq\Listener\ColumnOwnerGuardListener::class)]
+#[UsesClass(\OCA\Planninq\Service\ProjectMembershipService::class)]
+#[UsesClass(\OCA\Planninq\Listener\TaskScopeResolver::class)]
+#[UsesClass(\OCA\Planninq\Service\ObjectRows::class)]
+#[UsesClass(\OCA\Planninq\Service\SystemObjectReader::class)]
+#[UsesClass(\OCA\Planninq\Service\OpenRegisterSystemScope::class)]
 class ColumnOwnerGuardGoldenTest extends TestCase {
 	use MembershipFixture;
 
@@ -96,7 +98,7 @@ class ColumnOwnerGuardGoldenTest extends TestCase {
 		foreach (self::STATES as $state => $column) {
 			foreach (self::KINDS as $kind) {
 				foreach (self::ACTORS as $actor => $who) {
-					$recorded[$state . ' / ' . $kind . ' / ' . $actor] = $this->attempt(column: $column, kind: $kind, who: $who, system: ($actor === 'system'));
+					$recorded[$state . ' / ' . $kind . ' / ' . $actor] = $this->tryColumnWrite(column: $column, kind: $kind, who: $who, system: ($actor === 'system'));
 				}
 			}
 		}
@@ -122,7 +124,7 @@ class ColumnOwnerGuardGoldenTest extends TestCase {
 	 *
 	 * @return array<string,mixed>
 	 */
-	private function attempt(array $column, string $kind, array $who, bool $system): array {
+	private function tryColumnWrite(array $column, string $kind, array $who, bool $system): array {
 		[$data, $uuid, $rows] = $column;
 		$this->objects = new InMemoryObjectService();
 		$this->objects->seed('project', 'proj-a', ['title' => 'A', 'members' => ['bob'], 'owner' => 'carol']);
@@ -143,13 +145,13 @@ class ColumnOwnerGuardGoldenTest extends TestCase {
 
 		$listener = $this->listener(who: $who);
 		if ($system === true) {
-			SystemOperationContext::run(static fn () => $listener->handle($event));
+			(new SystemOperationContext())->run(static fn () => $listener->handle($event));
 		} else {
 			$listener->handle($event);
 		}
 
 		return ['stopped' => $event->isPropagationStopped(), 'errors' => $event->getErrors()];
-	}//end attempt()
+	}//end tryColumnWrite()
 
 	/**
 	 * The listener acting as one actor; the group manager answers only for that actor.
@@ -160,11 +162,11 @@ class ColumnOwnerGuardGoldenTest extends TestCase {
 	 */
 	private function listener(array $who): ColumnOwnerGuardListener {
 		[$uid, $admin] = $who;
-		$user = $this->createMock(originalClassName: IUser::class);
+		$user = $this->createMock(type: IUser::class);
 		$user->method('getUID')->willReturn($uid);
-		$session = $this->createMock(originalClassName: IUserSession::class);
+		$session = $this->createMock(type: IUserSession::class);
 		$session->method('getUser')->willReturn($uid === '' ? null : $user);
-		$groups = $this->createMock(originalClassName: IGroupManager::class);
+		$groups = $this->createMock(type: IGroupManager::class);
 		$groups->method('isAdmin')->willReturnCallback(static fn (string $id): bool => ($admin === true && $id === $uid));
 
 		return new ColumnOwnerGuardListener(

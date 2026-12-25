@@ -51,9 +51,9 @@ class ReleaseShipGuardListenerTest extends TestCase {
 	}//end setUp()
 
 	private function listener(string $actor = 'bob'): ReleaseShipGuardListener {
-		$user = $this->createMock(originalClassName: IUser::class);
+		$user = $this->createMock(type: IUser::class);
 		$user->method('getUID')->willReturn($actor);
-		$session = $this->createMock(originalClassName: IUserSession::class);
+		$session = $this->createMock(type: IUserSession::class);
 		$session->method('getUser')->willReturn($actor === '' ? null : $user);
 
 		return new ReleaseShipGuardListener(scopeResolver: $this->scopeResolver(), userSession: $session);
@@ -92,7 +92,7 @@ class ReleaseShipGuardListenerTest extends TestCase {
 		self::assertSame([], $rename->getModifiedData());
 
 		$ship = new ObjectUpdatingEvent($this->release(data: ['status' => 'released', 'releasedAt' => '2026-10-21T12:00:00+00:00'] + self::RELEASE), $this->release(data: self::RELEASE));
-		SystemOperationContext::run(fn () => $this->listener()->handle($ship));
+		(new SystemOperationContext())->run(fn () => $this->listener()->handle($ship));
 		self::assertSame([], $ship->getModifiedData());
 	}//end testOrdinaryEditsAndTheShipActionPass()
 

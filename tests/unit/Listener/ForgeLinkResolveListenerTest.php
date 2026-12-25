@@ -83,15 +83,15 @@ class ForgeLinkResolveListenerTest extends TestCase {
 	}//end setUp()
 
 	private function listener(string $actor = ''): ForgeLinkResolveListener {
-		$user = $this->createMock(originalClassName: IUser::class);
+		$user = $this->createMock(type: IUser::class);
 		$user->method('getUID')->willReturn($actor);
-		$session = $this->createMock(originalClassName: IUserSession::class);
+		$session = $this->createMock(type: IUserSession::class);
 		$session->method('getUser')->willReturn($actor === '' ? null : $user);
 
 		return new ForgeLinkResolveListener(
 			forgeLinks: $this->forgeLinkService(),
 			scopeResolver: $this->scopeResolver(),
-			logger: $this->createMock(originalClassName: LoggerInterface::class),
+			logger: $this->createMock(type: LoggerInterface::class),
 			userSession: $session
 		);
 	}//end listener()
@@ -174,16 +174,16 @@ class ForgeLinkResolveListenerTest extends TestCase {
 	 * claiming the caller's own project cannot land on another project's task.
 	 */
 	public function testMemberGateUsesTheTasksProjectNotTheSentOne(): void {
-		$user = $this->createMock(originalClassName: IUser::class);
+		$user = $this->createMock(type: IUser::class);
 		$user->method('getUID')->willReturn('dave');
-		$session = $this->createMock(originalClassName: IUserSession::class);
+		$session = $this->createMock(type: IUserSession::class);
 		$session->method('getUser')->willReturn($user);
 		$gate = new ProjectMemberAccessListener(
 			membership: $this->membershipService(),
 			scopeResolver: $this->scopeResolver(),
 			userSession: $session,
-			groupManager: $this->createMock(originalClassName: IGroupManager::class),
-			logger: $this->createMock(originalClassName: LoggerInterface::class)
+			groupManager: $this->createMock(type: IGroupManager::class),
+			logger: $this->createMock(type: LoggerInterface::class)
 		);
 
 		$event = new ObjectCreatingEvent($this->link(data: ['task' => '00000000-0000-4000-8000-000000000012', 'project' => '00000000-0000-4000-8000-0000000000b1', 'url' => 'https://example.org/x']));
@@ -246,7 +246,7 @@ class ForgeLinkResolveListenerTest extends TestCase {
 		self::assertSame('integriq', $event->getModifiedData()['source'] ?? null);
 
 		$system = new ObjectCreatingEvent($this->link(data: self::LINK));
-		SystemOperationContext::run(fn () => $this->listener(actor: 'alice')->handle($system));
+		(new SystemOperationContext())->run(fn () => $this->listener(actor: 'alice')->handle($system));
 		self::assertSame('integriq', $system->getModifiedData()['source'] ?? null);
 	}//end testTheIntegrationKeepsItsSource()
 

@@ -37,14 +37,18 @@ record the handover on the project with each file's checksum. Tier: Enterprise.
 - **THEN** the case holds the three files and `project-metadata.json`
 - **AND** each copied file has the same SHA-256 as its source
 - **AND** the project lists the handover with date, person and the four checksums
+- @e2e exclude The case app is not installed on the CI e2e stack; covered by tests/unit/Controller/CaseHandoverControllerTest.php::testOwnerHandsOverFilesAndMetadataUnchanged, which copies the project and task files and project-metadata.json and asserts byte equality and the SHA-256 record (phpunit)
 
 #### Scenario: No access to the case
 
 - **GIVEN** the owner of a linked project cannot open the case (the rule OpenRegister's own files API applies before it adds a file to an object)
 - **WHEN** they choose "Hand over to case"
 - **THEN** nothing is copied and they see "The linked case could not be found, or you cannot open it."
+- @e2e exclude The case app is not installed on the CI e2e stack; covered by tests/unit/Controller/CaseHandoverControllerTest.php::testNothingIsCopiedWithoutAReachableCase, which asserts the caseNotFound refusal (the reason the page shows as this sentence) and that nothing is copied (phpunit)
 
 #### Scenario: The case app is not installed
+
+- @e2e exclude the CI stack has no case app, so the absent state is the gate itself; covered by tests/vitest/caseBridge.spec.js 'handoverOffered' is hidden without the case app, without a case link, or for anyone else (vitest)
 
 - **GIVEN** the case app is not installed on the instance
 - **WHEN** a project owner opens the project settings

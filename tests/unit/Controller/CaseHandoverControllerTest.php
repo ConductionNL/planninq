@@ -47,20 +47,21 @@ use OCP\IGroupManager;
 use OCP\IRequest;
 use OCP\IUser;
 use OCP\IUserSession;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\UsesClass;
 use PHPUnit\Framework\TestCase;
 use Psr\Container\ContainerInterface;
 use Psr\Log\LoggerInterface;
 
-/**
- * @covers \OCA\Planninq\Controller\CaseHandoverController
- * @covers \OCA\Planninq\Service\CaseHandoverService
- * @uses \OCA\Planninq\Exception\CaseHandoverException
- * @uses \OCA\Planninq\Service\ProjectMembershipService
- * @uses   \OCA\Planninq\Listener\TaskScopeResolver
- * @uses   \OCA\Planninq\Controller\ProjectOwnerGuard
- * @uses   \OCA\Planninq\Service\ObjectRows
- * @uses \OCA\Planninq\Service\SystemObjectReader
- */
+#[CoversClass(\OCA\Planninq\Controller\CaseHandoverController::class)]
+#[CoversClass(\OCA\Planninq\Service\CaseHandoverService::class)]
+#[UsesClass(\OCA\Planninq\Exception\CaseHandoverException::class)]
+#[UsesClass(\OCA\Planninq\Service\ProjectMembershipService::class)]
+#[UsesClass(\OCA\Planninq\Listener\TaskScopeResolver::class)]
+#[UsesClass(\OCA\Planninq\Controller\ProjectOwnerGuard::class)]
+#[UsesClass(\OCA\Planninq\Service\ObjectRows::class)]
+#[UsesClass(\OCA\Planninq\Service\SystemObjectReader::class)]
+#[UsesClass(\OCA\Planninq\Service\OpenRegisterSystemScope::class)]
 class CaseHandoverControllerTest extends TestCase {
 	use MembershipFixture;
 	use RegisterSchemaValidation;
@@ -135,7 +136,7 @@ class CaseHandoverControllerTest extends TestCase {
 			static fn (string $id): object => ($id === 'OCA\\OpenRegister\\Service\\FileService') ? $files : $objects->get($id)
 		);
 
-		$logger  = ($logger ?? $this->createMock(originalClassName: LoggerInterface::class));
+		$logger  = ($logger ?? $this->createMock(type: LoggerInterface::class));
 		$service = new CaseHandoverService(container: $container, appManager: $apps, userSession: $session, logger: $logger);
 
 		return new CaseHandoverController(
@@ -229,7 +230,7 @@ class CaseHandoverControllerTest extends TestCase {
 	 * @spec openspec/changes/archive/2026-11-24-adopt-cnapproot-manifest-shell/tasks.md#task-5.2
 	 */
 	public function testARefusedHandoverIsLogged(): void {
-		$logger = $this->createMock(originalClassName: LoggerInterface::class);
+		$logger = $this->createMock(type: LoggerInterface::class);
 		$logger->expects($this->once())->method('info')->with(
 			'Planninq: refused a case handover by someone who is not the project owner',
 			['project' => self::PROJECT]
@@ -274,7 +275,7 @@ class CaseHandoverControllerTest extends TestCase {
 	 */
 	public function testAnUnexpectedFailureIsLoggedAsAServerError(): void {
 		$this->objects->failingSaves = [self::PROJECT];
-		$logger = $this->createMock(originalClassName: LoggerInterface::class);
+		$logger = $this->createMock(type: LoggerInterface::class);
 		$logger->expects($this->once())->method('error')->with(
 			'Planninq: case handover failed',
 			['project' => self::PROJECT, 'exception' => 'save refused for ' . self::PROJECT]
@@ -297,7 +298,7 @@ class CaseHandoverControllerTest extends TestCase {
 		$container = $this->createMock(ContainerInterface::class);
 		$container->expects($this->never())->method('get');
 
-		$service = new CaseHandoverService(container: $container, appManager: $apps, userSession: $this->createMock(IUserSession::class), logger: $this->createMock(originalClassName: LoggerInterface::class));
+		$service = new CaseHandoverService(container: $container, appManager: $apps, userSession: $this->createMock(IUserSession::class), logger: $this->createMock(type: LoggerInterface::class));
 
 		self::assertSame([], $service->handovers(projectId: self::PROJECT));
 	}//end testWithoutOpenRegisterThereAreNoHandovers()

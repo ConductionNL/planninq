@@ -110,8 +110,8 @@ class TimetableSessionRowsTest extends TestCase {
 		$filters = $query->filters();
 		self::assertSame(expected: '3a', actual: $filters['groupReference']);
 		self::assertSame(expected: 1, actual: $filters['_limit'], message: 'a limit below one is raised to one');
-		self::assertLessThan(expected: strtotime('2026-09-28T00:00:00Z'), actual: strtotime($filters['endsAt']['gte']));
-		self::assertGreaterThan(expected: strtotime('2026-09-28T23:59:59Z'), actual: strtotime($filters['startsAt']['lte']));
+		self::assertLessThan(maximum: strtotime('2026-09-28T00:00:00Z'), actual: strtotime($filters['endsAt']['gte']));
+		self::assertGreaterThan(minimum: strtotime('2026-09-28T23:59:59Z'), actual: strtotime($filters['startsAt']['lte']));
 
 		$inside = ['groupReference' => '3a', 'status' => 'scheduled', 'startsAt' => '2026-09-28T09:00:00+02:00', 'endsAt' => '2026-09-28T09:50:00+02:00'];
 		self::assertTrue(condition: $query->matches(session: $inside));

@@ -19,12 +19,12 @@ namespace OCA\Planninq\Tests\Unit\Timetabling;
 
 use OCA\Planninq\Timetabling\WeekGrid;
 use OCA\Planninq\Timetabling\WishChecker;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\UsesClass;
 use PHPUnit\Framework\TestCase;
 
-/**
- * @covers \OCA\Planninq\Timetabling\WishChecker
- * @uses   \OCA\Planninq\Timetabling\WeekGrid
- */
+#[CoversClass(\OCA\Planninq\Timetabling\WishChecker::class)]
+#[UsesClass(\OCA\Planninq\Timetabling\WeekGrid::class)]
 class WishCheckerTest extends TestCase {
 
 	/**

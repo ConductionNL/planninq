@@ -36,12 +36,12 @@ use OCP\IGroupManager;
 use OCP\IRequest;
 use OCP\IUser;
 use OCP\IUserSession;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
-/**
- * @covers \OCA\Planninq\Controller\ProjectExportController
- * @covers \OCA\Planninq\Service\ProjectRoles
- */
+#[CoversClass(\OCA\Planninq\Controller\ProjectExportController::class)]
+#[CoversClass(\OCA\Planninq\Service\ProjectRoles::class)]
 class ProjectExportControllerTest extends TestCase {
 
 	private const PROJECT = '6f1d6c0e-1b2a-4c3d-8e9f-0a1b2c3d4e5f';
@@ -93,10 +93,10 @@ class ProjectExportControllerTest extends TestCase {
 	 * @param array<int,string> $groups The caller's groups.
 	 * @param int               $status The expected status.
 	 *
-	 * @dataProvider callers
 	 *
 	 * @return void
 	 */
+	#[DataProvider('callers')]
 	public function testOnlyOwnersAndManagersStartAnExport(string $uid, array $groups, int $status): void {
 		$response = $this->controller(uid: $uid, groups: $groups)->create(id: self::PROJECT);
 

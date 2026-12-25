@@ -77,18 +77,18 @@ class ProjectActionServiceTest extends TestCase {
 	 * @return ProjectActionService
 	 */
 	private function service(string $actor, array $groupIds = [], bool $isAdmin = false, bool $orThere = true): ProjectActionService {
-		$user = $this->createMock(originalClassName: IUser::class);
+		$user = $this->createMock(type: IUser::class);
 		$user->method('getUID')->willReturn($actor);
-		$session = $this->createMock(originalClassName: IUserSession::class);
+		$session = $this->createMock(type: IUserSession::class);
 		$session->method('getUser')->willReturn($user);
-		$groups = $this->createMock(originalClassName: IGroupManager::class);
+		$groups = $this->createMock(type: IGroupManager::class);
 		$groups->method('isAdmin')->willReturn($isAdmin);
 		$groups->method('getUserGroupIds')->willReturn($groupIds);
-		$time = $this->createMock(originalClassName: ITimeFactory::class);
+		$time = $this->createMock(type: ITimeFactory::class);
 		$time->method('getDateTime')->willReturn(new \DateTime('2026-10-21T12:00:00+00:00'));
-		$l10n = $this->createMock(originalClassName: IL10N::class);
+		$l10n = $this->createMock(type: IL10N::class);
 		$l10n->method('t')->willReturnArgument(0);
-		$apps = $this->createMock(originalClassName: IAppManager::class);
+		$apps = $this->createMock(type: IAppManager::class);
 		$apps->method('isInstalled')->willReturnMap([['openregister', $orThere]]);
 
 		$support = new ProjectActionSupport(
@@ -109,14 +109,14 @@ class ProjectActionServiceTest extends TestCase {
 	 * @return PlanningActionService
 	 */
 	private function planning(string $actor): PlanningActionService {
-		$user = $this->createMock(originalClassName: IUser::class);
+		$user = $this->createMock(type: IUser::class);
 		$user->method('getUID')->willReturn($actor);
-		$session = $this->createMock(originalClassName: IUserSession::class);
+		$session = $this->createMock(type: IUserSession::class);
 		$session->method('getUser')->willReturn($user);
-		$groups = $this->createMock(originalClassName: IGroupManager::class);
+		$groups = $this->createMock(type: IGroupManager::class);
 		$groups->method('getUserGroupIds')->willReturn([]);
 		$groups->method('isAdmin')->willReturn(false);
-		$apps = $this->createMock(originalClassName: IAppManager::class);
+		$apps = $this->createMock(type: IAppManager::class);
 		$apps->method('isInstalled')->willReturn(true);
 		$support = new ProjectActionSupport(
 			membership: $this->membershipService(),
@@ -285,6 +285,8 @@ class ProjectActionServiceTest extends TestCase {
 
 	/**
 	 * A run of new dates is written whole, or not at all when it would break a blocking link or leave the project.
+	 *
+	 * @spec openspec/specs/gantt-timeline-view/spec.md#scenario-a-run-that-breaks-a-link-writes-nothing
 	 */
 	public function testAScheduleRunIsWrittenWholeOrNotAtAll(): void {
 		$this->objects->seed('task', 'design', ['title' => 'Design', 'status' => 'open', 'project' => 'proj-a', 'startDate' => '2026-11-02', 'dueDate' => '2026-11-06']);
@@ -330,6 +332,8 @@ class ProjectActionServiceTest extends TestCase {
 
 	/**
 	 * A checked run is written in order and stops at the first write that fails, reporting it; the tasks before it stay moved.
+	 *
+	 * @spec openspec/specs/gantt-timeline-view/spec.md#scenario-a-write-run-stops-at-the-first-failure-and-reports-it
 	 */
 	public function testAScheduleRunStopsAtTheFirstFailedWriteAndReportsIt(): void {
 		$this->objects->seed('task', 'design', ['title' => 'Design', 'status' => 'open', 'project' => 'proj-a', 'startDate' => '2026-11-02', 'dueDate' => '2026-11-06']);

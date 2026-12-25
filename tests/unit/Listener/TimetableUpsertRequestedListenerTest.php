@@ -68,7 +68,7 @@ class TimetableUpsertRequestedListenerTest extends TestCase {
 		parent::setUp();
 
 		$this->objectService = new InMemoryTimetableObjectService();
-		$container = $this->createMock(originalClassName: ContainerInterface::class);
+		$container = $this->createMock(type: ContainerInterface::class);
 		$container->method('get')->willReturn($this->objectService);
 
 		$this->listener = new TimetableUpsertRequestedListener(
@@ -159,7 +159,7 @@ class TimetableUpsertRequestedListenerTest extends TestCase {
 	 * @return void
 	 */
 	public function testMissingOpenRegisterIsAnsweredWithAnError(): void {
-		$container = $this->createMock(originalClassName: ContainerInterface::class);
+		$container = $this->createMock(type: ContainerInterface::class);
 		$container->method('get')->willThrowException(new RuntimeException('absent'));
 		$listener = new TimetableUpsertRequestedListener(
 			sessions: new TimetableSessionService(container: $container, logger: new NullLogger()),
@@ -195,7 +195,7 @@ class TimetableUpsertRequestedListenerTest extends TestCase {
 	 */
 	public function testTheLogLinesAndTheRefusedResult(): void {
 		$logged = [];
-		$logger = $this->createMock(originalClassName: \Psr\Log\LoggerInterface::class);
+		$logger = $this->createMock(type: \Psr\Log\LoggerInterface::class);
 		foreach (['info', 'warning'] as $level) {
 			$logger->method($level)->willReturnCallback(
 				static function (string $message, array $context) use ($level, &$logged): void {
@@ -204,7 +204,7 @@ class TimetableUpsertRequestedListenerTest extends TestCase {
 			);
 		}
 
-		$container = $this->createMock(originalClassName: ContainerInterface::class);
+		$container = $this->createMock(type: ContainerInterface::class);
 		$container->method('get')->willReturn($this->objectService);
 		$listener = new TimetableUpsertRequestedListener(
 			sessions: new TimetableSessionService(container: $container, logger: new NullLogger()),

@@ -30,16 +30,19 @@ namespace OCA\Planninq\Tests\Unit\Service;
 
 use OCA\Planninq\Service\RegisterImportService;
 use OCA\Planninq\Service\SettingsService;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\UsesClass;
 use PHPUnit\Framework\TestCase;
 use Psr\Container\ContainerInterface;
 use Psr\Log\LoggerInterface;
 use ReflectionMethod;
 
 /**
- * @covers \OCA\Planninq\Service\RegisterImportService
  *
  * @spec openspec/changes/retrofit-2026-05-24-annotate-planix/tasks.md#task-2
  */
+#[CoversClass(\OCA\Planninq\Service\RegisterImportService::class)]
+#[UsesClass(\OCA\Planninq\Service\OpenRegisterAppImport::class)]
 final class RegisterImportServiceTest extends TestCase {
 
 	/**
@@ -69,7 +72,7 @@ final class RegisterImportServiceTest extends TestCase {
 	 */
 	public function testAMissingRegisterFileIsRefused(): void {
 		$path   = sys_get_temp_dir() . '/planninq-no-such-register-' . uniqid() . '.json';
-		$logger = $this->createMock(originalClassName: LoggerInterface::class);
+		$logger = $this->createMock(type: LoggerInterface::class);
 		$logger->expects($this->once())->method('error')->with('Planninq: planninq_register.json not found at ' . $path);
 
 		self::assertSame(
@@ -85,7 +88,7 @@ final class RegisterImportServiceTest extends TestCase {
 	 */
 	public function testARegisterFileThatIsNotJsonIsRefused(): void {
 		$path   = $this->file(content: '{"x-openregister": ');
-		$logger = $this->createMock(originalClassName: LoggerInterface::class);
+		$logger = $this->createMock(type: LoggerInterface::class);
 		$logger->expects($this->once())->method('error')->with('Planninq: failed to parse planninq_register.json: Syntax error');
 
 		self::assertSame(
@@ -106,7 +109,7 @@ final class RegisterImportServiceTest extends TestCase {
 
 		$path = $this->file(content: '{}');
 		chmod($path, 0000);
-		$logger = $this->createMock(originalClassName: LoggerInterface::class);
+		$logger = $this->createMock(type: LoggerInterface::class);
 		$logger->expects($this->once())->method('error')->with('Planninq: failed to read planninq_register.json');
 
 		set_error_handler(static fn (): bool => true);
@@ -127,7 +130,7 @@ final class RegisterImportServiceTest extends TestCase {
 	 */
 	public function testAReadableRegisterFileAnswersItsContent(): void {
 		$path   = $this->file(content: '{"x-openregister": {"app": "planninq"}, "info": {"version": "3.1.0"}}');
-		$logger = $this->createMock(originalClassName: LoggerInterface::class);
+		$logger = $this->createMock(type: LoggerInterface::class);
 		$logger->expects($this->never())->method('error');
 
 		self::assertSame(
@@ -142,7 +145,7 @@ final class RegisterImportServiceTest extends TestCase {
 	 * @return void
 	 */
 	public function testARegisterOfAnotherAppIsRefused(): void {
-		$logger = $this->createMock(originalClassName: LoggerInterface::class);
+		$logger = $this->createMock(type: LoggerInterface::class);
 		$logger->expects($this->exactly(count: 2))
 			->method('error')
 			->with(
@@ -176,7 +179,7 @@ final class RegisterImportServiceTest extends TestCase {
 	 * @return void
 	 */
 	public function testTheShippedRegisterIsPlanninqs(): void {
-		$logger = $this->createMock(originalClassName: LoggerInterface::class);
+		$logger = $this->createMock(type: LoggerInterface::class);
 		$logger->expects($this->never())->method('error');
 
 		$definition = $this->call(service: $this->service(logger: $logger), method: 'readRegisterDefinition');
@@ -212,8 +215,8 @@ final class RegisterImportServiceTest extends TestCase {
 	 */
 	private function service(LoggerInterface $logger): RegisterImportService {
 		return new RegisterImportService(
-			settingsService: $this->createMock(originalClassName: SettingsService::class),
-			container: $this->createMock(originalClassName: ContainerInterface::class),
+			settingsService: $this->createMock(type: SettingsService::class),
+			container: $this->createMock(type: ContainerInterface::class),
 			logger: $logger
 		);
 	}//end service()

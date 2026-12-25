@@ -24,6 +24,7 @@ import bundledManifest from './manifest.json'
 import pinia from './pinia.js'
 import registry from './registry.js'
 import { initializeStores } from './store/store.js'
+import { whenLibraryTranslated } from './utils/whenLibraryTranslated.js'
 
 // Library CSS — must be explicit import (webpack tree-shakes side-effect imports from aliased packages)
 // The library stylesheet is linked by templates/index.php (css/nextcloud-vue.css,
@@ -82,8 +83,12 @@ registerDashboardWidget('project-panels', {
 	card: true,
 })
 
+// With the app id, a library that reads its strings from planninq's own
+// l10n/<lang>.js (or fetches only the reader's catalogue) can do so; the
+// mount waits for a returned promise, because t() is not reactive.
+let libraryTranslationsReady = null
 try {
-	registerTranslations()
+	libraryTranslationsReady = registerTranslations({ appId: 'planninq' })
 } catch (e) {
 	console.warn('[planninq] registerTranslations failed; lib strings fall back to English source', e)
 }
@@ -195,7 +200,7 @@ function mountApp() {
 	// Vue 3 the app would render *inside* core's `#content` and the NcContent
 	// layout breaks. Renaming the host element sidesteps the question of which
 	// div wins entirely.
-	app.mount('#planninq-app')
+	whenLibraryTranslated(libraryTranslationsReady, () => app.mount('#planninq-app'))
 
 	// Initialize stores after mount.
 	initializeStores()

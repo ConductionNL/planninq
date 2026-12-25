@@ -1,0 +1,39 @@
+# l10n parity, moved out of code-quality.yml unchanged when the app moved to the
+# ADR-141 synced callers (ci.yml is generated and carries only the shared legs).
+name: l10n parity
+
+on:
+  push:
+    branches: [main, 'stable*']
+  pull_request:
+    branches: [main, 'stable*']
+    types: [opened, synchronize, reopened, ready_for_review]
+  workflow_dispatch:
+
+concurrency:
+  group: l10n-parity-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: ${{ github.event_name != 'push' }}
+
+permissions:
+  contents: read
+
+jobs:
+  # Translation-completeness gate: every required European locale must carry a
+  # real translation for every key in l10n/en.json. Dependency-free pure Node
+  # so it runs in a bare node container without an npm install.
+  l10n-parity:
+    if: github.event_name != 'pull_request' || github.event.pull_request.draft == false
+    runs-on: ubuntu-latest
+    # Observed over 17 runs: median 0.2 min, max 0.7 min.
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          # Matches package.json engines (node ^22.14 || ^24 || >=26). Node 20
+          # ships npm 10, which does not implement `min-release-age` at all —
+          # so running this job on 20 while the repo declares npm ^11 would
+          # leave the .npmrc cooldown inert here regardless of its value.
+          node-version: "22"
+      - name: Check required-locale translation parity
+        run: npm run check:l10n

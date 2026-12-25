@@ -25,8 +25,8 @@
  *   3. no value is empty / whitespace-only (no UNTRANSLATED placeholders);
  *      for plural arrays, no element may be empty.
  *
- * Values identical to English are allowed (cognates / proper nouns / acronyms
- * are legitimately the same) and only counted.
+ * Values identical to English are accepted as translated (cognates / proper
+ * nouns / acronyms are legitimately the same); only absent or empty values fail.
  *
  * Sparse override locales (en, en_US and any other regional en_*) are skipped.
  *
@@ -153,8 +153,9 @@ const sets = [
 		file: (loc) => path.join(L10N_DIR, `${loc}.js`),
 		load: loadJs,
 		source: () => ({
+			// en.js also carries the library's strings (build-l10n-js.js merges
+			// them in); they are not this app's keys.
 			...loadJsonSet(path.join(L10N_DIR, 'source', 'en.json')),
-			...loadJs(path.join(L10N_DIR, 'en.js')),
 		}),
 	},
 	{

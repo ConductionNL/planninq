@@ -73,12 +73,12 @@ class ProjectHierarchyGuardListenerTest extends TestCase {
 
 	private function listener(string $actor = '', array $groupIds = []): ProjectHierarchyGuardListener {
 		$membership = $this->membershipService();
-		$logger     = $this->createMock(originalClassName: LoggerInterface::class);
-		$user       = $this->createMock(originalClassName: IUser::class);
+		$logger     = $this->createMock(type: LoggerInterface::class);
+		$user       = $this->createMock(type: IUser::class);
 		$user->method('getUID')->willReturn($actor);
-		$session = $this->createMock(originalClassName: IUserSession::class);
+		$session = $this->createMock(type: IUserSession::class);
 		$session->method('getUser')->willReturn($actor === '' ? null : $user);
-		$groups = $this->createMock(originalClassName: IGroupManager::class);
+		$groups = $this->createMock(type: IGroupManager::class);
 		$groups->method('isAdmin')->willReturn(false);
 		$groups->method('getUserGroupIds')->willReturn($groupIds);
 
@@ -193,7 +193,7 @@ class ProjectHierarchyGuardListenerTest extends TestCase {
 			$this->entity(slug: 'project', uuid: self::PROJECT, data: ['portfolioReaders' => ['noor']] + $old),
 			$this->entity(slug: 'project', uuid: self::PROJECT, data: $old)
 		);
-		SystemOperationContext::run(fn () => $this->listener()->handle($event));
+		(new SystemOperationContext())->run(fn () => $this->listener()->handle($event));
 		self::assertSame([], $event->getModifiedData());
 	}//end testASystemWriteIsTrusted()
 
@@ -203,16 +203,16 @@ class ProjectHierarchyGuardListenerTest extends TestCase {
 	 * @spec openspec/changes/projects-grouping-hierarchy-fields/tasks.md#task-1.3
 	 */
 	public function testANewTaskCarriesThePortfolioReaders(): void {
-		$user = $this->createMock(originalClassName: IUser::class);
+		$user = $this->createMock(type: IUser::class);
 		$user->method('getUID')->willReturn('bob');
-		$session = $this->createMock(originalClassName: IUserSession::class);
+		$session = $this->createMock(type: IUserSession::class);
 		$session->method('getUser')->willReturn($user);
 		$access = new ProjectMemberAccessListener(
 			membership: $this->membershipService(),
 			scopeResolver: $this->scopeResolver(),
 			userSession: $session,
-			groupManager: $this->createMock(originalClassName: IGroupManager::class),
-			logger: $this->createMock(originalClassName: LoggerInterface::class)
+			groupManager: $this->createMock(type: IGroupManager::class),
+			logger: $this->createMock(type: LoggerInterface::class)
 		);
 
 		$event = new ObjectCreatingEvent($this->entity(slug: 'task', uuid: 'new-task', data: ['title' => 'New', 'status' => 'todo', 'project' => self::PROJECT]));
@@ -222,16 +222,16 @@ class ProjectHierarchyGuardListenerTest extends TestCase {
 		self::assertSame(['mia'], $event->getModifiedData()['portfolioReaders']);
 		self::assertSame(['bob', 'carol'], $event->getModifiedData()['members']);
 
-		$mia = $this->createMock(originalClassName: IUser::class);
+		$mia = $this->createMock(type: IUser::class);
 		$mia->method('getUID')->willReturn('mia');
-		$miaSession = $this->createMock(originalClassName: IUserSession::class);
+		$miaSession = $this->createMock(type: IUserSession::class);
 		$miaSession->method('getUser')->willReturn($mia);
 		$readOnly = new ProjectMemberAccessListener(
 			membership: $this->membershipService(),
 			scopeResolver: $this->scopeResolver(),
 			userSession: $miaSession,
-			groupManager: $this->createMock(originalClassName: IGroupManager::class),
-			logger: $this->createMock(originalClassName: LoggerInterface::class)
+			groupManager: $this->createMock(type: IGroupManager::class),
+			logger: $this->createMock(type: LoggerInterface::class)
 		);
 		$byReader = new ObjectCreatingEvent($this->entity(slug: 'task', uuid: 'new-task-2', data: ['title' => 'New', 'status' => 'todo', 'project' => self::PROJECT]));
 		$readOnly->handle($byReader);

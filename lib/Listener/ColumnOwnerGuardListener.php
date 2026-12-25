@@ -40,6 +40,7 @@ declare(strict_types=1);
 
 namespace OCA\Planninq\Listener;
 
+use OCA\Planninq\Service\OpenRegisterSystemScope;
 use OCA\OpenRegister\Event\ObjectCreatingEvent;
 use OCA\OpenRegister\Event\ObjectDeletingEvent;
 use OCA\OpenRegister\Event\ObjectUpdatingEvent;
@@ -67,12 +68,6 @@ class ColumnOwnerGuardListener implements IEventListener {
 	 */
 	public const ERROR_CODE = 'planninq-not-the-project-owner';
 
-	/**
-	 * OpenRegister's system-operation flag, set during imports.
-	 *
-	 * @var string
-	 */
-	private const OR_SYSTEM_CONTEXT = 'OCA\\OpenRegister\\Service\\SystemOperationContext';
 
 	/**
 	 * Error code of a delete of a column that still holds cards.
@@ -106,6 +101,7 @@ class ColumnOwnerGuardListener implements IEventListener {
 	 * @param IUserSession                      $userSession   The caller.
 	 * @param IGroupManager                     $groupManager  Tells an admin.
 	 * @param LoggerInterface                   $logger        The logger.
+	 * @param OpenRegisterSystemScope $systemScope OpenRegister's system-operation scope, through its contract.
 	 */
 	public function __construct(
 		private ProjectMembershipServiceInterface $membership,
@@ -113,6 +109,7 @@ class ColumnOwnerGuardListener implements IEventListener {
 		private IUserSession $userSession,
 		private IGroupManager $groupManager,
 		private LoggerInterface $logger,
+		private readonly OpenRegisterSystemScope $systemScope = new OpenRegisterSystemScope(),
 	) {
 	}//end __construct()
 
@@ -352,7 +349,7 @@ class ColumnOwnerGuardListener implements IEventListener {
 	 * @return bool
 	 */
 	private function isSystemOperation(): bool {
-		$class = self::OR_SYSTEM_CONTEXT;
-		return (class_exists($class) === true && $class::isActive() === true);
+		$scope = $this->systemScope;
+		return ($scope->available() === true && $scope->isActive() === true);
 	}//end isSystemOperation()
 }//end class

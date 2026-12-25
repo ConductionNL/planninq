@@ -67,22 +67,22 @@ class TaskReferenceGuardListenerTest extends TestCase {
 	 * @return TaskReferenceGuardListener
 	 */
 	private function listener(string $actor = 'bob'): TaskReferenceGuardListener {
-		$caller = $this->createMock(originalClassName: IUser::class);
+		$caller = $this->createMock(type: IUser::class);
 		$caller->method('getUID')->willReturn($actor);
-		$session = $this->createMock(originalClassName: IUserSession::class);
+		$session = $this->createMock(type: IUserSession::class);
 		$session->method('getUser')->willReturn($actor === '' ? null : $caller);
 
-		$users = $this->createMock(originalClassName: IUserManager::class);
+		$users = $this->createMock(type: IUserManager::class);
 		$users->method('get')->willReturnCallback(function (string $uid): ?IUser {
 			if (in_array($uid, ['bob', 'carol', 'dave', 'vera', 'gina', 'eve'], true) === false) {
 				return null;
 			}
 
-			$user = $this->createMock(originalClassName: IUser::class);
+			$user = $this->createMock(type: IUser::class);
 			$user->method('getUID')->willReturn($uid);
 			return $user;
 		});
-		$groups = $this->createMock(originalClassName: IGroupManager::class);
+		$groups = $this->createMock(type: IGroupManager::class);
 		$groups->method('getUserGroupIds')->willReturnCallback(static fn (IUser $user): array => ($user->getUID() === 'gina' ? ['team-a'] : []));
 
 		return new TaskReferenceGuardListener(
