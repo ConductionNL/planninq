@@ -104,9 +104,7 @@ class WikiPageParentGuard {
 			return null;
 		}
 
-		$pageId    = (string) ($page['id'] ?? '');
-		$projectId = self::referenceId(value: ($page['project'] ?? null));
-
+		$pageId = (string) ($page['id'] ?? '');
 		if ($pageId !== '' && $parentId === $pageId) {
 			return self::cycle();
 		}
@@ -116,6 +114,21 @@ class WikiPageParentGuard {
 			return ['code' => self::ERROR_UNKNOWN, 'message' => 'The parent page does not exist.'];
 		}
 
+		return $this->parentRefusal(parent: $parent, pageId: $pageId, projectId: self::referenceId(value: ($page['project'] ?? null)));
+	}//end refusal()
+
+	/**
+	 * Why an existing parent page may not take the page: another project, or a cycle.
+	 *
+	 * @param array<string,mixed> $parent    The parent page's data.
+	 * @param string              $pageId    The page's UUID; empty while it is being created.
+	 * @param string              $projectId The page's project UUID.
+	 *
+	 * @return array{code: string, message: string}|null The refusal, or null.
+	 *
+	 * @spec openspec/changes/projects-wiki/tasks.md#task-1.2
+	 */
+	private function parentRefusal(array $parent, string $pageId, string $projectId): ?array {
 		if (self::referenceId(value: ($parent['project'] ?? null)) !== $projectId) {
 			return ['code' => self::ERROR_PROJECT, 'message' => 'A page can only sit under a page of the same project.'];
 		}
@@ -125,7 +138,7 @@ class WikiPageParentGuard {
 		}
 
 		return null;
-	}//end refusal()
+	}//end parentRefusal()
 
 	/**
 	 * Whether the page, or any page above it, is the given ancestor.
