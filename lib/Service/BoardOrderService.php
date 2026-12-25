@@ -218,7 +218,24 @@ class BoardOrderService {
 		$status = $this->statusOf(column: $target);
 
 		$cards = $this->membership->rows(schema: 'task', filters: ['column' => $columnId]);
-		$next  = $this->bottomOf(projectId: $projectId, columnId: $targetId);
+		$this->moveCards(cards: $cards, target: ['projectId' => $projectId, 'columnId' => $targetId, 'status' => $status]);
+		$this->deleteColumn(columnId: $columnId);
+
+		return count($cards);
+	}//end removeColumn()
+
+	/**
+	 * Move cards to the bottom of the target lane, taking over the lane's status.
+	 *
+	 * @param array<int,array<string,mixed>>                                      $cards  The cards to move.
+	 * @param array{projectId: string, columnId: string|null, status: string|null} $target The project, target lane (null: backlog), status.
+	 *
+	 * @return void
+	 */
+	private function moveCards(array $cards, array $target): void {
+		$targetId = $target['columnId'];
+		$status   = $target['status'];
+		$next     = $this->bottomOf(projectId: $target['projectId'], columnId: $targetId);
 		foreach ($cards as $card) {
 			$next  += self::ORDER_STEP;
 			$fields = ['column' => $targetId, 'columnOrder' => $next];
@@ -228,13 +245,20 @@ class BoardOrderService {
 
 			$this->support->saveTaskAsCaller(id: $card['id'], data: array_merge($card['data'], $fields));
 		}
+	}//end moveCards()
 
+	/**
+	 * Delete a lane object.
+	 *
+	 * @param string $columnId The lane to delete.
+	 *
+	 * @return void
+	 */
+	private function deleteColumn(string $columnId): void {
 		$this->support->objectService()->deleteObject(
 			new ObjectDeletion(uuid: $columnId, target: new ObjectFindTarget(register: ProjectMembershipService::REGISTER, schema: 'column'))
 		);
-
-		return count($cards);
-	}//end removeColumn()
+	}//end deleteColumn()
 
 	/**
 	 * Whether a lane is the project's last done lane: it is a done lane and none of the other lanes is.

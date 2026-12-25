@@ -36,6 +36,7 @@ use OCA\OpenRegister\Event\ObjectCreatedEvent;
 use OCA\OpenRegister\Event\ObjectDeletedEvent;
 use OCA\OpenRegister\Event\ObjectUpdatedEvent;
 use OCA\Planninq\AppInfo\Application;
+use OCP\Activity\IEvent;
 use OCP\Activity\IManager as IActivityManager;
 use OCP\EventDispatcher\Event;
 use OCP\EventDispatcher\IEventListener;
@@ -96,31 +97,57 @@ class ProjectActivityListener implements IEventListener {
 	 */
 	public function handle(Event $event): void {
 		try {
-			[$object, $old, $deleted] = $this->changeOf(event: $event);
-			if ($object === null || $this->scopeResolver->isObjectOfSchema(entity: $object, schema: TaskScopeResolver::PROJECT_SCHEMA_SLUG) === false) {
-				return;
-			}
-
-			$data = $object->getObject();
-			if (is_array($data) === false) {
-				return;
-			}
-
-			$actor = $this->currentActor();
-			foreach ($this->entriesFor(change: ['data' => $data, 'old' => $old, 'deleted' => $deleted]) as [$subject, $extra, $audience]) {
-				$params = [
-					'actor'    => $actor,
-					'title'    => $this->text(value: ($data['title'] ?? '')),
-					'objectId' => (string) ($object->getUuid() ?? ''),
-				] + $extra;
-				foreach ($this->without(people: $audience, actor: $actor) as $affectedUser) {
-					$this->publish(affectedUser: $affectedUser, entry: [$subject, $params]);
-				}
+			$project = $this->projectChange(event: $event);
+			if ($project !== null) {
+				$this->publishChange(project: $project);
 			}
 		} catch (\Throwable $e) {
 			$this->logger->warning('Planninq: project activity listener skipped an event', ['exception' => $e->getMessage()]);
-		}//end try
+		}
 	}//end handle()
+
+	/**
+	 * The project an event changed, with its data before an update and whether it was deleted; null for any other object.
+	 *
+	 * @param Event $event The OpenRegister object event
+	 *
+	 * @return array{object: object, data: array<string, mixed>, old: array<string, mixed>|null, deleted: bool}|null
+	 */
+	private function projectChange(Event $event): ?array {
+		[$object, $old, $deleted] = $this->changeOf(event: $event);
+		if ($object === null || $this->scopeResolver->isObjectOfSchema(entity: $object, schema: TaskScopeResolver::PROJECT_SCHEMA_SLUG) === false) {
+			return null;
+		}
+
+		$data = $object->getObject();
+		if (is_array($data) === true) {
+			return ['object' => $object, 'data' => $data, 'old' => $old, 'deleted' => $deleted];
+		}
+
+		return null;
+	}//end projectChange()
+
+	/**
+	 * Publish every entry of a project change to its audience, the actor left out.
+	 *
+	 * @param array{object: object, data: array<string, mixed>, old: array<string, mixed>|null, deleted: bool} $project The project change
+	 *
+	 * @return void
+	 */
+	private function publishChange(array $project): void {
+		$actor = $this->currentActor();
+		$base  = [
+			'actor'    => $actor,
+			'title'    => $this->text(value: ($project['data']['title'] ?? '')),
+			'objectId' => (string) ($project['object']->getUuid() ?? ''),
+		];
+		$change = ['data' => $project['data'], 'old' => $project['old'], 'deleted' => $project['deleted']];
+		foreach ($this->entriesFor(change: $change) as [$subject, $extra, $audience]) {
+			foreach ($this->without(people: $audience, actor: $actor) as $affectedUser) {
+				$this->publish(affectedUser: $affectedUser, entry: [$subject, $base + $extra]);
+			}
+		}
+	}//end publishChange()
 
 	/**
 	 * The entries a change stands for: subject, extra parameters and audience.
@@ -146,19 +173,46 @@ class ProjectActivityListener implements IEventListener {
 			return [['project_created', [], $people]];
 		}
 
-		$entries = [];
-		$wasArchived = $this->text(value: ($old['status'] ?? '')) === self::ARCHIVED;
-		$isArchived = $this->text(value: ($data['status'] ?? '')) === self::ARCHIVED;
+		return array_merge(
+			$this->archiveEntries(versions: ['data' => $data, 'old' => $old], people: $people),
+			$this->memberEntries(versions: ['data' => $data, 'old' => $old], people: $people)
+		);
+	}//end entriesFor()
+
+	/**
+	 * The archived and restored entries of an update.
+	 *
+	 * @param array{data: array<string, mixed>, old: array<string, mixed>} $versions The project now and before
+	 * @param list<string>                                                  $people   The audience
+	 *
+	 * @return list<array{0: string, 1: array<string, string>, 2: list<string>}>
+	 */
+	private function archiveEntries(array $versions, array $people): array {
+		$wasArchived = $this->text(value: ($versions['old']['status'] ?? '')) === self::ARCHIVED;
+		$isArchived = $this->text(value: ($versions['data']['status'] ?? '')) === self::ARCHIVED;
 		if ($isArchived === true && $wasArchived === false) {
-			$entries[] = ['project_archived', [], $people];
+			return [['project_archived', [], $people]];
 		}
 
 		if ($isArchived === false && $wasArchived === true) {
-			$entries[] = ['project_restored', [], $people];
+			return [['project_restored', [], $people]];
 		}
 
-		$before = $this->members(data: $old);
-		$after = $this->members(data: $data);
+		return [];
+	}//end archiveEntries()
+
+	/**
+	 * The member added and removed entries of an update.
+	 *
+	 * @param array{data: array<string, mixed>, old: array<string, mixed>} $versions The project now and before
+	 * @param list<string>                                                  $people   The audience
+	 *
+	 * @return list<array{0: string, 1: array<string, string>, 2: list<string>}>
+	 */
+	private function memberEntries(array $versions, array $people): array {
+		$entries = [];
+		$before = $this->members(data: $versions['old']);
+		$after = $this->members(data: $versions['data']);
 		foreach (array_values(array_diff($after, $before)) as $added) {
 			$entries[] = ['project_member_added', ['member' => $added], $people];
 		}
@@ -168,7 +222,7 @@ class ProjectActivityListener implements IEventListener {
 		}
 
 		return $entries;
-	}//end entriesFor()
+	}//end memberEntries()
 
 	/**
 	 * Who belongs to the project: its owner, managers and members.
@@ -238,22 +292,33 @@ class ProjectActivityListener implements IEventListener {
 	 * @return void
 	 */
 	private function publish(string $affectedUser, array $entry): void {
-		[$subject, $params] = $entry;
 		try {
-			$event = $this->activityManager->generateEvent();
-			$event->setApp(Application::APP_ID)
-				->setType(self::ACTIVITY_TYPE)
-				->setAuthor($params['actor'])
-				->setTimestamp(time())
-				->setSubject(subject: $subject, parameters: $params)
-				->setObject(objectType: self::ACTIVITY_TYPE, objectId: 0, objectName: $params['title'])
-				->setAffectedUser($affectedUser);
-
-			$this->activityManager->publish($event);
+			$this->activityManager->publish($this->activityEvent(affectedUser: $affectedUser, entry: $entry));
 		} catch (\Throwable $e) {
 			$this->logger->warning('Planninq: failed to publish project activity', ['exception' => $e->getMessage()]);
 		}
 	}//end publish()
+
+	/**
+	 * The activity event of one entry for one user.
+	 *
+	 * @param string                                   $affectedUser Whose stream it goes to
+	 * @param array{0: string, 1: array<string, string>} $entry        The subject and its parameters
+	 *
+	 * @return IEvent
+	 */
+	private function activityEvent(string $affectedUser, array $entry): IEvent {
+		[$subject, $params] = $entry;
+
+		return $this->activityManager->generateEvent()
+			->setApp(Application::APP_ID)
+			->setType(self::ACTIVITY_TYPE)
+			->setAuthor($params['actor'])
+			->setTimestamp(time())
+			->setSubject(subject: $subject, parameters: $params)
+			->setObject(objectType: self::ACTIVITY_TYPE, objectId: 0, objectName: $params['title'])
+			->setAffectedUser($affectedUser);
+	}//end activityEvent()
 
 	/**
 	 * The object, its data before an update, and whether it was deleted.

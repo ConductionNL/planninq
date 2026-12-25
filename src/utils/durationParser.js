@@ -13,6 +13,16 @@
  * @spec openspec/specs/time-tracking/spec.md
  */
 
+const NUM = '(\\d+(?:\\.\\d+)?)'
+
+// Accepted forms, tried in order: "<h>h <m>m", "<h>h", "<m>m", bare minutes.
+const DURATION_FORMS = [
+	[new RegExp(`^${NUM}\\s*h\\s*${NUM}\\s*m$`), (m) => parseFloat(m[1]) * 60 + parseFloat(m[2])],
+	[new RegExp(`^${NUM}\\s*h$`), (m) => parseFloat(m[1]) * 60],
+	[new RegExp(`^${NUM}\\s*m$`), (m) => parseFloat(m[1])],
+	[new RegExp(`^${NUM}$`), (m) => parseFloat(m[1])],
+]
+
 /**
  * Parse a human-entered duration to an integer number of minutes.
  *
@@ -38,34 +48,37 @@ export function parseDuration(raw) {
 	if (s === '') {
 		return null
 	}
+	return toWholeMinutes(rawMinutes(s))
+}
 
-	let minutes
+/**
+ * Convert one trimmed, lower-cased input to (possibly fractional) minutes.
+ *
+ * @param {string} s Trimmed lower-case input.
+ * @return {number|null} Minutes, or null when no accepted form matches.
+ */
+function rawMinutes(s) {
+	for (const [pattern, toMinutes] of DURATION_FORMS) {
+		const match = s.match(pattern)
+		if (match) {
+			return toMinutes(match)
+		}
+	}
+	return null
+}
 
-	// Combined "<h>h <m>m" (minutes part optional spacing).
-	const hm = s.match(/^(\d+(?:\.\d+)?)\s*h\s*(\d+(?:\.\d+)?)\s*m$/)
-	if (hm) {
-		minutes = parseFloat(hm[1]) * 60 + parseFloat(hm[2])
-	} else if (/^(\d+(?:\.\d+)?)\s*h$/.test(s)) {
-		// Hours only (fractional allowed, e.g. "1.5h").
-		minutes = parseFloat(s) * 60
-	} else if (/^(\d+(?:\.\d+)?)\s*m$/.test(s)) {
-		// Minutes only.
-		minutes = parseFloat(s)
-	} else if (/^\d+(?:\.\d+)?$/.test(s)) {
-		// Bare number → minutes.
-		minutes = parseFloat(s)
-	} else {
+/**
+ * Round to whole minutes; reject non-finite and non-positive values.
+ *
+ * @param {number|null} minutes Raw minutes.
+ * @return {number|null} Whole minutes (> 0), or null.
+ */
+function toWholeMinutes(minutes) {
+	if (minutes === null || !Number.isFinite(minutes)) {
 		return null
 	}
-
-	if (!Number.isFinite(minutes)) {
-		return null
-	}
-	minutes = Math.round(minutes)
-	if (minutes <= 0) {
-		return null
-	}
-	return minutes
+	const whole = Math.round(minutes)
+	return whole > 0 ? whole : null
 }
 
 /**

@@ -89,6 +89,64 @@ import projectDialog from '../mixins/projectDialog.js'
 import { useProjectsStore } from '../store/projects.js'
 import { DEFAULT_RISK_SCALE, riskPayload } from '../utils/riskHelpers.js'
 
+/**
+ * The treatment options of a risk.
+ *
+ * @param {(app: string, text: string) => string} t Translation function, called as t(app, text).
+ * @return {Array<{id: string, label: string}>} The options.
+ */
+function responseOptionList(t) {
+	return [
+		{ id: 'avoid', label: t('planninq', 'Avoid') },
+		{ id: 'reduce', label: t('planninq', 'Reduce') },
+		{ id: 'transfer', label: t('planninq', 'Transfer') },
+		{ id: 'accept', label: t('planninq', 'Accept') },
+	]
+}
+
+/**
+ * The status options of a risk.
+ *
+ * @param {(app: string, text: string) => string} t Translation function, called as t(app, text).
+ * @return {Array<{id: string, label: string}>} The options.
+ */
+function statusOptionList(t) {
+	return [
+		{ id: 'open', label: t('planninq', 'Open') },
+		{ id: 'mitigating', label: t('planninq', 'Mitigating') },
+		{ id: 'closed', label: t('planninq', 'Closed') },
+		{ id: 'occurred', label: t('planninq', 'Occurred') },
+	]
+}
+
+/**
+ * Build the select option lists for the dialog.
+ *
+ * @param {object} scale The risk scale, with likelihood and impact labels.
+ * @param {(app: string, text: string) => string} t Translation function, called as t(app, text).
+ * @return {object} The four option lists.
+ */
+function riskOptionLists(scale, t) {
+	const levels = (labels) => labels.map((label, i) => ({ id: i + 1, label: `${i + 1}. ${t('planninq', label)}` }))
+	return {
+		likelihoodOptions: levels(scale.likelihood),
+		impactOptions: levels(scale.impact),
+		responseOptions: responseOptionList(t),
+		statusOptions: statusOptionList(t),
+	}
+}
+
+/**
+ * Pick the option with the wanted id, or the one at the fallback index.
+ *
+ * @param {Array} options The option list.
+ * @param {{id: string|number, fallback: number}} wanted The wanted id and the index used when the id is unknown.
+ * @return {object} The option.
+ */
+function pickOption(options, wanted) {
+	return options.find((option) => option.id === wanted.id) || options[wanted.fallback]
+}
+
 export default {
 	name: 'RiskEditDialog',
 
@@ -124,35 +182,18 @@ export default {
 	emits: ['close', 'saved'],
 
 	data() {
-		const levels = (labels) => labels.map((label, i) => ({ id: i + 1, label: `${i + 1}. ${this.t('planninq', label)}` }))
-		const likelihoodOptions = levels(this.scale.likelihood)
-		const impactOptions = levels(this.scale.impact)
-		const responseOptions = [
-			{ id: 'avoid', label: this.t('planninq', 'Avoid') },
-			{ id: 'reduce', label: this.t('planninq', 'Reduce') },
-			{ id: 'transfer', label: this.t('planninq', 'Transfer') },
-			{ id: 'accept', label: this.t('planninq', 'Accept') },
-		]
-		const statusOptions = [
-			{ id: 'open', label: this.t('planninq', 'Open') },
-			{ id: 'mitigating', label: this.t('planninq', 'Mitigating') },
-			{ id: 'closed', label: this.t('planninq', 'Closed') },
-			{ id: 'occurred', label: this.t('planninq', 'Occurred') },
-		]
-		const pick = (options, id, fallback) => options.find((option) => option.id === id) || options[fallback]
+		const options = riskOptionLists(this.scale, (app, text) => this.t(app, text))
+		const risk = this.risk
 		return {
-			likelihoodOptions,
-			impactOptions,
-			responseOptions,
-			statusOptions,
-			title: this.risk?.title || '',
-			likelihood: pick(likelihoodOptions, Number(this.risk?.likelihood), 0),
-			impact: pick(impactOptions, Number(this.risk?.impact), 0),
-			response: pick(responseOptions, this.risk?.response, 1),
-			status: pick(statusOptions, this.risk?.status, 0),
-			owner: this.people.find((person) => person.id === this.risk?.owner) || null,
-			countermeasures: this.risk?.countermeasures || '',
-			reviewDate: this.risk?.reviewDate || '',
+			...options,
+			title: risk?.title || '',
+			likelihood: pickOption(options.likelihoodOptions, { id: Number(risk?.likelihood), fallback: 0 }),
+			impact: pickOption(options.impactOptions, { id: Number(risk?.impact), fallback: 0 }),
+			response: pickOption(options.responseOptions, { id: risk?.response, fallback: 1 }),
+			status: pickOption(options.statusOptions, { id: risk?.status, fallback: 0 }),
+			owner: this.people.find((person) => person.id === risk?.owner) || null,
+			countermeasures: risk?.countermeasures || '',
+			reviewDate: risk?.reviewDate || '',
 		}
 	},
 

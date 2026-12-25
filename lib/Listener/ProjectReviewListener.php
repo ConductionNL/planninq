@@ -103,28 +103,59 @@ class ProjectReviewListener implements IEventListener {
 			return;
 		}
 
+		$change = $this->reviewChange(event: $event);
+		if ($change === null) {
+			return;
+		}
+
+		if ($event instanceof ObjectUpdatingEvent === true) {
+			$this->beforeSave(event: $event, reviewing: $change['reviewing']);
+			return;
+		}
+
+		if ($change['reviewing'] === true && $change['to'] === 'active') {
+			$this->createBoard(projectId: $change['projectId']);
+		}
+	}//end handle()
+
+	/**
+	 * The status change a save makes to a project, or null when the object is no project or is new.
+	 *
+	 * @param ObjectUpdatingEvent|ObjectUpdatedEvent $event The event.
+	 *
+	 * @return array{to: mixed, reviewing: bool, projectId: string}|null The new status, whether it reviews a request, and the project UUID.
+	 */
+	private function reviewChange(ObjectUpdatingEvent|ObjectUpdatedEvent $event): ?array {
 		$new = $event->getNewObject();
 		$old = $event->getOldObject();
 		if ($old === null || $this->isProject(object: $new) === false) {
-			return;
+			return null;
 		}
 
-		$to        = ((array)$new->getObject())['status'] ?? null;
-		$reviewing = $this->isReview(from: (((array)$old->getObject())['status'] ?? null), to: $to);
+		$to = ((array)$new->getObject())['status'] ?? null;
+		return [
+			'to'        => $to,
+			'reviewing' => $this->isReview(from: (((array)$old->getObject())['status'] ?? null), to: $to),
+			'projectId' => (string)($new->getUuid() ?? ''),
+		];
+	}//end reviewChange()
 
-		if ($event instanceof ObjectUpdatingEvent === true) {
-			$this->keepAuditFields(event: $event, reviewing: $reviewing);
-			if ($reviewing === true) {
-				$this->stampReview(event: $event);
-			}
-
-			return;
+	/**
+	 * Before the save: keep the audit fields and stamp a review.
+	 *
+	 * @param ObjectUpdatingEvent $event     The event.
+	 * @param bool                $reviewing Whether this save reviews a request.
+	 *
+	 * @return void
+	 *
+	 * @spec openspec/changes/projects-lifecycle-policy/tasks.md#task-3.4
+	 */
+	private function beforeSave(ObjectUpdatingEvent $event, bool $reviewing): void {
+		$this->keepAuditFields(event: $event, reviewing: $reviewing);
+		if ($reviewing === true) {
+			$this->stampReview(event: $event);
 		}
-
-		if ($reviewing === true && $to === 'active') {
-			$this->createBoard(projectId: (string)($new->getUuid() ?? ''));
-		}
-	}//end handle()
+	}//end beforeSave()
 
 	/**
 	 * Whether a status change reviews a project request: approves or rejects it.
