@@ -1,4 +1,4 @@
-/**
+/*!
  * Finding people and groups to add to a project.
  *
  * Reads Nextcloud's core autocomplete endpoint, which every signed-in user may
@@ -9,6 +9,7 @@
  * SPDX-License-Identifier: EUPL-1.2
  * SPDX-FileCopyrightText: 2026 Conduction B.V.
  */
+
 import { generateOcsUrl } from '@nextcloud/router'
 
 /** Share type of a user in core's autocomplete. */

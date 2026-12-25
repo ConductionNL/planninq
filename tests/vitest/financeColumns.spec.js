@@ -1,4 +1,4 @@
-/**
+/*!
  * The money columns PortfolioFinance and ProjectFinance show, in order, with
  * their translated labels.
  *
@@ -7,6 +7,7 @@
  *
  * @spec openspec/changes/portfolio-finance/tasks.md#task-2.2
  */
+
 import { describe, expect, it } from 'vitest'
 import { loadSfcWithImports } from './support/sfc.js'
 

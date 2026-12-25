@@ -1,4 +1,4 @@
-/**
+/*!
  * A dialog that works inside one project: the project's UUID as a required
  * prop.
  *
@@ -7,6 +7,7 @@
  *
  * @spec exclude Shared prop of the project dialogs; each dialog's spec covers what it does.
  */
+
 export default {
 	props: {
 		/** The project UUID. */

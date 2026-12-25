@@ -1,4 +1,4 @@
-/**
+/*!
  * SPDX-FileCopyrightText: 2026 Conduction B.V. <info@conduction.nl>
  * SPDX-License-Identifier: EUPL-1.2
  *
@@ -13,6 +13,7 @@
  *
  * @spec openspec/specs/platform-baseline/spec.md#REQ-PLB-002
  */
+
 import stylelint from 'stylelint'
 
 const {

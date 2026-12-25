@@ -1,4 +1,4 @@
-/**
+/*!
  * A person's role on a project, from the project's user and group lists
  * (projects-members-and-roles, Decision 2 and 3).
  *
@@ -9,6 +9,7 @@
  * SPDX-License-Identifier: EUPL-1.2
  * SPDX-FileCopyrightText: 2026 Conduction B.V.
  */
+
 import { loadState } from '@nextcloud/initial-state'
 
 /** Roles from lowest to highest. */

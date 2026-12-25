@@ -1,4 +1,4 @@
-/**
+/*!
  * Unit tests for the timesheet grouping/totals/range helpers.
  *
  * SPDX-FileCopyrightText: 2026 Planninq Contributors
@@ -6,6 +6,7 @@
  *
  * @spec openspec/specs/time-tracking/spec.md
  */
+
 import { describe, expect, it } from 'vitest'
 import {
 	currentWeekRange,

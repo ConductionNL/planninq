@@ -1,4 +1,4 @@
-/**
+/*!
  * The projects store's collection reads, deletes and plain writes: each reads
  * the right schema with the right filter and turns any failure into an empty
  * answer, each delete hits the object's own URL and reports whether it is
@@ -13,6 +13,7 @@
  * @spec openspec/changes/portfolio-finance/tasks.md#task-2.2
  * @spec openspec/changes/archive/2026-09-30-integration-code-forge-links/tasks.md#task-2.2
  */
+
 import { createPinia, setActivePinia } from 'pinia'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 

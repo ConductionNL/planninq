@@ -1,4 +1,4 @@
-/**
+/*!
  * The project export endpoint (project-data-export): queue an export of the
  * whole project to a zip in the caller's Files.
  *
@@ -7,6 +7,7 @@
  *
  * @spec openspec/changes/archive/2026-11-24-project-data-export/tasks.md#task-4.2
  */
+
 import axios from '@nextcloud/axios'
 import { generateUrl } from '@nextcloud/router'
 

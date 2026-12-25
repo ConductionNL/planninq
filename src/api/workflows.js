@@ -1,4 +1,4 @@
-/**
+/*!
  * Shared workflows (projects-templates-shared-workflow): plain OpenRegister
  * objects on the `workflow` schema, read by every signed-in user and written by
  * admins. Planninq's sync listener carries a change to every project on it, and
@@ -9,6 +9,7 @@
  *
  * @spec openspec/changes/archive/2026-11-24-projects-templates-shared-workflow/tasks.md#task-2.3
  */
+
 import axios from '@nextcloud/axios'
 import { generateUrl } from '@nextcloud/router'
 

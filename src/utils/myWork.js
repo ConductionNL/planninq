@@ -1,10 +1,11 @@
-/**
+/*!
  * Pure helpers for My tasks and the personal project order on the dashboard
  * (portfolio-my-work-dashboard). Free of Vue and the DOM so vitest covers them.
  *
  * SPDX-License-Identifier: EUPL-1.2
  * SPDX-FileCopyrightText: 2026 Conduction B.V.
  */
+
 import { CLOSED_STATUSES } from './portfolioHelpers.js'
 
 /** Priority order, urgent first; a task without a priority counts as normal. */

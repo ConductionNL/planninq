@@ -1,4 +1,4 @@
-/**
+/*!
  * The shared workflow of the component's `project`, read when the project
  * names one (projects-templates-shared-workflow); null otherwise.
  *
@@ -7,6 +7,7 @@
  *
  * @spec openspec/changes/archive/2026-11-24-projects-templates-shared-workflow/tasks.md#task-2.4
  */
+
 import { getWorkflow } from '../api/workflows.js'
 
 export default {

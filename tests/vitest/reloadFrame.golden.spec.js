@@ -1,4 +1,4 @@
-/**
+/*!
  * Golden test for the load frame of ProjectRoadmap, TaskForgeLinks,
  * ProjectFlow, ProjectsView and ReportPage: what runs when the component is
  * mounted and when the watched id changes, the names of every computed
@@ -10,6 +10,7 @@
  *
  * @spec exclude Golden test of the shared load frame; each component's spec covers what it loads.
  */
+
 import fs from 'node:fs'
 import path from 'node:path'
 import { describe, expect, it } from 'vitest'

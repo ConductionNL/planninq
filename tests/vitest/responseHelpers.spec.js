@@ -1,9 +1,10 @@
-/**
+/*!
  * Tests for the small response helpers: a tolerant JSON body and a list guard.
  *
  * SPDX-License-Identifier: EUPL-1.2
  * SPDX-FileCopyrightText: 2026 Conduction B.V.
  */
+
 import { describe, expect, it } from 'vitest'
 import { asList } from '../../src/utils/asList.js'
 import { responseBody } from '../../src/utils/responseBody.js'

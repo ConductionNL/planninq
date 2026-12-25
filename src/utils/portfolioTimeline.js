@@ -1,4 +1,4 @@
-/**
+/*!
  * Pure layout for the portfolio timeline (portfolio-status-overview,
  * section 3): one summary bar per project on a shared axis, sorted by start
  * date, a project opened into its phases and tasks, and dependency lines
@@ -7,6 +7,7 @@
  * SPDX-License-Identifier: EUPL-1.2
  * SPDX-FileCopyrightText: 2026 Conduction B.V.
  */
+
 import { BAR_HEIGHT, parseDay, PX_PER_DAY, ROW_GAP, statusColor, toScheduled } from './timelineHelpers.js'
 
 /**

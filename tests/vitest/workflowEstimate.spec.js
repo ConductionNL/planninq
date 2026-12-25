@@ -1,7 +1,8 @@
-/**
+/*!
  * SPDX-FileCopyrightText: 2026 Conduction B.V. <info@conduction.nl>
  * SPDX-License-Identifier: EUPL-1.2
  */
+
 /**
  * Vitest tests for the estimate a workflow sets: what a task card shows, what
  * TaskDetail offers and stores, and the project's workflow read once.

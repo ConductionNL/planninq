@@ -1,9 +1,10 @@
-/**
+/*!
  * SPDX-FileCopyrightText: 2026 Conduction B.V. <info@conduction.nl>
  * SPDX-License-Identifier: EUPL-1.2
  *
  * @spec openspec/specs/app-shell-and-data-store/spec.md
  */
+
 import { describe, expect, it } from 'vitest'
 import { shellPermissions } from '../../src/utils/shellPermissions.js'
 

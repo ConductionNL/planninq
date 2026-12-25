@@ -1,4 +1,4 @@
-/**
+/*!
  * Helpers for the timetable wish editor (timetabling-generator, section 3).
  *
  * A period key names one period of the school week grid, as in `wed-5`: the

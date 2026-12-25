@@ -1,4 +1,4 @@
-/**
+/*!
  * Pure helpers for project phases (planning-phase-gate-document): the phase
  * order, the keyboard reorder, the one write that closes a phase, the refusal
  * a close can meet, and the flag for a completed phase whose concluding
