@@ -59,23 +59,31 @@ final class MimeMessageParser {
 
 		$this->parts = ['text' => null, 'html' => null, 'attachments' => []];
 		$this->walk(headers: $headers, body: $body, depth: 0);
-		$parts = $this->parts;
 
-		return new IncomingMail(
-			uid: $uid,
-			message: [
-				'messageId' => trim((string)(self::first(headers: $headers, name: 'message-id') ?? '')),
-				'from' => (self::addresses(value: (string)(self::first(headers: $headers, name: 'from') ?? ''))[0] ?? ''),
-				'to' => self::addresses(value: implode(',', ($headers['to'] ?? []))),
-				'cc' => self::addresses(value: implode(',', ($headers['cc'] ?? []))),
-				'subject' => self::decodeHeader(value: (string)(self::first(headers: $headers, name: 'subject') ?? '')),
-				'textBody' => ($parts['text'] ?? ''),
-				'htmlBody' => ($parts['html'] ?? ''),
-				'authenticationResults' => self::first(headers: $headers, name: 'authentication-results'),
-				'attachments' => $parts['attachments'],
-			]
-		);
+		return new IncomingMail(uid: $uid, message: self::messageFields(headers: $headers, parts: $this->parts));
 	}//end parse()
+
+	/**
+	 * The fields of the incoming mail, read from its headers and the parts found in the body.
+	 *
+	 * @param array<string,array<int,string>> $headers The parsed headers.
+	 * @param array<string,mixed>             $parts   The text, html and attachments found.
+	 *
+	 * @return array<string,mixed>
+	 */
+	private static function messageFields(array $headers, array $parts): array {
+		return [
+			'messageId' => trim((string)(self::first(headers: $headers, name: 'message-id') ?? '')),
+			'from' => (self::addresses(value: (string)(self::first(headers: $headers, name: 'from') ?? ''))[0] ?? ''),
+			'to' => self::addresses(value: implode(',', ($headers['to'] ?? []))),
+			'cc' => self::addresses(value: implode(',', ($headers['cc'] ?? []))),
+			'subject' => self::decodeHeader(value: (string)(self::first(headers: $headers, name: 'subject') ?? '')),
+			'textBody' => ($parts['text'] ?? ''),
+			'htmlBody' => ($parts['html'] ?? ''),
+			'authenticationResults' => self::first(headers: $headers, name: 'authentication-results'),
+			'attachments' => $parts['attachments'],
+		];
+	}//end messageFields()
 
 	/**
 	 * The addresses in an address header, lower-cased, without display names.
@@ -125,19 +133,28 @@ final class MimeMessageParser {
 		$value   = (string)preg_replace('/(\?=)\s+(=\?)/', '$1$2', $value);
 		$decoded = (string)preg_replace_callback(
 			'/=\?([^?]+)\?([bBqQ])\?([^?]*)\?=/',
-			static function (array $word): string {
-				$charset = (string)preg_replace('/\*.*$/', '', $word[1]);
-				if (strtoupper($word[2]) === 'B') {
-					return (new MimeCharset())->utf8(text: (string)base64_decode($word[3], false), charset: $charset);
-				}
-
-				return (new MimeCharset())->utf8(text: quoted_printable_decode(str_replace('_', ' ', $word[3])), charset: $charset);
-			},
+			static fn (array $word): string => self::decodeWord(word: $word),
 			$value
 		);
 
 		return $decoded;
 	}//end decodeHeader()
+
+	/**
+	 * Decode one RFC 2047 encoded word to UTF-8.
+	 *
+	 * @param array<int,string> $word The match: the whole word, its charset, its encoding and its text.
+	 *
+	 * @return string
+	 */
+	private static function decodeWord(array $word): string {
+		$charset = (string)preg_replace('/\*.*$/', '', $word[1]);
+		if (strtoupper($word[2]) === 'B') {
+			return (new MimeCharset())->utf8(text: (string)base64_decode($word[3], false), charset: $charset);
+		}
+
+		return (new MimeCharset())->utf8(text: quoted_printable_decode(str_replace('_', ' ', $word[3])), charset: $charset);
+	}//end decodeWord()
 
 	/**
 	 * Walk one part: a multipart is read part by part, a leaf becomes a body or an attachment.
