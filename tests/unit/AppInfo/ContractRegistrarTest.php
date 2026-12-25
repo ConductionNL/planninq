@@ -26,13 +26,13 @@ use OCA\Planninq\Kernel\Contracts\TaskScopeResolverInterface;
 use OCA\Planninq\Listener\TaskScopeResolver;
 use OCA\Planninq\Service\ProjectMembershipService;
 use OCP\AppFramework\Bootstrap\IRegistrationContext;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 
 /**
  * Each Kernel contract is aliased to the class that implements it.
- *
- * @covers \OCA\Planninq\AppInfo\ContractRegistrar
  */
+#[CoversClass(\OCA\Planninq\AppInfo\ContractRegistrar::class)]
 final class ContractRegistrarTest extends TestCase {
 
 	/**

@@ -51,9 +51,9 @@ class ReleaseShipGuardListenerTest extends TestCase {
 	}//end setUp()
 
 	private function listener(string $actor = 'bob'): ReleaseShipGuardListener {
-		$user = $this->createMock(originalClassName: IUser::class);
+		$user = $this->createMock(type: IUser::class);
 		$user->method('getUID')->willReturn($actor);
-		$session = $this->createMock(originalClassName: IUserSession::class);
+		$session = $this->createMock(type: IUserSession::class);
 		$session->method('getUser')->willReturn($actor === '' ? null : $user);
 
 		return new ReleaseShipGuardListener(scopeResolver: $this->scopeResolver(), userSession: $session);

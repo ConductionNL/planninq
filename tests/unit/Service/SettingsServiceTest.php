@@ -108,13 +108,13 @@ class SettingsServiceTest extends TestCase {
 	protected function setUp(): void {
 		parent::setUp();
 
-		$this->appConfig = $this->createMock(originalClassName: IAppConfig::class);
-		$this->config = $this->createMock(originalClassName: IConfig::class);
-		$this->appManager = $this->createMock(originalClassName: IAppManager::class);
-		$this->container = $this->createMock(originalClassName: ContainerInterface::class);
-		$this->groupManager = $this->createMock(originalClassName: IGroupManager::class);
-		$this->userSession = $this->createMock(originalClassName: IUserSession::class);
-		$this->logger = $this->createMock(originalClassName: LoggerInterface::class);
+		$this->appConfig = $this->createMock(type: IAppConfig::class);
+		$this->config = $this->createMock(type: IConfig::class);
+		$this->appManager = $this->createMock(type: IAppManager::class);
+		$this->container = $this->createMock(type: ContainerInterface::class);
+		$this->groupManager = $this->createMock(type: IGroupManager::class);
+		$this->userSession = $this->createMock(type: IUserSession::class);
+		$this->logger = $this->createMock(type: LoggerInterface::class);
 
 		// Real (not mocked) collaborator: DueReminderWindowService is a
 		// behaviour-preserving move of the former private patchDueReminderWindow()
@@ -382,7 +382,7 @@ class SettingsServiceTest extends TestCase {
 
 		$user = null;
 		if ($uid !== null) {
-			$user = $this->createMock(originalClassName: IUser::class);
+			$user = $this->createMock(type: IUser::class);
 			$user->method('getUID')->willReturn($uid);
 		}
 
@@ -587,7 +587,7 @@ class SettingsServiceTest extends TestCase {
 	 */
 	public function testRunningTimerRoundTrips(): void {
 		$values = $this->userValues();
-		$user   = $this->createMock(originalClassName: IUser::class);
+		$user   = $this->createMock(type: IUser::class);
 		$user->method('getUID')->willReturn('anna');
 		$this->userSession->method('getUser')->willReturn($user);
 		$this->appManager->method('isInstalled')->willReturn(false);
@@ -615,7 +615,7 @@ class SettingsServiceTest extends TestCase {
 	 */
 	public function testDefaultViewRoundTrips(): void {
 		$values = $this->userValues();
-		$user   = $this->createMock(originalClassName: IUser::class);
+		$user   = $this->createMock(type: IUser::class);
 		$user->method('getUID')->willReturn('anna');
 		$this->userSession->method('getUser')->willReturn($user);
 		$this->appManager->method('isInstalled')->willReturn(false);
@@ -700,7 +700,7 @@ class SettingsServiceTest extends TestCase {
 	 * @return void
 	 */
 	public function testIsCurrentUserAdminReturnsTrueForAdmin(): void {
-		$user = $this->createMock(originalClassName: IUser::class);
+		$user = $this->createMock(type: IUser::class);
 		$user->method('getUID')->willReturn('admin');
 
 		$this->userSession->method('getUser')->willReturn($user);

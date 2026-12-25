@@ -25,6 +25,7 @@ namespace OCA\Planninq\Tests\Unit\Service;
 use OCA\OpenRegister\Contract\RegisterSchemaSlugs;
 use OCA\Planninq\Service\RiskScaleService;
 use OCP\App\IAppManager;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 use Psr\Container\ContainerInterface;
 use Psr\Log\NullLogger;
@@ -33,9 +34,8 @@ use RuntimeException;
 /**
  * Feeds a fixed set of scale documents and stored risk answers through
  * normalise() and conflict() and compares every answer with a recording.
- *
- * @covers \OCA\Planninq\Service\RiskScaleService
  */
+#[CoversClass(\OCA\Planninq\Service\RiskScaleService::class)]
 class RiskScaleServiceGoldenTest extends TestCase {
 
 	private const FIXTURE = __DIR__ . '/fixtures/risk-scale-service.golden.json';
@@ -218,9 +218,9 @@ class RiskScaleServiceGoldenTest extends TestCase {
 			}
 		};
 
-		$container = $this->createMock(originalClassName: ContainerInterface::class);
+		$container = $this->createMock(type: ContainerInterface::class);
 		$container->method('get')->willReturn($objects);
-		$appManager = $this->createMock(originalClassName: IAppManager::class);
+		$appManager = $this->createMock(type: IAppManager::class);
 		$appManager->method('isInstalled')->willReturn($installed);
 
 		return new RiskScaleService(container: $container, appManager: $appManager, logger: new NullLogger());

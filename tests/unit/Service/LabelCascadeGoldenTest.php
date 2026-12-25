@@ -27,14 +27,13 @@ namespace OCA\Planninq\Tests\Unit\Service;
 
 use OCA\OpenRegister\Contract\RegisterSchemaSlugs;
 use OCA\Planninq\Service\LabelService;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 use Psr\Container\ContainerInterface;
 use Psr\Log\LoggerInterface;
 use OCA\Planninq\Tests\Unit\Support\LegacyObjectArgs;
 
-/**
- * @covers \OCA\Planninq\Service\LabelService
- */
+#[CoversClass(\OCA\Planninq\Service\LabelService::class)]
 final class LabelCascadeGoldenTest extends TestCase {
 
 	private const FIXTURE = __DIR__ . '/../../fixtures/labelCascade.golden.json';
@@ -157,14 +156,14 @@ final class LabelCascadeGoldenTest extends TestCase {
 			}
 		};
 
-		$container = $this->createMock(originalClassName: ContainerInterface::class);
+		$container = $this->createMock(type: ContainerInterface::class);
 		if ($orThere === true) {
 			$container->method('get')->willReturn($objects);
 		} else {
 			$container->method('get')->willThrowException(new \RuntimeException('no OpenRegister'));
 		}
 
-		$logger = $this->createMock(originalClassName: LoggerInterface::class);
+		$logger = $this->createMock(type: LoggerInterface::class);
 		foreach (['info', 'warning', 'error'] as $level) {
 			$logger->method($level)->willReturnCallback(
 				static function (string $message, array $context = []) use (&$calls, $level): void {

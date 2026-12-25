@@ -53,13 +53,13 @@ class TaskReportReadersListenerTest extends TestCase {
 	}//end setUp()
 
 	private function listener(): TaskReportReadersListener {
-		$apps = $this->createMock(originalClassName: IAppManager::class);
+		$apps = $this->createMock(type: IAppManager::class);
 		$apps->method('isInstalled')->willReturn(true);
 		$readers = new TaskReportReaderService(
 			membership: $this->membershipService(),
 			container: $this->container(),
 			appManager: $apps,
-			logger: $this->createMock(originalClassName: LoggerInterface::class)
+			logger: $this->createMock(type: LoggerInterface::class)
 		);
 
 		return new TaskReportReadersListener(membership: $this->membershipService(), scopeResolver: $this->scopeResolver(), readers: $readers);

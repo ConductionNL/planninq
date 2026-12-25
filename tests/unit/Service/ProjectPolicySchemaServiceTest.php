@@ -121,7 +121,7 @@ class ProjectPolicySchemaServiceTest extends TestCase {
 			// phpcs:enable
 		};
 
-		$container = $this->createMock(originalClassName: ContainerInterface::class);
+		$container = $this->createMock(type: ContainerInterface::class);
 		$container->method('get')->willReturnCallback(
 			static fn (string $id): object => match ($id) {
 				'OCA\\OpenRegister\\Db\\RegisterMapper' => $registerMapper,
@@ -129,10 +129,10 @@ class ProjectPolicySchemaServiceTest extends TestCase {
 				default => throw new \RuntimeException('unexpected service: ' . $id),
 			}
 		);
-		$appManager = $this->createMock(originalClassName: IAppManager::class);
+		$appManager = $this->createMock(type: IAppManager::class);
 		$appManager->method('isInstalled')->willReturn(true);
 
-		return new ProjectPolicySchemaService(appManager: $appManager, container: $container, logger: $this->createMock(originalClassName: LoggerInterface::class));
+		return new ProjectPolicySchemaService(appManager: $appManager, container: $container, logger: $this->createMock(type: LoggerInterface::class));
 	}//end service()
 
 	/**
@@ -202,9 +202,9 @@ class ProjectPolicySchemaServiceTest extends TestCase {
 		// The import rewrites the live schema from the register file.
 		$this->setUp();
 
-		$policy = $this->createMock(originalClassName: CreationPolicyService::class);
+		$policy = $this->createMock(type: CreationPolicyService::class);
 		$policy->method('reviewerGroups')->willReturn(['projectleiders']);
-		(new ApplyProjectPolicy(policy: $policy, policySchema: $service))->run($this->createMock(originalClassName: IOutput::class));
+		(new ApplyProjectPolicy(policy: $policy, policySchema: $service))->run($this->createMock(type: IOutput::class));
 
 		self::assertSame(['admin', 'projectleiders'], $this->schemas[10]->getConfiguration()['x-openregister-lifecycle']['transitions']['approve']['authorization']);
 	}//end testTheRepairStepReappliesThePatchAfterAnImport()
@@ -226,11 +226,11 @@ class ProjectPolicySchemaServiceTest extends TestCase {
 	 * @return void
 	 */
 	public function testAFailingSchemaMapperIsLoggedAndWritesNothing(): void {
-		$container = $this->createMock(originalClassName: ContainerInterface::class);
+		$container = $this->createMock(type: ContainerInterface::class);
 		$container->method('get')->willThrowException(new \RuntimeException('no schema mapper'));
-		$appManager = $this->createMock(originalClassName: IAppManager::class);
+		$appManager = $this->createMock(type: IAppManager::class);
 		$appManager->method('isInstalled')->willReturn(true);
-		$logger = $this->createMock(originalClassName: LoggerInterface::class);
+		$logger = $this->createMock(type: LoggerInterface::class);
 		$logger->expects($this->once())->method('warning')->with(
 			'Planninq: failed to write the project reviewers',
 			['exception' => 'no schema mapper']

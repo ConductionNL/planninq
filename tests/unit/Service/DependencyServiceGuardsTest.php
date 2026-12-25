@@ -34,6 +34,8 @@ use OCA\Planninq\Service\DependencyService;
 use OCP\App\IAppManager;
 use OCP\IUser;
 use OCP\IUserSession;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\UsesClass;
 use PHPUnit\Framework\TestCase;
 use Psr\Container\ContainerInterface;
 use Psr\Log\LoggerInterface;
@@ -43,11 +45,10 @@ use OCA\OpenRegister\Kernel\Contracts\Value\ObjectSaveOptions;
 
 /**
  * Tests for the guards in DependencyService.
- *
- * @covers \OCA\Planninq\Service\DependencyService
- * @uses   \OCA\Planninq\Service\DependencyRepository
- * @uses   \OCA\Planninq\Exception\DependencyValidationException
  */
+#[CoversClass(\OCA\Planninq\Service\DependencyService::class)]
+#[UsesClass(\OCA\Planninq\Service\DependencyRepository::class)]
+#[UsesClass(\OCA\Planninq\Exception\DependencyValidationException::class)]
 class DependencyServiceGuardsTest extends TestCase {
 
 	/**
@@ -60,19 +61,19 @@ class DependencyServiceGuardsTest extends TestCase {
 	 * @return DependencyService
 	 */
 	private function service(object $objects, string $uid = 'carol', ?LoggerInterface $logger = null): DependencyService {
-		$container = $this->createMock(originalClassName: ContainerInterface::class);
+		$container = $this->createMock(type: ContainerInterface::class);
 		$container->method('get')->willReturn($objects);
-		$appManager = $this->createMock(originalClassName: IAppManager::class);
+		$appManager = $this->createMock(type: IAppManager::class);
 		$appManager->method('isInstalled')->willReturn(true);
-		$logger = ($logger ?? $this->createMock(originalClassName: LoggerInterface::class));
+		$logger = ($logger ?? $this->createMock(type: LoggerInterface::class));
 
 		$user = null;
 		if ($uid !== '') {
-			$user = $this->createMock(originalClassName: IUser::class);
+			$user = $this->createMock(type: IUser::class);
 			$user->method('getUID')->willReturn($uid);
 		}
 
-		$session = $this->createMock(originalClassName: IUserSession::class);
+		$session = $this->createMock(type: IUserSession::class);
 		$session->method('getUser')->willReturn($user);
 
 		return new DependencyService(
@@ -258,15 +259,15 @@ class DependencyServiceGuardsTest extends TestCase {
 	 * @return void
 	 */
 	public function testTheCascadeForAnEmptyTaskIdRemovesNothing(): void {
-		$container = $this->createMock(originalClassName: ContainerInterface::class);
+		$container = $this->createMock(type: ContainerInterface::class);
 		$container->expects(self::never())->method('get');
-		$appManager = $this->createMock(originalClassName: IAppManager::class);
-		$logger = $this->createMock(originalClassName: LoggerInterface::class);
+		$appManager = $this->createMock(type: IAppManager::class);
+		$logger = $this->createMock(type: LoggerInterface::class);
 
 		$service = new DependencyService(
 			repository: new DependencyRepository(container: $container, logger: $logger, appManager: $appManager),
 			graph: new DependencyGraph(),
-			userSession: $this->createMock(originalClassName: IUserSession::class),
+			userSession: $this->createMock(type: IUserSession::class),
 			logger: $logger,
 		);
 
@@ -288,7 +289,7 @@ class DependencyServiceGuardsTest extends TestCase {
 		self::assertSame(1, $this->service(objects: $objects)->removeEdgesForTask('A'));
 		self::assertSame(['e-2'], $objects->deleted);
 
-		$logger = $this->createMock(originalClassName: LoggerInterface::class);
+		$logger = $this->createMock(type: LoggerInterface::class);
 		$logger->expects(self::never())->method('info');
 		$untouched = $this->objects(edges: [['blocker' => 'A', 'blocked' => 'B']]);
 		self::assertSame(0, $this->service(objects: $untouched, logger: $logger)->removeEdgesForTask('A'));

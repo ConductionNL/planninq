@@ -48,20 +48,20 @@ use OCA\Planninq\Service\SettingsService;
 use OCA\Planninq\Tests\Unit\Support\InMemoryObjectService;
 use OCP\App\IAppManager;
 use OCP\Migration\IOutput;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\UsesClass;
 use PHPUnit\Framework\TestCase;
 use Psr\Container\ContainerInterface;
 use Psr\Log\LoggerInterface;
 
-/**
- * @covers \OCA\Planninq\Repair\BackfillProjectMembers
- * @covers \OCA\Planninq\Service\RegisterImportService
- * @uses   \OCA\Planninq\Service\OpenRegisterAppImport
- * @uses \OCA\Planninq\Repair\InitializeSettings
- * @uses \OCA\Planninq\Service\ProjectMembershipService
- * @uses   \OCA\Planninq\Listener\TaskScopeResolver
- * @uses   \OCA\Planninq\Service\ObjectRows
- * @uses \OCA\Planninq\Service\SystemObjectReader
- */
+#[CoversClass(\OCA\Planninq\Repair\BackfillProjectMembers::class)]
+#[CoversClass(\OCA\Planninq\Service\RegisterImportService::class)]
+#[UsesClass(\OCA\Planninq\Service\OpenRegisterAppImport::class)]
+#[UsesClass(\OCA\Planninq\Repair\InitializeSettings::class)]
+#[UsesClass(\OCA\Planninq\Service\ProjectMembershipService::class)]
+#[UsesClass(\OCA\Planninq\Listener\TaskScopeResolver::class)]
+#[UsesClass(\OCA\Planninq\Service\ObjectRows::class)]
+#[UsesClass(\OCA\Planninq\Service\SystemObjectReader::class)]
 class BackfillAfterRegisterImportTest extends TestCase {
 
 	/**
@@ -202,8 +202,8 @@ class BackfillAfterRegisterImportTest extends TestCase {
 		};
 
 		$objects = $this->objects;
-		$container = $this->createMock(originalClassName: ContainerInterface::class);
-		$scope = new TaskScopeResolver(container: $container, logger: $this->createMock(originalClassName: LoggerInterface::class));
+		$container = $this->createMock(type: ContainerInterface::class);
+		$scope = new TaskScopeResolver(container: $container, logger: $this->createMock(type: LoggerInterface::class));
 		$container->method('get')->willReturnCallback(
 			static fn (string $id): object => match ($id) {
 				'OCA\\OpenRegister\\Db\\RegisterMapper' => $registers,
@@ -224,14 +224,14 @@ class BackfillAfterRegisterImportTest extends TestCase {
 	 * @return void
 	 */
 	private function upgrade(): void {
-		$output = $this->createMock(originalClassName: IOutput::class);
+		$output = $this->createMock(type: IOutput::class);
 		$output->method('warning')->willReturnCallback(function (string $message): void {
 			$this->warnings[] = $message;
 		});
 
-		$settings = $this->createMock(originalClassName: SettingsService::class);
+		$settings = $this->createMock(type: SettingsService::class);
 		$settings->method('isOpenRegisterAvailable')->willReturn(true);
-		$logger = $this->createMock(originalClassName: LoggerInterface::class);
+		$logger = $this->createMock(type: LoggerInterface::class);
 		$container = $this->container();
 
 		// What MigrateRegisterSlug does before the import: a system read of the register.
@@ -262,7 +262,7 @@ class BackfillAfterRegisterImportTest extends TestCase {
 	 * @return IAppManager
 	 */
 	private function appManager(): IAppManager {
-		$appManager = $this->createMock(originalClassName: IAppManager::class);
+		$appManager = $this->createMock(type: IAppManager::class);
 		$appManager->method('isInstalled')->willReturn(true);
 		return $appManager;
 	}//end appManager()
@@ -313,7 +313,7 @@ class BackfillAfterRegisterImportTest extends TestCase {
 		self::assertSame(['alice', 'bob'], ($this->objects->rows['column']['ca']['members'] ?? null));
 
 		// The container carries the real schema check: a project reads as a project and not as a task.
-		$membership = new ProjectMembershipService(container: $this->container(), appManager: $this->appManager(), logger: $this->createMock(originalClassName: LoggerInterface::class));
+		$membership = new ProjectMembershipService(container: $this->container(), appManager: $this->appManager(), logger: $this->createMock(type: LoggerInterface::class));
 		self::assertNotNull($membership->objectData(schema: 'project', id: 'proj-a'));
 		self::assertNull($membership->objectData(schema: 'task', id: 'proj-a'));
 	}//end testTheBackfillReadsTheRegisterTheImportJustWrote()

@@ -25,13 +25,13 @@ use OCA\Planninq\Service\MailIntake\MailboxConnectionTest;
 use OCA\Planninq\Service\SettingsService;
 use OCP\AppFramework\Http;
 use OCP\IRequest;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 
 /**
  * The connection test is the admin's alone.
- *
- * @covers \OCA\Planninq\Controller\MailIntakeController
  */
+#[CoversClass(\OCA\Planninq\Controller\MailIntakeController::class)]
 class MailIntakeControllerTest extends TestCase {
 
 	/**

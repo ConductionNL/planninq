@@ -31,15 +31,15 @@ use OCA\Planninq\Event\TimetableActivitiesQueryEvent;
 use OCA\Planninq\Event\TimetableSessionsQueryEvent;
 use OCA\Planninq\Event\TimetableUpsertRequestedEvent;
 use OCP\EventDispatcher\Event;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 
 /**
  * Tests for the timetable events.
- *
- * @covers \OCA\Planninq\Event\TimetableActivitiesQueryEvent
- * @covers \OCA\Planninq\Event\TimetableSessionsQueryEvent
- * @covers \OCA\Planninq\Event\TimetableUpsertRequestedEvent
  */
+#[CoversClass(\OCA\Planninq\Event\TimetableActivitiesQueryEvent::class)]
+#[CoversClass(\OCA\Planninq\Event\TimetableSessionsQueryEvent::class)]
+#[CoversClass(\OCA\Planninq\Event\TimetableUpsertRequestedEvent::class)]
 class TimetableEventsTest extends TestCase {
 
 	/**

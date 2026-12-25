@@ -69,7 +69,7 @@ class TimetableSessionServiceTest extends TestCase {
 		parent::setUp();
 
 		$this->objectService = new InMemoryTimetableObjectService();
-		$container = $this->createMock(originalClassName: ContainerInterface::class);
+		$container = $this->createMock(type: ContainerInterface::class);
 		$container->method('get')->willReturn($this->objectService);
 
 		$this->service = new TimetableSessionService(container: $container, logger: new NullLogger());
@@ -524,7 +524,7 @@ class TimetableSessionServiceTest extends TestCase {
 	 * @return void
 	 */
 	public function testAllInvalidBatchDoesNotTouchOpenRegister(): void {
-		$container = $this->createMock(originalClassName: ContainerInterface::class);
+		$container = $this->createMock(type: ContainerInterface::class);
 		$container->expects($this->never())->method('get');
 		$service = new TimetableSessionService(container: $container, logger: new NullLogger());
 
@@ -670,7 +670,7 @@ class TimetableSessionServiceTest extends TestCase {
 	 * @return void
 	 */
 	public function testMissingOpenRegisterIsAnError(): void {
-		$container = $this->createMock(originalClassName: ContainerInterface::class);
+		$container = $this->createMock(type: ContainerInterface::class);
 		$container->method('get')->willThrowException(new RuntimeException('no such service'));
 		$service = new TimetableSessionService(container: $container, logger: new NullLogger());
 

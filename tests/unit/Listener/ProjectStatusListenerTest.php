@@ -98,15 +98,15 @@ class ProjectStatusListenerTest extends TestCase {
 	}//end setUp()
 
 	private function listener(string $actor, bool $isAdmin = false): ProjectStatusListener {
-		$user = $this->createMock(originalClassName: IUser::class);
+		$user = $this->createMock(type: IUser::class);
 		$user->method('getUID')->willReturn($actor);
-		$session = $this->createMock(originalClassName: IUserSession::class);
+		$session = $this->createMock(type: IUserSession::class);
 		$session->method('getUser')->willReturn($actor === '' ? null : $user);
-		$groups = $this->createMock(originalClassName: IGroupManager::class);
+		$groups = $this->createMock(type: IGroupManager::class);
 		$groups->method('isAdmin')->willReturnCallback(static fn (string $uid): bool => ($isAdmin === true && $uid === $actor));
 
 		$membership = $this->membershipService();
-		$logger     = $this->createMock(originalClassName: LoggerInterface::class);
+		$logger     = $this->createMock(type: LoggerInterface::class);
 
 		return new ProjectStatusListener(
 			health: new ProjectHealthService(membership: $membership, container: $this->container(), logger: $logger),
