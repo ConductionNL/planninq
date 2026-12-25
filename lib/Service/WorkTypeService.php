@@ -179,22 +179,12 @@ class WorkTypeService {
 	 */
 	public function renameEntries(string $from, string $to): int {
 		$objectService = $this->objects->objectService();
-		if ($objectService === null || $from === '' || $to === '' || $from === $to) {
+		if ($objectService === null || self::namesDiffer(from: $from, to: $to) === false) {
 			return 0;
 		}
 
-		$results = $objectService->searchObjectsBySlug(
-			target: new RegisterSchemaSlugs(register: ProjectMembershipService::REGISTER, schema: self::SCHEMA),
-			filters: ['workType' => $from],
-			_rbac: false,
-			_multitenancy: false
-		);
-		if (is_array($results) === true && array_key_exists('results', $results) === true) {
-			$results = (array)$results['results'];
-		}
-
 		$renamed = 0;
-		foreach ((array)$results as $row) {
+		foreach (self::entriesNamed(objectService: $objectService, name: $from) as $row) {
 			$renamed += $this->renameOne(objectService: $objectService, row: $row, from: $from, to: $to);
 		}
 
@@ -202,6 +192,40 @@ class WorkTypeService {
 
 		return $renamed;
 	}//end renameEntries()
+
+	/**
+	 * Whether two names are both set and different.
+	 *
+	 * @param string $from The old name.
+	 * @param string $to   The new name.
+	 *
+	 * @return bool
+	 */
+	private static function namesDiffer(string $from, string $to): bool {
+		return $from !== '' && $to !== '' && $from !== $to;
+	}//end namesDiffer()
+
+	/**
+	 * Every time entry carrying this work type, read as the system across all organisations.
+	 *
+	 * @param object $objectService OpenRegister's object service.
+	 * @param string $name          The work type.
+	 *
+	 * @return array<mixed>
+	 */
+	private static function entriesNamed(object $objectService, string $name): array {
+		$results = $objectService->searchObjectsBySlug(
+			target: new RegisterSchemaSlugs(register: ProjectMembershipService::REGISTER, schema: self::SCHEMA),
+			filters: ['workType' => $name],
+			_rbac: false,
+			_multitenancy: false
+		);
+		if (is_array($results) === true && array_key_exists('results', $results) === true) {
+			$results = (array)$results['results'];
+		}
+
+		return (array)$results;
+	}//end entriesNamed()
 
 	/**
 	 * Rename one entry; 1 when written, 0 when skipped or refused.
