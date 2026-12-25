@@ -247,10 +247,7 @@ class LoggedHoursMover {
 	private function createOwnerEntry(object $objectService, array $row): string {
 		$created = $objectService->saveObject(
 			object: $this->ownerEntry(data: $row['data']),
-			options: new ObjectSaveOptions(
-				target: new ObjectFindTarget(register: self::OWNER_REGISTER, schema: self::OWNER_SCHEMA),
-				uuid: self::ownerUuid(plannedId: $row['id'])
-			),
+			options: self::ownerSaveOptions(plannedId: $row['id']),
 			_rbac: false,
 			_multitenancy: false
 		);
@@ -261,6 +258,20 @@ class LoggedHoursMover {
 
 		return $ownerId;
 	}//end createOwnerEntry()
+
+	/**
+	 * Where the humaniq entry of a planned entry is saved: the owner schema, under a uuid derived from the planned entry.
+	 *
+	 * @param string $plannedId The planninq entry's id.
+	 *
+	 * @return ObjectSaveOptions
+	 */
+	private static function ownerSaveOptions(string $plannedId): ObjectSaveOptions {
+		return new ObjectSaveOptions(
+			target: new ObjectFindTarget(register: self::OWNER_REGISTER, schema: self::OWNER_SCHEMA),
+			uuid: self::ownerUuid(plannedId: $plannedId)
+		);
+	}//end ownerSaveOptions()
 
 	/**
 	 * Save the planninq row, which now references its humaniq entry, silently.
