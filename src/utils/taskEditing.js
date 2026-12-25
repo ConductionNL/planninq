@@ -92,7 +92,18 @@ export function editPatch(task, draft) {
 	if (draft && 'dueDate' in draft) {
 		Object.assign(patch, datesPatch(task, draft))
 	}
-	return Object.assign(patch, peoplePatch(task, draft, patch))
+	return Object.assign(patch, peoplePatch(draft, { task, patch }))
+}
+
+/**
+ * One editable field of the dialog's values, the title trimmed.
+ *
+ * @param {object} draft The dialog's values.
+ * @param {string} field The field name.
+ * @return {string|number|boolean} The value, empty when the dialog has none.
+ */
+function draftValue(draft, field) {
+	return field === 'title' ? String(draft?.[field] ?? '').trim() : (draft?.[field] ?? '')
 }
 
 /**
@@ -105,7 +116,7 @@ export function editPatch(task, draft) {
 function changedFields(task, draft) {
 	const patch = {}
 	for (const field of EDITABLE_FIELDS) {
-		const value = field === 'title' ? String(draft?.[field] ?? '').trim() : (draft?.[field] ?? '')
+		const value = draftValue(draft, field)
 		if (value !== (task?.[field] ?? '')) {
 			patch[field] = value
 		}
@@ -116,12 +127,12 @@ function changedFields(task, draft) {
 /**
  * The responsible and shared-with changes, only when the dialog showed people.
  *
- * @param {object} task  The stored task.
  * @param {object} draft The dialog's values.
- * @param {object} patch The changes collected so far.
+ * @param {{task: object, patch: object}} edit The stored task and the changes collected so far.
  * @return {object}
  */
-function peoplePatch(task, draft, patch) {
+function peoplePatch(draft, edit) {
+	const { task, patch } = edit
 	if (!draft || !('assignedTo' in draft)) {
 		return {}
 	}

@@ -218,7 +218,7 @@ class BoardOrderService {
 		$status = $this->statusOf(column: $target);
 
 		$cards = $this->membership->rows(schema: 'task', filters: ['column' => $columnId]);
-		$this->moveCards(cards: $cards, projectId: $projectId, targetId: $targetId, status: $status);
+		$this->moveCards(cards: $cards, target: ['projectId' => $projectId, 'columnId' => $targetId, 'status' => $status]);
 		$this->deleteColumn(columnId: $columnId);
 
 		return count($cards);
@@ -227,15 +227,15 @@ class BoardOrderService {
 	/**
 	 * Move cards to the bottom of the target lane, taking over the lane's status.
 	 *
-	 * @param array<int,array<string,mixed>> $cards     The cards to move.
-	 * @param string                         $projectId The project the cards belong to.
-	 * @param string|null                    $targetId  The lane they move to, null for the backlog.
-	 * @param string|null                    $status    The status of the target lane, null when it sets none.
+	 * @param array<int,array<string,mixed>>                                      $cards  The cards to move.
+	 * @param array{projectId: string, columnId: string|null, status: string|null} $target The project, target lane (null: backlog), status.
 	 *
 	 * @return void
 	 */
-	private function moveCards(array $cards, string $projectId, ?string $targetId, ?string $status): void {
-		$next = $this->bottomOf(projectId: $projectId, columnId: $targetId);
+	private function moveCards(array $cards, array $target): void {
+		$targetId = $target['columnId'];
+		$status   = $target['status'];
+		$next     = $this->bottomOf(projectId: $target['projectId'], columnId: $targetId);
 		foreach ($cards as $card) {
 			$next  += self::ORDER_STEP;
 			$fields = ['column' => $targetId, 'columnOrder' => $next];

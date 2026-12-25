@@ -253,13 +253,13 @@ class WorkItemKeyService {
 				return [];
 			}
 
-			$next = $this->counterStart(project: $project, projectId: $projectId, key: $key);
+			$next = $this->counterStart(project: $project, scope: ['projectId' => $projectId, 'key' => $key]);
 			$keys = [];
 			for ($offset = 0; $offset < $count; $offset++) {
 				$keys[] = $key . '-' . ($next + $offset);
 			}
 
-			$this->storeCounter(project: $project, projectId: $projectId, value: ($next + $count));
+			$this->storeCounter(project: $project, counter: ['projectId' => $projectId, 'value' => ($next + $count)]);
 
 			return $keys;
 		} finally {
@@ -270,16 +270,15 @@ class WorkItemKeyService {
 	/**
 	 * First number to hand out: the stored counter, or one past the highest used.
 	 *
-	 * @param array<string,mixed> $project   The project data.
-	 * @param string              $projectId The project UUID.
-	 * @param string              $key       The normalised project key.
+	 * @param array<string,mixed>                $project The project data.
+	 * @param array{projectId: string, key: string} $scope   The project UUID and its normalised key.
 	 *
 	 * @return int The first number.
 	 */
-	private function counterStart(array $project, string $projectId, string $key): int {
+	private function counterStart(array $project, array $scope): int {
 		$next = (int)($project[self::COUNTER] ?? 0);
 		if ($next < 1) {
-			$next = ($this->highestNumber(projectId: $projectId, key: $key) + 1);
+			$next = ($this->highestNumber(projectId: $scope['projectId'], key: $scope['key']) + 1);
 		}
 
 		return $next;
@@ -288,13 +287,14 @@ class WorkItemKeyService {
 	/**
 	 * Write the project's counter without re-triggering the counter listener.
 	 *
-	 * @param array<string,mixed> $project   The project data.
-	 * @param string              $projectId The project UUID.
-	 * @param int                 $value     The new counter value.
+	 * @param array<string,mixed>                $project The project data.
+	 * @param array{projectId: string, value: int} $counter The project UUID and the new counter value.
 	 *
 	 * @return void
 	 */
-	private function storeCounter(array $project, string $projectId, int $value): void {
+	private function storeCounter(array $project, array $counter): void {
+		$projectId = $counter['projectId'];
+		$value     = $counter['value'];
 		self::$counterWrites[$projectId] = true;
 		try {
 			$this->writeAsSystem(
