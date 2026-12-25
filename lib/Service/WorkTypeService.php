@@ -108,22 +108,60 @@ class WorkTypeService {
 	 * @spec openspec/changes/archive/2026-11-24-time-timer-and-work-type/tasks.md#task-2.1
 	 */
 	public function rename(mixed $value): ?array {
+		$pair = self::namePair(value: $value);
+		if ($pair === null || self::isValidRename(from: $pair['from'], to: $pair['to']) === false) {
+			return null;
+		}
+
+		return $pair;
+	}//end rename()
+
+	/**
+	 * The trimmed `from` and `to` names of a rename value, or null when either is not a string.
+	 *
+	 * @param mixed $value `{from, to}` or its JSON.
+	 *
+	 * @return array{from:string,to:string}|null
+	 */
+	private static function namePair(mixed $value): ?array {
+		$value = self::decodedObject(value: $value);
+		if (is_string($value['from'] ?? null) === false || is_string($value['to'] ?? null) === false) {
+			return null;
+		}
+
+		return ['from' => trim($value['from']), 'to' => trim($value['to'])];
+	}//end namePair()
+
+	/**
+	 * A rename value as an array: decoded when it is JSON, empty when it is not an object.
+	 *
+	 * @param mixed $value `{from, to}` or its JSON.
+	 *
+	 * @return array<mixed>
+	 */
+	private static function decodedObject(mixed $value): array {
 		if (is_string($value) === true) {
 			$value = json_decode($value, true);
 		}
 
-		if (is_array($value) === false || is_string($value['from'] ?? null) === false || is_string($value['to'] ?? null) === false) {
-			return null;
+		if (is_array($value) === false) {
+			return [];
 		}
 
-		$from = trim($value['from']);
-		$to   = trim($value['to']);
-		if ($from === '' || $to === '' || $from === $to || mb_strlen($to) > self::MAX_NAME_LENGTH) {
-			return null;
-		}
+		return $value;
+	}//end decodedObject()
 
-		return ['from' => $from, 'to' => $to];
-	}//end rename()
+	/**
+	 * Whether two trimmed names make a rename: both set, different, and the new one not too long.
+	 *
+	 * @param string $from The old name.
+	 * @param string $to   The new name.
+	 *
+	 * @return bool
+	 */
+	private static function isValidRename(string $from, string $to): bool {
+		return $from !== '' && $to !== '' && $from !== $to && mb_strlen($to) <= self::MAX_NAME_LENGTH;
+	}//end isValidRename()
 
 	/**
 	 * Write the new name on every time entry that carries the old one.
