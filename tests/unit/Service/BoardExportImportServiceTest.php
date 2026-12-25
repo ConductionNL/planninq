@@ -38,6 +38,8 @@ use OCA\Planninq\Service\SettingsService;
 use OCA\Planninq\Tests\Unit\Support\InMemoryObjectService;
 use OCP\App\IAppManager;
 use OCP\IUserManager;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\UsesClass;
 use PHPUnit\Framework\TestCase;
 use Psr\Container\ContainerInterface;
 use Psr\Log\LoggerInterface;
@@ -45,12 +47,11 @@ use RuntimeException;
 
 /**
  * The import writes the project, then its columns in order, then each task in its column with its status.
- *
- * @covers \OCA\Planninq\Service\BoardExportImportService
- * @uses   \OCA\Planninq\Service\BoardExportMapper
- * @uses   \OCA\Planninq\Service\BoardColumnService
- * @uses \OCA\Planninq\Service\OpenRegisterObjects
  */
+#[CoversClass(\OCA\Planninq\Service\BoardExportImportService::class)]
+#[UsesClass(\OCA\Planninq\Service\BoardExportMapper::class)]
+#[UsesClass(\OCA\Planninq\Service\BoardColumnService::class)]
+#[UsesClass(\OCA\Planninq\Service\OpenRegisterObjects::class)]
 class BoardExportImportServiceTest extends TestCase {
 
 	/**
@@ -84,7 +85,7 @@ class BoardExportImportServiceTest extends TestCase {
 			appManager: $this->createMock(IAppManager::class)
 		);
 
-		$installed = $this->createMock(originalClassName: IAppManager::class);
+		$installed = $this->createMock(type: IAppManager::class);
 		$installed->method('isInstalled')->willReturn($openRegister);
 		$objects = new OpenRegisterObjects(appManager: $installed, container: $container);
 

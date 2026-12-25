@@ -85,9 +85,9 @@ class TimetableControllerTest extends TestCase {
 	protected function setUp(): void {
 		parent::setUp();
 
-		$this->request = $this->createMock(originalClassName: IRequest::class);
-		$this->userSession = $this->createMock(originalClassName: IUserSession::class);
-		$this->settingsService = $this->createMock(originalClassName: SettingsService::class);
+		$this->request = $this->createMock(type: IRequest::class);
+		$this->userSession = $this->createMock(type: IUserSession::class);
+		$this->settingsService = $this->createMock(type: SettingsService::class);
 		$this->objectService = new InMemoryTimetableObjectService();
 
 	}//end setUp()
@@ -101,7 +101,7 @@ class TimetableControllerTest extends TestCase {
 	 */
 	private function controller(?ContainerInterface $container = null): TimetableController {
 		if ($container === null) {
-			$container = $this->createMock(originalClassName: ContainerInterface::class);
+			$container = $this->createMock(type: ContainerInterface::class);
 			$container->method('get')->willReturn($this->objectService);
 		}
 
@@ -120,7 +120,7 @@ class TimetableControllerTest extends TestCase {
 	 * @return void
 	 */
 	private function signIn(): void {
-		$user = $this->createMock(originalClassName: IUser::class);
+		$user = $this->createMock(type: IUser::class);
 		$user->method('getUID')->willReturn('jan');
 		$this->userSession->method('getUser')->willReturn($user);
 
@@ -194,7 +194,7 @@ class TimetableControllerTest extends TestCase {
 	 */
 	public function testReadWithoutOpenRegisterIsUnavailable(): void {
 		$this->signIn();
-		$container = $this->createMock(originalClassName: ContainerInterface::class);
+		$container = $this->createMock(type: ContainerInterface::class);
 		$container->method('get')->willThrowException(new RuntimeException('absent'));
 
 		$response = $this->controller(container: $container)->sessions(cohortId: 'c-1');
@@ -348,7 +348,7 @@ class TimetableControllerTest extends TestCase {
 				['sessions', null, [['externalRef' => 'zm-1', 'subject' => 'Wiskunde', 'startsAt' => '2026-09-28T09:00:00+02:00', 'endsAt' => '2026-09-28T09:50:00+02:00']]],
 			]
 		);
-		$container = $this->createMock(originalClassName: ContainerInterface::class);
+		$container = $this->createMock(type: ContainerInterface::class);
 		$container->method('get')->willThrowException(new RuntimeException('absent'));
 
 		$response = $this->controller(container: $container)->upsert();
@@ -371,7 +371,7 @@ class TimetableControllerTest extends TestCase {
 				['sessions', null, [['externalRef' => 'zm-1']]],
 			]
 		);
-		$sessions = $this->createMock(originalClassName: TimetableSessionService::class);
+		$sessions = $this->createMock(type: TimetableSessionService::class);
 		$sessions->expects($this->once())->method('upsert')
 			->with('roster-zermelo', [['externalRef' => 'zm-1']])
 			->willThrowException(new \InvalidArgumentException('A timetable delivery needs a source system.'));
@@ -430,7 +430,7 @@ class TimetableControllerTest extends TestCase {
 				['to', null, '2026-10-11T23:59:59+02:00'],
 			]
 		);
-		$container = $this->createMock(originalClassName: ContainerInterface::class);
+		$container = $this->createMock(type: ContainerInterface::class);
 		$container->method('get')->willThrowException(new RuntimeException('absent'));
 
 		$response = $this->controller(container: $container)->publish();

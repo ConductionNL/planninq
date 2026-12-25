@@ -62,6 +62,15 @@ class EmailOptInRecipientResolverSwitchesTest extends TestCase {
 	}//end resolvers()
 
 	/**
+	 * The resolvers alone, for tests that do not read the in-app switch.
+	 *
+	 * @return array<string,array{0:class-string}>
+	 */
+	public static function resolverClasses(): array {
+		return array_map(static fn (array $row): array => [$row[0]], self::resolvers());
+	}//end resolverClasses()
+
+	/**
 	 * The resolver asks the email switch (default off) and its own in-app
 	 * switch (default on) of the assignee in planninq, then their account once.
 	 *
@@ -99,7 +108,7 @@ class EmailOptInRecipientResolverSwitchesTest extends TestCase {
 	 *
 	 * @return void
 	 */
-	#[DataProvider('resolvers')]
+	#[DataProvider('resolverClasses')]
 	public function testOnlyTheWordTrueTurnsMailOn(string $class): void {
 		foreach (['1', 'yes', 'TRUE', ''] as $value) {
 			$users = $this->createMock(IUserManager::class);
@@ -135,7 +144,7 @@ class EmailOptInRecipientResolverSwitchesTest extends TestCase {
 	 *
 	 * @return void
 	 */
-	#[DataProvider('resolvers')]
+	#[DataProvider('resolverClasses')]
 	public function testAnAssigneeThatIsNoUserIdReachesNobody(string $class): void {
 		$config = $this->createMock(IConfig::class);
 		$config->expects($this->never())->method('getUserValue');

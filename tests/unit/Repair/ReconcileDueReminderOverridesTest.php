@@ -64,9 +64,9 @@ class ReconcileDueReminderOverridesTest extends TestCase {
 	protected function setUp(): void {
 		parent::setUp();
 
-		$this->config = $this->createMock(originalClassName: IConfig::class);
-		$this->settingsService = $this->createMock(originalClassName: SettingsService::class);
-		$this->logger = $this->createMock(originalClassName: LoggerInterface::class);
+		$this->config = $this->createMock(type: IConfig::class);
+		$this->settingsService = $this->createMock(type: SettingsService::class);
+		$this->logger = $this->createMock(type: LoggerInterface::class);
 
 	}//end setUp()
 
@@ -93,7 +93,7 @@ class ReconcileDueReminderOverridesTest extends TestCase {
 		$this->settingsService->method('isOpenRegisterAvailable')->willReturn(false);
 		$this->settingsService->expects($this->never())->method('writeDueReminderOverride');
 
-		$output = $this->createMock(originalClassName: IOutput::class);
+		$output = $this->createMock(type: IOutput::class);
 		$output->expects($this->once())->method('warning');
 
 		$this->step()->run($output);
@@ -125,7 +125,7 @@ class ReconcileDueReminderOverridesTest extends TestCase {
 				}
 			);
 
-		$output = $this->createMock(originalClassName: IOutput::class);
+		$output = $this->createMock(type: IOutput::class);
 		$this->step()->run($output);
 
 		self::assertCount(expectedCount: 2, haystack: $seeded);
@@ -150,7 +150,7 @@ class ReconcileDueReminderOverridesTest extends TestCase {
 
 		$this->settingsService->expects($this->never())->method('writeDueReminderOverride');
 
-		$output = $this->createMock(originalClassName: IOutput::class);
+		$output = $this->createMock(type: IOutput::class);
 		$this->step()->run($output);
 
 	}//end testDoesNotClobberExistingOverride()
@@ -165,7 +165,7 @@ class ReconcileDueReminderOverridesTest extends TestCase {
 		$this->config->method('getUsersForUserValue')->willReturn([]);
 		$this->settingsService->expects($this->never())->method('writeDueReminderOverride');
 
-		$output = $this->createMock(originalClassName: IOutput::class);
+		$output = $this->createMock(type: IOutput::class);
 		$output->expects($this->once())->method('info');
 
 		$this->step()->run($output);

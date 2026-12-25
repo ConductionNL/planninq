@@ -30,15 +30,15 @@ use OCA\OpenRegister\Service\FileService;
 use OCA\Planninq\Service\MailIntake\MailboxCredentialStore;
 use OCA\Planninq\Service\MailIntake\TaskAttachments;
 use OCP\Files\File;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 use Psr\Container\ContainerInterface;
 
 /**
  * The broker and the file service are doubles behind the container.
- *
- * @covers \OCA\Planninq\Service\MailIntake\MailboxCredentialStore
- * @covers \OCA\Planninq\Service\MailIntake\TaskAttachments
  */
+#[CoversClass(\OCA\Planninq\Service\MailIntake\MailboxCredentialStore::class)]
+#[CoversClass(\OCA\Planninq\Service\MailIntake\TaskAttachments::class)]
 class MailboxCredentialStoreTest extends TestCase {
 
 	/**
@@ -116,7 +116,7 @@ class MailboxCredentialStoreTest extends TestCase {
 				$this->assertSame('printer.jpg', $upload->fileName);
 				$this->assertSame('JPEGDATA', $upload->content);
 				$this->assertFalse($upload->share);
-				return $this->createMock(originalClassName: File::class);
+				return $this->createMock(type: File::class);
 			}
 		);
 

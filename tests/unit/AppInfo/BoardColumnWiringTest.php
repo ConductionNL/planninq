@@ -57,7 +57,7 @@ namespace OCA\Planninq\Tests\Unit\AppInfo {
 			self::resetSubscriptions();
 			$app    = (new \ReflectionClass(Application::class))->newInstanceWithoutConstructor();
 			$method = new \ReflectionMethod(Application::class, 'registerBoardColumnListeners');
-			$method->invoke($app, $this->createMock(originalClassName: IEventDispatcher::class));
+			$method->invoke($app, $this->createMock(type: IEventDispatcher::class));
 
 			$byListener = [];
 			foreach (self::recordedSubscriptions() as $call) {
@@ -126,7 +126,7 @@ namespace OCA\Planninq\Tests\Unit\AppInfo {
 		public function testBootSubscribesTheTaskReporterGuardBeforeTheDependencyCleanup(): void {
 			self::resetSubscriptions();
 			$app = (new \ReflectionClass(Application::class))->newInstanceWithoutConstructor();
-			(new \ReflectionMethod(Application::class, 'registerTaskGuardListeners'))->invoke($app, $this->createMock(originalClassName: IEventDispatcher::class));
+			(new \ReflectionMethod(Application::class, 'registerTaskGuardListeners'))->invoke($app, $this->createMock(type: IEventDispatcher::class));
 
 			// Listeners run per event in subscription order, so the order is asserted per event.
 			$byEvent = [];
@@ -157,7 +157,7 @@ namespace OCA\Planninq\Tests\Unit\AppInfo {
 		public function testBootSubscribesTheWorkItemKeyListener(): void {
 			self::resetSubscriptions();
 			$app = (new \ReflectionClass(Application::class))->newInstanceWithoutConstructor();
-			(new \ReflectionMethod(Application::class, 'registerWorkItemKeyListeners'))->invoke($app, $this->createMock(originalClassName: IEventDispatcher::class));
+			(new \ReflectionMethod(Application::class, 'registerWorkItemKeyListeners'))->invoke($app, $this->createMock(type: IEventDispatcher::class));
 
 			$calls = [];
 			foreach (self::recordedSubscriptions() as $call) {
@@ -193,7 +193,7 @@ namespace OCA\Planninq\Tests\Unit\AppInfo {
 		public function testBootSubscribesTheMembershipAndStatusListenersForEveryScopedSchema(): void {
 			self::resetSubscriptions();
 			$app = (new \ReflectionClass(Application::class))->newInstanceWithoutConstructor();
-			(new \ReflectionMethod(Application::class, 'registerMembershipListeners'))->invoke($app, $this->createMock(originalClassName: IEventDispatcher::class));
+			(new \ReflectionMethod(Application::class, 'registerMembershipListeners'))->invoke($app, $this->createMock(type: IEventDispatcher::class));
 
 			$byListener = [];
 			foreach (self::recordedSubscriptions() as $call) {
@@ -248,7 +248,7 @@ namespace OCA\Planninq\Tests\Unit\AppInfo {
 			self::resetSubscriptions();
 			$app    = (new \ReflectionClass(Application::class))->newInstanceWithoutConstructor();
 			$method = new \ReflectionMethod(Application::class, 'registerBoardColumnListeners');
-			$method->invoke($app, $this->createMock(originalClassName: IEventDispatcher::class));
+			$method->invoke($app, $this->createMock(type: IEventDispatcher::class));
 
 			$owned = [];
 			foreach (self::recordedSubscriptions() as $call) {

@@ -24,6 +24,8 @@ namespace OCA\Planninq\Tests\Unit\Service;
 
 use OCA\Planninq\Exception\MsProjectImportException;
 use OCA\Planninq\Service\MsProjectPlanParser;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\UsesClass;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -32,10 +34,9 @@ use PHPUnit\Framework\TestCase;
  * files, DOCTYPE and entities, too large, too many tasks, not a plan,
  * broken XML) and the limits around them, and compares every result or
  * refusal with the fixture. Set PLANNINQ_GOLDEN_RECORD=1 to rewrite the fixture.
- *
- * @covers \OCA\Planninq\Service\MsProjectPlanParser
- * @uses   \OCA\Planninq\Exception\MsProjectImportException
  */
+#[CoversClass(\OCA\Planninq\Service\MsProjectPlanParser::class)]
+#[UsesClass(\OCA\Planninq\Exception\MsProjectImportException::class)]
 class MsProjectPlanParserGoldenTest extends TestCase {
 
 	private const FIXTURE = __DIR__ . '/fixtures/msproject-plan-parser.golden.json';

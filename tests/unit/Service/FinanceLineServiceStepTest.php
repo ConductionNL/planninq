@@ -34,20 +34,21 @@ require_once __DIR__ . '/../Support/MembershipFixture.php';
 use OCA\Planninq\Service\FinanceLineService;
 use OCA\Planninq\Tests\Support\FunctionShadow;
 use OCA\Planninq\Tests\Unit\Support\MembershipFixture;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\UsesClass;
 use PHPUnit\Framework\TestCase;
 use Psr\Container\ContainerInterface;
 use Psr\Log\LoggerInterface;
 
 /**
  * Tests for FinanceLineService.
- *
- * @covers \OCA\Planninq\Service\FinanceLineService
- * @uses   \OCA\Planninq\Service\ProjectMembershipService
- * @uses   \OCA\Planninq\Listener\TaskScopeResolver
- * @uses   \OCA\Planninq\Service\ObjectRows
- * @uses \OCA\Planninq\Service\SystemObjectReader
- * @uses \OCA\Planninq\Service\OpenRegisterSystemScope
  */
+#[CoversClass(\OCA\Planninq\Service\FinanceLineService::class)]
+#[UsesClass(\OCA\Planninq\Service\ProjectMembershipService::class)]
+#[UsesClass(\OCA\Planninq\Listener\TaskScopeResolver::class)]
+#[UsesClass(\OCA\Planninq\Service\ObjectRows::class)]
+#[UsesClass(\OCA\Planninq\Service\SystemObjectReader::class)]
+#[UsesClass(\OCA\Planninq\Service\OpenRegisterSystemScope::class)]
 class FinanceLineServiceStepTest extends TestCase {
 	use MembershipFixture;
 
@@ -63,7 +64,7 @@ class FinanceLineServiceStepTest extends TestCase {
 		return new FinanceLineService(
 			membership: $this->membershipService(),
 			container: ($container ?? $this->container()),
-			logger: ($logger ?? $this->createMock(originalClassName: LoggerInterface::class))
+			logger: ($logger ?? $this->createMock(type: LoggerInterface::class))
 		);
 	}//end service()
 
@@ -121,10 +122,10 @@ class FinanceLineServiceStepTest extends TestCase {
 		$this->objects->seed('project', 'p-1', ['title' => 'P', 'owner' => 'carol']);
 		$this->objects->seed('financeLine', 'l-1', ['project' => 'p-1', 'financeReaders' => [], 'projectOwner' => 'eve']);
 
-		$failing = $this->createMock(originalClassName: ContainerInterface::class);
+		$failing = $this->createMock(type: ContainerInterface::class);
 		$failing->method('get')->willThrowException(new \RuntimeException('no object service'));
 
-		$logger = $this->createMock(originalClassName: LoggerInterface::class);
+		$logger = $this->createMock(type: LoggerInterface::class);
 		$logger->expects(self::once())
 			->method('error')
 			->with(

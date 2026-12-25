@@ -84,16 +84,16 @@ class WorkItemKeyListenerTest extends TestCase {
 			membership: $this->membershipService(),
 			container: $this->container(),
 			locking: $this->locks,
-			logger: $this->createMock(originalClassName: LoggerInterface::class)
+			logger: $this->createMock(type: LoggerInterface::class)
 		);
 	}//end keys()
 
 	private function listener(string $actor = ''): WorkItemKeyListener {
-		$user = $this->createMock(originalClassName: IUser::class);
+		$user = $this->createMock(type: IUser::class);
 		$user->method('getUID')->willReturn($actor);
-		$session = $this->createMock(originalClassName: IUserSession::class);
+		$session = $this->createMock(type: IUserSession::class);
 		$session->method('getUser')->willReturn($actor === '' ? null : $user);
-		$jobList = $this->createMock(originalClassName: IJobList::class);
+		$jobList = $this->createMock(type: IJobList::class);
 		$jobList->method('add')->willReturnCallback(function ($job, $argument = null): void {
 			$this->queued[] = [$job, $argument];
 		});
@@ -102,7 +102,7 @@ class WorkItemKeyListenerTest extends TestCase {
 			keys: $this->keys(),
 			scopeResolver: $this->scopeResolver(),
 			jobList: $jobList,
-			logger: $this->createMock(originalClassName: LoggerInterface::class),
+			logger: $this->createMock(type: LoggerInterface::class),
 			userSession: $session
 		);
 	}//end listener()
@@ -378,7 +378,7 @@ class WorkItemKeyListenerTest extends TestCase {
 		$this->objects->seed('task', 't4', ['title' => 'Fourth', 'status' => 'done', 'project' => self::HAND]);
 		$this->objects->seed('task', 'x', ['title' => 'Elsewhere', 'status' => 'open', 'project' => self::VERG]);
 
-		$job = new NumberProjectTasks(time: $this->createMock(originalClassName: ITimeFactory::class), keys: $this->keys());
+		$job = new NumberProjectTasks(time: $this->createMock(type: ITimeFactory::class), keys: $this->keys());
 		$job->numberProject(argument: ['project' => self::HAND]);
 
 		self::assertSame('HAND-1', $this->stored(slug: 'task', uuid: 't1')['key']);

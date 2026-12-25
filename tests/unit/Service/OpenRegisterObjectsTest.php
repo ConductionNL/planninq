@@ -26,12 +26,11 @@ namespace OCA\Planninq\Tests\Unit\Service;
 
 use OCA\Planninq\Service\OpenRegisterObjects;
 use OCP\App\IAppManager;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 use Psr\Container\ContainerInterface;
 
-/**
- * @covers \OCA\Planninq\Service\OpenRegisterObjects
- */
+#[CoversClass(\OCA\Planninq\Service\OpenRegisterObjects::class)]
 final class OpenRegisterObjectsTest extends TestCase {
 
 	/**
@@ -52,7 +51,7 @@ final class OpenRegisterObjectsTest extends TestCase {
 	 * @return void
 	 */
 	public function testReturnsNullWhenOpenRegisterIsMissing(): void {
-		$container = $this->createMock(originalClassName: ContainerInterface::class);
+		$container = $this->createMock(type: ContainerInterface::class);
 		$container->expects($this->never())->method('get');
 		$objects = new OpenRegisterObjects(appManager: $this->apps(installed: false), container: $container);
 
@@ -67,7 +66,7 @@ final class OpenRegisterObjectsTest extends TestCase {
 	 * @return IAppManager
 	 */
 	private function apps(bool $installed): IAppManager {
-		$apps = $this->createMock(originalClassName: IAppManager::class);
+		$apps = $this->createMock(type: IAppManager::class);
 		$apps->method('isInstalled')->willReturnMap([['openregister', $installed]]);
 		return $apps;
 	}//end apps()
@@ -80,7 +79,7 @@ final class OpenRegisterObjectsTest extends TestCase {
 	 * @return ContainerInterface
 	 */
 	private function container(object $service): ContainerInterface {
-		$container = $this->createMock(originalClassName: ContainerInterface::class);
+		$container = $this->createMock(type: ContainerInterface::class);
 		$container->method('get')->willReturnMap([['OCA\\OpenRegister\\Service\\ObjectService', $service]]);
 		return $container;
 	}//end container()

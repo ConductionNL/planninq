@@ -29,18 +29,19 @@ require_once __DIR__ . '/../Support/MembershipFixture.php';
 use OCA\Planninq\Listener\TaskScopeResolver;
 use OCA\Planninq\Tests\Unit\Support\InMemoryObjectService;
 use OCA\Planninq\Tests\Unit\Support\MembershipFixture;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\UsesClass;
 use PHPUnit\Framework\TestCase;
 use Psr\Container\ContainerInterface;
 use Psr\Log\NullLogger;
 
 /**
  * OpenRegister retries a missed uuid without the schema, so a task uuid asked for as a project finds the task.
- *
- * @covers \OCA\Planninq\Listener\TaskScopeResolver
- * @covers \OCA\Planninq\Service\ProjectMembershipService
- * @uses \OCA\Planninq\Service\ObjectRows
- * @uses \OCA\Planninq\Service\SystemObjectReader
  */
+#[CoversClass(\OCA\Planninq\Listener\TaskScopeResolver::class)]
+#[CoversClass(\OCA\Planninq\Service\ProjectMembershipService::class)]
+#[UsesClass(\OCA\Planninq\Service\ObjectRows::class)]
+#[UsesClass(\OCA\Planninq\Service\SystemObjectReader::class)]
 class ScopedFindBindingTest extends TestCase {
 	use MembershipFixture;
 
@@ -119,7 +120,7 @@ class ScopedFindBindingTest extends TestCase {
 				};
 			}//end find()
 		};
-		$container = $this->createMock(originalClassName: ContainerInterface::class);
+		$container = $this->createMock(type: ContainerInterface::class);
 		$container->method('get')->willReturn($mapper);
 
 		$resolver = new TaskScopeResolver(container: $container, logger: new NullLogger());

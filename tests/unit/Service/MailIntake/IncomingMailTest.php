@@ -21,11 +21,10 @@ declare(strict_types=1);
 namespace OCA\Planninq\Tests\Unit\Service\MailIntake;
 
 use OCA\Planninq\Service\MailIntake\IncomingMail;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 
-/**
- * @covers \OCA\Planninq\Service\MailIntake\IncomingMail
- */
+#[CoversClass(\OCA\Planninq\Service\MailIntake\IncomingMail::class)]
 class IncomingMailTest extends TestCase {
 
 	/**

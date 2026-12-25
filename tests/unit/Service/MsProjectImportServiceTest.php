@@ -35,14 +35,14 @@ use OCA\Planninq\Exception\MsProjectImportException;
 use OCA\Planninq\Service\MsProjectPlanMapper;
 use OCA\Planninq\Service\MsProjectPlanParser;
 use OCA\Planninq\Tests\Unit\Support\RegisterSchemaValidation;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\UsesClass;
 use PHPUnit\Framework\TestCase;
 
-/**
- * @covers \OCA\Planninq\Service\MsProjectPlanParser
- * @covers \OCA\Planninq\Service\MsProjectPlanMapper
- * @covers \OCA\Planninq\Service\MsProjectOutlineWalk
- * @uses \OCA\Planninq\Exception\MsProjectImportException
- */
+#[CoversClass(\OCA\Planninq\Service\MsProjectPlanParser::class)]
+#[CoversClass(\OCA\Planninq\Service\MsProjectPlanMapper::class)]
+#[CoversClass(\OCA\Planninq\Service\MsProjectOutlineWalk::class)]
+#[UsesClass(\OCA\Planninq\Exception\MsProjectImportException::class)]
 class MsProjectImportServiceTest extends TestCase {
 	use RegisterSchemaValidation;
 

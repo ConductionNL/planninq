@@ -46,6 +46,7 @@ use OCP\AppFramework\Http\JSONResponse;
 use OCP\IRequest;
 use OCP\IUser;
 use OCP\IUserSession;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Psr\Container\ContainerInterface;
@@ -108,12 +109,12 @@ class ProjectControllerTest extends TestCase {
 	protected function setUp(): void {
 		parent::setUp();
 
-		$this->request = $this->createMock(originalClassName: IRequest::class);
-		$this->settingsService = $this->createMock(originalClassName: SettingsService::class);
-		$this->userSession = $this->createMock(originalClassName: IUserSession::class);
-		$this->container = $this->createMock(originalClassName: ContainerInterface::class);
-		$this->logger = $this->createMock(originalClassName: LoggerInterface::class);
-		$this->boardColumns = $this->createMock(originalClassName: BoardColumnService::class);
+		$this->request = $this->createMock(type: IRequest::class);
+		$this->settingsService = $this->createMock(type: SettingsService::class);
+		$this->userSession = $this->createMock(type: IUserSession::class);
+		$this->container = $this->createMock(type: ContainerInterface::class);
+		$this->logger = $this->createMock(type: LoggerInterface::class);
+		$this->boardColumns = $this->createMock(type: BoardColumnService::class);
 
 		$this->controller = new ProjectController(
 			request: $this->request,
@@ -122,7 +123,7 @@ class ProjectControllerTest extends TestCase {
 			container: $this->container,
 			logger: $this->logger,
 			boardColumns: $this->boardColumns,
-			keys: $this->createMock(originalClassName: WorkItemKeyService::class),
+			keys: $this->createMock(type: WorkItemKeyService::class),
 		);
 
 	}//end setUp()
@@ -190,7 +191,7 @@ class ProjectControllerTest extends TestCase {
 	 * @return void
 	 */
 	public function testCreateReturnsForbiddenWhenPolicyDenies(): void {
-		$user = $this->createMock(originalClassName: IUser::class);
+		$user = $this->createMock(type: IUser::class);
 		$user->method('getUID')->willReturn('alice');
 
 		$this->userSession->expects($this->once())
@@ -217,7 +218,7 @@ class ProjectControllerTest extends TestCase {
 	 * @return void
 	 */
 	public function testCreateReturnsServiceUnavailableWhenORUnavailable(): void {
-		$user = $this->createMock(originalClassName: IUser::class);
+		$user = $this->createMock(type: IUser::class);
 		$user->method('getUID')->willReturn('alice');
 
 		$this->userSession->expects($this->once())
@@ -247,7 +248,7 @@ class ProjectControllerTest extends TestCase {
 	 * @return void
 	 */
 	public function testCreateSucceedsForNonAdminWhenPolicyAllowsAll(): void {
-		$user = $this->createMock(originalClassName: IUser::class);
+		$user = $this->createMock(type: IUser::class);
 		$user->method('getUID')->willReturn('regularuser');
 
 		$this->userSession->expects($this->once())
@@ -271,7 +272,7 @@ class ProjectControllerTest extends TestCase {
 			}//end jsonSerialize()
 		};
 
-		$objectService = $this->createMock(originalClassName: ObjectServiceDouble::class);
+		$objectService = $this->createMock(type: ObjectServiceDouble::class);
 
 		$objectService->expects($this->once())
 			->method('saveObject')
@@ -306,13 +307,13 @@ class ProjectControllerTest extends TestCase {
 	 * @return void
 	 */
 	public function testCreateReturnsInternalServerErrorForUnexpectedThrowable(): void {
-		$user = $this->createMock(originalClassName: IUser::class);
+		$user = $this->createMock(type: IUser::class);
 		$user->method('getUID')->willReturn('alice');
 
 		$this->userSession->method('getUser')->willReturn($user);
 		$this->settingsService->method('canCurrentUserCreateProject')->willReturn(true);
 
-		$objectService = $this->createMock(originalClassName: ObjectServiceDouble::class);
+		$objectService = $this->createMock(type: ObjectServiceDouble::class);
 
 		$objectService->method('saveObject')
 			->willThrowException(new \RuntimeException('Unexpected DB error'));
@@ -372,16 +373,15 @@ class ProjectControllerTest extends TestCase {
 	 * @param string $level  The log level used.
 	 *
 	 * @return void
-	 *
-	 * @dataProvider objectServiceExceptionProvider
 	 */
+	#[DataProvider('objectServiceExceptionProvider')]
 	public function testCreateClassifiesOpenRegisterExceptions(string $class, int $status, string $error, string $level): void {
-		$user = $this->createMock(originalClassName: IUser::class);
+		$user = $this->createMock(type: IUser::class);
 		$user->method('getUID')->willReturn('alice');
 		$this->userSession->method('getUser')->willReturn($user);
 		$this->settingsService->method('canCurrentUserCreateProject')->willReturn(true);
 
-		$objectService = $this->createMock(originalClassName: ObjectServiceDouble::class);
+		$objectService = $this->createMock(type: ObjectServiceDouble::class);
 		$objectService->method('saveObject')->willThrowException(self::openRegisterException(class: $class, message: 'title is required'));
 		$this->container->method('get')->willReturn($objectService);
 		$this->request->method('getParams')->willReturn(['title' => 'X']);
@@ -404,7 +404,7 @@ class ProjectControllerTest extends TestCase {
 	 * @return void
 	 */
 	public function testLeaveProjectReturnsInternalServerErrorForUnexpectedThrowable(): void {
-		$user = $this->createMock(originalClassName: IUser::class);
+		$user = $this->createMock(type: IUser::class);
 		$user->method('getUID')->willReturn('bob');
 
 		$this->userSession->method('getUser')->willReturn($user);
@@ -432,7 +432,7 @@ class ProjectControllerTest extends TestCase {
 			}//end getObject()
 		};
 
-		$objectService = $this->createMock(originalClassName: ObjectServiceDouble::class);
+		$objectService = $this->createMock(type: ObjectServiceDouble::class);
 
 		$objectService->method('find')->willReturn($entity);
 		$objectService->method('saveObject')
@@ -471,7 +471,7 @@ class ProjectControllerTest extends TestCase {
 	 * @return void
 	 */
 	public function testLeaveProjectReturnsServiceUnavailableWhenORUnavailable(): void {
-		$user = $this->createMock(originalClassName: IUser::class);
+		$user = $this->createMock(type: IUser::class);
 		$user->method('getUID')->willReturn('bob');
 
 		$this->userSession->expects($this->once())
@@ -497,7 +497,7 @@ class ProjectControllerTest extends TestCase {
 	 * @return array{0:int,1:array<string,mixed>|null}
 	 */
 	private function leaveAs(string $uid, array $project): array {
-		$user = $this->createMock(originalClassName: IUser::class);
+		$user = $this->createMock(type: IUser::class);
 		$user->method('getUID')->willReturn($uid);
 		$this->userSession->method('getUser')->willReturn($user);
 
@@ -536,7 +536,7 @@ class ProjectControllerTest extends TestCase {
 		};
 
 		$saved = null;
-		$objectService = $this->createMock(originalClassName: ObjectServiceDouble::class);
+		$objectService = $this->createMock(type: ObjectServiceDouble::class);
 		$objectService->method('find')->willReturn($entity);
 		$objectService->method('saveObject')->willReturnCallback(
 			function () use ($entity, &$saved) {
@@ -624,7 +624,7 @@ class ProjectControllerTest extends TestCase {
 	 * @return void
 	 */
 	public function testLeaveProjectTransfersOwnershipWhenOwnerLeaves(): void {
-		$user = $this->createMock(originalClassName: IUser::class);
+		$user = $this->createMock(type: IUser::class);
 		$user->method('getUID')->willReturn('alice');
 
 		$this->userSession->method('getUser')->willReturn($user);
@@ -671,7 +671,7 @@ class ProjectControllerTest extends TestCase {
 			}//end jsonSerialize()
 		};
 
-		$objectService = $this->createMock(originalClassName: ObjectServiceDouble::class);
+		$objectService = $this->createMock(type: ObjectServiceDouble::class);
 
 		$objectService->method('find')->willReturn($entity);
 		$objectService->expects($this->once())
@@ -702,7 +702,7 @@ class ProjectControllerTest extends TestCase {
 	 * @return void
 	 */
 	public function testLeaveProjectDoesNotChangeOwnerWhenNonOwnerLeaves(): void {
-		$user = $this->createMock(originalClassName: IUser::class);
+		$user = $this->createMock(type: IUser::class);
 		$user->method('getUID')->willReturn('bob');
 
 		$this->userSession->method('getUser')->willReturn($user);
@@ -747,7 +747,7 @@ class ProjectControllerTest extends TestCase {
 			}//end jsonSerialize()
 		};
 
-		$objectService = $this->createMock(originalClassName: ObjectServiceDouble::class);
+		$objectService = $this->createMock(type: ObjectServiceDouble::class);
 
 		$objectService->method('find')->willReturn($entity);
 		$objectService->expects($this->once())
@@ -778,7 +778,7 @@ class ProjectControllerTest extends TestCase {
 	 * @return void
 	 */
 	public function testLeaveProjectRefusesWhenLastMember(): void {
-		$user = $this->createMock(originalClassName: IUser::class);
+		$user = $this->createMock(type: IUser::class);
 		$user->method('getUID')->willReturn('alice');
 
 		$this->userSession->method('getUser')->willReturn($user);
@@ -810,7 +810,7 @@ class ProjectControllerTest extends TestCase {
 			}//end getObject()
 		};
 
-		$objectService = $this->createMock(originalClassName: ObjectServiceDouble::class);
+		$objectService = $this->createMock(type: ObjectServiceDouble::class);
 
 		$objectService->method('find')->willReturn($entity);
 		$objectService->expects($this->never())->method('saveObject');
@@ -831,7 +831,7 @@ class ProjectControllerTest extends TestCase {
 	 * @return void
 	 */
 	private function leaveContainer(object $objectService): void {
-		$resolver = $this->createMock(originalClassName: TaskScopeResolver::class);
+		$resolver = $this->createMock(type: TaskScopeResolver::class);
 		$resolver->method('planninqSchemaSlug')->willReturnCallback(static fn (string $registerId, string $schemaId): string => ($registerId === '1' && $schemaId === '14' ? 'project' : 'task'));
 		$this->container->method('get')->willReturnCallback(static fn (string $id): object => ($id === TaskScopeResolver::class ? $resolver : $objectService));
 	}//end leaveContainer()

@@ -25,15 +25,15 @@ use OCA\Planninq\Service\MailIntake\MailIntakeSettings;
 use OCP\IAppConfig;
 use OCP\IUser;
 use OCP\IUserSession;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 use Psr\Log\LoggerInterface;
 use RuntimeException;
 
 /**
  * An in-memory app config, an admin session and a broker double.
- *
- * @covers \OCA\Planninq\Service\MailIntake\MailIntakeSettings
  */
+#[CoversClass(\OCA\Planninq\Service\MailIntake\MailIntakeSettings::class)]
 class MailIntakeSettingsTest extends TestCase {
 
 	/**

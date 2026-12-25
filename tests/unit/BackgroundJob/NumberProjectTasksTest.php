@@ -17,14 +17,14 @@ namespace OCA\Planninq\Tests\Unit\BackgroundJob;
 use OCA\Planninq\BackgroundJob\NumberProjectTasks;
 use OCA\Planninq\Service\WorkItemKeyService;
 use OCP\AppFramework\Utility\ITimeFactory;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 use ReflectionMethod;
 
 /**
  * The job numbers the tasks of the project named in its argument.
- *
- * @covers \OCA\Planninq\BackgroundJob\NumberProjectTasks
  */
+#[CoversClass(\OCA\Planninq\BackgroundJob\NumberProjectTasks::class)]
 class NumberProjectTasksTest extends TestCase {
 
 	/**
@@ -33,9 +33,9 @@ class NumberProjectTasksTest extends TestCase {
 	 * @return void
 	 */
 	public function testNoProjectNumbersNothing(): void {
-		$keys = $this->createMock(originalClassName: WorkItemKeyService::class);
+		$keys = $this->createMock(type: WorkItemKeyService::class);
 		$keys->expects($this->never())->method('numberTasks');
-		$job = new NumberProjectTasks(time: $this->createMock(originalClassName: ITimeFactory::class), keys: $keys);
+		$job = new NumberProjectTasks(time: $this->createMock(type: ITimeFactory::class), keys: $keys);
 
 		$this->assertSame(expected: 0, actual: $job->numberProject(argument: null));
 		$this->assertSame(expected: 0, actual: $job->numberProject(argument: 'p-1'));
@@ -48,9 +48,9 @@ class NumberProjectTasksTest extends TestCase {
 	 * @return void
 	 */
 	public function testTheProjectIsNumbered(): void {
-		$keys = $this->createMock(originalClassName: WorkItemKeyService::class);
+		$keys = $this->createMock(type: WorkItemKeyService::class);
 		$keys->expects($this->once())->method('numberTasks')->with('7')->willReturn(5);
-		$job = new NumberProjectTasks(time: $this->createMock(originalClassName: ITimeFactory::class), keys: $keys);
+		$job = new NumberProjectTasks(time: $this->createMock(type: ITimeFactory::class), keys: $keys);
 
 		$this->assertSame(expected: 5, actual: $job->numberProject(argument: ['project' => 7]));
 	}//end testTheProjectIsNumbered()
@@ -61,9 +61,9 @@ class NumberProjectTasksTest extends TestCase {
 	 * @return void
 	 */
 	public function testRunNumbersTheProject(): void {
-		$keys = $this->createMock(originalClassName: WorkItemKeyService::class);
+		$keys = $this->createMock(type: WorkItemKeyService::class);
 		$keys->expects($this->once())->method('numberTasks')->with('p-2')->willReturn(1);
-		$job = new NumberProjectTasks(time: $this->createMock(originalClassName: ITimeFactory::class), keys: $keys);
+		$job = new NumberProjectTasks(time: $this->createMock(type: ITimeFactory::class), keys: $keys);
 
 		(new ReflectionMethod(NumberProjectTasks::class, 'run'))->invoke($job, ['project' => 'p-2']);
 	}//end testRunNumbersTheProject()
