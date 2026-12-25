@@ -222,15 +222,10 @@ class ProjectActionService {
 
 		$moves = [];
 		if ($choice !== 'keep') {
-			foreach ($this->membership->rows(schema: 'task', filters: ['release' => $releaseId]) as $task) {
-				if (in_array(($task['data']['status'] ?? null), self::FINISHED, true) === false) {
-					$moves[] = $task;
-				}
-			}
+			$moves = $this->unfinishedTasks(releaseId: $releaseId);
 		}
 
-		$released = array_merge($release, ['status' => 'released', 'releasedAt' => $this->timeFactory->getDateTime()->format(\DateTimeInterface::ATOM)]);
-		unset($released['@self'], $released['id']);
+		$released = $this->releasedCopy(release: $release);
 
 		return $this->support->asSystem(
 			writes: function () use ($moves, $value, $released, $releaseId): array {
@@ -242,6 +237,33 @@ class ProjectActionService {
 			}
 		);
 	}//end shipRelease()
+
+	/**
+	 * The tasks of a release that are not finished.
+	 *
+	 * @param string $releaseId The release UUID.
+	 *
+	 * @return array<int,array{id:string,data:array<string,mixed>}>
+	 */
+	private function unfinishedTasks(string $releaseId): array {
+		$tasks = $this->membership->rows(schema: 'task', filters: ['release' => $releaseId]);
+
+		return array_values(array_filter($tasks, static fn (array $task): bool => in_array(($task['data']['status'] ?? null), self::FINISHED, true) === false));
+	}//end unfinishedTasks()
+
+	/**
+	 * The release's data as saved when it ships: released, at the server's time.
+	 *
+	 * @param array<string,mixed> $release The release as read.
+	 *
+	 * @return array<string,mixed>
+	 */
+	private function releasedCopy(array $release): array {
+		$released = array_merge($release, ['status' => 'released', 'releasedAt' => $this->timeFactory->getDateTime()->format(\DateTimeInterface::ATOM)]);
+		unset($released['@self'], $released['id']);
+
+		return $released;
+	}//end releasedCopy()
 
 	/**
 	 * Delete a parent task, and its subtasks too or keep them as separate tasks.
