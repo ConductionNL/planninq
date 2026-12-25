@@ -23,6 +23,7 @@ declare(strict_types=1);
 namespace OCA\Planninq\Tests\Unit\Service;
 
 use OCA\Planninq\Service\DependencyGraph;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 use Random\Engine\Mt19937;
 use Random\Randomizer;
@@ -31,9 +32,8 @@ use Random\Randomizer;
  * Builds seeded edge lists (typed, untyped, related, half-empty, numeric ids,
  * existing cycles) and records cyclePath() for every task pair and
  * deriveBlockedTaskIds() for seeded statuses.
- *
- * @covers \OCA\Planninq\Service\DependencyGraph
  */
+#[CoversClass(\OCA\Planninq\Service\DependencyGraph::class)]
 class DependencyGraphGoldenTest extends TestCase {
 
 	private const FIXTURE = __DIR__ . '/fixtures/dependency-graph.golden.json';

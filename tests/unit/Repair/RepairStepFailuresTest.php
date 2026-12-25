@@ -23,14 +23,13 @@ use OCA\Planninq\Repair\BackfillProjectMembers;
 use OCA\Planninq\Service\BoardColumnService;
 use OCA\Planninq\Service\ProjectMembershipService;
 use OCP\Migration\IOutput;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 use Psr\Log\LoggerInterface;
 use RuntimeException;
 
-/**
- * @covers \OCA\Planninq\Repair\AssignBoardColumns
- * @covers \OCA\Planninq\Repair\BackfillProjectMembers
- */
+#[CoversClass(\OCA\Planninq\Repair\AssignBoardColumns::class)]
+#[CoversClass(\OCA\Planninq\Repair\BackfillProjectMembers::class)]
 class RepairStepFailuresTest extends TestCase {
 
 	/**
@@ -41,7 +40,7 @@ class RepairStepFailuresTest extends TestCase {
 	 * @return IOutput
 	 */
 	private function recordingOutput(array &$warnings): IOutput {
-		$output = $this->createMock(originalClassName: IOutput::class);
+		$output = $this->createMock(type: IOutput::class);
 		$output->expects($this->never())->method('info');
 		$output->method('warning')->willReturnCallback(static function (string $message) use (&$warnings): void {
 			$warnings[] = $message;
@@ -56,7 +55,7 @@ class RepairStepFailuresTest extends TestCase {
 	 * @return ProjectMembershipService
 	 */
 	private function membership(): ProjectMembershipService {
-		$membership = $this->createMock(originalClassName: ProjectMembershipService::class);
+		$membership = $this->createMock(type: ProjectMembershipService::class);
 		$membership->method('isAvailable')->willReturn(true);
 		$membership->method('syncAll')->willThrowException(new RuntimeException('register locked'));
 
@@ -69,9 +68,9 @@ class RepairStepFailuresTest extends TestCase {
 	 * @return void
 	 */
 	public function testAFailedColumnPlacementWarnsAndLogs(): void {
-		$columns = $this->createMock(originalClassName: BoardColumnService::class);
+		$columns = $this->createMock(type: BoardColumnService::class);
 		$columns->method('assignAll')->willThrowException(new RuntimeException('register locked'));
-		$logger = $this->createMock(originalClassName: LoggerInterface::class);
+		$logger = $this->createMock(type: LoggerInterface::class);
 		$logger->expects($this->once())->method('error')->with(
 			'Planninq: board column placement failed; tasks without a column stay off the board until it runs again',
 			['exception' => 'register locked']
@@ -94,7 +93,7 @@ class RepairStepFailuresTest extends TestCase {
 	 * @return void
 	 */
 	public function testAFailedMembersBackfillWarnsAndLogs(): void {
-		$logger = $this->createMock(originalClassName: LoggerInterface::class);
+		$logger = $this->createMock(type: LoggerInterface::class);
 		$logger->expects($this->once())->method('error')->with(
 			'Planninq: members back-fill failed; members may not see existing tasks until it runs again',
 			['exception' => 'register locked']

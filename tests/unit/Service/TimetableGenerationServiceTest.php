@@ -303,9 +303,9 @@ class TimetableGenerationServiceTest extends TestCase {
 			$steps++;
 		}
 
-		self::assertLessThanOrEqual(expected: 2, actual: $steps);
+		self::assertLessThanOrEqual(maximum: 2, actual: $steps);
 		self::assertSame(expected: 'done', actual: $this->scenario()['status']);
-		self::assertGreaterThanOrEqual(expected: 2, actual: $this->scenario()['metrics']['secondsSpent']);
+		self::assertGreaterThanOrEqual(minimum: 2, actual: $this->scenario()['metrics']['secondsSpent']);
 	}//end testTheRunStopsAtTheBudget()
 
 	/**

@@ -26,6 +26,8 @@ require_once __DIR__ . '/../Support/InMemoryTimetableObjectService.php';
 
 use OCA\Planninq\Service\TimetableSessionService;
 use OCA\Planninq\Tests\Unit\Support\InMemoryTimetableObjectService;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\UsesClass;
 use PHPUnit\Framework\TestCase;
 use Psr\Container\ContainerInterface;
 use Psr\Log\AbstractLogger;
@@ -36,12 +38,11 @@ use OCA\OpenRegister\Kernel\Contracts\Value\ObjectSaveOptions;
 /**
  * Runs a fixed set of deliveries and publish calls against seeded stores and
  * compares every result, stored row, save and log line with a recording.
- *
- * @covers \OCA\Planninq\Service\TimetableSessionService
- * @uses   \OCA\Planninq\Service\TimetableSessionRows
- * @uses   \OCA\Planninq\Service\TimetableRowRules
- * @uses   \OCA\Planninq\Service\TimetableSessionQuery
  */
+#[CoversClass(\OCA\Planninq\Service\TimetableSessionService::class)]
+#[UsesClass(\OCA\Planninq\Service\TimetableSessionRows::class)]
+#[UsesClass(\OCA\Planninq\Service\TimetableRowRules::class)]
+#[UsesClass(\OCA\Planninq\Service\TimetableSessionQuery::class)]
 class TimetableSessionServiceGoldenTest extends TestCase {
 
 	private const FIXTURE = __DIR__ . '/fixtures/timetable-session-service.golden.json';
@@ -308,7 +309,7 @@ class TimetableSessionServiceGoldenTest extends TestCase {
 			}
 		};
 
-		$container = $this->createMock(originalClassName: ContainerInterface::class);
+		$container = $this->createMock(type: ContainerInterface::class);
 		$container->method('get')->willReturn($store);
 		$service = new TimetableSessionService(container: $container, logger: $logger);
 

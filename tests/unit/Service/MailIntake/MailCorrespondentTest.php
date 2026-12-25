@@ -28,12 +28,12 @@ use OCP\IUserManager;
 use OCP\Mail\Headers\AutoSubmitted;
 use OCP\Mail\IMailer;
 use OCP\Mail\IMessage;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\UsesClass;
 use PHPUnit\Framework\TestCase;
 
-/**
- * @covers \OCA\Planninq\Service\MailIntake\MailCorrespondent
- * @uses \OCA\Planninq\Service\MailIntake\IncomingMail
- */
+#[CoversClass(\OCA\Planninq\Service\MailIntake\MailCorrespondent::class)]
+#[UsesClass(\OCA\Planninq\Service\MailIntake\IncomingMail::class)]
 class MailCorrespondentTest extends TestCase {
 
 	/**

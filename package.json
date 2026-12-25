@@ -30,7 +30,7 @@
     "extends @nextcloud/browserslist-config"
   ],
   "dependencies": {
-    "@conduction/nextcloud-vue": "^2.312.0-dev.116",
+    "@conduction/nextcloud-vue": "2.313.0-dev.18",
     "@nextcloud/auth": "^2.5.0",
     "@nextcloud/axios": "~2.6.0",
     "@nextcloud/capabilities": "^1.2.1",
@@ -46,7 +46,7 @@
     "marked": "^18.4.1",
     "path-browserify": "^1.0.1",
     "pinia": "^3.0.3",
-    "vue": "^3.5.47",
+    "vue": "^3.5.48",
     "vue-material-design-icons": "^5.4.0",
     "vue-router": "^4.6.5"
   },
@@ -75,7 +75,7 @@
     "postcss-html": "^2.0.0"
   },
   "devDependencies": {
-    "@babel/core": "^8.1.5",
+    "@babel/core": "^8.1.9",
     "@babel/preset-env": "^8.1.5",
     "@cyclonedx/cyclonedx-npm": "^7.0.1",
     "@eslint/config-helpers": "^0.7.0",
@@ -84,9 +84,9 @@
     "@nextcloud/eslint-config": "^9.1.0",
     "@nextcloud/stylelint-config": "^3.2.2",
     "@nextcloud/webpack-vue-config": "^7.1.0",
-    "@playwright/test": "^1.66.0",
+    "@playwright/test": "^1.66.1",
     "@typescript-eslint/parser": "^8.75.0",
-    "@vue/compiler-sfc": "^3.5.47",
+    "@vue/compiler-sfc": "^3.5.48",
     "axe-core": "^4.14.1",
     "babel-loader": "^10.1.1",
     "css-loader": "~7.1.1",

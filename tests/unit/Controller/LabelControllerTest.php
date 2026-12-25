@@ -78,9 +78,9 @@ class LabelControllerTest extends TestCase {
 	protected function setUp(): void {
 		parent::setUp();
 
-		$this->request = $this->createMock(originalClassName: IRequest::class);
-		$this->labelService = $this->createMock(originalClassName: LabelService::class);
-		$this->settingsService = $this->createMock(originalClassName: SettingsService::class);
+		$this->request = $this->createMock(type: IRequest::class);
+		$this->labelService = $this->createMock(type: LabelService::class);
+		$this->settingsService = $this->createMock(type: SettingsService::class);
 
 		$this->controller = new LabelController(
 			request: $this->request,

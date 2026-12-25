@@ -65,7 +65,7 @@ class ProjectReviewListenerTest extends TestCase {
 	protected function setUp(): void {
 		parent::setUp();
 		$this->objects = new InMemoryObjectService();
-		$this->columns = $this->createMock(originalClassName: BoardColumnService::class);
+		$this->columns = $this->createMock(type: BoardColumnService::class);
 		$this->columns->method('createDefaultColumns')->willReturnCallback(function (): array {
 			$this->columnCalls[] = (new SystemOperationContext())->isActive();
 			return [];
@@ -73,11 +73,11 @@ class ProjectReviewListenerTest extends TestCase {
 	}//end setUp()
 
 	private function listener(?LoggerInterface $logger = null): ProjectReviewListener {
-		$user = $this->createMock(originalClassName: IUser::class);
+		$user = $this->createMock(type: IUser::class);
 		$user->method('getUID')->willReturn('olga');
-		$session = $this->createMock(originalClassName: IUserSession::class);
+		$session = $this->createMock(type: IUserSession::class);
 		$session->method('getUser')->willReturn($user);
-		$time = $this->createMock(originalClassName: ITimeFactory::class);
+		$time = $this->createMock(type: ITimeFactory::class);
 		$time->method('getDateTime')->willReturn(new \DateTime('2026-09-29T10:00:00+00:00'));
 
 		return new ProjectReviewListener(
@@ -85,7 +85,7 @@ class ProjectReviewListenerTest extends TestCase {
 			columns: $this->columns,
 			userSession: $session,
 			timeFactory: $time,
-			logger: ($logger ?? $this->createMock(originalClassName: LoggerInterface::class))
+			logger: ($logger ?? $this->createMock(type: LoggerInterface::class))
 		);
 	}//end listener()
 
@@ -151,7 +151,7 @@ class ProjectReviewListenerTest extends TestCase {
 	 * An approved project without a uuid gets no board, and that is logged.
 	 */
 	public function testAnApprovedProjectWithoutAUuidGetsNoBoardAndIsLogged(): void {
-		$logger = $this->createMock(originalClassName: LoggerInterface::class);
+		$logger = $this->createMock(type: LoggerInterface::class);
 		$logger->expects(self::once())->method('warning')->with('Planninq: approved project got no board columns', ['project' => '']);
 		$old    = $this->request();
 		$schema = $this->schemaId(slug: 'project');

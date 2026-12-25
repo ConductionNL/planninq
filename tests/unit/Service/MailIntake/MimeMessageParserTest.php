@@ -21,13 +21,13 @@ declare(strict_types=1);
 namespace OCA\Planninq\Tests\Unit\Service\MailIntake;
 
 use OCA\Planninq\Service\MailIntake\MimeMessageParser;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\UsesClass;
 use PHPUnit\Framework\TestCase;
 
-/**
- * @covers \OCA\Planninq\Service\MailIntake\MimeMessageParser
- * @uses   \OCA\Planninq\Service\MailIntake\IncomingMail
- * @uses \OCA\Planninq\Service\MailIntake\MimeCharset
- */
+#[CoversClass(\OCA\Planninq\Service\MailIntake\MimeMessageParser::class)]
+#[UsesClass(\OCA\Planninq\Service\MailIntake\IncomingMail::class)]
+#[UsesClass(\OCA\Planninq\Service\MailIntake\MimeCharset::class)]
 class MimeMessageParserTest extends TestCase {
 
 	/**

@@ -17,16 +17,16 @@ namespace OCA\Planninq\Tests\Unit\Exception;
 use OCA\Planninq\Exception\CaseHandoverException;
 use OCA\Planninq\Exception\MsProjectImportException;
 use OCA\Planninq\Exception\ProjectExportException;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 use RuntimeException;
 
 /**
  * The reason, message and runtime-exception type survive the throw.
- *
- * @covers \OCA\Planninq\Exception\CaseHandoverException
- * @covers \OCA\Planninq\Exception\MsProjectImportException
- * @covers \OCA\Planninq\Exception\ProjectExportException
  */
+#[CoversClass(\OCA\Planninq\Exception\CaseHandoverException::class)]
+#[CoversClass(\OCA\Planninq\Exception\MsProjectImportException::class)]
+#[CoversClass(\OCA\Planninq\Exception\ProjectExportException::class)]
 class ReasonExceptionsTest extends TestCase {
 
 	/**

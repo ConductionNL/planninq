@@ -21,12 +21,11 @@ declare(strict_types=1);
 namespace OCA\Planninq\Tests\Unit\Service\MailIntake;
 
 use OCA\Planninq\Service\MailIntake\SocketImapTransport;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 use RuntimeException;
 
-/**
- * @covers \OCA\Planninq\Service\MailIntake\SocketImapTransport
- */
+#[CoversClass(\OCA\Planninq\Service\MailIntake\SocketImapTransport::class)]
 class SocketImapTransportTest extends TestCase {
 
 	/**

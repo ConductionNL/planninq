@@ -82,7 +82,7 @@ class TimetableCourseQueryTest extends TestCase {
 		parent::setUp();
 
 		$this->objectService = new InMemoryTimetableObjectService();
-		$container = $this->createMock(originalClassName: ContainerInterface::class);
+		$container = $this->createMock(type: ContainerInterface::class);
 		$container->method('get')->willReturn($this->objectService);
 
 		$this->sessions = new TimetableSessionService(container: $container, logger: new NullLogger());
@@ -132,7 +132,7 @@ class TimetableCourseQueryTest extends TestCase {
 	 * @return void
 	 */
 	public function testTheContractVersionSaysTheCourseQueryExists(): void {
-		self::assertGreaterThanOrEqual(expected: 2, actual: TimetableSessionsQueryEvent::CONTRACT_VERSION);
+		self::assertGreaterThanOrEqual(minimum: 2, actual: TimetableSessionsQueryEvent::CONTRACT_VERSION);
 
 	}//end testTheContractVersionSaysTheCourseQueryExists()
 

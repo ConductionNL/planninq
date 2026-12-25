@@ -35,18 +35,19 @@ use OCA\Planninq\Service\FlowReplay;
 use OCP\AppFramework\Utility\ITimeFactory;
 use OCP\ICache;
 use OCP\ICacheFactory;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\UsesClass;
 use PHPUnit\Framework\TestCase;
 use Psr\Container\ContainerInterface;
 use Psr\Log\LoggerInterface;
 
 /**
  * Tests for FlowHistoryService's plain rows and its audit-trail fallback.
- *
- * @covers \OCA\Planninq\Service\FlowHistoryService
- * @uses   \OCA\Planninq\Service\FlowBoard
- * @uses   \OCA\Planninq\Service\FlowProjectQuery
- * @uses   \OCA\Planninq\Service\FlowReplay
  */
+#[CoversClass(\OCA\Planninq\Service\FlowHistoryService::class)]
+#[UsesClass(\OCA\Planninq\Service\FlowBoard::class)]
+#[UsesClass(\OCA\Planninq\Service\FlowProjectQuery::class)]
+#[UsesClass(\OCA\Planninq\Service\FlowReplay::class)]
 class FlowHistoryRowsTest extends TestCase {
 
 	/**
@@ -58,20 +59,20 @@ class FlowHistoryRowsTest extends TestCase {
 	 * @return FlowHistoryService
 	 */
 	private function service(?ContainerInterface $container = null, ?LoggerInterface $logger = null): FlowHistoryService {
-		$cache = $this->createMock(originalClassName: ICache::class);
+		$cache = $this->createMock(type: ICache::class);
 		$cache->method('get')->willReturn(null);
-		$factory = $this->createMock(originalClassName: ICacheFactory::class);
+		$factory = $this->createMock(type: ICacheFactory::class);
 		$factory->method('createDistributed')->willReturn($cache);
 
-		$time = $this->createMock(originalClassName: ITimeFactory::class);
+		$time = $this->createMock(type: ITimeFactory::class);
 		$time->method('now')->willReturn(new DateTimeImmutable('2026-09-30 12:00:00', new DateTimeZone('UTC')));
 
 		return new FlowHistoryService(
-			container: ($container ?? $this->createMock(originalClassName: ContainerInterface::class)),
+			container: ($container ?? $this->createMock(type: ContainerInterface::class)),
 			cacheFactory: $factory,
 			timeFactory: $time,
 			replay: new FlowReplay(),
-			logger: ($logger ?? $this->createMock(originalClassName: LoggerInterface::class))
+			logger: ($logger ?? $this->createMock(type: LoggerInterface::class))
 		);
 	}//end service()
 
@@ -136,13 +137,13 @@ class FlowHistoryRowsTest extends TestCase {
 	 * @return void
 	 */
 	public function testAPaginatedAnswerAndAnUnavailableAuditTrail(): void {
-		$container = $this->createMock(originalClassName: ContainerInterface::class);
+		$container = $this->createMock(type: ContainerInterface::class);
 		$container->expects(self::once())
 			->method('get')
 			->with('OCA\OpenRegister\Db\AuditTrailMapper')
 			->willThrowException(new \RuntimeException('no audit'));
 
-		$logger = $this->createMock(originalClassName: LoggerInterface::class);
+		$logger = $this->createMock(type: LoggerInterface::class);
 		$logger->expects(self::once())
 			->method('warning')
 			->with('Planninq flow: the audit trail is not available', ['exception' => 'no audit']);

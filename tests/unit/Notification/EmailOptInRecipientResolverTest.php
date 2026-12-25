@@ -35,15 +35,16 @@ use OCA\Planninq\Tests\Unit\Support\InMemoryObjectService;
 use OCP\IConfig;
 use OCP\IUser;
 use OCP\IUserManager;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 
 /**
- * @covers \OCA\Planninq\Notification\EmailOptInRecipientResolver
- * @covers \OCA\Planninq\Notification\AssignmentEmailRecipientResolver
- * @covers \OCA\Planninq\Notification\DueSoonEmailRecipientResolver
  *
  * @spec openspec/changes/archive/2026-09-30-collaboration-notifications/tasks.md#task-2.2
  */
+#[CoversClass(\OCA\Planninq\Notification\EmailOptInRecipientResolver::class)]
+#[CoversClass(\OCA\Planninq\Notification\AssignmentEmailRecipientResolver::class)]
+#[CoversClass(\OCA\Planninq\Notification\DueSoonEmailRecipientResolver::class)]
 class EmailOptInRecipientResolverTest extends TestCase {
 
 	/**

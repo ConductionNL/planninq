@@ -25,13 +25,15 @@ declare(strict_types=1);
 namespace OCA\Planninq\Tests\Unit\Service;
 
 use OCA\Planninq\Service\ReadsObjectResults;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\CoversTrait;
 use PHPUnit\Framework\TestCase;
 
 /**
- * @covers \OCA\Planninq\Service\ReadsObjectResults
  *
  * @spec openspec/changes/label-management-admin/specs/admin-user-settings/spec.md
  */
+#[CoversTrait(\OCA\Planninq\Service\ReadsObjectResults::class)]
 class ReadsObjectResultsTest extends TestCase {
 
 	/**

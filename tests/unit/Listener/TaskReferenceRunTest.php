@@ -23,11 +23,10 @@ declare(strict_types=1);
 namespace OCA\Planninq\Tests\Unit\Listener;
 
 use OCA\Planninq\Listener\TaskReferenceRun;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 
-/**
- * @covers \OCA\Planninq\Listener\TaskReferenceRun
- */
+#[CoversClass(\OCA\Planninq\Listener\TaskReferenceRun::class)]
 final class TaskReferenceRunTest extends TestCase {
 
 	private function task(array $data, ?string $uuid): object {

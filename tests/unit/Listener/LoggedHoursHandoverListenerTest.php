@@ -39,18 +39,20 @@ use OCA\Planninq\Listener\LoggedHoursHandoverListener;
 use OCA\Planninq\Service\LoggedHoursMover;
 use OCA\Planninq\Tests\Unit\Support\InMemoryObjectService;
 use OCP\App\IAppManager;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\UsesClass;
 use PHPUnit\Framework\TestCase;
 use Psr\Container\ContainerInterface;
 use Psr\Log\LoggerInterface;
 use RuntimeException;
 
 /**
- * @covers \OCA\Planninq\Listener\LoggedHoursHandoverListener
- * @uses \OCA\Planninq\Service\LoggedHoursMover
- * @uses \OCA\Planninq\Service\ObjectRows
  *
  * @spec openspec/changes/archive/2026-11-28-plannedtimeentry-reads-humaniqs-hours/specs/time-hours-owner/spec.md#requirement-logged-hours-are-stored-once-on-humaniqs-time-entry
  */
+#[CoversClass(\OCA\Planninq\Listener\LoggedHoursHandoverListener::class)]
+#[UsesClass(\OCA\Planninq\Service\LoggedHoursMover::class)]
+#[UsesClass(\OCA\Planninq\Service\ObjectRows::class)]
 class LoggedHoursHandoverListenerTest extends TestCase {
 
 	/**
@@ -214,9 +216,9 @@ class LoggedHoursHandoverListenerTest extends TestCase {
 	 * @return void
 	 */
 	public function testAnUnreachableObjectServiceIsLogged(): void {
-		$container = $this->createMock(originalClassName: ContainerInterface::class);
+		$container = $this->createMock(type: ContainerInterface::class);
 		$container->method('get')->willThrowException(new RuntimeException('gone'));
-		$logger = $this->createMock(originalClassName: LoggerInterface::class);
+		$logger = $this->createMock(type: LoggerInterface::class);
 		$logger->expects($this->once())->method('error');
 
 		$this->listener(container: $container, logger: $logger)->handle(event: new ObjectCreatedEvent(object: $this->entry(data: self::SENT)));
@@ -233,7 +235,7 @@ class LoggedHoursHandoverListenerTest extends TestCase {
 	 * @return LoggedHoursHandoverListener
 	 */
 	private function listener(?ContainerInterface $container = null, ?LoggerInterface $logger = null): LoggedHoursHandoverListener {
-		$resolver = $this->createMock(originalClassName: TaskScopeResolverInterface::class);
+		$resolver = $this->createMock(type: TaskScopeResolverInterface::class);
 		$resolver->method('planninqSchemaSlug')->willReturnCallback(
 			function (string $registerId, string $schemaId): string {
 				if ($registerId === '1') {
@@ -244,17 +246,17 @@ class LoggedHoursHandoverListenerTest extends TestCase {
 			}
 		);
 
-		$appManager = $this->createMock(originalClassName: IAppManager::class);
+		$appManager = $this->createMock(type: IAppManager::class);
 		$appManager->method('isEnabledForAnyone')->willReturnCallback(
 			fn (string $app): bool => ($app === 'humaniq' && $this->humaniq)
 		);
 
 		if ($container === null) {
-			$container = $this->createMock(originalClassName: ContainerInterface::class);
+			$container = $this->createMock(type: ContainerInterface::class);
 			$container->method('get')->willReturn($this->objects);
 		}
 
-		$logger = ($logger ?? $this->createMock(originalClassName: LoggerInterface::class));
+		$logger = ($logger ?? $this->createMock(type: LoggerInterface::class));
 
 		return new LoggedHoursHandoverListener(
 			scopeResolver: $resolver,

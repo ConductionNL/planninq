@@ -27,6 +27,7 @@ use OCA\Planninq\Controller\TimelineController;
 use OCP\IRequest;
 use OCP\IUser;
 use OCP\IUserSession;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 use Psr\Container\ContainerInterface;
 use Psr\Log\LoggerInterface;
@@ -41,9 +42,8 @@ use RuntimeException;
  * lists) and on the refusals (no user, no OpenRegister, too many ids), and
  * compares status, body, the ObjectService calls and the log lines with the
  * fixture. Set PLANNINQ_GOLDEN_RECORD=1 to rewrite the fixture.
- *
- * @covers \OCA\Planninq\Controller\TimelineController
  */
+#[CoversClass(\OCA\Planninq\Controller\TimelineController::class)]
 class TimelineControllerGoldenTest extends TestCase {
 
 	private const FIXTURE = __DIR__ . '/fixtures/timeline-controller.golden.json';
@@ -124,27 +124,27 @@ class TimelineControllerGoldenTest extends TestCase {
 	 */
 	private function call(?array $register, bool $user, array|string $arguments): array {
 		$this->log = [];
-		$session   = $this->createMock(originalClassName: IUserSession::class);
+		$session   = $this->createMock(type: IUserSession::class);
 		$session->method('getUser')->willReturn(null);
 		if ($user === true) {
-			$session = $this->createMock(originalClassName: IUserSession::class);
-			$session->method('getUser')->willReturn($this->createMock(originalClassName: IUser::class));
+			$session = $this->createMock(type: IUserSession::class);
+			$session->method('getUser')->willReturn($this->createMock(type: IUser::class));
 		}
-		$container = $this->createMock(originalClassName: ContainerInterface::class);
+		$container = $this->createMock(type: ContainerInterface::class);
 		if ($register === null) {
 			$container->method('get')->willThrowException(new RuntimeException('no OpenRegister'));
 		} else {
 			$container->method('get')->willReturn($this->objectService(register: $register));
 		}
 
-		$logger = $this->createMock(originalClassName: LoggerInterface::class);
+		$logger = $this->createMock(type: LoggerInterface::class);
 		$logger->method('error')->willReturnCallback(
 			function (string $message, array $context = []): void {
 				$this->log[] = ['error' => $message, 'context' => $context];
 			}
 		);
 
-		$request    = $this->createMock(originalClassName: IRequest::class);
+		$request    = $this->createMock(type: IRequest::class);
 		$controller = new TimelineController(request: $request, userSession: $session, container: $container, logger: $logger);
 		if (is_array($arguments) === true) {
 			$response = $controller->forProject(projectId: $arguments[0], from: $arguments[1], to: $arguments[2]);

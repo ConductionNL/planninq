@@ -33,6 +33,8 @@ use OCP\IAppConfig;
 use OCP\IConfig;
 use OCP\IGroupManager;
 use OCP\IUserSession;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\UsesClass;
 use PHPUnit\Framework\TestCase;
 use Psr\Container\ContainerInterface;
 use Psr\Log\LoggerInterface;
@@ -41,13 +43,12 @@ use Psr\Log\LoggerInterface;
  * Saving a new lead time through the admin settings stores it and moves the
  * live `taskDueSoon` rule window, so a task due inside the new window counts
  * as due-soon on the next evaluation.
- *
- * @covers \OCA\Planninq\Service\SettingsService
- * @covers \OCA\Planninq\Service\DueReminderWindowService
- * @uses   \OCA\Planninq\Service\CreationPolicyService
- * @uses   \OCA\Planninq\Service\ProjectPolicySchemaService
- * @uses   \OCA\Planninq\Service\SettingValueValidator
  */
+#[CoversClass(\OCA\Planninq\Service\SettingsService::class)]
+#[CoversClass(\OCA\Planninq\Service\DueReminderWindowService::class)]
+#[UsesClass(\OCA\Planninq\Service\CreationPolicyService::class)]
+#[UsesClass(\OCA\Planninq\Service\ProjectPolicySchemaService::class)]
+#[UsesClass(\OCA\Planninq\Service\SettingValueValidator::class)]
 class LeadTimeChangeScenarioTest extends TestCase {
 
 	/**
@@ -130,7 +131,7 @@ class LeadTimeChangeScenarioTest extends TestCase {
 	 * @return SettingsService
 	 */
 	private function service(object $schema): SettingsService {
-		$appConfig = $this->createMock(originalClassName: IAppConfig::class);
+		$appConfig = $this->createMock(type: IAppConfig::class);
 		$appConfig->method('getValueString')->willReturnCallback(
 			fn (string $app, string $key, string $default = ''): string => ($this->stored[$key] ?? $default)
 		);
@@ -141,21 +142,21 @@ class LeadTimeChangeScenarioTest extends TestCase {
 			}
 		);
 
-		$appManager = $this->createMock(originalClassName: IAppManager::class);
+		$appManager = $this->createMock(type: IAppManager::class);
 		$appManager->method('isInstalled')->willReturn(true);
 
 		$mapper    = $this->schemaMapper(schema: $schema);
-		$container = $this->createMock(originalClassName: ContainerInterface::class);
+		$container = $this->createMock(type: ContainerInterface::class);
 		$container->method('get')->willReturnCallback(
 			fn (string $id): object => ($id === 'OCA\OpenRegister\Db\SchemaMapper') ? $mapper : throw new \RuntimeException('unexpected service ' . $id)
 		);
 
-		$logger      = $this->createMock(originalClassName: LoggerInterface::class);
-		$userSession = $this->createMock(originalClassName: IUserSession::class);
+		$logger      = $this->createMock(type: LoggerInterface::class);
+		$userSession = $this->createMock(type: IUserSession::class);
 
 		return new SettingsService(
 			appConfig: $appConfig,
-			config: $this->createMock(originalClassName: IConfig::class),
+			config: $this->createMock(type: IConfig::class),
 			appManager: $appManager,
 			container: $container,
 			userSession: $userSession,
@@ -164,7 +165,7 @@ class LeadTimeChangeScenarioTest extends TestCase {
 			policySchema: new ProjectPolicySchemaService(appManager: $appManager, container: $container, logger: $logger),
 			creationPolicy: new CreationPolicyService(
 				appConfig: $appConfig,
-				groupManager: $this->createMock(originalClassName: IGroupManager::class),
+				groupManager: $this->createMock(type: IGroupManager::class),
 				userSession: $userSession,
 			),
 		);
