@@ -90,6 +90,36 @@ import { useProjectsStore } from '../store/projects.js'
 import { DEFAULT_RISK_SCALE, riskPayload } from '../utils/riskHelpers.js'
 
 /**
+ * The treatment options of a risk.
+ *
+ * @param {(app: string, text: string) => string} t Translation function, called as t(app, text).
+ * @return {Array<{id: string, label: string}>} The options.
+ */
+function responseOptionList(t) {
+	return [
+		{ id: 'avoid', label: t('planninq', 'Avoid') },
+		{ id: 'reduce', label: t('planninq', 'Reduce') },
+		{ id: 'transfer', label: t('planninq', 'Transfer') },
+		{ id: 'accept', label: t('planninq', 'Accept') },
+	]
+}
+
+/**
+ * The status options of a risk.
+ *
+ * @param {(app: string, text: string) => string} t Translation function, called as t(app, text).
+ * @return {Array<{id: string, label: string}>} The options.
+ */
+function statusOptionList(t) {
+	return [
+		{ id: 'open', label: t('planninq', 'Open') },
+		{ id: 'mitigating', label: t('planninq', 'Mitigating') },
+		{ id: 'closed', label: t('planninq', 'Closed') },
+		{ id: 'occurred', label: t('planninq', 'Occurred') },
+	]
+}
+
+/**
  * Build the select option lists for the dialog.
  *
  * @param {object} scale The risk scale, with likelihood and impact labels.
@@ -101,31 +131,20 @@ function riskOptionLists(scale, t) {
 	return {
 		likelihoodOptions: levels(scale.likelihood),
 		impactOptions: levels(scale.impact),
-		responseOptions: [
-			{ id: 'avoid', label: t('planninq', 'Avoid') },
-			{ id: 'reduce', label: t('planninq', 'Reduce') },
-			{ id: 'transfer', label: t('planninq', 'Transfer') },
-			{ id: 'accept', label: t('planninq', 'Accept') },
-		],
-		statusOptions: [
-			{ id: 'open', label: t('planninq', 'Open') },
-			{ id: 'mitigating', label: t('planninq', 'Mitigating') },
-			{ id: 'closed', label: t('planninq', 'Closed') },
-			{ id: 'occurred', label: t('planninq', 'Occurred') },
-		],
+		responseOptions: responseOptionList(t),
+		statusOptions: statusOptionList(t),
 	}
 }
 
 /**
- * Pick the option with the given id, or the one at the fallback index.
+ * Pick the option with the wanted id, or the one at the fallback index.
  *
  * @param {Array} options The option list.
- * @param {string|number} id The wanted id.
- * @param {number} fallback Index used when the id is unknown.
+ * @param {{id: string|number, fallback: number}} wanted The wanted id and the index used when the id is unknown.
  * @return {object} The option.
  */
-function pickOption(options, id, fallback) {
-	return options.find((option) => option.id === id) || options[fallback]
+function pickOption(options, wanted) {
+	return options.find((option) => option.id === wanted.id) || options[wanted.fallback]
 }
 
 export default {
@@ -168,10 +187,10 @@ export default {
 		return {
 			...options,
 			title: risk?.title || '',
-			likelihood: pickOption(options.likelihoodOptions, Number(risk?.likelihood), 0),
-			impact: pickOption(options.impactOptions, Number(risk?.impact), 0),
-			response: pickOption(options.responseOptions, risk?.response, 1),
-			status: pickOption(options.statusOptions, risk?.status, 0),
+			likelihood: pickOption(options.likelihoodOptions, { id: Number(risk?.likelihood), fallback: 0 }),
+			impact: pickOption(options.impactOptions, { id: Number(risk?.impact), fallback: 0 }),
+			response: pickOption(options.responseOptions, { id: risk?.response, fallback: 1 }),
+			status: pickOption(options.statusOptions, { id: risk?.status, fallback: 0 }),
 			owner: this.people.find((person) => person.id === risk?.owner) || null,
 			countermeasures: risk?.countermeasures || '',
 			reviewDate: risk?.reviewDate || '',

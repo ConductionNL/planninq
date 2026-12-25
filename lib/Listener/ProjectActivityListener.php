@@ -174,23 +174,22 @@ class ProjectActivityListener implements IEventListener {
 		}
 
 		return array_merge(
-			$this->archiveEntries(data: $data, old: $old, people: $people),
-			$this->memberEntries(data: $data, old: $old, people: $people)
+			$this->archiveEntries(versions: ['data' => $data, 'old' => $old], people: $people),
+			$this->memberEntries(versions: ['data' => $data, 'old' => $old], people: $people)
 		);
 	}//end entriesFor()
 
 	/**
 	 * The archived and restored entries of an update.
 	 *
-	 * @param array<string, mixed> $data   The project now
-	 * @param array<string, mixed> $old    The project before
-	 * @param list<string>         $people The audience
+	 * @param array{data: array<string, mixed>, old: array<string, mixed>} $versions The project now and before
+	 * @param list<string>                                                  $people   The audience
 	 *
 	 * @return list<array{0: string, 1: array<string, string>, 2: list<string>}>
 	 */
-	private function archiveEntries(array $data, array $old, array $people): array {
-		$wasArchived = $this->text(value: ($old['status'] ?? '')) === self::ARCHIVED;
-		$isArchived = $this->text(value: ($data['status'] ?? '')) === self::ARCHIVED;
+	private function archiveEntries(array $versions, array $people): array {
+		$wasArchived = $this->text(value: ($versions['old']['status'] ?? '')) === self::ARCHIVED;
+		$isArchived = $this->text(value: ($versions['data']['status'] ?? '')) === self::ARCHIVED;
 		if ($isArchived === true && $wasArchived === false) {
 			return [['project_archived', [], $people]];
 		}
@@ -205,16 +204,15 @@ class ProjectActivityListener implements IEventListener {
 	/**
 	 * The member added and removed entries of an update.
 	 *
-	 * @param array<string, mixed> $data   The project now
-	 * @param array<string, mixed> $old    The project before
-	 * @param list<string>         $people The audience
+	 * @param array{data: array<string, mixed>, old: array<string, mixed>} $versions The project now and before
+	 * @param list<string>                                                  $people   The audience
 	 *
 	 * @return list<array{0: string, 1: array<string, string>, 2: list<string>}>
 	 */
-	private function memberEntries(array $data, array $old, array $people): array {
+	private function memberEntries(array $versions, array $people): array {
 		$entries = [];
-		$before = $this->members(data: $old);
-		$after = $this->members(data: $data);
+		$before = $this->members(data: $versions['old']);
+		$after = $this->members(data: $versions['data']);
 		foreach (array_values(array_diff($after, $before)) as $added) {
 			$entries[] = ['project_member_added', ['member' => $added], $people];
 		}

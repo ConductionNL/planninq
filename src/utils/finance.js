@@ -383,6 +383,16 @@ export function projectMoney(project, lines, entries, options = {}) {
 }
 
 /**
+ * The project id of a finance line, whether the line holds the id or the project object.
+ *
+ * @param {object} line The finance line.
+ * @return {string|undefined} The project id.
+ */
+function lineProjectId(line) {
+	return typeof line?.project === 'object' ? line?.project?.id : line?.project
+}
+
+/**
  * Group finance lines by their project id; a line of a project outside the portfolio makes the result inconsistent.
  *
  * @param {Array<object>} projects The portfolio's projects.
@@ -391,17 +401,13 @@ export function projectMoney(project, lines, entries, options = {}) {
  */
 function groupLinesByProject(projects, lines) {
 	const ids = new Set((projects || []).map((project) => project.id))
+	const all = lines || []
+	const inPortfolio = all.filter((line) => ids.has(lineProjectId(line)))
 	const byProject = {}
-	let consistent = true
-	for (const line of lines || []) {
-		const id = typeof line?.project === 'object' ? line?.project?.id : line?.project
-		if (!ids.has(id)) {
-			consistent = false
-			continue
-		}
-		(byProject[id] ||= []).push(line)
+	for (const line of inPortfolio) {
+		(byProject[lineProjectId(line)] ||= []).push(line)
 	}
-	return { byProject, consistent }
+	return { byProject, consistent: inPortfolio.length === all.length }
 }
 
 /**

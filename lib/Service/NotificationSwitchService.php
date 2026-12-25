@@ -187,36 +187,42 @@ class NotificationSwitchService {
 			return;
 		}
 
-		$this->writeAssignedOverride(preferences: $preferences, userId: $userId, override: $override);
+		$this->writeAssignedOverride(preferences: $preferences, request: ['userId' => $userId, 'override' => $override]);
 	}//end setAssigned()
 
 	/**
 	 * Write the override for both assignment rules, logging a failed write.
 	 *
-	 * @param object     $preferences OpenRegister's preference service.
-	 * @param string     $userId      The user.
-	 * @param array|null $override    The override value, null to clear it.
+	 * @param object                                        $preferences OpenRegister's preference service.
+	 * @param array{userId: string, override: array|null} $request     The user and the override value, null to clear it.
 	 *
 	 * @return void
 	 */
-	private function writeAssignedOverride(object $preferences, string $userId, ?array $override): void {
+	private function writeAssignedOverride(object $preferences, array $request): void {
 		foreach (self::ASSIGNED_RULES as $rule) {
-			try {
-				$preferences->storeOverride(
-					write: new PreferenceWrite(
-						party: $userId,
-						address: new PreferenceAddress(schemaSlug: 'task', notificationKey: $rule),
-						value: $override
-					)
-				);
-			} catch (\Throwable $e) {
-				$this->logger->warning(
-					'Planninq: failed to write the notify_assigned override',
-					['user' => $userId, 'rule' => $rule, 'exception' => $e->getMessage()]
-				);
-			}
+			$this->storeRuleOverride(preferences: $preferences, write: array_merge($request, ['rule' => $rule]));
 		}
 	}//end writeAssignedOverride()
+
+	/**
+	 * Store one rule's override, logging instead of throwing when it fails.
+	 *
+	 * @param object                                                    $preferences OpenRegister's preference service.
+	 * @param array{userId: string, override: array|null, rule: string} $write       The user, the override value (null clears it) and the rule.
+	 *
+	 * @return void
+	 */
+	private function storeRuleOverride(object $preferences, array $write): void {
+		$address = new PreferenceAddress(schemaSlug: 'task', notificationKey: $write['rule']);
+		try {
+			$preferences->storeOverride(write: new PreferenceWrite(party: $write['userId'], address: $address, value: $write['override']));
+		} catch (\Throwable $e) {
+			$this->logger->warning(
+				'Planninq: failed to write the notify_assigned override',
+				['user' => $write['userId'], 'rule' => $write['rule'], 'exception' => $e->getMessage()]
+			);
+		}
+	}//end storeRuleOverride()
 
 	/**
 	 * OpenRegister's preference service, or null without OpenRegister.
