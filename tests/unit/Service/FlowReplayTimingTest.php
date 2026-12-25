@@ -26,14 +26,14 @@ use DateTimeImmutable;
 use DateTimeZone;
 use OCA\Planninq\Service\FlowBoard;
 use OCA\Planninq\Service\FlowReplay;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 
 /**
  * Cycle time of a task that never left the first column, and of a task with an audit row from before its creation.
- *
- * @covers \OCA\Planninq\Service\FlowReplay
- * @covers \OCA\Planninq\Service\FlowBoard
  */
+#[CoversClass(\OCA\Planninq\Service\FlowReplay::class)]
+#[CoversClass(\OCA\Planninq\Service\FlowBoard::class)]
 class FlowReplayTimingTest extends TestCase {
 
 	/**

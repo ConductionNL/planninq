@@ -61,18 +61,18 @@ class ProjectKeyControllerTest extends TestCase {
 	}//end setUp()
 
 	private function controller(bool $loggedIn = true): ProjectController {
-		$request = $this->createMock(originalClassName: IRequest::class);
+		$request = $this->createMock(type: IRequest::class);
 		$request->method('getParams')->willReturnCallback(fn (): array => $this->params);
 
-		$user = $this->createMock(originalClassName: IUser::class);
+		$user = $this->createMock(type: IUser::class);
 		$user->method('getUID')->willReturn('bob');
-		$session = $this->createMock(originalClassName: IUserSession::class);
+		$session = $this->createMock(type: IUserSession::class);
 		$session->method('getUser')->willReturn($loggedIn === true ? $user : null);
 
-		$settings = $this->createMock(originalClassName: SettingsService::class);
+		$settings = $this->createMock(type: SettingsService::class);
 		$settings->method('canCurrentUserCreateProject')->willReturn(true);
 
-		$logger = $this->createMock(originalClassName: LoggerInterface::class);
+		$logger = $this->createMock(type: LoggerInterface::class);
 
 		return new ProjectController(
 			request: $request,
@@ -80,7 +80,7 @@ class ProjectKeyControllerTest extends TestCase {
 			userSession: $session,
 			container: $this->container(),
 			logger: $logger,
-			boardColumns: $this->createMock(originalClassName: BoardColumnService::class),
+			boardColumns: $this->createMock(type: BoardColumnService::class),
 			keys: new WorkItemKeyService(membership: $this->membershipService(), container: $this->container(), locking: new InMemoryLockingProvider(), logger: $logger),
 		);
 	}//end controller()

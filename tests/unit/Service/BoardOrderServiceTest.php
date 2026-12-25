@@ -60,14 +60,14 @@ class BoardOrderServiceTest extends TestCase {
 	}//end setUp()
 
 	private function service(string $actor): BoardOrderService {
-		$user = $this->createMock(originalClassName: IUser::class);
+		$user = $this->createMock(type: IUser::class);
 		$user->method('getUID')->willReturn($actor);
-		$session = $this->createMock(originalClassName: IUserSession::class);
+		$session = $this->createMock(type: IUserSession::class);
 		$session->method('getUser')->willReturn($user);
-		$groups = $this->createMock(originalClassName: IGroupManager::class);
+		$groups = $this->createMock(type: IGroupManager::class);
 		$groups->method('isAdmin')->willReturn(false);
 		$groups->method('getUserGroupIds')->willReturn([]);
-		$apps = $this->createMock(originalClassName: IAppManager::class);
+		$apps = $this->createMock(type: IAppManager::class);
 		$apps->method('isInstalled')->willReturn(true);
 		$support = new ProjectActionSupport(
 			membership: $this->membershipService(),

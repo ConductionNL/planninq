@@ -30,6 +30,8 @@ use OCP\Activity\IEvent;
 use OCP\Activity\IManager as IActivityManager;
 use OCP\IUser;
 use OCP\IUserSession;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\UsesClass;
 use PHPUnit\Framework\TestCase;
 use Psr\Container\ContainerInterface;
 use Psr\Log\LoggerInterface;
@@ -37,11 +39,11 @@ use Psr\Log\LoggerInterface;
 /**
  * Project events reach the project's people, never the person who made them.
  *
- * @covers \OCA\Planninq\Listener\ProjectActivityListener
- * @uses   \OCA\Planninq\Listener\TaskScopeResolver
  *
  * @spec openspec/changes/project-events-in-activity/specs/task-collaboration/spec.md#requirement-project-events-are-published-to-nextcloud-activity
  */
+#[CoversClass(\OCA\Planninq\Listener\ProjectActivityListener::class)]
+#[UsesClass(\OCA\Planninq\Listener\TaskScopeResolver::class)]
 class ProjectActivityListenerTest extends TestCase {
 
 	/**

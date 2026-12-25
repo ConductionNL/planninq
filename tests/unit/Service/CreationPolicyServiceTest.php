@@ -27,11 +27,10 @@ use OCA\Planninq\Service\SettingsService;
 use OCP\IAppConfig;
 use OCP\IGroupManager;
 use OCP\IUserSession;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 
-/**
- * @covers \OCA\Planninq\Service\CreationPolicyService
- */
+#[CoversClass(\OCA\Planninq\Service\CreationPolicyService::class)]
 class CreationPolicyServiceTest extends TestCase {
 
 	/**

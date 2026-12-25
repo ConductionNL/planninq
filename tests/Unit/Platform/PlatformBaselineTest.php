@@ -26,6 +26,7 @@ declare(strict_types=1);
 
 namespace OCA\Planninq\Tests\Unit\Platform;
 
+use PHPUnit\Framework\Attributes\CoversNothing;
 use PHPUnit\Framework\TestCase;
 use RecursiveDirectoryIterator;
 use RecursiveIteratorIterator;
@@ -33,9 +34,8 @@ use SimpleXMLElement;
 
 /**
  * Source-level checks for REQ-PLB-004, 005, 006, 008 and 009.
- *
- * @coversNothing
  */
+#[CoversNothing]
 class PlatformBaselineTest extends TestCase {
 
 	/**

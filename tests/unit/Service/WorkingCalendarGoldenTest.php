@@ -24,15 +24,15 @@ namespace OCA\Planninq\Tests\Unit\Service;
 
 use OCA\Planninq\Service\WorkingCalendarService;
 use OCP\IAppConfig;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 use Psr\Log\LoggerInterface;
 
 /**
  * Records the normalised weekdays and non-working days for a fixed set of
  * submitted values, and what save() writes and logs for them.
- *
- * @covers \OCA\Planninq\Service\WorkingCalendarService
  */
+#[CoversClass(\OCA\Planninq\Service\WorkingCalendarService::class)]
 class WorkingCalendarGoldenTest extends TestCase {
 
 	private const FIXTURE = __DIR__ . '/fixtures/working-calendar.golden.json';
@@ -106,12 +106,12 @@ class WorkingCalendarGoldenTest extends TestCase {
 	private function service(?array &$log, ?array &$writes): WorkingCalendarService {
 		$log    = [];
 		$writes = [];
-		$config = $this->createMock(originalClassName: IAppConfig::class);
+		$config = $this->createMock(type: IAppConfig::class);
 		$config->method('setValueString')->willReturnCallback(static function (string $app, string $key, string $value) use (&$writes): bool {
 			$writes[] = [$app, $key, $value];
 			return true;
 		});
-		$logger = $this->createMock(originalClassName: LoggerInterface::class);
+		$logger = $this->createMock(type: LoggerInterface::class);
 		$logger->method('warning')->willReturnCallback(static function (string $message, array $context=[]) use (&$log): void {
 			$log[] = [$message, $context];
 		});

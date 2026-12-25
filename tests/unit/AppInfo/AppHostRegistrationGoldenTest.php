@@ -24,6 +24,8 @@ namespace OCA\Planninq\Tests\Unit\AppInfo;
 
 use OCA\Planninq\AppInfo\Application;
 use OCP\AppFramework\Bootstrap\IRegistrationContext;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\UsesClass;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -34,9 +36,9 @@ use PHPUnit\Framework\TestCase;
  * Calls made from inside OpenRegister (the store controller helper) are left
  * out, so the recording is the same with OpenRegister installed or absent.
  * Set PLANNINQ_GOLDEN_RECORD=1 to rewrite the fixture.
- *
- * @covers \OCA\Planninq\AppInfo\AppHostRegistration
  */
+#[CoversClass(\OCA\Planninq\AppInfo\AppHostRegistration::class)]
+#[UsesClass(\OCA\Planninq\AppInfo\OpenRegisterAutoloader::class)]
 class AppHostRegistrationGoldenTest extends TestCase {
 
 	private const FIXTURE = __DIR__ . '/fixtures/apphost-registration.golden.json';
@@ -48,7 +50,7 @@ class AppHostRegistrationGoldenTest extends TestCase {
 	 */
 	public function testRegisterAppHostMatchesTheGoldenRecording(): void {
 		$calls   = [];
-		$context = $this->createMock(originalClassName: IRegistrationContext::class);
+		$context = $this->createMock(type: IRegistrationContext::class);
 		foreach (get_class_methods(IRegistrationContext::class) as $name) {
 			$context->method($name)->willReturnCallback(
 				static function (mixed ...$args) use (&$calls, $name): void {

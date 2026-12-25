@@ -30,6 +30,8 @@ use OCA\Planninq\Command\RepairForgeLinkIds;
 use OCA\Planninq\Service\ForgeLinkIdRepair;
 use OCA\Planninq\Tests\Unit\Support\InMemoryObjectService;
 use OCA\Planninq\Tests\Unit\Support\MembershipFixture;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\UsesClass;
 use PHPUnit\Framework\TestCase;
 use Psr\Log\LoggerInterface;
 use Psr\Log\NullLogger;
@@ -37,13 +39,12 @@ use Symfony\Component\Console\Tester\CommandTester;
 
 /**
  * The plan lists only non-canonical ids, never makes two equal links, and the command writes only with --apply.
- *
- * @covers \OCA\Planninq\Service\ForgeLinkIdRepair
- * @covers \OCA\Planninq\Command\RepairForgeLinkIds
- * @uses   \OCA\Planninq\Service\ForgeLinkService
- * @uses   \OCA\Planninq\Service\ProjectMembershipService
- * @uses   \OCA\Planninq\Service\ObjectRows
  */
+#[CoversClass(\OCA\Planninq\Service\ForgeLinkIdRepair::class)]
+#[CoversClass(\OCA\Planninq\Command\RepairForgeLinkIds::class)]
+#[UsesClass(\OCA\Planninq\Service\ForgeLinkService::class)]
+#[UsesClass(\OCA\Planninq\Service\ProjectMembershipService::class)]
+#[UsesClass(\OCA\Planninq\Service\ObjectRows::class)]
 class ForgeLinkIdRepairTest extends TestCase {
 	use MembershipFixture;
 
@@ -74,7 +75,7 @@ class ForgeLinkIdRepairTest extends TestCase {
 	private array $logged = [];
 
 	private function repair(): ForgeLinkIdRepair {
-		$logger = $this->createMock(originalClassName: LoggerInterface::class);
+		$logger = $this->createMock(type: LoggerInterface::class);
 		$logger->method('info')->willReturnCallback(function (string $message, array $context=[]): void {
 			$this->logged[] = [$message, $context];
 		});

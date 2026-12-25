@@ -66,7 +66,7 @@ class ProjectPrincipalCleanupListenerTest extends TestCase {
 			membership: $this->membershipService(openRegisterInstalled: $openRegisterInstalled),
 			roles: new ProjectRoles(),
 			container: $this->container(),
-			logger: ($logger ?? $this->createMock(originalClassName: LoggerInterface::class))
+			logger: ($logger ?? $this->createMock(type: LoggerInterface::class))
 		);
 	}//end listener()
 
@@ -85,7 +85,7 @@ class ProjectPrincipalCleanupListenerTest extends TestCase {
 	}//end saved()
 
 	public function testADeletedOwnerHandsOverToAManagerAndLeavesEveryList(): void {
-		$user = $this->createMock(originalClassName: IUser::class);
+		$user = $this->createMock(type: IUser::class);
 		$user->method('getUID')->willReturn('olga');
 
 		$this->listener()->handle(new UserDeletedEvent($user));
@@ -102,7 +102,7 @@ class ProjectPrincipalCleanupListenerTest extends TestCase {
 	}//end testADeletedOwnerHandsOverToAManagerAndLeavesEveryList()
 
 	public function testADeletedGroupLeavesEveryGroupList(): void {
-		$group = $this->createMock(originalClassName: IGroup::class);
+		$group = $this->createMock(type: IGroup::class);
 		$group->method('getGID')->willReturn('adviseurs');
 
 		$this->listener()->handle(new GroupDeletedEvent($group));
@@ -114,9 +114,9 @@ class ProjectPrincipalCleanupListenerTest extends TestCase {
 	}//end testADeletedGroupLeavesEveryGroupList()
 
 	public function testEverySavedProjectPassesTheRegisterSchema(): void {
-		$user = $this->createMock(originalClassName: IUser::class);
+		$user = $this->createMock(type: IUser::class);
 		$user->method('getUID')->willReturn('olga');
-		$group = $this->createMock(originalClassName: IGroup::class);
+		$group = $this->createMock(type: IGroup::class);
 		$group->method('getGID')->willReturn('adviseurs');
 
 		$listener = $this->listener();
@@ -130,7 +130,7 @@ class ProjectPrincipalCleanupListenerTest extends TestCase {
 	}//end testEverySavedProjectPassesTheRegisterSchema()
 
 	public function testNothingIsTouchedWithoutOpenRegister(): void {
-		$user = $this->createMock(originalClassName: IUser::class);
+		$user = $this->createMock(type: IUser::class);
 		$user->method('getUID')->willReturn('olga');
 
 		$this->listener(openRegisterInstalled: false)->handle(new UserDeletedEvent($user));
@@ -139,10 +139,10 @@ class ProjectPrincipalCleanupListenerTest extends TestCase {
 	}//end testNothingIsTouchedWithoutOpenRegister()
 
 	public function testAFailedSaveIsLoggedAndTheOtherProjectsAreStillCleaned(): void {
-		$user = $this->createMock(originalClassName: IUser::class);
+		$user = $this->createMock(type: IUser::class);
 		$user->method('getUID')->willReturn('olga');
 		$this->objects->failingSaves = ['p-owned'];
-		$logger = $this->createMock(originalClassName: LoggerInterface::class);
+		$logger = $this->createMock(type: LoggerInterface::class);
 		$logger->expects(self::once())->method('error')->with(
 			'Planninq: could not take a deleted account or group off a project',
 			['principal' => 'user olga', 'project' => 'p-owned', 'exception' => 'save refused for p-owned']
@@ -156,7 +156,7 @@ class ProjectPrincipalCleanupListenerTest extends TestCase {
 
 	public function testRegisterSubscribesBothEvents(): void {
 		$listeners = [];
-		$context = $this->createMock(originalClassName: IRegistrationContext::class);
+		$context = $this->createMock(type: IRegistrationContext::class);
 		$context->method('registerEventListener')->willReturnCallback(
 			static function (string $event, string $listener) use (&$listeners): void {
 				$listeners[$event][] = $listener;

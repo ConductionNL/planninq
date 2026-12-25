@@ -32,15 +32,15 @@ use OCA\Planninq\Service\NotificationSwitchService;
 use OCP\App\IAppManager;
 use OCP\IConfig;
 use OCP\IUserManager;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 use Psr\Container\ContainerInterface;
 use Psr\Log\LoggerInterface;
 
 /**
  * Tests for NotificationSwitchService when OpenRegister fails.
- *
- * @covers \OCA\Planninq\Service\NotificationSwitchService
  */
+#[CoversClass(\OCA\Planninq\Service\NotificationSwitchService::class)]
 class NotificationSwitchFailuresTest extends TestCase {
 
 	/**
@@ -53,7 +53,7 @@ class NotificationSwitchFailuresTest extends TestCase {
 	 * @return NotificationSwitchService
 	 */
 	private function service(ContainerInterface $container, LoggerInterface $logger, IConfig $config): NotificationSwitchService {
-		$apps = $this->createMock(originalClassName: IAppManager::class);
+		$apps = $this->createMock(type: IAppManager::class);
 		$apps->method('isInstalled')->with('openregister')->willReturn(true);
 
 		return new NotificationSwitchService(
@@ -61,7 +61,7 @@ class NotificationSwitchFailuresTest extends TestCase {
 			appManager: $apps,
 			container: $container,
 			logger: $logger,
-			users: $this->createMock(originalClassName: IUserManager::class)
+			users: $this->createMock(type: IUserManager::class)
 		);
 	}//end service()
 
@@ -83,10 +83,10 @@ class NotificationSwitchFailuresTest extends TestCase {
 			}
 		};
 
-		$container = $this->createMock(originalClassName: ContainerInterface::class);
+		$container = $this->createMock(type: ContainerInterface::class);
 		$container->method('get')->willReturn($preferences);
 
-		$logger = $this->createMock(originalClassName: LoggerInterface::class);
+		$logger = $this->createMock(type: LoggerInterface::class);
 		$logger->expects(self::once())
 			->method('warning')
 			->with(
@@ -94,7 +94,7 @@ class NotificationSwitchFailuresTest extends TestCase {
 				['user' => 'ben', 'rule' => 'taskAssignedOnCreate', 'exception' => 'refused']
 			);
 
-		$config = $this->createMock(originalClassName: IConfig::class);
+		$config = $this->createMock(type: IConfig::class);
 		$config->expects(self::once())->method('setUserValue')->with('ben', Application::APP_ID, 'notify_assigned', 'false');
 
 		$this->service(container: $container, logger: $logger, config: $config)->setAssigned(userId: 'ben', enabled: false);
@@ -108,14 +108,14 @@ class NotificationSwitchFailuresTest extends TestCase {
 	 * @return void
 	 */
 	public function testAnUnresolvablePreferenceServiceSkipsTheWriteThrough(): void {
-		$container = $this->createMock(originalClassName: ContainerInterface::class);
+		$container = $this->createMock(type: ContainerInterface::class);
 		$container->expects(self::once())
 			->method('get')
 			->with('OCA\OpenRegister\Notifications\Service\Notification\NotificationPreferenceService')
 			->willThrowException(new \RuntimeException('not registered'));
 
 		$infos = [];
-		$logger = $this->createMock(originalClassName: LoggerInterface::class);
+		$logger = $this->createMock(type: LoggerInterface::class);
 		$logger->expects(self::never())->method('warning');
 		$logger->method('info')->willReturnCallback(
 			static function (string $message, array $context = []) use (&$infos): void {
@@ -123,7 +123,7 @@ class NotificationSwitchFailuresTest extends TestCase {
 			}
 		);
 
-		$config = $this->createMock(originalClassName: IConfig::class);
+		$config = $this->createMock(type: IConfig::class);
 		$config->expects(self::once())->method('setUserValue')->with('carl', Application::APP_ID, 'notify_assigned', 'true');
 
 		$this->service(container: $container, logger: $logger, config: $config)->setAssigned(userId: 'carl', enabled: true);

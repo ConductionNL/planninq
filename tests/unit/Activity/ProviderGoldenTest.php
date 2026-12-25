@@ -28,6 +28,7 @@ use OCP\Activity\IEvent;
 use OCP\IL10N;
 use OCP\IURLGenerator;
 use OCP\L10N\IFactory;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -35,10 +36,9 @@ use PHPUnit\Framework\TestCase;
  * missing, empty or not strings, and compares what the provider asked the
  * translator for and set on the event with the fixture. Set
  * PLANNINQ_GOLDEN_RECORD=1 to rewrite the fixture.
- *
- * @covers \OCA\Planninq\Activity\Provider
- * @covers \OCA\Planninq\Activity\ProviderSubjectHandler
  */
+#[CoversClass(\OCA\Planninq\Activity\Provider::class)]
+#[CoversClass(\OCA\Planninq\Activity\ProviderSubjectHandler::class)]
 class ProviderGoldenTest extends TestCase {
 
 	private const FIXTURE = __DIR__ . '/fixtures/provider-subject.golden.json';
@@ -101,20 +101,20 @@ class ProviderGoldenTest extends TestCase {
 	private function parse(string $subject, array $params): array {
 		$this->log = ['translated' => [], 'event' => []];
 
-		$l = $this->createMock(originalClassName: IL10N::class);
+		$l = $this->createMock(type: IL10N::class);
 		$l->method('t')->willReturnCallback(
 			function (string $text, $args = []): string {
 				$this->log['translated'][] = ['t' => $text, 'args' => $args];
 				return '[' . $text . '|' . json_encode($args) . ']';
 			}
 		);
-		$factory = $this->createMock(originalClassName: IFactory::class);
+		$factory = $this->createMock(type: IFactory::class);
 		$factory->method('get')->willReturn($l);
-		$urls = $this->createMock(originalClassName: IURLGenerator::class);
+		$urls = $this->createMock(type: IURLGenerator::class);
 		$urls->method('imagePath')->willReturnCallback(static fn (string $app, string $file): string => '/' . $app . '/img/' . $file);
 		$urls->method('getAbsoluteURL')->willReturnCallback(static fn (string $url): string => 'https://nc.example' . $url);
 
-		$event = $this->createMock(originalClassName: IEvent::class);
+		$event = $this->createMock(type: IEvent::class);
 		$event->method('getApp')->willReturn('planninq');
 		$event->method('getSubject')->willReturn($subject);
 		$event->method('getSubjectParameters')->willReturn($params);

@@ -34,14 +34,15 @@ use OCP\Activity\Exceptions\UnknownActivityException;
 use OCP\Activity\IEvent;
 use OCP\IURLGenerator;
 use OCP\L10N\IFactory;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\UsesClass;
 use PHPUnit\Framework\TestCase;
 
 /**
  * Tests for Provider refusals.
- *
- * @covers \OCA\Planninq\Activity\Provider
- * @uses   \OCA\Planninq\Activity\ProviderSubjectHandler
  */
+#[CoversClass(\OCA\Planninq\Activity\Provider::class)]
+#[UsesClass(\OCA\Planninq\Activity\ProviderSubjectHandler::class)]
 class ProviderRefusalTest extends TestCase {
 
 	/**
@@ -50,12 +51,12 @@ class ProviderRefusalTest extends TestCase {
 	 * @return Provider
 	 */
 	private function provider(): Provider {
-		$factory = $this->createMock(originalClassName: IFactory::class);
+		$factory = $this->createMock(type: IFactory::class);
 		$factory->expects($this->never())->method('get');
 
 		return new Provider(
 			l10nFactory: $factory,
-			urlGenerator: $this->createMock(originalClassName: IURLGenerator::class),
+			urlGenerator: $this->createMock(type: IURLGenerator::class),
 			subjectHandler: new ProviderSubjectHandler()
 		);
 
@@ -70,7 +71,7 @@ class ProviderRefusalTest extends TestCase {
 	 * @return IEvent
 	 */
 	private function event(string $app, string $subject): IEvent {
-		$event = $this->createMock(originalClassName: IEvent::class);
+		$event = $this->createMock(type: IEvent::class);
 		$event->method('getApp')->willReturn($app);
 		$event->method('getSubject')->willReturn($subject);
 

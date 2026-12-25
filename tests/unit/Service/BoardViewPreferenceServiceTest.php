@@ -54,7 +54,7 @@ class BoardViewPreferenceServiceTest extends TestCase {
 	 * @return void
 	 */
 	protected function setUp(): void {
-		$config = $this->createMock(originalClassName: IConfig::class);
+		$config = $this->createMock(type: IConfig::class);
 		$config->method('getUserValue')->willReturnCallback(
 			fn (string $uid, string $app, string $key, mixed $default = ''): string => ($this->values[$uid.'/'.$app.'/'.$key] ?? (string) $default)
 		);

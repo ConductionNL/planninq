@@ -28,11 +28,11 @@ use OCP\IURLGenerator;
 use OCP\L10N\IFactory;
 use OCP\Notification\INotification;
 use OCP\Notification\UnknownNotificationException;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
-/**
- * @covers \OCA\Planninq\Notification\Notifier
- */
+#[CoversClass(\OCA\Planninq\Notification\Notifier::class)]
 class NotifierTest extends TestCase {
 
 	/**
@@ -85,10 +85,10 @@ class NotifierTest extends TestCase {
 	 * @param string $reason   The reason code.
 	 * @param string $expected The subject.
 	 *
-	 * @dataProvider reasons
 	 *
 	 * @return void
 	 */
+	#[DataProvider('reasons')]
 	public function testTheFailedNotificationNamesTheReason(string $reason, string $expected): void {
 		$this->notifier()->prepare(
 			notification: $this->notification(subject: 'project_export_failed', parameters: ['project' => 'Herinrichting Marktplein', 'reason' => $reason]),

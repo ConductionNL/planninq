@@ -29,6 +29,7 @@ use OCA\Planninq\Service\SettingsService;
 use OCP\App\IAppManager;
 use OCP\IConfig;
 use OCP\Migration\IOutput;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 use Psr\Container\ContainerInterface;
 use Psr\Log\LoggerInterface;
@@ -41,11 +42,10 @@ use RuntimeException;
  * writes that fail, schemas without the rule), and compares every call,
  * output line and log line with the fixture.
  * Set PLANNINQ_GOLDEN_RECORD=1 to rewrite the fixture.
- *
- * @covers \OCA\Planninq\Repair\MigrateUserPreferences
- * @covers \OCA\Planninq\Repair\ReconcileDueReminderOverrides
- * @covers \OCA\Planninq\Service\DueReminderWindowService
  */
+#[CoversClass(\OCA\Planninq\Repair\MigrateUserPreferences::class)]
+#[CoversClass(\OCA\Planninq\Repair\ReconcileDueReminderOverrides::class)]
+#[CoversClass(\OCA\Planninq\Service\DueReminderWindowService::class)]
 class DueReminderStepsGoldenTest extends TestCase {
 
 	private const FIXTURE = __DIR__ . '/fixtures/due-reminder-steps.golden.json';
@@ -63,7 +63,7 @@ class DueReminderStepsGoldenTest extends TestCase {
 	 * @return IOutput
 	 */
 	private function recordingOutput(): IOutput {
-		$output = $this->createMock(originalClassName: IOutput::class);
+		$output = $this->createMock(type: IOutput::class);
 		foreach (['info', 'warning'] as $level) {
 			$output->method($level)->willReturnCallback(
 				function (string $message) use ($level): void {
@@ -81,7 +81,7 @@ class DueReminderStepsGoldenTest extends TestCase {
 	 * @return LoggerInterface
 	 */
 	private function logger(): LoggerInterface {
-		$logger = $this->createMock(originalClassName: LoggerInterface::class);
+		$logger = $this->createMock(type: LoggerInterface::class);
 		foreach (['info', 'warning'] as $level) {
 			$logger->method($level)->willReturnCallback(
 				function (string $message, array $context=[]) use ($level): void {
@@ -116,7 +116,7 @@ class DueReminderStepsGoldenTest extends TestCase {
 	 * @return IConfig
 	 */
 	private function config(array $case): IConfig {
-		$config = $this->createMock(originalClassName: IConfig::class);
+		$config = $this->createMock(type: IConfig::class);
 		$config->method('getUsersForUserValue')->willReturnCallback(
 			function (string $app, string $key, string $value) use ($case): array {
 				$this->log[] = ['getUsersForUserValue', $app, $key, $value];
@@ -172,7 +172,7 @@ class DueReminderStepsGoldenTest extends TestCase {
 	 * @return SettingsService
 	 */
 	private function settings(array $case): SettingsService {
-		$settings = $this->createMock(originalClassName: SettingsService::class);
+		$settings = $this->createMock(type: SettingsService::class);
 		$settings->method('isOpenRegisterAvailable')->willReturn($case['available'] ?? true);
 		$log      = &$this->log;
 		$service  = match ($case['preferences'] ?? 'service') {
@@ -295,7 +295,7 @@ class DueReminderStepsGoldenTest extends TestCase {
 				}
 			}
 		};
-		$container = $this->createMock(originalClassName: ContainerInterface::class);
+		$container = $this->createMock(type: ContainerInterface::class);
 		$container->method('get')->willReturnCallback(
 			function (string $id) use ($mapper, $case): object {
 				$this->log[] = ['container.get', $id];
@@ -394,7 +394,7 @@ class DueReminderStepsGoldenTest extends TestCase {
 		foreach ($this->patchCases() as $name => $case) {
 			foreach ([24, 72] as $hours) {
 				$this->log  = [];
-				$appManager = $this->createMock(originalClassName: IAppManager::class);
+				$appManager = $this->createMock(type: IAppManager::class);
 				$appManager->method('isInstalled')->willReturn($case['installed'] ?? true);
 				(new DueReminderWindowService(appManager: $appManager, container: $this->container(case: $case), logger: $this->logger()))->patch(hours: $hours);
 				$answers["patch $name $hours"] = $this->log;

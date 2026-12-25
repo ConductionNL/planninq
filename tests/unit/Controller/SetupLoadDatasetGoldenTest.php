@@ -29,12 +29,11 @@ use OCA\Planninq\Controller\SetupController;
 use OCA\Planninq\Service\DemoDataService;
 use OCP\IAppConfig;
 use OCP\IRequest;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 use Psr\Log\LoggerInterface;
 
-/**
- * @covers \OCA\Planninq\Controller\SetupController
- */
+#[CoversClass(\OCA\Planninq\Controller\SetupController::class)]
 final class SetupLoadDatasetGoldenTest extends TestCase {
 
 	private const FIXTURE = __DIR__ . '/../../fixtures/setupLoadDataset.golden.json';
@@ -80,7 +79,7 @@ final class SetupLoadDatasetGoldenTest extends TestCase {
 	private function record(string $action, array $setup): array {
 		[$pick, $post, $install] = $setup;
 		$calls  = [];
-		$config = $this->createMock(originalClassName: IAppConfig::class);
+		$config = $this->createMock(type: IAppConfig::class);
 		$config->method('getValueString')->willReturnCallback(
 			static function (string $app, string $key, string $default = '') use (&$calls, $pick): string {
 				$calls[] = ['get', $app, $key, $default];
@@ -93,11 +92,11 @@ final class SetupLoadDatasetGoldenTest extends TestCase {
 				return true;
 			}
 		);
-		$request = $this->createMock(originalClassName: IRequest::class);
+		$request = $this->createMock(type: IRequest::class);
 		$request->method('getParam')->willReturnCallback(
 			static fn (string $key, mixed $default = null): mixed => $key === 'dataset' ? $post : $default
 		);
-		$demo = $this->createMock(originalClassName: DemoDataService::class);
+		$demo = $this->createMock(type: DemoDataService::class);
 		$demo->method('listChoices')->willReturn([['id' => 'none'], ['id' => 'demo']]);
 		if ($install === 'ok') {
 			$demo->method('install')->willReturnCallback(
@@ -110,7 +109,7 @@ final class SetupLoadDatasetGoldenTest extends TestCase {
 			$demo->method('install')->willThrowException(new \RuntimeException('nobody is signed in'));
 		}
 
-		$logger = $this->createMock(originalClassName: LoggerInterface::class);
+		$logger = $this->createMock(type: LoggerInterface::class);
 		$logger->method('error')->willReturnCallback(
 			static function (string $message, array $context = []) use (&$calls): void {
 				$calls[] = ['log.error', $message, array_keys($context)];

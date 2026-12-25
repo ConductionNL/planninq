@@ -37,20 +37,21 @@ use OCA\Planninq\Tests\Unit\Support\MembershipFixture;
 use OCP\IGroupManager;
 use OCP\IUser;
 use OCP\IUserSession;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\UsesClass;
 use PHPUnit\Framework\TestCase;
 use Psr\Log\AbstractLogger;
 
 /**
  * Records errors, stops, modified data and log lines over finance line writes and actors.
- *
- * @covers \OCA\Planninq\Listener\FinanceLineListener
- * @uses   \OCA\Planninq\Service\ProjectMembershipService
- * @uses   \OCA\Planninq\Service\FinanceLineService
- * @uses   \OCA\Planninq\Listener\TaskScopeResolver
- * @uses   \OCA\Planninq\Service\ObjectRows
- * @uses \OCA\Planninq\Service\SystemObjectReader
- * @uses   \OCA\Planninq\Service\OpenRegisterSystemScope
  */
+#[CoversClass(\OCA\Planninq\Listener\FinanceLineListener::class)]
+#[UsesClass(\OCA\Planninq\Service\ProjectMembershipService::class)]
+#[UsesClass(\OCA\Planninq\Service\FinanceLineService::class)]
+#[UsesClass(\OCA\Planninq\Listener\TaskScopeResolver::class)]
+#[UsesClass(\OCA\Planninq\Service\ObjectRows::class)]
+#[UsesClass(\OCA\Planninq\Service\SystemObjectReader::class)]
+#[UsesClass(\OCA\Planninq\Service\OpenRegisterSystemScope::class)]
 class FinanceLineGuardGoldenTest extends TestCase {
 	use MembershipFixture;
 
@@ -248,11 +249,11 @@ class FinanceLineGuardGoldenTest extends TestCase {
 	 */
 	private function listener(array $who, AbstractLogger $logger): FinanceLineListener {
 		[$uid, $admin, $groupIds] = $who;
-		$user = $this->createMock(originalClassName: IUser::class);
+		$user = $this->createMock(type: IUser::class);
 		$user->method('getUID')->willReturn($uid);
-		$session = $this->createMock(originalClassName: IUserSession::class);
+		$session = $this->createMock(type: IUserSession::class);
 		$session->method('getUser')->willReturn($uid === '' ? null : $user);
-		$groups = $this->createMock(originalClassName: IGroupManager::class);
+		$groups = $this->createMock(type: IGroupManager::class);
 		$groups->method('isAdmin')->willReturnCallback(static fn (string $id): bool => ($admin === true && $id === $uid));
 		$groups->method('isInGroup')->willReturnCallback(static fn (string $id, string $group): bool => ($id === $uid && in_array($group, $groupIds, true) === true));
 

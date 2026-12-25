@@ -74,14 +74,14 @@ class BoardColumnServiceTest extends TestCase {
 	}//end setUp()
 
 	private function service(string $defaultColumns = '["Intake","Work","Closed"]'): BoardColumnService {
-		$settings = $this->createMock(originalClassName: SettingsService::class);
+		$settings = $this->createMock(type: SettingsService::class);
 		$settings->method('getAdminSettings')->willReturn(['default_columns' => $defaultColumns]);
 
 		return new BoardColumnService(
 			container: $this->container(),
 			membership: $this->membershipService(),
 			settings: $settings,
-			logger: $this->createMock(originalClassName: LoggerInterface::class),
+			logger: $this->createMock(type: LoggerInterface::class),
 			appManager: $this->openRegisterInstalled()
 		);
 	}//end service()
@@ -176,7 +176,7 @@ class BoardColumnServiceTest extends TestCase {
 	 */
 	public function testARefusedDefaultColumnIsLoggedAndSkipped(): void {
 		$this->objects->failingSaves = ['00000000-0000-4000-8000-000000000002'];
-		$logger = $this->createMock(originalClassName: LoggerInterface::class);
+		$logger = $this->createMock(type: LoggerInterface::class);
 		$logger->expects($this->once())->method('error')->with(
 			'Planninq: could not create a default column',
 			$this->callback(static fn (array $context): bool => ($context['project'] === self::PROJECT && $context['column'] === 'Work' && $context['exception'] === 'save refused for 00000000-0000-4000-8000-000000000002'))
@@ -243,7 +243,7 @@ class BoardColumnServiceTest extends TestCase {
 	 * @return BoardColumnService
 	 */
 	private function serviceWithLogger(LoggerInterface $logger): BoardColumnService {
-		$settings = $this->createMock(originalClassName: SettingsService::class);
+		$settings = $this->createMock(type: SettingsService::class);
 		$settings->method('getAdminSettings')->willReturn(['default_columns' => '["Intake","Work","Closed"]']);
 
 		return new BoardColumnService(
@@ -256,7 +256,7 @@ class BoardColumnServiceTest extends TestCase {
 	}//end serviceWithLogger()
 
 	private function openRegisterInstalled(bool $installed = true): IAppManager {
-		$appManager = $this->createMock(originalClassName: IAppManager::class);
+		$appManager = $this->createMock(type: IAppManager::class);
 		$appManager->method('isInstalled')->willReturnCallback(static fn (string $app): bool => ($app === 'openregister' && $installed === true));
 		return $appManager;
 	}//end openRegisterInstalled()

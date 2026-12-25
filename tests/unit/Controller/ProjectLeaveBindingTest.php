@@ -38,6 +38,8 @@ use OCP\AppFramework\Db\DoesNotExistException;
 use OCP\IRequest;
 use OCP\IUser;
 use OCP\IUserSession;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\UsesClass;
 use PHPUnit\Framework\TestCase;
 use Psr\Container\ContainerInterface;
 use Psr\Log\NullLogger;
@@ -46,13 +48,12 @@ use OCA\OpenRegister\Kernel\Contracts\Value\ObjectFindOptions;
 /**
  * An identifier another table also answers to (a task's numeric _id or slug) neither passes the
  * membership check on that task nor makes the system write land on another project.
- *
- * @covers \OCA\Planninq\Controller\ProjectController
- * @uses   \OCA\Planninq\Listener\TaskScopeResolver
- * @uses   \OCA\Planninq\Service\ProjectRoles
- * @uses \OCA\Planninq\Service\ObjectServiceCalls
- * @uses \OCA\Planninq\Service\OpenRegisterSystemScope
  */
+#[CoversClass(\OCA\Planninq\Controller\ProjectController::class)]
+#[UsesClass(\OCA\Planninq\Listener\TaskScopeResolver::class)]
+#[UsesClass(\OCA\Planninq\Service\ProjectRoles::class)]
+#[UsesClass(\OCA\Planninq\Service\ObjectServiceCalls::class)]
+#[UsesClass(\OCA\Planninq\Service\OpenRegisterSystemScope::class)]
 class ProjectLeaveBindingTest extends TestCase {
 	use MembershipFixture;
 
@@ -273,27 +274,27 @@ class ProjectLeaveBindingTest extends TestCase {
 	private function controller(InMemoryObjectService $objects, string $uid, string $forged = ''): ProjectController {
 		$this->objects = $objects;
 		$resolver      = $this->scopeResolver();
-		$container     = $this->createMock(originalClassName: ContainerInterface::class);
+		$container     = $this->createMock(type: ContainerInterface::class);
 		$container->method('get')->willReturnCallback(
 			static fn (string $id): object => ($id === 'OCA\\Planninq\\Listener\\TaskScopeResolver' ? $resolver : $objects)
 		);
-		$user = $this->createMock(originalClassName: IUser::class);
+		$user = $this->createMock(type: IUser::class);
 		$user->method('getUID')->willReturn($uid);
-		$session = $this->createMock(originalClassName: IUserSession::class);
+		$session = $this->createMock(type: IUserSession::class);
 		$session->method('getUser')->willReturn($user);
 
-		$request = $this->createMock(originalClassName: IRequest::class);
+		$request = $this->createMock(type: IRequest::class);
 		$request->method('getParam')->willReturn($forged === '' ? null : $forged);
 		$request->method('getParams')->willReturn(['uid' => $forged, 'userId' => $forged]);
 
 		return new ProjectController(
 			request: $request,
-			settingsService: $this->createMock(originalClassName: SettingsService::class),
+			settingsService: $this->createMock(type: SettingsService::class),
 			userSession: $session,
 			container: $container,
 			logger: new NullLogger(),
-			boardColumns: $this->createMock(originalClassName: BoardColumnService::class),
-			keys: $this->createMock(originalClassName: WorkItemKeyService::class),
+			boardColumns: $this->createMock(type: BoardColumnService::class),
+			keys: $this->createMock(type: WorkItemKeyService::class),
 		);
 	}//end controller()
 }//end class

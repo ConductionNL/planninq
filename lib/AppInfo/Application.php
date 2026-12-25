@@ -31,6 +31,7 @@ use OCA\Planninq\Event\TimetableSessionsQueryEvent;
 use OCA\Planninq\Event\TimetableUpsertRequestedEvent;
 use OCA\Planninq\Kernel\AppIdentity;
 use OCA\Planninq\Listener\ProjectPrincipalCleanupListener;
+use OCA\Planninq\Listener\SetupStatusStateListener;
 use OCA\Planninq\Listener\RegisterProjectsLeafListener;
 use OCA\Planninq\Listener\ProjectActivityListener;
 use OCA\Planninq\Listener\TaskActivityListener;
@@ -48,6 +49,7 @@ use OCP\AppFramework\App;
 use OCP\AppFramework\Bootstrap\IBootContext;
 use OCP\AppFramework\Bootstrap\IBootstrap;
 use OCP\AppFramework\Bootstrap\IRegistrationContext;
+use OCP\AppFramework\Http\Events\BeforeTemplateRenderedEvent;
 use OCP\EventDispatcher\IEventDispatcher;
 use OCP\Group\Events\GroupDeletedEvent;
 use OCP\User\Events\UserDeletedEvent;
@@ -90,14 +92,7 @@ class Application extends App implements IBootstrap {
 	 * @spec openspec/specs/app-shell-and-data-store/spec.md
 	 */
 	public function register(IRegistrationContext $context): void {
-		// The API contract (version header, deprecation of unversioned paths,
-		// problem details). Registered first: Nextcloud runs afterController in
-		// reverse order, so it sees the final response of every other middleware.
-		$context->registerMiddleware(class: ApiContractMiddleware::class);
-
-		// Nextcloud range-checks every int parameter named `limit` (1..500) before
-		// the controller runs; out of range is a 400, not a bare 500 page.
-		$context->registerMiddleware(ParameterRangeMiddleware::class);
+		$this->registerMiddlewares(context: $context);
 		// LOAD-ORDER HAZARD: an app's register() runs before the PSR-4 prefix of
 		// every alphabetically-LATER app exists, so the class_exists() probes
 		// below answer TRUE today only because `planninq` sorts after
@@ -146,6 +141,8 @@ class Application extends App implements IBootstrap {
 		// A deleted account or group leaves every project (projects-members-and-roles task 5.3).
 		// Both are OCP events, so no load-order hazard.
 		$context->registerEventListener(event: UserDeletedEvent::class, listener: ProjectPrincipalCleanupListener::class);
+		// Speed: an administrator's SPA page carries the setup status the shell reads (nextcloud-vue useSetupStatus).
+		$context->registerEventListener(event: BeforeTemplateRenderedEvent::class, listener: SetupStatusStateListener::class);
 		$context->registerEventListener(event: GroupDeletedEvent::class, listener: ProjectPrincipalCleanupListener::class);
 
 		// NOTE: the task-lifecycle Activity listener is subscribed from boot(),
@@ -155,6 +152,27 @@ class Application extends App implements IBootstrap {
 		// the <activity> block in appinfo/info.xml — IRegistrationContext has no
 		// activity-registration methods in this Nextcloud version.
 	}//end register()
+
+	/**
+	 * Register the API contract and parameter range middlewares.
+	 *
+	 * @param IRegistrationContext $context The registration context.
+	 *
+	 * @return void
+	 *
+	 * @spec openspec/specs/app-shell-and-data-store/spec.md
+	 */
+	private function registerMiddlewares(IRegistrationContext $context): void {
+		// The API contract (version header, deprecation of unversioned paths,
+		// problem details). Registered first: Nextcloud runs afterController in
+		// reverse order, so it sees the final response of every other middleware.
+		$context->registerMiddleware(class: ApiContractMiddleware::class);
+
+		// Nextcloud range-checks every int parameter named `limit` (1..500) before
+		// the controller runs; out of range is a 400, not a bare 500 page.
+		$context->registerMiddleware(ParameterRangeMiddleware::class);
+
+	}//end registerMiddlewares()
 
 	/**
 	 * Register an object-lifecycle listener that declares its interest up front.

@@ -35,15 +35,18 @@ use OCA\Planninq\Tests\Unit\Support\InMemoryObjectService;
 use OCA\Planninq\Tests\Unit\Support\MembershipFixture;
 use OCA\Planninq\Tests\Unit\Support\RegisterSchemaValidation;
 use OCP\AppFramework\Utility\ITimeFactory;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\UsesClass;
 use PHPUnit\Framework\TestCase;
 
 /**
- * @covers \OCA\Planninq\Listener\ProjectClosureListener
  *
  * @spec openspec/changes/archive/2026-11-24-retention-on-planninq-records/tasks.md#task-1.1
- * @uses \OCA\Planninq\Listener\StatusTimestampListener
- * @uses \OCA\Planninq\Listener\TaskScopeResolver
  */
+#[CoversClass(\OCA\Planninq\Listener\ProjectClosureListener::class)]
+#[UsesClass(\OCA\Planninq\Listener\StatusTimestampListener::class)]
+#[UsesClass(\OCA\Planninq\Listener\TaskScopeResolver::class)]
 class ProjectClosureListenerTest extends TestCase {
 	use MembershipFixture;
 	use RegisterSchemaValidation;
@@ -56,7 +59,7 @@ class ProjectClosureListenerTest extends TestCase {
 	 * @return ProjectClosureListener
 	 */
 	private function listener(): ProjectClosureListener {
-		$time = $this->createMock(originalClassName: ITimeFactory::class);
+		$time = $this->createMock(type: ITimeFactory::class);
 		$time->method('getDateTime')->willReturn(new \DateTime(self::NOW));
 
 		return new ProjectClosureListener(scopeResolver: $this->scopeResolver(), timeFactory: $time);
@@ -87,9 +90,8 @@ class ProjectClosureListenerTest extends TestCase {
 	 * @param string $status The closed status.
 	 *
 	 * @return void
-	 *
-	 * @dataProvider closedStatuses
 	 */
+	#[DataProvider('closedStatuses')]
 	public function testClosingAProjectStampsClosedAt(string $status): void {
 		$event = new ObjectUpdatingEvent(
 			$this->project(data: ['title' => 'P', 'status' => $status]),
