@@ -190,7 +190,28 @@ class ProviderSubjectHandler {
 	 * @spec openspec/changes/project-events-in-activity/specs/task-collaboration/spec.md#requirement-project-events-are-published-to-nextcloud-activity
 	 */
 	private function applyProjectSubject(IEvent $event, object $l): void {
-		$rich = match ($event->getSubject()) {
+		$rich = $this->projectSentence(subject: $event->getSubject(), l: $l);
+		if ($rich === null) {
+			return;
+		}
+
+		$params = $event->getSubjectParameters();
+		$names  = ['actor' => (string)($params['actor'] ?? ''), 'member' => (string)($params['member'] ?? ''), 'title' => (string)($params['title'] ?? '')];
+		$names['objectId'] = (string)($params['objectId'] ?? $event->getObjectId());
+		$event->setParsedSubject(str_replace(['{actor}', '{member}', '{project}'], [$names['actor'], $names['member'], $names['title']], $rich));
+		$event->setRichSubject(subject: $rich, parameters: $this->projectRichParams(names: $names, rich: $rich));
+	}//end applyProjectSubject()
+
+	/**
+	 * The translated sentence of a project event, with its placeholders, or null for any other subject.
+	 *
+	 * @param string $subject The event's subject
+	 * @param object $l       The app's IL10N for the reader's language
+	 *
+	 * @return string|null The sentence
+	 */
+	private function projectSentence(string $subject, object $l): ?string {
+		return match ($subject) {
 			'project_created' => $l->t('{actor} created project {project}'),
 			'project_archived' => $l->t('{actor} archived project {project}'),
 			'project_restored' => $l->t('{actor} restored project {project}'),
@@ -199,24 +220,25 @@ class ProviderSubjectHandler {
 			'project_member_removed' => $l->t('{actor} removed {member} from project {project}'),
 			default => null,
 		};
-		if ($rich === null) {
-			return;
-		}
+	}//end projectSentence()
 
-		$params = $event->getSubjectParameters();
-		$actor  = (string)($params['actor'] ?? '');
-		$member = (string)($params['member'] ?? '');
-		$title  = (string)($params['title'] ?? '');
-
+	/**
+	 * The rich-object parameters of a project event; the member only when the sentence names one.
+	 *
+	 * @param array<string,string> $names The actor, member, project title and project object id
+	 * @param string               $rich  The rich subject
+	 *
+	 * @return array<string,array<string,string>> The parameters
+	 */
+	private function projectRichParams(array $names, string $rich): array {
 		$richParams = [
-			'actor' => ['type' => 'user', 'id' => $actor, 'name' => $actor],
-			'project' => ['type' => 'highlight', 'id' => (string)($params['objectId'] ?? $event->getObjectId()), 'name' => $title],
+			'actor' => ['type' => 'user', 'id' => $names['actor'], 'name' => $names['actor']],
+			'project' => ['type' => 'highlight', 'id' => $names['objectId'], 'name' => $names['title']],
 		];
 		if (str_contains($rich, '{member}') === true) {
-			$richParams['member'] = ['type' => 'user', 'id' => $member, 'name' => $member];
+			$richParams['member'] = ['type' => 'user', 'id' => $names['member'], 'name' => $names['member']];
 		}
 
-		$event->setParsedSubject(str_replace(['{actor}', '{member}', '{project}'], [$actor, $member, $title], $rich));
-		$event->setRichSubject(subject: $rich, parameters: $richParams);
-	}//end applyProjectSubject()
+		return $richParams;
+	}//end projectRichParams()
 }//end class
