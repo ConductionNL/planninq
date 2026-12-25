@@ -111,15 +111,7 @@ class ProjectActionService {
 	 * @spec openspec/specs/projects/spec.md
 	 */
 	public function deleteProject(string $projectId): int {
-		$project = $this->support->readable(schema: ProjectMembershipServiceInterface::PROJECT_SCHEMA, id: $projectId);
-		$user    = $this->support->caller();
-		if ($this->support->isAdmin(user: $user) === false && $this->support->ownsProject(project: $project, user: $user) === false) {
-			throw new ProjectActionException(
-				reason: 'planninq-project-delete-not-allowed',
-				status: 403,
-				message: 'Only the project owner can delete this project.'
-			);
-		}
+		$this->assertMayDeleteProject(projectId: $projectId);
 
 		$doomed = $this->projectObjects(projectId: $projectId);
 		$this->support->asSystem(
@@ -134,6 +126,27 @@ class ProjectActionService {
 	}//end deleteProject()
 
 	/**
+	 * Refuse unless the caller is an admin or the project's owner.
+	 *
+	 * @param string $projectId The project UUID.
+	 *
+	 * @return void
+	 *
+	 * @throws ProjectActionException When the caller may not delete the project.
+	 */
+	private function assertMayDeleteProject(string $projectId): void {
+		$project = $this->support->readable(schema: ProjectMembershipServiceInterface::PROJECT_SCHEMA, id: $projectId);
+		$user    = $this->support->caller();
+		if ($this->support->isAdmin(user: $user) === false && $this->support->ownsProject(project: $project, user: $user) === false) {
+			throw new ProjectActionException(
+				reason: 'planninq-project-delete-not-allowed',
+				status: 403,
+				message: 'Only the project owner can delete this project.'
+			);
+		}
+	}//end assertMayDeleteProject()
+
+	/**
 	 * Every object of a project, in delete order: its children, its tasks, its columns, then the project.
 	 *
 	 * @param string $projectId The project UUID.
@@ -141,33 +154,52 @@ class ProjectActionService {
 	 * @return array<string|int,array{0:string,1:string}> Schema and UUID per object.
 	 */
 	private function projectObjects(string $projectId): array {
-		$taskIds = array_column($this->membership->rows(schema: 'task', filters: ['project' => $projectId]), 'id');
+		$taskIds = $this->idsOf(schema: 'task', filters: ['project' => $projectId]);
 		$doomed  = [];
 		foreach (self::PROJECT_CHILDREN as $schema) {
-			foreach ($this->membership->rows(schema: $schema, filters: ['project' => $projectId]) as $row) {
-				$doomed[$schema . '/' . $row['id']] = [$schema, $row['id']];
-			}
+			$doomed += $this->keyed(schema: $schema, ids: $this->idsOf(schema: $schema, filters: ['project' => $projectId]));
 		}
 
 		// Time entries that name only their task.
 		foreach (array_chunk($taskIds, 500) as $chunk) {
-			foreach ($this->membership->rows(schema: 'plannedTimeEntry', filters: ['task' => $chunk]) as $row) {
-				$doomed['plannedTimeEntry/' . $row['id']] = ['plannedTimeEntry', $row['id']];
-			}
+			$doomed += $this->keyed(schema: 'plannedTimeEntry', ids: $this->idsOf(schema: 'plannedTimeEntry', filters: ['task' => $chunk]));
 		}
 
-		foreach ($taskIds as $taskId) {
-			$doomed['task/' . $taskId] = ['task', $taskId];
-		}
-
-		foreach ($this->membership->rows(schema: 'column', filters: ['project' => $projectId]) as $row) {
-			$doomed['column/' . $row['id']] = ['column', $row['id']];
-		}
-
+		$doomed += $this->keyed(schema: 'task', ids: $taskIds);
+		$doomed += $this->keyed(schema: 'column', ids: $this->idsOf(schema: 'column', filters: ['project' => $projectId]));
 		$doomed[] = [ProjectMembershipServiceInterface::PROJECT_SCHEMA, $projectId];
 
 		return $doomed;
 	}//end projectObjects()
+
+	/**
+	 * The UUIDs of the objects of a schema that match the filters.
+	 *
+	 * @param string              $schema  The schema slug.
+	 * @param array<string,mixed> $filters The filters.
+	 *
+	 * @return array<int,string>
+	 */
+	private function idsOf(string $schema, array $filters): array {
+		return array_column($this->membership->rows(schema: $schema, filters: $filters), 'id');
+	}//end idsOf()
+
+	/**
+	 * Schema and UUID pairs, keyed so an object listed twice is deleted once.
+	 *
+	 * @param string            $schema The schema slug.
+	 * @param array<int,string> $ids    The UUIDs.
+	 *
+	 * @return array<string,array{0:string,1:string}>
+	 */
+	private function keyed(string $schema, array $ids): array {
+		$pairs = [];
+		foreach ($ids as $id) {
+			$pairs[$schema . '/' . $id] = [$schema, $id];
+		}
+
+		return $pairs;
+	}//end keyed()
 
 	/**
 	 * Mark a release as released, at the server's time, after moving, clearing or keeping its unfinished tasks.
