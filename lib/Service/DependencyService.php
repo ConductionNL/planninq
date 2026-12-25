@@ -394,11 +394,8 @@ class DependencyService {
 			);
 		}
 
-		$objectService = $this->repository->objectService();
-
-		$objectService->setRegister(self::REGISTER);
-		$objectService->setSchema(self::SCHEMA);
-		$entity = $this->findEdge(objectService: $objectService, id: $id);
+		$objectService = $this->scopedObjectService();
+		$entity        = $this->findEdge(objectService: $objectService, id: $id);
 		$uuid   = (string)$entity->getUuid();
 
 		$projectId = $this->edgeProject(objectService: $objectService, edge: $entity->getObject());
@@ -411,10 +408,7 @@ class DependencyService {
 		}
 
 		// Deleted by the uuid of the edge the guard checked, never by the identifier the caller sent.
-		$objectService->deleteObject(
-			new ObjectDeletion(uuid: $uuid, target: new ObjectFindTarget(register: self::REGISTER, schema: self::SCHEMA)),
-			_rbac: false
-		);
+		$this->deleteEdge(objectService: $objectService, uuid: $uuid);
 
 		$this->logger->info('Planninq: dependency deleted', ['id' => $uuid]);
 
@@ -543,27 +537,13 @@ class DependencyService {
 			return 0;
 		}
 
-		$objectService = $this->repository->objectService();
-		$objectService->setRegister(self::REGISTER);
-		$objectService->setSchema(self::SCHEMA);
-
-		$removed = 0;
-		foreach ($this->repository->fetchAllEdges(objectService: $objectService) as $edge) {
-			$edgeId = (string)($edge['id'] ?? '');
-			if ($edgeId === '') {
-				continue;
-			}
-
-			if ((string)($edge['blocker'] ?? '') === $taskId
-				|| (string)($edge['blocked'] ?? '') === $taskId
-			) {
-				$objectService->deleteObject(
-					new ObjectDeletion(uuid: $edgeId, target: new ObjectFindTarget(register: self::REGISTER, schema: self::SCHEMA)),
-					_rbac: false
-				);
-				$removed++;
-			}
+		$objectService = $this->scopedObjectService();
+		$edgeIds       = $this->edgeIdsOfTask(taskId: $taskId, objectService: $objectService);
+		foreach ($edgeIds as $edgeId) {
+			$this->deleteEdge(objectService: $objectService, uuid: $edgeId);
 		}
+
+		$removed = count($edgeIds);
 
 		if ($removed > 0) {
 			$this->logger->info('Planninq: dependency edges cascaded', ['task' => $taskId, 'removed' => $removed]);
@@ -571,6 +551,55 @@ class DependencyService {
 
 		return $removed;
 	}//end removeEdgesForTask()
+
+	/**
+	 * The ids of every edge in which a task is the blocker or the blocked task.
+	 *
+	 * @param string $taskId        UUID of the task.
+	 * @param object $objectService The OR ObjectService, scoped to the dependency schema.
+	 *
+	 * @return string[] The edge ids, edges without an id left out.
+	 */
+	private function edgeIdsOfTask(string $taskId, object $objectService): array {
+		$edgeIds = [];
+		foreach ($this->repository->fetchAllEdges(objectService: $objectService) as $edge) {
+			$edgeId = (string)($edge['id'] ?? '');
+			$touches = (string)($edge['blocker'] ?? '') === $taskId || (string)($edge['blocked'] ?? '') === $taskId;
+			if ($edgeId !== '' && $touches === true) {
+				$edgeIds[] = $edgeId;
+			}
+		}
+
+		return $edgeIds;
+	}//end edgeIdsOfTask()
+
+	/**
+	 * The OR ObjectService, scoped to the dependency register and schema.
+	 *
+	 * @return object The scoped ObjectService.
+	 */
+	private function scopedObjectService(): object {
+		$objectService = $this->repository->objectService();
+		$objectService->setRegister(self::REGISTER);
+		$objectService->setSchema(self::SCHEMA);
+
+		return $objectService;
+	}//end scopedObjectService()
+
+	/**
+	 * Delete one dependency edge, server-trusted (the caller has already been authorised).
+	 *
+	 * @param object $objectService The OR ObjectService.
+	 * @param string $uuid          UUID of the edge.
+	 *
+	 * @return void
+	 */
+	private function deleteEdge(object $objectService, string $uuid): void {
+		$objectService->deleteObject(
+			new ObjectDeletion(uuid: $uuid, target: new ObjectFindTarget(register: self::REGISTER, schema: self::SCHEMA)),
+			_rbac: false
+		);
+	}//end deleteEdge()
 
 	/**
 	 * Assert the current user may change the given project's work (owner,
@@ -588,38 +617,70 @@ class DependencyService {
 	private function assertProjectMember(object $objectService, string $projectId): void {
 		$user = $this->userSession->getUser();
 		if ($user === null) {
-			throw new DependencyValidationException(
-				message: 'Authentication required.',
-				code: DependencyValidationException::CODE_UNAUTHENTICATED
-			);
+			$this->refuse(message: 'Authentication required.', code: DependencyValidationException::CODE_UNAUTHENTICATED);
 		}
 
-		$uid = $user->getUID();
+		$project  = $this->findProject(objectService: $objectService, projectId: $projectId);
+		$groupIds = $this->userGroupIds(user: $user);
 
+		if ((new ProjectRoles())->mayWrite(project: $project, uid: $user->getUID(), groupIds: $groupIds) === false) {
+			$this->refuse(message: 'You are not a member of this project.', code: DependencyValidationException::CODE_FORBIDDEN);
+		}
+
+	}//end assertProjectMember()
+
+	/**
+	 * Throw a dependency validation refusal.
+	 *
+	 * @param string $message Refusal text.
+	 * @param int    $code    Exception code.
+	 *
+	 * @return never
+	 *
+	 * @throws DependencyValidationException Always.
+	 */
+	private function refuse(string $message, int $code): never {
+		throw new DependencyValidationException(message: $message, code: $code);
+
+	}//end refuse()
+
+	/**
+	 * Load a project object or refuse with not-found.
+	 *
+	 * @param object $objectService The OR ObjectService.
+	 * @param string $projectId     UUID of the project.
+	 *
+	 * @return array<string,mixed> The project data.
+	 *
+	 * @throws DependencyValidationException When the project does not exist.
+	 */
+	private function findProject(object $objectService, string $projectId): array {
 		$objectService->setRegister(self::REGISTER);
 		$objectService->setSchema('project');
 		$entity = $objectService->find(id: $projectId, options: new ObjectFindOptions(register: self::REGISTER, schema: 'project'));
 		if ($entity === null) {
-			throw new DependencyValidationException(
-				message: 'Project not found.',
-				code: DependencyValidationException::CODE_NOT_FOUND
-			);
+			$this->refuse(message: 'Project not found.', code: DependencyValidationException::CODE_NOT_FOUND);
 		}
 
-		$project  = $entity->getObject();
-		$groupIds = [];
-		if ($this->groupManager !== null) {
-			$groupIds = $this->groupManager->getUserGroupIds($user);
+		return $entity->getObject();
+
+	}//end findProject()
+
+	/**
+	 * Group ids of a user, empty when no group manager is available.
+	 *
+	 * @param object $user The Nextcloud user.
+	 *
+	 * @return array<int,string> Group ids.
+	 */
+	private function userGroupIds(object $user): array {
+		if ($this->groupManager === null) {
+			return [];
 		}
 
-		if ((new ProjectRoles())->mayWrite(project: $project, uid: $uid, groupIds: $groupIds) === false) {
-			throw new DependencyValidationException(
-				message: 'You are not a member of this project.',
-				code: DependencyValidationException::CODE_FORBIDDEN
-			);
-		}
+		return $this->groupManager->getUserGroupIds($user);
 
-	}//end assertProjectMember()
+	}//end userGroupIds()
 
 	/**
 	 * Render a cycle path of task UUIDs as a human-readable title chain.

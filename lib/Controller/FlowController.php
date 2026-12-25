@@ -156,25 +156,48 @@ class FlowController extends Controller {
 			return new JSONResponse(['error' => 'Portfolio not found or not accessible.'], Http::STATUS_FORBIDDEN);
 		}
 
-		$projects = $this->portfolioProjects(objectService: $objectService, portfolioId: $portfolioId);
+		return new JSONResponse($this->portfolioBody(objectService: $objectService, portfolio: ['id' => $portfolioId, 'window' => $window]));
+	}//end forPortfolio()
+
+	/**
+	 * The per-project flows and combined summary of a portfolio.
+	 *
+	 * @param object                                  $objectService OpenRegister's ObjectService.
+	 * @param array{id: string, window: array<mixed>} $portfolio     The portfolio's UUID and the first and last day.
+	 *
+	 * @return array The response body.
+	 */
+	private function portfolioBody(object $objectService, array $portfolio): array {
+		$window   = $portfolio['window'];
+		$projects = $this->portfolioProjects(objectService: $objectService, portfolioId: $portfolio['id']);
 		$flows    = array_map(
-			fn (array $project): array => array_merge(
-				$this->flow->forProject(new FlowProjectQuery(objectService: $objectService, projectId: $project['id'], from: $window[0], to: $window[1])),
-				['title' => $project['title']]
-			),
+			fn (array $project): array => $this->projectFlow(project: $project, scope: ['objectService' => $objectService, 'window' => $window]),
 			array_slice($projects, 0, self::MAX_PROJECTS)
 		);
 
-		return new JSONResponse(
-			[
-				'portfolioId' => $portfolioId,
-				'window' => ['from' => $window[0]->format('Y-m-d'), 'to' => $window[1]->format('Y-m-d')],
-				'projects' => $flows,
-				'skipped' => max(0, count($projects) - self::MAX_PROJECTS),
-				'summary' => $this->flow->summarise(finished: array_merge([], ...array_column($flows, 'finished'))),
-			]
-		);
-	}//end forPortfolio()
+		return [
+			'portfolioId' => $portfolio['id'],
+			'window'      => ['from' => $window[0]->format('Y-m-d'), 'to' => $window[1]->format('Y-m-d')],
+			'projects'    => $flows,
+			'skipped'     => max(0, count($projects) - self::MAX_PROJECTS),
+			'summary'     => $this->flow->summarise(finished: array_merge([], ...array_column($flows, 'finished'))),
+		];
+	}//end portfolioBody()
+
+	/**
+	 * One project's flow, titled.
+	 *
+	 * @param array                                    $project The project, with its id and title.
+	 * @param array{objectService: object, window: array} $scope   OpenRegister's ObjectService and the first and last day.
+	 *
+	 * @return array The flow with its title.
+	 */
+	private function projectFlow(array $project, array $scope): array {
+		[$from, $to] = $scope['window'];
+		$query       = new FlowProjectQuery(objectService: $scope['objectService'], projectId: $project['id'], from: $from, to: $to);
+
+		return array_merge($this->flow->forProject($query), ['title' => $project['title']]);
+	}//end projectFlow()
 
 	/**
 	 * A signed-in user and OpenRegister's ObjectService, or the error answer.
