@@ -1442,6 +1442,8 @@ export default {
 		 *
 		 * @param {string} key The subscription key, `type::uuid`.
 		 * @return {boolean}
+		 *
+		 * @spec openspec/specs/realtime-updates/spec.md
 		 */
 		liveSubscriptionCurrent(key) {
 			return Boolean(this.liveHandle && this.liveKey === key) || this.livePendingKey === key
@@ -1452,6 +1454,8 @@ export default {
 		 *
 		 * @param {{objectStore: object, type: string, uuid: string, key: string}} target The store and the task to follow.
 		 * @return {Promise<void>}
+		 *
+		 * @spec openspec/specs/realtime-updates/spec.md
 		 */
 		async subscribeLive({ objectStore, type, uuid, key }) {
 			try {

@@ -432,6 +432,8 @@ export default {
 		 * @param {object} objectStore The object store.
 		 * @param {string} type The object type to follow.
 		 * @return {Promise<void>}
+		 *
+		 * @spec openspec/specs/realtime-updates/spec.md
 		 */
 		async subscribeProjects(objectStore, type) {
 			// Ensure the 'project' type is registered (with slug hints).
