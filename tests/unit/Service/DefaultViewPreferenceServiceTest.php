@@ -46,7 +46,7 @@ final class DefaultViewPreferenceServiceTest extends TestCase {
 	 * @return DefaultViewPreferenceService
 	 */
 	private function service(): DefaultViewPreferenceService {
-		$config = $this->createMock(originalClassName: IConfig::class);
+		$config = $this->createMock(type: IConfig::class);
 		$config->method('getUserValue')->willReturnCallback(
 			function (string $user, string $app, string $key, mixed $default = ''): string {
 				return ($this->values[$user . '/' . $key] ?? (string)$default);

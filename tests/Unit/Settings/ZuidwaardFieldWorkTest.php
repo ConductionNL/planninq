@@ -111,7 +111,7 @@ class ZuidwaardFieldWorkTest extends TestCase {
 
 		$keys = array_keys($objects);
 		$this->assertLessThan(
-			expected: array_search(needle: 'zw-task-service-vanlaar-storing', haystack: $keys, strict: true),
+			maximum: array_search(needle: 'zw-task-service-vanlaar-storing', haystack: $keys, strict: true),
 			actual: array_search(needle: 'zw-installation-vanlaar-warmtepomp', haystack: $keys, strict: true),
 			message: 'the installation is written before the task that names it'
 		);

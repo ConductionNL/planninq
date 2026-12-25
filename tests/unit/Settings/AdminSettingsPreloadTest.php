@@ -57,7 +57,7 @@ class AdminSettingsPreloadTest extends TestCase {
 	 * @return IInitialState
 	 */
 	private function initialState(): IInitialState {
-		$state = $this->createMock(originalClassName: IInitialState::class);
+		$state = $this->createMock(type: IInitialState::class);
 		$state->method('provideInitialState')->willReturnCallback(
 			function (string $key, mixed $value): void {
 				$this->provided[$key] = $value;
@@ -75,7 +75,7 @@ class AdminSettingsPreloadTest extends TestCase {
 	 * @return AdminSettings
 	 */
 	private function panel(?\Closure $payload): AdminSettings {
-		$appManager = $this->createMock(originalClassName: IAppManager::class);
+		$appManager = $this->createMock(type: IAppManager::class);
 		$appManager->method('getAppVersion')->willReturn('0.2.48');
 
 		return new AdminSettings(
@@ -83,7 +83,7 @@ class AdminSettingsPreloadTest extends TestCase {
 			services: new AdminFormServices(
 				appManager: $appManager,
 				initialState: $this->initialState(),
-				appConfig: $this->createMock(originalClassName: IAppConfig::class)
+				appConfig: $this->createMock(type: IAppConfig::class)
 			),
 			settingsPayload: $payload
 		);
@@ -134,7 +134,7 @@ class AdminSettingsPreloadTest extends TestCase {
 	 */
 	public function testTheRegisteredPanelAsksTheSettingsControllerWhenDrawn(): void {
 		$factories = [];
-		$context   = $this->createMock(originalClassName: IRegistrationContext::class);
+		$context   = $this->createMock(type: IRegistrationContext::class);
 		$context->method('registerService')->willReturnCallback(
 			static function (string $name, \Closure $factory) use (&$factories): void {
 				$factories[$name] = $factory;
@@ -142,16 +142,16 @@ class AdminSettingsPreloadTest extends TestCase {
 		);
 		(new AppHostRegistration())->registerSettings(context: $context);
 
-		$controller = $this->createMock(originalClassName: SettingsController::class);
+		$controller = $this->createMock(type: SettingsController::class);
 		$controller->expects(self::once())->method('index')->willReturn(new JSONResponse(['isAdmin' => true]));
 		$services  = [
-			'OCP\\App\\IAppManager'                      => $this->createMock(originalClassName: IAppManager::class),
+			'OCP\\App\\IAppManager'                      => $this->createMock(type: IAppManager::class),
 			'OCP\\AppFramework\\Services\\IInitialState' => $this->initialState(),
-			'OCP\\IAppConfig'                            => $this->createMock(originalClassName: IAppConfig::class),
+			'OCP\\IAppConfig'                            => $this->createMock(type: IAppConfig::class),
 			SettingsController::class                    => $controller,
 		];
 		$asked     = [];
-		$container = $this->createMock(originalClassName: ContainerInterface::class);
+		$container = $this->createMock(type: ContainerInterface::class);
 		$container->method('get')->willReturnCallback(
 			static function (string $id) use ($services, &$asked): object {
 				$asked[] = $id;

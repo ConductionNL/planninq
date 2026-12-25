@@ -46,8 +46,8 @@ final class WorkTypeServiceTest extends TestCase {
 	private function service(IJobList $jobs): WorkTypeService {
 		return new WorkTypeService(
 			jobs: $jobs,
-			objects: $this->createMock(originalClassName: OpenRegisterObjects::class),
-			logger: $this->createMock(originalClassName: LoggerInterface::class)
+			objects: $this->createMock(type: OpenRegisterObjects::class),
+			logger: $this->createMock(type: LoggerInterface::class)
 		);
 	}//end service()
 
@@ -59,7 +59,7 @@ final class WorkTypeServiceTest extends TestCase {
 	 * @spec openspec/changes/archive/2026-11-24-time-timer-and-work-type/tasks.md#task-2.1
 	 */
 	public function testAValidRenameIsQueued(): void {
-		$jobs = $this->createMock(originalClassName: IJobList::class);
+		$jobs = $this->createMock(type: IJobList::class);
 		$jobs->expects($this->exactly(count: 2))->method('add')->with(WorkTypeRenameJob::class, ['from' => 'Meeting', 'to' => 'Overleg']);
 		$service = $this->service(jobs: $jobs);
 
@@ -75,7 +75,7 @@ final class WorkTypeServiceTest extends TestCase {
 	 * @spec openspec/changes/archive/2026-11-24-time-timer-and-work-type/tasks.md#task-2.1
 	 */
 	public function testNoValidRenameQueuesNothing(): void {
-		$jobs = $this->createMock(originalClassName: IJobList::class);
+		$jobs = $this->createMock(type: IJobList::class);
 		$jobs->expects($this->never())->method('add');
 		$service = $this->service(jobs: $jobs);
 

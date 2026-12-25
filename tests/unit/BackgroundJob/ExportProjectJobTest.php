@@ -45,18 +45,18 @@ use OCP\IUserManager;
 use OCP\IUserSession;
 use OCP\Notification\IManager as INotificationManager;
 use OCP\Notification\INotification;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\UsesClass;
 use PHPUnit\Framework\TestCase;
 use Psr\Container\ContainerInterface;
 use Psr\Log\LoggerInterface;
 use ZipArchive;
 
-/**
- * @covers \OCA\Planninq\BackgroundJob\ExportProjectJob
- * @uses \OCA\Planninq\Service\ProjectExportService
- * @uses \OCA\Planninq\Service\ProjectExportArchive
- * @uses \OCA\Planninq\Exception\ProjectExportException
- * @uses \OCA\Planninq\BackgroundJob\ExportRequest
- */
+#[CoversClass(\OCA\Planninq\BackgroundJob\ExportProjectJob::class)]
+#[UsesClass(\OCA\Planninq\Service\ProjectExportService::class)]
+#[UsesClass(\OCA\Planninq\Service\ProjectExportArchive::class)]
+#[UsesClass(\OCA\Planninq\Exception\ProjectExportException::class)]
+#[UsesClass(\OCA\Planninq\BackgroundJob\ExportRequest::class)]
 class ExportProjectJobTest extends TestCase {
 	use ProjectExportFixture;
 

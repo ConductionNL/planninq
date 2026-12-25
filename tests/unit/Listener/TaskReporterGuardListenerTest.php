@@ -56,11 +56,11 @@ class TaskReporterGuardListenerTest extends TestCase {
 	}//end setUp()
 
 	private function listener(string $actor, bool $isAdmin = false): TaskReporterGuardListener {
-		$user = $this->createMock(originalClassName: IUser::class);
+		$user = $this->createMock(type: IUser::class);
 		$user->method('getUID')->willReturn($actor);
-		$session = $this->createMock(originalClassName: IUserSession::class);
+		$session = $this->createMock(type: IUserSession::class);
 		$session->method('getUser')->willReturn($actor === '' ? null : $user);
-		$groups = $this->createMock(originalClassName: IGroupManager::class);
+		$groups = $this->createMock(type: IGroupManager::class);
 		$groups->method('isAdmin')->willReturnCallback(static fn (string $uid): bool => ($isAdmin === true && $uid === $actor));
 
 		return new TaskReporterGuardListener(
@@ -68,7 +68,7 @@ class TaskReporterGuardListenerTest extends TestCase {
 			scopeResolver: $this->scopeResolver(),
 			userSession: $session,
 			groupManager: $groups,
-			logger: $this->createMock(originalClassName: LoggerInterface::class)
+			logger: $this->createMock(type: LoggerInterface::class)
 		);
 	}//end listener()
 

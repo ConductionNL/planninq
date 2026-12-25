@@ -224,8 +224,6 @@ The function MUST accept a task object and return:
 
 Date comparison MUST use date-only values (ignore time component) to align with the `dueDate` field type (iCalendar `DUE`, type: `date`).
 
-<!-- @e2e exclude Pure helper covered by the dueDateStatus vitest unit suite (tests/vitest/dueDateStatus.spec.js); no UI surface to drive in Playwright. -->
-
 #### Scenario: Task with no due date
 - GIVEN a task has no `dueDate` set (null or undefined)
 - WHEN `dueDateStatus` is called with the task

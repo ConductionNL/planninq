@@ -29,13 +29,13 @@ use OCA\Planninq\Activity\Filter;
 use OCA\Planninq\AppInfo\Application;
 use OCP\IL10N;
 use OCP\IURLGenerator;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 
 /**
  * Tests for Filter.
- *
- * @covers \OCA\Planninq\Activity\Filter
  */
+#[CoversClass(\OCA\Planninq\Activity\Filter::class)]
 class FilterTest extends TestCase {
 
 	/**
@@ -44,10 +44,10 @@ class FilterTest extends TestCase {
 	 * @return Filter
 	 */
 	private function filter(): Filter {
-		$l = $this->createMock(originalClassName: IL10N::class);
+		$l = $this->createMock(type: IL10N::class);
 		$l->method('t')->willReturnCallback(static fn (string $text): string => $text);
 
-		$urls = $this->createMock(originalClassName: IURLGenerator::class);
+		$urls = $this->createMock(type: IURLGenerator::class);
 		$urls->method('imagePath')->willReturnCallback(
 			static fn (string $app, string $file): string => '/apps/' . $app . '/img/' . $file
 		);

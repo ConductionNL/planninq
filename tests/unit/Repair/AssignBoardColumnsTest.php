@@ -53,7 +53,7 @@ class AssignBoardColumnsTest extends TestCase {
 
 	private function step(bool $openRegisterInstalled = true): AssignBoardColumns {
 		$membership = $this->membershipService(openRegisterInstalled: $openRegisterInstalled);
-		$settings   = $this->createMock(originalClassName: SettingsService::class);
+		$settings   = $this->createMock(type: SettingsService::class);
 		$settings->method('getAdminSettings')->willReturn(['default_columns' => '["To do","Done"]']);
 
 		return new AssignBoardColumns(
@@ -61,16 +61,16 @@ class AssignBoardColumnsTest extends TestCase {
 				container: $this->container(),
 				membership: $membership,
 				settings: $settings,
-				logger: $this->createMock(originalClassName: LoggerInterface::class),
+				logger: $this->createMock(type: LoggerInterface::class),
 				appManager: $this->openRegisterInstalled(installed: $openRegisterInstalled)
 			),
 			membership: $membership,
-			logger: $this->createMock(originalClassName: LoggerInterface::class)
+			logger: $this->createMock(type: LoggerInterface::class)
 		);
 	}//end step()
 
 	public function testRunPlacesColumnLessTasksAndLeavesPlacedOnesAlone(): void {
-		$output = $this->createMock(originalClassName: IOutput::class);
+		$output = $this->createMock(type: IOutput::class);
 		$output->expects($this->once())->method('info')->with(self::stringContains('Placed 2 task(s)'));
 
 		$this->step()->run($output);
@@ -81,7 +81,7 @@ class AssignBoardColumnsTest extends TestCase {
 	}//end testRunPlacesColumnLessTasksAndLeavesPlacedOnesAlone()
 
 	public function testWithoutOpenRegisterItWarnsAndWritesNothing(): void {
-		$output = $this->createMock(originalClassName: IOutput::class);
+		$output = $this->createMock(type: IOutput::class);
 		$output->expects($this->once())->method('warning');
 
 		$this->step(openRegisterInstalled: false)->run($output);
@@ -93,16 +93,16 @@ class AssignBoardColumnsTest extends TestCase {
 	}//end testGetNameDescribesTheStep()
 
 	public function testAFailureWarnsAndLogsAndNeverThrows(): void {
-		$membership = $this->createMock(originalClassName: ProjectMembershipService::class);
+		$membership = $this->createMock(type: ProjectMembershipService::class);
 		$membership->method('isAvailable')->willReturn(true);
-		$columns = $this->createMock(originalClassName: BoardColumnService::class);
+		$columns = $this->createMock(type: BoardColumnService::class);
 		$columns->method('assignAll')->willThrowException(new \RuntimeException('register gone'));
-		$logger = $this->createMock(originalClassName: LoggerInterface::class);
+		$logger = $this->createMock(type: LoggerInterface::class);
 		$logger->expects($this->once())->method('error')->with(
 			'Planninq: board column placement failed; tasks without a column stay off the board until it runs again',
 			['exception' => 'register gone']
 		);
-		$output = $this->createMock(originalClassName: IOutput::class);
+		$output = $this->createMock(type: IOutput::class);
 		$output->expects($this->once())->method('warning')->with(self::stringContains('register gone'));
 		$output->expects($this->never())->method('info');
 
@@ -110,7 +110,7 @@ class AssignBoardColumnsTest extends TestCase {
 	}//end testAFailureWarnsAndLogsAndNeverThrows()
 
 	private function openRegisterInstalled(bool $installed = true): IAppManager {
-		$appManager = $this->createMock(originalClassName: IAppManager::class);
+		$appManager = $this->createMock(type: IAppManager::class);
 		$appManager->method('isInstalled')->willReturnCallback(static fn (string $app): bool => ($app === 'openregister' && $installed === true));
 		return $appManager;
 	}//end openRegisterInstalled()

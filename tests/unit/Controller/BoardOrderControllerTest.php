@@ -36,13 +36,13 @@ use Psr\Log\LoggerInterface;
 class BoardOrderControllerTest extends TestCase {
 
 	public function testARefusalKeepsItsStatusAndCodeAndASuccessAnswers200(): void {
-		$board = $this->createMock(originalClassName: BoardOrderService::class);
+		$board = $this->createMock(type: BoardOrderService::class);
 		$board->method('orderColumns')->willThrowException(new ProjectActionException(reason: 'planninq-not-column-owner', status: 403, message: 'Only the project owner can change the board columns.'));
 		$board->method('removeColumn')->willReturn(2);
 		$controller = new BoardOrderController(
-			request: $this->createMock(originalClassName: IRequest::class),
+			request: $this->createMock(type: IRequest::class),
 			board: $board,
-			logger: $this->createMock(originalClassName: LoggerInterface::class)
+			logger: $this->createMock(type: LoggerInterface::class)
 		);
 
 		$refused = $controller->orderColumns(projectId: 'proj-a', columns: ['c1']);
@@ -58,14 +58,14 @@ class BoardOrderControllerTest extends TestCase {
 	 */
 	public function testOrderTasksPassesThePatchesAndAnswersTheCards(): void {
 		$patches = [['id' => 't1', 'column' => 'c2', 'columnOrder' => 1]];
-		$board   = $this->createMock(originalClassName: BoardOrderService::class);
+		$board   = $this->createMock(type: BoardOrderService::class);
 		$board->expects($this->once())->method('orderTasks')
 			->with('proj-a', $patches)
 			->willReturn(['tasks' => [['id' => 't1', 'column' => 'c2']]]);
 		$controller = new BoardOrderController(
-			request: $this->createMock(originalClassName: IRequest::class),
+			request: $this->createMock(type: IRequest::class),
 			board: $board,
-			logger: $this->createMock(originalClassName: LoggerInterface::class)
+			logger: $this->createMock(type: LoggerInterface::class)
 		);
 
 		$response = $controller->orderTasks(projectId: 'proj-a', patches: $patches);
