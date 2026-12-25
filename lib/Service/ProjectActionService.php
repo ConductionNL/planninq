@@ -228,36 +228,58 @@ class ProjectActionService {
 	 * @spec openspec/changes/tasks-subtasks-checklist/tasks.md#task-5.2
 	 */
 	public function deleteTaskTree(string $taskId, string $mode): int {
-		if (in_array($mode, ['delete', 'detach'], true) === false) {
-			throw new ProjectActionException(reason: 'planninq-invalid-choice', status: 400, message: 'Choose to delete or to keep the subtasks.');
-		}
+		$this->assertTreeMode(mode: $mode);
 
 		$task     = $this->support->readable(schema: 'task', id: $taskId);
 		$children = $this->membership->rows(schema: 'task', filters: ['parent' => $taskId]);
-		$going    = [['id' => $taskId, 'data' => $task]];
-		if ($mode === 'delete') {
-			$going = array_merge($children, $going);
-		}
+		$parent   = [['id' => $taskId, 'data' => $task]];
+		// Per mode: the tasks that go, and the subtasks that lose their parent.
+		[$going, $detached] = ['delete' => [array_merge($children, $parent), []], 'detach' => [$parent, $children]][$mode];
 
 		$owner = $this->membership->ownerOfProject(projectId: $this->membership->projectIdFor(schemaSlug: 'task', data: $task));
 		$this->assertMayDeleteTasks(tasks: $going, owner: $owner);
 
 		$this->support->asSystem(
-			writes: function () use ($mode, $children, $going): void {
-				if ($mode === 'detach') {
-					foreach ($children as $child) {
-						$this->support->save(schema: 'task', id: $child['id'], data: array_merge($child['data'], ['parent' => null]));
-					}
-				}
-
-				foreach ($going as $one) {
-					$this->support->deleteAsSystem(schema: 'task', id: $one['id']);
-				}
+			writes: function () use ($going, $detached): void {
+				$this->removeTasks(going: $going, detached: $detached);
 			}
 		);
 
 		return count($going);
 	}//end deleteTaskTree()
+
+	/**
+	 * Refuse a subtask choice that is neither deleting nor keeping them.
+	 *
+	 * @param string $mode The caller's choice.
+	 *
+	 * @return void
+	 *
+	 * @throws ProjectActionException When the choice is unknown.
+	 */
+	private function assertTreeMode(string $mode): void {
+		if (in_array($mode, ['delete', 'detach'], true) === false) {
+			throw new ProjectActionException(reason: 'planninq-invalid-choice', status: 400, message: 'Choose to delete or to keep the subtasks.');
+		}
+	}//end assertTreeMode()
+
+	/**
+	 * Detach the subtasks that stay, then delete the tasks that go.
+	 *
+	 * @param array<int,array<string,mixed>> $going    The tasks to delete.
+	 * @param array<int,array<string,mixed>> $detached The subtasks that lose their parent.
+	 *
+	 * @return void
+	 */
+	private function removeTasks(array $going, array $detached): void {
+		foreach ($detached as $child) {
+			$this->support->save(schema: 'task', id: $child['id'], data: array_merge($child['data'], ['parent' => null]));
+		}
+
+		foreach ($going as $one) {
+			$this->support->deleteAsSystem(schema: 'task', id: $one['id']);
+		}
+	}//end removeTasks()
 
 	/**
 	 * Copy a task and its subtasks: no dates, people, time or done checklist items.
