@@ -92,14 +92,7 @@ class Application extends App implements IBootstrap {
 	 * @spec openspec/specs/app-shell-and-data-store/spec.md
 	 */
 	public function register(IRegistrationContext $context): void {
-		// The API contract (version header, deprecation of unversioned paths,
-		// problem details). Registered first: Nextcloud runs afterController in
-		// reverse order, so it sees the final response of every other middleware.
-		$context->registerMiddleware(class: ApiContractMiddleware::class);
-
-		// Nextcloud range-checks every int parameter named `limit` (1..500) before
-		// the controller runs; out of range is a 400, not a bare 500 page.
-		$context->registerMiddleware(ParameterRangeMiddleware::class);
+		$this->registerMiddlewares(context: $context);
 		// LOAD-ORDER HAZARD: an app's register() runs before the PSR-4 prefix of
 		// every alphabetically-LATER app exists, so the class_exists() probes
 		// below answer TRUE today only because `planninq` sorts after
@@ -159,6 +152,27 @@ class Application extends App implements IBootstrap {
 		// the <activity> block in appinfo/info.xml — IRegistrationContext has no
 		// activity-registration methods in this Nextcloud version.
 	}//end register()
+
+	/**
+	 * Register the API contract and parameter range middlewares.
+	 *
+	 * @param IRegistrationContext $context The registration context.
+	 *
+	 * @return void
+	 *
+	 * @spec openspec/specs/app-shell-and-data-store/spec.md
+	 */
+	private function registerMiddlewares(IRegistrationContext $context): void {
+		// The API contract (version header, deprecation of unversioned paths,
+		// problem details). Registered first: Nextcloud runs afterController in
+		// reverse order, so it sees the final response of every other middleware.
+		$context->registerMiddleware(class: ApiContractMiddleware::class);
+
+		// Nextcloud range-checks every int parameter named `limit` (1..500) before
+		// the controller runs; out of range is a 400, not a bare 500 page.
+		$context->registerMiddleware(ParameterRangeMiddleware::class);
+
+	}//end registerMiddlewares()
 
 	/**
 	 * Register an object-lifecycle listener that declares its interest up front.

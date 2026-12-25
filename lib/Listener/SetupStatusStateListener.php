@@ -76,23 +76,38 @@ class SetupStatusStateListener implements IEventListener {
 	 * @spec exclude First-time-setup status document; ADR-042 contract, no per-app behavioural spec.
 	 */
 	public function handle(Event $event): void {
-		if (($event instanceof BeforeTemplateRenderedEvent) === false || $event->isLoggedIn() === false) {
-			return;
-		}
-
-		$response = $event->getResponse();
-		if ($response->getApp() !== AppIdentity::APP_ID || $response->getTemplateName() !== 'index') {
-			return;
-		}
-
-		$user = $this->userSession->getUser();
-		if ($user === null || $this->groupManager->isAdmin($user->getUID()) === false) {
+		if ($this->isAdminIndexRender(event: $event) === false) {
 			return;
 		}
 
 		$this->initialState->provideLazyInitialState(self::STATE_KEY, fn (): ?array => $this->status());
 
 	}//end handle()
+
+	/**
+	 * Whether the event renders this app's `index` page for a full administrator.
+	 *
+	 * @param Event $event The dispatched event.
+	 *
+	 * @return bool True when the status should be provided.
+	 *
+	 * @spec exclude First-time-setup status document; ADR-042 contract, no per-app behavioural spec.
+	 */
+	private function isAdminIndexRender(Event $event): bool {
+		if (($event instanceof BeforeTemplateRenderedEvent) === false || $event->isLoggedIn() === false) {
+			return false;
+		}
+
+		$response = $event->getResponse();
+		if ($response->getApp() !== AppIdentity::APP_ID || $response->getTemplateName() !== 'index') {
+			return false;
+		}
+
+		$user = $this->userSession->getUser();
+
+		return $user !== null && $this->groupManager->isAdmin($user->getUID());
+
+	}//end isAdminIndexRender()
 
 	/**
 	 * The status document, or null when the report fails, so the shell asks the endpoint.
