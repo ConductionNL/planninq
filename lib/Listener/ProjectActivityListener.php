@@ -146,17 +146,46 @@ class ProjectActivityListener implements IEventListener {
 			return [['project_created', [], $people]];
 		}
 
-		$entries = [];
+		return array_merge(
+			$this->archiveEntries(data: $data, old: $old, people: $people),
+			$this->memberEntries(data: $data, old: $old, people: $people)
+		);
+	}//end entriesFor()
+
+	/**
+	 * The archived and restored entries of an update.
+	 *
+	 * @param array<string, mixed> $data   The project now
+	 * @param array<string, mixed> $old    The project before
+	 * @param list<string>         $people The audience
+	 *
+	 * @return list<array{0: string, 1: array<string, string>, 2: list<string>}>
+	 */
+	private function archiveEntries(array $data, array $old, array $people): array {
 		$wasArchived = $this->text(value: ($old['status'] ?? '')) === self::ARCHIVED;
 		$isArchived = $this->text(value: ($data['status'] ?? '')) === self::ARCHIVED;
 		if ($isArchived === true && $wasArchived === false) {
-			$entries[] = ['project_archived', [], $people];
+			return [['project_archived', [], $people]];
 		}
 
 		if ($isArchived === false && $wasArchived === true) {
-			$entries[] = ['project_restored', [], $people];
+			return [['project_restored', [], $people]];
 		}
 
+		return [];
+	}//end archiveEntries()
+
+	/**
+	 * The member added and removed entries of an update.
+	 *
+	 * @param array<string, mixed> $data   The project now
+	 * @param array<string, mixed> $old    The project before
+	 * @param list<string>         $people The audience
+	 *
+	 * @return list<array{0: string, 1: array<string, string>, 2: list<string>}>
+	 */
+	private function memberEntries(array $data, array $old, array $people): array {
+		$entries = [];
 		$before = $this->members(data: $old);
 		$after = $this->members(data: $data);
 		foreach (array_values(array_diff($after, $before)) as $added) {
@@ -168,7 +197,7 @@ class ProjectActivityListener implements IEventListener {
 		}
 
 		return $entries;
-	}//end entriesFor()
+	}//end memberEntries()
 
 	/**
 	 * Who belongs to the project: its owner, managers and members.
