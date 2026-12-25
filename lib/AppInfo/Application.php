@@ -145,12 +145,7 @@ class Application extends App implements IBootstrap {
 		// Planninq's own notifications: a project export that is ready or failed (project-data-export task 3.1).
 		$context->registerNotifierService(Notifier::class);
 
-		// A deleted account or group leaves every project (projects-members-and-roles task 5.3).
-		// Both are OCP events, so no load-order hazard.
-		$context->registerEventListener(event: UserDeletedEvent::class, listener: ProjectPrincipalCleanupListener::class);
-		// Speed: an administrator's SPA page carries the setup status the shell reads (nextcloud-vue useSetupStatus).
-		$context->registerEventListener(event: BeforeTemplateRenderedEvent::class, listener: SetupStatusStateListener::class);
-		$context->registerEventListener(event: GroupDeletedEvent::class, listener: ProjectPrincipalCleanupListener::class);
+		$this->registerOcpListeners(context: $context);
 
 		// NOTE: the task-lifecycle Activity listener is subscribed from boot(),
 		// not here — see registerFilteredObjectListener().
@@ -159,6 +154,23 @@ class Application extends App implements IBootstrap {
 		// the <activity> block in appinfo/info.xml — IRegistrationContext has no
 		// activity-registration methods in this Nextcloud version.
 	}//end register()
+
+	/**
+	 * Register the listeners on Nextcloud's own events; OCP events, so no load-order hazard.
+	 *
+	 * @param IRegistrationContext $context The registration context.
+	 *
+	 * @return void
+	 *
+	 * @spec openspec/specs/app-shell-and-data-store/spec.md
+	 */
+	private function registerOcpListeners(IRegistrationContext $context): void {
+		// A deleted account or group leaves every project (projects-members-and-roles task 5.3).
+		$context->registerEventListener(event: UserDeletedEvent::class, listener: ProjectPrincipalCleanupListener::class);
+		$context->registerEventListener(event: GroupDeletedEvent::class, listener: ProjectPrincipalCleanupListener::class);
+		// Speed: an administrator's SPA page carries the setup status the shell reads (nextcloud-vue useSetupStatus).
+		$context->registerEventListener(event: BeforeTemplateRenderedEvent::class, listener: SetupStatusStateListener::class);
+	}//end registerOcpListeners()
 
 	/**
 	 * Register an object-lifecycle listener that declares its interest up front.
