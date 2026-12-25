@@ -428,27 +428,57 @@ final class ImapClient implements MailboxClient {
 			$response = $this->readResponse();
 			$text     = $response['text'];
 			if (str_starts_with($text, $tag.' ') === true) {
-				if (preg_match('/^'.$tag.' OK\b/i', $text) !== 1) {
+				if ($this->completedOk(tag: $tag, text: $text) === false) {
 					throw new RuntimeException($refusal);
 				}
 
-				$this->noteCapabilities(text: $text);
 				return $untagged;
 			}
 
-			if (preg_match('/^\* BYE\b/i', $text) === 1 && $command !== 'LOGOUT') {
-				throw new RuntimeException('The mail server closed the session.');
-			}
-
-			if (preg_match('/^\* (\d+) EXISTS\b/i', $text, $match) === 1) {
-				$this->exists = (int)$match[1];
-			}
-
+			$this->watchSession(text: $text, closing: ($command === 'LOGOUT'));
 			if (str_starts_with($text, '* ') === true) {
 				$untagged[] = $response;
 			}
 		}
 	}//end command()
+
+	/**
+	 * Whether a tagged completion line says OK; the capabilities it carries are noted.
+	 *
+	 * @param string $tag  The command's tag.
+	 * @param string $text The tagged line.
+	 *
+	 * @return bool
+	 */
+	private function completedOk(string $tag, string $text): bool {
+		if (preg_match('/^'.$tag.' OK\b/i', $text) !== 1) {
+			return false;
+		}
+
+		$this->noteCapabilities(text: $text);
+
+		return true;
+	}//end completedOk()
+
+	/**
+	 * Read what an untagged line says about the session: a BYE ends it, an EXISTS sets the message count.
+	 *
+	 * @param string $text    The untagged line.
+	 * @param bool   $closing Whether the command being answered is the LOGOUT that asks for the BYE.
+	 *
+	 * @return void
+	 *
+	 * @throws RuntimeException When the server says BYE unasked.
+	 */
+	private function watchSession(string $text, bool $closing): void {
+		if (preg_match('/^\* BYE\b/i', $text) === 1 && $closing === false) {
+			throw new RuntimeException('The mail server closed the session.');
+		}
+
+		if (preg_match('/^\* (\d+) EXISTS\b/i', $text, $match) === 1) {
+			$this->exists = (int)$match[1];
+		}
+	}//end watchSession()
 
 	/**
 	 * Send a tagged command, waiting for the server's go-ahead before each literal.

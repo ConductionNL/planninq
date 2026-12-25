@@ -132,26 +132,58 @@ class RetentionCategoryService {
 			return [];
 		}
 
+		return self::categoryRows(rows: $this->selectionListRows());
+	}//end categories()
+
+	/**
+	 * The objects of the selection list OpenRegister is set up with; none when it has no list or cannot be read.
+	 *
+	 * @return array<int|string,mixed>
+	 */
+	private function selectionListRows(): array {
 		try {
-			$settings = $this->container->get('OCA\\OpenRegister\\Kernel\\Contracts\\AppSettingsInterface')->getArchivalSettingsOnly();
-			$register = ($settings['selectielijstRegister'] ?? null);
-			$schema   = ($settings['selectielijstSchema'] ?? null);
-			if (empty($register) === true || empty($schema) === true) {
+			$filters = $this->selectionListFilters();
+			if ($filters === null) {
 				return [];
 			}
 
-			$rows = $this->container->get('OCA\\OpenRegister\\Service\\ObjectService')->findAll(
-				config: ['filters' => ['register' => $register, 'schema' => $schema], 'limit' => self::ROW_LIMIT],
-				_rbac: false,
-				_multitenancy: false
-			);
+			return $this->selectionListObjects(filters: $filters);
 		} catch (\Throwable $e) {
 			$this->logger->warning('Planninq: the selection list could not be read', ['exception' => $e->getMessage()]);
 			return [];
 		}//end try
+	}//end selectionListRows()
 
-		return self::categoryRows(rows: (array)$rows);
-	}//end categories()
+	/**
+	 * The objects of the selection list, read without access rules or tenancy.
+	 *
+	 * @param array{register: mixed, schema: mixed} $filters The list's register and schema.
+	 *
+	 * @return array<int|string,mixed>
+	 */
+	private function selectionListObjects(array $filters): array {
+		return (array)$this->container->get('OCA\\OpenRegister\\Service\\ObjectService')->findAll(
+			config: ['filters' => $filters, 'limit' => self::ROW_LIMIT],
+			_rbac: false,
+			_multitenancy: false
+		);
+	}//end selectionListObjects()
+
+	/**
+	 * The register and schema of the selection list set in OpenRegister, or null when none is set.
+	 *
+	 * @return array{register: mixed, schema: mixed}|null
+	 */
+	private function selectionListFilters(): ?array {
+		$settings = $this->container->get('OCA\\OpenRegister\\Kernel\\Contracts\\AppSettingsInterface')->getArchivalSettingsOnly();
+		$register = ($settings['selectielijstRegister'] ?? null);
+		$schema   = ($settings['selectielijstSchema'] ?? null);
+		if (empty($register) === true || empty($schema) === true) {
+			return null;
+		}
+
+		return ['register' => $register, 'schema' => $schema];
+	}//end selectionListFilters()
 
 	/**
 	 * Store a pick and write it into the live schemas.
@@ -167,23 +199,7 @@ class RetentionCategoryService {
 	 * @spec openspec/changes/archive/2026-11-24-retention-on-planninq-records/tasks.md#task-2.1
 	 */
 	public function save(array $input): array {
-		$known   = array_column($this->categories(), 'category');
-		$picks   = $this->picks();
-		$refused = [];
-		foreach (self::SCHEMAS as $schema) {
-			if (array_key_exists($schema, $input) === false) {
-				continue;
-			}
-
-			$value = $input[$schema];
-			if (is_string($value) === false || (trim($value) !== '' && in_array(trim($value), $known, true) === false)) {
-				$refused[] = $schema;
-				continue;
-			}
-
-			$picks[$schema] = trim($value);
-		}
-
+		['picks' => $picks, 'refused' => $refused] = $this->readPicks(input: $input, known: array_column($this->categories(), 'category'));
 		if ($refused !== []) {
 			return ['picks' => $this->picks(), 'refused' => $refused, 'applied' => false];
 		}
@@ -192,6 +208,42 @@ class RetentionCategoryService {
 
 		return ['picks' => $picks, 'refused' => [], 'applied' => $this->apply()];
 	}//end save()
+
+	/**
+	 * Merge the input's picks into the stored ones, and list the schemas whose pick is refused.
+	 *
+	 * @param array<string,mixed> $input Schema slug to category.
+	 * @param array<int,string>   $known The categories the selection list holds.
+	 *
+	 * @return array{picks: array<string,string>, refused: array<int,string>}
+	 */
+	private function readPicks(array $input, array $known): array {
+		$picks   = $this->picks();
+		$refused = [];
+		foreach (array_intersect(self::SCHEMAS, array_keys($input)) as $schema) {
+			$value = $input[$schema];
+			if ($this->isAcceptable(value: $value, known: $known) === false) {
+				$refused[] = $schema;
+				continue;
+			}
+
+			$picks[$schema] = trim($value);
+		}
+
+		return ['picks' => $picks, 'refused' => $refused];
+	}//end readPicks()
+
+	/**
+	 * Whether a pick is a string that is empty (clears the pick) or names a known category.
+	 *
+	 * @param mixed             $value The pick as given.
+	 * @param array<int,string> $known The categories the selection list holds.
+	 *
+	 * @return bool
+	 */
+	private function isAcceptable(mixed $value, array $known): bool {
+		return is_string($value) === true && (trim($value) === '' || in_array(trim($value), $known, true) === true);
+	}//end isAcceptable()
 
 	/**
 	 * Write the stored pick into the `archive` block of each live schema.
