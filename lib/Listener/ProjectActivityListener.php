@@ -36,6 +36,7 @@ use OCA\OpenRegister\Event\ObjectCreatedEvent;
 use OCA\OpenRegister\Event\ObjectDeletedEvent;
 use OCA\OpenRegister\Event\ObjectUpdatedEvent;
 use OCA\Planninq\AppInfo\Application;
+use OCP\Activity\IEvent;
 use OCP\Activity\IManager as IActivityManager;
 use OCP\EventDispatcher\Event;
 use OCP\EventDispatcher\IEventListener;
@@ -267,22 +268,33 @@ class ProjectActivityListener implements IEventListener {
 	 * @return void
 	 */
 	private function publish(string $affectedUser, array $entry): void {
-		[$subject, $params] = $entry;
 		try {
-			$event = $this->activityManager->generateEvent();
-			$event->setApp(Application::APP_ID)
-				->setType(self::ACTIVITY_TYPE)
-				->setAuthor($params['actor'])
-				->setTimestamp(time())
-				->setSubject(subject: $subject, parameters: $params)
-				->setObject(objectType: self::ACTIVITY_TYPE, objectId: 0, objectName: $params['title'])
-				->setAffectedUser($affectedUser);
-
-			$this->activityManager->publish($event);
+			$this->activityManager->publish($this->activityEvent(affectedUser: $affectedUser, entry: $entry));
 		} catch (\Throwable $e) {
 			$this->logger->warning('Planninq: failed to publish project activity', ['exception' => $e->getMessage()]);
 		}
 	}//end publish()
+
+	/**
+	 * The activity event of one entry for one user.
+	 *
+	 * @param string                                   $affectedUser Whose stream it goes to
+	 * @param array{0: string, 1: array<string, string>} $entry        The subject and its parameters
+	 *
+	 * @return IEvent
+	 */
+	private function activityEvent(string $affectedUser, array $entry): IEvent {
+		[$subject, $params] = $entry;
+
+		return $this->activityManager->generateEvent()
+			->setApp(Application::APP_ID)
+			->setType(self::ACTIVITY_TYPE)
+			->setAuthor($params['actor'])
+			->setTimestamp(time())
+			->setSubject(subject: $subject, parameters: $params)
+			->setObject(objectType: self::ACTIVITY_TYPE, objectId: 0, objectName: $params['title'])
+			->setAffectedUser($affectedUser);
+	}//end activityEvent()
 
 	/**
 	 * The object, its data before an update, and whether it was deleted.
