@@ -1,4 +1,4 @@
-/**
+/*!
  * The week view of the board (add-week-view-to-planning-board): the page view
  * read from and written to the route query, and the PATCH a drop on a day
  * column writes.
@@ -8,6 +8,7 @@
  *
  * @spec openspec/changes/archive/2026-12-05-add-week-view-to-planning-board/specs/kanban-board/spec.md
  */
+
 import { describe, expect, it } from 'vitest'
 import { PAGE_VIEWS, pageView, pageViewQuery } from '../../src/utils/boardView.js'
 import { dayMoveFor, isAssignedToUser } from '../../src/utils/taskHelpers.js'

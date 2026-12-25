@@ -1,4 +1,4 @@
-/**
+/*!
  * The component registry CnAppRoot resolves manifest pages against: every
  * `type:"custom"` page of the bundled manifest names a page entry, and the
  * timetable components are slot entries. The view components are replaced by
@@ -11,6 +11,7 @@
  *
  * @spec openspec/changes/archive/2026-11-24-adopt-cnapproot-manifest-shell/tasks.md
  */
+
 import { readFileSync } from 'node:fs'
 import { describe, expect, it, vi } from 'vitest'
 

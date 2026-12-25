@@ -1,4 +1,4 @@
-/**
+/*!
  * The stylelint rules that keep platform-baseline true: a literal hex colour
  * only as a var() fallback, and logical instead of physical left/right
  * properties (platform-baseline task 2.4).
@@ -9,6 +9,7 @@
  * SPDX-FileCopyrightText: 2026 Conduction B.V. <info@conduction.nl>
  * SPDX-License-Identifier: EUPL-1.2
  */
+
 import { fileURLToPath } from 'node:url'
 import stylelint from 'stylelint'
 import { describe, expect, it } from 'vitest'

@@ -1,4 +1,4 @@
-/**
+/*!
  * Pure derived-state helpers for the Portfolio capacity-planning MVP.
  *
  * Kept free of Vue/DOM so the counting logic can be unit-tested in a bare node
@@ -9,6 +9,7 @@
  *
  * @spec openspec/specs/capacity-planning-resource/spec.md
  */
+
 import { dueDateStatus } from './taskHelpers.js'
 
 /** Task statuses that count as "closed" (not open work). */

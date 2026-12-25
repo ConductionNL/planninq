@@ -1,4 +1,4 @@
-/**
+/*!
  * Golden test for scripts/check-schema-l10n.js.
  *
  * Runs the script as a CLI on a copy inside a temporary repo layout, against

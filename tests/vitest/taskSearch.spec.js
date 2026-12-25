@@ -1,4 +1,4 @@
-/**
+/*!
  * matchesSearch: the board and backlog search (tasks-search-and-bulk, task 1.1).
  *
  * SPDX-License-Identifier: EUPL-1.2
@@ -6,6 +6,7 @@
  *
  * @spec openspec/changes/tasks-search-and-bulk/tasks.md#task-1.1
  */
+
 import { describe, expect, it } from 'vitest'
 import { matchesSearch } from '../../src/utils/taskHelpers.js'
 

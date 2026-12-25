@@ -1,4 +1,4 @@
-/**
+/*!
  * The admin settings page renders inside the shared CnAdminSettingsShell
  * (adopt-cnapproot-manifest-shell, task 3.1), in the tabs board PlAdmin
  * draws (admin-settings-tabs).
@@ -10,6 +10,7 @@
  * SPDX-FileCopyrightText: 2026 Conduction B.V. <info@conduction.nl>
  * SPDX-License-Identifier: EUPL-1.2
  */
+
 import { parse } from '@vue/compiler-sfc'
 import { readFileSync } from 'node:fs'
 import { describe, expect, it, vi } from 'vitest'

@@ -1,4 +1,4 @@
-/**
+/*!
  * Moving or copying a board column to another project
  * (tasks-move-between-projects, task 3.1): the helpers in
  * src/utils/taskMove.js and the store's moveColumnToProject and
@@ -7,6 +7,7 @@
  * SPDX-License-Identifier: EUPL-1.2
  * SPDX-FileCopyrightText: 2026 Conduction B.V. <info@conduction.nl>
  */
+
 import { createPinia, setActivePinia } from 'pinia'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 

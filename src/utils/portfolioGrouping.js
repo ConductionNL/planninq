@@ -1,4 +1,4 @@
-/**
+/*!
  * Pure helpers for portfolios (projects-grouping-hierarchy-fields): who sees
  * a project, how project lists group and filter by portfolio, when a board is
  * read-only, and which risk scale a project uses.
@@ -6,6 +6,7 @@
  * SPDX-License-Identifier: EUPL-1.2
  * SPDX-FileCopyrightText: 2026 Conduction B.V.
  */
+
 import { projectRole } from './projectRole.js'
 import { parseRiskScale } from './riskHelpers.js'
 

@@ -1,4 +1,4 @@
-/**
+/*!
  * The pure parts of the mail intake settings: the form, what is saved, what a
  * connection test says, and a project's task address (tasks-create-by-email
  * tasks 1.2 and 1.3).
@@ -9,6 +9,7 @@
  * SPDX-FileCopyrightText: 2026 Conduction B.V. <info@conduction.nl>
  * SPDX-License-Identifier: EUPL-1.2
  */
+
 import { describe, expect, it, vi } from 'vitest'
 
 vi.mock('@nextcloud/l10n', () => ({

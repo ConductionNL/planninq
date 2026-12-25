@@ -1,4 +1,4 @@
-/**
+/*!
  * Pure helpers for project status reports (portfolio-status-overview): the
  * six aspects, the worst-status rule, the suggestions for money, time and
  * risk, the report order and the payload the Status tab writes.
@@ -6,6 +6,7 @@
  * SPDX-License-Identifier: EUPL-1.2
  * SPDX-FileCopyrightText: 2026 Conduction B.V.
  */
+
 import { riskBand, sortRisks } from './riskHelpers.js'
 
 /** The six aspects in the order the form and the tables show them. */
