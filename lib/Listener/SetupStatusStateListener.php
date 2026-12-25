@@ -103,11 +103,23 @@ class SetupStatusStateListener implements IEventListener {
 			return false;
 		}
 
+		return $this->isAdminSession();
+
+	}//end isAdminIndexRender()
+
+	/**
+	 * Whether the signed-in user is a full administrator.
+	 *
+	 * @return bool True for an administrator.
+	 *
+	 * @spec exclude First-time-setup status document; ADR-042 contract, no per-app behavioural spec.
+	 */
+	private function isAdminSession(): bool {
 		$user = $this->userSession->getUser();
 
 		return $user !== null && $this->groupManager->isAdmin($user->getUID());
 
-	}//end isAdminIndexRender()
+	}//end isAdminSession()
 
 	/**
 	 * The status document, or null when the report fails, so the shell asks the endpoint.
