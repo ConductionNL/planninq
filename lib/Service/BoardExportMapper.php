@@ -144,9 +144,28 @@ class BoardExportMapper {
 	private function mapJson(array $config, array $document): array {
 		$this->rowLabel = 'project';
 		$project        = $this->mapFields(fields: (array)($config['project'] ?? []), row: $document);
+		$columns        = $this->jsonColumns(document: $document, spec: (array)($config['columns'] ?? []));
 
+		$this->lookups      = $this->lookups(document: $document, specs: (array)($config['lookups'] ?? []));
+		$this->knownColumns = array_flip(array_column($columns, 'key'));
+		$tasks = $this->mapTasks(
+			spec: (array)($config['tasks'] ?? []),
+			rows: $this->listAt(document: $document, pointer: (string)($config['tasks']['source'] ?? ''))
+		);
+
+		return ['project' => $project['data'], 'columns' => $columns, 'tasks' => $tasks, 'losses' => $this->losses];
+	}//end mapJson()
+
+	/**
+	 * The columns of a JSON document: one per list with a title and a key.
+	 *
+	 * @param array<mixed>        $document The decoded export.
+	 * @param array<string,mixed> $spec     The `columns` configuration.
+	 *
+	 * @return array<int,array{key: string, title: string}>
+	 */
+	private function jsonColumns(array $document, array $spec): array {
 		$columns = [];
-		$spec    = (array)($config['columns'] ?? []);
 		foreach ($this->listAt(document: $document, pointer: (string)($spec['source'] ?? '')) as $list) {
 			if ($this->skipped(row: $list, skip: (array)($spec['skip'] ?? [])) === true) {
 				continue;
@@ -159,15 +178,8 @@ class BoardExportMapper {
 			}
 		}
 
-		$this->lookups      = $this->lookups(document: $document, specs: (array)($config['lookups'] ?? []));
-		$this->knownColumns = array_flip(array_column($columns, 'key'));
-		$tasks = $this->mapTasks(
-			spec: (array)($config['tasks'] ?? []),
-			rows: $this->listAt(document: $document, pointer: (string)($config['tasks']['source'] ?? ''))
-		);
-
-		return ['project' => $project['data'], 'columns' => $columns, 'tasks' => $tasks, 'losses' => $this->losses];
-	}//end mapJson()
+		return $columns;
+	}//end jsonColumns()
 
 	/**
 	 * Map CSV rows, the columns being the distinct values of one task column.
@@ -218,27 +230,43 @@ class BoardExportMapper {
 			}
 
 			$this->rowLabel = 'row ' . ($index + 1);
-			$mapped         = $this->mapFields(fields: (array)($spec['fields'] ?? []), row: $row);
-			if ($mapped['complete'] === false) {
-				continue;
+			$task           = $this->mapTask(spec: $spec, row: $row);
+			if ($task !== null) {
+				$tasks[] = $task;
 			}
-
-			$column = trim((string)self::read(row: $row, source: (string)($spec['column'] ?? '')));
-			if (isset($this->knownColumns[$column]) === false) {
-				$this->losses[] = $this->rowLabel . ': its list or status "' . $column . '" is not imported, so it was left out.';
-				continue;
-			}
-
-			$tasks[] = [
-				'column'   => $column,
-				'sourceId' => (string)self::read(row: $row, source: (string)($spec['sourceId'] ?? '')),
-				'data'     => $mapped['data'],
-				'users'    => $mapped['users'],
-			];
-		}//end foreach
+		}
 
 		return $tasks;
 	}//end mapTasks()
+
+	/**
+	 * Map one task row; rowLabel names the row in a loss.
+	 *
+	 * @param array<string,mixed> $spec The `tasks` configuration.
+	 * @param array<mixed>        $row  The source row.
+	 *
+	 * @return array{column: string, sourceId: string, data: array<string,mixed>, users: array<string,string>}|null
+	 *     The task, or null when it is left out.
+	 */
+	private function mapTask(array $spec, array $row): ?array {
+		$mapped = $this->mapFields(fields: (array)($spec['fields'] ?? []), row: $row);
+		if ($mapped['complete'] === false) {
+			return null;
+		}
+
+		$column = trim((string)self::read(row: $row, source: (string)($spec['column'] ?? '')));
+		if (isset($this->knownColumns[$column]) === false) {
+			$this->losses[] = $this->rowLabel . ': its list or status "' . $column . '" is not imported, so it was left out.';
+			return null;
+		}
+
+		return [
+			'column'   => $column,
+			'sourceId' => (string)self::read(row: $row, source: (string)($spec['sourceId'] ?? '')),
+			'data'     => $mapped['data'],
+			'users'    => $mapped['users'],
+		];
+	}//end mapTask()
 
 	/**
 	 * Map one row's fields; rowLabel names the row in a loss.
