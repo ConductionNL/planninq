@@ -97,31 +97,57 @@ class ProjectActivityListener implements IEventListener {
 	 */
 	public function handle(Event $event): void {
 		try {
-			[$object, $old, $deleted] = $this->changeOf(event: $event);
-			if ($object === null || $this->scopeResolver->isObjectOfSchema(entity: $object, schema: TaskScopeResolver::PROJECT_SCHEMA_SLUG) === false) {
-				return;
-			}
-
-			$data = $object->getObject();
-			if (is_array($data) === false) {
-				return;
-			}
-
-			$actor = $this->currentActor();
-			foreach ($this->entriesFor(change: ['data' => $data, 'old' => $old, 'deleted' => $deleted]) as [$subject, $extra, $audience]) {
-				$params = [
-					'actor'    => $actor,
-					'title'    => $this->text(value: ($data['title'] ?? '')),
-					'objectId' => (string) ($object->getUuid() ?? ''),
-				] + $extra;
-				foreach ($this->without(people: $audience, actor: $actor) as $affectedUser) {
-					$this->publish(affectedUser: $affectedUser, entry: [$subject, $params]);
-				}
+			$project = $this->projectChange(event: $event);
+			if ($project !== null) {
+				$this->publishChange(project: $project);
 			}
 		} catch (\Throwable $e) {
 			$this->logger->warning('Planninq: project activity listener skipped an event', ['exception' => $e->getMessage()]);
-		}//end try
+		}
 	}//end handle()
+
+	/**
+	 * The project an event changed, with its data before an update and whether it was deleted; null for any other object.
+	 *
+	 * @param Event $event The OpenRegister object event
+	 *
+	 * @return array{object: object, data: array<string, mixed>, old: array<string, mixed>|null, deleted: bool}|null
+	 */
+	private function projectChange(Event $event): ?array {
+		[$object, $old, $deleted] = $this->changeOf(event: $event);
+		if ($object === null || $this->scopeResolver->isObjectOfSchema(entity: $object, schema: TaskScopeResolver::PROJECT_SCHEMA_SLUG) === false) {
+			return null;
+		}
+
+		$data = $object->getObject();
+		if (is_array($data) === true) {
+			return ['object' => $object, 'data' => $data, 'old' => $old, 'deleted' => $deleted];
+		}
+
+		return null;
+	}//end projectChange()
+
+	/**
+	 * Publish every entry of a project change to its audience, the actor left out.
+	 *
+	 * @param array{object: object, data: array<string, mixed>, old: array<string, mixed>|null, deleted: bool} $project The project change
+	 *
+	 * @return void
+	 */
+	private function publishChange(array $project): void {
+		$actor = $this->currentActor();
+		$base  = [
+			'actor'    => $actor,
+			'title'    => $this->text(value: ($project['data']['title'] ?? '')),
+			'objectId' => (string) ($project['object']->getUuid() ?? ''),
+		];
+		$change = ['data' => $project['data'], 'old' => $project['old'], 'deleted' => $project['deleted']];
+		foreach ($this->entriesFor(change: $change) as [$subject, $extra, $audience]) {
+			foreach ($this->without(people: $audience, actor: $actor) as $affectedUser) {
+				$this->publish(affectedUser: $affectedUser, entry: [$subject, $base + $extra]);
+			}
+		}
+	}//end publishChange()
 
 	/**
 	 * The entries a change stands for: subject, extra parameters and audience.
