@@ -1,4 +1,4 @@
-/**
+/*!
  * Shared workflows (projects-templates-shared-workflow): the columns and
  * estimate scale an admin edits, the estimate a task on a workflow shows, and
  * where a project's tasks land when it moves onto a workflow.

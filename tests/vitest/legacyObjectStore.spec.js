@@ -1,4 +1,4 @@
-/**
+/*!
  * The legacy OpenRegister object store (src/store/modules/object.js), the one
  * initializeStores configures with the objects and schemas base URLs: it keeps
  * its base URLs, records object types, and fetches a typed collection with the
@@ -9,6 +9,7 @@
  *
  * @spec openspec/specs/app-shell-and-data-store/spec.md#requirement-generic-openregister-object-store-mvp
  */
+
 import { createPinia, setActivePinia } from 'pinia'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { useObjectStore } from '../../src/store/modules/object.js'

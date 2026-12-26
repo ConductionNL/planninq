@@ -1,4 +1,4 @@
-/**
+/*!
  * What the board shows a person who cannot reach the project, and the note a
  * read-only person gets (live pass P7 and P5, 2 Oct).
  *
@@ -10,6 +10,7 @@
  * SPDX-License-Identifier: EUPL-1.2
  * SPDX-FileCopyrightText: 2026 Conduction B.V.
  */
+
 import { describe, expect, it, vi } from 'vitest'
 
 vi.mock('@nextcloud/initial-state', () => ({ loadState: (app, key, fallback) => fallback }))

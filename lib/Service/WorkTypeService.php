@@ -245,37 +245,42 @@ class WorkTypeService {
 			return 0;
 		}
 
-		return $this->saveRenamed(objectService: $objectService, id: $id, data: ['workType' => $names['to']] + $data);
+		return $this->saveRenamed(objectService: $objectService, entry: ['id' => $id, 'data' => ['workType' => $names['to']] + $data]);
 	}//end renameOne()
 
 	/**
 	 * Write one renamed entry; 1 when saved, 0 when OpenRegister refuses it.
 	 *
-	 * @param object       $objectService OpenRegister's object service.
-	 * @param string       $id            The entry's uuid.
-	 * @param array<mixed> $data          The entry with its new work type.
+	 * @param object               $objectService OpenRegister's object service.
+	 * @param array<string,mixed> $entry         The entry's uuid (`id`) and its data with the new work type (`data`).
 	 *
 	 * @return int
 	 */
-	private function saveRenamed(object $objectService, string $id, array $data): int {
+	private function saveRenamed(object $objectService, array $entry): int {
 		try {
-			$objectService->saveObject(
-				object: $data,
-				options: new ObjectSaveOptions(
-					target: new ObjectFindTarget(register: ProjectMembershipService::REGISTER, schema: self::SCHEMA),
-					uuid: $id,
-					policy: new SavePolicy(silent: true)
-				),
-				_rbac: false,
-				_multitenancy: false
-			);
+			$objectService->saveObject(object: $entry['data'], options: self::silentSave(id: $entry['id']), _rbac: false, _multitenancy: false);
 		} catch (\Throwable $e) {
-			$this->logger->warning('Planninq: could not rename the work type of an entry', ['object' => $id, 'exception' => $e->getMessage()]);
+			$this->logger->warning('Planninq: could not rename the work type of an entry', ['object' => $entry['id'], 'exception' => $e->getMessage()]);
 			return 0;
 		}
 
 		return 1;
 	}//end saveRenamed()
+
+	/**
+	 * The options to update one time entry in place without events.
+	 *
+	 * @param string $id The entry's uuid.
+	 *
+	 * @return ObjectSaveOptions
+	 */
+	private static function silentSave(string $id): ObjectSaveOptions {
+		return new ObjectSaveOptions(
+			target: new ObjectFindTarget(register: ProjectMembershipService::REGISTER, schema: self::SCHEMA),
+			uuid: $id,
+			policy: new SavePolicy(silent: true)
+		);
+	}//end silentSave()
 
 	/**
 	 * The object data of a found row.

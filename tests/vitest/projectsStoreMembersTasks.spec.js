@@ -1,4 +1,4 @@
-/**
+/*!
  * The projects store's group membership writes, leaving a project, the task
  * counts, the board's task and label reads, the My tasks read and deleting
  * a task or a task tree. Only fetch, the object store and the Nextcloud
@@ -10,6 +10,7 @@
  *
  * @spec openspec/specs/projects/spec.md
  */
+
 import { createPinia, setActivePinia } from 'pinia'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 

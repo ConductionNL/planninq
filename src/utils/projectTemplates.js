@@ -1,4 +1,4 @@
-/**
+/*!
  * Project templates and copies (projects-templates-shared-workflow): which
  * projects a list chip shows, which projects are templates to start from, and
  * the body of a copy request.

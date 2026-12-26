@@ -1,4 +1,4 @@
-/**
+/*!
  * bulkUpdateTasks: change several backlog tasks at once, with a per-task
  * result and at most BULK_CONCURRENCY PATCHes in flight
  * (tasks-search-and-bulk, task 2.2). Only fetch and the Nextcloud helpers are
@@ -9,6 +9,7 @@
  *
  * @spec openspec/changes/tasks-search-and-bulk/tasks.md#task-2.2
  */
+
 import { createPinia, setActivePinia } from 'pinia'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 

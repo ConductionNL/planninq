@@ -1,7 +1,8 @@
-/**
+/*!
  * SPDX-FileCopyrightText: 2026 Conduction B.V. <info@conduction.nl>
  * SPDX-License-Identifier: EUPL-1.2
  */
+
 /**
  * The live project board (board-live-updates): the board subscribes to the
  * task collection, reads its project's tasks again on a live event, and holds

@@ -1,4 +1,4 @@
-/**
+/*!
  * Calendar dates as people in the Netherlands read them.
  *
  * SPDX-FileCopyrightText: 2026 Conduction B.V. <info@conduction.nl>

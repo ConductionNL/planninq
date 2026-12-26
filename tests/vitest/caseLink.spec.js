@@ -1,4 +1,4 @@
-/**
+/*!
  * The case link of a project and a task (case-link-editing): the helpers in
  * src/utils/caseLink.js, and the logic of CaseLinkField and CaseBadge read
  * without mounting them. Only HTTP (axios), the router and the Nextcloud
@@ -7,6 +7,7 @@
  * SPDX-License-Identifier: EUPL-1.2
  * SPDX-FileCopyrightText: 2026 Conduction B.V. <info@conduction.nl>
  */
+
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { loadSfcWithImports } from './support/sfc.js'
 
