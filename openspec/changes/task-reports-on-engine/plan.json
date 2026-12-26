@@ -1,0 +1,14 @@
+{
+  "change": "task-reports-on-engine",
+  "project": "planninq",
+  "repo": "ConductionNL/planninq",
+  "created": "2026-12-26",
+  "tracking_issue": 1775,
+  "feature_branch": "feature/1775/task-reports-on-engine",
+  "tasks": [
+    {"id": 1, "title": "Write the OpenSpec change", "status": "done", "issue": 1775},
+    {"id": 2, "title": "taskReportToTemplate mapping and its test", "status": "done", "issue": 1775, "files_likely_affected": ["src/utils/reportTemplate.js", "tests/vitest/reportTemplate.spec.js"]},
+    {"id": 3, "title": "Builder save writes a template; one-off move of taskReport objects", "status": "pending", "issue": 1776},
+    {"id": 4, "title": "Report page and exports read the engine; old code removed", "status": "pending", "issue": 1777}
+  ]
+}
