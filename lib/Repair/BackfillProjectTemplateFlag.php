@@ -87,25 +87,47 @@ class BackfillProjectTemplateFlag implements IRepairStep {
 		}
 
 		try {
-			$objectService = $this->container->get('OCA\\OpenRegister\\Service\\ObjectService');
-			$written       = 0;
-			foreach ($this->membership->rows(schema: 'project', filters: []) as $project) {
-				if (isset($project['data']['isTemplate']) === true) {
-					continue;
-				}
-
-				$written += $this->writeFlag(objectService: $objectService, project: $project);
-			}
-
+			$written = $this->backfill();
 			$output->info(sprintf('Marked %d project(s) as not a template.', $written));
 		} catch (\Throwable $e) {
-			$output->warning('Could not mark Planninq projects as not a template: ' . $e->getMessage());
-			$this->logger->error(
-				'Planninq: template flag back-fill failed; older projects stay out of the dashboard tiles until it runs again',
-				['exception' => $e->getMessage()]
-			);
+			$this->reportFailure(output: $output, error: $e);
 		}
 	}//end run()
+
+	/**
+	 * Report a failed back-fill to the repair output and the log.
+	 *
+	 * @param IOutput    $output The repair output.
+	 * @param \Throwable $error  What went wrong.
+	 *
+	 * @return void
+	 */
+	private function reportFailure(IOutput $output, \Throwable $error): void {
+		$output->warning('Could not mark Planninq projects as not a template: ' . $error->getMessage());
+		$this->logger->error(
+			'Planninq: template flag back-fill failed; older projects stay out of the dashboard tiles until it runs again',
+			['exception' => $error->getMessage()]
+		);
+	}//end reportFailure()
+
+	/**
+	 * Write the flag on every project that lacks it.
+	 *
+	 * @return int The number of projects written.
+	 */
+	private function backfill(): int {
+		$objectService = $this->container->get('OCA\\OpenRegister\\Service\\ObjectService');
+		$written       = 0;
+		foreach ($this->membership->rows(schema: 'project', filters: []) as $project) {
+			if (isset($project['data']['isTemplate']) === true) {
+				continue;
+			}
+
+			$written += $this->writeFlag(objectService: $objectService, project: $project);
+		}
+
+		return $written;
+	}//end backfill()
 
 	/**
 	 * Store one project with the flag false, counting nothing on failure.
