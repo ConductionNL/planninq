@@ -217,6 +217,8 @@ Vrij en open source onder de EUPL-1.2-licentie.
                  `isTemplate` existed get false, so the dashboard tiles that
                  filter on isTemplate false count them. Idempotent; never throws. -->
             <step>OCA\Planninq\Repair\BackfillProjectTemplateFlag</step>
+            <!-- Saved task reports onto report templates, once per report (task-reports-on-engine, planninq#1776). -->
+            <step>OCA\Planninq\Repair\MoveTaskReportsToTemplates</step>
         </post-migration>
         <install>
             <step>OCA\Planninq\Repair\MigrateAppConfigKeys</step>
@@ -244,6 +246,8 @@ Vrij en open source onder de EUPL-1.2-licentie.
             <step>OCA\Planninq\Repair\MoveLoggedHoursToHumaniq</step>
             <!-- See the note in <post-migration>. -->
             <step>OCA\Planninq\Repair\BackfillProjectTemplateFlag</step>
+            <!-- Saved task reports onto report templates, once per report (task-reports-on-engine, planninq#1776). -->
+            <step>OCA\Planninq\Repair\MoveTaskReportsToTemplates</step>
         </install>
     </repair-steps>
 
