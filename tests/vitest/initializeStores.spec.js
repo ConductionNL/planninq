@@ -1,4 +1,4 @@
-/**
+/*!
  * initializeStores: the boot routine points both object stores at
  * OpenRegister's object API, the legacy one also at its schema API, and loads
  * the settings before the UI renders. The planninq object store is the
@@ -10,6 +10,7 @@
  * @spec openspec/changes/retrofit-2026-05-25-app-shell-and-data-store/tasks.md#task-3
  * @spec openspec/changes/archive/2026-11-29-admin-settings-tabs/tasks.md#task-3.3
  */
+
 import { describe, expect, it, vi } from 'vitest'
 
 const calls = vi.hoisted(() => [])

@@ -1,4 +1,4 @@
-/**
+/*!
  * The case handover endpoints (integration-case-bridge): whether a handover
  * is possible and which were made, and the handover itself.
  *
@@ -7,6 +7,7 @@
  *
  * @spec openspec/changes/integration-case-bridge/tasks.md#task-3.3
  */
+
 import axios from '@nextcloud/axios'
 import { generateUrl } from '@nextcloud/router'
 

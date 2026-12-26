@@ -1,4 +1,4 @@
-/**
+/*!
  * Read a single-file component without mounting it: its options object, and
  * fingerprints of its compiled template and its styles.
  *
@@ -8,6 +8,7 @@
  * SPDX-FileCopyrightText: 2026 Conduction B.V. <info@conduction.nl>
  * SPDX-License-Identifier: EUPL-1.2
  */
+
 import { compileTemplate, parse } from '@vue/compiler-sfc'
 import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'

@@ -1,4 +1,4 @@
-/**
+/*!
  * The search box of a people or group picker: it waits for a 300 ms pause
  * in typing, asks core autocomplete through searchMembers(), and aborts a
  * search that is overtaken or still running when the component unmounts.
@@ -12,6 +12,7 @@
  * @spec openspec/changes/archive/2026-11-24-projects-members-and-roles/tasks.md#task-3.1
  * @spec openspec/changes/archive/2026-11-24-projects-members-and-roles/tasks.md#task-5.1
  */
+
 import { MIN_SEARCH_LENGTH, searchMembers } from '../utils/memberSearch.js'
 
 export default {

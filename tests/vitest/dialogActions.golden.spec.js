@@ -1,4 +1,4 @@
-/**
+/*!
  * Golden test for the Cancel and Save actions of the edit dialogs.
  *
  * Renders each dialog on the server with its package components stubbed, in

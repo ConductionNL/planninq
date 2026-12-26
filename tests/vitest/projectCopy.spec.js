@@ -1,7 +1,8 @@
-/**
+/*!
  * SPDX-FileCopyrightText: 2026 Conduction B.V. <info@conduction.nl>
  * SPDX-License-Identifier: EUPL-1.2
  */
+
 /**
  * Vitest tests for copying a project and starting one from a template: the
  * copy request, the copy API, the creation dialog's template path and the

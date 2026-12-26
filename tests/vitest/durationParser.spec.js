@@ -1,4 +1,4 @@
-/**
+/*!
  * Unit tests for the time-tracking duration parser/formatter.
  *
  * SPDX-FileCopyrightText: 2026 Planninq Contributors
@@ -6,6 +6,7 @@
  *
  * @spec openspec/specs/time-tracking/spec.md
  */
+
 import { describe, expect, it } from 'vitest'
 import {
 	formatDuration,

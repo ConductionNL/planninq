@@ -1,4 +1,4 @@
-/**
+/*!
  * Golden test for the declared interface of the edit dialogs: per dialog,
  * every prop with its type, required flag and default, and every event it
  * declares, with the options of its mixins merged in the way Vue merges
@@ -7,6 +7,7 @@
  * SPDX-License-Identifier: EUPL-1.2
  * SPDX-FileCopyrightText: 2026 Conduction B.V. <info@conduction.nl>
  */
+
 import fs from 'node:fs'
 import path from 'node:path'
 import { describe, expect, it } from 'vitest'

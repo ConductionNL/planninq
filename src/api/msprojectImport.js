@@ -1,4 +1,4 @@
-/**
+/*!
  * The Microsoft Project import endpoints (integration-msproject-import): a
  * preview that writes nothing and the import itself. Both take the same file;
  * nothing is kept on the server between the two calls.
@@ -8,6 +8,7 @@
  *
  * @spec openspec/changes/integration-msproject-import/tasks.md#task-3.1
  */
+
 import axios from '@nextcloud/axios'
 import { generateUrl } from '@nextcloud/router'
 

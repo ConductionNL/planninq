@@ -1,4 +1,4 @@
-/**
+/*!
  * After global-setup seeds the fixtures, a missing board, card or label is a
  * regression, so no Playwright spec may skip because an element count is too
  * low. `test.skip()` stays for a genuine absence (planninq or an optional app
@@ -9,6 +9,7 @@
  *
  * @spec openspec/specs/test-e2e-reality/spec.md
  */
+
 import { readdirSync, readFileSync, statSync } from 'node:fs'
 import { join, relative } from 'node:path'
 import { describe, expect, it } from 'vitest'

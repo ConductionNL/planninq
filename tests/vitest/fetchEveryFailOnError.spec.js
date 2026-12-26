@@ -1,7 +1,8 @@
-/**
+/*!
  * SPDX-FileCopyrightText: 2026 Conduction B.V. <info@conduction.nl>
  * SPDX-License-Identifier: EUPL-1.2
  */
+
 /**
  * fetchEvery() with `failOnError`: a refused page throws the store's recorded
  * failure instead of reading as an empty collection.
