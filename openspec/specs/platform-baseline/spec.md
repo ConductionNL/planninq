@@ -16,6 +16,9 @@ planninq SHALL meet WCAG 2.1 AA on every page, with WCAG 2.2 AA as the target, u
 - THEN the task moves to Done exactly as a drag would, and focus returns to the card
 
 #### Scenario: A screen-reader user hears the column count
+
+@e2e exclude covered by tests/vitest/boardColumnCount.spec.js (vitest): the count text and the column named by its title
+
 - GIVEN the column "In progress" holds three cards
 - WHEN a screen-reader user moves into that column
 - THEN they hear the column title and the count "3"
