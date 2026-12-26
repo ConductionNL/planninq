@@ -67,23 +67,9 @@ class ProjectRoles {
 			return false;
 		}
 
-		if (($project['owner'] ?? null) === $uid) {
-			return true;
-		}
-
-		foreach (self::WRITER_USERS as $field) {
-			if (in_array($uid, $this->listOf(project: $project, field: $field), true) === true) {
-				return true;
-			}
-		}
-
-		foreach (self::WRITER_GROUPS as $field) {
-			if (array_intersect($this->listOf(project: $project, field: $field), $groupIds) !== []) {
-				return true;
-			}
-		}
-
-		return false;
+		return ($project['owner'] ?? null) === $uid
+			|| $this->onAnyList(project: $project, fields: self::WRITER_USERS, uid: $uid) === true
+			|| $this->inAnyGroup(project: $project, fields: self::WRITER_GROUPS, groupIds: $groupIds) === true;
 	}//end mayWrite()
 
 	/**
@@ -103,17 +89,9 @@ class ProjectRoles {
 			return false;
 		}
 
-		if (($project['owner'] ?? null) === $uid || in_array($uid, $this->listOf(project: $project, field: 'managers'), true) === true) {
-			return true;
-		}
-
-		foreach (['ownerGroups', 'managerGroups'] as $field) {
-			if (array_intersect($this->listOf(project: $project, field: $field), $groupIds) !== []) {
-				return true;
-			}
-		}
-
-		return false;
+		return ($project['owner'] ?? null) === $uid
+			|| $this->onAnyList(project: $project, fields: ['managers'], uid: $uid) === true
+			|| $this->inAnyGroup(project: $project, fields: ['ownerGroups', 'managerGroups'], groupIds: $groupIds) === true;
 	}//end mayManage()
 
 	/**
@@ -175,27 +153,76 @@ class ProjectRoles {
 			}
 		}
 
-		if (($project['owner'] ?? null) !== $uid) {
-			return $project;
-		}
-
-		foreach (['managers', 'members'] as $field) {
-			$candidates = $this->listOf(project: $project, field: $field);
-			if ($candidates !== []) {
-				sort($candidates);
-				$project['owner'] = $candidates[0];
-				return $project;
-			}
-		}
-
-		// Nobody to hand over to, but a group owns the project: the person keeps
-		// no owner rights, the owning group carries on (task 5.1).
-		if ($this->listOf(project: $project, field: 'ownerGroups') !== []) {
-			$project['owner'] = '';
+		if (($project['owner'] ?? null) === $uid) {
+			$project['owner'] = $this->successor(project: $project);
 		}
 
 		return $project;
 	}//end withoutUser()
+
+	/**
+	 * Whether the person is on any of the named user lists.
+	 *
+	 * @param array<string,mixed> $project The project's data.
+	 * @param array<int,string>   $fields  The list fields to look in.
+	 * @param string              $uid     The user id.
+	 *
+	 * @return bool
+	 */
+	private function onAnyList(array $project, array $fields, string $uid): bool {
+		foreach ($fields as $field) {
+			if (in_array($uid, $this->listOf(project: $project, field: $field), true) === true) {
+				return true;
+			}
+		}
+
+		return false;
+	}//end onAnyList()
+
+	/**
+	 * Whether any of the person's groups is on any of the named group lists.
+	 *
+	 * @param array<string,mixed> $project  The project's data.
+	 * @param array<int,string>   $fields   The group list fields to look in.
+	 * @param array<int,string>   $groupIds The user's group ids.
+	 *
+	 * @return bool
+	 */
+	private function inAnyGroup(array $project, array $fields, array $groupIds): bool {
+		foreach ($fields as $field) {
+			if (array_intersect($this->listOf(project: $project, field: $field), $groupIds) !== []) {
+				return true;
+			}
+		}
+
+		return false;
+	}//end inAnyGroup()
+
+	/**
+	 * Who owns the project once its owner leaves: the first manager or member by name, or nobody when only a group is left.
+	 *
+	 * With no person to hand over to but an owning group, the owner is empty and
+	 * the group carries on (task 5.1). Otherwise the owner field is left as it was.
+	 *
+	 * @param array<string,mixed> $project The project's data, the leaving owner already off the lists.
+	 *
+	 * @return string The new owner, or the current one when nothing changes.
+	 */
+	private function successor(array $project): string {
+		foreach (['managers', 'members'] as $field) {
+			$candidates = $this->listOf(project: $project, field: $field);
+			sort($candidates);
+			if ($candidates !== []) {
+				return $candidates[0];
+			}
+		}
+
+		if ($this->listOf(project: $project, field: 'ownerGroups') !== []) {
+			return '';
+		}
+
+		return (string)($project['owner'] ?? '');
+	}//end successor()
 
 	/**
 	 * Whether the project is still looked after: a group owns it, or anyone

@@ -149,24 +149,19 @@ class WikiPageParentGuard {
 	 * @return bool True when the ancestor is in the chain, or the chain is too long to trust.
 	 */
 	private function hasAncestor(array $page, string $ancestorId): bool {
-		$seen = [];
+		// The ancestor sits in the seen set from the start, so reaching it and meeting a page twice (a cycle) end the same way.
+		$seen = [$ancestorId => true];
 		for ($depth = 0; $depth < self::MAX_DEPTH; $depth++) {
 			$parentId = self::referenceId(value: ($page['parent'] ?? null));
-			if ($parentId === '') {
-				return false;
-			}
-
-			if ($parentId === $ancestorId || isset($seen[$parentId]) === true) {
-				return true;
+			if ($parentId === '' || isset($seen[$parentId]) === true) {
+				return $parentId !== '';
 			}
 
 			$seen[$parentId] = true;
-			$next = $this->membership->objectData(schema: self::SCHEMA, id: $parentId);
-			if ($next === null) {
+			$page = $this->membership->objectData(schema: self::SCHEMA, id: $parentId);
+			if ($page === null) {
 				return false;
 			}
-
-			$page = $next;
 		}
 
 		return true;
