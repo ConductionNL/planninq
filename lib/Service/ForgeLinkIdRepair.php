@@ -65,33 +65,61 @@ class ForgeLinkIdRepair {
 	 * @spec openspec/changes/archive/2026-09-30-integration-code-forge-links/tasks.md#task-1.2
 	 */
 	public function plan(): array {
-		$links = $this->forgeLinks->all();
+		$links   = $this->forgeLinks->all();
+		$holders = $this->holdersBySlot(links: $links);
+		$plan    = [];
+		foreach ($links as $link) {
+			$step = $this->stepOf(link: $link, holders: $holders);
+			if ($step !== null) {
+				$plan[] = $step;
+			}
+		}
+
+		return $plan;
+	}//end plan()
+
+	/**
+	 * The rewrite one link needs, or null when its id is already canonical.
+	 *
+	 * @param array<string,mixed> $link    One forge link.
+	 * @param array<string,int>   $holders How many links hold each slot as stored.
+	 *
+	 * @return array{id:string,task:string,from:string,to:string,collides:bool,data:array<string,mixed>}|null
+	 */
+	private function stepOf(array $link, array $holders): ?array {
+		$from = ($link['data']['externalId'] ?? null);
+		if (is_string($from) === false || $this->forgeLinks->canonicalId(id: $from) === $from) {
+			return null;
+		}
+
+		$to = $this->forgeLinks->canonicalId(id: $from);
+
+		return [
+			'id'       => $link['id'],
+			'task'     => (string)($link['data']['task'] ?? ''),
+			'from'     => $from,
+			'to'       => $to,
+			'collides' => ($holders[$this->slot(link: $link, externalId: $to)] > 1),
+			'data'     => $link['data'],
+		];
+	}//end stepOf()
+
+	/**
+	 * How many links hold each slot as stored.
+	 *
+	 * @param array<int,array<string,mixed>> $links Every forge link.
+	 *
+	 * @return array<string,int>
+	 */
+	private function holdersBySlot(array $links): array {
 		$holders = [];
 		foreach ($links as $link) {
 			$slot           = $this->slot(link: $link, externalId: ($link['data']['externalId'] ?? null));
 			$holders[$slot] = (($holders[$slot] ?? 0) + 1);
 		}
 
-		$plan = [];
-		foreach ($links as $link) {
-			$from = ($link['data']['externalId'] ?? null);
-			if (is_string($from) === false || $this->forgeLinks->canonicalId(id: $from) === $from) {
-				continue;
-			}
-
-			$to     = $this->forgeLinks->canonicalId(id: $from);
-			$plan[] = [
-				'id'       => $link['id'],
-				'task'     => (string)($link['data']['task'] ?? ''),
-				'from'     => $from,
-				'to'       => $to,
-				'collides' => ($holders[$this->slot(link: $link, externalId: $to)] > 1),
-				'data'     => $link['data'],
-			];
-		}
-
-		return $plan;
-	}//end plan()
+		return $holders;
+	}//end holdersBySlot()
 
 	/**
 	 * Rewrite one planned link that does not collide, as the system; false when it is skipped or refused.
