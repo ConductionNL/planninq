@@ -384,8 +384,8 @@ class TimelineController extends Controller {
 	 * @spec openspec/changes/portfolio-status-overview/tasks.md#task-3.1
 	 */
 	private function summarySpan(array $project, array $tasks): array {
-		$starts = $this->datesOf(tasks: $tasks, primary: 'startDate', fallback: 'dueDate');
-		$dues   = $this->datesOf(tasks: $tasks, primary: 'dueDate', fallback: 'startDate');
+		$starts = $this->datesOf(tasks: $tasks, fields: ['startDate', 'dueDate']);
+		$dues   = $this->datesOf(tasks: $tasks, fields: ['dueDate', 'startDate']);
 
 		$first = null;
 		if ($starts !== []) {
@@ -404,18 +404,17 @@ class TimelineController extends Controller {
 	}//end summarySpan()
 
 	/**
-	 * The dates of the rows by one field, with the other as fallback, rows with neither left out.
+	 * The dates of the rows by the first field, with the second as fallback, rows with neither left out.
 	 *
-	 * @param array<int,array<string,mixed>> $tasks    The timeline rows.
-	 * @param string                         $primary  The field read first.
-	 * @param string                         $fallback The field read when the first is empty.
+	 * @param array<int,array<string,mixed>> $tasks  The timeline rows.
+	 * @param array{0:string,1:string}       $fields The field read first, then the one read when the first is empty.
 	 *
 	 * @return array<int,mixed>
 	 */
-	private function datesOf(array $tasks, string $primary, string $fallback): array {
+	private function datesOf(array $tasks, array $fields): array {
 		$dates = [];
 		foreach ($tasks as $row) {
-			$date = ($row[$primary] ?? $row[$fallback] ?? null);
+			$date = ($row[$fields[0]] ?? $row[$fields[1]] ?? null);
 			if ($date !== null) {
 				$dates[] = $date;
 			}
