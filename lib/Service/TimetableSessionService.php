@@ -202,7 +202,7 @@ class TimetableSessionService {
 		$result = ['contractVersion' => self::CONTRACT_VERSION, 'sourceSystem' => $sourceSystem, 'published' => 0, 'failed' => []];
 
 		$this->objects = $this->objectService();
-		$results       = $this->searchDrafts(sourceSystem: $sourceSystem, start: $start, end: $end);
+		$results       = $this->searchDrafts(sourceSystem: $sourceSystem, window: [$start, $end]);
 
 		foreach ($this->draftsInWindow(results: $results, window: [$start, $end]) as [$id, $data]) {
 			if ($this->publishDraft(id: $id, data: $data) === false) {
@@ -219,13 +219,14 @@ class TimetableSessionService {
 	/**
 	 * The drafts of one source whose lessons may fall in the window, a day of slack either side.
 	 *
-	 * @param string $sourceSystem The source system.
-	 * @param int    $start        The window's start, as a timestamp.
-	 * @param int    $end          The window's end, as a timestamp.
+	 * @param string           $sourceSystem The source system.
+	 * @param array<int,int>   $window       The window's start and end, as timestamps.
 	 *
 	 * @return mixed What the search returned.
 	 */
-	private function searchDrafts(string $sourceSystem, int $start, int $end): mixed {
+	private function searchDrafts(string $sourceSystem, array $window): mixed {
+		[$start, $end] = $window;
+
 		return $this->objects->searchObjectsBySlug(
 			target: new RegisterSchemaSlugs(register: self::REGISTER, schema: self::SCHEMA),
 			filters: [

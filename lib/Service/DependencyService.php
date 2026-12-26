@@ -141,7 +141,7 @@ class DependencyService {
 		$objectService = $this->repository->objectService();
 
 		// 2. Both tasks exist and share a project; 3. the caller is a member of it (IDOR guard).
-		$projectId = $this->memberProjectId(objectService: $objectService, blocker: $blocker, blocked: $blocked);
+		$projectId = $this->memberProjectId(objectService: $objectService, tasks: ['blocker' => $blocker, 'blocked' => $blocked]);
 
 		// 4. + 5. No duplicate edge; no cycle. Loads the project edges once.
 		$edges = $this->repository->fetchProjectEdges(objectService: $objectService, projectId: $projectId);
@@ -159,16 +159,15 @@ class DependencyService {
 	/**
 	 * The project both tasks share, once the caller is known to be a member of it.
 	 *
-	 * @param object $objectService OpenRegister's object service.
-	 * @param string $blocker       UUID of the blocking task.
-	 * @param string $blocked       UUID of the blocked task.
+	 * @param object               $objectService OpenRegister's object service.
+	 * @param array<string,string> $tasks         UUIDs of the blocking (`blocker`) and the blocked (`blocked`) task.
 	 *
 	 * @return string
 	 *
 	 * @throws DependencyValidationException When a task is missing, they differ in project or the caller is no member.
 	 */
-	private function memberProjectId(object $objectService, string $blocker, string $blocked): string {
-		$projectId = $this->resolveSharedProjectId(objectService: $objectService, blocker: $blocker, blocked: $blocked);
+	private function memberProjectId(object $objectService, array $tasks): string {
+		$projectId = $this->resolveSharedProjectId(objectService: $objectService, blocker: $tasks['blocker'], blocked: $tasks['blocked']);
 		$this->assertProjectMember(objectService: $objectService, projectId: $projectId);
 
 		return $projectId;
