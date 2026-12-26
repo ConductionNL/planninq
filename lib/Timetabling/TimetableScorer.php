@@ -93,12 +93,7 @@ final class TimetableScorer {
 		$broken  = $this->brokenWishes(run: $run, slots: $slots);
 
 		$metrics = array_merge(
-			[
-				'lessons'  => count($input->lessons),
-				'placed'   => count($slots),
-				'unplaced' => (count($input->lessons) - count($slots)),
-				'clashes'  => count($clashes),
-			],
+			$this->counts(input: $input, slots: $slots, clashes: $clashes),
 			$this->wishMetrics(broken: $broken),
 			$this->teacherGaps(slots: $slots, grid: $run->grid),
 			['lessonsPerDayWorst' => $this->lessonsPerDayWorst(slots: $slots)],
@@ -107,6 +102,24 @@ final class TimetableScorer {
 
 		return ['metrics' => $metrics, 'brokenWishes' => $broken, 'clashes' => $clashes];
 	}//end score()
+
+	/**
+	 * The headline counts: lessons, placed, unplaced and clashes.
+	 *
+	 * @param SolverInput                    $input   The input.
+	 * @param array<int,array<string,mixed>> $slots   The placed lessons.
+	 * @param array<int,array<string,mixed>> $clashes The clashes.
+	 *
+	 * @return array{lessons:int,placed:int,unplaced:int,clashes:int}
+	 */
+	private function counts(SolverInput $input, array $slots, array $clashes): array {
+		return [
+			'lessons'  => count($input->lessons),
+			'placed'   => count($slots),
+			'unplaced' => (count($input->lessons) - count($slots)),
+			'clashes'  => count($clashes),
+		];
+	}//end counts()
 
 	/**
 	 * One number to minimise: clashes, then hard wishes, then unplaced lessons, then soft wishes, then gaps.
@@ -313,21 +326,30 @@ final class TimetableScorer {
 		$broken = [];
 		foreach ($run->input->wishes as $wish) {
 			$lessons = $this->wishes->breakingLessons(wish: $wish, slots: $slots, grid: $run->grid);
-			if ($lessons === []) {
-				continue;
+			if ($lessons !== []) {
+				$broken[] = $this->brokenWish(wish: $wish, lessons: $lessons);
 			}
-
-			$hard     = ($wish['strength'] ?? 'soft') === 'hard';
-			$broken[] = [
-				'wish'     => (string)($wish['id'] ?? ''),
-				'strength' => (string)($wish['strength'] ?? 'soft'),
-				'weight'   => $this->weight(wish: $wish, hard: $hard),
-				'lessons'  => $lessons,
-			];
 		}
 
 		return $broken;
 	}//end brokenWishes()
+
+	/**
+	 * One broken wish as reported: its id, strength, weight and the lessons that break it.
+	 *
+	 * @param array<string,mixed>            $wish    The wish.
+	 * @param array<int,array<string,mixed>> $lessons The lessons that break it.
+	 *
+	 * @return array<string,mixed>
+	 */
+	private function brokenWish(array $wish, array $lessons): array {
+		return [
+			'wish'     => (string)($wish['id'] ?? ''),
+			'strength' => (string)($wish['strength'] ?? 'soft'),
+			'weight'   => $this->weight(wish: $wish, hard: (($wish['strength'] ?? 'soft') === 'hard')),
+			'lessons'  => $lessons,
+		];
+	}//end brokenWish()
 
 	/**
 	 * The weight of a broken wish: null for a hard wish, else 1 to 3 (1 when unset).
@@ -376,16 +398,9 @@ final class TimetableScorer {
 	 * @return array{teacherGaps:int,teacherGapsWorst:int}
 	 */
 	private function teacherGaps(array $slots, WeekGrid $grid): array {
-		$numbers = [];
-		foreach ($slots as $slot) {
-			foreach ($slot['periods'] as $period) {
-				$numbers[(string)$slot['lesson']['teacher']][$grid->day(key: $period)][] = $grid->number(key: $period);
-			}
-		}
-
 		$total = 0;
 		$worst = 0;
-		foreach ($numbers as $days) {
+		foreach ($this->periodNumbersByTeacher(slots: $slots, grid: $grid) as $days) {
 			$gaps   = array_sum(array_map([$grid, 'gaps'], $days));
 			$total += $gaps;
 			$worst  = max($worst, $gaps);
@@ -393,6 +408,25 @@ final class TimetableScorer {
 
 		return ['teacherGaps' => $total, 'teacherGapsWorst' => $worst];
 	}//end teacherGaps()
+
+	/**
+	 * Each teacher's period numbers per day.
+	 *
+	 * @param array<int,array<string,mixed>> $slots The placed lessons.
+	 * @param WeekGrid                       $grid  The week grid.
+	 *
+	 * @return array<string,array<string,array<int,int>>>
+	 */
+	private function periodNumbersByTeacher(array $slots, WeekGrid $grid): array {
+		$numbers = [];
+		foreach ($slots as $slot) {
+			foreach ($slot['periods'] as $period) {
+				$numbers[(string)$slot['lesson']['teacher']][$grid->day(key: $period)][] = $grid->number(key: $period);
+			}
+		}
+
+		return $numbers;
+	}//end periodNumbersByTeacher()
 
 	/**
 	 * The most lessons one group has on one day.
@@ -424,15 +458,8 @@ final class TimetableScorer {
 	 * @return array{roomUse:float,roomUseByType:array<string,float>}
 	 */
 	private function roomUse(SolverInput $input, array $slots): array {
-		$types = array_column($input->rooms, 'type', 'reference');
-		$used  = [];
-		foreach ($slots as $slot) {
-			$type = ($types[(string)$slot['room']] ?? null);
-			if ($type !== null) {
-				$used[(string)$type] = (($used[(string)$type] ?? 0) + count($slot['periods']));
-			}
-		}
-
+		$types   = array_column($input->rooms, 'type', 'reference');
+		$used    = $this->periodsUsedByType(slots: $slots, types: $types);
 		$periods = count($input->periods);
 		$byType  = [];
 		foreach (array_count_values(array_map('strval', array_values($types))) as $type => $rooms) {
@@ -441,6 +468,26 @@ final class TimetableScorer {
 
 		return ['roomUse' => $this->share(used: array_sum($used), available: (count($types) * $periods)), 'roomUseByType' => $byType];
 	}//end roomUse()
+
+	/**
+	 * The room periods in use per room type.
+	 *
+	 * @param array<int,array<string,mixed>> $slots The placed lessons.
+	 * @param array<int|string,mixed>        $types The room type per room reference.
+	 *
+	 * @return array<int|string,int>
+	 */
+	private function periodsUsedByType(array $slots, array $types): array {
+		$used = [];
+		foreach ($slots as $slot) {
+			$type = ($types[(string)$slot['room']] ?? null);
+			if ($type !== null) {
+				$used[(string)$type] = (($used[(string)$type] ?? 0) + count($slot['periods']));
+			}
+		}
+
+		return $used;
+	}//end periodsUsedByType()
 
 	/**
 	 * A share rounded to two decimals, 0.0 when nothing is available.
