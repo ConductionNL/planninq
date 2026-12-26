@@ -68,8 +68,8 @@ class ProjectRoles {
 		}
 
 		return ($project['owner'] ?? null) === $uid
-			|| $this->onAnyList(project: $project, fields: self::WRITER_USERS, uid: $uid) === true
-			|| $this->inAnyGroup(project: $project, fields: self::WRITER_GROUPS, groupIds: $groupIds) === true;
+			|| in_array($uid, $this->valuesOf(project: $project, fields: self::WRITER_USERS), true) === true
+			|| array_intersect($this->valuesOf(project: $project, fields: self::WRITER_GROUPS), $groupIds) !== [];
 	}//end mayWrite()
 
 	/**
@@ -90,8 +90,8 @@ class ProjectRoles {
 		}
 
 		return ($project['owner'] ?? null) === $uid
-			|| $this->onAnyList(project: $project, fields: ['managers'], uid: $uid) === true
-			|| $this->inAnyGroup(project: $project, fields: ['ownerGroups', 'managerGroups'], groupIds: $groupIds) === true;
+			|| in_array($uid, $this->listOf(project: $project, field: 'managers'), true) === true
+			|| array_intersect($this->valuesOf(project: $project, fields: ['ownerGroups', 'managerGroups']), $groupIds) !== [];
 	}//end mayManage()
 
 	/**
@@ -161,42 +161,21 @@ class ProjectRoles {
 	}//end withoutUser()
 
 	/**
-	 * Whether the person is on any of the named user lists.
+	 * Every value on the named list fields, in one list.
 	 *
 	 * @param array<string,mixed> $project The project's data.
-	 * @param array<int,string>   $fields  The list fields to look in.
-	 * @param string              $uid     The user id.
+	 * @param array<int,string>   $fields  The list fields to read.
 	 *
-	 * @return bool
+	 * @return array<int,string>
 	 */
-	private function onAnyList(array $project, array $fields, string $uid): bool {
+	private function valuesOf(array $project, array $fields): array {
+		$values = [];
 		foreach ($fields as $field) {
-			if (in_array($uid, $this->listOf(project: $project, field: $field), true) === true) {
-				return true;
-			}
+			$values = array_merge($values, $this->listOf(project: $project, field: $field));
 		}
 
-		return false;
-	}//end onAnyList()
-
-	/**
-	 * Whether any of the person's groups is on any of the named group lists.
-	 *
-	 * @param array<string,mixed> $project  The project's data.
-	 * @param array<int,string>   $fields   The group list fields to look in.
-	 * @param array<int,string>   $groupIds The user's group ids.
-	 *
-	 * @return bool
-	 */
-	private function inAnyGroup(array $project, array $fields, array $groupIds): bool {
-		foreach ($fields as $field) {
-			if (array_intersect($this->listOf(project: $project, field: $field), $groupIds) !== []) {
-				return true;
-			}
-		}
-
-		return false;
-	}//end inAnyGroup()
+		return $values;
+	}//end valuesOf()
 
 	/**
 	 * Who owns the project once its owner leaves: the first manager or member by name, or nobody when only a group is left.
