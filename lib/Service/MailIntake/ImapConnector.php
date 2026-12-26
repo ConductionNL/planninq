@@ -49,19 +49,7 @@ class ImapConnector implements MailboxConnector {
 	 * @SuppressWarnings(PHPMD.StaticAccess) ImapClient::open() is the client's named constructor: it greets and logs in before a client exists.
 	 */
 	public function connect(array $settings, #[SensitiveParameter] string $password): MailboxClient {
-		$host       = trim((string)($settings[MailIntakeSettings::HOST] ?? ''));
-		$port       = (int)($settings[MailIntakeSettings::PORT] ?? 0);
-		$encryption = strtolower(trim((string)($settings[MailIntakeSettings::ENCRYPTION] ?? 'ssl')));
-		$username   = (string)($settings[MailIntakeSettings::USERNAME] ?? '');
-		$folder     = trim((string)($settings[MailIntakeSettings::FOLDER] ?? ''));
-
-		if ($host === '' || $port < 1 || $port > 65535 || $username === '' || in_array($encryption, ['ssl', 'tls', 'none'], true) === false) {
-			throw new RuntimeException('The mailbox settings are incomplete.');
-		}
-
-		if ($folder === '') {
-			$folder = 'INBOX';
-		}
+		['host' => $host, 'port' => $port, 'encryption' => $encryption, 'username' => $username, 'folder' => $folder] = self::validated(settings: $settings);
 
 		$transport = $this->openTransport(host: $host, port: $port, tls: ($encryption === 'ssl'));
 
@@ -71,6 +59,44 @@ class ImapConnector implements MailboxConnector {
 			startTls: ($encryption === 'tls'),
 		);
 	}//end connect()
+
+	/**
+	 * The mailbox settings read and checked; the folder defaults to INBOX.
+	 *
+	 * @param array<string,string> $settings The `mail_intake_*` settings.
+	 *
+	 * @return array{host:string,port:int,encryption:string,username:string,folder:string}
+	 *
+	 * @throws RuntimeException When the settings are incomplete.
+	 */
+	private static function validated(array $settings): array {
+		$host       = trim((string)($settings[MailIntakeSettings::HOST] ?? ''));
+		$port       = (int)($settings[MailIntakeSettings::PORT] ?? 0);
+		$encryption = strtolower(trim((string)($settings[MailIntakeSettings::ENCRYPTION] ?? 'ssl')));
+		$username   = (string)($settings[MailIntakeSettings::USERNAME] ?? '');
+		$folder     = trim((string)($settings[MailIntakeSettings::FOLDER] ?? ''));
+
+		$parts = ['host' => $host, 'port' => $port, 'encryption' => $encryption, 'username' => $username, 'folder' => ($folder === '' ? 'INBOX' : $folder)];
+		if (self::isComplete(parts: $parts) === false) {
+			throw new RuntimeException('The mailbox settings are incomplete.');
+		}
+
+		return $parts;
+	}//end validated()
+
+	/**
+	 * Whether the host, a valid port, the username and a known encryption are all set.
+	 *
+	 * @param array{host:string,port:int,encryption:string,username:string,folder:string} $parts The settings read.
+	 *
+	 * @return bool
+	 */
+	private static function isComplete(array $parts): bool {
+		return $parts['host'] !== ''
+			&& $parts['port'] >= 1 && $parts['port'] <= 65535
+			&& $parts['username'] !== ''
+			&& in_array($parts['encryption'], ['ssl', 'tls', 'none'], true) === true;
+	}//end isComplete()
 
 	/**
 	 * Open the connection to the server.

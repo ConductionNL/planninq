@@ -263,27 +263,48 @@ class RetentionCategoryService {
 		}
 
 		try {
-			$schemaMapper = $this->container->get('OCA\\OpenRegister\\Db\\SchemaMapper');
-			$register     = $this->container->get('OCA\\OpenRegister\\Db\\RegisterMapper')->find(self::REGISTER);
-			$ids          = array_map('intval', (array)($register->getSchemas() ?? []));
-			$written      = 0;
-			foreach ($this->picks() as $slug => $category) {
-				$schema = self::ownSchema(schemas: (array)$schemaMapper->findBySlug($slug), ids: $ids);
-				if ($schema === null) {
-					continue;
-				}
-
-				$schema->setArchive(self::withCategory(archive: ($schema->getArchive() ?? []), category: $category));
-				$schemaMapper->update($schema);
-				$written++;
-			}
+			$written = $this->writePicks();
 		} catch (\Throwable $e) {
 			$this->logger->warning('Planninq: failed to write the retention categories', ['exception' => $e->getMessage()]);
 			return false;
-		}//end try
+		}
 
 		return $written === count(self::SCHEMAS);
 	}//end apply()
+
+	/**
+	 * Write each stored pick into its live schema's archive block.
+	 *
+	 * @return int The number of schemas written.
+	 */
+	private function writePicks(): int {
+		$schemaMapper = $this->container->get('OCA\\OpenRegister\\Db\\SchemaMapper');
+		$ids          = $this->registerSchemaIds();
+		$written      = 0;
+		foreach ($this->picks() as $slug => $category) {
+			$schema = self::ownSchema(schemas: (array)$schemaMapper->findBySlug($slug), ids: $ids);
+			if ($schema === null) {
+				continue;
+			}
+
+			$schema->setArchive(self::withCategory(archive: ($schema->getArchive() ?? []), category: $category));
+			$schemaMapper->update($schema);
+			$written++;
+		}
+
+		return $written;
+	}//end writePicks()
+
+	/**
+	 * The schema ids of planninq's register.
+	 *
+	 * @return array<int,int>
+	 */
+	private function registerSchemaIds(): array {
+		$register = $this->container->get('OCA\\OpenRegister\\Db\\RegisterMapper')->find(self::REGISTER);
+
+		return array_map('intval', (array)($register->getSchemas() ?? []));
+	}//end registerSchemaIds()
 
 	/**
 	 * The first schema of planninq's register that carries an archive block.
