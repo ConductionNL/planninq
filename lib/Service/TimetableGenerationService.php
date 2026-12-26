@@ -192,32 +192,51 @@ class TimetableGenerationService {
 		[$result, $elapsed] = $this->solveStep(scenario: $scenario, seconds: min(self::STEP_SECONDS, max(1, ($budget - $spent))));
 
 		$spent   += $elapsed;
-		$previous = ($metrics['cost'] ?? null);
-		$improved = ($previous === null || $result->cost < (int)$previous);
-		$more     = ($improved === true && $spent < $budget && $result->cost > 0);
+		$more     = self::continues(result: $result, previous: ($metrics['cost'] ?? null), withinBudget: ($spent < $budget));
 
-		$status = 'done';
-		if ($more === true) {
-			$status = 'running';
-		}
-
-		$this->store->save(
-			id: $id,
-			data: array_merge(
-				$scenario,
-				$result->toScenario(),
-				[
-					'status'  => $status,
-					'metrics' => array_merge(
-						$result->metrics,
-						['cost' => $result->cost, 'secondsSpent' => $spent, 'steps' => ((int)($metrics['steps'] ?? 0) + 1), 'budgetSeconds' => $budget]
-					),
-				]
-			)
-		);
+		$progress = ['status' => ($more === true ? 'running' : 'done'), 'spent' => $spent, 'budget' => $budget];
+		$this->store->save(id: $id, data: $this->stepData(scenario: $scenario, result: $result, progress: $progress));
 
 		return $more;
 	}//end runStep()
+
+	/**
+	 * The scenario as stored after one step: the result's placements and the progress made.
+	 *
+	 * @param array<string,mixed> $scenario The stored scenario.
+	 * @param SolverResult        $result   What the step found.
+	 * @param array<string,mixed> $progress The new `status`, `spent` seconds and `budget`.
+	 *
+	 * @return array<string,mixed>
+	 */
+	private function stepData(array $scenario, SolverResult $result, array $progress): array {
+		return array_merge(
+			$scenario,
+			$result->toScenario(),
+			[
+				'status'  => $progress['status'],
+				'metrics' => array_merge(
+					$result->metrics,
+					['cost' => $result->cost, 'secondsSpent' => $progress['spent'], 'steps' => ((int)($scenario['metrics']['steps'] ?? 0) + 1), 'budgetSeconds' => $progress['budget']]
+				),
+			]
+		);
+	}//end stepData()
+
+	/**
+	 * Whether another step should run: the cost improved and there is budget and cost left.
+	 *
+	 * @param SolverResult $result       What the step found.
+	 * @param mixed        $previous     The cost before the step, null on the first.
+	 * @param bool         $withinBudget Whether time is left.
+	 *
+	 * @return bool
+	 */
+	private static function continues(SolverResult $result, mixed $previous, bool $withinBudget): bool {
+		$improved = ($previous === null || $result->cost < (int)$previous);
+
+		return ($improved === true && $withinBudget === true && $result->cost > 0);
+	}//end continues()
 
 	/**
 	 * Solve once from the scenario's best placements so far, seeded by its
