@@ -288,17 +288,25 @@ class FinanceLineService {
 	private function saveOf(string $uuid, array $data): \Closure {
 		$objectService = $this->container->get('OCA\\OpenRegister\\Service\\ObjectService');
 
-		return static fn () => $objectService->saveObject(
-			object: $data,
-			options: new ObjectSaveOptions(
-				target: new ObjectFindTarget(register: ProjectMembershipService::REGISTER, schema: self::SCHEMA),
-				uuid: $uuid,
-				policy: new SavePolicy(silent: true, validation: false)
-			),
-			_rbac: false,
-			_multitenancy: false
-		);
+		$options       = self::unvalidatedSave(uuid: $uuid);
+
+		return static fn () => $objectService->saveObject(object: $data, options: $options, _rbac: false, _multitenancy: false);
 	}//end saveOf()
+
+	/**
+	 * The options to write one finance line in place: no events, no schema validation.
+	 *
+	 * @param string $uuid The line's uuid.
+	 *
+	 * @return ObjectSaveOptions
+	 */
+	private static function unvalidatedSave(string $uuid): ObjectSaveOptions {
+		return new ObjectSaveOptions(
+			target: new ObjectFindTarget(register: ProjectMembershipService::REGISTER, schema: self::SCHEMA),
+			uuid: $uuid,
+			policy: new SavePolicy(silent: true, validation: false)
+		);
+	}//end unvalidatedSave()
 
 	/**
 	 * A string, or null when it is empty.
