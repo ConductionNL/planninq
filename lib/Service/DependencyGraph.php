@@ -238,4 +238,61 @@ final class DependencyGraph {
 		$type = (string)($edge['type'] ?? '');
 		return ($type === '' || $type === 'blocks');
 	}//end isBlocking()
+
+	/**
+	 * What an imported link comes to: `existing` when the project has it, `refused` when it may not exist, else `created`.
+	 *
+	 * @param array<int,array<string,mixed>>        $edges The project's edges so far.
+	 * @param array{blocker:string,blocked:string,type:string} $edge  The link.
+	 *
+	 * @return string
+	 *
+	 * @spec openspec/changes/integration-msproject-import/tasks.md#task-2.1
+	 */
+	public function importOutcome(array $edges, array $edge): string {
+		if ($this->hasEdge(edges: $edges, blocker: $edge['blocker'], blocked: $edge['blocked']) === true) {
+			return 'existing';
+		}
+
+		if ($this->refusesImported(edges: $edges, edge: $edge) === true) {
+			return 'refused';
+		}
+
+		return 'created';
+	}//end importOutcome()
+
+	/**
+	 * Whether an imported link is refused: no blocker, a task blocking itself, or a blocking link that closes a cycle.
+	 *
+	 * @param array<int,array<string,mixed>>                $edges The project's edges so far.
+	 * @param array{blocker:string,blocked:string,type:string} $edge  The imported link.
+	 *
+	 * @return bool
+	 */
+	private function refusesImported(array $edges, array $edge): bool {
+		if ($edge['blocker'] === '' || $edge['blocker'] === $edge['blocked']) {
+			return true;
+		}
+
+		return $edge['type'] === 'blocks' && $this->cyclePath(edges: $edges, blocker: $edge['blocker'], blocked: $edge['blocked']) !== null;
+	}//end refusesImported()
+
+	/**
+	 * Whether the edge list already holds blocker → blocked.
+	 *
+	 * @param array<int,array<string,mixed>> $edges   The edges.
+	 * @param string                         $blocker The blocking task.
+	 * @param string                         $blocked The blocked task.
+	 *
+	 * @return bool
+	 */
+	private function hasEdge(array $edges, string $blocker, string $blocked): bool {
+		foreach ($edges as $edge) {
+			if ((string)($edge['blocker'] ?? '') === $blocker && (string)($edge['blocked'] ?? '') === $blocked) {
+				return true;
+			}
+		}
+
+		return false;
+	}//end hasEdge()
 }//end class
