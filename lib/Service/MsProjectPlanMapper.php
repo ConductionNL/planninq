@@ -281,32 +281,64 @@ class MsProjectPlanMapper {
 	 * @return array<string,mixed>
 	 */
 	private function taskData(array $task, ?string $path): array {
-		$description = trim(implode("\n\n", array_filter([$path, $task['notes']], static fn ($part): bool => $part !== null && $part !== '')));
-		if ($description === '') {
-			$description = null;
-		}
+		$when = self::schedule(task: $task);
 
-		$start       = $task['start'];
-		$issueType   = null;
-		if ($task['milestone'] === true) {
-			$start     = ($task['finish'] ?? $task['start']);
-			$issueType = 'milestone';
-		}
-
-		return array_filter(
-			[
+		return self::present(
+			values: [
 				'title'             => $this->title(task: $task),
-				'description'       => $description,
+				'description'       => self::description(path: $path, notes: $task['notes']),
 				'status'            => $this->status(percent: (int)$task['percent']),
-				'startDate'         => $start,
-				'dueDate'           => ($task['finish'] ?? $start),
+				'startDate'         => $when['start'],
+				'dueDate'           => ($task['finish'] ?? $when['start']),
 				'estimatedDuration' => $task['minutes'],
 				'percentComplete'   => (int)$task['percent'],
-				'issueType'         => $issueType,
-			],
-			static fn ($value): bool => $value !== null
+				'issueType'         => $when['issueType'],
+			]
 		);
 	}//end taskData()
+
+	/**
+	 * The start of a task and its issue type; a milestone starts when it finishes.
+	 *
+	 * @param array<string,mixed> $task The task as parsed.
+	 *
+	 * @return array{start: mixed, issueType: string|null}
+	 */
+	private static function schedule(array $task): array {
+		if ($task['milestone'] === true) {
+			return ['start' => ($task['finish'] ?? $task['start']), 'issueType' => 'milestone'];
+		}
+
+		return ['start' => $task['start'], 'issueType' => null];
+	}//end schedule()
+
+	/**
+	 * The values that are not null.
+	 *
+	 * @param array<string,mixed> $values The values by key.
+	 *
+	 * @return array<string,mixed>
+	 */
+	private static function present(array $values): array {
+		return array_filter($values, static fn ($value): bool => $value !== null);
+	}//end present()
+
+	/**
+	 * A task's description: the path of its parents, then its notes; null when there is neither.
+	 *
+	 * @param string|null $path  The path of the parent tasks.
+	 * @param string|null $notes The task's notes.
+	 *
+	 * @return string|null
+	 */
+	private static function description(?string $path, ?string $notes): ?string {
+		$description = trim(implode("\n\n", array_filter([$path, $notes], static fn ($part): bool => ($part ?? '') !== '')));
+		if ($description === '') {
+			return null;
+		}
+
+		return $description;
+	}//end description()
 
 	/**
 	 * The status progress implies.

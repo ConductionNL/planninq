@@ -91,9 +91,9 @@ class TaskReportReaderService {
 		$groups = [];
 		if (($data['shared'] ?? null) === self::SHARED_WITH_READERS) {
 			foreach ($this->membership->normalise(members: ($data['projects'] ?? null)) as $projectId) {
-				$readers = $this->projectReaders(projectId: $projectId);
-				$users   = array_merge($users, $readers['readers']);
-				$groups  = array_merge($groups, $readers['readerGroups']);
+				$found  = $this->projectReaders(projectId: $projectId);
+				$users  = array_merge($users, $found['users']);
+				$groups = array_merge($groups, $found['groups']);
 			}
 		}
 
@@ -104,27 +104,27 @@ class TaskReportReaderService {
 	}//end readersOf()
 
 	/**
-	 * The users and groups who read one project, empty when the project is gone.
+	 * The users and groups who read one project; none when it cannot be read.
 	 *
-	 * @param string $projectId The project's id.
+	 * @param string $projectId The project UUID.
 	 *
-	 * @return array{readers: array<int,string>, readerGroups: array<int,string>}
+	 * @return array{users: array<int,string>, groups: array<int,string>}
 	 */
 	private function projectReaders(string $projectId): array {
 		$project = $this->membership->objectData(schema: ProjectMembershipServiceInterface::PROJECT_SCHEMA, id: $projectId);
 		if ($project === null) {
-			return ['readers' => [], 'readerGroups' => []];
+			return ['users' => [], 'groups' => []];
 		}
 
 		$lists = $this->membership->childLists(project: $project);
 
 		return [
-			'readers'      => array_merge(
+			'users'  => array_merge(
 				$lists['members'],
 				$lists['viewers'],
 				$this->membership->normalise(members: ($project[ProjectMembershipServiceInterface::READERS_FIELD] ?? null))
 			),
-			'readerGroups' => array_merge($lists['memberGroups'], $lists['viewerGroups']),
+			'groups' => array_merge($lists['memberGroups'], $lists['viewerGroups']),
 		];
 	}//end projectReaders()
 

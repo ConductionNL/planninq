@@ -92,12 +92,29 @@ class WorkflowColumnSync {
 	 * @spec openspec/changes/archive/2026-11-24-projects-templates-shared-workflow/specs/shared-workflow/spec.md#requirement-an-admin-defines-workflows-that-projects-share
 	 */
 	public function syncWorkflow(string $workflowId): array {
-		$counts   = ['projects' => 0, 'failed' => 0, 'moved' => 0];
 		$workflow = $this->membership->objectData(schema: self::WORKFLOW_SCHEMA, id: $workflowId);
 		if ($workflow === null) {
-			return $counts;
+			return ['projects' => 0, 'failed' => 0, 'moved' => 0];
 		}
 
+		$counts = $this->syncProjects(workflowId: $workflowId, workflow: $workflow);
+		if ($counts['moved'] > 0) {
+			$this->logger->info('Planninq: a workflow sync moved tasks out of removed columns', ['workflow' => $workflowId] + $counts);
+		}
+
+		return $counts;
+	}//end syncWorkflow()
+
+	/**
+	 * Bring each project that follows the workflow in step with it, counting the outcome.
+	 *
+	 * @param string               $workflowId The workflow.
+	 * @param array<string, mixed> $workflow   The workflow's data.
+	 *
+	 * @return array{projects: int, failed: int, moved: int} How many projects were updated, failed, and tasks moved.
+	 */
+	private function syncProjects(string $workflowId, array $workflow): array {
+		$counts = ['projects' => 0, 'failed' => 0, 'moved' => 0];
 		foreach ($this->projectsOn(workflowId: $workflowId) as $projectId) {
 			try {
 				$counts['moved'] += $this->syncProject(projectId: $projectId, workflow: $workflow);
@@ -111,12 +128,8 @@ class WorkflowColumnSync {
 			}
 		}
 
-		if ($counts['moved'] > 0) {
-			$this->logger->info('Planninq: a workflow sync moved tasks out of removed columns', ['workflow' => $workflowId] + $counts);
-		}
-
 		return $counts;
-	}//end syncWorkflow()
+	}//end syncProjects()
 
 	/**
 	 * Bring one project in step with the workflow it now follows.
