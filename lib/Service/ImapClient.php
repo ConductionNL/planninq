@@ -23,6 +23,7 @@ declare(strict_types=1);
 namespace OCA\Planninq\Service;
 
 use OCA\Planninq\Service\MailIntake\ImapLogin;
+use OCA\Planninq\Service\MailIntake\ImapQuoting;
 use OCA\Planninq\Service\MailIntake\ImapTransport;
 use OCA\Planninq\Service\MailIntake\IncomingMail;
 use OCA\Planninq\Service\MailIntake\MailboxClient;
@@ -107,7 +108,7 @@ final class ImapClient implements MailboxClient {
 		try {
 			$client->secure(startTls: $startTls);
 			$client->authenticate(username: $login->username, password: $login->password);
-			$client->command(command: 'SELECT '.self::mailbox(name: $login->folder));
+			$client->command(command: 'SELECT '.(new ImapQuoting())->mailbox(name: $login->folder));
 		} catch (Throwable $e) {
 			$client->abort(reason: $e);
 		}
@@ -144,7 +145,7 @@ final class ImapClient implements MailboxClient {
 	 */
 	private function authenticate(string $username, #[SensitiveParameter] string $password): void {
 		$this->command(
-			command: ['LOGIN ', self::astring(value: $username), ' ', self::astring(value: $password)],
+			command: ['LOGIN ', (new ImapQuoting())->astring(value: $username), ' ', (new ImapQuoting())->astring(value: $password)],
 			refusal: 'The mail server refused the login.'
 		);
 		$this->learnCapabilities();
@@ -230,7 +231,7 @@ final class ImapClient implements MailboxClient {
 			throw new RuntimeException('Not a message UID.');
 		}
 
-		$target = self::mailbox(name: $folder);
+		$target = (new ImapQuoting())->mailbox(name: $folder);
 		try {
 			$this->command(command: 'CREATE '.$target);
 		} catch (RuntimeException) {
@@ -553,45 +554,4 @@ final class ImapClient implements MailboxClient {
 
 		return $words;
 	}//end words()
-
-	/**
-	 * An IMAP astring: a quoted string, or a literal when the value cannot be quoted.
-	 *
-	 * @param string $value The value.
-	 *
-	 * @return string|array{literal:string}
-	 */
-	private static function astring(#[SensitiveParameter] string $value): string|array {
-		if (preg_match('/^[\x20-\x7e]*$/', $value) === 1) {
-			return '"'.str_replace(['\\', '"'], ['\\\\', '\\"'], $value).'"';
-		}
-
-		return ['literal' => $value];
-	}//end astring()
-
-	/**
-	 * A mailbox name as IMAP wants it: modified UTF-7 (RFC 3501 section 5.1.3), quoted.
-	 *
-	 * @param string $name The folder name in UTF-8.
-	 *
-	 * @return string
-	 *
-	 * @throws RuntimeException When the name holds a line break.
-	 */
-	private static function mailbox(string $name): string {
-		if ($name === '' || preg_match('/[\r\n\x00]/', $name) === 1) {
-			throw new RuntimeException('Not a folder name.');
-		}
-
-		if (strcasecmp($name, 'INBOX') === 0) {
-			return 'INBOX';
-		}
-
-		$encoded = str_replace('&', '&-', $name);
-		if (preg_match('/^[\x20-\x7e]*$/', $name) !== 1) {
-			$encoded = (string)mb_convert_encoding($name, 'UTF7-IMAP', 'UTF-8');
-		}
-
-		return '"'.str_replace(['\\', '"'], ['\\\\', '\\"'], $encoded).'"';
-	}//end mailbox()
 }//end class

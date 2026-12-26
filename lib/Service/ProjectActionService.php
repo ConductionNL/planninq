@@ -248,7 +248,12 @@ class ProjectActionService {
 	private function unfinishedTasks(string $releaseId): array {
 		$tasks = $this->membership->rows(schema: 'task', filters: ['release' => $releaseId]);
 
-		return array_values(array_filter($tasks, static fn (array $task): bool => in_array(($task['data']['status'] ?? null), self::FINISHED, true) === false));
+		return array_values(
+			array_filter(
+				$tasks,
+				static fn (array $task): bool => in_array(($task['data']['status'] ?? null), self::FINISHED, true) === false
+			)
+		);
 	}//end unfinishedTasks()
 
 	/**

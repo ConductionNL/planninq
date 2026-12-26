@@ -240,7 +240,7 @@ class DependencyService {
 
 		foreach ($links as $link) {
 			$edge    = ['blocker' => $link['blocker'], 'blocked' => $link['blocked'], 'type' => $link['type']];
-			$outcome = $this->importOutcome(edges: $edges, edge: $edge);
+			$outcome = $this->graph->importOutcome(edges: $edges, edge: $edge);
 			if ($outcome === 'created') {
 				$this->saveImported(objectService: $objectService, edge: $edge, projectId: $projectId);
 				$edges[] = $edge;
@@ -249,42 +249,10 @@ class DependencyService {
 			$result[$outcome]++;
 		}
 
-		return $this->logImported(projectId: $projectId, result: $result);
-	}//end createImported()
-
-	/**
-	 * Log what an import did and hand the counts back.
-	 *
-	 * @param string                                       $projectId The project UUID.
-	 * @param array{created:int,existing:int,refused:int} $result    The counts.
-	 *
-	 * @return array{created:int,existing:int,refused:int}
-	 */
-	private function logImported(string $projectId, array $result): array {
 		$this->logger->info('Planninq: imported dependency links', ['project' => $projectId] + $result);
 
 		return $result;
-	}//end logImported()
-
-	/**
-	 * What an imported link comes to: `existing` when the project has it, `refused` when it may not exist, else `created`.
-	 *
-	 * @param array<int,array<string,mixed>>        $edges The project's edges so far.
-	 * @param array{blocker:string,blocked:string,type:string} $edge  The link.
-	 *
-	 * @return string
-	 */
-	private function importOutcome(array $edges, array $edge): string {
-		if ($this->hasEdge(edges: $edges, blocker: $edge['blocker'], blocked: $edge['blocked']) === true) {
-			return 'existing';
-		}
-
-		if ($this->refusesImported(edges: $edges, edge: $edge) === true) {
-			return 'refused';
-		}
-
-		return 'created';
-	}//end importOutcome()
+	}//end createImported()
 
 	/**
 	 * Save one imported link as a dependency of the project.
@@ -302,41 +270,6 @@ class DependencyService {
 			_rbac: false
 		);
 	}//end saveImported()
-
-	/**
-	 * Whether an imported link is refused: no blocker, a task blocking itself, or a blocking link that closes a cycle.
-	 *
-	 * @param array<int,array<string,mixed>>                $edges The project's edges so far.
-	 * @param array{blocker:string,blocked:string,type:string} $edge  The imported link.
-	 *
-	 * @return bool
-	 */
-	private function refusesImported(array $edges, array $edge): bool {
-		if ($edge['blocker'] === '' || $edge['blocker'] === $edge['blocked']) {
-			return true;
-		}
-
-		return $edge['type'] === 'blocks' && $this->graph->cyclePath(edges: $edges, blocker: $edge['blocker'], blocked: $edge['blocked']) !== null;
-	}//end refusesImported()
-
-	/**
-	 * Whether the edge list already holds blocker → blocked.
-	 *
-	 * @param array<int,array<string,mixed>> $edges   The edges.
-	 * @param string                         $blocker The blocking task.
-	 * @param string                         $blocked The blocked task.
-	 *
-	 * @return bool
-	 */
-	private function hasEdge(array $edges, string $blocker, string $blocked): bool {
-		foreach ($edges as $edge) {
-			if ((string)($edge['blocker'] ?? '') === $blocker && (string)($edge['blocked'] ?? '') === $blocked) {
-				return true;
-			}
-		}
-
-		return false;
-	}//end hasEdge()
 
 	/**
 	 * Assert the two task ids are both present and distinct (no self-edge).

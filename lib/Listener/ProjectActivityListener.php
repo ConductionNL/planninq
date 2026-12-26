@@ -353,7 +353,11 @@ class ProjectActivityListener implements IEventListener {
 	private static function dataBefore(ObjectUpdatedEvent $event): array {
 		$old = $event->getOldObject()?->getObject();
 
-		return is_array($old) === true ? $old : [];
+		if (is_array($old) === false) {
+			return [];
+		}
+
+		return $old;
 	}//end dataBefore()
 
 	/**
