@@ -65,6 +65,9 @@ The system MUST reject, server-side, any dependency that would make a project's 
 A task with at least one blocker whose status is not `done` or `cancelled` MUST display a "Blocked" indicator; the indicator MUST disappear once every blocker is completed or cancelled. The indicator is derived at render time and MUST NOT write to the task's `status` field; it MUST NOT prevent moving the task (soft signal, consistent with the WIP-limit philosophy). The task detail MUST list which open blockers cause the state. Derivation MUST tolerate edges whose blocker task no longer resolves (ignore them) and MUST terminate on any graph shape.
 
 #### Scenario: Blocker completion clears the indicator
+
+@e2e exclude covered by tests/vitest/taskDependencies.spec.js 'is false when the only blocker is done' (vitest); the rendered badge on board and detail is not tested
+
 - GIVEN "Deploy" is blocked by "Fix login" (status `in_progress`) and shows a Blocked badge on its kanban card
 - WHEN "Fix login" is moved to a done column (status `done`)
 - THEN "Deploy" MUST no longer show the Blocked badge on board or detail
@@ -139,6 +142,8 @@ The system MUST let a project member link two tasks of the same project as "rela
 check. Tier: V1.
 
 #### Scenario: Link two related tasks
+
+@e2e exclude covered by tests/vitest/taskDependencies.spec.js 'splits a task\'s links into blocked by, blocks and related, related in both directions' and 'a related link does not block' (vitest); the rendered task pages are not tested
 
 - **GIVEN** tasks "Update the form" and "Update the manual" in one project
 - **WHEN** a member on the first task's page adds the second as "Relates to"
