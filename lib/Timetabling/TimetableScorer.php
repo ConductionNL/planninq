@@ -93,7 +93,8 @@ final class TimetableScorer {
 		$broken  = $this->brokenWishes(run: $run, slots: $slots);
 
 		$metrics = array_merge(
-			$this->counts(input: $input, slots: $slots, clashes: $clashes),
+			$this->counts(lessons: count($input->lessons), placed: count($slots)),
+			['clashes' => count($clashes)],
 			$this->wishMetrics(broken: $broken),
 			$this->teacherGaps(slots: $slots, grid: $run->grid),
 			['lessonsPerDayWorst' => $this->lessonsPerDayWorst(slots: $slots)],
@@ -104,21 +105,15 @@ final class TimetableScorer {
 	}//end score()
 
 	/**
-	 * The headline counts: lessons, placed, unplaced and clashes.
+	 * The lesson counts: lessons, placed and unplaced.
 	 *
-	 * @param SolverInput                    $input   The input.
-	 * @param array<int,array<string,mixed>> $slots   The placed lessons.
-	 * @param array<int,array<string,mixed>> $clashes The clashes.
+	 * @param int $lessons The lessons to place.
+	 * @param int $placed  The lessons placed.
 	 *
-	 * @return array{lessons:int,placed:int,unplaced:int,clashes:int}
+	 * @return array{lessons:int,placed:int,unplaced:int}
 	 */
-	private function counts(SolverInput $input, array $slots, array $clashes): array {
-		return [
-			'lessons'  => count($input->lessons),
-			'placed'   => count($slots),
-			'unplaced' => (count($input->lessons) - count($slots)),
-			'clashes'  => count($clashes),
-		];
+	private function counts(int $lessons, int $placed): array {
+		return ['lessons' => $lessons, 'placed' => $placed, 'unplaced' => ($lessons - $placed)];
 	}//end counts()
 
 	/**
@@ -337,8 +332,8 @@ final class TimetableScorer {
 	/**
 	 * One broken wish as reported: its id, strength, weight and the lessons that break it.
 	 *
-	 * @param array<string,mixed>            $wish    The wish.
-	 * @param array<int,array<string,mixed>> $lessons The lessons that break it.
+	 * @param array<string,mixed> $wish    The wish.
+	 * @param array<int,string>   $lessons The lessons that break it.
 	 *
 	 * @return array<string,mixed>
 	 */
