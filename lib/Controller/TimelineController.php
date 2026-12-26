@@ -384,26 +384,45 @@ class TimelineController extends Controller {
 	 * @spec openspec/changes/portfolio-status-overview/tasks.md#task-3.1
 	 */
 	private function summarySpan(array $project, array $tasks): array {
-		$firstStart = null;
-		$lastDue = null;
-		foreach ($tasks as $row) {
-			$first = ($row['startDate'] ?? $row['dueDate']);
-			$last = ($row['dueDate'] ?? $row['startDate']);
-			if ($firstStart === null || $first < $firstStart) {
-				$firstStart = $first;
-			}
+		$starts = $this->datesOf(tasks: $tasks, primary: 'startDate', fallback: 'dueDate');
+		$dues   = $this->datesOf(tasks: $tasks, primary: 'dueDate', fallback: 'startDate');
 
-			if ($lastDue === null || $last > $lastDue) {
-				$lastDue = $last;
-			}
+		$first = null;
+		if ($starts !== []) {
+			$first = min($starts);
+		}
+
+		$last = null;
+		if ($dues !== []) {
+			$last = max($dues);
 		}
 
 		return [
-			($this->nullableDate(value: ($project['startDate'] ?? null)) ?? $firstStart),
-			($this->nullableDate(value: ($project['endDate'] ?? null)) ?? $lastDue),
+			($this->nullableDate(value: ($project['startDate'] ?? null)) ?? $first),
+			($this->nullableDate(value: ($project['endDate'] ?? null)) ?? $last),
 		];
-
 	}//end summarySpan()
+
+	/**
+	 * The dates of the rows by one field, with the other as fallback, rows with neither left out.
+	 *
+	 * @param array<int,array<string,mixed>> $tasks    The timeline rows.
+	 * @param string                         $primary  The field read first.
+	 * @param string                         $fallback The field read when the first is empty.
+	 *
+	 * @return array<int,mixed>
+	 */
+	private function datesOf(array $tasks, string $primary, string $fallback): array {
+		$dates = [];
+		foreach ($tasks as $row) {
+			$date = ($row[$primary] ?? $row[$fallback] ?? null);
+			if ($date !== null) {
+				$dates[] = $date;
+			}
+		}
+
+		return $dates;
+	}//end datesOf()
 
 	/**
 	 * A project's phases as {id, title, status, startDate, endDate}, in phase order.

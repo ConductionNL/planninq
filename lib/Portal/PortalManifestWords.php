@@ -69,23 +69,35 @@ final class PortalManifestWords {
 	 */
 	public function translate(array $manifest): array {
 		foreach ($manifest as $key => $value) {
-			if (in_array($key, ['valueLabels', 'subtitleTemplates'], true) === true && is_array($value) === true) {
-				$manifest[$key] = $this->translateValues(values: $value);
-				continue;
-			}
-
-			if (is_array($value) === true) {
-				$manifest[$key] = $this->translate(manifest: $value);
-				continue;
-			}
-
-			if (is_string($value) === true && in_array($key, self::TEXT_KEYS, true) === true && self::holdsWords(text: $value) === true) {
-				$manifest[$key] = $this->l10n->t($value);
-			}
+			$manifest[$key] = $this->translateEntry(key: $key, value: $value);
 		}
 
 		return $manifest;
 	}//end translate()
+
+	/**
+	 * One manifest entry in the reader's language: nested lists recursed, words of a text key translated, the rest kept.
+	 *
+	 * @param int|string $key   The entry's key.
+	 * @param mixed      $value The entry's value.
+	 *
+	 * @return mixed
+	 */
+	private function translateEntry(int|string $key, mixed $value): mixed {
+		if (is_array($value) === true && in_array($key, ['valueLabels', 'subtitleTemplates'], true) === true) {
+			return $this->translateValues(values: $value);
+		}
+
+		if (is_array($value) === true) {
+			return $this->translate(manifest: $value);
+		}
+
+		if (is_string($value) === true && in_array($key, self::TEXT_KEYS, true) === true && self::holdsWords(text: $value) === true) {
+			return $this->l10n->t($value);
+		}
+
+		return $value;
+	}//end translateEntry()
 
 	/**
 	 * Whether a text holds a word outside its {field} places: a sentence of
