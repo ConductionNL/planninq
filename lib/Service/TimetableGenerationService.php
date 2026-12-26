@@ -194,7 +194,12 @@ class TimetableGenerationService {
 		$spent   += $elapsed;
 		$more     = self::continues(result: $result, before: ['cost' => ($metrics['cost'] ?? null), 'withinBudget' => ($spent < $budget)]);
 
-		$progress = ['status' => ($more === true ? 'running' : 'done'), 'spent' => $spent, 'budget' => $budget];
+		$status = 'done';
+		if ($more === true) {
+			$status = 'running';
+		}
+
+		$progress = ['status' => $status, 'spent' => $spent, 'budget' => $budget];
 		$this->store->save(id: $id, data: $this->stepData(scenario: $scenario, step: ['result' => $result, 'progress' => $progress]));
 
 		return $more;
@@ -219,7 +224,12 @@ class TimetableGenerationService {
 				'status'  => $progress['status'],
 				'metrics' => array_merge(
 					$result->metrics,
-					['cost' => $result->cost, 'secondsSpent' => $progress['spent'], 'steps' => ((int)($scenario['metrics']['steps'] ?? 0) + 1), 'budgetSeconds' => $progress['budget']]
+					[
+						'cost'          => $result->cost,
+						'secondsSpent'  => $progress['spent'],
+						'steps'         => ((int)($scenario['metrics']['steps'] ?? 0) + 1),
+						'budgetSeconds' => $progress['budget'],
+					]
 				),
 			]
 		);

@@ -49,7 +49,13 @@ class ImapConnector implements MailboxConnector {
 	 * @SuppressWarnings(PHPMD.StaticAccess) ImapClient::open() is the client's named constructor: it greets and logs in before a client exists.
 	 */
 	public function connect(array $settings, #[SensitiveParameter] string $password): MailboxClient {
-		['host' => $host, 'port' => $port, 'encryption' => $encryption, 'username' => $username, 'folder' => $folder] = self::validated(settings: $settings);
+		[
+			'host'       => $host,
+			'port'       => $port,
+			'encryption' => $encryption,
+			'username'   => $username,
+			'folder'     => $folder,
+		] = self::validated(settings: $settings);
 
 		$transport = $this->openTransport(host: $host, port: $port, tls: ($encryption === 'ssl'));
 
@@ -76,7 +82,11 @@ class ImapConnector implements MailboxConnector {
 		$username   = (string)($settings[MailIntakeSettings::USERNAME] ?? '');
 		$folder     = trim((string)($settings[MailIntakeSettings::FOLDER] ?? ''));
 
-		$parts = ['host' => $host, 'port' => $port, 'encryption' => $encryption, 'username' => $username, 'folder' => ($folder === '' ? 'INBOX' : $folder)];
+		if ($folder === '') {
+			$folder = 'INBOX';
+		}
+
+		$parts = ['host' => $host, 'port' => $port, 'encryption' => $encryption, 'username' => $username, 'folder' => $folder];
 		if (self::isComplete(parts: $parts) === false) {
 			throw new RuntimeException('The mailbox settings are incomplete.');
 		}
