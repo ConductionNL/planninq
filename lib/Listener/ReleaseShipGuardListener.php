@@ -110,7 +110,21 @@ class ReleaseShipGuardListener implements IEventListener {
 			return;
 		}
 
-		$data    = (array)$object->getObject();
+		$changes = $this->restoredFields(data: (array)$object->getObject(), stored: $stored);
+		if ($changes !== []) {
+			$event->setModifiedData(array_merge($event->getModifiedData(), $changes));
+		}
+	}//end keep()
+
+	/**
+	 * The fields the save changed that only the ship step may change, with their stored values.
+	 *
+	 * @param array<string,mixed> $data   The data being saved.
+	 * @param array<string,mixed> $stored The stored release, or the defaults of a new one.
+	 *
+	 * @return array<string,mixed>
+	 */
+	private function restoredFields(array $data, array $stored): array {
 		$changes = [];
 		if (($data['releasedAt'] ?? null) !== ($stored['releasedAt'] ?? null)) {
 			$changes['releasedAt'] = ($stored['releasedAt'] ?? null);
@@ -120,10 +134,8 @@ class ReleaseShipGuardListener implements IEventListener {
 			$changes['status'] = ($stored['status'] ?? 'planned');
 		}
 
-		if ($changes !== []) {
-			$event->setModifiedData(array_merge($event->getModifiedData(), $changes));
-		}
-	}//end keep()
+		return $changes;
+	}//end restoredFields()
 
 	/**
 	 * Whether the saved object is a planninq project release.

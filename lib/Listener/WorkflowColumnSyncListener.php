@@ -115,10 +115,7 @@ class WorkflowColumnSyncListener implements IEventListener {
 		);
 		$id      = (string)($object->getUuid() ?? '');
 		$data    = (array)$object->getObject();
-		$oldData = null;
-		if ($old !== null) {
-			$oldData = (array)$old->getObject();
-		}
+		$oldData = $this->dataOf(object: $old);
 
 		if ($schema === WorkflowColumnSync::WORKFLOW_SCHEMA && self::columnsChanged(data: $data, oldData: $oldData) === true) {
 			$this->sync->syncWorkflow(workflowId: $id);
@@ -130,6 +127,21 @@ class WorkflowColumnSyncListener implements IEventListener {
 			$this->sync->syncProjectOnto(projectId: $id, workflowId: $workflow);
 		}
 	}//end resync()
+
+	/**
+	 * The data of an object, or null when there is no object (a create has no old one).
+	 *
+	 * @param object|null $object The object.
+	 *
+	 * @return array<string, mixed>|null
+	 */
+	private function dataOf(?object $object): ?array {
+		if ($object === null) {
+			return null;
+		}
+
+		return (array)$object->getObject();
+	}//end dataOf()
 
 	/**
 	 * Whether a save changed a workflow's columns; a new workflow always has.
