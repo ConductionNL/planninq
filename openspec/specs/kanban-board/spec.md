@@ -225,31 +225,49 @@ The function MUST accept a task object and return:
 Date comparison MUST use date-only values (ignore time component) to align with the `dueDate` field type (iCalendar `DUE`, type: `date`).
 
 #### Scenario: Task with no due date
+
+@e2e exclude covered by tests/vitest/dueDateStatus.spec.js, describe 'task with no due date' (vitest)
+
 - GIVEN a task has no `dueDate` set (null or undefined)
 - WHEN `dueDateStatus` is called with the task
 - THEN it MUST return `null`
 
 #### Scenario: Task due date far in the future
+
+@e2e exclude covered by tests/vitest/dueDateStatus.spec.js, describe 'task with future due date' (vitest)
+
 - GIVEN a task has `dueDate` set to 5 days from today
 - WHEN `dueDateStatus` is called with the task
 - THEN it MUST return `null`
 
 #### Scenario: Task due date approaching
+
+@e2e exclude covered by tests/vitest/dueDateStatus.spec.js, describe 'task with approaching due date' (vitest)
+
 - GIVEN a task has `dueDate` set to tomorrow
 - WHEN `dueDateStatus` is called with the task
 - THEN it MUST return `"approaching"`
 
 #### Scenario: Task due date is today
+
+@e2e exclude covered by tests/vitest/dueDateStatus.spec.js, describe 'task with approaching due date' (vitest)
+
 - GIVEN a task has `dueDate` set to today
 - WHEN `dueDateStatus` is called with the task
 - THEN it MUST return `"approaching"`
 
 #### Scenario: Task due date exactly 2 days away
+
+@e2e exclude covered by tests/vitest/dueDateStatus.spec.js, describe 'task with approaching due date' (vitest)
+
 - GIVEN a task has `dueDate` set to exactly 2 days from today
 - WHEN `dueDateStatus` is called with the task
 - THEN it MUST return `"approaching"`
 
 #### Scenario: Task is overdue
+
+@e2e exclude covered by tests/vitest/dueDateStatus.spec.js, describe 'task that is overdue' (vitest)
+
 - GIVEN a task has `dueDate` set to yesterday
 - WHEN `dueDateStatus` is called with the task
 - THEN it MUST return `"overdue"`
@@ -264,21 +282,33 @@ The kanban board task card MUST display a colored badge indicating due date urge
 The badge MUST use Nextcloud theming CSS variables for colors to ensure consistency with the active theme.
 
 #### Scenario: Approaching task shows yellow badge
+
+@e2e exclude covered by tests/vitest/taskCardDueBadge.spec.js (vitest)
+
 - GIVEN a task has `dueDate` set to tomorrow
 - WHEN the task card is rendered on the kanban board
 - THEN the card MUST display a yellow badge with text "Due soon"
 
 #### Scenario: Overdue task shows red badge
+
+@e2e exclude covered by tests/vitest/taskCardDueBadge.spec.js (vitest)
+
 - GIVEN a task has `dueDate` set to 3 days ago
 - WHEN the task card is rendered on the kanban board
 - THEN the card MUST display a red badge with text "Overdue"
 
 #### Scenario: Normal task shows no badge
+
+@e2e exclude covered by tests/vitest/taskCardDueBadge.spec.js (vitest)
+
 - GIVEN a task has `dueDate` set to 10 days from now
 - WHEN the task card is rendered on the kanban board
 - THEN the card MUST NOT display a due date warning badge
 
 #### Scenario: Task without due date shows no badge
+
+@e2e exclude covered by tests/vitest/taskCardDueBadge.spec.js (vitest)
+
 - GIVEN a task has no `dueDate`
 - WHEN the task card is rendered on the kanban board
 - THEN the card MUST NOT display a due date warning badge
