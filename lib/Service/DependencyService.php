@@ -239,30 +239,69 @@ class DependencyService {
 		$result        = ['created' => 0, 'existing' => 0, 'refused' => 0];
 
 		foreach ($links as $link) {
-			$edge = ['blocker' => $link['blocker'], 'blocked' => $link['blocked'], 'type' => $link['type']];
-			if ($this->hasEdge(edges: $edges, blocker: $edge['blocker'], blocked: $edge['blocked']) === true) {
-				$result['existing']++;
-				continue;
+			$edge    = ['blocker' => $link['blocker'], 'blocked' => $link['blocked'], 'type' => $link['type']];
+			$outcome = $this->importOutcome(edges: $edges, edge: $edge);
+			if ($outcome === 'created') {
+				$this->saveImported(objectService: $objectService, edge: $edge, projectId: $projectId);
+				$edges[] = $edge;
 			}
 
-			if ($this->refusesImported(edges: $edges, edge: $edge) === true) {
-				$result['refused']++;
-				continue;
-			}
-
-			$objectService->saveObject(
-				object: $edge + ['project' => $projectId],
-				options: new ObjectSaveOptions(target: new ObjectFindTarget(register: self::REGISTER, schema: self::SCHEMA)),
-				_rbac: false
-			);
-			$edges[] = $edge;
-			$result['created']++;
+			$result[$outcome]++;
 		}
 
+		return $this->logImported(projectId: $projectId, result: $result);
+	}//end createImported()
+
+	/**
+	 * Log what an import did and hand the counts back.
+	 *
+	 * @param string                                       $projectId The project UUID.
+	 * @param array{created:int,existing:int,refused:int} $result    The counts.
+	 *
+	 * @return array{created:int,existing:int,refused:int}
+	 */
+	private function logImported(string $projectId, array $result): array {
 		$this->logger->info('Planninq: imported dependency links', ['project' => $projectId] + $result);
 
 		return $result;
-	}//end createImported()
+	}//end logImported()
+
+	/**
+	 * What an imported link comes to: `existing` when the project has it, `refused` when it may not exist, else `created`.
+	 *
+	 * @param array<int,array<string,mixed>>        $edges The project's edges so far.
+	 * @param array{blocker:string,blocked:string,type:string} $edge  The link.
+	 *
+	 * @return string
+	 */
+	private function importOutcome(array $edges, array $edge): string {
+		if ($this->hasEdge(edges: $edges, blocker: $edge['blocker'], blocked: $edge['blocked']) === true) {
+			return 'existing';
+		}
+
+		if ($this->refusesImported(edges: $edges, edge: $edge) === true) {
+			return 'refused';
+		}
+
+		return 'created';
+	}//end importOutcome()
+
+	/**
+	 * Save one imported link as a dependency of the project.
+	 *
+	 * @param object                                           $objectService OpenRegister's object service.
+	 * @param array{blocker:string,blocked:string,type:string} $edge          The link.
+	 * @param string                                           $projectId     The project UUID.
+	 *
+	 * @return void
+	 */
+	private function saveImported(object $objectService, array $edge, string $projectId): void {
+		$objectService->saveObject(
+			object: $edge + ['project' => $projectId],
+			options: new ObjectSaveOptions(target: new ObjectFindTarget(register: self::REGISTER, schema: self::SCHEMA)),
+			_rbac: false
+		);
+	}//end saveImported()
 
 	/**
 	 * Whether an imported link is refused: no blocker, a task blocking itself, or a blocking link that closes a cycle.

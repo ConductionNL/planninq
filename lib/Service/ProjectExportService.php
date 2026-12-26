@@ -520,28 +520,50 @@ class ProjectExportService {
 	private function tasksCsv(array $tasks, array $columns): array {
 		$csv = [self::CSV_HEADER];
 		foreach ($tasks as $task) {
-			$data     = (array)$task->getObject();
-			$column   = (string)($data['column'] ?? '');
-			$assignee = (string)($data['assignedTo'] ?? '');
-			$title    = '';
-			if (isset($columns[$column]) === true) {
-				$title = (string)($columns[$column]->getObject()['title'] ?? '');
-			}
-
-			$csv[] = [
-				(string)($data['key'] ?? ''),
-				(string)($data['title'] ?? ''),
-				(string)($data['status'] ?? ''),
-				$title,
-				$this->displayName(uid: $assignee),
-				(string)($data['startDate'] ?? ''),
-				(string)($data['dueDate'] ?? ''),
-				implode(', ', array_map('strval', array_filter((array)($data['labels'] ?? []), 'is_scalar'))),
-			];
+			$csv[] = $this->taskRow(task: $task, columns: $columns);
 		}
 
 		return $csv;
 	}//end tasksCsv()
+
+	/**
+	 * One task as a CSV row, with its column's title and its assignee's display name.
+	 *
+	 * @param object                $task    The task object.
+	 * @param array<string, object> $columns The project's columns by uuid.
+	 *
+	 * @return list<string>
+	 */
+	private function taskRow(object $task, array $columns): array {
+		$data = (array)$task->getObject();
+
+		return [
+			(string)($data['key'] ?? ''),
+			(string)($data['title'] ?? ''),
+			(string)($data['status'] ?? ''),
+			self::columnTitle(columns: $columns, id: (string)($data['column'] ?? '')),
+			$this->displayName(uid: (string)($data['assignedTo'] ?? '')),
+			(string)($data['startDate'] ?? ''),
+			(string)($data['dueDate'] ?? ''),
+			implode(', ', array_map('strval', array_filter((array)($data['labels'] ?? []), 'is_scalar'))),
+		];
+	}//end taskRow()
+
+	/**
+	 * The title of a column by its uuid; '' when the task has no known column.
+	 *
+	 * @param array<string, object> $columns The project's columns by uuid.
+	 * @param string                $id      The column's uuid.
+	 *
+	 * @return string
+	 */
+	private static function columnTitle(array $columns, string $id): string {
+		if (isset($columns[$id]) === false) {
+			return '';
+		}
+
+		return (string)($columns[$id]->getObject()['title'] ?? '');
+	}//end columnTitle()
 
 	/**
 	 * A user's display name, or the uid when the account is gone.

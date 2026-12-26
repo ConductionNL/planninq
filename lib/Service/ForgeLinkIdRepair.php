@@ -136,19 +136,7 @@ class ForgeLinkIdRepair {
 		}
 
 		try {
-			$this->container->get('OCA\\OpenRegister\\Service\\ObjectService')->saveObject(
-				object: ['externalId' => $step['to']] + $step['data'],
-				options: new ObjectSaveOptions(
-					target: new ObjectFindTarget(
-							register: ProjectMembershipService::REGISTER,
-							schema: ForgeLinkService::SCHEMA
-						),
-					uuid: $step['id'],
-					policy: new SavePolicy(silent: true)
-				),
-				_rbac: false,
-				_multitenancy: false
-			);
+			$this->rewrite(step: $step);
 		} catch (\Throwable $e) {
 			$this->logger->warning('Planninq: could not rewrite a forge id', ['object' => $step['id'], 'exception' => $e->getMessage()]);
 			return false;
@@ -159,6 +147,29 @@ class ForgeLinkIdRepair {
 
 		return true;
 	}//end apply()
+
+	/**
+	 * Write the canonical forge id onto one link, silently.
+	 *
+	 * @param array{id:string,from:string,to:string,collides:bool,data:array<string,mixed>} $step One entry of plan().
+	 *
+	 * @return void
+	 */
+	private function rewrite(array $step): void {
+		$this->container->get('OCA\\OpenRegister\\Service\\ObjectService')->saveObject(
+			object: ['externalId' => $step['to']] + $step['data'],
+			options: new ObjectSaveOptions(
+				target: new ObjectFindTarget(
+					register: ProjectMembershipService::REGISTER,
+					schema: ForgeLinkService::SCHEMA
+				),
+				uuid: $step['id'],
+				policy: new SavePolicy(silent: true)
+			),
+			_rbac: false,
+			_multitenancy: false
+		);
+	}//end rewrite()
 
 	/**
 	 * The key of one forge id on one task, in canonical form.

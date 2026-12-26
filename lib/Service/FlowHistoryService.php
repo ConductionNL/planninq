@@ -110,33 +110,58 @@ class FlowHistoryService {
 	 * @spec openspec/changes/archive/2026-10-01-portfolio-flow-reports/tasks.md#task-1.1
 	 */
 	public function forProject(FlowProjectQuery $query): array {
-		[$projectId, $from, $to] = [$query->projectId, $query->from, $query->to];
-		$now = $this->timeFactory->now();
-		$now = new DateTimeImmutable('@' . $now->getTimestamp());
-		$today = $now->setTime(0, 0);
-		$columns = $this->rows(query: $query, schema: 'column');
-		$tasks = $this->rows(query: $query, schema: 'task');
-
-		$pastDays = $this->pastDays(from: $from, to: $to, today: $today);
-		$cached = $this->cachedDays(projectId: $projectId, days: $pastDays);
-
-		$board = new FlowBoard(columns: $columns, tasks: $tasks);
+		$now      = new DateTimeImmutable('@' . $this->timeFactory->now()->getTimestamp());
+		$window   = ['from' => $query->from, 'to' => $query->to, 'now' => $now, 'today' => $now->setTime(0, 0)];
+		$columns  = $this->rows(query: $query, schema: 'column');
+		$tasks    = $this->rows(query: $query, schema: 'task');
+		$pastDays = $this->pastDays(from: $query->from, to: $query->to, today: $window['today']);
+		$cached   = $this->cachedDays(projectId: $query->projectId, days: $pastDays);
+		$board    = new FlowBoard(columns: $columns, tasks: $tasks);
+		$project  = ['id' => $query->projectId, 'columns' => $columns, 'fromCache' => count($cached)];
 		if (count($cached) === count($pastDays)) {
-			$days = $cached;
-			if ($to >= $today) {
-				$window = ['from' => $today, 'to' => $today, 'now' => $now, 'previous' => end($cached)];
-				$days   = array_merge($days, $this->today(board: $board, window: $window));
-			}
-
-			return $this->shape(project: ['id' => $projectId, 'columns' => $columns, 'fromCache' => count($cached)], days: $days);
+			return $this->shape(project: $project, days: $this->withToday(cached: $cached, board: $board, window: $window));
 		}
 
-		$histories = $this->histories(tasks: $tasks);
-		$days = $this->replay->replay(board: $board->withHistories(histories: $histories), window: ['from' => $from, 'to' => $to, 'now' => $now]);
-		$this->storeDays(projectId: $projectId, days: $days, today: $today);
+		$project['fromCache'] = 0;
 
-		return $this->shape(project: ['id' => $projectId, 'columns' => $columns, 'fromCache' => 0], days: $days);
+		return $this->replayed(project: $project, board: $board->withHistories(histories: $this->histories(tasks: $tasks)), window: $window);
 	}//end forProject()
+
+	/**
+	 * Replay the whole window, store its past days and shape the answer.
+	 *
+	 * @param array{id:string,columns:array<int,array<string,mixed>>,fromCache:int} $project The project, its columns and no cached days.
+	 * @param FlowBoard                                                             $board   The board with its task histories.
+	 * @param array{from: DateTimeImmutable, to: DateTimeImmutable, now: DateTimeImmutable, today: DateTimeImmutable} $window The window, now, today.
+	 *
+	 * @return array<string,mixed>
+	 */
+	private function replayed(array $project, FlowBoard $board, array $window): array {
+		$span = ['from' => $window['from'], 'to' => $window['to'], 'now' => $window['now']];
+		$days = $this->replay->replay(board: $board, window: $span);
+		$this->storeDays(projectId: $project['id'], days: $days, today: $window['today']);
+
+		return $this->shape(project: $project, days: $days);
+	}//end replayed()
+
+	/**
+	 * The cached past days, and today replayed on top when the window reaches it.
+	 *
+	 * @param array<string,array>                                $cached The cached days, keyed by Y-m-d.
+	 * @param FlowBoard                                            $board  The project's board.
+	 * @param array{from: DateTimeImmutable, to: DateTimeImmutable, today: DateTimeImmutable, now: DateTimeImmutable} $window The window, today and now.
+	 *
+	 * @return array<string,array>
+	 */
+	private function withToday(array $cached, FlowBoard $board, array $window): array {
+		if ($window['to'] < $window['today']) {
+			return $cached;
+		}
+
+		$replay = ['from' => $window['today'], 'to' => $window['today'], 'now' => $window['now'], 'previous' => end($cached)];
+
+		return array_merge($cached, $this->today(board: $board, window: $replay));
+	}//end withToday()
 
 	/**
 	 * Whether the caller can read one planninq object: it is found with RBAC on.
