@@ -60,7 +60,9 @@ class DueReminderWindowServiceTest extends TestCase {
 	 */
 	private function schema(array $configuration): object {
 		return new class($configuration) {
-			public function __construct(public array $configuration) {
+			public function __construct(
+				public array $configuration,
+			) {
 			}
 
 			public function getConfiguration(): array {
@@ -82,7 +84,9 @@ class DueReminderWindowServiceTest extends TestCase {
 		return new class($schemas) {
 			public int $updates = 0;
 
-			public function __construct(private mixed $schemas) {
+			public function __construct(
+				private mixed $schemas,
+			) {
 			}
 
 			public function findBySlug(string $slug): mixed {
