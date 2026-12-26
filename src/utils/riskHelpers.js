@@ -1,4 +1,4 @@
-/**
+/*!
  * Pure helpers for the risk register: the admin's risk scale, the bands, the
  * heat map and the payload a risk is saved with (projects-overview-logs-risks).
  *

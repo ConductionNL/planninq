@@ -1,4 +1,4 @@
-/**
+/*!
  * The Markdown side of images in a task description (task-description-images):
  * which pasted or dropped files are images, the link that shows one, and
  * where it goes in the text. No network here; the upload is in

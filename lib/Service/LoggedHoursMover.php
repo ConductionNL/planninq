@@ -155,27 +155,48 @@ class LoggedHoursMover {
 	 * @spec openspec/changes/archive/2026-11-28-plannedtimeentry-reads-humaniqs-hours/specs/time-hours-owner/spec.md#requirement-logged-hours-are-stored-once-on-humaniqs-time-entry
 	 */
 	public function ownerEntry(array $data): array {
-		$entry = [
+		return self::loggedFields(data: $data) + $this->references(data: $data);
+	}//end ownerEntry()
+
+	/**
+	 * The logged fields of a planninq row as humaniq names them: date, hours, user, description, billable.
+	 *
+	 * @param array<string,mixed> $data The planninq row.
+	 *
+	 * @return array<string,mixed>
+	 */
+	private static function loggedFields(array $data): array {
+		return [
 			'date' => (string)($data['date'] ?? ''),
 			'hours' => round(((float)($data['duration'] ?? 0)) / 60.0, 2),
 			'userId' => (string)($data['user'] ?? ''),
 			'description' => (string)($data['description'] ?? ''),
 			'billable' => (bool)($data['billable'] ?? false),
 		];
+	}//end loggedFields()
 
+	/**
+	 * The project and task a planninq row references, as humaniq's projectId and domain object, each only when set.
+	 *
+	 * @param array<string,mixed> $data The planninq row.
+	 *
+	 * @return array<string,string>
+	 */
+	private function references(array $data): array {
+		$refs    = [];
 		$project = $this->referenceId(value: ($data['project'] ?? null));
 		if ($project !== '') {
-			$entry['projectId'] = $project;
+			$refs['projectId'] = $project;
 		}
 
 		$task = $this->referenceId(value: ($data['task'] ?? null));
 		if ($task !== '') {
-			$entry['domainObjectType'] = self::DOMAIN_OBJECT_TYPE;
-			$entry['domainObjectRef'] = $task;
+			$refs['domainObjectType'] = self::DOMAIN_OBJECT_TYPE;
+			$refs['domainObjectRef']  = $task;
 		}
 
-		return $entry;
-	}//end ownerEntry()
+		return $refs;
+	}//end references()
 
 	/**
 	 * The uuid of the humaniq entry one planninq row moves to: the same row
@@ -247,10 +268,7 @@ class LoggedHoursMover {
 	private function createOwnerEntry(object $objectService, array $row): string {
 		$created = $objectService->saveObject(
 			object: $this->ownerEntry(data: $row['data']),
-			options: new ObjectSaveOptions(
-				target: new ObjectFindTarget(register: self::OWNER_REGISTER, schema: self::OWNER_SCHEMA),
-				uuid: self::ownerUuid(plannedId: $row['id'])
-			),
+			options: self::ownerSaveOptions(plannedId: $row['id']),
 			_rbac: false,
 			_multitenancy: false
 		);
@@ -261,6 +279,20 @@ class LoggedHoursMover {
 
 		return $ownerId;
 	}//end createOwnerEntry()
+
+	/**
+	 * Where the humaniq entry of a planned entry is saved: the owner schema, under a uuid derived from the planned entry.
+	 *
+	 * @param string $plannedId The planninq entry's id.
+	 *
+	 * @return ObjectSaveOptions
+	 */
+	private static function ownerSaveOptions(string $plannedId): ObjectSaveOptions {
+		return new ObjectSaveOptions(
+			target: new ObjectFindTarget(register: self::OWNER_REGISTER, schema: self::OWNER_SCHEMA),
+			uuid: self::ownerUuid(plannedId: $plannedId)
+		);
+	}//end ownerSaveOptions()
 
 	/**
 	 * Save the planninq row, which now references its humaniq entry, silently.

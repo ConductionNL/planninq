@@ -236,24 +236,8 @@ class PlanningActionService {
 	 * @throws ProjectActionException When a blocked task would start before its blocker is due.
 	 */
 	private function assertLinksHold(array $tasks, array $moved): void {
-		$ids   = array_map('strval', $moved);
-		$edges = [];
-		foreach (['blocker', 'blocked'] as $side) {
-			foreach ($this->membership->rows(schema: 'dependency', filters: [$side => $ids]) as $edge) {
-				$edges[(string)($edge['id'] ?? count($edges))] = $edge;
-			}
-		}
-
-		foreach ($edges as $edge) {
-			$blocker = (string)($edge['data']['blocker'] ?? '');
-			$blocked = (string)($edge['data']['blocked'] ?? '');
-			if (($edge['data']['type'] ?? 'blocks') !== 'blocks' || isset($tasks[$blocker], $tasks[$blocked]) === false) {
-				continue;
-			}
-
-			$due   = substr((string)($tasks[$blocker]['dueDate'] ?? ''), 0, 10);
-			$start = substr((string)($tasks[$blocked]['startDate'] ?? ''), 0, 10);
-			if ($due !== '' && $start !== '' && $start <= $due) {
+		foreach ($this->edgesAround(moved: $moved) as $edge) {
+			if ($this->edgeBroken(edge: $edge, tasks: $tasks) === true) {
 				throw new ProjectActionException(
 					reason: 'planninq-schedule-conflict',
 					status: 409,
@@ -262,6 +246,45 @@ class PlanningActionService {
 			}
 		}
 	}//end assertLinksHold()
+
+	/**
+	 * Whether a blocking edge has its blocked task starting on or before the day its blocker is due.
+	 *
+	 * @param array<string,mixed>               $edge  The dependency edge.
+	 * @param array<string,array<string,mixed>> $tasks The project's tasks with the run applied.
+	 *
+	 * @return bool True when the link no longer holds
+	 */
+	private function edgeBroken(array $edge, array $tasks): bool {
+		$blocker = (string)($edge['data']['blocker'] ?? '');
+		$blocked = (string)($edge['data']['blocked'] ?? '');
+		if (($edge['data']['type'] ?? 'blocks') !== 'blocks' || isset($tasks[$blocker], $tasks[$blocked]) === false) {
+			return false;
+		}
+
+		$due   = substr((string)($tasks[$blocker]['dueDate'] ?? ''), 0, 10);
+		$start = substr((string)($tasks[$blocked]['startDate'] ?? ''), 0, 10);
+		return $due !== '' && $start !== '' && $start <= $due;
+	}//end edgeBroken()
+
+	/**
+	 * The dependency edges with a moved task on either end, keyed by edge id.
+	 *
+	 * @param array<int,string|int> $moved The ids the run moves.
+	 *
+	 * @return array<string,array<string,mixed>> The edges
+	 */
+	private function edgesAround(array $moved): array {
+		$ids   = array_map('strval', $moved);
+		$edges = [];
+		foreach (['blocker', 'blocked'] as $side) {
+			foreach ($this->membership->rows(schema: 'dependency', filters: [$side => $ids]) as $edge) {
+				$edges[(string)($edge['id'] ?? count($edges))] = $edge;
+			}
+		}
+
+		return $edges;
+	}//end edgesAround()
 
 	/**
 	 * Create an action task from a log entry and link it from the entry, as one action.

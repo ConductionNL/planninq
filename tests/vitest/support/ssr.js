@@ -1,4 +1,4 @@
-/**
+/*!
  * Render a single-file component to HTML on the server, with every package
  * component replaced by a stub that prints its attributes and slots, and
  * record what clicking each button does.
@@ -11,6 +11,7 @@
  * SPDX-FileCopyrightText: 2026 Conduction B.V. <info@conduction.nl>
  * SPDX-License-Identifier: EUPL-1.2
  */
+
 import { compile } from '@vue/compiler-dom'
 import { createPinia } from 'pinia'
 import * as Vue from 'vue'

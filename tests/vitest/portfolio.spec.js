@@ -1,4 +1,4 @@
-/**
+/*!
  * Unit tests for the portfolio capacity-summary helper.
  *
  * SPDX-FileCopyrightText: 2026 Planninq Contributors
@@ -7,6 +7,7 @@
  * @spec openspec/specs/capacity-planning-resource/spec.md
  * @spec openspec/changes/portfolio-people-capacity/tasks.md#task-1.1
  */
+
 import { describe, expect, it } from 'vitest'
 import { isDueSoon, remainingMinutes, summariseByAssignee, summariseProjectTasks, UNASSIGNED } from '../../src/utils/portfolioHelpers.js'
 

@@ -1,4 +1,4 @@
-/**
+/*!
  * Unit tests for the work type list helpers.
  *
  * SPDX-FileCopyrightText: 2026 Conduction B.V. <info@conduction.nl>
@@ -6,6 +6,7 @@
  *
  * @spec openspec/changes/archive/2026-11-24-time-timer-and-work-type/tasks.md#task-2.1
  */
+
 import { describe, expect, it } from 'vitest'
 import { addWorkType, renameWorkType, workTypeNames } from '../../src/utils/workTypes.js'
 

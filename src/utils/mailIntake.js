@@ -1,4 +1,4 @@
-/**
+/*!
  * The pure parts of the mail intake settings (tasks-create-by-email tasks
  * 1.2 and 1.3): the form an admin edits, what is saved from it, what a test
  * result says, and a project's task address.
@@ -8,6 +8,7 @@
  * SPDX-FileCopyrightText: 2026 Conduction B.V. <info@conduction.nl>
  * SPDX-License-Identifier: EUPL-1.2
  */
+
 import { translate as t } from '@nextcloud/l10n'
 
 /** The encryption choices the server accepts. */

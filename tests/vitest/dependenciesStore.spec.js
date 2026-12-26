@@ -1,4 +1,4 @@
-/**
+/*!
  * The dependencies store reads every page of edges, not only the first.
  *
  * SPDX-License-Identifier: EUPL-1.2
@@ -6,6 +6,7 @@
  *
  * @spec openspec/changes/task-dependencies/specs/task-dependencies/spec.md
  */
+
 import { createPinia, setActivePinia } from 'pinia'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
