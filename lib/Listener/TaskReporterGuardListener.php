@@ -111,20 +111,32 @@ class TaskReporterGuardListener implements IEventListener {
 			return;
 		}
 
-		if ($event instanceof ObjectCreatingEvent === true && $this->isTask(object: $event->getObject()) === true) {
-			$event->setModifiedData(array_merge($event->getModifiedData(), ['reporter' => $uid]));
-			return;
+		if ($event instanceof ObjectCreatingEvent === true) {
+			$this->stampReporter(event: $event, uid: $uid);
 		}
 
 		if ($event instanceof ObjectUpdatingEvent === true && $this->isTask(object: $event->getNewObject()) === true) {
 			$this->keepReporter(event: $event);
-			return;
 		}
 
 		if ($event instanceof ObjectDeletingEvent === true && $this->isTask(object: $event->getObject()) === true) {
 			$this->guardDelete(event: $event, uid: $uid);
 		}
 	}//end handle()
+
+	/**
+	 * Record the caller as the reporter of a task being created.
+	 *
+	 * @param ObjectCreatingEvent $event The event.
+	 * @param string              $uid   The caller.
+	 *
+	 * @return void
+	 */
+	private function stampReporter(ObjectCreatingEvent $event, string $uid): void {
+		if ($this->isTask(object: $event->getObject()) === true) {
+			$event->setModifiedData(array_merge($event->getModifiedData(), ['reporter' => $uid]));
+		}
+	}//end stampReporter()
 
 	/**
 	 * Restore the stored reporter when the new data differs from it.

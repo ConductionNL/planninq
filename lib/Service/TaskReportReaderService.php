@@ -129,22 +129,38 @@ class TaskReportReaderService {
 
 		$written = 0;
 		foreach ($this->membership->rows(schema: self::SCHEMA, filters: ['shared' => self::SHARED_WITH_READERS]) as $report) {
-			if (in_array($projectId, $this->membership->normalise(members: ($report['data']['projects'] ?? null)), true) === false) {
-				continue;
+			$lists = $this->staleLists(report: $report, projectId: $projectId);
+			if ($lists !== null) {
+				$written += $this->write(id: $report['id'], data: array_merge($report['data'], $lists));
 			}
-
-			$lists = $this->readersOf(data: $report['data']);
-			if ($this->membership->normalise(members: ($report['data']['readers'] ?? null)) === $lists['readers']
-				&& $this->membership->normalise(members: ($report['data']['readerGroups'] ?? null)) === $lists['readerGroups']
-			) {
-				continue;
-			}
-
-			$written += $this->write(id: $report['id'], data: array_merge($report['data'], $lists));
 		}
 
 		return $written;
 	}//end syncProject()
+
+	/**
+	 * The new reader lists of a report that covers the project and whose lists are out of date, else null.
+	 *
+	 * @param array<string,mixed> $report    The report row, with its `id` and `data`.
+	 * @param string              $projectId The project whose readers changed.
+	 *
+	 * @return array<string,array<int,string>>|null
+	 */
+	private function staleLists(array $report, string $projectId): ?array {
+		$data = $report['data'];
+		if (in_array($projectId, $this->membership->normalise(members: ($data['projects'] ?? null)), true) === false) {
+			return null;
+		}
+
+		$lists = $this->readersOf(data: $data);
+		$same  = $this->membership->normalise(members: ($data['readers'] ?? null)) === $lists['readers']
+			&& $this->membership->normalise(members: ($data['readerGroups'] ?? null)) === $lists['readerGroups'];
+		if ($same === true) {
+			return null;
+		}
+
+		return $lists;
+	}//end staleLists()
 
 	/**
 	 * Write one report as the system, silently; a refused write is logged.

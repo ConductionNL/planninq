@@ -69,23 +69,47 @@ final class PortalManifestWords {
 	 */
 	public function translate(array $manifest): array {
 		foreach ($manifest as $key => $value) {
-			if (in_array($key, ['valueLabels', 'subtitleTemplates'], true) === true && is_array($value) === true) {
-				$manifest[$key] = $this->translateValues(values: $value);
-				continue;
-			}
-
-			if (is_array($value) === true) {
-				$manifest[$key] = $this->translate(manifest: $value);
-				continue;
-			}
-
-			if (is_string($value) === true && in_array($key, self::TEXT_KEYS, true) === true && self::holdsWords(text: $value) === true) {
-				$manifest[$key] = $this->l10n->t($value);
-			}
+			$manifest[$key] = $this->translateEntry(key: $key, value: $value);
 		}
 
 		return $manifest;
 	}//end translate()
+
+	/**
+	 * One manifest entry in the reader's language: a nested list translated, the words of a text key translated, the rest kept.
+	 *
+	 * @param int|string $key   The entry's key.
+	 * @param mixed      $value The entry's value.
+	 *
+	 * @return mixed
+	 */
+	private function translateEntry(int|string $key, mixed $value): mixed {
+		if (is_array($value) === true) {
+			return $this->translateList(key: $key, list: $value);
+		}
+
+		if (is_string($value) === true && in_array($key, self::TEXT_KEYS, true) === true && self::holdsWords(text: $value) === true) {
+			return $this->l10n->t($value);
+		}
+
+		return $value;
+	}//end translateEntry()
+
+	/**
+	 * A nested list in the reader's language: the label tables as plain values, any other list entry by entry.
+	 *
+	 * @param int|string               $key  The list's key.
+	 * @param array<int|string, mixed> $list The list.
+	 *
+	 * @return array<int|string, mixed>
+	 */
+	private function translateList(int|string $key, array $list): array {
+		if (in_array($key, ['valueLabels', 'subtitleTemplates'], true) === true) {
+			return $this->translateValues(values: $list);
+		}
+
+		return $this->translate(manifest: $list);
+	}//end translateList()
 
 	/**
 	 * Whether a text holds a word outside its {field} places: a sentence of
