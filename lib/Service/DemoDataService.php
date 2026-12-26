@@ -134,41 +134,58 @@ class DemoDataService {
 	 * @spec openspec/changes/platform-demo-data/tasks.md#task-2.1
 	 */
 	public function listChoices(): array {
-		$choices = [
-			[
-				'id'          => self::NONE_DATASET,
-				'label'       => 'None, I will set this up myself',
-				'description' => 'Nothing is imported. You start with an empty app and add your own data.',
-				'objectCount' => 0,
-				'icon'        => 'CloseCircleOutline',
-			],
-		];
+		$choices = [self::noneChoice()];
 
 		$objects = $this->shippedObjectCount();
 		if ($objects !== null) {
-			$choices[] = [
-				'id'    => self::DEMO_DATASET,
-				'label' => 'Example data',
-				// 🔴 NO NUMBER IN THIS SENTENCE. The wizard runs a card's
-				// description through the app's translation function, which is a
-				// literal lookup, so an interpolated count would make the string
-				// untranslatable and leave a Dutch operator reading English. The
-				// count travels as `objectCount` and the card renders it as a
-				// stat, with a label the library translates.
-				'description' => (
-					'Three example projects with boards, phases, tasks, dependencies, logged time, '
-					. 'risks, status reports and portfolios. You become their owner and the person '
-					. 'the tasks are assigned to, and the dates fall around today. Safe to run more '
-					. 'than once, and you can delete it afterwards.'
-				),
-				'objectCount' => $objects,
-				'icon'        => 'DatabaseOutline',
-			];
+			$choices[] = self::exampleChoice(objectCount: $objects);
 		}
 
 		return $choices;
-
 	}//end listChoices()
+
+	/**
+	 * The answer that imports nothing.
+	 *
+	 * @return array{id: string, label: string, description: string, objectCount: integer, icon: string}
+	 */
+	private static function noneChoice(): array {
+		return [
+			'id'          => self::NONE_DATASET,
+			'label'       => 'None, I will set this up myself',
+			'description' => 'Nothing is imported. You start with an empty app and add your own data.',
+			'objectCount' => 0,
+			'icon'        => 'CloseCircleOutline',
+		];
+	}//end noneChoice()
+
+	/**
+	 * The answer that imports the shipped example data.
+	 *
+	 * @param int $objectCount How many objects the shipped descriptor carries.
+	 *
+	 * @return array{id: string, label: string, description: string, objectCount: integer, icon: string}
+	 */
+	private static function exampleChoice(int $objectCount): array {
+		return [
+			'id'    => self::DEMO_DATASET,
+			'label' => 'Example data',
+			// 🔴 NO NUMBER IN THIS SENTENCE. The wizard runs a card's
+			// description through the app's translation function, which is a
+			// literal lookup, so an interpolated count would make the string
+			// untranslatable and leave a Dutch operator reading English. The
+			// count travels as `objectCount` and the card renders it as a
+			// stat, with a label the library translates.
+			'description' => (
+				'Three example projects with boards, phases, tasks, dependencies, logged time, '
+				. 'risks, status reports and portfolios. You become their owner and the person '
+				. 'the tasks are assigned to, and the dates fall around today. Safe to run more '
+				. 'than once, and you can delete it afterwards.'
+			),
+			'objectCount' => $objectCount,
+			'icon'        => 'DatabaseOutline',
+		];
+	}//end exampleChoice()
 
 	/**
 	 * How many objects the shipped descriptor carries, or null when it ships none.

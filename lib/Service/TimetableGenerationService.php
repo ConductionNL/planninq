@@ -192,32 +192,62 @@ class TimetableGenerationService {
 		[$result, $elapsed] = $this->solveStep(scenario: $scenario, seconds: min(self::STEP_SECONDS, max(1, ($budget - $spent))));
 
 		$spent   += $elapsed;
-		$previous = ($metrics['cost'] ?? null);
-		$improved = ($previous === null || $result->cost < (int)$previous);
-		$more     = ($improved === true && $spent < $budget && $result->cost > 0);
+		$more     = self::continues(result: $result, before: ['cost' => ($metrics['cost'] ?? null), 'withinBudget' => ($spent < $budget)]);
 
 		$status = 'done';
 		if ($more === true) {
 			$status = 'running';
 		}
 
-		$this->store->save(
-			id: $id,
-			data: array_merge(
-				$scenario,
-				$result->toScenario(),
-				[
-					'status'  => $status,
-					'metrics' => array_merge(
-						$result->metrics,
-						['cost' => $result->cost, 'secondsSpent' => $spent, 'steps' => ((int)($metrics['steps'] ?? 0) + 1), 'budgetSeconds' => $budget]
-					),
-				]
-			)
-		);
+		$progress = ['status' => $status, 'spent' => $spent, 'budget' => $budget];
+		$this->store->save(id: $id, data: $this->stepData(scenario: $scenario, step: ['result' => $result, 'progress' => $progress]));
 
 		return $more;
 	}//end runStep()
+
+	/**
+	 * The scenario as stored after one step: the result's placements and the progress made.
+	 *
+	 * @param array<string,mixed> $scenario The stored scenario.
+	 * @param array<string,mixed> $step     What the step found (`result`) and the `progress` made (`status`, `spent` seconds, `budget`).
+	 *
+	 * @return array<string,mixed>
+	 */
+	private function stepData(array $scenario, array $step): array {
+		$result   = $step['result'];
+		$progress = $step['progress'];
+
+		return array_merge(
+			$scenario,
+			$result->toScenario(),
+			[
+				'status'  => $progress['status'],
+				'metrics' => array_merge(
+					$result->metrics,
+					[
+						'cost'          => $result->cost,
+						'secondsSpent'  => $progress['spent'],
+						'steps'         => ((int)($scenario['metrics']['steps'] ?? 0) + 1),
+						'budgetSeconds' => $progress['budget'],
+					]
+				),
+			]
+		);
+	}//end stepData()
+
+	/**
+	 * Whether another step should run: the cost improved and there is budget and cost left.
+	 *
+	 * @param SolverResult        $result What the step found.
+	 * @param array<string,mixed> $before The `cost` before the step (null on the first) and whether time is left (`withinBudget`).
+	 *
+	 * @return bool
+	 */
+	private static function continues(SolverResult $result, array $before): bool {
+		$improved = ($before['cost'] === null || $result->cost < (int)$before['cost']);
+
+		return ($improved === true && $before['withinBudget'] === true && $result->cost > 0);
+	}//end continues()
 
 	/**
 	 * Solve once from the scenario's best placements so far, seeded by its

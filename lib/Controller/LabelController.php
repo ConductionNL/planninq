@@ -116,26 +116,25 @@ class LabelController extends Controller {
 			);
 		}
 
+		return $this->deletion(id: $id);
+	}//end destroy()
+
+	/**
+	 * Delete a label and its uses; the response for the outcome.
+	 *
+	 * @param string $id The label id.
+	 *
+	 * @return JSONResponse 200 with the number of tasks updated; 503 when OpenRegister is unavailable; 500 on any other error.
+	 */
+	private function deletion(string $id): JSONResponse {
 		try {
 			$result = $this->labelService->deleteWithCascade(labelId: $id);
 		} catch (\RuntimeException $e) {
-			return new JSONResponse(
-				['error' => $e->getMessage()],
-				Http::STATUS_SERVICE_UNAVAILABLE
-			);
+			return new JSONResponse(['error' => $e->getMessage()], Http::STATUS_SERVICE_UNAVAILABLE);
 		} catch (\Throwable $e) {
-			return new JSONResponse(
-				['error' => 'Failed to delete label.'],
-				Http::STATUS_INTERNAL_SERVER_ERROR
-			);
+			return new JSONResponse(['error' => 'Failed to delete label.'], Http::STATUS_INTERNAL_SERVER_ERROR);
 		}
 
-		return new JSONResponse(
-			[
-				'success' => true,
-				'tasksUpdated' => $result['tasksUpdated'],
-			]
-		);
-
-	}//end destroy()
+		return new JSONResponse(['success' => true, 'tasksUpdated' => $result['tasksUpdated']]);
+	}//end deletion()
 }//end class

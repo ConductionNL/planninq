@@ -111,15 +111,7 @@ class ProjectActionService {
 	 * @spec openspec/specs/projects/spec.md
 	 */
 	public function deleteProject(string $projectId): int {
-		$project = $this->support->readable(schema: ProjectMembershipServiceInterface::PROJECT_SCHEMA, id: $projectId);
-		$user    = $this->support->caller();
-		if ($this->support->isAdmin(user: $user) === false && $this->support->ownsProject(project: $project, user: $user) === false) {
-			throw new ProjectActionException(
-				reason: 'planninq-project-delete-not-allowed',
-				status: 403,
-				message: 'Only the project owner can delete this project.'
-			);
-		}
+		$this->assertMayDeleteProject(projectId: $projectId);
 
 		$doomed = $this->projectObjects(projectId: $projectId);
 		$this->support->asSystem(
@@ -134,6 +126,27 @@ class ProjectActionService {
 	}//end deleteProject()
 
 	/**
+	 * Refuse unless the caller is an admin or the project's owner.
+	 *
+	 * @param string $projectId The project UUID.
+	 *
+	 * @return void
+	 *
+	 * @throws ProjectActionException When the caller may not delete the project.
+	 */
+	private function assertMayDeleteProject(string $projectId): void {
+		$project = $this->support->readable(schema: ProjectMembershipServiceInterface::PROJECT_SCHEMA, id: $projectId);
+		$user    = $this->support->caller();
+		if ($this->support->isAdmin(user: $user) === false && $this->support->ownsProject(project: $project, user: $user) === false) {
+			throw new ProjectActionException(
+				reason: 'planninq-project-delete-not-allowed',
+				status: 403,
+				message: 'Only the project owner can delete this project.'
+			);
+		}
+	}//end assertMayDeleteProject()
+
+	/**
 	 * Every object of a project, in delete order: its children, its tasks, its columns, then the project.
 	 *
 	 * @param string $projectId The project UUID.
@@ -141,33 +154,52 @@ class ProjectActionService {
 	 * @return array<string|int,array{0:string,1:string}> Schema and UUID per object.
 	 */
 	private function projectObjects(string $projectId): array {
-		$taskIds = array_column($this->membership->rows(schema: 'task', filters: ['project' => $projectId]), 'id');
+		$taskIds = $this->idsOf(schema: 'task', filters: ['project' => $projectId]);
 		$doomed  = [];
 		foreach (self::PROJECT_CHILDREN as $schema) {
-			foreach ($this->membership->rows(schema: $schema, filters: ['project' => $projectId]) as $row) {
-				$doomed[$schema . '/' . $row['id']] = [$schema, $row['id']];
-			}
+			$doomed += $this->keyed(schema: $schema, ids: $this->idsOf(schema: $schema, filters: ['project' => $projectId]));
 		}
 
 		// Time entries that name only their task.
 		foreach (array_chunk($taskIds, 500) as $chunk) {
-			foreach ($this->membership->rows(schema: 'plannedTimeEntry', filters: ['task' => $chunk]) as $row) {
-				$doomed['plannedTimeEntry/' . $row['id']] = ['plannedTimeEntry', $row['id']];
-			}
+			$doomed += $this->keyed(schema: 'plannedTimeEntry', ids: $this->idsOf(schema: 'plannedTimeEntry', filters: ['task' => $chunk]));
 		}
 
-		foreach ($taskIds as $taskId) {
-			$doomed['task/' . $taskId] = ['task', $taskId];
-		}
-
-		foreach ($this->membership->rows(schema: 'column', filters: ['project' => $projectId]) as $row) {
-			$doomed['column/' . $row['id']] = ['column', $row['id']];
-		}
-
+		$doomed += $this->keyed(schema: 'task', ids: $taskIds);
+		$doomed += $this->keyed(schema: 'column', ids: $this->idsOf(schema: 'column', filters: ['project' => $projectId]));
 		$doomed[] = [ProjectMembershipServiceInterface::PROJECT_SCHEMA, $projectId];
 
 		return $doomed;
 	}//end projectObjects()
+
+	/**
+	 * The UUIDs of the objects of a schema that match the filters.
+	 *
+	 * @param string              $schema  The schema slug.
+	 * @param array<string,mixed> $filters The filters.
+	 *
+	 * @return array<int,string>
+	 */
+	private function idsOf(string $schema, array $filters): array {
+		return array_column($this->membership->rows(schema: $schema, filters: $filters), 'id');
+	}//end idsOf()
+
+	/**
+	 * Schema and UUID pairs, keyed so an object listed twice is deleted once.
+	 *
+	 * @param string            $schema The schema slug.
+	 * @param array<int,string> $ids    The UUIDs.
+	 *
+	 * @return array<string,array{0:string,1:string}>
+	 */
+	private function keyed(string $schema, array $ids): array {
+		$pairs = [];
+		foreach ($ids as $id) {
+			$pairs[$schema . '/' . $id] = [$schema, $id];
+		}
+
+		return $pairs;
+	}//end keyed()
 
 	/**
 	 * Mark a release as released, at the server's time, after moving, clearing or keeping its unfinished tasks.
@@ -190,15 +222,10 @@ class ProjectActionService {
 
 		$moves = [];
 		if ($choice !== 'keep') {
-			foreach ($this->membership->rows(schema: 'task', filters: ['release' => $releaseId]) as $task) {
-				if (in_array(($task['data']['status'] ?? null), self::FINISHED, true) === false) {
-					$moves[] = $task;
-				}
-			}
+			$moves = $this->unfinishedTasks(releaseId: $releaseId);
 		}
 
-		$released = array_merge($release, ['status' => 'released', 'releasedAt' => $this->timeFactory->getDateTime()->format(\DateTimeInterface::ATOM)]);
-		unset($released['@self'], $released['id']);
+		$released = $this->releasedCopy(release: $release);
 
 		return $this->support->asSystem(
 			writes: function () use ($moves, $value, $released, $releaseId): array {
@@ -210,6 +237,38 @@ class ProjectActionService {
 			}
 		);
 	}//end shipRelease()
+
+	/**
+	 * The tasks of a release that are not finished.
+	 *
+	 * @param string $releaseId The release UUID.
+	 *
+	 * @return array<int,array{id:string,data:array<string,mixed>}>
+	 */
+	private function unfinishedTasks(string $releaseId): array {
+		$tasks = $this->membership->rows(schema: 'task', filters: ['release' => $releaseId]);
+
+		return array_values(
+			array_filter(
+				$tasks,
+				static fn (array $task): bool => in_array(($task['data']['status'] ?? null), self::FINISHED, true) === false
+			)
+		);
+	}//end unfinishedTasks()
+
+	/**
+	 * The release's data as saved when it ships: released, at the server's time.
+	 *
+	 * @param array<string,mixed> $release The release as read.
+	 *
+	 * @return array<string,mixed>
+	 */
+	private function releasedCopy(array $release): array {
+		$released = array_merge($release, ['status' => 'released', 'releasedAt' => $this->timeFactory->getDateTime()->format(\DateTimeInterface::ATOM)]);
+		unset($released['@self'], $released['id']);
+
+		return $released;
+	}//end releasedCopy()
 
 	/**
 	 * Delete a parent task, and its subtasks too or keep them as separate tasks.
@@ -228,36 +287,58 @@ class ProjectActionService {
 	 * @spec openspec/changes/tasks-subtasks-checklist/tasks.md#task-5.2
 	 */
 	public function deleteTaskTree(string $taskId, string $mode): int {
-		if (in_array($mode, ['delete', 'detach'], true) === false) {
-			throw new ProjectActionException(reason: 'planninq-invalid-choice', status: 400, message: 'Choose to delete or to keep the subtasks.');
-		}
+		$this->assertTreeMode(mode: $mode);
 
 		$task     = $this->support->readable(schema: 'task', id: $taskId);
 		$children = $this->membership->rows(schema: 'task', filters: ['parent' => $taskId]);
-		$going    = [['id' => $taskId, 'data' => $task]];
-		if ($mode === 'delete') {
-			$going = array_merge($children, $going);
-		}
+		$parent   = [['id' => $taskId, 'data' => $task]];
+		// Per mode: the tasks that go, and the subtasks that lose their parent.
+		[$going, $detached] = ['delete' => [array_merge($children, $parent), []], 'detach' => [$parent, $children]][$mode];
 
 		$owner = $this->membership->ownerOfProject(projectId: $this->membership->projectIdFor(schemaSlug: 'task', data: $task));
 		$this->assertMayDeleteTasks(tasks: $going, owner: $owner);
 
 		$this->support->asSystem(
-			writes: function () use ($mode, $children, $going): void {
-				if ($mode === 'detach') {
-					foreach ($children as $child) {
-						$this->support->save(schema: 'task', id: $child['id'], data: array_merge($child['data'], ['parent' => null]));
-					}
-				}
-
-				foreach ($going as $one) {
-					$this->support->deleteAsSystem(schema: 'task', id: $one['id']);
-				}
+			writes: function () use ($going, $detached): void {
+				$this->removeTasks(going: $going, detached: $detached);
 			}
 		);
 
 		return count($going);
 	}//end deleteTaskTree()
+
+	/**
+	 * Refuse a subtask choice that is neither deleting nor keeping them.
+	 *
+	 * @param string $mode The caller's choice.
+	 *
+	 * @return void
+	 *
+	 * @throws ProjectActionException When the choice is unknown.
+	 */
+	private function assertTreeMode(string $mode): void {
+		if (in_array($mode, ['delete', 'detach'], true) === false) {
+			throw new ProjectActionException(reason: 'planninq-invalid-choice', status: 400, message: 'Choose to delete or to keep the subtasks.');
+		}
+	}//end assertTreeMode()
+
+	/**
+	 * Detach the subtasks that stay, then delete the tasks that go.
+	 *
+	 * @param array<int,array<string,mixed>> $going    The tasks to delete.
+	 * @param array<int,array<string,mixed>> $detached The subtasks that lose their parent.
+	 *
+	 * @return void
+	 */
+	private function removeTasks(array $going, array $detached): void {
+		foreach ($detached as $child) {
+			$this->support->save(schema: 'task', id: $child['id'], data: array_merge($child['data'], ['parent' => null]));
+		}
+
+		foreach ($going as $one) {
+			$this->support->deleteAsSystem(schema: 'task', id: $one['id']);
+		}
+	}//end removeTasks()
 
 	/**
 	 * Copy a task and its subtasks: no dates, people, time or done checklist items.
@@ -304,7 +385,7 @@ class ProjectActionService {
 	private function copyOf(array $task, string $title): array {
 		$copy = ['title' => $title, 'status' => 'open', 'priority' => 'normal'];
 		foreach (self::COPIED_FIELDS as $field) {
-			if (isset($task[$field]) === true && $task[$field] !== '' && $task[$field] !== []) {
+			if ($this->hasValue(task: $task, field: $field) === true) {
 				$copy[$field] = $task[$field];
 			}
 		}
@@ -315,6 +396,18 @@ class ProjectActionService {
 
 		return $copy;
 	}//end copyOf()
+
+	/**
+	 * Whether a task field holds something worth copying.
+	 *
+	 * @param array<string,mixed> $task  The original.
+	 * @param string              $field The field.
+	 *
+	 * @return bool
+	 */
+	private function hasValue(array $task, string $field): bool {
+		return isset($task[$field]) === true && $task[$field] !== '' && $task[$field] !== [];
+	}//end hasValue()
 
 	/**
 	 * The release value the shipped release's unfinished tasks get.
@@ -356,21 +449,47 @@ class ProjectActionService {
 	 * @throws ProjectActionException When one may not go.
 	 */
 	private function assertMayDeleteTasks(array $tasks, ?string $owner): void {
-		$user = $this->support->caller();
-		$uid  = $user->getUID();
 		foreach ($tasks as $task) {
-			if ($this->support->isAdmin(user: $user) === false && $owner !== $uid && ($task['data']['reporter'] ?? null) !== $uid) {
-				throw new ProjectActionException(
-					reason: 'planninq-task-delete-not-allowed',
-					status: 403,
-					message: 'Only the reporter, the project owner or an admin can delete this task.'
-				);
-			}
-
-			if ($this->membership->rows(schema: 'plannedTimeEntry', filters: ['task' => $task['id']]) !== []) {
-				throw new ProjectActionException(reason: 'planninq-task-has-logged-time', status: 409, message: 'This task has logged time. Cancel it instead.');
-			}
+			$this->assertCallerMayDelete(task: $task, owner: $owner);
+			$this->assertNoLoggedTime(taskId: $task['id']);
 		}
 	}//end assertMayDeleteTasks()
+
+	/**
+	 * Refuse unless the caller is an admin, the project owner or the task's reporter.
+	 *
+	 * @param array{id:string,data:array<string,mixed>} $task  The task that would go.
+	 * @param string|null                               $owner The project owner.
+	 *
+	 * @return void
+	 *
+	 * @throws ProjectActionException When the caller may not delete it.
+	 */
+	private function assertCallerMayDelete(array $task, ?string $owner): void {
+		$user = $this->support->caller();
+		$uid  = $user->getUID();
+		if ($this->support->isAdmin(user: $user) === false && $owner !== $uid && ($task['data']['reporter'] ?? null) !== $uid) {
+			throw new ProjectActionException(
+				reason: 'planninq-task-delete-not-allowed',
+				status: 403,
+				message: 'Only the reporter, the project owner or an admin can delete this task.'
+			);
+		}
+	}//end assertCallerMayDelete()
+
+	/**
+	 * Refuse a task that has planned time logged against it.
+	 *
+	 * @param string $taskId The task UUID.
+	 *
+	 * @return void
+	 *
+	 * @throws ProjectActionException When time is logged.
+	 */
+	private function assertNoLoggedTime(string $taskId): void {
+		if ($this->membership->rows(schema: 'plannedTimeEntry', filters: ['task' => $taskId]) !== []) {
+			throw new ProjectActionException(reason: 'planninq-task-has-logged-time', status: 409, message: 'This task has logged time. Cancel it instead.');
+		}
+	}//end assertNoLoggedTime()
 
 }//end class

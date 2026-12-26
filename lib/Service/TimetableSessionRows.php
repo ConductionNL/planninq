@@ -247,23 +247,40 @@ class TimetableSessionRows {
 	 */
 	private function entityId(object $entity): string {
 		foreach (['getUuid', 'getId'] as $getter) {
-			if (is_callable([$entity, $getter]) === false) {
-				continue;
-			}
-
-			try {
-				$value = $entity->$getter();
-			} catch (Throwable $e) {
-				continue;
-			}
-
-			if (is_scalar($value) === true && (string)$value !== '') {
-				return (string)$value;
+			$value = $this->accessed(entity: $entity, getter: $getter);
+			if ($value !== '') {
+				return $value;
 			}
 		}
 
 		return '';
 	}//end entityId()
+
+	/**
+	 * One accessor's value as text, empty when the entity lacks it, it throws or it holds no scalar.
+	 *
+	 * @param object $entity The entity.
+	 * @param string $getter The accessor name.
+	 *
+	 * @return string
+	 */
+	private function accessed(object $entity, string $getter): string {
+		if (is_callable([$entity, $getter]) === false) {
+			return '';
+		}
+
+		try {
+			$value = $entity->$getter();
+		} catch (Throwable $e) {
+			return '';
+		}
+
+		if (is_scalar($value) === true) {
+			return (string)$value;
+		}
+
+		return '';
+	}//end accessed()
 
 	/**
 	 * Set a clearable field the caller sent empty (or null) to null.

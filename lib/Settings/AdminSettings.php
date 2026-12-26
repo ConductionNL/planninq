@@ -115,6 +115,17 @@ class AdminSettings extends GenericAdminSettings {
 			return null;
 		}
 
+		return $this->okData(response: $response);
+	}//end preloadedSettings()
+
+	/**
+	 * The data of a 200 response that carries an object, else null.
+	 *
+	 * @param mixed $response What the settings endpoint answered.
+	 *
+	 * @return array<string, mixed>|null
+	 */
+	private function okData(mixed $response): ?array {
 		if ($response instanceof JSONResponse === false || $response->getStatus() !== Http::STATUS_OK) {
 			return null;
 		}
@@ -125,5 +136,5 @@ class AdminSettings extends GenericAdminSettings {
 		}
 
 		return $data;
-	}//end preloadedSettings()
+	}//end okData()
 }//end class

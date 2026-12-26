@@ -185,7 +185,7 @@ class WorkTypeService {
 
 		$renamed = 0;
 		foreach (self::entriesNamed(objectService: $objectService, name: $from) as $row) {
-			$renamed += $this->renameOne(objectService: $objectService, row: $row, from: $from, to: $to);
+			$renamed += $this->renameOne(objectService: $objectService, row: $row, names: ['from' => $from, 'to' => $to]);
 		}
 
 		$this->logger->info('Planninq: renamed a work type on existing entries', ['from' => $from, 'to' => $to, 'entries' => $renamed]);
@@ -230,40 +230,57 @@ class WorkTypeService {
 	/**
 	 * Rename one entry; 1 when written, 0 when skipped or refused.
 	 *
-	 * @param object $objectService OpenRegister's object service.
-	 * @param mixed  $row           The entry as found.
-	 * @param string $from          The old name.
-	 * @param string $to            The new name.
+	 * @param object               $objectService OpenRegister's object service.
+	 * @param mixed                $row           The entry as found.
+	 * @param array<string,string> $names         The old name (`from`) and the new one (`to`).
 	 *
 	 * @return int
 	 *
 	 * @spec openspec/changes/archive/2026-11-24-time-timer-and-work-type/tasks.md#task-2.1
 	 */
-	private function renameOne(object $objectService, mixed $row, string $from, string $to): int {
+	private function renameOne(object $objectService, mixed $row, array $names): int {
 		$id   = $this->extractId(row: $row);
 		$data = $this->data(row: $row);
-		if ($id === '' || ($data['workType'] ?? null) !== $from) {
+		if ($id === '' || ($data['workType'] ?? null) !== $names['from']) {
 			return 0;
 		}
 
+		return $this->saveRenamed(objectService: $objectService, entry: ['id' => $id, 'data' => ['workType' => $names['to']] + $data]);
+	}//end renameOne()
+
+	/**
+	 * Write one renamed entry; 1 when saved, 0 when OpenRegister refuses it.
+	 *
+	 * @param object               $objectService OpenRegister's object service.
+	 * @param array<string,mixed> $entry         The entry's uuid (`id`) and its data with the new work type (`data`).
+	 *
+	 * @return int
+	 */
+	private function saveRenamed(object $objectService, array $entry): int {
 		try {
-			$objectService->saveObject(
-				object: ['workType' => $to] + $data,
-				options: new ObjectSaveOptions(
-					target: new ObjectFindTarget(register: ProjectMembershipService::REGISTER, schema: self::SCHEMA),
-					uuid: $id,
-					policy: new SavePolicy(silent: true)
-				),
-				_rbac: false,
-				_multitenancy: false
-			);
+			$objectService->saveObject(object: $entry['data'], options: self::silentSave(id: $entry['id']), _rbac: false, _multitenancy: false);
 		} catch (\Throwable $e) {
-			$this->logger->warning('Planninq: could not rename the work type of an entry', ['object' => $id, 'exception' => $e->getMessage()]);
+			$this->logger->warning('Planninq: could not rename the work type of an entry', ['object' => $entry['id'], 'exception' => $e->getMessage()]);
 			return 0;
 		}
 
 		return 1;
-	}//end renameOne()
+	}//end saveRenamed()
+
+	/**
+	 * The options to update one time entry in place without events.
+	 *
+	 * @param string $id The entry's uuid.
+	 *
+	 * @return ObjectSaveOptions
+	 */
+	private static function silentSave(string $id): ObjectSaveOptions {
+		return new ObjectSaveOptions(
+			target: new ObjectFindTarget(register: ProjectMembershipService::REGISTER, schema: self::SCHEMA),
+			uuid: $id,
+			policy: new SavePolicy(silent: true)
+		);
+	}//end silentSave()
 
 	/**
 	 * The object data of a found row.

@@ -99,23 +99,7 @@ class TaskDependencyCleanupListener implements IEventListener {
 		}
 
 		try {
-			$object = $this->taskLeavingItsProject(event: $event);
-			if ($object === null) {
-				return;
-			}
-
-			$taskId = (string)($object->getUuid() ?? '');
-			if ($taskId === '') {
-				return;
-			}
-
-			$removed = $this->dependencyService->removeEdgesForTask($taskId);
-			if ($removed > 0) {
-				$this->logger->info(
-					'Planninq: removed dependency edges for a deleted or moved task',
-					['task' => $taskId, 'edges' => $removed]
-				);
-			}
+			$this->removeEdges(event: $event);
 		} catch (\Throwable $e) {
 			// Do NOT stop propagation. A cleanup failure must not block the
 			// user's delete or move — the write still goes, and the residue is
@@ -126,6 +110,29 @@ class TaskDependencyCleanupListener implements IEventListener {
 			);
 		}//end try
 	}//end handle()
+
+	/**
+	 * Remove the dependency edges of the task an event deletes or moves away.
+	 *
+	 * @param Event $event The dispatched event.
+	 *
+	 * @return void
+	 */
+	private function removeEdges(Event $event): void {
+		$object = $this->taskLeavingItsProject(event: $event);
+		$taskId = (string)($object?->getUuid() ?? '');
+		if ($taskId === '') {
+			return;
+		}
+
+		$removed = $this->dependencyService->removeEdgesForTask($taskId);
+		if ($removed > 0) {
+			$this->logger->info(
+				'Planninq: removed dependency edges for a deleted or moved task',
+				['task' => $taskId, 'edges' => $removed]
+			);
+		}
+	}//end removeEdges()
 
 	/**
 	 * The Planninq task an event deletes or moves to another project, or null.

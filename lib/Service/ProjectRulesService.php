@@ -299,14 +299,26 @@ class ProjectRulesService {
 	 */
 	private function unknownKey(array $values, array $stored, array $fields): ?string {
 		foreach ($values as $key => $value) {
-			$kept = (array_key_exists($key, $stored) === true && $stored[$key] === $value);
-			if (isset($fields[(string)$key]) === false && $kept === false) {
+			if (isset($fields[(string)$key]) === false && self::isKept(stored: $stored, key: $key, value: $value) === false) {
 				return (string)$key;
 			}
 		}
 
 		return null;
 	}//end unknownKey()
+
+	/**
+	 * Whether a stored rule already holds this exact value under the key.
+	 *
+	 * @param array<string,mixed> $stored The stored values.
+	 * @param int|string          $key    The key.
+	 * @param mixed               $value  The submitted value.
+	 *
+	 * @return bool
+	 */
+	private static function isKept(array $stored, int|string $key, mixed $value): bool {
+		return array_key_exists($key, $stored) === true && $stored[$key] === $value;
+	}//end isKept()
 
 	/**
 	 * What is wrong with one field's value, or null.
@@ -319,11 +331,7 @@ class ProjectRulesService {
 	 */
 	private function valueProblem(array $field, mixed $value, string $label): ?string {
 		if ($value === null || $value === '') {
-			if (($field['required'] ?? false) === true) {
-				return sprintf('%s is required.', $label);
-			}
-
-			return null;
+			return self::emptyProblem(field: $field, label: $label);
 		}
 
 		if ($this->fits(field: $field, value: $value) === false) {
@@ -332,6 +340,22 @@ class ProjectRulesService {
 
 		return null;
 	}//end valueProblem()
+
+	/**
+	 * What is wrong with an empty value: it is only a problem for a required field.
+	 *
+	 * @param array<string,mixed> $field The field definition.
+	 * @param string              $label The field's label.
+	 *
+	 * @return string|null
+	 */
+	private static function emptyProblem(array $field, string $label): ?string {
+		if (($field['required'] ?? false) === true) {
+			return sprintf('%s is required.', $label);
+		}
+
+		return null;
+	}//end emptyProblem()
 
 	/**
 	 * Whether a non-empty value fits its field's type.

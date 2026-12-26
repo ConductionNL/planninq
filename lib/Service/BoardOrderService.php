@@ -176,10 +176,36 @@ class BoardOrderService {
 			throw new ProjectActionException(reason: 'planninq-invalid-order', status: 400, message: 'Each column must be a column of this project.');
 		}
 
+		$order = $this->orderedIds(columns: $columns, columnIds: $columnIds);
+		$this->writeOrder(order: $order, columns: $columns);
+
+		return array_map(static fn ($id, int $position): array => ['id' => (string)$id, 'order' => $position], $order, array_keys($order));
+	}//end orderColumns()
+
+	/**
+	 * The requested lanes first, then the lanes left out in their current order.
+	 *
+	 * @param array<string,array<string,mixed>> $columns   The project's lanes by id.
+	 * @param array<int,string>                 $columnIds The requested lanes.
+	 *
+	 * @return array<int,string|int>
+	 */
+	private function orderedIds(array $columns, array $columnIds): array {
 		$rest = array_diff(array_keys($columns), $columnIds);
 		usort($rest, static fn ($one, $two): int => (int)($columns[$one]['order'] ?? 0) <=> (int)($columns[$two]['order'] ?? 0));
-		$order = array_values(array_merge($columnIds, $rest));
 
+		return array_values(array_merge($columnIds, $rest));
+	}//end orderedIds()
+
+	/**
+	 * Save the lanes whose position changed, as the system.
+	 *
+	 * @param array<int,string|int>             $order   The lanes in their new order.
+	 * @param array<string,array<string,mixed>> $columns The project's lanes by id.
+	 *
+	 * @return void
+	 */
+	private function writeOrder(array $order, array $columns): void {
 		$this->support->asSystem(
 			writes: function () use ($order, $columns): void {
 				foreach ($order as $position => $id) {
@@ -189,9 +215,7 @@ class BoardOrderService {
 				}
 			}
 		);
-
-		return array_map(static fn ($id, int $position): array => ['id' => (string)$id, 'order' => $position], $order, array_keys($order));
-	}//end orderColumns()
+	}//end writeOrder()
 
 	/**
 	 * Remove a lane: its cards go to the bottom of another lane (or the backlog), then the lane is deleted.
@@ -319,7 +343,7 @@ class BoardOrderService {
 	 * @throws ProjectActionException When the chosen lane is not another lane of the project.
 	 */
 	private function targetLane(array $columns, ?string $targetId): ?array {
-		if ($targetId === null || $targetId === '') {
+		if (self::isBlank(id: $targetId) === true) {
 			return null;
 		}
 
@@ -330,6 +354,17 @@ class BoardOrderService {
 
 		return $target;
 	}//end targetLane()
+
+	/**
+	 * Whether no lane was chosen.
+	 *
+	 * @param string|null $id The chosen lane id.
+	 *
+	 * @return bool
+	 */
+	private static function isBlank(?string $id): bool {
+		return $id === null || $id === '';
+	}//end isBlank()
 
 	/**
 	 * The status a lane gives its cards: `open` for the backlog, the lane's own, `done` for a done lane, or none.
@@ -343,13 +378,24 @@ class BoardOrderService {
 			return 'open';
 		}
 
+		return (self::ownStatus(column: $column) ?? $this->doneStatus(column: $column));
+	}//end statusOf()
+
+	/**
+	 * The status the lane itself names, or null when it names none.
+	 *
+	 * @param array<string,mixed> $column The lane.
+	 *
+	 * @return string|null
+	 */
+	private static function ownStatus(array $column): ?string {
 		$status = ($column['status'] ?? null);
 		if (is_string($status) === true && $status !== '') {
 			return $status;
 		}
 
-		return $this->doneStatus(column: $column);
-	}//end statusOf()
+		return null;
+	}//end ownStatus()
 
 	/**
 	 * `done` for a lane of the done type, else no status.

@@ -155,7 +155,20 @@ class MailIntakeService {
 			return ['reason' => 'sender authentication did not pass'];
 		}
 
-		$key = self::projectKey(mail: $mail, mailbox: $settings[MailIntakeSettings::ADDRESS]);
+		return $this->projectVerdict(mail: $mail, sender: $sender);
+	}//end verdict()
+
+	/**
+	 * Whether the project a mail names exists and the sender is one of its members.
+	 *
+	 * @param IncomingMail $mail   The message.
+	 * @param string       $sender The sender's uid.
+	 *
+	 * @return array{reason:string}|array{project:array{id:string,data:array<string,mixed>},reporter:string,key:string}
+	 *         Why it is set aside, or the project, the sender's uid and the key.
+	 */
+	private function projectVerdict(IncomingMail $mail, string $sender): array {
+		$key     = self::projectKey(mail: $mail, mailbox: $this->settings->get()[MailIntakeSettings::ADDRESS]);
 		$project = $this->projectByKey(key: (string)$key);
 		if ($project === null) {
 			$this->reply(mail: $mail, body: self::unknownProjectText(key: $key));
@@ -167,7 +180,7 @@ class MailIntakeService {
 		}
 
 		return ['project' => $project, 'reporter' => $sender, 'key' => (string)$key];
-	}//end verdict()
+	}//end projectVerdict()
 
 	/**
 	 * Whether the admin requires sender authentication and the message lacks it.
@@ -361,34 +374,59 @@ class MailIntakeService {
 			throw new RuntimeException('OpenRegister is not available');
 		}
 
+		$saved = $objectService->saveObject(
+			object: $this->taskData(mail: $mail, origin: $origin),
+			options: new ObjectSaveOptions(target: new ObjectFindTarget(register: ProjectMembershipService::REGISTER, schema: 'task')),
+			_rbac: false
+		);
+
+		$uuid = $this->savedUuid(uuid: (string)$saved->getUuid());
+		$this->logger->info('Planninq: a task was created from mail', ['task' => $uuid, 'project' => $origin['key']]);
+
+		return ['id' => $uuid, 'key' => (string)($saved->getObject()['key'] ?? '')];
+	}//end createTask()
+
+	/**
+	 * The data of the task a mail becomes.
+	 *
+	 * @param IncomingMail                                                                         $mail   The message.
+	 * @param array{project:array{id:string,data:array<string,mixed>},reporter:string,key:string} $origin The project, the sender's uid and the key.
+	 *
+	 * @return array<string,mixed>
+	 */
+	private function taskData(IncomingMail $mail, array $origin): array {
 		$metadata = [];
 		if ($mail->messageId !== '') {
 			$metadata['emailMessageId'] = $mail->messageId;
 		}
 
-		$saved = $objectService->saveObject(
-			object: [
-				'title' => self::title(subject: $mail->subject),
-				'description' => self::description(mail: $mail),
-				'project' => $origin['project']['id'],
-				'column' => null,
-				'status' => 'open',
-				'reporter' => $origin['reporter'],
-				'metadata' => $metadata,
-			],
-			options: new ObjectSaveOptions(target: new ObjectFindTarget(register: ProjectMembershipService::REGISTER, schema: 'task')),
-			_rbac: false
-		);
+		return [
+			'title' => self::title(subject: $mail->subject),
+			'description' => self::description(mail: $mail),
+			'project' => $origin['project']['id'],
+			'column' => null,
+			'status' => 'open',
+			'reporter' => $origin['reporter'],
+			'metadata' => $metadata,
+		];
+	}//end taskData()
 
-		$uuid = (string)$saved->getUuid();
+	/**
+	 * The uuid a saved task came back with.
+	 *
+	 * @param string $uuid The uuid, empty when OpenRegister gave none.
+	 *
+	 * @return string
+	 *
+	 * @throws RuntimeException When the task has no uuid.
+	 */
+	private function savedUuid(string $uuid): string {
 		if ($uuid === '') {
 			throw new RuntimeException('The task was saved without a uuid');
 		}
 
-		$this->logger->info('Planninq: a task was created from mail', ['task' => $uuid, 'project' => $origin['key']]);
-
-		return ['id' => $uuid, 'key' => (string)($saved->getObject()['key'] ?? '')];
-	}//end createTask()
+		return $uuid;
+	}//end savedUuid()
 
 	/**
 	 * Attach the attachments that fit within the size limit; a failing one is skipped too.
@@ -405,22 +443,35 @@ class MailIntakeService {
 		$skipped = [];
 		foreach ($mail->attachments as $attachment) {
 			$size = strlen($attachment['content']);
-			if ($size > $budget) {
-				$skipped[] = $attachment['name'];
+			if ($size <= $budget && $this->storeAttachment(taskId: $taskId, attachment: $attachment) === true) {
+				$budget -= $size;
 				continue;
 			}
 
-			try {
-				$this->attachments->attach(taskId: $taskId, fileName: $attachment['name'], content: $attachment['content']);
-				$budget -= $size;
-			} catch (Throwable $e) {
-				$this->logger->warning('Planninq: a mail attachment could not be stored', ['task' => $taskId, 'exception' => get_class($e)]);
-				$skipped[] = $attachment['name'];
-			}
+			$skipped[] = $attachment['name'];
 		}
 
 		return $skipped;
 	}//end attach()
+
+	/**
+	 * Store one attachment on the task; a failure is logged and reported as false.
+	 *
+	 * @param string                             $taskId     The task UUID.
+	 * @param array{name:string,content:string} $attachment The attachment.
+	 *
+	 * @return bool Whether it was stored.
+	 */
+	private function storeAttachment(string $taskId, array $attachment): bool {
+		try {
+			$this->attachments->attach(taskId: $taskId, fileName: $attachment['name'], content: $attachment['content']);
+		} catch (Throwable $e) {
+			$this->logger->warning('Planninq: a mail attachment could not be stored', ['task' => $taskId, 'exception' => get_class($e)]);
+			return false;
+		}
+
+		return true;
+	}//end storeAttachment()
 
 	/**
 	 * Reply to the sender; a failing reply is logged and does not undo the outcome.

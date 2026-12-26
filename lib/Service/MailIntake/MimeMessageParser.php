@@ -59,23 +59,31 @@ final class MimeMessageParser {
 
 		$this->parts = ['text' => null, 'html' => null, 'attachments' => []];
 		$this->walk(headers: $headers, body: $body, depth: 0);
-		$parts = $this->parts;
 
-		return new IncomingMail(
-			uid: $uid,
-			message: [
-				'messageId' => trim((string)(self::first(headers: $headers, name: 'message-id') ?? '')),
-				'from' => (self::addresses(value: (string)(self::first(headers: $headers, name: 'from') ?? ''))[0] ?? ''),
-				'to' => self::addresses(value: implode(',', ($headers['to'] ?? []))),
-				'cc' => self::addresses(value: implode(',', ($headers['cc'] ?? []))),
-				'subject' => self::decodeHeader(value: (string)(self::first(headers: $headers, name: 'subject') ?? '')),
-				'textBody' => ($parts['text'] ?? ''),
-				'htmlBody' => ($parts['html'] ?? ''),
-				'authenticationResults' => self::first(headers: $headers, name: 'authentication-results'),
-				'attachments' => $parts['attachments'],
-			]
-		);
+		return new IncomingMail(uid: $uid, message: self::messageFields(headers: $headers, parts: $this->parts));
 	}//end parse()
+
+	/**
+	 * The fields of the incoming mail, read from its headers and the parts found in the body.
+	 *
+	 * @param array<string,array<int,string>> $headers The parsed headers.
+	 * @param array<string,mixed>             $parts   The text, html and attachments found.
+	 *
+	 * @return array<string,mixed>
+	 */
+	private static function messageFields(array $headers, array $parts): array {
+		return [
+			'messageId' => trim((string)(self::first(headers: $headers, name: 'message-id') ?? '')),
+			'from' => (self::addresses(value: (string)(self::first(headers: $headers, name: 'from') ?? ''))[0] ?? ''),
+			'to' => self::addresses(value: implode(',', ($headers['to'] ?? []))),
+			'cc' => self::addresses(value: implode(',', ($headers['cc'] ?? []))),
+			'subject' => self::decodeHeader(value: (string)(self::first(headers: $headers, name: 'subject') ?? '')),
+			'textBody' => ($parts['text'] ?? ''),
+			'htmlBody' => ($parts['html'] ?? ''),
+			'authenticationResults' => self::first(headers: $headers, name: 'authentication-results'),
+			'attachments' => $parts['attachments'],
+		];
+	}//end messageFields()
 
 	/**
 	 * The addresses in an address header, lower-cased, without display names.
@@ -125,19 +133,28 @@ final class MimeMessageParser {
 		$value   = (string)preg_replace('/(\?=)\s+(=\?)/', '$1$2', $value);
 		$decoded = (string)preg_replace_callback(
 			'/=\?([^?]+)\?([bBqQ])\?([^?]*)\?=/',
-			static function (array $word): string {
-				$charset = (string)preg_replace('/\*.*$/', '', $word[1]);
-				if (strtoupper($word[2]) === 'B') {
-					return (new MimeCharset())->utf8(text: (string)base64_decode($word[3], false), charset: $charset);
-				}
-
-				return (new MimeCharset())->utf8(text: quoted_printable_decode(str_replace('_', ' ', $word[3])), charset: $charset);
-			},
+			static fn (array $word): string => self::decodeWord(word: $word),
 			$value
 		);
 
 		return $decoded;
 	}//end decodeHeader()
+
+	/**
+	 * Decode one RFC 2047 encoded word to UTF-8.
+	 *
+	 * @param array<int,string> $word The match: the whole word, its charset, its encoding and its text.
+	 *
+	 * @return string
+	 */
+	private static function decodeWord(array $word): string {
+		$charset = (string)preg_replace('/\*.*$/', '', $word[1]);
+		if (strtoupper($word[2]) === 'B') {
+			return (new MimeCharset())->utf8(text: (string)base64_decode($word[3], false), charset: $charset);
+		}
+
+		return (new MimeCharset())->utf8(text: quoted_printable_decode(str_replace('_', ' ', $word[3])), charset: $charset);
+	}//end decodeWord()
 
 	/**
 	 * Walk one part: a multipart is read part by part, a leaf becomes a body or an attachment.
@@ -191,7 +208,8 @@ final class MimeMessageParser {
 		[$type, $params] = self::contentType(headers: $headers);
 		$encoding = strtolower(trim((string)(self::first(headers: $headers, name: 'content-transfer-encoding') ?? '')));
 		$content  = self::decodeBody(body: $body, encoding: $encoding);
-		[$disposition, $dispositionParams] = self::parameterised(value: (string)(self::first(headers: $headers, name: 'content-disposition') ?? ''));
+		$dispositionHeader = (string)(self::first(headers: $headers, name: 'content-disposition') ?? '');
+		[$disposition, $dispositionParams] = (new MimeParameters())->split(value: $dispositionHeader);
 		$name = self::decodeHeader(value: ($dispositionParams['filename'] ?? ($params['name'] ?? '')));
 
 		$key = self::bodyKey(type: $type, inline: ($disposition !== 'attachment' && $name === ''));
@@ -301,165 +319,13 @@ final class MimeMessageParser {
 	 * @return array{0:string,1:array<string,string>}
 	 */
 	private static function contentType(array $headers): array {
-		[$type, $params] = self::parameterised(value: (string)(self::first(headers: $headers, name: 'content-type') ?? ''));
+		[$type, $params] = (new MimeParameters())->split(value: (string)(self::first(headers: $headers, name: 'content-type') ?? ''));
 		if (preg_match('#^[a-z0-9.+-]+/[a-z0-9.+-]+$#', $type) !== 1) {
 			$type = 'text/plain';
 		}
 
 		return [$type, $params];
 	}//end contentType()
-
-	/**
-	 * A value with `; name=value` parameters, such as Content-Type or Content-Disposition.
-	 * RFC 2231 extended and continued parameters are joined and decoded.
-	 *
-	 * @param string $value The header value.
-	 *
-	 * @return array{0:string,1:array<string,string>} The lower-cased value and the parameters by lower-cased name.
-	 */
-	private static function parameterised(string $value): array {
-		$pieces = self::splitParameters(value: $value);
-		$main   = strtolower(trim((string)array_shift($pieces)));
-
-		$plain    = [];
-		$extended = [];
-		foreach ($pieces as $piece) {
-			$parameter = self::parameter(piece: $piece);
-			if ($parameter === null) {
-				continue;
-			}
-
-			[$name, $raw] = $parameter;
-			// The pattern requires the `*`, so only an extended or continued name matches.
-			if (preg_match('/^([^*]+)\*(?:(\d+)\*?|)$/', $name, $match) === 1) {
-				$extended[$match[1]][(int)($match[2] ?? 0)] = ['value' => $raw, 'encoded' => str_ends_with($name, '*')];
-				continue;
-			}
-
-			$plain[$name] = $raw;
-		}
-
-		foreach ($extended as $name => $sections) {
-			ksort($sections);
-			$plain[$name] = self::rfc2231(sections: $sections);
-		}
-
-		return [$main, $plain];
-	}//end parameterised()
-
-	/**
-	 * One `name=value` piece: the lower-cased name and the unquoted value, or null without `=`.
-	 *
-	 * @param string $piece The piece.
-	 *
-	 * @return array{0:string,1:string}|null
-	 */
-	private static function parameter(string $piece): ?array {
-		$equals = strpos($piece, '=');
-		if ($equals === false) {
-			return null;
-		}
-
-		$name = strtolower(trim(substr($piece, 0, $equals)));
-		return [$name, self::unquote(value: trim(substr($piece, ($equals + 1))))];
-	}//end parameter()
-
-	/**
-	 * A quoted-string without its quotes and backslash escapes; any other value as it is.
-	 *
-	 * @param string $value The parameter value.
-	 *
-	 * @return string
-	 */
-	private static function unquote(string $value): string {
-		if (strlen($value) < 2 || $value[0] !== '"' || substr($value, -1) !== '"') {
-			return $value;
-		}
-
-		return (string)preg_replace('/\\\\(.)/s', '$1', substr($value, 1, -1));
-	}//end unquote()
-
-	/**
-	 * Split a header value at the semicolons outside quotes.
-	 *
-	 * @param string $value The header value.
-	 *
-	 * @return array<int,string>
-	 */
-	private static function splitParameters(string $value): array {
-		$pieces  = [];
-		$current = '';
-		$quoted  = false;
-		$length  = strlen($value);
-		for ($i = 0; $i < $length; $i++) {
-			$char = $value[$i];
-			if ($char === '\\' && $quoted === true && $i + 1 < $length) {
-				$current .= $char.$value[++$i];
-				continue;
-			}
-
-			if ($char === '"') {
-				$quoted = !$quoted;
-			}
-
-			if ($char === ';' && $quoted === false) {
-				$pieces[] = $current;
-				$current  = '';
-				continue;
-			}
-
-			$current .= $char;
-		}
-
-		$pieces[] = $current;
-		return $pieces;
-	}//end splitParameters()
-
-	/**
-	 * Join RFC 2231 sections into one UTF-8 value.
-	 *
-	 * @param array<int,array{value:string,encoded:bool}> $sections The sections in order.
-	 *
-	 * @return string
-	 */
-	private static function rfc2231(array $sections): string {
-		$charset = 'us-ascii';
-		$text    = '';
-		$first   = true;
-		foreach ($sections as $section) {
-			$value = $section['value'];
-			if ($section['encoded'] === true) {
-				[$named, $value] = self::charsetPrefixed(value: $value, first: $first);
-				$charset         = ($named ?? $charset);
-				$value = rawurldecode($value);
-			}
-
-			$text .= $value;
-			$first = false;
-		}
-
-		return (new MimeCharset())->utf8(text: $text, charset: $charset);
-	}//end rfc2231()
-
-	/**
-	 * Strip the `charset'language'` prefix of the first encoded RFC 2231 section.
-	 *
-	 * @param string $value The section's value.
-	 * @param bool   $first Whether it is the first section.
-	 *
-	 * @return array{0:?string,1:string} The charset the prefix names (null when none) and the value without it.
-	 */
-	private static function charsetPrefixed(string $value, bool $first): array {
-		if ($first === false || preg_match("/^([^']*)'[^']*'(.*)$/s", $value, $match) !== 1) {
-			return [null, $value];
-		}
-
-		if ($match[1] === '') {
-			return [null, $match[2]];
-		}
-
-		return [$match[1], $match[2]];
-	}//end charsetPrefixed()
 
 	/**
 	 * The parts of a multipart body, without preamble and epilogue.
@@ -472,17 +338,9 @@ final class MimeMessageParser {
 	private static function splitMultipart(string $body, string $boundary): array {
 		$parts   = [];
 		$current = null;
-		foreach (self::lines(text: $body) as $line) {
-			$trimmed = rtrim($line, " \t");
-			if ($trimmed === '--'.$boundary.'--') {
-				break;
-			}
-
-			if ($trimmed === '--'.$boundary) {
-				if ($current !== null) {
-					$parts[] = implode("\r\n", $current);
-				}
-
+		foreach (self::linesBeforeClose(body: $body, boundary: $boundary) as $line) {
+			if (rtrim($line, " \t") === '--'.$boundary) {
+				$parts   = self::closed(parts: $parts, current: $current);
 				$current = [];
 				continue;
 			}
@@ -492,12 +350,45 @@ final class MimeMessageParser {
 			}
 		}
 
+		return self::closed(parts: $parts, current: $current);
+	}//end splitMultipart()
+
+	/**
+	 * The lines of a multipart body up to its closing delimiter.
+	 *
+	 * @param string $body     The multipart body.
+	 * @param string $boundary The boundary.
+	 *
+	 * @return array<int,string>
+	 */
+	private static function linesBeforeClose(string $body, string $boundary): array {
+		$kept = [];
+		foreach (self::lines(text: $body) as $line) {
+			if (rtrim($line, " \t") === '--'.$boundary.'--') {
+				break;
+			}
+
+			$kept[] = $line;
+		}
+
+		return $kept;
+	}//end linesBeforeClose()
+
+	/**
+	 * The parts with the one being collected added, when there is one.
+	 *
+	 * @param array<int,string> $parts   The parts so far.
+	 * @param array<int,string>|null $current The lines of the part being collected, null before the first delimiter.
+	 *
+	 * @return array<int,string>
+	 */
+	private static function closed(array $parts, ?array $current): array {
 		if ($current !== null) {
 			$parts[] = implode("\r\n", $current);
 		}
 
 		return $parts;
-	}//end splitMultipart()
+	}//end closed()
 
 	/**
 	 * Undo a Content-Transfer-Encoding.

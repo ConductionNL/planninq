@@ -194,34 +194,69 @@ class MigrateRegisterSlug implements IRepairStep {
 		$rekeyed = 0;
 
 		foreach (self::APPCONFIG_KEYS as $key) {
-			try {
-				$current = $this->appConfig->getValueString(AppIdentity::APP_ID, $key, '');
-			} catch (\Throwable $e) {
-				$this->logger->warning(
-					'MigrateRegisterSlug: could not read app config; leaving it alone.',
-					['key' => $key, 'exception' => $e->getMessage()]
-				);
-				continue;
-			}
-
-			$new = self::SLUG_MAP[$current] ?? null;
-			if ($new === null) {
-				continue;
-			}
-
-			try {
-				$this->appConfig->setValueString(AppIdentity::APP_ID, $key, $new);
-				$rekeyed++;
-			} catch (\Throwable $e) {
-				$this->logger->warning(
-					'MigrateRegisterSlug: could not re-point app config.',
-					['key' => $key, 'old' => $current, 'new' => $new, 'exception' => $e->getMessage()]
-				);
-			}
+			$rekeyed += $this->repoint(key: $key);
 		}
 
 		return $rekeyed;
 	}//end migrateStoredSlugValues()
+
+	/**
+	 * Re-point one app-config key when it still holds an old slug.
+	 *
+	 * @param string $key The app-config key.
+	 *
+	 * @return int 1 when the value was rewritten, else 0.
+	 */
+	private function repoint(string $key): int {
+		$current = $this->storedValue(key: $key);
+		$new     = self::SLUG_MAP[$current] ?? null;
+		if ($new === null) {
+			return 0;
+		}
+
+		return $this->rewrite(key: $key, change: ['old' => $current, 'new' => $new]);
+	}//end repoint()
+
+	/**
+	 * Store a new slug under an app-config key.
+	 *
+	 * @param string                $key    The app-config key.
+	 * @param array<string,string> $change The slug it holds (`old`) and the slug to store (`new`).
+	 *
+	 * @return int 1 when written, 0 when the write failed.
+	 */
+	private function rewrite(string $key, array $change): int {
+		try {
+			$this->appConfig->setValueString(AppIdentity::APP_ID, $key, $change['new']);
+		} catch (\Throwable $e) {
+			$this->logger->warning(
+				'MigrateRegisterSlug: could not re-point app config.',
+				['key' => $key, 'old' => $change['old'], 'new' => $change['new'], 'exception' => $e->getMessage()]
+			);
+			return 0;
+		}
+
+		return 1;
+	}//end rewrite()
+
+	/**
+	 * The app-config value of a key; empty when it cannot be read.
+	 *
+	 * @param string $key The app-config key.
+	 *
+	 * @return string
+	 */
+	private function storedValue(string $key): string {
+		try {
+			return $this->appConfig->getValueString(AppIdentity::APP_ID, $key, '');
+		} catch (\Throwable $e) {
+			$this->logger->warning(
+				'MigrateRegisterSlug: could not read app config; leaving it alone.',
+				['key' => $key, 'exception' => $e->getMessage()]
+			);
+			return '';
+		}
+	}//end storedValue()
 
 	/**
 	 * Read the slugs currently held by the registers on both sides of the map.

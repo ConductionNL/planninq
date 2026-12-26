@@ -190,26 +190,39 @@ class BoardColumnService {
 		$objectService = $this->container->get('OCA\\OpenRegister\\Service\\ObjectService');
 		$saved         = [];
 		foreach ($this->columnObjects(titles: $this->defaultTitles(), projectId: $projectId) as $column) {
-			try {
-				$entity = $objectService->saveObject(
-					object: $column,
-					options: new ObjectSaveOptions(target: new ObjectFindTarget(register: self::REGISTER, schema: 'column')),
-					_rbac: false,
-					_multitenancy: false
-				);
-			} catch (\Throwable $e) {
-				$this->logger->error(
-					'Planninq: could not create a default column',
-					['project' => $projectId, 'column' => $column['title'], 'exception' => $e->getMessage()]
-				);
-				continue;
+			$id = $this->saveColumn(objectService: $objectService, column: $column);
+			if ($id !== null) {
+				$saved[] = ['id' => $id] + $column;
 			}
-
-			$saved[] = ['id' => (string)($entity?->getUuid() ?? '')] + $column;
 		}//end foreach
 
 		return $saved;
 	}//end createDefaultColumns()
+
+	/**
+	 * Save one default column; its uuid, or null when the save failed.
+	 *
+	 * @param object              $objectService OpenRegister's object service.
+	 * @param array<string,mixed> $column        The column to save.
+	 *
+	 * @return string|null
+	 */
+	private function saveColumn(object $objectService, array $column): ?string {
+		try {
+			$entity = $objectService->saveObject(
+				object: $column,
+				options: new ObjectSaveOptions(target: new ObjectFindTarget(register: self::REGISTER, schema: 'column')),
+				_rbac: false,
+				_multitenancy: false
+			);
+		} catch (\Throwable $e) {
+			$context = ['project' => ($column['project'] ?? ''), 'column' => $column['title'], 'exception' => $e->getMessage()];
+			$this->logger->error('Planninq: could not create a default column', $context);
+			return null;
+		}
+
+		return (string)($entity?->getUuid() ?? '');
+	}//end saveColumn()
 
 	/**
 	 * Give every task of a project that has no column, and is not cancelled, a column.

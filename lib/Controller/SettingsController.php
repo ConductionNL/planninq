@@ -136,30 +136,51 @@ class SettingsController extends Controller {
 		}
 
 		$data = $this->request->getParams();
-		if (array_key_exists(RiskScaleService::CONFIG_KEY, $data) === true) {
-			$scale = $this->riskScale->normalise(raw: (string)$data[RiskScaleService::CONFIG_KEY]);
-			$refused = $this->refuseRiskScale(scale: $scale);
-			if ($refused !== null) {
-				return $refused;
-			}
+		$refused = $this->normaliseRiskScale(data: $data);
+		if ($refused !== null) {
+			return $refused;
+		}
 
-			// Store the normalised form: trimmed labels, integer levels.
+		return new JSONResponse(['success' => true, 'config' => $this->saved(data: $data)]);
+	}//end create()
+
+	/**
+	 * Replace a submitted risk scale by its normalised form (trimmed labels, integer levels).
+	 *
+	 * @param array<string,mixed> $data The submitted settings, updated in place.
+	 *
+	 * @return JSONResponse|null The refusal, or null to go on.
+	 */
+	private function normaliseRiskScale(array &$data): ?JSONResponse {
+		if (array_key_exists(RiskScaleService::CONFIG_KEY, $data) === false) {
+			return null;
+		}
+
+		$scale   = $this->riskScale->normalise(raw: (string)$data[RiskScaleService::CONFIG_KEY]);
+		$refused = $this->refuseRiskScale(scale: $scale);
+		if ($refused === null) {
 			$data[RiskScaleService::CONFIG_KEY] = (string)json_encode($scale);
 		}
 
+		return $refused;
+	}//end normaliseRiskScale()
+
+	/**
+	 * Store the submitted settings and read them back as the client sees them.
+	 *
+	 * @param array<string,mixed> $data The submitted settings.
+	 *
+	 * @return array<string,mixed>
+	 */
+	private function saved(array $data): array {
 		$this->timetableGrid->save(data: $data);
 		$this->workingCalendar->save(data: $data);
 		$config = array_merge($this->settingsService->updateSettings($data), $this->timetableGrid->settings(), $this->workingCalendar->settings());
 		// A rename of a work type, when asked, also renames it on the existing entries.
 		$this->workTypes->queueRename(data: $data);
 
-		return new JSONResponse(
-			[
-				'success' => true,
-				'config' => $config,
-			]
-		);
-	}//end create()
+		return $config;
+	}//end saved()
 
 	/**
 	 * The refusal of a risk scale that is malformed or that risks still exceed, or null to go on.

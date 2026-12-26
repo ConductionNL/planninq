@@ -109,27 +109,61 @@ class WorkflowColumnSyncListener implements IEventListener {
 	 * @spec openspec/changes/archive/2026-11-24-projects-templates-shared-workflow/specs/shared-workflow/spec.md#requirement-an-admin-defines-workflows-that-projects-share
 	 */
 	private function resync(object $object, ?object $old): void {
-		$schema  = $this->scopeResolver->planninqSchemaSlug(
-			registerId: (string)($object->getRegister() ?? ''),
-			schemaId: (string)($object->getSchema() ?? '')
-		);
+		$schema  = $this->schemaOf(object: $object);
 		$id      = (string)($object->getUuid() ?? '');
 		$data    = (array)$object->getObject();
-		$oldData = null;
-		if ($old !== null) {
-			$oldData = (array)$old->getObject();
-		}
+		$oldData = $this->dataOf(object: $old);
 
 		if ($schema === WorkflowColumnSync::WORKFLOW_SCHEMA && self::columnsChanged(data: $data, oldData: $oldData) === true) {
 			$this->sync->syncWorkflow(workflowId: $id);
 			return;
 		}
 
-		$workflow = self::newWorkflow(data: $data, oldData: $oldData);
-		if ($schema === ProjectMembershipServiceInterface::PROJECT_SCHEMA && $workflow !== '') {
-			$this->sync->syncProjectOnto(projectId: $id, workflowId: $workflow);
-		}
+		$this->followNewWorkflow(project: ['schema' => $schema, 'id' => $id], workflow: self::newWorkflow(data: $data, oldData: $oldData));
 	}//end resync()
+
+	/**
+	 * Put a project onto the workflow its save moved it to; nothing for another schema or no move.
+	 *
+	 * @param array{schema: string, id: string} $project  The saved object's schema slug and uuid.
+	 * @param string                            $workflow The workflow it moved onto; '' when it did not move.
+	 *
+	 * @return void
+	 */
+	private function followNewWorkflow(array $project, string $workflow): void {
+		if ($project['schema'] === ProjectMembershipServiceInterface::PROJECT_SCHEMA && $workflow !== '') {
+			$this->sync->syncProjectOnto(projectId: $project['id'], workflowId: $workflow);
+		}
+	}//end followNewWorkflow()
+
+	/**
+	 * The planninq schema slug of an object, '' when it is none of planninq's.
+	 *
+	 * @param object $object The object.
+	 *
+	 * @return string
+	 */
+	private function schemaOf(object $object): string {
+		return $this->scopeResolver->planninqSchemaSlug(
+			registerId: (string)($object->getRegister() ?? ''),
+			schemaId: (string)($object->getSchema() ?? '')
+		);
+	}//end schemaOf()
+
+	/**
+	 * The data of an object, or null when there is no object (a create has no old one).
+	 *
+	 * @param object|null $object The object.
+	 *
+	 * @return array<string, mixed>|null
+	 */
+	private function dataOf(?object $object): ?array {
+		if ($object === null) {
+			return null;
+		}
+
+		return (array)$object->getObject();
+	}//end dataOf()
 
 	/**
 	 * Whether a save changed a workflow's columns; a new workflow always has.
@@ -175,19 +209,25 @@ class WorkflowColumnSyncListener implements IEventListener {
 	 */
 	private function refuseDeletingAWorkflowInUse(ObjectDeletingEvent $event): void {
 		$object = $event->getObject();
-		$schema = $this->scopeResolver->planninqSchemaSlug(
-			registerId: (string)($object->getRegister() ?? ''),
-			schemaId: (string)($object->getSchema() ?? '')
-		);
-		if ($schema !== WorkflowColumnSync::WORKFLOW_SCHEMA) {
+		if ($this->schemaOf(object: $object) !== WorkflowColumnSync::WORKFLOW_SCHEMA) {
 			return;
 		}
 
 		$projects = count($this->sync->projectsOn(workflowId: (string)($object->getUuid() ?? '')));
-		if ($projects === 0) {
-			return;
+		if ($projects > 0) {
+			self::refuse(event: $event, projects: $projects);
 		}
+	}//end refuseDeletingAWorkflowInUse()
 
+	/**
+	 * Stop a delete and name how many projects follow the workflow.
+	 *
+	 * @param ObjectDeletingEvent $event    The pre-delete event.
+	 * @param int                 $projects The number of projects that follow the workflow.
+	 *
+	 * @return void
+	 */
+	private static function refuse(ObjectDeletingEvent $event, int $projects): void {
 		$event->setErrors(
 			[
 				'workflow' => sprintf(
@@ -197,7 +237,7 @@ class WorkflowColumnSyncListener implements IEventListener {
 			]
 		);
 		$event->stopPropagation();
-	}//end refuseDeletingAWorkflowInUse()
+	}//end refuse()
 
 	/**
 	 * The saved object and, for an update, the stored one before it.
