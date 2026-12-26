@@ -507,16 +507,7 @@ class ProjectMembershipService implements ProjectMembershipServiceInterface {
 		$data[$field] = $values;
 
 		try {
-			$objectService->saveObject(
-				object: $data,
-				options: new ObjectSaveOptions(
-					target: new ObjectFindTarget(register: self::REGISTER, schema: $child['schema']),
-					uuid: $child['id'],
-					policy: new SavePolicy(silent: true, validation: false)
-				),
-				_rbac: false,
-				_multitenancy: false
-			);
+			self::saveSilently(objectService: $objectService, child: $child, data: $data);
 		} catch (\Throwable $e) {
 			$this->logger->error(
 				'Planninq: could not write an access list of a project object; people may not see it',
@@ -527,6 +518,28 @@ class ProjectMembershipService implements ProjectMembershipServiceInterface {
 
 		return 1;
 	}//end writeField()
+
+	/**
+	 * Save a child object's data in place, with no events and no validation.
+	 *
+	 * @param object              $objectService OpenRegister's object service.
+	 * @param array<string,mixed> $child         The child: its `id` and its `schema`.
+	 * @param array<string,mixed> $data          The data to save.
+	 *
+	 * @return void
+	 */
+	private static function saveSilently(object $objectService, array $child, array $data): void {
+		$objectService->saveObject(
+			object: $data,
+			options: new ObjectSaveOptions(
+				target: new ObjectFindTarget(register: self::REGISTER, schema: $child['schema']),
+				uuid: $child['id'],
+				policy: new SavePolicy(silent: true, validation: false)
+			),
+			_rbac: false,
+			_multitenancy: false
+		);
+	}//end saveSilently()
 
 	/**
 	 * Search one planninq schema as the system.
