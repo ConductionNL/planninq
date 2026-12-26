@@ -234,12 +234,24 @@ class TimetableSessionQuery {
 			return false;
 		}
 
+		return $this->withinWindow(start: $start, end: $end);
+	}//end overlapsWindow()
+
+	/**
+	 * Whether a readable lesson starts no later than the window's end and ends no earlier than its start.
+	 *
+	 * @param int $start Lesson start.
+	 * @param int $end   Lesson end.
+	 *
+	 * @return bool
+	 */
+	private function withinWindow(int $start, int $end): bool {
 		if ($this->to !== null && $start > $this->to) {
 			return false;
 		}
 
 		return $this->from === null || $end >= $this->from;
-	}//end overlapsWindow()
+	}//end withinWindow()
 
 	/**
 	 * Collect the identity filters the criteria name.

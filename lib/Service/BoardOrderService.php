@@ -343,7 +343,7 @@ class BoardOrderService {
 	 * @throws ProjectActionException When the chosen lane is not another lane of the project.
 	 */
 	private function targetLane(array $columns, ?string $targetId): ?array {
-		if ($targetId === null || $targetId === '') {
+		if (self::isBlank(id: $targetId) === true) {
 			return null;
 		}
 
@@ -354,6 +354,17 @@ class BoardOrderService {
 
 		return $target;
 	}//end targetLane()
+
+	/**
+	 * Whether no lane was chosen.
+	 *
+	 * @param string|null $id The chosen lane id.
+	 *
+	 * @return bool
+	 */
+	private static function isBlank(?string $id): bool {
+		return $id === null || $id === '';
+	}//end isBlank()
 
 	/**
 	 * The status a lane gives its cards: `open` for the backlog, the lane's own, `done` for a done lane, or none.
@@ -367,13 +378,24 @@ class BoardOrderService {
 			return 'open';
 		}
 
+		return (self::ownStatus(column: $column) ?? $this->doneStatus(column: $column));
+	}//end statusOf()
+
+	/**
+	 * The status the lane itself names, or null when it names none.
+	 *
+	 * @param array<string,mixed> $column The lane.
+	 *
+	 * @return string|null
+	 */
+	private static function ownStatus(array $column): ?string {
 		$status = ($column['status'] ?? null);
 		if (is_string($status) === true && $status !== '') {
 			return $status;
 		}
 
-		return $this->doneStatus(column: $column);
-	}//end statusOf()
+		return null;
+	}//end ownStatus()
 
 	/**
 	 * `done` for a lane of the done type, else no status.
