@@ -327,11 +327,7 @@ class ProjectExportArchive {
 		}
 
 		$copy   = (string)$this->tempManager->getTemporaryFile();
-		$target = false;
-		if ($copy !== '') {
-			$target = fopen($copy, 'w');
-		}
-
+		$target = $this->openForWrite(path: $copy);
 		if ($target === false) {
 			fclose($source);
 			throw new RuntimeException('No temporary file for an export attachment.');
@@ -343,4 +339,19 @@ class ProjectExportArchive {
 
 		return $copy;
 	}//end copyOf()
+
+	/**
+	 * Open a temporary path for writing.
+	 *
+	 * @param string $path The temporary path, empty when none could be made.
+	 *
+	 * @return resource|false The stream, or false when there is no path or it cannot be opened.
+	 */
+	private function openForWrite(string $path) {
+		if ($path === '') {
+			return false;
+		}
+
+		return fopen($path, 'w');
+	}//end openForWrite()
 }//end class
