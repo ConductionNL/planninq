@@ -247,17 +247,7 @@ class FinanceLineService {
 	private function write(string $uuid, array $data): int {
 		$scope = $this->systemScope;
 		try {
-			$objectService = $this->container->get('OCA\\OpenRegister\\Service\\ObjectService');
-			$save          = static fn () => $objectService->saveObject(
-				object: $data,
-				options: new ObjectSaveOptions(
-					target: new ObjectFindTarget(register: ProjectMembershipService::REGISTER, schema: self::SCHEMA),
-					uuid: $uuid,
-					policy: new SavePolicy(silent: true, validation: false)
-				),
-				_rbac: false,
-				_multitenancy: false
-			);
+			$save = $this->saveOf(uuid: $uuid, data: $data);
 			if ($scope->available() === true) {
 				$scope->run($save);
 				return 1;
@@ -265,15 +255,50 @@ class FinanceLineService {
 
 			$save();
 		} catch (\Throwable $e) {
-			$this->logger->error(
-				'Planninq: could not bring a finance line in step with its project; the wrong people may see it',
-				['line' => $uuid, 'exception' => $e->getMessage()]
-			);
+			$this->logWriteFailure(uuid: $uuid, error: $e);
 			return 0;
 		}//end try
 
 		return 1;
 	}//end write()
+
+	/**
+	 * Log a line that could not be written.
+	 *
+	 * @param string     $uuid  The line UUID.
+	 * @param \Throwable $error What went wrong.
+	 *
+	 * @return void
+	 */
+	private function logWriteFailure(string $uuid, \Throwable $error): void {
+		$this->logger->error(
+			'Planninq: could not bring a finance line in step with its project; the wrong people may see it',
+			['line' => $uuid, 'exception' => $error->getMessage()]
+		);
+	}//end logWriteFailure()
+
+	/**
+	 * The silent save of one line, ready to run.
+	 *
+	 * @param string              $uuid The line UUID.
+	 * @param array<string,mixed> $data The line's new data.
+	 *
+	 * @return \Closure
+	 */
+	private function saveOf(string $uuid, array $data): \Closure {
+		$objectService = $this->container->get('OCA\\OpenRegister\\Service\\ObjectService');
+
+		return static fn () => $objectService->saveObject(
+			object: $data,
+			options: new ObjectSaveOptions(
+				target: new ObjectFindTarget(register: ProjectMembershipService::REGISTER, schema: self::SCHEMA),
+				uuid: $uuid,
+				policy: new SavePolicy(silent: true, validation: false)
+			),
+			_rbac: false,
+			_multitenancy: false
+		);
+	}//end saveOf()
 
 	/**
 	 * A string, or null when it is empty.
