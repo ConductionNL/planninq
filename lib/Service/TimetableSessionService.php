@@ -56,8 +56,6 @@ class TimetableSessionService {
 		'save-failed'       => 'OpenRegister did not store this lesson.',
 	];
 
-	use ResolvesScopedObjectService;
-
 	/**
 	 * Contract version of the upsert result and the session shape.
 	 *
@@ -130,6 +128,29 @@ class TimetableSessionService {
 		$this->rows = new TimetableSessionRows();
 		$this->rules = new TimetableRowRules(rows: $this->rows);
 	}//end __construct()
+
+	/**
+	 * Resolve OpenRegister's ObjectService, cleared of any earlier caller's scope.
+	 *
+	 * @return object
+	 *
+	 * @throws RuntimeException When OpenRegister is not available.
+	 */
+	private function objectService(): object {
+		try {
+			$objectService = $this->container->get(self::OR_OBJECT_SERVICE);
+		} catch (Throwable $e) {
+			throw new RuntimeException('OpenRegister is not available.', 0, $e);
+		}
+
+		// The ObjectService is shared per request; drop any register or schema
+		// an earlier caller left on it (openregister#2820, see TimelineController).
+		if (method_exists($objectService, 'clearCurrents') === true) {
+			$objectService->clearCurrents();
+		}
+
+		return $objectService;
+	}//end objectService()
 
 	/**
 	 * Upsert one batch of lessons from one source.
