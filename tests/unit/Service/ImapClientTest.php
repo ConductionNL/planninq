@@ -33,6 +33,7 @@ use RuntimeException;
 #[UsesClass(\OCA\Planninq\Service\MailIntake\IncomingMail::class)]
 #[UsesClass(\OCA\Planninq\Service\MailIntake\MimeCharset::class)]
 #[UsesClass(\OCA\Planninq\Service\MailIntake\ImapLogin::class)]
+#[UsesClass(\OCA\Planninq\Service\MailIntake\ImapQuoting::class)]
 class ImapClientTest extends TestCase {
 
 	/**
