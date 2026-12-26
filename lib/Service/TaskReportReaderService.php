@@ -91,19 +91,9 @@ class TaskReportReaderService {
 		$groups = [];
 		if (($data['shared'] ?? null) === self::SHARED_WITH_READERS) {
 			foreach ($this->membership->normalise(members: ($data['projects'] ?? null)) as $projectId) {
-				$project = $this->membership->objectData(schema: ProjectMembershipServiceInterface::PROJECT_SCHEMA, id: $projectId);
-				if ($project === null) {
-					continue;
-				}
-
-				$lists  = $this->membership->childLists(project: $project);
-				$users  = array_merge(
-					$users,
-					$lists['members'],
-					$lists['viewers'],
-					$this->membership->normalise(members: ($project[ProjectMembershipServiceInterface::READERS_FIELD] ?? null))
-				);
-				$groups = array_merge($groups, $lists['memberGroups'], $lists['viewerGroups']);
+				$readers = $this->projectReaders(projectId: $projectId);
+				$users   = array_merge($users, $readers['readers']);
+				$groups  = array_merge($groups, $readers['readerGroups']);
 			}
 		}
 
@@ -112,6 +102,31 @@ class TaskReportReaderService {
 			'readerGroups' => $this->membership->normalise(members: $groups),
 		];
 	}//end readersOf()
+
+	/**
+	 * The users and groups who read one project, empty when the project is gone.
+	 *
+	 * @param string $projectId The project's id.
+	 *
+	 * @return array{readers: array<int,string>, readerGroups: array<int,string>}
+	 */
+	private function projectReaders(string $projectId): array {
+		$project = $this->membership->objectData(schema: ProjectMembershipServiceInterface::PROJECT_SCHEMA, id: $projectId);
+		if ($project === null) {
+			return ['readers' => [], 'readerGroups' => []];
+		}
+
+		$lists = $this->membership->childLists(project: $project);
+
+		return [
+			'readers'      => array_merge(
+				$lists['members'],
+				$lists['viewers'],
+				$this->membership->normalise(members: ($project[ProjectMembershipServiceInterface::READERS_FIELD] ?? null))
+			),
+			'readerGroups' => array_merge($lists['memberGroups'], $lists['viewerGroups']),
+		];
+	}//end projectReaders()
 
 	/**
 	 * Rewrite the reader lists of every shared report that covers a project.
