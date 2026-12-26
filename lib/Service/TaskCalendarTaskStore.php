@@ -124,8 +124,19 @@ class TaskCalendarTaskStore {
 			return [];
 		}
 
+		return $this->keyedById(rows: $this->resultRows(results: $results));
+	}//end tasksOf()
+
+	/**
+	 * The data of each row, keyed by its task id; a row without an id is left out.
+	 *
+	 * @param array<mixed> $rows The search rows or entities.
+	 *
+	 * @return array<string,array<string,mixed>>
+	 */
+	private function keyedById(array $rows): array {
 		$tasks = [];
-		foreach ($this->resultRows(results: $results) as $row) {
+		foreach ($rows as $row) {
 			$data = $this->rowData(row: $row);
 			$id   = $this->rowId(row: $row, data: $data);
 			if ($id !== '') {
@@ -134,7 +145,7 @@ class TaskCalendarTaskStore {
 		}
 
 		return $tasks;
-	}//end tasksOf()
+	}//end keyedById()
 
 	/**
 	 * The rows of a search answer, with or without its `results` wrapper.
@@ -187,23 +198,35 @@ class TaskCalendarTaskStore {
 		unset($task['@self'], $task['id']);
 		$task['calendarEventUid'] = $uid;
 		try {
-			$objectService = $this->container->get(self::OBJECT_SERVICE);
-			$scope->run(
-				static fn () => $objectService->saveObject(
-					object: $task,
-					options: new ObjectSaveOptions(
-						target: new ObjectFindTarget(register: self::REGISTER, schema: 'task'),
-						uuid: $taskId,
-						policy: new SavePolicy(silent: true)
-					),
-					_rbac: false,
-					_multitenancy: false
-				)
-			);
+			$this->saveSilently(taskId: $taskId, task: $task);
 		} catch (\Throwable $e) {
 			$this->logger->warning('Planninq: could not store the calendar UID on a task', ['task' => $taskId, 'exception' => $e->getMessage()]);
 		}
 	}//end storeUid()
+
+	/**
+	 * Save a task as the system without raising an event.
+	 *
+	 * @param string              $taskId The task uuid.
+	 * @param array<string,mixed> $task   The task data.
+	 *
+	 * @return void
+	 */
+	private function saveSilently(string $taskId, array $task): void {
+		$objectService = $this->container->get(self::OBJECT_SERVICE);
+		$this->systemScope->run(
+			static fn () => $objectService->saveObject(
+				object: $task,
+				options: new ObjectSaveOptions(
+					target: new ObjectFindTarget(register: self::REGISTER, schema: 'task'),
+					uuid: $taskId,
+					policy: new SavePolicy(silent: true)
+				),
+				_rbac: false,
+				_multitenancy: false
+			)
+		);
+	}//end saveSilently()
 
 	/**
 	 * The data of a search row or entity.

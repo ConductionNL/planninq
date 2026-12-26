@@ -133,23 +133,15 @@ class DependencyService {
 	 * @spec openspec/changes/planning-dependencies-on-task-page/tasks.md#task-3.1
 	 */
 	public function create(string $blocker, string $blocked, string $type='blocks'): array {
-		if (in_array($type, self::LINK_TYPES, true) === false) {
-			throw new DependencyValidationException(
-				message: 'Unknown link type.',
-				code: DependencyValidationException::CODE_VALIDATION
-			);
-		}
+		$this->assertKnownType(type: $type);
 
 		// 1. No self-edge.
 		$this->assertDistinctTasks(blocker: $blocker, blocked: $blocked);
 
 		$objectService = $this->repository->objectService();
 
-		// 2. Both tasks exist and share a project.
-		$projectId = $this->resolveSharedProjectId(objectService: $objectService, blocker: $blocker, blocked: $blocked);
-
-		// 3. Membership guard (IDOR) — caller must be a member of the project.
-		$this->assertProjectMember(objectService: $objectService, projectId: $projectId);
+		// 2. Both tasks exist and share a project; 3. the caller is a member of it (IDOR guard).
+		$projectId = $this->memberProjectId(objectService: $objectService, blocker: $blocker, blocked: $blocked);
 
 		// 4. + 5. No duplicate edge; no cycle. Loads the project edges once.
 		$edges = $this->repository->fetchProjectEdges(objectService: $objectService, projectId: $projectId);
@@ -158,19 +150,70 @@ class DependencyService {
 			$this->assertNoCycle(objectService: $objectService, edges: $edges, blocker: $blocker, blocked: $blocked);
 		}
 
+		return $this->persist(
+			objectService: $objectService,
+			edge: ['blocker' => $blocker, 'blocked' => $blocked, 'type' => $type, 'project' => $projectId]
+		);
+	}//end create()
+
+	/**
+	 * The project both tasks share, once the caller is known to be a member of it.
+	 *
+	 * @param object $objectService OpenRegister's object service.
+	 * @param string $blocker       UUID of the blocking task.
+	 * @param string $blocked       UUID of the blocked task.
+	 *
+	 * @return string
+	 *
+	 * @throws DependencyValidationException When a task is missing, they differ in project or the caller is no member.
+	 */
+	private function memberProjectId(object $objectService, string $blocker, string $blocked): string {
+		$projectId = $this->resolveSharedProjectId(objectService: $objectService, blocker: $blocker, blocked: $blocked);
+		$this->assertProjectMember(objectService: $objectService, projectId: $projectId);
+
+		return $projectId;
+	}//end memberProjectId()
+
+	/**
+	 * Refuse a link type the schema does not name.
+	 *
+	 * @param string $type The link type.
+	 *
+	 * @return void
+	 *
+	 * @throws DependencyValidationException When the type is unknown.
+	 */
+	private function assertKnownType(string $type): void {
+		if (in_array($type, self::LINK_TYPES, true) === false) {
+			throw new DependencyValidationException(
+				message: 'Unknown link type.',
+				code: DependencyValidationException::CODE_VALIDATION
+			);
+		}
+	}//end assertKnownType()
+
+	/**
+	 * Store one checked edge and log it.
+	 *
+	 * @param object               $objectService OpenRegister's object service.
+	 * @param array<string,string> $edge          The blocker, blocked, type and project.
+	 *
+	 * @return array<string,mixed> The serialised stored edge.
+	 */
+	private function persist(object $objectService, array $edge): array {
 		$saved = $objectService->saveObject(
-			object: ['blocker' => $blocker, 'blocked' => $blocked, 'type' => $type, 'project' => $projectId],
+			object: $edge,
 			options: new ObjectSaveOptions(target: new ObjectFindTarget(register: self::REGISTER, schema: self::SCHEMA)),
 			_rbac: false
 		);
 
 		$this->logger->info(
 			'Planninq: dependency created',
-			['blocker' => $blocker, 'blocked' => $blocked, 'project' => $projectId]
+			['blocker' => $edge['blocker'], 'blocked' => $edge['blocked'], 'project' => $edge['project']]
 		);
 
 		return $saved->jsonSerialize();
-	}//end create()
+	}//end persist()
 
 	/**
 	 * Create the links of an imported plan in one project, with the same checks as create().

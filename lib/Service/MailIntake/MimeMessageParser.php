@@ -338,31 +338,67 @@ final class MimeMessageParser {
 		$pieces = self::splitParameters(value: $value);
 		$main   = strtolower(trim((string)array_shift($pieces)));
 
+		[$plain, $extended] = self::sortParameters(pieces: $pieces);
+
+		return [$main, array_replace($plain, self::joinExtended(extended: $extended))];
+	}//end parameterised()
+
+	/**
+	 * Sort the `name=value` pieces into plain parameters and RFC 2231 extended or continued ones.
+	 *
+	 * @param array<int,string> $pieces The pieces after the main value.
+	 *
+	 * @return array{0:array<string,string>,1:array<string,array<int,array{value:string,encoded:bool}>>} Plain parameters, extended sections.
+	 */
+	private static function sortParameters(array $pieces): array {
 		$plain    = [];
 		$extended = [];
-		foreach ($pieces as $piece) {
-			$parameter = self::parameter(piece: $piece);
-			if ($parameter === null) {
-				continue;
-			}
-
-			[$name, $raw] = $parameter;
-			// The pattern requires the `*`, so only an extended or continued name matches.
-			if (preg_match('/^([^*]+)\*(?:(\d+)\*?|)$/', $name, $match) === 1) {
-				$extended[$match[1]][(int)($match[2] ?? 0)] = ['value' => $raw, 'encoded' => str_ends_with($name, '*')];
+		foreach (array_filter(array_map(self::parameter(...), $pieces)) as [$name, $raw]) {
+			$section = self::extendedSection(name: $name, raw: $raw);
+			if ($section !== null) {
+				$extended[$section[0]][$section[1]] = $section[2];
 				continue;
 			}
 
 			$plain[$name] = $raw;
 		}
 
-		foreach ($extended as $name => $sections) {
-			ksort($sections);
-			$plain[$name] = self::rfc2231(sections: $sections);
+		return [$plain, $extended];
+	}//end sortParameters()
+
+	/**
+	 * The name, section number and section of an RFC 2231 extended or continued parameter, null for a plain one.
+	 *
+	 * @param string $name The lower-cased parameter name.
+	 * @param string $raw  The unquoted value.
+	 *
+	 * @return array{0:string,1:int,2:array{value:string,encoded:bool}}|null
+	 */
+	private static function extendedSection(string $name, string $raw): ?array {
+		// The pattern requires the `*`, so only an extended or continued name matches.
+		if (preg_match('/^([^*]+)\*(?:(\d+)\*?|)$/', $name, $match) !== 1) {
+			return null;
 		}
 
-		return [$main, $plain];
-	}//end parameterised()
+		return [$match[1], (int)($match[2] ?? 0), ['value' => $raw, 'encoded' => str_ends_with($name, '*')]];
+	}//end extendedSection()
+
+	/**
+	 * Join the sections of every extended parameter into one decoded value per name.
+	 *
+	 * @param array<string,array<int,array{value:string,encoded:bool}>> $extended The sections by name.
+	 *
+	 * @return array<string,string>
+	 */
+	private static function joinExtended(array $extended): array {
+		$joined = [];
+		foreach ($extended as $name => $sections) {
+			ksort($sections);
+			$joined[$name] = self::rfc2231(sections: $sections);
+		}
+
+		return $joined;
+	}//end joinExtended()
 
 	/**
 	 * One `name=value` piece: the lower-cased name and the unquoted value, or null without `=`.
@@ -489,17 +525,9 @@ final class MimeMessageParser {
 	private static function splitMultipart(string $body, string $boundary): array {
 		$parts   = [];
 		$current = null;
-		foreach (self::lines(text: $body) as $line) {
-			$trimmed = rtrim($line, " \t");
-			if ($trimmed === '--'.$boundary.'--') {
-				break;
-			}
-
-			if ($trimmed === '--'.$boundary) {
-				if ($current !== null) {
-					$parts[] = implode("\r\n", $current);
-				}
-
+		foreach (self::linesBeforeClose(body: $body, boundary: $boundary) as $line) {
+			if (rtrim($line, " \t") === '--'.$boundary) {
+				$parts   = self::closed(parts: $parts, current: $current);
 				$current = [];
 				continue;
 			}
@@ -509,12 +537,45 @@ final class MimeMessageParser {
 			}
 		}
 
+		return self::closed(parts: $parts, current: $current);
+	}//end splitMultipart()
+
+	/**
+	 * The lines of a multipart body up to its closing delimiter.
+	 *
+	 * @param string $body     The multipart body.
+	 * @param string $boundary The boundary.
+	 *
+	 * @return array<int,string>
+	 */
+	private static function linesBeforeClose(string $body, string $boundary): array {
+		$kept = [];
+		foreach (self::lines(text: $body) as $line) {
+			if (rtrim($line, " \t") === '--'.$boundary.'--') {
+				break;
+			}
+
+			$kept[] = $line;
+		}
+
+		return $kept;
+	}//end linesBeforeClose()
+
+	/**
+	 * The parts with the one being collected added, when there is one.
+	 *
+	 * @param array<int,string> $parts   The parts so far.
+	 * @param array<int,string>|null $current The lines of the part being collected, null before the first delimiter.
+	 *
+	 * @return array<int,string>
+	 */
+	private static function closed(array $parts, ?array $current): array {
 		if ($current !== null) {
 			$parts[] = implode("\r\n", $current);
 		}
 
 		return $parts;
-	}//end splitMultipart()
+	}//end closed()
 
 	/**
 	 * Undo a Content-Transfer-Encoding.

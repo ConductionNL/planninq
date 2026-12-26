@@ -130,28 +130,11 @@ class MsProjectImportService {
 		$mapped        = $this->mapper->map(plan: $this->parser->parse(content: $file['content'], fileName: $file['name']));
 		$objectService = $this->repository->objectService();
 		$existing      = $this->existing(objectService: $objectService, projectId: $projectId);
-		$result        = [
-			'created'      => ['phases' => 0, 'tasks' => 0, 'subtasks' => 0, 'links' => 0],
-			'updated'      => ['phases' => 0, 'tasks' => 0, 'subtasks' => 0],
-			'missing'      => $this->missing(existing: $existing, uids: $this->uidsOf(mapped: $mapped)),
-			'refusedLinks' => 0,
-			'losses'       => $mapped['losses'],
-		];
+		$result        = $this->emptyResult(mapped: $mapped, existing: $existing);
 
 		try {
-			$ids = [];
-			foreach ($this->objectsInOrder(mapped: $mapped) as [$kind, $schema, $object]) {
-				$data = ($object['data'] + ['project' => $projectId]);
-				$data = $this->withReferences(data: $data, object: $object, ids: $ids);
-
-				$match = ($existing[$schema][$object['uid']] ?? null);
-				$ids[$object['uid']] = $this->write(objectService: $objectService, schema: $schema, data: $data, match: $match);
-				$result[$this->outcomeOf(match: $match)][$kind]++;
-			}
-
-			$linked = $this->dependencies->createImported(projectId: $projectId, links: $this->linksOf(mapped: $mapped, ids: $ids));
-			$result['created']['links'] = $linked['created'];
-			$result['refusedLinks']     = $linked['refused'];
+			$ids = $this->writeObjects(objectService: $objectService, mapped: $mapped, scope: ['project' => $projectId, 'existing' => $existing], result: $result);
+			$this->linkAll(projectId: $projectId, links: $this->linksOf(mapped: $mapped, ids: $ids), result: $result);
 		} catch (\Throwable $e) {
 			$this->logger->error('Planninq: Microsoft Project import stopped part-way', ['project' => $projectId, 'exception' => $e->getMessage()]);
 			$result['error'] = $e->getMessage();
@@ -159,6 +142,62 @@ class MsProjectImportService {
 
 		return $result;
 	}//end import()
+
+	/**
+	 * Write the mapped objects in order, counting each as created or updated.
+	 *
+	 * @param object              $objectService OpenRegister's ObjectService.
+	 * @param array<string,mixed> $mapped        The mapped plan.
+	 * @param array<string,mixed> $scope         The `project` UUID and the `existing` objects by schema and uid.
+	 * @param array<string,mixed> $result        The report, counted into as the objects are written.
+	 *
+	 * @return array<string,string> The stored id of each object by Project UID.
+	 */
+	private function writeObjects(object $objectService, array $mapped, array $scope, array &$result): array {
+		$ids = [];
+		foreach ($this->objectsInOrder(mapped: $mapped) as [$kind, $schema, $object]) {
+			$data = $this->withReferences(data: ($object['data'] + ['project' => $scope['project']]), object: $object, ids: $ids);
+
+			$match = ($scope['existing'][$schema][$object['uid']] ?? null);
+			$ids[$object['uid']] = $this->write(objectService: $objectService, schema: $schema, data: $data, match: $match);
+			$result[$this->outcomeOf(match: $match)][$kind]++;
+		}
+
+		return $ids;
+	}//end writeObjects()
+
+	/**
+	 * Create the dependency links and count the created and the refused ones into the report.
+	 *
+	 * @param string                           $projectId The project UUID.
+	 * @param array<int,array<string,string>>  $links     The links to create.
+	 * @param array<string,mixed>              $result    The report.
+	 *
+	 * @return void
+	 */
+	private function linkAll(string $projectId, array $links, array &$result): void {
+		$linked = $this->dependencies->createImported(projectId: $projectId, links: $links);
+		$result['created']['links'] = $linked['created'];
+		$result['refusedLinks']     = $linked['refused'];
+	}//end linkAll()
+
+	/**
+	 * The report of an import that has written nothing yet.
+	 *
+	 * @param array<string,mixed> $mapped   The mapped plan.
+	 * @param array<string,mixed> $existing The project's objects by schema and uid.
+	 *
+	 * @return array<string,mixed>
+	 */
+	private function emptyResult(array $mapped, array $existing): array {
+		return [
+			'created'      => ['phases' => 0, 'tasks' => 0, 'subtasks' => 0, 'links' => 0],
+			'updated'      => ['phases' => 0, 'tasks' => 0, 'subtasks' => 0],
+			'missing'      => $this->missing(existing: $existing, uids: $this->uidsOf(mapped: $mapped)),
+			'refusedLinks' => 0,
+			'losses'       => $mapped['losses'],
+		];
+	}//end emptyResult()
 
 	/**
 	 * The mapped objects in write order: phases, then tasks, then subtasks, each with its kind and schema.

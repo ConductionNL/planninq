@@ -202,7 +202,31 @@ class TimetableSessionService {
 		$result = ['contractVersion' => self::CONTRACT_VERSION, 'sourceSystem' => $sourceSystem, 'published' => 0, 'failed' => []];
 
 		$this->objects = $this->objectService();
-		$results = $this->objects->searchObjectsBySlug(
+		$results       = $this->searchDrafts(sourceSystem: $sourceSystem, start: $start, end: $end);
+
+		foreach ($this->draftsInWindow(results: $results, window: [$start, $end]) as [$id, $data]) {
+			if ($this->publishDraft(id: $id, data: $data) === false) {
+				$result['failed'][] = $id;
+				continue;
+			}
+
+			$result['published']++;
+		}
+
+		return $result;
+	}//end publish()
+
+	/**
+	 * The drafts of one source whose lessons may fall in the window, a day of slack either side.
+	 *
+	 * @param string $sourceSystem The source system.
+	 * @param int    $start        The window's start, as a timestamp.
+	 * @param int    $end          The window's end, as a timestamp.
+	 *
+	 * @return mixed What the search returned.
+	 */
+	private function searchDrafts(string $sourceSystem, int $start, int $end): mixed {
+		return $this->objects->searchObjectsBySlug(
 			target: new RegisterSchemaSlugs(register: self::REGISTER, schema: self::SCHEMA),
 			filters: [
 				'sourceSystem' => $sourceSystem,
@@ -213,22 +237,24 @@ class TimetableSessionService {
 			],
 			_rbac: false
 		);
+	}//end searchDrafts()
 
-		foreach ($this->draftsInWindow(results: $results, window: [$start, $end]) as [$id, $data]) {
-			$lesson = array_merge(
-				$this->rules->storedFields(data: $data),
-				['status' => 'scheduled', 'importedAt' => (new DateTimeImmutable())->format(DATE_ATOM)]
-			);
-			if ($this->save(data: $lesson, uuid: $id) === null) {
-				$result['failed'][] = $id;
-				continue;
-			}
+	/**
+	 * Turn one draft into a scheduled lesson.
+	 *
+	 * @param mixed               $id   The draft's uuid.
+	 * @param array<string,mixed> $data The draft's data.
+	 *
+	 * @return bool Whether it was saved.
+	 */
+	private function publishDraft(mixed $id, array $data): bool {
+		$lesson = array_merge(
+			$this->rules->storedFields(data: $data),
+			['status' => 'scheduled', 'importedAt' => (new DateTimeImmutable())->format(DATE_ATOM)]
+		);
 
-			$result['published']++;
-		}
-
-		return $result;
-	}//end publish()
+		return $this->save(data: $lesson, uuid: $id) !== null;
+	}//end publishDraft()
 
 	/**
 	 * The trimmed source system, refused when it is empty.

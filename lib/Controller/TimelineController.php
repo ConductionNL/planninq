@@ -441,17 +441,20 @@ class TimelineController extends Controller {
 
 		$phases = [];
 		foreach ($this->normaliseResults(results: $results) as $row) {
-			$data = $this->extractData(row: $row);
-			$phases[] = [
-				'order' => (int)($data['order'] ?? 0),
-				'id' => $this->extractId(row: $row),
-				'title' => (string)($data['title'] ?? ''),
-				'status' => (string)($data['status'] ?? ''),
-				'startDate' => $this->nullableDate(value: ($data['startDate'] ?? null)),
-				'endDate' => $this->nullableDate(value: ($data['endDate'] ?? null)),
-			];
+			$phases[] = $this->phaseOf(row: $row);
 		}
 
+		return $this->inOrder(phases: $phases);
+	}//end fetchProjectPhases()
+
+	/**
+	 * The phases sorted by their order, with the order itself left off.
+	 *
+	 * @param array<int,array<string,mixed>> $phases The phases, each with its `order`.
+	 *
+	 * @return array<int,array<string,mixed>>
+	 */
+	private function inOrder(array $phases): array {
 		usort($phases, static fn (array $one, array $two): int => $one['order'] <=> $two['order']);
 
 		return array_map(
@@ -461,8 +464,27 @@ class TimelineController extends Controller {
 			},
 			$phases
 		);
+	}//end inOrder()
 
-	}//end fetchProjectPhases()
+	/**
+	 * One phase row as the timeline reads it, its order included.
+	 *
+	 * @param mixed $row The search row or entity.
+	 *
+	 * @return array<string,mixed>
+	 */
+	private function phaseOf(mixed $row): array {
+		$data = $this->extractData(row: $row);
+
+		return [
+			'order' => (int)($data['order'] ?? 0),
+			'id' => $this->extractId(row: $row),
+			'title' => (string)($data['title'] ?? ''),
+			'status' => (string)($data['status'] ?? ''),
+			'startDate' => $this->nullableDate(value: ($data['startDate'] ?? null)),
+			'endDate' => $this->nullableDate(value: ($data['endDate'] ?? null)),
+		];
+	}//end phaseOf()
 
 	/**
 	 * Fetch every task in a project as a plain data array.
