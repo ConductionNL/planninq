@@ -101,6 +101,9 @@ The system MUST allow users to log time spent on a task.
 The system MUST provide a timesheet view showing the current user's time entries grouped by date.
 
 #### Scenario: View my timesheet
+
+@e2e exclude covered by tests/vitest/timesheet.spec.js 'groups by date, newest first, with per-day totals' (vitest); the rows' task, project and description columns and the weekly total are not tested
+
 - GIVEN a user has logged time on multiple tasks
 - WHEN the user opens the Timesheet view
 - THEN the system MUST show all entries grouped by date (newest first)
@@ -109,6 +112,9 @@ The system MUST provide a timesheet view showing the current user's time entries
 - AND a weekly total MUST be shown for the current view
 
 #### Scenario: Filter timesheet by date range
+
+@e2e exclude covered by tests/vitest/timesheet.spec.js 'keeps only entries within [from, to] inclusive' and 'returns the Monday–Sunday range containing the reference date' (vitest); the displayed range total is not tested
+
 - GIVEN the timesheet is open
 - WHEN the user selects a date range (e.g., "This week" or a custom range)
 - THEN the system MUST filter entries to the selected range
