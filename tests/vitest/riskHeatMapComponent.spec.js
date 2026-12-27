@@ -80,4 +80,13 @@ describe('the risk heat map', () => {
 		expect(cell(html, 3, 3)).toBe('0 High high')
 		expect(cell(html, 1, 1)).toBe('0 Low low')
 	})
+
+	it('bands a score equal to a threshold in the higher band', async () => {
+		const html = await render([])
+
+		expect(cell(html, 4, 1)).toBe('0 Low low')
+		expect(cell(html, 5, 1)).toBe('0 Medium medium')
+		expect(cell(html, 3, 4)).toBe('0 High high')
+		expect(cell(html, 4, 2)).toBe('0 Medium medium')
+	})
 })
