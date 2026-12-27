@@ -58,13 +58,13 @@ describe('the running timer', () => {
 		const html = await render(running, {}, { taskInfo: { title: 'Hang banners', project: 'p1' } })
 
 		expect(html).toContain('Hang banners')
-		expect(html).toMatch(/<router-link/i)
+		expect(html).toContain('<RouterLink')
 	})
 
 	it('shows the id as plain text, not a link, until the task is resolved', async () => {
 		const html = await render(running)
 
-		expect(html).not.toMatch(/<router-link/i)
+		expect(html).not.toContain('<RouterLink')
 		expect(html).toContain('<span data-testid="running-timer-task">t1</span>')
 	})
 
