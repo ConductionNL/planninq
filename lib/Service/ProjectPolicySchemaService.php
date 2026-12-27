@@ -94,25 +94,36 @@ class ProjectPolicySchemaService {
 		}
 
 		try {
-			$schemaMapper = $this->container->get('OCA\\OpenRegister\\Db\\SchemaMapper');
-			$schema       = $this->liveSchema(schemaMapper: $schemaMapper);
-			if ($schema === null) {
-				$this->logger->warning('Planninq: project schema or its lifecycle not found, project reviewers not written');
-				return false;
-			}
-
-			$groups = array_values(array_unique(array_filter($groups, static fn ($group): bool => is_string($group) === true && $group !== '')));
-			$schema->setConfiguration($this->withReviewTransitions(configuration: $schema->getConfiguration(), groups: $groups));
-			$schema->setAuthorization($this->withReviewRules(authorization: ($schema->getAuthorization() ?? []), groups: $groups));
-			$schemaMapper->update($schema);
-			$this->logger->info('Planninq: project reviewers written to the live schema', ['groups' => $groups]);
-
-			return true;
+			return $this->writeReviewers(groups: $groups);
 		} catch (\Throwable $e) {
 			$this->logger->warning('Planninq: failed to write the project reviewers', ['exception' => $e->getMessage()]);
 			return false;
 		}//end try
 	}//end apply()
+
+	/**
+	 * Write the reviewer groups into the live project schema.
+	 *
+	 * @param array<int,string> $groups The reviewer group ids; empty for admins only.
+	 *
+	 * @return bool Whether the live schema was found and written.
+	 */
+	private function writeReviewers(array $groups): bool {
+		$schemaMapper = $this->container->get('OCA\\OpenRegister\\Db\\SchemaMapper');
+		$schema       = $this->liveSchema(schemaMapper: $schemaMapper);
+		if ($schema === null) {
+			$this->logger->warning('Planninq: project schema or its lifecycle not found, project reviewers not written');
+			return false;
+		}
+
+		$groups = array_values(array_unique(array_filter($groups, static fn ($group): bool => is_string($group) === true && $group !== '')));
+		$schema->setConfiguration($this->withReviewTransitions(configuration: $schema->getConfiguration(), groups: $groups));
+		$schema->setAuthorization($this->withReviewRules(authorization: ($schema->getAuthorization() ?? []), groups: $groups));
+		$schemaMapper->update($schema);
+		$this->logger->info('Planninq: project reviewers written to the live schema', ['groups' => $groups]);
+
+		return true;
+	}//end writeReviewers()
 
 	/**
 	 * Planninq's own live project schema, carrying the lifecycle block; null when absent.

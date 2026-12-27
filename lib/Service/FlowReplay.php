@@ -75,21 +75,7 @@ class FlowReplay {
 	 */
 	public function replay(FlowBoard $board, array $window): array {
 		$columnIds = $this->orderedColumnIds(columns: $board->columns);
-		$timelines = [];
-		$timings = [];
-		foreach ($board->tasks as $task) {
-			$history = ($board->histories[(string)$task['id']] ?? []);
-			$timelines[] = [
-				'states' => $this->states(task: $task, history: $history),
-				'noHistory' => ($history === []),
-			];
-			$timing = $this->timing(board: $board, task: $task);
-			if ($timing !== null) {
-				$timings[] = $timing;
-			}
-		}
-
-		$replayed = ['columnIds' => $columnIds, 'timelines' => $timelines, 'timings' => $timings];
+		$replayed = ['columnIds' => $columnIds] + $this->tasksReplayed(board: $board);
 		$days     = [];
 		for ($day = $window['from']; $day <= $window['to'] && $day <= $window['now']; $day = $day->modify('+1 day')) {
 			$end = min($day->getTimestamp() + self::DAY - 1, $window['now']->getTimestamp());
@@ -101,6 +87,41 @@ class FlowReplay {
 
 		return $days;
 	}//end replay()
+
+	/**
+	 * Every task's states over time and the timings of those that finished.
+	 *
+	 * @param FlowBoard $board The columns, tasks and their audit rows.
+	 *
+	 * @return array{timelines: array<int,array<string,mixed>>, timings: array<int,array<string,mixed>>}
+	 */
+	private function tasksReplayed(FlowBoard $board): array {
+		$timelines = [];
+		$timings   = [];
+		foreach ($board->tasks as $task) {
+			$timelines[] = $this->timelineOf(board: $board, task: $task);
+			$timing = $this->timing(board: $board, task: $task);
+			if ($timing !== null) {
+				$timings[] = $timing;
+			}
+		}
+
+		return ['timelines' => $timelines, 'timings' => $timings];
+	}//end tasksReplayed()
+
+	/**
+	 * One task's states over time and whether it has no history.
+	 *
+	 * @param FlowBoard           $board The columns, tasks and their audit rows.
+	 * @param array<string,mixed> $task  The task.
+	 *
+	 * @return array{states: array<int,array{at: int, values: array<string,mixed>}>, noHistory: bool}
+	 */
+	private function timelineOf(FlowBoard $board, array $task): array {
+		$history = ($board->histories[(string)$task['id']] ?? []);
+
+		return ['states' => $this->states(task: $task, history: $history), 'noHistory' => ($history === [])];
+	}//end timelineOf()
 
 	/**
 	 * Average, 85th percentile and the slowest tasks of a set of timings.

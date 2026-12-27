@@ -333,12 +333,7 @@ class ProjectActivityListener implements IEventListener {
 		}
 
 		if ($event instanceof ObjectUpdatedEvent === true) {
-			$old = $event->getOldObject()?->getObject();
-			if (is_array($old) === false) {
-				$old = [];
-			}
-
-			return [$event->getNewObject(), $old, false];
+			return [$event->getNewObject(), self::dataBefore(event: $event), false];
 		}
 
 		if ($event instanceof ObjectDeletedEvent === true) {
@@ -347,6 +342,23 @@ class ProjectActivityListener implements IEventListener {
 
 		return [null, null, false];
 	}//end changeOf()
+
+	/**
+	 * The object's data before an update, empty when the event carries none.
+	 *
+	 * @param ObjectUpdatedEvent $event The update event
+	 *
+	 * @return array<string, mixed>
+	 */
+	private static function dataBefore(ObjectUpdatedEvent $event): array {
+		$old = $event->getOldObject()?->getObject();
+
+		if (is_array($old) === false) {
+			return [];
+		}
+
+		return $old;
+	}//end dataBefore()
 
 	/**
 	 * The signed-in user, or '' for a system write.

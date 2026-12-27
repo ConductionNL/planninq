@@ -131,25 +131,31 @@ class LabelService {
 	public static function countUsageByLabel(array $tasks): array {
 		$counts = [];
 		foreach ($tasks as $task) {
-			$labels = ($task['labels'] ?? []);
-			if (is_array($labels) === false) {
-				continue;
-			}
-
-			$seen = [];
-			foreach ($labels as $labelId) {
-				$uuid = (string)$labelId;
-				if ($uuid === '' || isset($seen[$uuid]) === true) {
-					continue;
-				}
-
-				$seen[$uuid] = true;
+			foreach (self::distinctLabelIds(task: $task) as $uuid) {
 				$counts[$uuid] = (($counts[$uuid] ?? 0) + 1);
 			}
 		}
 
 		return $counts;
 	}//end countUsageByLabel()
+
+	/**
+	 * The distinct, non-empty label UUIDs one task lists.
+	 *
+	 * @param array<string,mixed> $task The task data.
+	 *
+	 * @return array<int,string>
+	 */
+	private static function distinctLabelIds(array $task): array {
+		$labels = ($task['labels'] ?? []);
+		if (is_array($labels) === false) {
+			return [];
+		}
+
+		$uuids = array_map('strval', $labels);
+
+		return array_values(array_unique(array_filter($uuids, static fn (string $uuid): bool => $uuid !== '')));
+	}//end distinctLabelIds()
 
 	/**
 	 * List every label with its usage count attached.
