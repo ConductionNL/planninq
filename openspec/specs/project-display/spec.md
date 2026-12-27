@@ -72,11 +72,13 @@ conveys the status semantics.
 - THEN it MUST return `warning`
 
 #### Scenario: Completed status is a default chip
+@e2e exclude covered by tests/vitest/projectDisplay.spec.js::shows a completed project as the chip default (vitest: the row answers `secondary`, NcChip's own default); the spec's `default` differs from the code, because NcChip has no `default` variant
 - GIVEN a project with `status` = `completed`
 - WHEN the project list item computes its chip type
 - THEN it MUST return `default`
 
 #### Scenario: Unknown status is a default chip
+@e2e exclude covered by tests/vitest/projectDisplay.spec.js::shows an unknown or empty status as the chip default (vitest: the row answers `secondary`, NcChip's own default); the spec's `default` differs from the code, because NcChip has no `default` variant
 - GIVEN a project with an unrecognized `status`
 - WHEN the project list item computes its chip type
 - THEN it MUST return `default`
