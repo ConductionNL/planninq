@@ -205,25 +205,56 @@ final class MimeMessageParser {
 	 * @return void
 	 */
 	private function addLeaf(array $headers, string $body): void {
-		[$type, $params] = self::contentType(headers: $headers);
-		$encoding = strtolower(trim((string)(self::first(headers: $headers, name: 'content-transfer-encoding') ?? '')));
-		$content  = self::decodeBody(body: $body, encoding: $encoding);
-		$dispositionHeader = (string)(self::first(headers: $headers, name: 'content-disposition') ?? '');
-		[$disposition, $dispositionParams] = (new MimeParameters())->split(value: $dispositionHeader);
-		$name = self::decodeHeader(value: ($dispositionParams['filename'] ?? ($params['name'] ?? '')));
+		$leaf = self::readLeaf(headers: $headers, body: $body);
 
-		$key = self::bodyKey(type: $type, inline: ($disposition !== 'attachment' && $name === ''));
+		$key = self::bodyKey(type: $leaf['type'], inline: ($leaf['disposition'] !== 'attachment' && $leaf['name'] === ''));
 		if ($key !== null && $this->parts[$key] === null) {
-			$this->parts[$key] = str_replace("\r\n", "\n", (new MimeCharset())->utf8(text: $content, charset: ($params['charset'] ?? 'us-ascii')));
+			$text = (new MimeCharset())->utf8(text: $leaf['content'], charset: ($leaf['charset'] ?? 'us-ascii'));
+			$this->parts[$key] = str_replace("\r\n", "\n", $text);
 			return;
 		}
 
+		$this->addAttachment(leaf: $leaf);
+	}//end addLeaf()
+
+	/**
+	 * A leaf part read: its type and charset, decoded content, disposition and decoded file name.
+	 *
+	 * @param array<string,array<int,string>> $headers The part's headers.
+	 * @param string                          $body    The part's body.
+	 *
+	 * @return array{type:string,charset:string|null,content:string,disposition:string,name:string}
+	 */
+	private static function readLeaf(array $headers, string $body): array {
+		[$type, $params] = self::contentType(headers: $headers);
+		$encoding = strtolower(trim((string)(self::first(headers: $headers, name: 'content-transfer-encoding') ?? '')));
+		$dispositionHeader = (string)(self::first(headers: $headers, name: 'content-disposition') ?? '');
+		[$disposition, $dispositionParams] = (new MimeParameters())->split(value: $dispositionHeader);
+
+		return [
+			'type'        => $type,
+			'charset'     => ($params['charset'] ?? null),
+			'content'     => self::decodeBody(body: $body, encoding: $encoding),
+			'disposition' => $disposition,
+			'name'        => self::decodeHeader(value: ($dispositionParams['filename'] ?? ($params['name'] ?? ''))),
+		];
+	}//end readLeaf()
+
+	/**
+	 * Keep a leaf part as an attachment, named after its file name or, without one, its type and number.
+	 *
+	 * @param array{type:string,charset:string|null,content:string,disposition:string,name:string} $leaf The leaf part.
+	 *
+	 * @return void
+	 */
+	private function addAttachment(array $leaf): void {
+		$name = $leaf['name'];
 		if ($name === '') {
-			$name = self::unnamed(type: $type, number: (count($this->parts['attachments']) + 1));
+			$name = self::unnamed(type: $leaf['type'], number: (count($this->parts['attachments']) + 1));
 		}
 
-		$this->parts['attachments'][] = ['name' => basename(str_replace('\\', '/', $name)), 'mimeType' => $type, 'content' => $content];
-	}//end addLeaf()
+		$this->parts['attachments'][] = ['name' => basename(str_replace('\\', '/', $name)), 'mimeType' => $leaf['type'], 'content' => $leaf['content']];
+	}//end addAttachment()
 
 	/**
 	 * The body a leaf part can be: `text` or `html` for an inline, unnamed text part, else null.
