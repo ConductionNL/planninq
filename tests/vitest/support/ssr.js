@@ -199,6 +199,7 @@ export async function renderScene(url, scene) {
 	const registry = []
 	const app = Vue.createSSRApp(sceneOptions(options, { scene, log }), sceneProps(options, { scene, log }))
 	app.mixin({ methods: { t: (_app, text) => text, n: (_app, one, many, count) => (count === 1 ? one : many) } })
+	app.config.globalProperties.$router = { push: (to) => log.push(`router push ${JSON.stringify(to)}`) }
 	app.use(createPinia())
 	app.provide(REGISTRY, registry)
 	const html = (await renderToString(app)).replace(/<!--[\s\S]*?-->/g, '')
