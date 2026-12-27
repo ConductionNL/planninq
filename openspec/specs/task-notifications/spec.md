@@ -49,27 +49,27 @@ A task MUST be detected as due-soon when ALL of the following hold at evaluation
 Tasks outside the window, without a due date, completed, or unassigned MUST NOT trigger the reminder.
 
 #### Scenario: Task due within the lead window is detected
-@e2e exclude background scheduled-job behavior, covered by Newman integration test
+@e2e exclude covered in part by tests/unit/Settings/PlanninqRegisterSchemaTest.php::testTaskSchemaHasDueSoonNotificationRule (phpunit: the task schema declares an hourly scheduled taskDueSoon rule that filters dueDate withinNext and sends a nc-notification to assignedTo with the title in the subject); that the engine then sends it is OpenRegister's and is not tested here
 - GIVEN a task assigned to user `alice` with `dueDate` 12 hours from now and status `in-progress`
 - AND the lead time is the default 24 hours
 - WHEN the engine's scheduled evaluation runs
 - THEN `alice` MUST receive one `task_due_soon` Nextcloud notification naming the task title
 
 #### Scenario: Task due far in the future is not detected
-@e2e exclude background scheduled-job behavior, covered by Newman integration test
+@e2e exclude covered in part by tests/unit/Settings/PlanninqRegisterSchemaTest.php::testTaskSchemaHasDueSoonNotificationRule (phpunit: the rule's trigger filters dueDate withinNext, so a later due date is outside it); the engine's evaluation is OpenRegister's and is not tested here
 - GIVEN a task with `dueDate` 3 days from now
 - AND the lead time is the default 24 hours
 - WHEN the engine's scheduled evaluation runs
 - THEN no `task_due_soon` notification MUST be sent for that task
 
 #### Scenario: Completed task is not detected
-@e2e exclude background scheduled-job behavior, covered by Newman integration test
+@e2e exclude covered in part by tests/unit/Settings/PlanninqRegisterSchemaTest.php::testTaskSchemaHasDueSoonNotificationRule (phpunit: the rule's trigger filters status notEquals done); the engine's evaluation is OpenRegister's and is not tested here
 - GIVEN a task with `dueDate` 12 hours from now and status `done`
 - WHEN the engine's scheduled evaluation runs
 - THEN no `task_due_soon` notification MUST be sent for that task
 
 #### Scenario: Task without due date or assignee is skipped
-@e2e exclude background scheduled-job behavior, covered by Newman integration test
+@e2e exclude covered in part by tests/unit/Settings/PlanninqRegisterSchemaTest.php::testTaskSchemaHasDueSoonNotificationRule (phpunit: the rule filters on dueDate and names assignedTo as its recipient field); how the engine treats a task with no assignee is OpenRegister's and is not tested here
 - GIVEN one task with no `dueDate` and one task with `dueDate` 12 hours from now but no `assignee`
 - WHEN the engine's scheduled evaluation runs
 - THEN no `task_due_soon` notification MUST be sent for either task
