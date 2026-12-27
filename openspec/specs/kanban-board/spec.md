@@ -134,6 +134,7 @@ behavior.
 - AND if "Move to column" is chosen, all tasks MUST be reassigned to the selected column
 
 #### Scenario: Empty board — no columns yet
+@e2e exclude covered by tests/vitest/boardNoColumns.spec.js (vitest): the empty state names 'No columns yet' in place of the lanes, 'Add column' is offered only when mayEditColumns holds and the board is writable, and mayEditColumns is true for the owner and false for a member or a project that follows a workflow; whether an admin counts as owner (isOwner) is not exercised
 - GIVEN a project has no columns (e.g., default columns were cleared by admin before project was created)
 - WHEN a member opens the board view
 - THEN the system MUST show a CnEmptyState with message "No columns yet"
