@@ -13,7 +13,6 @@ cards or issues MUST become tasks.
 
 #### Scenario: Import a Trello board
 
-- @e2e exclude the import is a server call on an uploaded file with no state a browser adds; covered by tests/unit/Service/BoardExportImportServiceTest.php::testATrelloBoardBecomesAProject, which asserts the project, its three columns named after the lists, and each card's title, description, assignee and due date (phpunit)
 
 - **GIVEN** an admin with a Trello board export "Vergunningen.json" with three lists
 - **WHEN** they import it on the planninq admin page
