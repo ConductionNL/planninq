@@ -321,8 +321,6 @@ day it is scheduled for.
 
 #### Scenario: Seven day columns are shown
 
-@e2e exclude covered by tests/vitest/weekGrouping.spec.js 'returns the seven Monday to Sunday keys of the week' (vitest); the one-screen layout is not tested
-
 - **Given** a project with tasks
 - **When** a user opens the week view
 - **Then** the board shows seven columns labelled Monday, Tuesday, Wednesday, Thursday, Friday, Saturday and Sunday
@@ -343,8 +341,6 @@ day it is scheduled for.
 
 #### Scenario: A task without a day is shown as unscheduled
 
-@e2e exclude covered by tests/vitest/weekGrouping.spec.js 'buckets a task without a due date as unscheduled' (vitest); the rendered Unscheduled area is not tested
-
 - **Given** a task of the project has no due date
 - **When** a user opens the week view
 - **Then** the task's card is shown in an "Unscheduled" area next to the seven day columns
@@ -363,8 +359,6 @@ The week view SHALL visually mark every task whose `assignedTo` equals the curre
 Nextcloud user id, and the mark SHALL be distinguishable without relying on colour alone.
 
 #### Scenario: A task assigned to the current user is marked
-
-@e2e exclude covered by tests/vitest/weekView.spec.js, describe 'isAssignedToUser' (vitest); the rendered mark is not tested
 
 - **Given** a task of the project is assigned to the current user and falls on Tuesday of the current week
 - **When** the current user opens the week view
@@ -397,8 +391,6 @@ fails.
 
 #### Scenario: Dragging a task to another day moves it
 
-@e2e exclude covered by tests/vitest/weekView.spec.js 'writes the target day as the due date' (vitest); the drag gesture is not tested
-
 - **Given** a task of the project is shown in the Monday column of the week view
 - **When** a user drags the card and drops it on the Wednesday column
 - **Then** the card is shown in the Wednesday column and no longer in the Monday column
@@ -429,8 +421,6 @@ fails.
 - **Then** the task stays on Monday and no update is sent
 
 #### Scenario: A task without a day can be scheduled by dragging
-
-@e2e exclude covered by tests/vitest/weekView.spec.js 'schedules an unscheduled task on the day it is dropped on' (vitest); the drag gesture is not tested
 
 - **Given** a task of the project is shown in the "Unscheduled" area of the week view
 - **When** a user drags the card and drops it on the Thursday column
