@@ -449,12 +449,16 @@ The system SHALL store an optional free-text reason on a task, readable back thr
 
 #### Scenario: Reason is optional
 
+@e2e exclude covered in part by tests/vitest/blockedState.spec.js::blocks without a reason when none or only spaces were entered (vitest: the write carries no reason); the stored object is not read back
+
 - **Given** a task exists on a board
 - **When** a project member sets the task's status to `blocked` and enters no reason
 - **Then** the task is stored with `status: "blocked"` and no `blockedReason` value
 - **And** the board shows the task as blocked without a reason line
 
 #### Scenario: A task that is not blocked has no reason shown
+
+@e2e exclude covered by tests/vitest/blockedState.spec.js::is null for a task that is not blocked, even with a leftover reason (vitest: no mark and no reason line); the rendered card has no test
 
 - **Given** a task has `status: "open"` and a leftover `blockedReason` value
 - **When** a project member opens the board
@@ -472,6 +476,8 @@ The board SHALL show the blocked reason on the task's card without the task bein
 - **And** the reason is readable without opening the task
 
 #### Scenario: A long reason is truncated but fully readable
+
+@e2e exclude covered in part by tests/vitest/blockedState.spec.js::shortens a long reason and keeps the full text (vitest: the mark carries a shortened line and the full text); the rendered tooltip has no test
 
 - **Given** a task on the board has a blocked reason longer than the card's reason line
 - **When** a project member opens the board
@@ -506,6 +512,8 @@ The board SHALL offer a blocked filter that, when selected, shows only tasks who
 
 #### Scenario: The blocked filter composes with the label filter
 
+@e2e exclude covered by tests/vitest/blockedState.spec.js::composes with the label filter (vitest: the blocked filter and a label filter narrow the same task list)
+
 - **Given** a board holds a blocked task with label "Bug" and a blocked task with label "Feature"
 - **When** a project member selects the blocked filter and the "Bug" label filter
 - **Then** only the blocked task with label "Bug" remains visible
@@ -518,6 +526,8 @@ The board SHALL offer a blocked filter that, when selected, shows only tasks who
 
 #### Scenario: The blocked filter shows an empty board when nothing is blocked
 
+@e2e exclude covered in part by tests/vitest/blockedState.spec.js::matches nothing on a board without blocked tasks (vitest: the filter returns no tasks); the rendered empty state has no test
+
 - **Given** no task on the board has `status: "blocked"`
 - **When** a project member selects the blocked filter
 - **Then** the board shows no task cards
@@ -528,6 +538,8 @@ The board SHALL offer a blocked filter that, when selected, shows only tasks who
 The task detail surface SHALL let a project member set a task's status to `blocked` with a reason and clear the blocked state again, and SHALL persist the change through the shared object store.
 
 #### Scenario: A member blocks a task from the detail surface
+
+@e2e exclude covered in part by tests/vitest/taskBlockedSection.spec.js::saves the switch and the reason through the store and hands the saved task to the parent (vitest); the board after a reload has no test
 
 - **Given** a project member has a task's detail surface open
 - **When** the member marks the task blocked and enters the reason "waiting on design" and saves
@@ -550,6 +562,8 @@ The task detail surface SHALL let a project member set a task's status to `block
 - **And** no save control for the blocked state is offered
 
 #### Scenario: A failed save leaves the stored state unchanged
+
+@e2e exclude covered by tests/vitest/blockedState.spec.js::puts the previous status and reason back when the write is refused and tests/vitest/taskBlockedSection.spec.js::tells the person and emits nothing when the save is refused (vitest)
 
 - **Given** a project member marks a task blocked and saves
 - **When** the write to the object store fails
