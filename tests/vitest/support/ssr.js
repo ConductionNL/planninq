@@ -26,10 +26,11 @@ const FUNCTION = '<function>'
  * import replaced by a stub.
  *
  * @param {URL} url - the .vue file
+ * @param {object} [modules] - stand-in modules by import path, for imports node cannot load (a scene's `modules`)
  * @return {Promise<object>} the component options
  */
-export async function loadComponent(url) {
-	const { options, template } = await loadSfcWithImports(url, { vue: loadComponent })
+export async function loadComponent(url, modules = {}) {
+	const { options, template } = await loadSfcWithImports(url, { vue: (child) => loadComponent(child, modules), modules })
 	const { code } = compile(template, { mode: 'function', prefixIdentifiers: true })
 	const components = Object.fromEntries(Object.entries(options.components || {})
 		.map(([name, component]) => [name, component || stub(name)]))
@@ -187,14 +188,15 @@ function closeDialogs(registry, log) {
  * Render a component file in one scene, click each of its buttons, then close each of its dialogs.
  *
  * A scene has props (a '<function>' value becomes a recorder), data and
- * computed overrides, and spy: method names replaced by recorders.
+ * computed overrides, spy: method names replaced by recorders, and modules:
+ * stand-ins by import path for a package or store the component imports.
  *
  * @param {URL} url - the .vue file
- * @param {object} scene - props, data, computed and spy
+ * @param {object} scene - props, data, computed, spy and modules
  * @return {Promise<{html: string, clicks: Array<string>, closing?: Array<string>}>} the rendered HTML, the click effects and the closing effects
  */
 export async function renderScene(url, scene) {
-	const options = await loadComponent(url)
+	const options = await loadComponent(url, scene.modules || {})
 	const log = []
 	const registry = []
 	const app = Vue.createSSRApp(sceneOptions(options, { scene, log }), sceneProps(options, { scene, log }))
