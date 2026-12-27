@@ -113,6 +113,7 @@ function sceneOptions(options, run) {
 	const data = options.data
 	return {
 		...options,
+		...(scene.setup ? { setup: scene.setup } : {}),
 		computed,
 		methods,
 		data() {
@@ -188,10 +189,11 @@ function closeDialogs(registry, log) {
  * Render a component file in one scene, click each of its buttons, then close each of its dialogs.
  *
  * A scene has props (a '<function>' value becomes a recorder), data and
- * computed overrides, and spy: method names replaced by recorders.
+ * computed overrides, spy: method names replaced by recorders, and setup: a
+ * replacement for the component's setup() when it calls a package composable.
  *
  * @param {URL} url - the .vue file
- * @param {object} scene - props, data, computed and spy
+ * @param {object} scene - props, data, computed, spy and setup
  * @return {Promise<{html: string, clicks: Array<string>, closing?: Array<string>}>} the rendered HTML, the click effects and the closing effects
  */
 export async function renderScene(url, scene) {
