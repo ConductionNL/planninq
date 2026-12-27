@@ -248,7 +248,8 @@ class FinanceLineService {
 		$scope = $this->systemScope;
 		try {
 			$objectService = $this->container->get('OCA\\OpenRegister\\Service\\ObjectService');
-			$save          = static fn () => $objectService->saveObject(object: $data, options: self::unvalidatedSave(uuid: $uuid), _rbac: false, _multitenancy: false);
+			$options       = self::unvalidatedSave(uuid: $uuid);
+			$save          = static fn () => $objectService->saveObject(object: $data, options: $options, _rbac: false, _multitenancy: false);
 			if ($scope->available() === true) {
 				$scope->run($save);
 				return 1;
