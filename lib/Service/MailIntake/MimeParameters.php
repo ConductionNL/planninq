@@ -141,37 +141,16 @@ final class MimeParameters {
 	/**
 	 * Split a header value at the semicolons outside quotes.
 	 *
+	 * A quoted-string runs to its closing quote, or to the end of the value when it has none,
+	 * and a backslash inside it escapes the next character; such a segment is skipped, so only
+	 * a semicolon outside quotes splits.
+	 *
 	 * @param string $value The header value.
 	 *
 	 * @return array<int,string>
 	 */
 	private static function splitParameters(string $value): array {
-		$pieces  = [];
-		$current = '';
-		$quoted  = false;
-		$length  = strlen($value);
-		for ($i = 0; $i < $length; $i++) {
-			$char = $value[$i];
-			if ($char === '\\' && $quoted === true && $i + 1 < $length) {
-				$current .= $char.$value[++$i];
-				continue;
-			}
-
-			if ($char === '"') {
-				$quoted = !$quoted;
-			}
-
-			if ($char === ';' && $quoted === false) {
-				$pieces[] = $current;
-				$current  = '';
-				continue;
-			}
-
-			$current .= $char;
-		}
-
-		$pieces[] = $current;
-		return $pieces;
+		return (array)preg_split('/"(?:\\\\.?|[^"\\\\])*(?:"|$)(*SKIP)(*FAIL)|;/s', $value);
 	}//end splitParameters()
 
 	/**
