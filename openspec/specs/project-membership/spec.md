@@ -86,6 +86,8 @@ Each person on a project MUST hold exactly one effective role: owner, manager, m
 
 #### Scenario: A viewer reads the board and cannot change it
 
+@e2e exclude covered in part by tests/vitest/projectRole.spec.js::opens the board read-only for a viewer, directly or through a group (vitest: the board is read-only for a viewer and not for an admin); the undraggable cards, the missing quick add field and the 403 on the PUT have no test
+
 
 - **GIVEN** a project member whose role a manager set to "Viewer" on the Members tab
 - **WHEN** the viewer opens the board at /projects/:id
@@ -113,6 +115,8 @@ Each person on a project MUST hold exactly one effective role: owner, manager, m
 A project manager MUST be able to add a Nextcloud group to a project with a role. Every current and future member of that group MUST get that role's rights on the project, and a person removed from the group MUST lose them unless they hold a role of their own. Tier: V1 (docs/FEATURES.md has no row for group sharing; it extends "Project members (add/remove users)").
 
 #### Scenario: A group member sees a project shared with the group
+
+@e2e exclude covered in part by tests/vitest/projectRole.spec.js::keeps a project shared with the caller's group in the list (vitest: the project stays in the list for a user in the group); creating a task on the board has no test
 
 
 - **GIVEN** a project manager who adds the group "Vergunningen" with the role "Member" from the Members tab
