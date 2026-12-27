@@ -242,7 +242,7 @@ class DependencyService {
 			$edge    = ['blocker' => $link['blocker'], 'blocked' => $link['blocked'], 'type' => $link['type']];
 			$outcome = $this->graph->importOutcome(edges: $edges, edge: $edge);
 			if ($outcome === 'created') {
-				$this->saveImported(objectService: $objectService, edge: $edge, projectId: $projectId);
+				$this->saveImported(objectService: $objectService, edge: ($edge + ['project' => $projectId]));
 				$edges[] = $edge;
 			}
 
