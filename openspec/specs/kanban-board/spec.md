@@ -59,6 +59,8 @@ behavior.
 
 #### Scenario: Keyboard user opens a task's detail view
 
+@e2e exclude covered by tests/vitest/boardOpenTask.spec.js (vitest): the route, and the card wired to it for click, Enter and Space
+
 - GIVEN a project member is navigating the board with the keyboard only
 - WHEN the member tabs to a task card and presses Enter (or Space)
 - THEN the system MUST navigate to that task's `TaskDetail` view
@@ -66,6 +68,8 @@ behavior.
 - AND this MUST be the same destination a mouse click on the card reaches
 
 #### Scenario: Mouse user opens a task's detail view
+
+@e2e exclude covered by tests/vitest/boardOpenTask.spec.js (vitest): the route, and the card wired to it for click, Enter and Space
 
 - GIVEN a project member is using a mouse
 - WHEN the member clicks a task card (not initiating a drag)
