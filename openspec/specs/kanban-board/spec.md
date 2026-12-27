@@ -59,6 +59,8 @@ behavior.
 
 #### Scenario: Keyboard user opens a task's detail view
 
+@e2e exclude covered by tests/vitest/boardOpenTask.spec.js (vitest): the route, and the card wired to it for click, Enter and Space
+
 - GIVEN a project member is navigating the board with the keyboard only
 - WHEN the member tabs to a task card and presses Enter (or Space)
 - THEN the system MUST navigate to that task's `TaskDetail` view
@@ -66,6 +68,8 @@ behavior.
 - AND this MUST be the same destination a mouse click on the card reaches
 
 #### Scenario: Mouse user opens a task's detail view
+
+@e2e exclude covered by tests/vitest/boardOpenTask.spec.js (vitest): the route, and the card wired to it for click, Enter and Space
 
 - GIVEN a project member is using a mouse
 - WHEN the member clicks a task card (not initiating a drag)
@@ -225,31 +229,49 @@ The function MUST accept a task object and return:
 Date comparison MUST use date-only values (ignore time component) to align with the `dueDate` field type (iCalendar `DUE`, type: `date`).
 
 #### Scenario: Task with no due date
+
+@e2e exclude covered by tests/vitest/dueDateStatus.spec.js, describe 'task with no due date' (vitest)
+
 - GIVEN a task has no `dueDate` set (null or undefined)
 - WHEN `dueDateStatus` is called with the task
 - THEN it MUST return `null`
 
 #### Scenario: Task due date far in the future
+
+@e2e exclude covered by tests/vitest/dueDateStatus.spec.js, describe 'task with future due date' (vitest)
+
 - GIVEN a task has `dueDate` set to 5 days from today
 - WHEN `dueDateStatus` is called with the task
 - THEN it MUST return `null`
 
 #### Scenario: Task due date approaching
+
+@e2e exclude covered by tests/vitest/dueDateStatus.spec.js, describe 'task with approaching due date' (vitest)
+
 - GIVEN a task has `dueDate` set to tomorrow
 - WHEN `dueDateStatus` is called with the task
 - THEN it MUST return `"approaching"`
 
 #### Scenario: Task due date is today
+
+@e2e exclude covered by tests/vitest/dueDateStatus.spec.js, describe 'task with approaching due date' (vitest)
+
 - GIVEN a task has `dueDate` set to today
 - WHEN `dueDateStatus` is called with the task
 - THEN it MUST return `"approaching"`
 
 #### Scenario: Task due date exactly 2 days away
+
+@e2e exclude covered by tests/vitest/dueDateStatus.spec.js, describe 'task with approaching due date' (vitest)
+
 - GIVEN a task has `dueDate` set to exactly 2 days from today
 - WHEN `dueDateStatus` is called with the task
 - THEN it MUST return `"approaching"`
 
 #### Scenario: Task is overdue
+
+@e2e exclude covered by tests/vitest/dueDateStatus.spec.js, describe 'task that is overdue' (vitest)
+
 - GIVEN a task has `dueDate` set to yesterday
 - WHEN `dueDateStatus` is called with the task
 - THEN it MUST return `"overdue"`
@@ -264,21 +286,33 @@ The kanban board task card MUST display a colored badge indicating due date urge
 The badge MUST use Nextcloud theming CSS variables for colors to ensure consistency with the active theme.
 
 #### Scenario: Approaching task shows yellow badge
+
+@e2e exclude covered by tests/vitest/taskCardDueBadge.spec.js (vitest)
+
 - GIVEN a task has `dueDate` set to tomorrow
 - WHEN the task card is rendered on the kanban board
 - THEN the card MUST display a yellow badge with text "Due soon"
 
 #### Scenario: Overdue task shows red badge
+
+@e2e exclude covered by tests/vitest/taskCardDueBadge.spec.js (vitest)
+
 - GIVEN a task has `dueDate` set to 3 days ago
 - WHEN the task card is rendered on the kanban board
 - THEN the card MUST display a red badge with text "Overdue"
 
 #### Scenario: Normal task shows no badge
+
+@e2e exclude covered by tests/vitest/taskCardDueBadge.spec.js (vitest)
+
 - GIVEN a task has `dueDate` set to 10 days from now
 - WHEN the task card is rendered on the kanban board
 - THEN the card MUST NOT display a due date warning badge
 
 #### Scenario: Task without due date shows no badge
+
+@e2e exclude covered by tests/vitest/taskCardDueBadge.spec.js (vitest)
+
 - GIVEN a task has no `dueDate`
 - WHEN the task card is rendered on the kanban board
 - THEN the card MUST NOT display a due date warning badge
@@ -450,17 +484,23 @@ The board SHALL offer a blocked filter that, when selected, shows only tasks who
 
 #### Scenario: Selecting the blocked filter hides unblocked tasks
 
+@e2e exclude covered by tests/vitest/blockedState.spec.js, describe 'the blocked filter dimension' (vitest)
+
 - **Given** a board holds one blocked task and one task that is not blocked
 - **When** a project member selects the blocked filter
 - **Then** only the blocked task remains visible on the board
 
 #### Scenario: Clearing the blocked filter restores the board
 
+@e2e exclude covered by tests/vitest/blockedState.spec.js, describe 'the blocked filter dimension' (vitest)
+
 - **Given** the blocked filter is selected and only the blocked task is visible
 - **When** a project member clears the blocked filter
 - **Then** both tasks are visible again
 
 #### Scenario: The blocked filter composes with the label filter
+
+@e2e exclude covered by tests/vitest/blockedState.spec.js, describe 'the blocked filter dimension' (vitest)
 
 - **Given** a board holds a blocked task with label "Bug" and a blocked task with label "Feature"
 - **When** a project member selects the blocked filter and the "Bug" label filter
