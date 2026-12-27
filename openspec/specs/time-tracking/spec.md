@@ -46,7 +46,6 @@ The system MUST allow users to set a time estimate on a task.
 
 #### Scenario: Estimate input — accepted formats
 
-@e2e exclude covered in part by tests/vitest/durationParser.spec.js::parses "2h 30m" to 150 minutes and its sibling cases for 150m, 1.5h, 90 and 2h, and ::formats 90 as "1h 30m" (vitest: each accepted input parses to minutes and minutes format back); the stored estimate is not read back
 
 - GIVEN a user is entering a time estimate
 - WHEN the user types any of: "2h 30m", "150m", "1.5h", "90", "2h"
@@ -55,7 +54,6 @@ The system MUST allow users to set a time estimate on a task.
 
 #### Scenario: Estimate input — invalid format
 
-@e2e exclude covered in part by tests/vitest/durationParser.spec.js::returns null for %p (vitest: lots, -5 and 0 do not parse); the inline error and the refused save have no test
 
 - GIVEN a user is entering a time estimate
 - WHEN the user types an unparseable value (e.g., "lots", "-5", "0")
@@ -98,7 +96,6 @@ The system MUST allow users to log time spent on a task.
 
 #### Scenario: User cannot edit or delete another user's time entry
 
-@e2e exclude covered in part by tests/vitest/timeEntriesAndDependenciesStore.spec.js 'lets the author or an admin change an entry, nobody else' (vitest): `canModify()` in src/store/timeEntries.js is true only for the entry's author or an admin, and src/views/TaskDetail.vue draws the Edit and Delete actions of an entry only when it is true. Not asserted here: the rendered task detail without those actions for another user, and the refusal of a direct API call, which humaniq's TimeEntry schema RBAC gives (time-hours-owner)
 
 - GIVEN UserA has a time entry on a task
 - WHEN UserB (not an admin) views the same task detail
@@ -111,7 +108,6 @@ The system MUST provide a timesheet view showing the current user's time entries
 
 #### Scenario: View my timesheet
 
-@e2e exclude covered in part by tests/vitest/timesheet.spec.js::groups by date, newest first, with per-day totals (vitest); the weekly total and the rendered rows have no test
 
 - GIVEN a user has logged time on multiple tasks
 - WHEN the user opens the Timesheet view
@@ -122,7 +118,6 @@ The system MUST provide a timesheet view showing the current user's time entries
 
 #### Scenario: Filter timesheet by date range
 
-@e2e exclude covered in part by tests/vitest/timesheet.spec.js::keeps only entries within [from, to] inclusive and ::returns the Monday–Sunday range containing the reference date (vitest); the displayed range total has no test
 
 - GIVEN the timesheet is open
 - WHEN the user selects a date range (e.g., "This week" or a custom range)
