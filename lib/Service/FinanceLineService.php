@@ -247,7 +247,8 @@ class FinanceLineService {
 	private function write(string $uuid, array $data): int {
 		$scope = $this->systemScope;
 		try {
-			$save = $this->saveOf(uuid: $uuid, data: $data);
+			$objectService = $this->container->get('OCA\\OpenRegister\\Service\\ObjectService');
+			$save          = static fn () => $objectService->saveObject(object: $data, options: self::unvalidatedSave(uuid: $uuid), _rbac: false, _multitenancy: false);
 			if ($scope->available() === true) {
 				$scope->run($save);
 				return 1;
@@ -276,22 +277,6 @@ class FinanceLineService {
 			['line' => $uuid, 'exception' => $error->getMessage()]
 		);
 	}//end logWriteFailure()
-
-	/**
-	 * The silent save of one line, ready to run.
-	 *
-	 * @param string              $uuid The line UUID.
-	 * @param array<string,mixed> $data The line's new data.
-	 *
-	 * @return \Closure
-	 */
-	private function saveOf(string $uuid, array $data): \Closure {
-		$objectService = $this->container->get('OCA\\OpenRegister\\Service\\ObjectService');
-
-		$options       = self::unvalidatedSave(uuid: $uuid);
-
-		return static fn () => $objectService->saveObject(object: $data, options: $options, _rbac: false, _multitenancy: false);
-	}//end saveOf()
 
 	/**
 	 * The options to write one finance line in place: no events, no schema validation.
