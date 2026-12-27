@@ -484,17 +484,23 @@ The board SHALL offer a blocked filter that, when selected, shows only tasks who
 
 #### Scenario: Selecting the blocked filter hides unblocked tasks
 
+@e2e exclude covered by tests/vitest/blockedState.spec.js, describe 'the blocked filter dimension' (vitest)
+
 - **Given** a board holds one blocked task and one task that is not blocked
 - **When** a project member selects the blocked filter
 - **Then** only the blocked task remains visible on the board
 
 #### Scenario: Clearing the blocked filter restores the board
 
+@e2e exclude covered by tests/vitest/blockedState.spec.js, describe 'the blocked filter dimension' (vitest)
+
 - **Given** the blocked filter is selected and only the blocked task is visible
 - **When** a project member clears the blocked filter
 - **Then** both tasks are visible again
 
 #### Scenario: The blocked filter composes with the label filter
+
+@e2e exclude covered by tests/vitest/blockedState.spec.js, describe 'the blocked filter dimension' (vitest)
 
 - **Given** a board holds a blocked task with label "Bug" and a blocked task with label "Feature"
 - **When** a project member selects the blocked filter and the "Bug" label filter
