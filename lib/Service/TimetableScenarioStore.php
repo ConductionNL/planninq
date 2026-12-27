@@ -72,11 +72,6 @@ class TimetableScenarioStore {
 	private const MAX_WISHES = 1000;
 
 	/**
-	 * OpenRegister ObjectService FQCN.
-	 */
-	private const OR_OBJECT_SERVICE = 'OCA\\OpenRegister\\Service\\ObjectService';
-
-	/**
 	 * Constructor.
 	 *
 	 * @param ContainerInterface $container Resolves OpenRegister's ObjectService by name.
@@ -99,7 +94,7 @@ class TimetableScenarioStore {
 	 */
 	public function load(string $id): ?array {
 		try {
-			$object = $this->objectService()->find(
+			$object = $this->objectService(container: $this->container)->find(
 				id: $id,
 				options: new ObjectFindOptions(register: self::REGISTER, schema: self::SCENARIO),
 				_rbac: false
@@ -125,7 +120,7 @@ class TimetableScenarioStore {
 	 */
 	public function save(string $id, array $data): void {
 		unset($data['@self'], $data['id']);
-		$saved = $this->objectService()->saveObject(
+		$saved = $this->objectService(container: $this->container)->saveObject(
 			object: $data,
 			options: new ObjectSaveOptions(target: new ObjectFindTarget(register: self::REGISTER, schema: self::SCENARIO), uuid: $id),
 			_rbac: false
@@ -143,7 +138,7 @@ class TimetableScenarioStore {
 	 * @spec openspec/changes/archive/2026-09-30-timetabling-generator/tasks.md#task-5.2
 	 */
 	public function wishes(): array {
-		$results = $this->objectService()->searchObjectsBySlug(
+		$results = $this->objectService(container: $this->container)->searchObjectsBySlug(
 			target: new RegisterSchemaSlugs(register: self::REGISTER, schema: self::WISH),
 			filters: ['_limit' => self::MAX_WISHES],
 			_rbac: false
@@ -170,7 +165,7 @@ class TimetableScenarioStore {
 	 * @spec openspec/changes/archive/2026-09-30-timetabling-generator/tasks.md#task-6.1
 	 */
 	public function scheduledLessons(string $from, string $to): array {
-		$results = $this->objectService()->searchObjectsBySlug(
+		$results = $this->objectService(container: $this->container)->searchObjectsBySlug(
 			target: new RegisterSchemaSlugs(register: self::REGISTER, schema: self::SESSION),
 			filters: ['status' => 'scheduled', 'startsAt' => ['gte' => $from, 'lte' => $to], '_limit' => TimetableSessionQuery::MAX_LIMIT],
 			_rbac: false
@@ -202,7 +197,7 @@ class TimetableScenarioStore {
 	 * @spec openspec/changes/archive/2026-09-30-timetabling-generator/tasks.md#task-8.1
 	 */
 	public function lessonsFrom(string $source, string $from, string $to): array {
-		$results = $this->objectService()->searchObjectsBySlug(
+		$results = $this->objectService(container: $this->container)->searchObjectsBySlug(
 			target: new RegisterSchemaSlugs(register: self::REGISTER, schema: self::SESSION),
 			filters: ['sourceSystem' => $source, 'startsAt' => ['gte' => $from, 'lte' => $to], '_limit' => TimetableSessionQuery::MAX_LIMIT],
 			_rbac: false
@@ -229,7 +224,7 @@ class TimetableScenarioStore {
 	 * @spec openspec/changes/archive/2026-09-30-timetabling-generator/tasks.md#task-8.1
 	 */
 	public function deleteLesson(string $id): void {
-		$this->objectService()->deleteObject(
+		$this->objectService(container: $this->container)->deleteObject(
 			new ObjectDeletion(uuid: $id, target: new ObjectFindTarget(register: self::REGISTER, schema: self::SESSION)),
 			_rbac: false
 		);

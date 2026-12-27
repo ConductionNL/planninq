@@ -81,14 +81,6 @@ class TimetableSessionService {
 	public const SCHEMA = 'timetableSession';
 
 	/**
-	 * OpenRegister ObjectService FQCN, resolved at runtime so planninq carries no
-	 * compile-time dependency on the openregister package (ADR-022).
-	 *
-	 * @var string
-	 */
-	private const OR_OBJECT_SERVICE = 'OCA\\OpenRegister\\Service\\ObjectService';
-
-	/**
 	 * Seconds a publish window is widened by in the OpenRegister prefilter (offsets differ at the edges).
 	 *
 	 * @var int
@@ -171,7 +163,7 @@ class TimetableSessionService {
 			return $result;
 		}
 
-		$this->objects = $this->objectService();
+		$this->objects = $this->objectService(container: $this->container);
 		foreach ($accepted as $row) {
 			$this->upsertRow(row: $row, result: $result);
 		}
@@ -202,7 +194,7 @@ class TimetableSessionService {
 
 		$result = ['contractVersion' => self::CONTRACT_VERSION, 'sourceSystem' => $sourceSystem, 'published' => 0, 'failed' => []];
 
-		$this->objects = $this->objectService();
+		$this->objects = $this->objectService(container: $this->container);
 		$results       = $this->searchDrafts(sourceSystem: $sourceSystem, window: [$start, $end]);
 
 		foreach ($this->draftsInWindow(results: $results, window: [$start, $end]) as [$id, $data]) {
@@ -381,7 +373,7 @@ class TimetableSessionService {
 	private function read(array $criteria, bool $rbac): array {
 		$query = new TimetableSessionQuery(criteria: $criteria);
 
-		$objectService = $this->objectService();
+		$objectService = $this->objectService(container: $this->container);
 		$results = $objectService->searchObjectsBySlug(
 			target: new RegisterSchemaSlugs(register: self::REGISTER, schema: self::SCHEMA),
 			filters: $query->filters(),
