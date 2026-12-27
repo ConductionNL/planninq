@@ -45,12 +45,18 @@ The system MUST allow users to set a time estimate on a task.
 - AND the task card on the kanban board MUST display the estimate (e.g., "2h 30m")
 
 #### Scenario: Estimate input — accepted formats
+
+@e2e exclude covered by tests/vitest/durationParser.spec.js 'parseDuration — accepted formats' and 'formatDuration' (vitest); storing the value on the task is not tested
+
 - GIVEN a user is entering a time estimate
 - WHEN the user types any of: "2h 30m", "150m", "1.5h", "90", "2h"
 - THEN the system MUST parse the value and store it as an integer number of minutes
 - AND the stored value MUST be displayed back in human-readable format (e.g., 90 → "1h 30m")
 
 #### Scenario: Estimate input — invalid format
+
+@e2e exclude covered by tests/vitest/durationParser.spec.js 'parseDuration — invalid input returns null' (vitest); the inline error and the refused save are not tested
+
 - GIVEN a user is entering a time estimate
 - WHEN the user types an unparseable value (e.g., "lots", "-5", "0")
 - THEN the system MUST show an inline validation error
