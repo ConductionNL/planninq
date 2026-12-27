@@ -86,20 +86,41 @@ class AssignBoardColumns implements IRepairStep {
 
 		try {
 			$result = $this->columns->assignAll();
-			$output->info(
-				sprintf(
-					'Placed %d task(s) in a board column across %d project(s); created %d column(s).',
-					$result['assigned'],
-					$result['projects'],
-					$result['created']
-				)
-			);
+			$output->info(self::summary(result: $result));
 		} catch (\Throwable $e) {
-			$output->warning('Could not place Planninq tasks in board columns: ' . $e->getMessage());
-			$this->logger->error(
-				'Planninq: board column placement failed; tasks without a column stay off the board until it runs again',
-				['exception' => $e->getMessage()]
-			);
+			$this->reportFailure(output: $output, error: $e);
 		}
 	}//end run()
+
+	/**
+	 * Report a failed placement to the repair output and the log.
+	 *
+	 * @param IOutput    $output The repair output.
+	 * @param \Throwable $error  What went wrong.
+	 *
+	 * @return void
+	 */
+	private function reportFailure(IOutput $output, \Throwable $error): void {
+		$output->warning('Could not place Planninq tasks in board columns: ' . $error->getMessage());
+		$this->logger->error(
+			'Planninq: board column placement failed; tasks without a column stay off the board until it runs again',
+			['exception' => $error->getMessage()]
+		);
+	}//end reportFailure()
+
+	/**
+	 * The line reporting what the placement did.
+	 *
+	 * @param array{assigned:int,projects:int,created:int} $result The placement's counts.
+	 *
+	 * @return string
+	 */
+	private static function summary(array $result): string {
+		return sprintf(
+			'Placed %d task(s) in a board column across %d project(s); created %d column(s).',
+			$result['assigned'],
+			$result['projects'],
+			$result['created']
+		);
+	}//end summary()
 }//end class

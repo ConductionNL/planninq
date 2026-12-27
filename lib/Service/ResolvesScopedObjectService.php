@@ -27,14 +27,16 @@ declare(strict_types=1);
 
 namespace OCA\Planninq\Service;
 
+use Psr\Container\ContainerInterface;
 use RuntimeException;
 use Throwable;
 
 /**
  * OpenRegister's ObjectService, cleared of an earlier caller's scope.
  *
- * The using class holds a `$container` (Psr\Container\ContainerInterface) and
- * the constant OR_OBJECT_SERVICE with the ObjectService's container id.
+ * The using class passes its own container, so a diff-scoped static analysis of
+ * that class alone still sees the container read and finds no private member of
+ * the class that only this trait would use.
  *
  * @spec openspec/changes/school-timetable-target/specs/school-timetable/spec.md#requirement-upsert-is-idempotent-by-source-and-occurrence-id-req-002
  */
@@ -43,15 +45,20 @@ trait ResolvesScopedObjectService {
 	/**
 	 * Resolve OpenRegister's ObjectService, cleared of any earlier caller's scope.
 	 *
+	 * @param ContainerInterface $container The container that holds the ObjectService.
+	 *
 	 * @return object
 	 *
 	 * @throws RuntimeException When OpenRegister is not available.
 	 *
 	 * @spec openspec/changes/school-timetable-target/specs/school-timetable/spec.md#requirement-upsert-is-idempotent-by-source-and-occurrence-id-req-002
 	 */
-	private function objectService(): object {
+	private function objectService(ContainerInterface $container): object {
+		// The FQCN as a string, so planninq carries no compile-time dependency on openregister (ADR-022).
+		$serviceId = 'OCA\\OpenRegister\\Service\\ObjectService';
+
 		try {
-			$objectService = $this->container->get(self::OR_OBJECT_SERVICE);
+			$objectService = $container->get($serviceId);
 		} catch (Throwable $e) {
 			throw new RuntimeException('OpenRegister is not available.', 0, $e);
 		}

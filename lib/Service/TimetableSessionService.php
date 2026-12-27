@@ -48,6 +48,9 @@ use Throwable;
  * @spec openspec/changes/school-timetable-target/specs/school-timetable/spec.md#requirement-upsert-is-idempotent-by-source-and-occurrence-id-req-002
  */
 class TimetableSessionService {
+
+	use ResolvesScopedObjectService;
+
 	/**
 	 * The message of each rejection a validated row can still get when written.
 	 */
@@ -55,8 +58,6 @@ class TimetableSessionService {
 		'already-published' => 'This lesson is already published; a later delivery cannot turn it back into a draft.',
 		'save-failed'       => 'OpenRegister did not store this lesson.',
 	];
-
-	use ResolvesScopedObjectService;
 
 	/**
 	 * Contract version of the upsert result and the session shape.
@@ -78,14 +79,6 @@ class TimetableSessionService {
 	 * @var string
 	 */
 	public const SCHEMA = 'timetableSession';
-
-	/**
-	 * OpenRegister ObjectService FQCN, resolved at runtime so planninq carries no
-	 * compile-time dependency on the openregister package (ADR-022).
-	 *
-	 * @var string
-	 */
-	private const OR_OBJECT_SERVICE = 'OCA\\OpenRegister\\Service\\ObjectService';
 
 	/**
 	 * Seconds a publish window is widened by in the OpenRegister prefilter (offsets differ at the edges).
@@ -170,7 +163,7 @@ class TimetableSessionService {
 			return $result;
 		}
 
-		$this->objects = $this->objectService();
+		$this->objects = $this->objectService(container: $this->container);
 		foreach ($accepted as $row) {
 			$this->upsertRow(row: $row, result: $result);
 		}
@@ -201,8 +194,33 @@ class TimetableSessionService {
 
 		$result = ['contractVersion' => self::CONTRACT_VERSION, 'sourceSystem' => $sourceSystem, 'published' => 0, 'failed' => []];
 
-		$this->objects = $this->objectService();
-		$results = $this->objects->searchObjectsBySlug(
+		$this->objects = $this->objectService(container: $this->container);
+		$results       = $this->searchDrafts(sourceSystem: $sourceSystem, window: [$start, $end]);
+
+		foreach ($this->draftsInWindow(results: $results, window: [$start, $end]) as [$id, $data]) {
+			if ($this->publishDraft(id: $id, data: $data) === false) {
+				$result['failed'][] = $id;
+				continue;
+			}
+
+			$result['published']++;
+		}
+
+		return $result;
+	}//end publish()
+
+	/**
+	 * The drafts of one source whose lessons may fall in the window, a day of slack either side.
+	 *
+	 * @param string           $sourceSystem The source system.
+	 * @param array<int,int>   $window       The window's start and end, as timestamps.
+	 *
+	 * @return mixed What the search returned.
+	 */
+	private function searchDrafts(string $sourceSystem, array $window): mixed {
+		[$start, $end] = $window;
+
+		return $this->objects->searchObjectsBySlug(
 			target: new RegisterSchemaSlugs(register: self::REGISTER, schema: self::SCHEMA),
 			filters: [
 				'sourceSystem' => $sourceSystem,
@@ -213,22 +231,24 @@ class TimetableSessionService {
 			],
 			_rbac: false
 		);
+	}//end searchDrafts()
 
-		foreach ($this->draftsInWindow(results: $results, window: [$start, $end]) as [$id, $data]) {
-			$lesson = array_merge(
-				$this->rules->storedFields(data: $data),
-				['status' => 'scheduled', 'importedAt' => (new DateTimeImmutable())->format(DATE_ATOM)]
-			);
-			if ($this->save(data: $lesson, uuid: $id) === null) {
-				$result['failed'][] = $id;
-				continue;
-			}
+	/**
+	 * Turn one draft into a scheduled lesson.
+	 *
+	 * @param mixed               $id   The draft's uuid.
+	 * @param array<string,mixed> $data The draft's data.
+	 *
+	 * @return bool Whether it was saved.
+	 */
+	private function publishDraft(mixed $id, array $data): bool {
+		$lesson = array_merge(
+			$this->rules->storedFields(data: $data),
+			['status' => 'scheduled', 'importedAt' => (new DateTimeImmutable())->format(DATE_ATOM)]
+		);
 
-			$result['published']++;
-		}
-
-		return $result;
-	}//end publish()
+		return $this->save(data: $lesson, uuid: $id) !== null;
+	}//end publishDraft()
 
 	/**
 	 * The trimmed source system, refused when it is empty.
@@ -353,7 +373,7 @@ class TimetableSessionService {
 	private function read(array $criteria, bool $rbac): array {
 		$query = new TimetableSessionQuery(criteria: $criteria);
 
-		$objectService = $this->objectService();
+		$objectService = $this->objectService(container: $this->container);
 		$results = $objectService->searchObjectsBySlug(
 			target: new RegisterSchemaSlugs(register: self::REGISTER, schema: self::SCHEMA),
 			filters: $query->filters(),

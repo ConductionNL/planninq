@@ -23,6 +23,7 @@ declare(strict_types=1);
 namespace OCA\Planninq\Service;
 
 use OCA\Planninq\Service\MailIntake\ImapLogin;
+use OCA\Planninq\Service\MailIntake\ImapQuoting;
 use OCA\Planninq\Service\MailIntake\ImapTransport;
 use OCA\Planninq\Service\MailIntake\IncomingMail;
 use OCA\Planninq\Service\MailIntake\MailboxClient;
@@ -107,7 +108,7 @@ final class ImapClient implements MailboxClient {
 		try {
 			$client->secure(startTls: $startTls);
 			$client->authenticate(username: $login->username, password: $login->password);
-			$client->command(command: 'SELECT '.self::mailbox(name: $login->folder));
+			$client->command(command: 'SELECT '.(new ImapQuoting())->mailbox(name: $login->folder));
 		} catch (Throwable $e) {
 			$client->abort(reason: $e);
 		}
@@ -144,7 +145,7 @@ final class ImapClient implements MailboxClient {
 	 */
 	private function authenticate(string $username, #[SensitiveParameter] string $password): void {
 		$this->command(
-			command: ['LOGIN ', self::astring(value: $username), ' ', self::astring(value: $password)],
+			command: ['LOGIN ', (new ImapQuoting())->astring(value: $username), ' ', (new ImapQuoting())->astring(value: $password)],
 			refusal: 'The mail server refused the login.'
 		);
 		$this->learnCapabilities();
@@ -230,7 +231,7 @@ final class ImapClient implements MailboxClient {
 			throw new RuntimeException('Not a message UID.');
 		}
 
-		$target = self::mailbox(name: $folder);
+		$target = (new ImapQuoting())->mailbox(name: $folder);
 		try {
 			$this->command(command: 'CREATE '.$target);
 		} catch (RuntimeException) {
@@ -428,27 +429,57 @@ final class ImapClient implements MailboxClient {
 			$response = $this->readResponse();
 			$text     = $response['text'];
 			if (str_starts_with($text, $tag.' ') === true) {
-				if (preg_match('/^'.$tag.' OK\b/i', $text) !== 1) {
+				if ($this->completedOk(tag: $tag, text: $text) === false) {
 					throw new RuntimeException($refusal);
 				}
 
-				$this->noteCapabilities(text: $text);
 				return $untagged;
 			}
 
-			if (preg_match('/^\* BYE\b/i', $text) === 1 && $command !== 'LOGOUT') {
-				throw new RuntimeException('The mail server closed the session.');
-			}
-
-			if (preg_match('/^\* (\d+) EXISTS\b/i', $text, $match) === 1) {
-				$this->exists = (int)$match[1];
-			}
-
+			$this->watchSession(text: $text, closing: ($command === 'LOGOUT'));
 			if (str_starts_with($text, '* ') === true) {
 				$untagged[] = $response;
 			}
 		}
 	}//end command()
+
+	/**
+	 * Whether a tagged completion line says OK; the capabilities it carries are noted.
+	 *
+	 * @param string $tag  The command's tag.
+	 * @param string $text The tagged line.
+	 *
+	 * @return bool
+	 */
+	private function completedOk(string $tag, string $text): bool {
+		if (preg_match('/^'.$tag.' OK\b/i', $text) !== 1) {
+			return false;
+		}
+
+		$this->noteCapabilities(text: $text);
+
+		return true;
+	}//end completedOk()
+
+	/**
+	 * Read what an untagged line says about the session: a BYE ends it, an EXISTS sets the message count.
+	 *
+	 * @param string $text    The untagged line.
+	 * @param bool   $closing Whether the command being answered is the LOGOUT that asks for the BYE.
+	 *
+	 * @return void
+	 *
+	 * @throws RuntimeException When the server says BYE unasked.
+	 */
+	private function watchSession(string $text, bool $closing): void {
+		if (preg_match('/^\* BYE\b/i', $text) === 1 && $closing === false) {
+			throw new RuntimeException('The mail server closed the session.');
+		}
+
+		if (preg_match('/^\* (\d+) EXISTS\b/i', $text, $match) === 1) {
+			$this->exists = (int)$match[1];
+		}
+	}//end watchSession()
 
 	/**
 	 * Send a tagged command, waiting for the server's go-ahead before each literal.
@@ -523,45 +554,4 @@ final class ImapClient implements MailboxClient {
 
 		return $words;
 	}//end words()
-
-	/**
-	 * An IMAP astring: a quoted string, or a literal when the value cannot be quoted.
-	 *
-	 * @param string $value The value.
-	 *
-	 * @return string|array{literal:string}
-	 */
-	private static function astring(#[SensitiveParameter] string $value): string|array {
-		if (preg_match('/^[\x20-\x7e]*$/', $value) === 1) {
-			return '"'.str_replace(['\\', '"'], ['\\\\', '\\"'], $value).'"';
-		}
-
-		return ['literal' => $value];
-	}//end astring()
-
-	/**
-	 * A mailbox name as IMAP wants it: modified UTF-7 (RFC 3501 section 5.1.3), quoted.
-	 *
-	 * @param string $name The folder name in UTF-8.
-	 *
-	 * @return string
-	 *
-	 * @throws RuntimeException When the name holds a line break.
-	 */
-	private static function mailbox(string $name): string {
-		if ($name === '' || preg_match('/[\r\n\x00]/', $name) === 1) {
-			throw new RuntimeException('Not a folder name.');
-		}
-
-		if (strcasecmp($name, 'INBOX') === 0) {
-			return 'INBOX';
-		}
-
-		$encoded = str_replace('&', '&-', $name);
-		if (preg_match('/^[\x20-\x7e]*$/', $name) !== 1) {
-			$encoded = (string)mb_convert_encoding($name, 'UTF7-IMAP', 'UTF-8');
-		}
-
-		return '"'.str_replace(['\\', '"'], ['\\\\', '\\"'], $encoded).'"';
-	}//end mailbox()
 }//end class

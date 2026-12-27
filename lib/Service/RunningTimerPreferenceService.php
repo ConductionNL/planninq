@@ -128,24 +128,50 @@ class RunningTimerPreferenceService {
 			return null;
 		}
 
-		$task      = $value['task'] ?? null;
-		$startedAt = $value['startedAt'] ?? null;
-		if (is_string($task) === false || is_string($startedAt) === false) {
-			return null;
-		}
-
-		$task = trim($task);
-		if ($task === '' || strlen($task) > self::MAX_TASK_LENGTH || preg_match('/^[A-Za-z0-9_-]+$/', $task) !== 1) {
-			return null;
-		}
-
-		$started = $this->instant(value: trim($startedAt));
-		if ($started === null) {
+		$task    = $this->validTask(value: $value['task'] ?? null);
+		$started = $this->validStart(value: $value['startedAt'] ?? null);
+		if ($task === null || $started === null) {
 			return null;
 		}
 
 		return ['task' => $task, 'startedAt' => $started];
 	}//end normalise()
+
+	/**
+	 * A valid task id, trimmed, or null.
+	 *
+	 * @param mixed $value The value as given.
+	 *
+	 * @return string|null
+	 */
+	private function validTask(mixed $value): ?string {
+		if (is_string($value) === false) {
+			return null;
+		}
+
+		$task = trim($value);
+		// The pattern needs at least one character, so an empty id fails it too.
+		if (strlen($task) > self::MAX_TASK_LENGTH || preg_match('/^[A-Za-z0-9_-]+$/', $task) !== 1) {
+			return null;
+		}
+
+		return $task;
+	}//end validTask()
+
+	/**
+	 * A valid start instant in ATOM form, or null.
+	 *
+	 * @param mixed $value The value as given.
+	 *
+	 * @return string|null
+	 */
+	private function validStart(mixed $value): ?string {
+		if (is_string($value) === false) {
+			return null;
+		}
+
+		return $this->instant(value: trim($value));
+	}//end validStart()
 
 	/**
 	 * An ISO 8601 date-time with an offset, in ATOM form, or null.
