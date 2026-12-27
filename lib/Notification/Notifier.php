@@ -123,7 +123,7 @@ class Notifier implements INotifier {
 				$notification->setLink($this->filesLink(path: (string)($parameters['path'] ?? '')));
 				break;
 			case 'project_export_failed':
-				$notification->setParsedSubject($this->failedSubject(l: $l, project: $project, reason: (string)($parameters['reason'] ?? '')));
+				$notification->setParsedSubject($this->failedSubject(l: $l, parameters: $parameters));
 				break;
 			default:
 				throw new UnknownNotificationException();
@@ -133,14 +133,15 @@ class Notifier implements INotifier {
 	/**
 	 * The subject of a failed export: the project and the reason in the user's words.
 	 *
-	 * @param IL10N  $l       The translator.
-	 * @param string $project The project's name.
-	 * @param string $reason  The failure's reason code.
+	 * @param IL10N               $l          The translator.
+	 * @param array<string,mixed> $parameters The notification's subject parameters: `project` and `reason`.
 	 *
 	 * @return string
 	 */
-	private function failedSubject(IL10N $l, string $project, string $reason): string {
-		return $l->t('Export of %1$s failed: %2$s', [$project, $this->reason(l: $l, reason: $reason)]);
+	private function failedSubject(IL10N $l, array $parameters): string {
+		$reason = $this->reason(l: $l, reason: (string)($parameters['reason'] ?? ''));
+
+		return $l->t('Export of %1$s failed: %2$s', [(string)($parameters['project'] ?? ''), $reason]);
 	}//end failedSubject()
 
 	/**

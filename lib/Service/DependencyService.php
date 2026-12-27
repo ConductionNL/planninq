@@ -242,7 +242,7 @@ class DependencyService {
 			$edge    = ['blocker' => $link['blocker'], 'blocked' => $link['blocked'], 'type' => $link['type']];
 			$outcome = $this->graph->importOutcome(edges: $edges, edge: $edge);
 			if ($outcome === 'created') {
-				$this->saveImported(objectService: $objectService, edge: $edge, projectId: $projectId);
+				$this->saveImported(objectService: $objectService, edge: ($edge + ['project' => $projectId]));
 				$edges[] = $edge;
 			}
 
@@ -257,15 +257,14 @@ class DependencyService {
 	/**
 	 * Save one imported link as a dependency of the project.
 	 *
-	 * @param object                                           $objectService OpenRegister's object service.
-	 * @param array{blocker:string,blocked:string,type:string} $edge          The link.
-	 * @param string                                           $projectId     The project UUID.
+	 * @param object                                                            $objectService OpenRegister's object service.
+	 * @param array{blocker:string,blocked:string,type:string,project:string} $edge          The link, with its project.
 	 *
 	 * @return void
 	 */
-	private function saveImported(object $objectService, array $edge, string $projectId): void {
+	private function saveImported(object $objectService, array $edge): void {
 		$objectService->saveObject(
-			object: $edge + ['project' => $projectId],
+			object: $edge,
 			options: new ObjectSaveOptions(target: new ObjectFindTarget(register: self::REGISTER, schema: self::SCHEMA)),
 			_rbac: false
 		);

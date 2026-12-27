@@ -136,7 +136,7 @@ class ForgeLinkIdRepair {
 		}
 
 		try {
-			$this->rewrite(step: $step);
+			$this->rewrite(objectService: $this->container->get('OCA\\OpenRegister\\Service\\ObjectService'), step: $step);
 		} catch (\Throwable $e) {
 			$this->logger->warning('Planninq: could not rewrite a forge id', ['object' => $step['id'], 'exception' => $e->getMessage()]);
 			return false;
@@ -151,12 +151,13 @@ class ForgeLinkIdRepair {
 	/**
 	 * Write the canonical forge id onto one link, silently.
 	 *
-	 * @param array{id:string,from:string,to:string,collides:bool,data:array<string,mixed>} $step One entry of plan().
+	 * @param object                                                                        $objectService OpenRegister's ObjectService.
+	 * @param array{id:string,from:string,to:string,collides:bool,data:array<string,mixed>} $step          One entry of plan().
 	 *
 	 * @return void
 	 */
-	private function rewrite(array $step): void {
-		$this->container->get('OCA\\OpenRegister\\Service\\ObjectService')->saveObject(
+	private function rewrite(object $objectService, array $step): void {
+		$objectService->saveObject(
 			object: ['externalId' => $step['to']] + $step['data'],
 			options: new ObjectSaveOptions(
 				target: new ObjectFindTarget(
