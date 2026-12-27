@@ -87,7 +87,7 @@ class BackfillProjectTemplateFlag implements IRepairStep {
 		}
 
 		try {
-			$written = $this->backfill();
+			$written = $this->backfill(objectService: $this->container->get('OCA\\OpenRegister\\Service\\ObjectService'));
 			$output->info(sprintf('Marked %d project(s) as not a template.', $written));
 		} catch (\Throwable $e) {
 			$this->reportFailure(output: $output, error: $e);
@@ -113,11 +113,12 @@ class BackfillProjectTemplateFlag implements IRepairStep {
 	/**
 	 * Write the flag on every project that lacks it.
 	 *
+	 * @param object $objectService OpenRegister's ObjectService.
+	 *
 	 * @return int The number of projects written.
 	 */
-	private function backfill(): int {
-		$objectService = $this->container->get('OCA\\OpenRegister\\Service\\ObjectService');
-		$written       = 0;
+	private function backfill(object $objectService): int {
+		$written = 0;
 		foreach ($this->membership->rows(schema: 'project', filters: []) as $project) {
 			if (isset($project['data']['isTemplate']) === true) {
 				continue;

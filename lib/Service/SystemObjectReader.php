@@ -80,7 +80,12 @@ final class SystemObjectReader {
 		}
 
 		try {
-			$entity = $this->lookup(schema: $schema, id: $id);
+			$entity = $this->container->get('OCA\\OpenRegister\\Service\\ObjectService')->find(
+				id: $id,
+				options: new ObjectFindOptions(register: self::REGISTER, schema: $schema, render: false, audit: false),
+				_rbac: false,
+				_multitenancy: false
+			);
 		} catch (\Throwable $e) {
 			$this->logger->debug(
 				'Planninq: could not read a planninq object as the system',
@@ -89,32 +94,24 @@ final class SystemObjectReader {
 			return null;
 		}
 
-		return $entity;
+		return $this->inSchema(entity: $entity, schema: $schema);
 	}//end find()
 
 	/**
-	 * The object as the system reads it, or null when it is absent or of another schema.
+	 * The entity, or null when it is absent or of another schema.
 	 *
-	 * @param string $schema The schema slug.
-	 * @param string $id     The identifier.
+	 * @param object|null $entity The object OpenRegister returned.
+	 * @param string      $schema The schema slug it must belong to.
 	 *
 	 * @return object|null
-	 *
-	 * @throws \Throwable When OpenRegister cannot be reached or refuses the read.
 	 */
-	private function lookup(string $schema, string $id): ?object {
-		$entity = $this->container->get('OCA\\OpenRegister\\Service\\ObjectService')->find(
-			id: $id,
-			options: new ObjectFindOptions(register: self::REGISTER, schema: $schema, render: false, audit: false),
-			_rbac: false,
-			_multitenancy: false
-		);
+	private function inSchema(?object $entity, string $schema): ?object {
 		if ($entity === null || $this->scopeResolver()->isObjectOfSchema(entity: $entity, schema: $schema) === false) {
 			return null;
 		}
 
 		return $entity;
-	}//end lookup()
+	}//end inSchema()
 
 	/**
 	 * One planninq object of this schema as its own uuid and its data, or null.
