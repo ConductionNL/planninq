@@ -21,7 +21,7 @@ A project member MUST be able to mark a task as an epic, which SHALL store `issu
 - **GIVEN** a project member on a task of project A, and an epic in project B
 - **WHEN** they open the Epic field
 - **THEN** the epic of project B is not offered
-- @e2e exclude covered by tests/vitest/roadmapHelpers.spec.js ('offers only this project\'s epics, never the task itself', vitest, seen failing with the project filter removed)
+@e2e exclude covered by tests/vitest/roadmapHelpers.spec.js ('offers only this project\'s epics, never the task itself', vitest, seen failing with the project filter removed)
 
 ### Requirement: A project member can see the project's releases and epics on a roadmap
 

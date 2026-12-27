@@ -39,7 +39,7 @@ A task MUST be able to reference at most one release of its own project, and a p
 - **GIVEN** a project member on a task of project A, and a release "Version 9" in project B
 - **WHEN** they open the Release field
 - **THEN** "Version 9" is not offered
-- @e2e exclude covered by tests/vitest/roadmapHelpers.spec.js ('offers only this project\'s planned releases, plus the current one', vitest, seen failing with the project filter removed)
+@e2e exclude covered by tests/vitest/roadmapHelpers.spec.js ('offers only this project\'s planned releases, plus the current one', vitest, seen failing with the project filter removed)
 
 ### Requirement: A project member can mark a release as released
 
