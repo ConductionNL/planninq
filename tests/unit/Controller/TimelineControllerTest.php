@@ -369,6 +369,42 @@ class TimelineControllerTest extends TestCase {
 	}//end testTimelineEndpointWritesNothing()
 
 	/**
+	 * The timeline reads the project, its tasks and the dependencies once each, whatever the task count:
+	 * a hundred tasks cost the same OpenRegister calls as three.
+	 *
+	 * @return void
+	 */
+	public function testTheNumberOfReadsDoesNotGrowWithTheTasks(): void {
+		$this->setUser('alice');
+		$calls = [];
+		foreach ([3, 100] as $count) {
+			$tasks = [];
+			$edges = [];
+			for ($index = 0; $index < $count; $index++) {
+				$tasks[] = ['@self' => ['id' => 't' . $index], 'title' => 'T', 'status' => 'open', 'startDate' => '2026-01-01', 'dueDate' => '2026-01-02'];
+				$edges[] = ['@self' => ['id' => 'e' . $index], 'blocker' => 't' . $index, 'blocked' => 't' . ($index + 1)];
+			}
+
+			$objectService = $this->makeObjectService(projectsById: ['p1' => ['members' => ['alice']]], projectTasks: $tasks, edges: $edges);
+			$container     = $this->createMock(type: ContainerInterface::class);
+			$container->method('get')->willReturn($objectService);
+			$controller = new TimelineController(
+				request: $this->request,
+				userSession: $this->userSession,
+				container: $container,
+				logger: $this->logger,
+			);
+
+			$data = (array)$controller->forProject(projectId: 'p1')->getData();
+			self::assertCount($count, $data['tasks']);
+			$calls[$count] = count($objectService->calls);
+		}
+
+		self::assertSame($calls[3], $calls[100]);
+		self::assertLessThanOrEqual(8, $calls[100]);
+	}//end testTheNumberOfReadsDoesNotGrowWithTheTasks()
+
+	/**
 	 * A [from, to] window excludes scheduled tasks that fall entirely outside
 	 * it, while unscheduled tasks are always returned.
 	 *
