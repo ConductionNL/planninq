@@ -226,7 +226,6 @@ Date comparison MUST use date-only values (ignore time component) to align with 
 
 #### Scenario: Task with no due date
 
-@e2e exclude covered by tests/vitest/dueDateStatus.spec.js::returns null when dueDate is undefined (vitest: no due date answers null)
 
 - GIVEN a task has no `dueDate` set (null or undefined)
 - WHEN `dueDateStatus` is called with the task
@@ -234,7 +233,6 @@ Date comparison MUST use date-only values (ignore time component) to align with 
 
 #### Scenario: Task due date far in the future
 
-@e2e exclude covered by tests/vitest/dueDateStatus.spec.js::returns null when due date is 5 days away (vitest: five days out answers null)
 
 - GIVEN a task has `dueDate` set to 5 days from today
 - WHEN `dueDateStatus` is called with the task
@@ -242,7 +240,6 @@ Date comparison MUST use date-only values (ignore time component) to align with 
 
 #### Scenario: Task due date approaching
 
-@e2e exclude covered by tests/vitest/dueDateStatus.spec.js::returns "approaching" when due date is tomorrow (vitest: tomorrow answers approaching)
 
 - GIVEN a task has `dueDate` set to tomorrow
 - WHEN `dueDateStatus` is called with the task
@@ -250,7 +247,6 @@ Date comparison MUST use date-only values (ignore time component) to align with 
 
 #### Scenario: Task due date is today
 
-@e2e exclude covered by tests/vitest/dueDateStatus.spec.js::returns "approaching" when due date is today (vitest: today answers approaching)
 
 - GIVEN a task has `dueDate` set to today
 - WHEN `dueDateStatus` is called with the task
@@ -258,7 +254,6 @@ Date comparison MUST use date-only values (ignore time component) to align with 
 
 #### Scenario: Task due date exactly 2 days away
 
-@e2e exclude covered by tests/vitest/dueDateStatus.spec.js::returns "approaching" when due date is exactly 2 days away (vitest: two days out answers approaching)
 
 - GIVEN a task has `dueDate` set to exactly 2 days from today
 - WHEN `dueDateStatus` is called with the task
@@ -266,7 +261,6 @@ Date comparison MUST use date-only values (ignore time component) to align with 
 
 #### Scenario: Task is overdue
 
-@e2e exclude covered by tests/vitest/dueDateStatus.spec.js::returns "overdue" when due date is yesterday (vitest: yesterday answers overdue)
 
 - GIVEN a task has `dueDate` set to yesterday
 - WHEN `dueDateStatus` is called with the task
@@ -283,7 +277,6 @@ The badge MUST use Nextcloud theming CSS variables for colors to ensure consiste
 
 #### Scenario: Approaching task shows yellow badge
 
-@e2e exclude covered by tests/vitest/taskCardDueBadge.spec.js::Approaching task shows yellow badge (vitest: the card's badge computed reads Due soon in the warning variant; the rendered chip is not tested)
 
 - GIVEN a task has `dueDate` set to tomorrow
 - WHEN the task card is rendered on the kanban board
@@ -291,7 +284,6 @@ The badge MUST use Nextcloud theming CSS variables for colors to ensure consiste
 
 #### Scenario: Overdue task shows red badge
 
-@e2e exclude covered by tests/vitest/taskCardDueBadge.spec.js::Overdue task shows red badge (vitest: the card's badge computed reads Overdue in the error variant; the rendered chip is not tested)
 
 - GIVEN a task has `dueDate` set to 3 days ago
 - WHEN the task card is rendered on the kanban board
@@ -299,7 +291,6 @@ The badge MUST use Nextcloud theming CSS variables for colors to ensure consiste
 
 #### Scenario: Normal task shows no badge
 
-@e2e exclude covered by tests/vitest/taskCardDueBadge.spec.js::Normal task shows no badge (vitest: the card's badge status is null and its text empty; the rendered card is not tested)
 
 - GIVEN a task has `dueDate` set to 10 days from now
 - WHEN the task card is rendered on the kanban board
@@ -307,7 +298,6 @@ The badge MUST use Nextcloud theming CSS variables for colors to ensure consiste
 
 #### Scenario: Task without due date shows no badge
 
-@e2e exclude covered by tests/vitest/taskCardDueBadge.spec.js::Task without due date shows no badge (vitest: the card's badge status is null and its text empty; the rendered card is not tested)
 
 - GIVEN a task has no `dueDate`
 - WHEN the task card is rendered on the kanban board
@@ -321,7 +311,6 @@ day it is scheduled for.
 
 #### Scenario: Seven day columns are shown
 
-@e2e exclude covered by tests/vitest/weekGrouping.spec.js 'returns the seven Monday to Sunday keys of the week' (vitest); the one-screen layout is not tested
 
 - **Given** a project with tasks
 - **When** a user opens the week view
@@ -343,7 +332,6 @@ day it is scheduled for.
 
 #### Scenario: A task without a day is shown as unscheduled
 
-@e2e exclude covered by tests/vitest/weekGrouping.spec.js 'buckets a task without a due date as unscheduled' (vitest); the rendered Unscheduled area is not tested
 
 - **Given** a task of the project has no due date
 - **When** a user opens the week view
@@ -364,7 +352,6 @@ Nextcloud user id, and the mark SHALL be distinguishable without relying on colo
 
 #### Scenario: A task assigned to the current user is marked
 
-@e2e exclude covered by tests/vitest/weekView.spec.js, describe 'isAssignedToUser' (vitest); the rendered mark is not tested
 
 - **Given** a task of the project is assigned to the current user and falls on Tuesday of the current week
 - **When** the current user opens the week view
@@ -397,7 +384,6 @@ fails.
 
 #### Scenario: Dragging a task to another day moves it
 
-@e2e exclude covered by tests/vitest/weekView.spec.js 'writes the target day as the due date' (vitest); the drag gesture is not tested
 
 - **Given** a task of the project is shown in the Monday column of the week view
 - **When** a user drags the card and drops it on the Wednesday column
@@ -430,7 +416,6 @@ fails.
 
 #### Scenario: A task without a day can be scheduled by dragging
 
-@e2e exclude covered by tests/vitest/weekView.spec.js 'schedules an unscheduled task on the day it is dropped on' (vitest); the drag gesture is not tested
 
 - **Given** a task of the project is shown in the "Unscheduled" area of the week view
 - **When** a user drags the card and drops it on the Thursday column
@@ -449,7 +434,6 @@ The system SHALL store an optional free-text reason on a task, readable back thr
 
 #### Scenario: Reason is optional
 
-@e2e exclude covered in part by tests/vitest/blockedState.spec.js::blocks without a reason when none or only spaces were entered (vitest: the write carries no reason); the stored object is not read back
 
 - **Given** a task exists on a board
 - **When** a project member sets the task's status to `blocked` and enters no reason
@@ -458,7 +442,6 @@ The system SHALL store an optional free-text reason on a task, readable back thr
 
 #### Scenario: A task that is not blocked has no reason shown
 
-@e2e exclude covered by tests/vitest/blockedState.spec.js::is null for a task that is not blocked, even with a leftover reason (vitest: no mark and no reason line); the rendered card has no test
 
 - **Given** a task has `status: "open"` and a leftover `blockedReason` value
 - **When** a project member opens the board
@@ -477,7 +460,6 @@ The board SHALL show the blocked reason on the task's card without the task bein
 
 #### Scenario: A long reason is truncated but fully readable
 
-@e2e exclude covered in part by tests/vitest/blockedState.spec.js::shortens a long reason and keeps the full text (vitest: the mark carries a shortened line and the full text); the rendered tooltip has no test
 
 - **Given** a task on the board has a blocked reason longer than the card's reason line
 - **When** a project member opens the board
@@ -496,7 +478,6 @@ The board SHALL offer a blocked filter that, when selected, shows only tasks who
 
 #### Scenario: Selecting the blocked filter hides unblocked tasks
 
-@e2e exclude covered by tests/vitest/blockedState.spec.js, describe 'the blocked filter dimension' (vitest)
 
 - **Given** a board holds one blocked task and one task that is not blocked
 - **When** a project member selects the blocked filter
@@ -504,7 +485,6 @@ The board SHALL offer a blocked filter that, when selected, shows only tasks who
 
 #### Scenario: Clearing the blocked filter restores the board
 
-@e2e exclude covered by tests/vitest/blockedState.spec.js, describe 'the blocked filter dimension' (vitest)
 
 - **Given** the blocked filter is selected and only the blocked task is visible
 - **When** a project member clears the blocked filter
@@ -512,7 +492,6 @@ The board SHALL offer a blocked filter that, when selected, shows only tasks who
 
 #### Scenario: The blocked filter composes with the label filter
 
-@e2e exclude covered by tests/vitest/blockedState.spec.js::composes with the label filter (vitest: the blocked filter and a label filter narrow the same task list)
 
 - **Given** a board holds a blocked task with label "Bug" and a blocked task with label "Feature"
 - **When** a project member selects the blocked filter and the "Bug" label filter
@@ -526,7 +505,6 @@ The board SHALL offer a blocked filter that, when selected, shows only tasks who
 
 #### Scenario: The blocked filter shows an empty board when nothing is blocked
 
-@e2e exclude covered in part by tests/vitest/blockedState.spec.js::matches nothing on a board without blocked tasks (vitest: the filter returns no tasks); the rendered empty state has no test
 
 - **Given** no task on the board has `status: "blocked"`
 - **When** a project member selects the blocked filter
@@ -539,7 +517,6 @@ The task detail surface SHALL let a project member set a task's status to `block
 
 #### Scenario: A member blocks a task from the detail surface
 
-@e2e exclude covered in part by tests/vitest/taskBlockedSection.spec.js::saves the switch and the reason through the store and hands the saved task to the parent (vitest); the board after a reload has no test
 
 - **Given** a project member has a task's detail surface open
 - **When** the member marks the task blocked and enters the reason "waiting on design" and saves
@@ -563,7 +540,6 @@ The task detail surface SHALL let a project member set a task's status to `block
 
 #### Scenario: A failed save leaves the stored state unchanged
 
-@e2e exclude covered by tests/vitest/blockedState.spec.js::puts the previous status and reason back when the write is refused and tests/vitest/taskBlockedSection.spec.js::tells the person and emits nothing when the save is refused (vitest)
 
 - **Given** a project member marks a task blocked and saves
 - **When** the write to the object store fails
