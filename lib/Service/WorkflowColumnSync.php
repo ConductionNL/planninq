@@ -121,7 +121,7 @@ class WorkflowColumnSync {
 				$counts['projects']++;
 			} catch (Throwable $e) {
 				$counts['failed']++;
-				$this->logProjectFailure(workflowId: $workflowId, projectId: $projectId, error: $e);
+				$this->logProjectFailure(error: $e, context: ['workflow' => $workflowId, 'project' => $projectId]);
 			}
 		}
 
@@ -131,16 +131,15 @@ class WorkflowColumnSync {
 	/**
 	 * Log a project that could not be brought in step with its workflow.
 	 *
-	 * @param string    $workflowId The workflow.
-	 * @param string    $projectId  The project.
-	 * @param Throwable $error      What went wrong.
+	 * @param Throwable           $error   What went wrong.
+	 * @param array<string,mixed> $context The `workflow` and `project` ids to log.
 	 *
 	 * @return void
 	 */
-	private function logProjectFailure(string $workflowId, string $projectId, Throwable $error): void {
+	private function logProjectFailure(Throwable $error, array $context): void {
 		$this->logger->error(
 			'Planninq: could not bring a project in step with its workflow',
-			['workflow' => $workflowId, 'project' => $projectId, 'exception' => $error->getMessage()]
+			$context + ['exception' => $error->getMessage()]
 		);
 	}//end logProjectFailure()
 
