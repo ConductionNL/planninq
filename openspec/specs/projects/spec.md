@@ -151,6 +151,7 @@ Project creation MUST be implemented as a modal dialog (`NcDialog`), not a separ
 - THEN `ProjectCreationDialog.vue` MUST open as a modal over the current view
 
 #### Scenario: Create project — field validation
+@e2e exclude covered by tests/vitest/projectCreationDialogStates.spec.js::shows "Title is required" and keeps Create disabled when the title was left empty and ::enables Create, with no error, once a title is given (vitest)
 - GIVEN the creation dialog is open
 - WHEN the user submits without a title
 - THEN the form MUST display an inline validation error: "Title is required"
@@ -164,6 +165,7 @@ Project creation MUST be implemented as a modal dialog (`NcDialog`), not a separ
 - AND on success the dialog MUST close and the router MUST navigate to `/projects/{newId}`
 
 #### Scenario: Create project — loading state
+@e2e exclude covered by tests/vitest/projectCreationDialogStates.spec.js::shows a spinner, disables Create and Cancel, and refuses to close (vitest)
 - GIVEN the user has clicked "Create" in the dialog
 - WHILE the OpenRegister requests are in-flight
 - THEN the submit button MUST show a loading spinner and be disabled
@@ -234,6 +236,7 @@ All async operations in the project store MUST surface loading and error states 
 - AND the "New project" button MUST remain enabled during loading
 
 #### Scenario: Error state on list fetch
+@e2e exclude covered in part by tests/vitest/projectsStoreFetchProjectsError.spec.js::sets error and returns no projects when the server refuses (vitest: the store keeps the error and an empty list, and a retry clears it); the rendered empty content with its Retry button and the console log have no test
 - GIVEN the OpenRegister API returns an error
 - WHEN the project list tries to render
 - THEN the view MUST show `NcEmptyContent` with an error message and a "Retry" button
