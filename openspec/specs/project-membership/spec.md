@@ -11,7 +11,7 @@ The `project` schema MUST allow a read only to a user listed in its `members`, `
 
 #### Scenario: A non-member does not see the project
 
-@e2e exclude covered in part by tests/vitest/projectRole.spec.js::keeps a project shared with the caller's group in the list (vitest: canSeeProject is false for a user on no list and no group); the project list as rendered and the empty task read have no test
+@e2e exclude covered in part by tests/vitest/projectRole.spec.js::keeps a project shared with the caller's group in the list (vitest: the frontend filter canSeeProject is false for a user on no list and no group); the server-side read restriction on the project and task schemas (OpenRegister refusing the object API read), the project list as rendered and the empty task read have no test
 
 - **GIVEN** project "Vergunningen" has members Anna and Bram
 - **WHEN** Carla, who is on no list of that project and is not an admin, lists projects
