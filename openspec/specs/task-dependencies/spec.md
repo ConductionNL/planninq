@@ -22,13 +22,13 @@ The system MUST allow project members to link two tasks of the same project with
 - AND both tasks' dependency lists MUST no longer show it
 
 #### Scenario: Cross-project dependency rejected
-@e2e exclude API validation contract, covered by Newman 422 assertion
+@e2e exclude covered by tests/unit/Service/DependencyServiceTest.php::testCreateRejectsCrossProject (phpunit: a create across two projects is refused with a validation error naming the same-project rule)
 - GIVEN a task in Project A and a task in Project B
 - WHEN a dependency between them is submitted
 - THEN the system MUST reject it with a validation error
 
 #### Scenario: Non-member cannot create dependencies
-@e2e exclude API permission contract, covered by Newman 403 assertion
+@e2e exclude covered in part by tests/unit/Service/DependencyServiceTest.php::testCreateRejectsNonMember (phpunit: a create by a non-member is refused with the forbidden code); the delete endpoint's refusal has no test
 - GIVEN a user who is not a member of the tasks' project
 - WHEN that user calls the dependency create or delete endpoint
 - THEN the system MUST reject the request (authorization error)
@@ -44,20 +44,20 @@ The system MUST reject, server-side, any dependency that would make a project's 
 - AND no edge MUST be stored
 
 #### Scenario: Transitive cycle rejected with path
-@e2e exclude graph validation contract, covered by Newman 422-with-path assertion
+@e2e exclude covered by tests/unit/Service/DependencyServiceTest.php::testCreateRejectsCycleWithPath (phpunit: the create is refused, the message names the cycle and the tasks on it, and no edge is stored) and ::testTransitiveCycleReportsPath (the path C → A → B → C)
 - GIVEN edges A → B and B → C exist
 - WHEN an edge C → A is submitted (A blocked by C reaching back)
 - THEN the system MUST reject it
 - AND the error MUST name the path that would close the cycle (e.g. "A → B → C → A")
 
 #### Scenario: Self and duplicate edges rejected
-@e2e exclude input validation, covered by PHPUnit on DependencyService
+@e2e exclude covered by tests/unit/Service/DependencyServiceTest.php::testCreateRejectsSelfEdge and ::testCreateRejectsDuplicate (phpunit: each is refused with a validation error)
 - GIVEN a task "A" and an existing edge A → B
 - WHEN an edge A → A or a second identical edge A → B is submitted
 - THEN each MUST be rejected with a validation error
 
 #### Scenario: Diamond dependency is allowed
-@e2e exclude graph validation contract, covered by PHPUnit on DependencyService
+@e2e exclude covered in part by tests/unit/Service/DependencyServiceTest.php::testDiamondIsNotACycle (phpunit: neither B → D nor C → D forms a cycle); that the create endpoint then saves both edges is only tested for a plain legal edge (::testCreateSavesLegalEdge)
 - GIVEN edges A → B and A → C exist
 - WHEN edges B → D and C → D are submitted
 - THEN both MUST be accepted (two paths to D form no cycle)
