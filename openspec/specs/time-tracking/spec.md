@@ -46,12 +46,16 @@ The system MUST allow users to set a time estimate on a task.
 
 #### Scenario: Estimate input — accepted formats
 
+@e2e exclude covered in part by tests/vitest/durationParser.spec.js::parses "2h 30m" to 150 minutes and its sibling cases for 150m, 1.5h, 90 and 2h, and ::formats 90 as "1h 30m" (vitest: each accepted input parses to minutes and minutes format back); the stored estimate is not read back
+
 - GIVEN a user is entering a time estimate
 - WHEN the user types any of: "2h 30m", "150m", "1.5h", "90", "2h"
 - THEN the system MUST parse the value and store it as an integer number of minutes
 - AND the stored value MUST be displayed back in human-readable format (e.g., 90 → "1h 30m")
 
 #### Scenario: Estimate input — invalid format
+
+@e2e exclude covered in part by tests/vitest/durationParser.spec.js::returns null for %p (vitest: lots, -5 and 0 do not parse); the inline error and the refused save have no test
 
 - GIVEN a user is entering a time estimate
 - WHEN the user types an unparseable value (e.g., "lots", "-5", "0")
@@ -104,6 +108,8 @@ The system MUST provide a timesheet view showing the current user's time entries
 
 #### Scenario: View my timesheet
 
+@e2e exclude covered in part by tests/vitest/timesheet.spec.js::groups by date, newest first, with per-day totals (vitest); the weekly total and the rendered rows have no test
+
 - GIVEN a user has logged time on multiple tasks
 - WHEN the user opens the Timesheet view
 - THEN the system MUST show all entries grouped by date (newest first)
@@ -112,6 +118,8 @@ The system MUST provide a timesheet view showing the current user's time entries
 - AND a weekly total MUST be shown for the current view
 
 #### Scenario: Filter timesheet by date range
+
+@e2e exclude covered in part by tests/vitest/timesheet.spec.js::keeps only entries within [from, to] inclusive and ::returns the Monday–Sunday range containing the reference date (vitest); the displayed range total has no test
 
 - GIVEN the timesheet is open
 - WHEN the user selects a date range (e.g., "This week" or a custom range)
