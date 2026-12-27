@@ -113,10 +113,21 @@ class ProjectReviewListener implements IEventListener {
 			return;
 		}
 
+		$this->afterReview(change: $change);
+	}//end handle()
+
+	/**
+	 * Give a project its board once a review has made it active.
+	 *
+	 * @param array{to: mixed, reviewing: bool, projectId: string} $change The status change the save made.
+	 *
+	 * @return void
+	 */
+	private function afterReview(array $change): void {
 		if ($change['reviewing'] === true && $change['to'] === 'active') {
 			$this->createBoard(projectId: $change['projectId']);
 		}
-	}//end handle()
+	}//end afterReview()
 
 	/**
 	 * The status change a save makes to a project, or null when the object is no project or is new.
@@ -192,11 +203,36 @@ class ProjectReviewListener implements IEventListener {
 	 * @return void
 	 */
 	private function keepAuditFields(ObjectUpdatingEvent $event, bool $reviewing): void {
-		$scope = $this->systemScope;
-		if ($this->userSession->getUser() === null || ($scope->available() === true && $scope->isActive() === true)) {
+		if ($this->isSystemWrite() === true) {
 			return;
 		}
 
+		$changes = $this->restoredFields(event: $event, reviewing: $reviewing);
+		if ($changes !== []) {
+			$event->setModifiedData(array_merge($event->getModifiedData(), $changes));
+		}
+	}//end keepAuditFields()
+
+	/**
+	 * Whether the write comes from no signed-in caller, or from the app acting as the system.
+	 *
+	 * @return bool
+	 */
+	private function isSystemWrite(): bool {
+		$scope = $this->systemScope;
+
+		return $this->userSession->getUser() === null || ($scope->available() === true && $scope->isActive() === true);
+	}//end isSystemWrite()
+
+	/**
+	 * The stored value of each audit field the caller sent a different value for.
+	 *
+	 * @param ObjectUpdatingEvent $event     The event.
+	 * @param bool                $reviewing Whether this save reviews a request.
+	 *
+	 * @return array<string,mixed>
+	 */
+	private function restoredFields(ObjectUpdatingEvent $event, bool $reviewing): array {
 		$fields = self::SYSTEM_FIELDS;
 		if ($reviewing === false) {
 			$fields = array_merge($fields, self::REVIEW_FIELDS);
@@ -211,10 +247,8 @@ class ProjectReviewListener implements IEventListener {
 			}
 		}
 
-		if ($changes !== []) {
-			$event->setModifiedData(array_merge($event->getModifiedData(), $changes));
-		}
-	}//end keepAuditFields()
+		return $changes;
+	}//end restoredFields()
 
 	/**
 	 * Record the reviewer and the time in the reviewing save.

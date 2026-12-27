@@ -28,6 +28,7 @@ use PHPUnit\Framework\TestCase;
 #[CoversClass(\OCA\Planninq\Service\MailIntake\MimeMessageParser::class)]
 #[UsesClass(\OCA\Planninq\Service\MailIntake\IncomingMail::class)]
 #[UsesClass(\OCA\Planninq\Service\MailIntake\MimeCharset::class)]
+#[UsesClass(\OCA\Planninq\Service\MailIntake\MimeParameters::class)]
 class MimeMessageParserTest extends TestCase {
 
 	/**

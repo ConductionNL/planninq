@@ -299,8 +299,7 @@ class ProjectRulesService {
 	 */
 	private function unknownKey(array $values, array $stored, array $fields): ?string {
 		foreach ($values as $key => $value) {
-			$kept = (array_key_exists($key, $stored) === true && $stored[$key] === $value);
-			if (isset($fields[(string)$key]) === false && $kept === false) {
+			if (isset($fields[(string)$key]) === false && (array_key_exists($key, $stored) === false || $stored[$key] !== $value)) {
 				return (string)$key;
 			}
 		}
@@ -319,11 +318,7 @@ class ProjectRulesService {
 	 */
 	private function valueProblem(array $field, mixed $value, string $label): ?string {
 		if ($value === null || $value === '') {
-			if (($field['required'] ?? false) === true) {
-				return sprintf('%s is required.', $label);
-			}
-
-			return null;
+			return self::emptyProblem(field: $field, label: $label);
 		}
 
 		if ($this->fits(field: $field, value: $value) === false) {
@@ -332,6 +327,22 @@ class ProjectRulesService {
 
 		return null;
 	}//end valueProblem()
+
+	/**
+	 * What is wrong with an empty value: it is only a problem for a required field.
+	 *
+	 * @param array<string,mixed> $field The field definition.
+	 * @param string              $label The field's label.
+	 *
+	 * @return string|null
+	 */
+	private static function emptyProblem(array $field, string $label): ?string {
+		if (($field['required'] ?? false) === true) {
+			return sprintf('%s is required.', $label);
+		}
+
+		return null;
+	}//end emptyProblem()
 
 	/**
 	 * Whether a non-empty value fits its field's type.

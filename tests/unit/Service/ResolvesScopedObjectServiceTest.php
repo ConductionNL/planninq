@@ -50,11 +50,6 @@ class ResolvesScopedObjectServiceTest extends TestCase {
 			use ResolvesScopedObjectService;
 
 			/**
-			 * The ObjectService's container id.
-			 */
-			private const OR_OBJECT_SERVICE = 'OCA\\OpenRegister\\Service\\ObjectService';
-
-			/**
 			 * Constructor.
 			 *
 			 * @param ContainerInterface $container The container.
@@ -68,7 +63,7 @@ class ResolvesScopedObjectServiceTest extends TestCase {
 			 * @return object
 			 */
 			public function resolve(): object {
-				return $this->objectService();
+				return $this->objectService(container: $this->container);
 			}//end resolve()
 		};
 	}//end resolver()

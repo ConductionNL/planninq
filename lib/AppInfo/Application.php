@@ -214,17 +214,30 @@ class Application extends App implements IBootstrap {
 			return;
 		}
 
-		// Loud on purpose. This fallback is correct but UNFILTERED, and while it
-		// was silent it was indistinguishable from a working narrowing.
+		$this->warnUnfiltered(event: $event, listener: $listener);
+
+		$dispatcher->addServiceListener($event, $listener);
+	}//end registerFilteredObjectListener()
+
+	/**
+	 * Say that a listener fell back to an unfiltered registration.
+	 *
+	 * Loud on purpose. The fallback is correct but UNFILTERED, and while it was
+	 * silent it was indistinguishable from a working narrowing.
+	 *
+	 * @param string $event    OpenRegister event class name.
+	 * @param string $listener Listener class name.
+	 *
+	 * @return void
+	 */
+	private function warnUnfiltered(string $event, string $listener): void {
 		\OCP\Server::get(\Psr\Log\LoggerInterface::class)->warning(
 			'OpenRegister ObjectEventSubscription unavailable: ' . $listener
 			. ' fell back to an UNFILTERED registration for ' . $event
 			. ' and will be invoked on every object write instance-wide.',
 			['app' => self::APP_ID]
 		);
-
-		$dispatcher->addServiceListener($event, $listener);
-	}//end registerFilteredObjectListener()
+	}//end warnUnfiltered()
 
 	/**
 	 * Subscribe a table of listener groups: per group, for each event in turn,
