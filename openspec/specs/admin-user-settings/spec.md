@@ -140,11 +140,13 @@ The admin settings page MUST expose the due-date reminder lead time as an editab
 - AND on a fresh install it MUST show `24`
 
 #### Scenario: Saving a new lead time
+@e2e exclude covered in part by tests/vitest/leadTimeValidation.spec.js::saves %s as %s (vitest: 48 is sent to the settings store as `due_reminder_lead_hours`) and tests/unit/Service/LeadTimeChangeScenarioTest.php::testAdminChangesTheLeadTime (phpunit: the reminder window follows the new value); the IAppConfig write itself has no test
 - GIVEN the admin changes the lead time to `48` and saves
 - THEN `due_reminder_lead_hours = 48` MUST be stored via IAppConfig
 - AND the `taskDueSoon` rule window MUST be updated accordingly (per the `task-notifications` capability)
 
 #### Scenario: Invalid lead time rejected in the UI
+@e2e exclude covered by tests/vitest/leadTimeValidation.spec.js::rejects %s with the validation error and saves nothing (vitest: 0 and non-numeric values show the error and nothing is sent)
 - GIVEN the admin enters `0` or a non-numeric value
 - WHEN the admin attempts to save
 - THEN the field MUST show a validation error
@@ -176,6 +178,7 @@ An admin MUST be able to create a label (required title, 6-digit hex color via a
 - AND it MUST be selectable on tasks and in the board label filter
 
 #### Scenario: Invalid color is rejected
+@e2e exclude covered in part by tests/vitest/labelColorValidation.spec.js::refuses %j and does not save (vitest: the dialog refuses anything but a 6-digit hex code); the schema-level 400 on a direct API write has no test
 - GIVEN the label dialog is open
 - WHEN the admin enters a color value that is not a 6-digit hex code
 - THEN the dialog MUST show a validation error and MUST NOT save
