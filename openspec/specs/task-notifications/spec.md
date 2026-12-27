@@ -79,7 +79,7 @@ Tasks outside the window, without a due date, completed, or unassigned MUST NOT 
 The reminder lead time MUST be configurable by a Nextcloud admin via the `IAppConfig` key `due_reminder_lead_hours` (integer string, default `24`, accepted range 1–336). Changing the setting MUST update the `taskDueSoon` rule's window on the live schema, and a subsequent register re-import MUST NOT reset a customised lead time back to the default.
 
 #### Scenario: Default lead time is 24 hours
-@e2e exclude config-default assertion, covered by PHPUnit on SettingsService
+@e2e exclude covered by tests/unit/Service/SettingsServiceTest.php::testGetDueReminderLeadHoursDefault (phpunit: with nothing stored the effective lead time is 24 hours)
 - GIVEN a fresh planninq install where the admin has never changed the setting
 - WHEN the effective lead time is resolved
 - THEN it MUST be 24 hours
@@ -93,7 +93,7 @@ The reminder lead time MUST be configurable by a Nextcloud admin via the `IAppCo
 - AND a task due in 30 hours MUST now be detected as due-soon on the next evaluation
 
 #### Scenario: Out-of-range lead time is rejected
-@e2e exclude input validation, covered by PHPUnit on SettingsService
+@e2e exclude covered by tests/unit/Service/SettingsServiceTest.php::testValidateLeadHoursBounds (phpunit: 0, 337, 1000, text, an empty value, a fraction and a negative number are refused, 1, 24 and 336 pass) and ::testSetAdminSettingsStoresValidValuesAndLogsRefusals (a refused value is logged and never stored)
 - GIVEN an admin submits a lead time of `0` or `1000` hours
 - WHEN the setting is saved
 - THEN the system MUST reject the value with a validation error
