@@ -119,26 +119,25 @@ class FlowHistoryService {
 		$board    = new FlowBoard(columns: $columns, tasks: $tasks);
 		$project  = ['id' => $query->projectId, 'columns' => $columns, 'fromCache' => count($cached)];
 		if (count($cached) === count($pastDays)) {
-			return $this->shape(project: $project, days: $this->withToday(cached: $cached, board: $board, window: $window));
+			return $this->shape(project: $project, days: $this->withToday(cached: $cached, window: $window + ['board' => $board]));
 		}
 
 		$project['fromCache'] = 0;
 
-		return $this->replayed(project: $project, board: $board->withHistories(histories: $this->histories(tasks: $tasks)), window: $window);
+		return $this->replayed(project: $project, window: $window + ['board' => $board->withHistories(histories: $this->histories(tasks: $tasks))]);
 	}//end forProject()
 
 	/**
 	 * Replay the whole window, store its past days and shape the answer.
 	 *
 	 * @param array{id:string,columns:array<int,array<string,mixed>>,fromCache:int} $project The project, its columns and no cached days.
-	 * @param FlowBoard                                                             $board   The board with its task histories.
-	 * @param array{from: DateTimeImmutable, to: DateTimeImmutable, now: DateTimeImmutable, today: DateTimeImmutable} $window The window, now, today.
+	 * @param array{from: DateTimeImmutable, to: DateTimeImmutable, now: DateTimeImmutable, today: DateTimeImmutable, board: FlowBoard} $window The window, now, today and the board with its task histories.
 	 *
 	 * @return array<string,mixed>
 	 */
-	private function replayed(array $project, FlowBoard $board, array $window): array {
+	private function replayed(array $project, array $window): array {
 		$span = ['from' => $window['from'], 'to' => $window['to'], 'now' => $window['now']];
-		$days = $this->replay->replay(board: $board, window: $span);
+		$days = $this->replay->replay(board: $window['board'], window: $span);
 		$this->storeDays(projectId: $project['id'], days: $days, today: $window['today']);
 
 		return $this->shape(project: $project, days: $days);
@@ -148,19 +147,18 @@ class FlowHistoryService {
 	 * The cached past days, and today replayed on top when the window reaches it.
 	 *
 	 * @param array<string,array>                                $cached The cached days, keyed by Y-m-d.
-	 * @param FlowBoard                                            $board  The project's board.
-	 * @param array{from: DateTimeImmutable, to: DateTimeImmutable, today: DateTimeImmutable, now: DateTimeImmutable} $window The window, today and now.
+	 * @param array{from: DateTimeImmutable, to: DateTimeImmutable, today: DateTimeImmutable, now: DateTimeImmutable, board: FlowBoard} $window The window, today, now and the project's board.
 	 *
 	 * @return array<string,array>
 	 */
-	private function withToday(array $cached, FlowBoard $board, array $window): array {
+	private function withToday(array $cached, array $window): array {
 		if ($window['to'] < $window['today']) {
 			return $cached;
 		}
 
 		$replay = ['from' => $window['today'], 'to' => $window['today'], 'now' => $window['now'], 'previous' => end($cached)];
 
-		return array_merge($cached, $this->today(board: $board, window: $replay));
+		return array_merge($cached, $this->today(board: $window['board'], window: $replay));
 	}//end withToday()
 
 	/**

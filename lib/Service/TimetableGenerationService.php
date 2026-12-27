@@ -222,18 +222,33 @@ class TimetableGenerationService {
 			$result->toScenario(),
 			[
 				'status'  => $progress['status'],
-				'metrics' => array_merge(
-					$result->metrics,
-					[
-						'cost'          => $result->cost,
-						'secondsSpent'  => $progress['spent'],
-						'steps'         => ((int)($scenario['metrics']['steps'] ?? 0) + 1),
-						'budgetSeconds' => $progress['budget'],
-					]
-				),
+				'metrics' => $this->stepMetrics(scenario: $scenario, step: $step),
 			]
 		);
 	}//end stepData()
+
+	/**
+	 * The scenario's metrics after one step: what the result measured, the cost and the time spent.
+	 *
+	 * @param array<string,mixed> $scenario The stored scenario.
+	 * @param array<string,mixed> $step     What the step found (`result`) and the `progress` made.
+	 *
+	 * @return array<string,mixed>
+	 */
+	private function stepMetrics(array $scenario, array $step): array {
+		$result   = $step['result'];
+		$progress = $step['progress'];
+
+		return array_merge(
+			$result->metrics,
+			[
+				'cost'          => $result->cost,
+				'secondsSpent'  => $progress['spent'],
+				'steps'         => ((int)($scenario['metrics']['steps'] ?? 0) + 1),
+				'budgetSeconds' => $progress['budget'],
+			]
+		);
+	}//end stepMetrics()
 
 	/**
 	 * Whether another step should run: the cost improved and there is budget and cost left.

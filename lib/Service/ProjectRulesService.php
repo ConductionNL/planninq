@@ -299,26 +299,13 @@ class ProjectRulesService {
 	 */
 	private function unknownKey(array $values, array $stored, array $fields): ?string {
 		foreach ($values as $key => $value) {
-			if (isset($fields[(string)$key]) === false && self::isKept(stored: $stored, key: $key, value: $value) === false) {
+			if (isset($fields[(string)$key]) === false && (array_key_exists($key, $stored) === true && $stored[$key] === $value) === false) {
 				return (string)$key;
 			}
 		}
 
 		return null;
 	}//end unknownKey()
-
-	/**
-	 * Whether a stored rule already holds this exact value under the key.
-	 *
-	 * @param array<string,mixed> $stored The stored values.
-	 * @param int|string          $key    The key.
-	 * @param mixed               $value  The submitted value.
-	 *
-	 * @return bool
-	 */
-	private static function isKept(array $stored, int|string $key, mixed $value): bool {
-		return array_key_exists($key, $stored) === true && $stored[$key] === $value;
-	}//end isKept()
 
 	/**
 	 * What is wrong with one field's value, or null.
