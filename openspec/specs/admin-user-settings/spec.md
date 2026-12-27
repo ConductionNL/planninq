@@ -146,7 +146,6 @@ The admin settings page MUST expose the due-date reminder lead time as an editab
 - AND the `taskDueSoon` rule window MUST be updated accordingly (per the `task-notifications` capability)
 
 #### Scenario: Invalid lead time rejected in the UI
-@e2e exclude covered by tests/vitest/leadTimeValidation.spec.js::rejects %s with the validation error and saves nothing (vitest: 0 and non-numeric values show the error and nothing is sent)
 - GIVEN the admin enters `0` or a non-numeric value
 - WHEN the admin attempts to save
 - THEN the field MUST show a validation error

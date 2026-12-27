@@ -17,8 +17,6 @@ A signed-in person MUST be able to start a timer on a task they can see, from th
 - **AND** no time entry exists yet for Anna on that task
 
 #### Scenario: The timer survives a reload
-@e2e exclude covered by tests/vitest/timerStore.spec.js::survives a reload: a new page reads the same timer (vitest: a new page reads the stored timer back unchanged) and tests/vitest/timer.spec.js::shows as a clock (vitest: the elapsed time is counted from the stored start)
-
 - **GIVEN** Anna with a timer running for 20 minutes
 - **WHEN** she reloads the page
 - **THEN** the timer still shows about 20 minutes and keeps counting
@@ -54,8 +52,6 @@ Stopping a timer MUST open the time entry form for that task with the elapsed ti
 - **THEN** no time entry is created and no timer is running
 
 #### Scenario: Discard books nothing
-@e2e exclude covered by tests/vitest/timerStore.spec.js::discard clears the timer without a form (vitest: discard clears the running timer and a later stop answers no form to book from)
-
 - **GIVEN** Anna with a running timer
 - **WHEN** she presses Discard
 - **THEN** the timer is gone and no time entry is created

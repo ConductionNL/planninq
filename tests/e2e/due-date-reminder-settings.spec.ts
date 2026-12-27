@@ -85,7 +85,7 @@ test.describe('Due-date reminder — user settings dialog', () => {
 
 test.describe('Due-date reminder — admin lead time', () => {
 	// @e2e admin-user-settings::lead-time-field-shown-with-default
-	// @e2e admin-user-settings::saving-a-new-lead-time
+	// This test proves a saved lead time persists across a reload; the spec keeps an exclusion for the IAppConfig write and the reminder window, which are covered by phpunit.
 	// @e2e admin-user-settings::invalid-lead-time-rejected-in-the-ui
 	//
 	// The two persistence clauses are now RELOADED rather than inferred. The

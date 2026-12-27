@@ -179,7 +179,7 @@ test.describe('Label management — admin settings', () => {
 		await expect(page.locator('[data-testid="task-card"]')).toHaveCount(0)
 	})
 
-	// @e2e admin-user-settings::invalid-color-is-rejected
+	// This test proves the dialog's half of the invalid-colour scenario; the spec keeps an exclusion for the schema-level 400 on a direct API write, which has no test yet.
 	//
 	// The scenario's second clause — a direct API write with an invalid colour
 	// is rejected by schema validation with HTTP 400 — is the wire contract,
