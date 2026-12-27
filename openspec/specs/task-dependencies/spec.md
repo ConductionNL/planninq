@@ -37,7 +37,6 @@ The system MUST allow project members to link two tasks of the same project with
 The system MUST reject, server-side, any dependency that would make a project's dependency graph cyclic — including self-dependencies and the degenerate two-task cycle — with an error that names the conflicting path. Duplicate edges MUST also be rejected. Diamond shapes (two paths to the same task without a cycle) are legal.
 
 #### Scenario: Direct cycle rejected
-@e2e exclude covered by tests/unit/Service/DependencyServiceTest.php::testCreateRejectsADirectCycleAndStoresNothing (phpunit: the create is refused with an error naming both tasks and no edge is saved)
 - GIVEN "A" is blocked by "B"
 - WHEN a member attempts to add "B" blocked by "A"
 - THEN the system MUST reject it with an error naming the cycle
@@ -67,7 +66,6 @@ A task with at least one blocker whose status is not `done` or `cancelled` MUST 
 
 #### Scenario: Blocker completion clears the indicator
 
-@e2e exclude covered by tests/vitest/taskDependencies.spec.js 'is false when the only blocker is done' (vitest); the rendered badge on board and detail is not tested
 
 - GIVEN "Deploy" is blocked by "Fix login" (status `in_progress`) and shows a Blocked badge on its kanban card
 - WHEN "Fix login" is moved to a done column (status `done`)
@@ -90,7 +88,6 @@ A task with at least one blocker whose status is not `done` or `cancelled` MUST 
 Deleting a task MUST also delete every dependency edge in which it participates (as blocker or blocked), alongside the existing TimeEntry cascade. Moving a task to another project MUST remove its dependency edges (the same-project invariant holds by construction).
 
 #### Scenario: Task delete removes its edges
-@e2e exclude covered in part by tests/unit/Service/DependencyServiceTest.php::testRemoveEdgesForTaskCascades (phpunit: every edge the task takes part in is deleted and no other); that the other task stops showing as blocked has no test
 - GIVEN "Fix login" blocks "Deploy"
 - WHEN "Fix login" is deleted (per the tasks spec's delete flow)
 - THEN the edge MUST be deleted
@@ -145,7 +142,6 @@ check. Tier: V1.
 
 #### Scenario: Link two related tasks
 
-@e2e exclude covered by tests/vitest/taskDependencies.spec.js 'splits a task\'s links into blocked by, blocks and related, related in both directions' and 'a related link does not block' (vitest); the rendered task pages are not tested
 
 - **GIVEN** tasks "Update the form" and "Update the manual" in one project
 - **WHEN** a member on the first task's page adds the second as "Relates to"
