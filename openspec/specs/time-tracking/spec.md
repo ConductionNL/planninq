@@ -46,16 +46,12 @@ The system MUST allow users to set a time estimate on a task.
 
 #### Scenario: Estimate input — accepted formats
 
-@e2e exclude covered by tests/vitest/durationParser.spec.js 'parseDuration — accepted formats' and 'formatDuration' (vitest); storing the value on the task is not tested
-
 - GIVEN a user is entering a time estimate
 - WHEN the user types any of: "2h 30m", "150m", "1.5h", "90", "2h"
 - THEN the system MUST parse the value and store it as an integer number of minutes
 - AND the stored value MUST be displayed back in human-readable format (e.g., 90 → "1h 30m")
 
 #### Scenario: Estimate input — invalid format
-
-@e2e exclude covered by tests/vitest/durationParser.spec.js 'parseDuration — invalid input returns null' (vitest); the inline error and the refused save are not tested
 
 - GIVEN a user is entering a time estimate
 - WHEN the user types an unparseable value (e.g., "lots", "-5", "0")
@@ -108,8 +104,6 @@ The system MUST provide a timesheet view showing the current user's time entries
 
 #### Scenario: View my timesheet
 
-@e2e exclude covered by tests/vitest/timesheet.spec.js 'groups by date, newest first, with per-day totals' (vitest); the rows' task, project and description columns and the weekly total are not tested
-
 - GIVEN a user has logged time on multiple tasks
 - WHEN the user opens the Timesheet view
 - THEN the system MUST show all entries grouped by date (newest first)
@@ -118,8 +112,6 @@ The system MUST provide a timesheet view showing the current user's time entries
 - AND a weekly total MUST be shown for the current view
 
 #### Scenario: Filter timesheet by date range
-
-@e2e exclude covered by tests/vitest/timesheet.spec.js 'keeps only entries within [from, to] inclusive' and 'returns the Monday–Sunday range containing the reference date' (vitest); the displayed range total is not tested
 
 - GIVEN the timesheet is open
 - WHEN the user selects a date range (e.g., "This week" or a custom range)

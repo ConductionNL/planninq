@@ -59,8 +59,6 @@ behavior.
 
 #### Scenario: Keyboard user opens a task's detail view
 
-@e2e exclude covered by tests/vitest/boardOpenTask.spec.js (vitest): the route, and the card wired to it for click, Enter and Space
-
 - GIVEN a project member is navigating the board with the keyboard only
 - WHEN the member tabs to a task card and presses Enter (or Space)
 - THEN the system MUST navigate to that task's `TaskDetail` view
@@ -68,8 +66,6 @@ behavior.
 - AND this MUST be the same destination a mouse click on the card reaches
 
 #### Scenario: Mouse user opens a task's detail view
-
-@e2e exclude covered by tests/vitest/boardOpenTask.spec.js (vitest): the route, and the card wired to it for click, Enter and Space
 
 - GIVEN a project member is using a mouse
 - WHEN the member clicks a task card (not initiating a drag)
@@ -134,7 +130,6 @@ behavior.
 - AND if "Move to column" is chosen, all tasks MUST be reassigned to the selected column
 
 #### Scenario: Empty board — no columns yet
-@e2e exclude covered by tests/vitest/boardNoColumns.spec.js (vitest): the empty state names 'No columns yet' in place of the lanes, 'Add column' is offered only when mayEditColumns holds and the board is writable, and mayEditColumns is true for the owner and false for a member or a project that follows a workflow; whether an admin counts as owner (isOwner) is not exercised
 - GIVEN a project has no columns (e.g., default columns were cleared by admin before project was created)
 - WHEN a member opens the board view
 - THEN the system MUST show a CnEmptyState with message "No columns yet"
@@ -231,15 +226,11 @@ Date comparison MUST use date-only values (ignore time component) to align with 
 
 #### Scenario: Task with no due date
 
-@e2e exclude covered by tests/vitest/dueDateStatus.spec.js, describe 'task with no due date' (vitest)
-
 - GIVEN a task has no `dueDate` set (null or undefined)
 - WHEN `dueDateStatus` is called with the task
 - THEN it MUST return `null`
 
 #### Scenario: Task due date far in the future
-
-@e2e exclude covered by tests/vitest/dueDateStatus.spec.js, describe 'task with future due date' (vitest)
 
 - GIVEN a task has `dueDate` set to 5 days from today
 - WHEN `dueDateStatus` is called with the task
@@ -247,15 +238,11 @@ Date comparison MUST use date-only values (ignore time component) to align with 
 
 #### Scenario: Task due date approaching
 
-@e2e exclude covered by tests/vitest/dueDateStatus.spec.js, describe 'task with approaching due date' (vitest)
-
 - GIVEN a task has `dueDate` set to tomorrow
 - WHEN `dueDateStatus` is called with the task
 - THEN it MUST return `"approaching"`
 
 #### Scenario: Task due date is today
-
-@e2e exclude covered by tests/vitest/dueDateStatus.spec.js, describe 'task with approaching due date' (vitest)
 
 - GIVEN a task has `dueDate` set to today
 - WHEN `dueDateStatus` is called with the task
@@ -263,15 +250,11 @@ Date comparison MUST use date-only values (ignore time component) to align with 
 
 #### Scenario: Task due date exactly 2 days away
 
-@e2e exclude covered by tests/vitest/dueDateStatus.spec.js, describe 'task with approaching due date' (vitest)
-
 - GIVEN a task has `dueDate` set to exactly 2 days from today
 - WHEN `dueDateStatus` is called with the task
 - THEN it MUST return `"approaching"`
 
 #### Scenario: Task is overdue
-
-@e2e exclude covered by tests/vitest/dueDateStatus.spec.js, describe 'task that is overdue' (vitest)
 
 - GIVEN a task has `dueDate` set to yesterday
 - WHEN `dueDateStatus` is called with the task
@@ -288,15 +271,11 @@ The badge MUST use Nextcloud theming CSS variables for colors to ensure consiste
 
 #### Scenario: Approaching task shows yellow badge
 
-@e2e exclude covered by tests/vitest/taskCardDueBadge.spec.js (vitest)
-
 - GIVEN a task has `dueDate` set to tomorrow
 - WHEN the task card is rendered on the kanban board
 - THEN the card MUST display a yellow badge with text "Due soon"
 
 #### Scenario: Overdue task shows red badge
-
-@e2e exclude covered by tests/vitest/taskCardDueBadge.spec.js (vitest)
 
 - GIVEN a task has `dueDate` set to 3 days ago
 - WHEN the task card is rendered on the kanban board
@@ -304,15 +283,11 @@ The badge MUST use Nextcloud theming CSS variables for colors to ensure consiste
 
 #### Scenario: Normal task shows no badge
 
-@e2e exclude covered by tests/vitest/taskCardDueBadge.spec.js (vitest)
-
 - GIVEN a task has `dueDate` set to 10 days from now
 - WHEN the task card is rendered on the kanban board
 - THEN the card MUST NOT display a due date warning badge
 
 #### Scenario: Task without due date shows no badge
-
-@e2e exclude covered by tests/vitest/taskCardDueBadge.spec.js (vitest)
 
 - GIVEN a task has no `dueDate`
 - WHEN the task card is rendered on the kanban board
@@ -335,16 +310,12 @@ day it is scheduled for.
 
 #### Scenario: A task appears in the column of its day
 
-@e2e exclude covered by tests/vitest/weekGrouping.spec.js 'places a task on each day in the bucket of its due date' (vitest)
-
 - **Given** a task of the project has a due date on Wednesday of the current week
 - **When** a user opens the week view
 - **Then** the task's card is shown in the Wednesday column
 - **And** the card is not shown in any other day column
 
 #### Scenario: A task outside the current week is not shown in a day column
-
-@e2e exclude covered by tests/vitest/weekGrouping.spec.js 'excludes a task outside the rendered week from every day column' (vitest)
 
 - **Given** a task of the project has a due date in the following week
 - **When** a user opens the week view
@@ -360,8 +331,6 @@ day it is scheduled for.
 - **And** the task is not silently omitted from the week view
 
 #### Scenario: An empty day column is shown as empty
-
-@e2e exclude covered by tests/vitest/weekGrouping.spec.js 'returns one empty bucket per day for an empty week' (vitest); the rendered empty state is not tested
 
 - **Given** no task of the project has a due date on Saturday of the current week
 - **When** a user opens the week view
@@ -383,15 +352,11 @@ Nextcloud user id, and the mark SHALL be distinguishable without relying on colo
 
 #### Scenario: A task assigned to someone else is not marked
 
-@e2e exclude covered by tests/vitest/weekView.spec.js, describe 'isAssignedToUser' (vitest)
-
 - **Given** a task of the project is assigned to another user and falls on Tuesday of the current week
 - **When** the current user opens the week view
 - **Then** that task's card does not carry the current-user mark
 
 #### Scenario: An unassigned task is not marked
-
-@e2e exclude covered by tests/vitest/weekView.spec.js, describe 'isAssignedToUser' (vitest)
 
 - **Given** a task of the project has no assignee
 - **When** a user opens the week view
@@ -438,8 +403,6 @@ fails.
 - **And** the user is told that the move did not succeed
 
 #### Scenario: Dropping a task on its own day changes nothing
-
-@e2e exclude covered by tests/vitest/weekView.spec.js 'writes nothing for a drop on the day the task already has' (vitest)
 
 - **Given** a task is shown in the Monday column of the week view
 - **When** a user drops the card back on the Monday column
@@ -522,8 +485,6 @@ The board SHALL offer a blocked filter that, when selected, shows only tasks who
 - **Then** both tasks are visible again
 
 #### Scenario: The blocked filter composes with the label filter
-
-@e2e exclude covered by tests/vitest/blockedState.spec.js, describe 'the blocked filter dimension' (vitest)
 
 - **Given** a board holds a blocked task with label "Bug" and a blocked task with label "Feature"
 - **When** a project member selects the blocked filter and the "Bug" label filter
