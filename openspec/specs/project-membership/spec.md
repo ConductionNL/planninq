@@ -11,7 +11,6 @@ The `project` schema MUST allow a read only to a user listed in its `members`, `
 
 #### Scenario: A non-member does not see the project
 
-@e2e exclude covered in part by tests/vitest/projectRole.spec.js::keeps a project shared with the caller's group in the list (vitest: the frontend filter canSeeProject is false for a user on no list and no group); the server-side read restriction on the project and task schemas (OpenRegister refusing the object API read), the project list as rendered and the empty task read have no test
 
 - **GIVEN** project "Vergunningen" has members Anna and Bram
 - **WHEN** Carla, who is on no list of that project and is not an admin, lists projects
@@ -89,6 +88,7 @@ Each person on a project MUST hold exactly one effective role: owner, manager, m
 
 @e2e exclude covered in part by tests/vitest/projectRole.spec.js::opens the board read-only for a viewer, directly or through a group (vitest: the board is read-only for a viewer and not for an admin); the undraggable cards, the missing quick add field and the 403 on the PUT have no test
 
+
 - **GIVEN** a project member whose role a manager set to "Viewer" on the Members tab
 - **WHEN** the viewer opens the board at /projects/:id
 - **THEN** the board shows every task
@@ -117,6 +117,7 @@ A project manager MUST be able to add a Nextcloud group to a project with a role
 #### Scenario: A group member sees a project shared with the group
 
 @e2e exclude covered in part by tests/vitest/projectRole.spec.js::keeps a project shared with the caller's group in the list (vitest: the project stays in the list for a user in the group); creating a task on the board has no test
+
 
 - **GIVEN** a project manager who adds the group "Vergunningen" with the role "Member" from the Members tab
 - **AND** a user in "Vergunningen" who is not on the project in person
