@@ -45,30 +45,35 @@ The system MUST allow authenticated users to create, read, update, and delete ta
 - WHEN the user creates a task with a title
 - THEN the system MUST store the task with status `open` and priority `normal`
 - AND the task MUST be placed in the backlog (no column) by default
+- @e2e planninq/tests/e2e/tasks-core.spec.ts
 
 #### Scenario: Assign task to column
 - GIVEN a task exists in the backlog
 - WHEN the user drags the task to a kanban column
 - THEN the system MUST update the task's `column` reference and `columnOrder`
 - AND the task MUST appear in that column on all users' board views
+- @e2e planninq/tests/e2e/task-assign-column.spec.ts
 
 #### Scenario: Mark task as done
 - GIVEN a task has status `in_progress`
 - WHEN the user moves the task to a column with `type: done`
 - THEN the system MUST set `status` to `done`
 - AND the system MUST set `completedAt` to the current datetime
+- @e2e planninq/tests/e2e/tasks-core.spec.ts
 
 #### Scenario: WIP limit exceeded
 - GIVEN a column has `wipLimit` = 3 and already contains 3 tasks
 - WHEN a user drags a fourth task into that column
 - THEN the system MUST display a visual warning on the column
 - AND the system MUST still allow the task to be placed (soft limit, not blocked)
+- @e2e planninq/tests/e2e/tasks-core.spec.ts
 
 #### Scenario: Task priority filter on board
 - GIVEN a project kanban board is open
 - WHEN the user applies a filter for `priority: urgent`
 - THEN the system MUST show only urgent tasks on the board
 - AND non-urgent tasks MUST be visually hidden or faded
+- @e2e planninq/tests/e2e/tasks-core.spec.ts
 
 #### Scenario: Assignment notification sent
 - GIVEN UserA is a member of a project
@@ -84,12 +89,14 @@ The system MUST allow authenticated users to create, read, update, and delete ta
 - THEN the system MUST delete the task
 - AND the task MUST be removed from the board and backlog immediately for all users
 - AND a task WITH logged time MUST NOT be deleted: the dialog offers "Cancel task" instead and its TimeEntries stay (task-editing spec, "The reporter, the project owner or an admin can delete a task"; the hours are another person's record)
+- @e2e planninq/tests/e2e/tasks-delete.spec.ts
 
 #### Scenario: Delete a task with sub-tasks (V1 guard)
 - GIVEN a task has one or more sub-tasks (V1 feature)
 - WHEN a user attempts to delete the parent task
 - THEN the system MUST prompt: "This task has sub-tasks. Delete all sub-tasks too, or move them to backlog?"
 - AND the system MUST NOT silently orphan sub-tasks
+- @e2e planninq/tests/e2e/tasks-move-and-subtasks.spec.ts
 
 #### Scenario: Move task to another project
 - GIVEN a task belongs to Project A
@@ -97,6 +104,7 @@ The system MUST allow authenticated users to create, read, update, and delete ta
 - THEN the system MUST update the task's `project` reference
 - AND the task's `column` assignment MUST be cleared (task moves to Project B's backlog)
 - AND the task MUST no longer appear in Project A's board or backlog
+- @e2e planninq/tests/e2e/tasks-move-and-subtasks.spec.ts
 
 ### Requirement: Task Search [MVP]
 The system MUST allow users to search tasks within a project.
@@ -107,6 +115,7 @@ The system MUST allow users to search tasks within a project.
 - THEN the system MUST filter visible tasks to those matching the search term in `title` or `description`
 - AND the filter MUST apply without page reload
 - AND the search MUST be case-insensitive
+- @e2e planninq/tests/e2e/tasks-core.spec.ts
 
 ### Requirement: Bulk Task Operations [MVP]
 The system MUST allow users to update multiple tasks at once from the backlog view.
@@ -116,6 +125,7 @@ The system MUST allow users to update multiple tasks at once from the backlog vi
 - WHEN the user selects "Change status" from the bulk actions bar
 - THEN the system MUST update all selected tasks to the chosen status
 - AND a toast notification MUST confirm "N tasks updated"
+- @e2e planninq/tests/e2e/task-search-and-bulk.spec.ts
 
 #### Scenario: Bulk assignee update
 - GIVEN multiple tasks are selected in the backlog view
@@ -124,6 +134,7 @@ The system MUST allow users to update multiple tasks at once from the backlog vi
 - AND assignment notifications MUST be sent per each task's normal notification rules
 - AND each new assignee MUST receive the in-app notification of the task schema's `taskAssigned` rule (sent by OpenRegister's notification engine, app `openregister`)
 - AND the task's project members and the new assignee MUST get a Planninq activity entry (`task_assigned_activity`); the acting user gets none for their own change (Nextcloud convention)
+- @e2e planninq/tests/e2e/task-bulk-assignee.spec.ts
 
 ## User Stories
 
