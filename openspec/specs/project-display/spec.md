@@ -29,15 +29,11 @@ Labels MUST be translatable (ADR-007), supporting at minimum Dutch and English.
 
 #### Scenario: Active status
 
-@e2e exclude covered by tests/vitest/projectDisplay.spec.js::labels an active project Active (vitest)
-
 - GIVEN a project with `status` = `active`
 - WHEN the project list item computes its status label
 - THEN it MUST return the translated "Active" label
 
 #### Scenario: Archived status
-
-@e2e exclude covered by tests/vitest/projectDisplay.spec.js::labels an archived project Archived (vitest)
 
 - GIVEN a project with `status` = `archived`
 - WHEN the project list item computes its status label
@@ -45,23 +41,17 @@ Labels MUST be translatable (ADR-007), supporting at minimum Dutch and English.
 
 #### Scenario: Completed status
 
-@e2e exclude covered by tests/vitest/projectDisplay.spec.js::labels a completed project Completed (vitest)
-
 - GIVEN a project with `status` = `completed`
 - WHEN the project list item computes its status label
 - THEN it MUST return the translated "Completed" label
 
 #### Scenario: Unknown status falls back to raw value
 
-@e2e exclude covered by tests/vitest/projectDisplay.spec.js::shows the raw status when it is not a known one (vitest)
-
 - GIVEN a project with `status` = `on-hold` (not a known value)
 - WHEN the project list item computes its status label
 - THEN it MUST return the raw string `on-hold`
 
 #### Scenario: Empty status falls back to Active
-
-@e2e exclude covered by tests/vitest/projectDisplay.spec.js::labels a project without a status Active (vitest)
 
 - GIVEN a project with no `status` set (null or empty)
 - WHEN the project list item computes its status label
@@ -78,15 +68,11 @@ conveys the status semantics.
 
 #### Scenario: Active status is a success chip
 
-@e2e exclude covered by tests/vitest/projectDisplay.spec.js::shows an active project as a success chip (vitest)
-
 - GIVEN a project with `status` = `active`
 - WHEN the project list item computes its chip type
 - THEN it MUST return `success`
 
 #### Scenario: Archived status is a warning chip
-
-@e2e exclude covered by tests/vitest/projectDisplay.spec.js::shows an archived project as a warning chip (vitest)
 
 - GIVEN a project with `status` = `archived`
 - WHEN the project list item computes its chip type
@@ -94,15 +80,11 @@ conveys the status semantics.
 
 #### Scenario: Completed status is a default chip
 
-@e2e exclude covered by tests/vitest/projectDisplay.spec.js::shows a completed project as the chip default (vitest)
-
 - GIVEN a project with `status` = `completed`
 - WHEN the project list item computes its chip type
 - THEN it MUST return `default`
 
 #### Scenario: Unknown status is a default chip
-
-@e2e exclude covered by tests/vitest/projectDisplay.spec.js::shows an unknown or empty status as the chip default (vitest)
 
 - GIVEN a project with an unrecognized `status`
 - WHEN the project list item computes its chip type
@@ -139,15 +121,11 @@ non-negative integer.
 
 #### Scenario: Project with members
 
-@e2e exclude covered by tests/vitest/projectDisplay.spec.js::counts the entries of the members array (vitest)
-
 - GIVEN a project whose `members` array contains 3 entries
 - WHEN the project list item computes its member count
 - THEN it MUST return `3`
 
 #### Scenario: Project with no members array
-
-@e2e exclude covered by tests/vitest/projectDisplay.spec.js::is 0 without a members array (vitest)
 
 - GIVEN a project with no `members` property (null or undefined)
 - WHEN the project list item computes its member count
