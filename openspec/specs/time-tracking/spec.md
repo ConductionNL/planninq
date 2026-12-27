@@ -97,6 +97,9 @@ The system MUST allow users to log time spent on a task.
 - AND the task's total logged time MUST recalculate
 
 #### Scenario: User cannot edit or delete another user's time entry
+
+@e2e exclude covered in part by tests/vitest/timeEntriesAndDependenciesStore.spec.js 'lets the author or an admin change an entry, nobody else' (vitest): `canModify()` in src/store/timeEntries.js is true only for the entry's author or an admin, and src/views/TaskDetail.vue draws the Edit and Delete actions of an entry only when it is true. Not asserted here: the rendered task detail without those actions for another user, and the refusal of a direct API call, which humaniq's TimeEntry schema RBAC gives (time-hours-owner)
+
 - GIVEN UserA has a time entry on a task
 - WHEN UserB (not an admin) views the same task detail
 - THEN UserB MUST NOT see edit or delete controls on UserA's time entries
