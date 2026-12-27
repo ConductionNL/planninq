@@ -21,6 +21,7 @@ The admin settings MUST let an admin connect one IMAP mailbox for task intake wi
 When intake is on, each project with a key MUST have the address formed by the mailbox address with the project key as plus-suffix, and the project settings SHALL show it to project members with a copy button. Tier: V1.
 
 #### Scenario: Project settings show the project's address
+@e2e exclude partly covered by tests/vitest/mailIntake.spec.js 'adds the project key as plus-address' (vitest): the address is the mailbox address with the project key as plus-suffix, and none without a key or a usable address; that the settings sidebar renders "Mail tasks to ..." with its copy button only while intake is on is not asserted here
 
 - **GIVEN** intake on with address `planninq@gemeente.nl` and the project "Vergunningen Centrum" with key VC
 - **WHEN** a project member opens the project settings
@@ -31,6 +32,7 @@ When intake is on, each project with a key MUST have the address formed by the m
 The system MUST turn a mail sent to a project's address, or to the mailbox with a `[KEY]` subject tag, by a Nextcloud user who is a member of that project, into a task in that project's backlog: the subject without reply prefixes or tag as title, the plain-text body as description, the sender as reporter, and the attachments within the size limit attached. The system SHALL reply to the sender with the new task's key and link. A message SHALL NOT become more than one task. Tier: V1.
 
 #### Scenario: A member's mail becomes a backlog task with its attachment
+@e2e exclude partly covered by tests/unit/Service/MailIntakeServiceTest.php::testTaskFieldsFromMail (phpunit): Anna's mail is saved as a backlog task with the subject as title, the body as description, the project, status open and Anna as reporter, and the photo is attached to it; the scheduled job reading a real mailbox is not run here (ImapClientTest and SocketImapTransportTest cover the transport)
 
 - **GIVEN** Anna, a member of project VC, whose Nextcloud email is anna@gemeente.nl
 - **WHEN** she mails planninq+VC@gemeente.nl with subject "Printer 2nd floor broken", a short body and a photo, and the intake job runs
