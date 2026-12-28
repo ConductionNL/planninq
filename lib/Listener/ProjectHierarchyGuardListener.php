@@ -193,7 +193,7 @@ class ProjectHierarchyGuardListener implements IEventListener {
 	 * @return void
 	 */
 	private function route(array $write): void {
-		if ($write['slug'] === ProjectMembershipServiceInterface::PROJECT_SCHEMA && $write['event'] instanceof ObjectDeletingEvent === false) {
+		if (self::savesSchema(write: $write, schema: ProjectMembershipServiceInterface::PROJECT_SCHEMA) === true) {
 			$this->guardProject(write: $write);
 			return;
 		}
@@ -203,10 +203,22 @@ class ProjectHierarchyGuardListener implements IEventListener {
 			return;
 		}
 
-		if ($write['slug'] === WikiPageParentGuard::SCHEMA && $write['event'] instanceof ObjectDeletingEvent === false) {
+		if (self::savesSchema(write: $write, schema: WikiPageParentGuard::SCHEMA) === true) {
 			$this->guardWikiPage(write: $write);
 		}
 	}//end route()
+
+	/**
+	 * Whether the write creates or updates an object of this schema, not deletes it.
+	 *
+	 * @param array<string,mixed> $write  The write.
+	 * @param string              $schema The schema slug.
+	 *
+	 * @return bool
+	 */
+	private static function savesSchema(array $write, string $schema): bool {
+		return $write['slug'] === $schema && $write['event'] instanceof ObjectDeletingEvent === false;
+	}//end savesSchema()
 
 	/**
 	 * Refuse a bad parent, then bad custom field values; otherwise derive the readers.
