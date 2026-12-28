@@ -10,7 +10,8 @@
  * put back to what is stored (planned and empty on a create).
  *
  * No session (occ, cron, a repair step), OpenRegister system operations and
- * historic imports (a flow write with `lifecycle: import`) pass.
+ * historic imports (a flow write with `lifecycle: import`) by an account in
+ * the sync group pass; the import scope alone does not.
  *
  * @category Listener
  * @package  OCA\Planninq\Listener
@@ -66,7 +67,7 @@ class ReleaseShipGuardListener implements IEventListener {
 	 * @param TaskScopeResolverInterface $scopeResolver Tells a planninq release from any other object.
 	 * @param IUserSession               $userSession   Tells a person's write from occ, cron and repair steps.
 	 * @param OpenRegisterSystemScope $systemScope OpenRegister's system-operation scope, through its contract.
-	 * @param OpenRegisterImportScope $importScope OpenRegister's historic-import scope; an import keeps the states it sends.
+	 * @param OpenRegisterImportScope $importScope OpenRegister's historic-import scope; a sync account's import keeps the states it sends.
 	 */
 	public function __construct(
 		private TaskScopeResolverInterface $scopeResolver,
@@ -86,7 +87,7 @@ class ReleaseShipGuardListener implements IEventListener {
 	 * @spec openspec/changes/backlog-releases-roadmap/tasks.md#task-2.1
 	 */
 	public function handle(Event $event): void {
-		if ($this->importScope->isActive() === true) {
+		if ($this->importScope->isTrustedFor(user: $this->userSession->getUser()) === true) {
 			$this->stampImportedRelease(event: $event);
 			return;
 		}
@@ -195,6 +196,6 @@ class ReleaseShipGuardListener implements IEventListener {
 
 		return ($this->userSession->getUser() !== null
 			&& ($scope->available() === false || $scope->isActive() === false)
-			&& $this->importScope->isActive() === false);
+			&& $this->importScope->isTrustedFor(user: $this->userSession->getUser()) === false);
 	}//end byPerson()
 }//end class

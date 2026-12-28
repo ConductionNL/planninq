@@ -90,7 +90,7 @@ class WorkItemKeyListener implements IEventListener {
 	 * @param LoggerInterface            $logger        The logger.
 	 * @param IUserSession               $userSession   Tells a person's write from occ, cron and repair steps.
 	 * @param OpenRegisterSystemScope $systemScope OpenRegister's system-operation scope, through its contract.
-	 * @param OpenRegisterImportScope $importScope OpenRegister's historic-import scope; an import keeps the key it sends.
+	 * @param OpenRegisterImportScope $importScope OpenRegister's historic-import scope; a sync account's import keeps the key it sends.
 	 */
 	public function __construct(
 		private WorkItemKeyService $keys,
@@ -275,12 +275,14 @@ class WorkItemKeyListener implements IEventListener {
 	}//end keepTaskKey()
 
 	/**
-	 * Whether the write comes from occ, cron, a repair step, an OpenRegister system operation or a historic import.
+	 * Whether the write comes from occ, cron, a repair step, an OpenRegister system operation or a sync account's historic import.
 	 *
 	 * @return bool
 	 */
 	private function isTrustedWrite(): bool {
-		return ($this->userSession->getUser() === null || $this->isSystemOperation() === true || $this->importScope->isActive() === true);
+		$user = $this->userSession->getUser();
+
+		return ($user === null || $this->isSystemOperation() === true || $this->importScope->isTrustedFor(user: $user) === true);
 	}//end isTrustedWrite()
 
 	/**

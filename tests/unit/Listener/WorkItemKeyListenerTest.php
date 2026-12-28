@@ -33,6 +33,7 @@ require_once __DIR__ . '/../Support/InMemoryObjectService.php';
 require_once __DIR__ . '/../Support/InMemoryLockingProvider.php';
 require_once __DIR__ . '/../Support/MembershipFixture.php';
 require_once __DIR__ . '/../Support/RegisterSchemaValidation.php';
+require_once __DIR__ . '/../Support/SyncIdentityFixture.php';
 
 use OCA\OpenRegister\Db\ObjectEntity;
 use OCA\OpenRegister\Event\ObjectCreatingEvent;
@@ -46,6 +47,7 @@ use OCA\Planninq\Tests\Unit\Support\InMemoryLockingProvider;
 use OCA\Planninq\Tests\Unit\Support\InMemoryObjectService;
 use OCA\Planninq\Tests\Unit\Support\MembershipFixture;
 use OCA\Planninq\Tests\Unit\Support\RegisterSchemaValidation;
+use OCA\Planninq\Tests\Unit\Support\SyncIdentityFixture;
 use OCP\AppFramework\Utility\ITimeFactory;
 use OCP\BackgroundJob\IJobList;
 use OCP\IUser;
@@ -57,6 +59,7 @@ use OCA\OpenRegister\Kernel\Contracts\Value\ObjectFindOptions;
 class WorkItemKeyListenerTest extends TestCase {
 	use MembershipFixture;
 	use RegisterSchemaValidation;
+	use SyncIdentityFixture;
 
 	private const VERG = '11111111-1111-4111-8111-111111111111';
 	private const OTHER = '22222222-2222-4222-8222-222222222222';
@@ -104,7 +107,8 @@ class WorkItemKeyListenerTest extends TestCase {
 			scopeResolver: $this->scopeResolver(),
 			jobList: $jobList,
 			logger: $this->createMock(type: LoggerInterface::class),
-			userSession: $session
+			userSession: $session,
+			importScope: $this->importScope()
 		);
 	}//end listener()
 
@@ -459,17 +463,33 @@ class WorkItemKeyListenerTest extends TestCase {
 	}//end withoutSystemScope()
 
 	/**
-	 * A person's write inside the import scope keeps the sent key and uses no number.
+	 * The sync account's write inside the import scope keeps the sent key and uses no number.
 	 *
 	 * @spec openspec/changes/import-keeps-planning-states/tasks.md#task-1.3
 	 */
-	public function testAnImportByAPersonKeepsTheSentKey(): void {
+	public function testASyncAccountsImportKeepsTheSentKey(): void {
 		$event = null;
 		KeepLifecycleStatesScope::run(function () use (&$event): void {
-			$event = $this->createTask(data: ['project' => self::VERG, 'key' => 'CON-42'], actor: 'bob');
+			$event = $this->createTask(data: ['project' => self::VERG, 'key' => 'CON-42'], actor: 'integriq');
 		});
 
 		self::assertArrayNotHasKey('key', $event->getModifiedData());
 		self::assertSame(42, $this->stored(slug: 'project', uuid: self::VERG)['nextTaskNumber'], 'no number used');
-	}//end testAnImportByAPersonKeepsTheSentKey()
+	}//end testASyncAccountsImportKeepsTheSentKey()
+
+	/**
+	 * A person who is not in the sync group gets the project's next key, import scope or not.
+	 *
+	 * @spec openspec/changes/import-keeps-planning-states/tasks.md#task-1.3
+	 */
+	public function testAPersonsImportStillGetsTheNextKey(): void {
+		$event = null;
+		KeepLifecycleStatesScope::run(function () use (&$event): void {
+			$event = $this->createTask(data: ['project' => self::VERG, 'key' => 'CON-42'], actor: 'bob');
+		});
+		self::assertSame('VERG-42', $event->getModifiedData()['key'] ?? null);
+
+		$plain = $this->createTask(data: ['project' => self::VERG, 'key' => 'CON-43'], actor: 'bob');
+		self::assertSame('VERG-43', $plain->getModifiedData()['key'] ?? null);
+	}//end testAPersonsImportStillGetsTheNextKey()
 }//end class

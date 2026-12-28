@@ -11,7 +11,8 @@
  * closed iteration stays an ordinary edit.
  *
  * No session (occ, cron, a repair step), OpenRegister system operations and
- * historic imports (a flow write with `lifecycle: import`) pass.
+ * historic imports (a flow write with `lifecycle: import`) by an account in
+ * the sync group pass; the import scope alone does not.
  *
  * @category Listener
  * @package  OCA\Planninq\Listener
@@ -67,7 +68,7 @@ class IterationCloseGuardListener implements IEventListener {
 	 * @param TaskScopeResolverInterface $scopeResolver Tells a planninq iteration from any other object.
 	 * @param IUserSession               $userSession   Tells a person's write from occ, cron and repair steps.
 	 * @param OpenRegisterSystemScope $systemScope OpenRegister's system-operation scope, through its contract.
-	 * @param OpenRegisterImportScope $importScope OpenRegister's historic-import scope; an import keeps the states it sends.
+	 * @param OpenRegisterImportScope $importScope OpenRegister's historic-import scope; a sync account's import keeps the states it sends.
 	 */
 	public function __construct(
 		private TaskScopeResolverInterface $scopeResolver,
@@ -166,6 +167,6 @@ class IterationCloseGuardListener implements IEventListener {
 
 		return ($this->userSession->getUser() !== null
 			&& ($scope->available() === false || $scope->isActive() === false)
-			&& $this->importScope->isActive() === false);
+			&& $this->importScope->isTrustedFor(user: $this->userSession->getUser()) === false);
 	}//end byPerson()
 }//end class
