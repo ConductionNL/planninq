@@ -34,6 +34,8 @@ declare(strict_types=1);
 
 namespace OCA\Planninq\Listener;
 
+use DateTimeImmutable;
+use DateTimeInterface;
 use OCA\Planninq\Service\OpenRegisterImportScope;
 use OCA\Planninq\Service\OpenRegisterSystemScope;
 use OCA\OpenRegister\Event\ObjectCreatingEvent;
@@ -127,7 +129,7 @@ class ReleaseShipGuardListener implements IEventListener {
 
 		$data = (array)$object->getObject();
 		if (($data['status'] ?? null) === self::RELEASED && ($data['releasedAt'] ?? null) === null) {
-			$event->setModifiedData(array_merge($event->getModifiedData(), ['releasedAt' => (new \DateTimeImmutable())->format(\DateTimeInterface::ATOM)]));
+			$event->setModifiedData(array_merge($event->getModifiedData(), ['releasedAt' => (new DateTimeImmutable())->format(DateTimeInterface::ATOM)]));
 		}
 	}//end stampImportedRelease()
 
