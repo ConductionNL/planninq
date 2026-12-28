@@ -143,6 +143,14 @@
 						label="label"
 						data-testid="task-release"
 						@update:modelValue="onRelease" />
+					<!-- Iteration (iterations) -->
+					<NcSelect
+						:modelValue="iterationOption"
+						:options="iterationOptions"
+						:inputLabel="t('planninq', 'Iteration')"
+						label="label"
+						data-testid="task-iteration"
+						@update:modelValue="onIteration" />
 					<NcSelect v-if="!taskIsEpic"
 						:modelValue="epicOption"
 						:options="epicOptions"
@@ -496,6 +504,7 @@ import { useProjectsStore } from '../store/projects.js'
 import { useTimeEntriesStore } from '../store/timeEntries.js'
 import { caseAppInstalled } from '../utils/caseLink.js'
 import { formatDuration, parseDuration } from '../utils/durationParser.js'
+import { iterationChoices } from '../utils/iterationHelpers.js'
 import { isReadOnlyFor } from '../utils/portfolioGrouping.js'
 import { currentGroupIds } from '../utils/projectRole.js'
 import { EPIC_TYPE, epicChoices, isEpic, refId, releaseChoices } from '../utils/roadmapHelpers.js'
@@ -616,6 +625,7 @@ export default {
 			names: {},
 			labels: [],
 			releases: [],
+			iterations: [],
 			projectEntries: [],
 			newSubtaskTitle: '',
 			addingSubtask: false,
@@ -839,6 +849,23 @@ export default {
 		},
 
 		/**
+		 * This project's open iterations, plus the task's current one.
+		 *
+		 * @spec openspec/changes/iterations/tasks.md#task-3.4
+		 */
+		iterationOptions() {
+			return iterationChoices(this.task, this.iterations).map((iteration) => ({ id: refId(iteration), label: iteration.name }))
+		},
+
+		/**
+		 * @spec exclude Display helper, the selected iteration.
+		 */
+		iterationOption() {
+			const id = refId(this.task?.iteration)
+			return id ? (this.iterationOptions.find((option) => option.id === id) || { id, label: id }) : null
+		},
+
+		/**
 		 * This project's epics, never the task itself.
 		 *
 		 * @spec openspec/changes/backlog-releases-roadmap/tasks.md#task-3.4
@@ -1054,6 +1081,7 @@ export default {
 			this.installation = installationId ? await this.projectsStore.fetchInstallation(installationId) : null
 			this.projectEntries = projectId ? await this.projectsStore.fetchProjectTimeEntries(String(projectId)) : []
 			this.releases = projectId ? await this.projectsStore.fetchReleases(String(projectId)) : []
+			this.iterations = projectId ? await this.projectsStore.fetchIterations(String(projectId)) : []
 			const [names, labels] = await Promise.all([
 				displayNames([...new Set([...memberOptions(this.project).map((option) => option.id), ...(this.task?.sharedWith || []), this.task?.assignedTo].filter(Boolean))]),
 				this.projectsStore.fetchLabels(),
@@ -1092,6 +1120,14 @@ export default {
 		 */
 		onRelease(option) {
 			return this.saveTask({ release: option ? option.id : null })
+		},
+
+		/**
+		 * @param {{id: string}|null} option The chosen iteration, or null for none.
+		 * @spec openspec/changes/iterations/tasks.md#task-3.4
+		 */
+		onIteration(option) {
+			return this.saveTask({ iteration: option ? option.id : null })
 		},
 
 		/**

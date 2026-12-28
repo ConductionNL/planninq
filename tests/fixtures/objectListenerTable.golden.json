@@ -100,6 +100,7 @@
                     "risk",
                     "projectStatusReport",
                     "projectRelease",
+                    "iteration",
                     "boardFilter",
                     "forgeLink",
                     "dependency",
@@ -245,6 +246,7 @@
                     "risk",
                     "projectStatusReport",
                     "projectRelease",
+                    "iteration",
                     "boardFilter",
                     "forgeLink",
                     "dependency",
@@ -378,6 +380,15 @@
                 "schemas": [
                     "projectRelease"
                 ]
+            },
+            {
+                "listener": "OCA\\Planninq\\Listener\\IterationCloseGuardListener",
+                "registers": [
+                    "planninq"
+                ],
+                "schemas": [
+                    "iteration"
+                ]
             }
         ],
         "OCA\\OpenRegister\\Event\\ObjectDeletedEvent": [
@@ -497,6 +508,15 @@
                 ],
                 "schemas": [
                     "projectRelease"
+                ]
+            },
+            {
+                "listener": "OCA\\Planninq\\Listener\\IterationCloseGuardListener",
+                "registers": [
+                    "planninq"
+                ],
+                "schemas": [
+                    "iteration"
                 ]
             }
         ]
@@ -611,6 +631,7 @@
                     "risk",
                     "projectStatusReport",
                     "projectRelease",
+                    "iteration",
                     "boardFilter",
                     "forgeLink",
                     "dependency",
@@ -728,6 +749,15 @@
                 ],
                 "schemas": [
                     "projectRelease"
+                ]
+            },
+            {
+                "listener": "OCA\\Planninq\\Listener\\IterationCloseGuardListener",
+                "registers": [
+                    "planninq"
+                ],
+                "schemas": [
+                    "iteration"
                 ]
             },
             {
@@ -923,6 +953,7 @@
                     "risk",
                     "projectStatusReport",
                     "projectRelease",
+                    "iteration",
                     "boardFilter",
                     "forgeLink",
                     "dependency",
@@ -1040,6 +1071,15 @@
                 ],
                 "schemas": [
                     "projectRelease"
+                ]
+            },
+            {
+                "listener": "OCA\\Planninq\\Listener\\IterationCloseGuardListener",
+                "registers": [
+                    "planninq"
+                ],
+                "schemas": [
+                    "iteration"
                 ]
             },
             {
@@ -1145,6 +1185,7 @@
                     "risk",
                     "projectStatusReport",
                     "projectRelease",
+                    "iteration",
                     "boardFilter",
                     "forgeLink",
                     "dependency",
@@ -1262,6 +1303,15 @@
                 ],
                 "schemas": [
                     "projectRelease"
+                ]
+            },
+            {
+                "listener": "OCA\\Planninq\\Listener\\IterationCloseGuardListener",
+                "registers": [
+                    "planninq"
+                ],
+                "schemas": [
+                    "iteration"
                 ]
             },
             {
@@ -1511,6 +1561,7 @@
                     "risk",
                     "projectStatusReport",
                     "projectRelease",
+                    "iteration",
                     "boardFilter",
                     "forgeLink",
                     "dependency",
@@ -1628,6 +1679,15 @@
                 ],
                 "schemas": [
                     "projectRelease"
+                ]
+            },
+            {
+                "listener": "OCA\\Planninq\\Listener\\IterationCloseGuardListener",
+                "registers": [
+                    "planninq"
+                ],
+                "schemas": [
+                    "iteration"
                 ]
             },
             {

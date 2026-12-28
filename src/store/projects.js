@@ -61,6 +61,7 @@ const PHASE_SCHEMA = 'projectPhase'
 const FINANCE_LINE_SCHEMA = 'financeLine'
 const PROJECT_FIELD_SCHEMA = 'projectField'
 const RELEASE_SCHEMA = 'projectRelease'
+const ITERATION_SCHEMA = 'iteration'
 const BOARD_FILTER_SCHEMA = 'boardFilter'
 const BOARD_VIEW_SCHEMA = 'boardView'
 const FORGE_LINK_SCHEMA = 'forgeLink'
@@ -70,7 +71,7 @@ const INSTALLATION_SCHEMA = 'installation'
 const ACL_CONFLICT = 'conflict'
 
 /** The schemas registered on the shared object store, in registration order. The store refuses a read of any other type. */
-const OBJECT_TYPES = [PROJECT_SCHEMA, COLUMN_SCHEMA, TASK_SCHEMA, TIME_ENTRY_SCHEMA, LABEL_SCHEMA, LOG_SCHEMA, RISK_SCHEMA, STATUS_REPORT_SCHEMA, PORTFOLIO_SCHEMA, PHASE_SCHEMA, FINANCE_LINE_SCHEMA, PROJECT_FIELD_SCHEMA, RELEASE_SCHEMA, BOARD_FILTER_SCHEMA, BOARD_VIEW_SCHEMA, FORGE_LINK_SCHEMA, INSTALLATION_SCHEMA]
+const OBJECT_TYPES = [PROJECT_SCHEMA, COLUMN_SCHEMA, TASK_SCHEMA, TIME_ENTRY_SCHEMA, LABEL_SCHEMA, LOG_SCHEMA, RISK_SCHEMA, STATUS_REPORT_SCHEMA, PORTFOLIO_SCHEMA, PHASE_SCHEMA, FINANCE_LINE_SCHEMA, PROJECT_FIELD_SCHEMA, RELEASE_SCHEMA, ITERATION_SCHEMA, BOARD_FILTER_SCHEMA, BOARD_VIEW_SCHEMA, FORGE_LINK_SCHEMA, INSTALLATION_SCHEMA]
 
 /**
  * The message of a caught error, or the fallback when it has none.
@@ -1006,6 +1007,24 @@ export const useProjectsStore = defineStore('projects', {
 		},
 
 		/**
+		 * Every iteration of a project, scoped by OpenRegister to its members.
+		 *
+		 * @param {string} projectId Parent project UUID
+		 * @return {Promise<Array>} The iterations (empty array on error)
+		 *
+		 * @spec openspec/changes/iterations/tasks.md#task-3.2
+		 */
+		async fetchIterations(projectId) {
+			try {
+				const iterations = await fetchEvery(this._objectStore(), ITERATION_SCHEMA, { project: projectId })
+				return Array.isArray(iterations) ? iterations : []
+			} catch (err) {
+				console.error('fetchIterations error:', err)
+				return []
+			}
+		},
+
+		/**
 		 * The saved filters of a project the user may read: their own, and the
 		 * ones shared with the project (the register's read rule decides).
 		 *
@@ -1252,6 +1271,54 @@ export const useProjectsStore = defineStore('projects', {
 		 */
 		async setTaskRelease(taskId, releaseId) {
 			return this.updateTask(taskId, { release: releaseId || null })
+		},
+
+		/**
+		 * Write an iteration: POST without an id, PATCH with one, so only the
+		 * fields given are sent.
+		 *
+		 * @param {object} iteration The iteration fields, with `id` for an existing one
+		 * @return {Promise<object|null>} The saved iteration, or null on failure
+		 *
+		 * @spec openspec/changes/iterations/tasks.md#task-3.2
+		 */
+		async saveIteration(iteration) {
+			return saveRecord({ schema: ITERATION_SCHEMA, action: 'saveIteration' }, iteration)
+		},
+
+		/**
+		 * Close an iteration, in one server request that appends its snapshot
+		 * at the server's time.
+		 *
+		 * @param {object} iteration The iteration
+		 * @return {Promise<{ok: boolean}>}
+		 *
+		 * @spec openspec/changes/iterations/tasks.md#task-3.2
+		 */
+		async closeIteration(iteration) {
+			try {
+				const response = await fetch(generateUrl(`/apps/planninq/api/iterations/${iteration.id}/close`), {
+					method: 'POST',
+					headers: buildHeaders(),
+				})
+				return { ok: response.ok }
+			} catch (err) {
+				console.error('closeIteration error:', err)
+				return { ok: false }
+			}
+		},
+
+		/**
+		 * Plan a task in an iteration, or clear it with null. Sends only `iteration`.
+		 *
+		 * @param {string} taskId Task UUID
+		 * @param {string|null} iterationId Iteration UUID, or null
+		 * @return {Promise<object|null>} The updated task, or null on failure
+		 *
+		 * @spec openspec/changes/iterations/tasks.md#task-3.2
+		 */
+		async setTaskIteration(taskId, iterationId) {
+			return this.updateTask(taskId, { iteration: iterationId || null })
 		},
 
 		/**

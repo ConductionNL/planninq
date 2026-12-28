@@ -40,6 +40,7 @@ return \OCA\Planninq\Middleware\Support\ApiPathAliases::withVersionedAliases(\OC
     // Multi-object actions done on the server, each one write path instead of a browser run of requests.
     ['name' => 'projectAction#deleteProject', 'url' => '/api/projects/{projectId}', 'verb' => 'DELETE', 'requirements' => ['projectId' => '[^/]+']],
     ['name' => 'projectAction#shipRelease', 'url' => '/api/releases/{releaseId}/ship', 'verb' => 'POST', 'requirements' => ['releaseId' => '[^/]+']],
+    ['name' => 'iteration#close', 'url' => '/api/iterations/{iterationId}/close', 'verb' => 'POST', 'requirements' => ['iterationId' => '[^/]+']],
     ['name' => 'projectAction#deleteTaskTree', 'url' => '/api/tasks/{taskId}', 'verb' => 'DELETE', 'requirements' => ['taskId' => '[^/]+']],
     ['name' => 'projectAction#movePhase', 'url' => '/api/projects/{projectId}/phases/move', 'verb' => 'POST', 'requirements' => ['projectId' => '[^/]+']],
     ['name' => 'projectAction#schedule', 'url' => '/api/projects/{projectId}/schedule', 'verb' => 'POST', 'requirements' => ['projectId' => '[^/]+']],
