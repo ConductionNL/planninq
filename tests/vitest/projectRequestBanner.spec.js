@@ -1,7 +1,8 @@
-/**
+/*!
  * SPDX-FileCopyrightText: 2026 Conduction B.V. <info@conduction.nl>
  * SPDX-License-Identifier: EUPL-1.2
  */
+
 /**
  * The banner a requested or rejected project shows instead of its board: waiting or not
  * approved, the reviewer's reason when there is one, and the Review request button only

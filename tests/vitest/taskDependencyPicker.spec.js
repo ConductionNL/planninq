@@ -1,4 +1,4 @@
-/**
+/*!
  * SPDX-FileCopyrightText: 2026 Conduction B.V. <info@conduction.nl>
  * SPDX-License-Identifier: EUPL-1.2
  *
@@ -7,6 +7,7 @@
  *
  * @spec openspec/changes/task-dependencies/specs/task-dependencies/spec.md
  */
+
 import { describe, expect, it } from 'vitest'
 import { dependencyPickerCandidates, isBlocked, newLinkFor } from '../../src/utils/taskHelpers.js'
 

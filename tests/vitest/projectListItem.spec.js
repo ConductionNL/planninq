@@ -1,7 +1,8 @@
-/**
+/*!
  * SPDX-FileCopyrightText: 2026 Conduction B.V. <info@conduction.nl>
  * SPDX-License-Identifier: EUPL-1.2
  */
+
 /**
  * One row of the project list: keyboard reachable, indented by its depth, with its
  * member count, its status in words, a budget only when one was agreed and a Billable badge.

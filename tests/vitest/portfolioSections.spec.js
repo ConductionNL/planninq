@@ -1,7 +1,8 @@
-/**
+/*!
  * SPDX-FileCopyrightText: 2026 Conduction B.V. <info@conduction.nl>
  * SPDX-License-Identifier: EUPL-1.2
  */
+
 /**
  * Project lists grouped by portfolio: one section per portfolio whose heading is a real
  * button that says whether the section is open, with the number of projects and a name for

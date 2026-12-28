@@ -1,7 +1,8 @@
-/**
+/*!
  * SPDX-FileCopyrightText: 2026 Conduction B.V. <info@conduction.nl>
  * SPDX-License-Identifier: EUPL-1.2
  */
+
 /**
  * The board's View menu: three ways to colour the cards and four ways to split the board
  * into swimlanes, each a radio that shows the current choice.

@@ -1,7 +1,8 @@
-/**
+/*!
  * SPDX-FileCopyrightText: 2026 Conduction B.V. <info@conduction.nl>
  * SPDX-License-Identifier: EUPL-1.2
  */
+
 /**
  * The read-only board an access link opens: a heading from the link's label, a password
  * form that says when the password is wrong, a notice when the link is gone, and the

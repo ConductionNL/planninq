@@ -1,7 +1,8 @@
-/**
+/*!
  * SPDX-FileCopyrightText: 2026 Conduction B.V. <info@conduction.nl>
  * SPDX-License-Identifier: EUPL-1.2
  */
+
 /**
  * The Cancel and Save buttons of an edit dialog: Cancel and Save each say what they do,
  * both are disabled and Save shows a spinner while saving, Save is also disabled while the

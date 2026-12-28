@@ -1,7 +1,8 @@
-/**
+/*!
  * SPDX-FileCopyrightText: 2026 Conduction B.V. <info@conduction.nl>
  * SPDX-License-Identifier: EUPL-1.2
  */
+
 /**
  * The row of tabs every project page shares: one link per page, in a fixed order, each
  * named in words and carrying a test id, inside a labelled navigation landmark.

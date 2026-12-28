@@ -1,7 +1,8 @@
-/**
+/*!
  * SPDX-FileCopyrightText: 2026 Conduction B.V. <info@conduction.nl>
  * SPDX-License-Identifier: EUPL-1.2
  */
+
 /**
  * The backlog's bulk bar: the five bulk actions and the values each one offers. The bar
  * only says what to change; the backlog applies it.

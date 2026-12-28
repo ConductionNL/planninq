@@ -1,4 +1,4 @@
-/**
+/*!
  * The due-date reminder lead time in the admin form: a value outside 1 to 336
  * hours, or one that is not a number, shows the validation error and saves
  * nothing; a valid value is saved as a string.
@@ -8,6 +8,7 @@
  * SPDX-FileCopyrightText: 2026 Conduction B.V. <info@conduction.nl>
  * SPDX-License-Identifier: EUPL-1.2
  */
+
 import { describe, expect, it } from 'vitest'
 import { loadSfcWithImports } from './support/sfc.js'
 

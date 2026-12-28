@@ -1,7 +1,8 @@
-/**
+/*!
  * SPDX-FileCopyrightText: 2026 Conduction B.V. <info@conduction.nl>
  * SPDX-License-Identifier: EUPL-1.2
  */
+
 /**
  * The blocked state of a task on its detail surface: the draft starts from the stored
  * task, the save goes through the store's setTaskBlocked with the switch and the reason,

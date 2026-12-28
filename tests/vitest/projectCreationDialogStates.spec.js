@@ -1,7 +1,8 @@
-/**
+/*!
  * SPDX-FileCopyrightText: 2026 Conduction B.V. <info@conduction.nl>
  * SPDX-License-Identifier: EUPL-1.2
  */
+
 /**
  * What the project creation dialog shows before it can be sent and while it saves:
  * the missing-title error, the disabled Create button, and the dialog that refuses

@@ -1,7 +1,8 @@
-/**
+/*!
  * SPDX-FileCopyrightText: 2026 Conduction B.V. <info@conduction.nl>
  * SPDX-License-Identifier: EUPL-1.2
  */
+
 /**
  * The mixin behind the dialogs that move or copy something to another project: the options
  * the person picks from, the project that choice stands for, and a write that is skipped

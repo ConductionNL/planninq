@@ -1,7 +1,8 @@
-/**
+/*!
  * SPDX-FileCopyrightText: 2026 Conduction B.V. <info@conduction.nl>
  * SPDX-License-Identifier: EUPL-1.2
  */
+
 /**
  * Vitest unit test for the dashboard's "Projects I am in" figure: it counts the
  * projects the viewer is a member of, never every project the viewer may read,

@@ -1,7 +1,8 @@
-/**
+/*!
  * SPDX-FileCopyrightText: 2026 Conduction B.V. <info@conduction.nl>
  * SPDX-License-Identifier: EUPL-1.2
  */
+
 /**
  * The person's running timer: shown only while a timer runs (and, on a task page, only when
  * it runs on that task), with the task, the elapsed time as a clock, Stop and Discard, and a

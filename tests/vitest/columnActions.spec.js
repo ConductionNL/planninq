@@ -1,7 +1,8 @@
-/**
+/*!
  * SPDX-FileCopyrightText: 2026 Conduction B.V. <info@conduction.nl>
  * SPDX-License-Identifier: EUPL-1.2
  */
+
 /**
  * The owner's menu for one board column: Edit and Remove are always there, Rules and the
  * move or copy to another project only where the page asks for them, and a column at an

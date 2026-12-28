@@ -1,7 +1,8 @@
-/**
+/*!
  * SPDX-FileCopyrightText: 2026 Conduction B.V. <info@conduction.nl>
  * SPDX-License-Identifier: EUPL-1.2
  */
+
 /**
  * The status lanes of the cross-project board: one lane per task status with its count,
  * an empty note for a lane with no task, a move menu on every card the viewer may move,
