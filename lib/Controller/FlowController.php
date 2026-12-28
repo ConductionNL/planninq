@@ -112,7 +112,8 @@ class FlowController extends Controller {
 		}
 
 		[$objectService, $window] = $started;
-		$flow           = $this->flow->forProject(new FlowProjectQuery(objectService: $objectService, projectId: $projectId, from: $window[0], to: $window[1]));
+		$query          = new FlowProjectQuery(objectService: $objectService, projectId: $projectId, from: $window[0], to: $window[1]);
+		$flow           = $this->flow->forProject($query);
 		$flow['window'] = ['from' => $window[0]->format('Y-m-d'), 'to' => $window[1]->format('Y-m-d')];
 
 		return new JSONResponse($flow);
