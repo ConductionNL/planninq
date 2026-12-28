@@ -93,6 +93,9 @@
 				</ul>
 			</section>
 
+			<!-- Iterations (sprints) -->
+			<ProjectIterations class="project-roadmap__section" :projectId="projectId" :tasks="tasks" />
+
 			<!-- Epics -->
 			<section class="project-roadmap__section" aria-labelledby="roadmap-epics-heading">
 				<h3 id="roadmap-epics-heading" class="project-roadmap__section-title">
@@ -155,6 +158,7 @@ import MapMarkerPath from 'vue-material-design-icons/MapMarkerPath.vue'
 import PlusIcon from 'vue-material-design-icons/Plus.vue'
 import ReleaseEditDialog from '../dialogs/ReleaseEditDialog.vue'
 import ReleaseShipDialog from '../dialogs/ReleaseShipDialog.vue'
+import ProjectIterations from './ProjectIterations.vue'
 import reloadOn from '../mixins/reloadOn.js'
 import { useProjectsStore } from '../store/projects.js'
 import { dayIso, isEpic, releaseProgress, roadmapLayout, sortReleases } from '../utils/roadmapHelpers.js'
@@ -172,6 +176,7 @@ export default {
 		NcEmptyContent,
 		NcLoadingIcon,
 		PlusIcon,
+		ProjectIterations,
 		ReleaseEditDialog,
 		ReleaseShipDialog,
 	},

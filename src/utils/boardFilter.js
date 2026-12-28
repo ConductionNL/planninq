@@ -4,8 +4,8 @@
  */
 
 /**
- * The board filter (boards-filters): assignee, label, priority and due date,
- * each "is" or "is not" one or more values, kept in the page address.
+ * The board filter (boards-filters): assignee, label, priority, due date and
+ * iteration, each "is" or "is not" one or more values, kept in the page address.
  *
  * A filter is `{ assignee, label, priority, due }`, each `{ op, values }`
  * with `op` `is` or `isNot`. An empty `values` list leaves the dimension
@@ -18,7 +18,7 @@ import { isOverdue } from './myWork.js'
 import { isTaskBlocked } from './taskHelpers.js'
 
 /** The filter dimensions, in the bar's order. */
-export const FILTER_DIMENSIONS = ['assignee', 'label', 'priority', 'due', 'blocked']
+export const FILTER_DIMENSIONS = ['assignee', 'label', 'priority', 'due', 'blocked', 'iteration']
 
 /** The due-date values. */
 export const DUE_VALUES = ['overdue', 'thisWeek', 'none']
@@ -29,6 +29,9 @@ export const UNASSIGNED = 'unassigned'
 
 /** The blocked-dimension value of a task whose own status is blocked. */
 export const BLOCKED = 'yes'
+
+/** The iteration-dimension value of a task planned in no iteration. */
+export const NO_ITERATION = 'none'
 
 /**
  * A filter that shows everything.
@@ -165,12 +168,26 @@ function assigneeValues(task, context) {
 /**
  * Per dimension, the values a task has on it.
  */
+/**
+ * The id an iteration reference holds, whichever shape the API returned.
+ *
+ * @param {object|string|null|undefined} value The reference.
+ * @return {string}
+ */
+function iterationIdOf(value) {
+	if (value && typeof value === 'object') {
+		return String(value.id ?? value.uuid ?? '')
+	}
+	return value ? String(value) : ''
+}
+
 const DIMENSION_VALUES = {
 	assignee: assigneeValues,
 	label: (task) => (Array.isArray(task?.labels) ? task.labels.map((id) => String(id ?? '')) : []),
 	priority: (task) => [task?.priority || 'normal'],
 	due: (task, context) => [dueValue(task, context.today)],
 	blocked: (task) => [isTaskBlocked(task) ? BLOCKED : 'no'],
+	iteration: (task) => [iterationIdOf(task?.iteration) || NO_ITERATION],
 }
 
 /**
