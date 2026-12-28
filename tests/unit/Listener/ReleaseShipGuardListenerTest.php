@@ -25,14 +25,17 @@ namespace OCA\Planninq\Tests\Unit\Listener;
 require_once __DIR__ . '/../Support/ObjectServiceDouble.php';
 require_once __DIR__ . '/../Support/InMemoryObjectService.php';
 require_once __DIR__ . '/../Support/MembershipFixture.php';
+require_once __DIR__ . '/../Support/SyncIdentityFixture.php';
 
 use OCA\OpenRegister\Db\ObjectEntity;
 use OCA\OpenRegister\Event\ObjectCreatingEvent;
 use OCA\OpenRegister\Event\ObjectUpdatingEvent;
+use OCA\OpenRegister\Service\Lifecycle\KeepLifecycleStatesScope;
 use OCA\OpenRegister\Service\SystemOperationContext;
 use OCA\Planninq\Listener\ReleaseShipGuardListener;
 use OCA\Planninq\Tests\Unit\Support\InMemoryObjectService;
 use OCA\Planninq\Tests\Unit\Support\MembershipFixture;
+use OCA\Planninq\Tests\Unit\Support\SyncIdentityFixture;
 use OCP\IUser;
 use OCP\IUserSession;
 use PHPUnit\Framework\TestCase;
@@ -42,6 +45,7 @@ use PHPUnit\Framework\TestCase;
  */
 class ReleaseShipGuardListenerTest extends TestCase {
 	use MembershipFixture;
+	use SyncIdentityFixture;
 
 	private const RELEASE = ['title' => '1.0', 'status' => 'planned', 'project' => 'proj-a', 'releasedAt' => null];
 
@@ -56,7 +60,7 @@ class ReleaseShipGuardListenerTest extends TestCase {
 		$session = $this->createMock(type: IUserSession::class);
 		$session->method('getUser')->willReturn($actor === '' ? null : $user);
 
-		return new ReleaseShipGuardListener(scopeResolver: $this->scopeResolver(), userSession: $session);
+		return new ReleaseShipGuardListener(scopeResolver: $this->scopeResolver(), userSession: $session, importScope: $this->importScope());
 	}//end listener()
 
 	private function release(array $data): ObjectEntity {
@@ -107,4 +111,42 @@ class ReleaseShipGuardListenerTest extends TestCase {
 
 		self::assertSame([], $event->getModifiedData());
 	}//end testAnotherSchemasObjectPasses()
+
+	/**
+	 * The sync account's import keeps the released state and the sent releasedAt, and stamps the server time when none is sent.
+	 *
+	 * @spec openspec/changes/import-keeps-planning-states/tasks.md#task-1.3
+	 */
+	public function testASyncAccountsImportKeepsTheReleasedState(): void {
+		$sent = new ObjectCreatingEvent($this->release(data: ['status' => 'released', 'releasedAt' => '2026-03-01T10:00:00+00:00'] + self::RELEASE));
+		KeepLifecycleStatesScope::run(fn () => $this->listener(actor: 'integriq')->handle($sent));
+		self::assertSame([], $sent->getModifiedData());
+
+		$unsent = new ObjectCreatingEvent($this->release(data: ['status' => 'released'] + self::RELEASE));
+		KeepLifecycleStatesScope::run(fn () => $this->listener(actor: 'integriq')->handle($unsent));
+		self::assertSame(['releasedAt'], array_keys($unsent->getModifiedData()));
+		self::assertNotEmpty($unsent->getModifiedData()['releasedAt']);
+
+		$planned = new ObjectCreatingEvent($this->release(data: self::RELEASE));
+		KeepLifecycleStatesScope::run(fn () => $this->listener(actor: 'integriq')->handle($planned));
+		self::assertSame([], $planned->getModifiedData(), 'a planned release is not stamped');
+
+		$outside = new ObjectCreatingEvent($this->release(data: ['status' => 'released', 'releasedAt' => '2026-03-01T10:00:00+00:00'] + self::RELEASE));
+		$this->listener(actor: 'integriq')->handle($outside);
+		self::assertSame('planned', $outside->getModifiedData()['status'] ?? null, 'outside the scope the sync account is guarded like anyone');
+	}//end testASyncAccountsImportKeepsTheReleasedState()
+
+	/**
+	 * A person who is not in the sync group cannot ship a release by writing it as an import.
+	 *
+	 * @spec openspec/changes/import-keeps-planning-states/tasks.md#task-1.3
+	 */
+	public function testAPersonsImportIsStillPutBack(): void {
+		$event = new ObjectCreatingEvent($this->release(data: ['status' => 'released', 'releasedAt' => '2026-03-01T10:00:00+00:00'] + self::RELEASE));
+		KeepLifecycleStatesScope::run(fn () => $this->listener(actor: 'bob')->handle($event));
+
+		self::assertSame('planned', $event->getModifiedData()['status'] ?? null);
+		self::assertArrayHasKey('releasedAt', $event->getModifiedData());
+		self::assertNull($event->getModifiedData()['releasedAt']);
+	}//end testAPersonsImportIsStillPutBack()
 }//end class
