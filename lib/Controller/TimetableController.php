@@ -152,20 +152,15 @@ class TimetableController extends Controller {
 	 * @return JSONResponse The response.
 	 */
 	private function sessionsResponse(array $criteria, array $window): JSONResponse {
-		try {
-			$results = $this->sessions->list(criteria: $criteria);
-		} catch (InvalidArgumentException $e) {
-			return new JSONResponse(['error' => $e->getMessage()], Http::STATUS_BAD_REQUEST);
-		} catch (RuntimeException $e) {
-			return new JSONResponse(['error' => $e->getMessage()], Http::STATUS_SERVICE_UNAVAILABLE);
-		}
-
-		return new JSONResponse(
-			[
-				'results' => $results,
-				'total' => count($results),
-				'window' => $window,
-			]
+		return $this->answer(
+			call: function () use ($criteria, $window): array {
+				$results = $this->sessions->list(criteria: $criteria);
+				return [
+					'results' => $results,
+					'total' => count($results),
+					'window' => $window,
+				];
+			}
 		);
 	}//end sessionsResponse()
 
@@ -181,14 +176,27 @@ class TimetableController extends Controller {
 	 */
 	#[AuthorizedAdminSetting(settings: AdminSettings::class)]
 	public function upsert(): JSONResponse {
-		if ($this->settingsService->isCurrentUserAdmin() === false) {
-			return new JSONResponse(['error' => 'Only an admin can load a timetable by hand.'], Http::STATUS_FORBIDDEN);
+		$sourceSystem = $this->request->getParam('sourceSystem');
+		$rows         = $this->request->getParam('sessions');
+		$refusal      = $this->adminRefusal(message: 'Only an admin can load a timetable by hand.')
+			?? self::upsertBodyRefusal(sourceSystem: $sourceSystem, rows: $rows);
+		if ($refusal !== null) {
+			return $refusal;
 		}
 
-		$sourceSystem = $this->request->getParam('sourceSystem');
-		$rows = $this->request->getParam('sessions');
+		return $this->answer(call: fn (): array => $this->sessions->upsert(sourceSystem: $sourceSystem, sessions: $rows));
+	}//end upsert()
 
-		if (is_string($sourceSystem) === false || trim($sourceSystem) === '') {
+	/**
+	 * Why an upsert body is refused, or null when it names a source and lists the lessons.
+	 *
+	 * @param mixed $sourceSystem The posted source system.
+	 * @param mixed $rows         The posted lessons.
+	 *
+	 * @return JSONResponse|null 400 with the reason, or null.
+	 */
+	private static function upsertBodyRefusal(mixed $sourceSystem, mixed $rows): ?JSONResponse {
+		if (self::isNamed(value: $sourceSystem) === false) {
 			return new JSONResponse(['error' => 'Name the source system of this delivery.'], Http::STATUS_BAD_REQUEST);
 		}
 
@@ -196,16 +204,19 @@ class TimetableController extends Controller {
 			return new JSONResponse(['error' => 'Send the lessons as a list under sessions.'], Http::STATUS_BAD_REQUEST);
 		}
 
-		try {
-			$result = $this->sessions->upsert(sourceSystem: $sourceSystem, sessions: $rows);
-		} catch (InvalidArgumentException $e) {
-			return new JSONResponse(['error' => $e->getMessage()], Http::STATUS_BAD_REQUEST);
-		} catch (RuntimeException $e) {
-			return new JSONResponse(['error' => $e->getMessage()], Http::STATUS_SERVICE_UNAVAILABLE);
-		}
+		return null;
+	}//end upsertBodyRefusal()
 
-		return new JSONResponse($result);
-	}//end upsert()
+	/**
+	 * Whether a posted value is a string with more than whitespace in it.
+	 *
+	 * @param mixed $value The posted value.
+	 *
+	 * @return bool
+	 */
+	private static function isNamed(mixed $value): bool {
+		return is_string($value) === true && trim($value) !== '';
+	}//end isNamed()
 
 	/**
 	 * Publish the drafts of one source in a window. Admins only.
@@ -219,25 +230,50 @@ class TimetableController extends Controller {
 	 */
 	#[AuthorizedAdminSetting(settings: AdminSettings::class)]
 	public function publish(): JSONResponse {
-		if ($this->settingsService->isCurrentUserAdmin() === false) {
-			return new JSONResponse(['error' => 'Only an admin can publish a timetable.'], Http::STATUS_FORBIDDEN);
+		$refusal = $this->adminRefusal(message: 'Only an admin can publish a timetable.');
+		if ($refusal !== null) {
+			return $refusal;
 		}
 
 		$sourceSystem = $this->request->getParam('sourceSystem');
-		$from = $this->request->getParam('from');
-		$to = $this->request->getParam('to');
+		$from         = $this->request->getParam('from');
+		$to           = $this->request->getParam('to');
 		if (is_string($sourceSystem) === false || is_string($from) === false || is_string($to) === false) {
 			return new JSONResponse(['error' => 'Send sourceSystem, from and to.'], Http::STATUS_BAD_REQUEST);
 		}
 
+		return $this->answer(call: fn (): array => $this->sessions->publish(sourceSystem: $sourceSystem, from: $from, to: $to));
+	}//end publish()
+
+	/**
+	 * 403 with the message when the caller is not an admin, else null.
+	 *
+	 * @param string $message Why a non-admin is refused.
+	 *
+	 * @return JSONResponse|null
+	 */
+	private function adminRefusal(string $message): ?JSONResponse {
+		if ($this->settingsService->isCurrentUserAdmin() === true) {
+			return null;
+		}
+
+		return new JSONResponse(['error' => $message], Http::STATUS_FORBIDDEN);
+	}//end adminRefusal()
+
+	/**
+	 * Run a timetable call: 200 with its answer, 400 for bad input, 503 without OpenRegister.
+	 *
+	 * @param callable(): array $call The service call.
+	 *
+	 * @return JSONResponse
+	 */
+	private function answer(callable $call): JSONResponse {
 		try {
-			$result = $this->sessions->publish(sourceSystem: $sourceSystem, from: $from, to: $to);
+			return new JSONResponse($call());
 		} catch (InvalidArgumentException $e) {
 			return new JSONResponse(['error' => $e->getMessage()], Http::STATUS_BAD_REQUEST);
 		} catch (RuntimeException $e) {
 			return new JSONResponse(['error' => $e->getMessage()], Http::STATUS_SERVICE_UNAVAILABLE);
 		}
-
-		return new JSONResponse($result);
-	}//end publish()
+	}//end answer()
 }//end class
