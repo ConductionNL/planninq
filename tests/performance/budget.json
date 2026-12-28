@@ -34,10 +34,16 @@
 			"reason": "Nextcloud core, not planninq: the reach collections' setup issues an app password per user once; for the fresh non-admin user that is its first login, which sets up its home folder (0.7-6 s measured on a loaded sandbox). Every later request uses the token and stays in budget."
 		},
 		{
-			"request": "POST /ocs/v2.php/cloud/users",
+			"request": "POST /ocs/*/cloud/users",
+			"budgetMs": 350,
+			"expires": "2027-03-01",
+			"reason": "Nextcloud core, not planninq: creating a test user in a collection's setup hashes its password, over the v1 and the v2 OCS route alike (330-470 ms measured; 636-1024 ms on the 28 Dec 2026 release run, which allows three times the budget)."
+		},
+		{
+			"request": "DELETE /ocs/*/cloud/users/*",
 			"budgetMs": 300,
 			"expires": "2027-03-01",
-			"reason": "Nextcloud core, not planninq: creating a test user in a collection's setup hashes its password (330-470 ms measured)."
+			"reason": "Nextcloud core, not planninq: deleting a test user who has signed in removes its home, file cache and tokens. On the 28 Dec 2026 release run, users who had sent a request took 475-817 ms to delete and users who never had took 192-200 ms, with planninq's principal cleanup running for both."
 		},
 		{
 			"request": "GET /index.php/apps/planninq/api/store/items",
