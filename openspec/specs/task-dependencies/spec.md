@@ -67,6 +67,7 @@ The system MUST reject, server-side, any dependency that would make a project's 
 A task with at least one blocker whose status is not `done` or `cancelled` MUST display a "Blocked" indicator; the indicator MUST disappear once every blocker is completed or cancelled. The indicator is derived at render time and MUST NOT write to the task's `status` field; it MUST NOT prevent moving the task (soft signal, consistent with the WIP-limit philosophy). The task detail MUST list which open blockers cause the state. Derivation MUST tolerate edges whose blocker task no longer resolves (ignore them) and MUST terminate on any graph shape.
 
 #### Scenario: Blocker completion clears the indicator
+@e2e exclude covered in part by tests/unit/Service/DependencyServiceTest.php::testDeriveBlockedTaskIds and ::testCancelledBlockerDoesNotBlock (phpunit: a task with an open blocker is derived as blocked, and one whose only blockers are done or cancelled is not); the Blocked badge on the board card and the detail page is not asserted
 
 
 - GIVEN "Deploy" is blocked by "Fix login" (status `in_progress`) and shows a Blocked badge on its kanban card
