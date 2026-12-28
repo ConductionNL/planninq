@@ -33,6 +33,8 @@ const STATUS_VARIANTS = {
  * @param {string|null|undefined} status The project's status.
  * @param {{labels: Record<string, string>, fallback: string}} translated The translated label of each known status, and the label shown when the status is empty.
  * @return {string} The label, the raw status when it is unknown, or the fallback when empty.
+ *
+ * @spec openspec/specs/project-display/spec.md#requirement-project-status-label-mapping-req-pxd-001
  */
 export function statusLabelOf(status, translated) {
 	return translated.labels[status] || status || translated.fallback
@@ -43,6 +45,8 @@ export function statusLabelOf(status, translated) {
  *
  * @param {string|null|undefined} status The project's status.
  * @return {string} The chip variant.
+ *
+ * @spec openspec/specs/project-display/spec.md#requirement-project-status-chip-type-mapping-req-pxd-002
  */
 export function statusVariantOf(status) {
 	return STATUS_VARIANTS[status] || 'secondary'
@@ -53,6 +57,8 @@ export function statusVariantOf(status) {
  *
  * @param {{members?: unknown}} project The project.
  * @return {number} The length of its members array, or 0 when it has none.
+ *
+ * @spec openspec/specs/project-display/spec.md#requirement-project-member-count-display-req-pxd-004
  */
 export function memberCountOf(project) {
 	return Array.isArray(project?.members) ? project.members.length : 0
