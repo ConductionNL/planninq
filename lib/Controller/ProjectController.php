@@ -442,13 +442,8 @@ class ProjectController extends Controller {
 				continue;
 			}
 
-			try {
-				$readable = ((new ObjectServiceCalls(objectService: $objectService, register: $register, schema: $schema))->find(id: $id) !== null);
-			} catch (\Throwable $e) {
-				$readable = false;
-			}
-
-			if ($readable === false) {
+			$calls = new ObjectServiceCalls(objectService: $objectService, register: $register, schema: $schema);
+			if (self::canRead(calls: $calls, id: $id) === false) {
 				$this->logger->info('Planninq: dropped a project link the caller cannot read', ['field' => $field]);
 				unset($body[$field]);
 			}
@@ -456,6 +451,24 @@ class ProjectController extends Controller {
 
 		return $body;
 	}//end withReadableLinks()
+
+	/**
+	 * Whether the caller can read the object; a failed read counts as not readable.
+	 *
+	 * @param ObjectServiceCalls $calls The calls scoped to the object's register and schema.
+	 * @param string             $id    The object's id.
+	 *
+	 * @return bool
+	 *
+	 * @spec openspec/changes/integration-case-bridge/tasks.md#task-2.1
+	 */
+	private static function canRead(ObjectServiceCalls $calls, string $id): bool {
+		try {
+			return $calls->find(id: $id) !== null;
+		} catch (\Throwable $e) {
+			return false;
+		}
+	}//end canRead()
 
 	/**
 	 * A create body turned into a project request: status requested, the requester its only member, no review filled in.
