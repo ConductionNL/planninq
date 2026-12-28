@@ -24,34 +24,34 @@ const labels = {
 describe('the status label of a project row', () => {
 	// @spec openspec/specs/project-display/spec.md#scenario-active-status
 	it('labels an active project Active', () => {
-		expect(statusLabelOf('active', labels, 'Active')).toBe('Active')
+		expect(statusLabelOf('active', { labels, fallback: 'Active' })).toBe('Active')
 	})
 
 	// @spec openspec/specs/project-display/spec.md#scenario-archived-status
 	it('labels an archived project Archived', () => {
-		expect(statusLabelOf('archived', labels, 'Active')).toBe('Archived')
+		expect(statusLabelOf('archived', { labels, fallback: 'Active' })).toBe('Archived')
 	})
 
 	// @spec openspec/specs/project-display/spec.md#scenario-completed-status
 	it('labels a completed project Completed', () => {
-		expect(statusLabelOf('completed', labels, 'Active')).toBe('Completed')
+		expect(statusLabelOf('completed', { labels, fallback: 'Active' })).toBe('Completed')
 	})
 
 	// @spec openspec/specs/project-display/spec.md#scenario-unknown-status-falls-back-to-raw-value
 	it('shows the raw status when it is not a known one', () => {
-		expect(statusLabelOf('on-hold', labels, 'Active')).toBe('on-hold')
+		expect(statusLabelOf('on-hold', { labels, fallback: 'Active' })).toBe('on-hold')
 	})
 
 	// @spec openspec/specs/project-display/spec.md#scenario-empty-status-falls-back-to-active
 	it('labels a project without a status Active', () => {
-		expect(statusLabelOf(null, labels, 'Active')).toBe('Active')
-		expect(statusLabelOf(undefined, labels, 'Active')).toBe('Active')
-		expect(statusLabelOf('', labels, 'Active')).toBe('Active')
+		expect(statusLabelOf(null, { labels, fallback: 'Active' })).toBe('Active')
+		expect(statusLabelOf(undefined, { labels, fallback: 'Active' })).toBe('Active')
+		expect(statusLabelOf('', { labels, fallback: 'Active' })).toBe('Active')
 	})
 
 	it('uses the translated labels it is given, not the English ones', () => {
-		expect(statusLabelOf('archived', { archived: 'Gearchiveerd' }, 'Actief')).toBe('Gearchiveerd')
-		expect(statusLabelOf(null, {}, 'Actief')).toBe('Actief')
+		expect(statusLabelOf('archived', { labels: { archived: 'Gearchiveerd' }, fallback: 'Actief' })).toBe('Gearchiveerd')
+		expect(statusLabelOf(null, { labels: {}, fallback: 'Actief' })).toBe('Actief')
 	})
 })
 

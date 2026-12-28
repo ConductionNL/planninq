@@ -159,7 +159,7 @@ export default {
 				requested: this.t('planninq', 'Requested'),
 				rejected: this.t('planninq', 'Not approved'),
 			}
-			return statusLabelOf(this.project.status, labels, this.t('planninq', 'Active'))
+			return statusLabelOf(this.project.status, { labels, fallback: this.t('planninq', 'Active') })
 		},
 
 		/**

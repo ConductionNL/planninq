@@ -31,12 +31,11 @@ const STATUS_VARIANTS = {
  * literal `t()` call the l10n audit can see.
  *
  * @param {string|null|undefined} status The project's status.
- * @param {Record<string, string>} labels The translated label of each known status.
- * @param {string} fallback The translated label shown when the status is empty.
+ * @param {{labels: Record<string, string>, fallback: string}} translated The translated label of each known status, and the label shown when the status is empty.
  * @return {string} The label, the raw status when it is unknown, or the fallback when empty.
  */
-export function statusLabelOf(status, labels, fallback) {
-	return labels[status] || status || fallback
+export function statusLabelOf(status, translated) {
+	return translated.labels[status] || status || translated.fallback
 }
 
 /**
