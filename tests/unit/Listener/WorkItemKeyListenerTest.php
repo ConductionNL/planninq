@@ -37,6 +37,7 @@ require_once __DIR__ . '/../Support/RegisterSchemaValidation.php';
 use OCA\OpenRegister\Db\ObjectEntity;
 use OCA\OpenRegister\Event\ObjectCreatingEvent;
 use OCA\OpenRegister\Event\ObjectUpdatingEvent;
+use OCA\OpenRegister\Service\Lifecycle\KeepLifecycleStatesScope;
 use OCA\OpenRegister\Service\SystemOperationContext;
 use OCA\Planninq\BackgroundJob\NumberProjectTasks;
 use OCA\Planninq\Listener\WorkItemKeyListener;
@@ -456,4 +457,19 @@ class WorkItemKeyListenerTest extends TestCase {
 			$depth->setValue(null, $saved);
 		}
 	}//end withoutSystemScope()
+
+	/**
+	 * A person's write inside the import scope keeps the sent key and uses no number.
+	 *
+	 * @spec openspec/changes/import-keeps-planning-states/tasks.md#task-1.3
+	 */
+	public function testAnImportByAPersonKeepsTheSentKey(): void {
+		$event = null;
+		KeepLifecycleStatesScope::run(function () use (&$event): void {
+			$event = $this->createTask(data: ['project' => self::VERG, 'key' => 'CON-42'], actor: 'bob');
+		});
+
+		self::assertArrayNotHasKey('key', $event->getModifiedData());
+		self::assertSame(42, $this->stored(slug: 'project', uuid: self::VERG)['nextTaskNumber'], 'no number used');
+	}//end testAnImportByAPersonKeepsTheSentKey()
 }//end class

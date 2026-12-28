@@ -10,7 +10,8 @@
  * to what is stored (planned and no snapshots on a create). Reopening a
  * closed iteration stays an ordinary edit.
  *
- * No session (occ, cron, a repair step) and OpenRegister system operations pass.
+ * No session (occ, cron, a repair step), OpenRegister system operations and
+ * historic imports (a flow write with `lifecycle: import`) pass.
  *
  * @category Listener
  * @package  OCA\Planninq\Listener
@@ -33,6 +34,7 @@ declare(strict_types=1);
 
 namespace OCA\Planninq\Listener;
 
+use OCA\Planninq\Service\OpenRegisterImportScope;
 use OCA\Planninq\Service\OpenRegisterSystemScope;
 use OCA\OpenRegister\Event\ObjectCreatingEvent;
 use OCA\OpenRegister\Event\ObjectUpdatingEvent;
@@ -65,11 +67,13 @@ class IterationCloseGuardListener implements IEventListener {
 	 * @param TaskScopeResolverInterface $scopeResolver Tells a planninq iteration from any other object.
 	 * @param IUserSession               $userSession   Tells a person's write from occ, cron and repair steps.
 	 * @param OpenRegisterSystemScope $systemScope OpenRegister's system-operation scope, through its contract.
+	 * @param OpenRegisterImportScope $importScope OpenRegister's historic-import scope; an import keeps the states it sends.
 	 */
 	public function __construct(
 		private TaskScopeResolverInterface $scopeResolver,
 		private IUserSession $userSession,
 		private readonly OpenRegisterSystemScope $systemScope = new OpenRegisterSystemScope(),
+		private readonly OpenRegisterImportScope $importScope = new OpenRegisterImportScope(),
 	) {
 	}//end __construct()
 
@@ -160,6 +164,8 @@ class IterationCloseGuardListener implements IEventListener {
 	private function byPerson(): bool {
 		$scope = $this->systemScope;
 
-		return ($this->userSession->getUser() !== null && ($scope->available() === false || $scope->isActive() === false));
+		return ($this->userSession->getUser() !== null
+			&& ($scope->available() === false || $scope->isActive() === false)
+			&& $this->importScope->isActive() === false);
 	}//end byPerson()
 }//end class

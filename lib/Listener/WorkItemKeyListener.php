@@ -31,6 +31,7 @@ declare(strict_types=1);
 
 namespace OCA\Planninq\Listener;
 
+use OCA\Planninq\Service\OpenRegisterImportScope;
 use OCA\Planninq\Service\OpenRegisterSystemScope;
 use OCA\OpenRegister\Event\ObjectCreatingEvent;
 use OCA\OpenRegister\Event\ObjectUpdatingEvent;
@@ -89,6 +90,7 @@ class WorkItemKeyListener implements IEventListener {
 	 * @param LoggerInterface            $logger        The logger.
 	 * @param IUserSession               $userSession   Tells a person's write from occ, cron and repair steps.
 	 * @param OpenRegisterSystemScope $systemScope OpenRegister's system-operation scope, through its contract.
+	 * @param OpenRegisterImportScope $importScope OpenRegister's historic-import scope; an import keeps the key it sends.
 	 */
 	public function __construct(
 		private WorkItemKeyService $keys,
@@ -97,6 +99,7 @@ class WorkItemKeyListener implements IEventListener {
 		private LoggerInterface $logger,
 		private IUserSession $userSession,
 		private readonly OpenRegisterSystemScope $systemScope = new OpenRegisterSystemScope(),
+		private readonly OpenRegisterImportScope $importScope = new OpenRegisterImportScope(),
 	) {
 	}//end __construct()
 
@@ -272,12 +275,12 @@ class WorkItemKeyListener implements IEventListener {
 	}//end keepTaskKey()
 
 	/**
-	 * Whether the write comes from occ, cron, a repair step or an OpenRegister system operation.
+	 * Whether the write comes from occ, cron, a repair step, an OpenRegister system operation or a historic import.
 	 *
 	 * @return bool
 	 */
 	private function isTrustedWrite(): bool {
-		return ($this->userSession->getUser() === null || $this->isSystemOperation() === true);
+		return ($this->userSession->getUser() === null || $this->isSystemOperation() === true || $this->importScope->isActive() === true);
 	}//end isTrustedWrite()
 
 	/**

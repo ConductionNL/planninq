@@ -29,6 +29,7 @@ require_once __DIR__ . '/../Support/MembershipFixture.php';
 use OCA\OpenRegister\Db\ObjectEntity;
 use OCA\OpenRegister\Event\ObjectCreatingEvent;
 use OCA\OpenRegister\Event\ObjectUpdatingEvent;
+use OCA\OpenRegister\Service\Lifecycle\KeepLifecycleStatesScope;
 use OCA\OpenRegister\Service\SystemOperationContext;
 use OCA\Planninq\Listener\ReleaseShipGuardListener;
 use OCA\Planninq\Tests\Unit\Support\InMemoryObjectService;
@@ -107,4 +108,28 @@ class ReleaseShipGuardListenerTest extends TestCase {
 
 		self::assertSame([], $event->getModifiedData());
 	}//end testAnotherSchemasObjectPasses()
+
+	/**
+	 * An import keeps the released state and the sent releasedAt, and stamps the server time when none is sent.
+	 *
+	 * @spec openspec/changes/import-keeps-planning-states/tasks.md#task-1.3
+	 */
+	public function testAnImportKeepsTheReleasedState(): void {
+		$sent = new ObjectCreatingEvent($this->release(data: ['status' => 'released', 'releasedAt' => '2026-03-01T10:00:00+00:00'] + self::RELEASE));
+		KeepLifecycleStatesScope::run(fn () => $this->listener()->handle($sent));
+		self::assertSame([], $sent->getModifiedData());
+
+		$unsent = new ObjectCreatingEvent($this->release(data: ['status' => 'released'] + self::RELEASE));
+		KeepLifecycleStatesScope::run(fn () => $this->listener()->handle($unsent));
+		self::assertSame(['releasedAt'], array_keys($unsent->getModifiedData()));
+		self::assertNotEmpty($unsent->getModifiedData()['releasedAt']);
+
+		$planned = new ObjectCreatingEvent($this->release(data: self::RELEASE));
+		KeepLifecycleStatesScope::run(fn () => $this->listener()->handle($planned));
+		self::assertSame([], $planned->getModifiedData(), 'a planned release is not stamped');
+
+		$person = new ObjectCreatingEvent($this->release(data: ['status' => 'released', 'releasedAt' => '2026-03-01T10:00:00+00:00'] + self::RELEASE));
+		$this->listener()->handle($person);
+		self::assertSame('planned', $person->getModifiedData()['status'] ?? null, 'outside the scope a person is guarded');
+	}//end testAnImportKeepsTheReleasedState()
 }//end class

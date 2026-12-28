@@ -9,7 +9,8 @@
  * neither mark it released nor set or back-date `releasedAt`: those values are
  * put back to what is stored (planned and empty on a create).
  *
- * No session (occ, cron, a repair step) and OpenRegister system operations pass.
+ * No session (occ, cron, a repair step), OpenRegister system operations and
+ * historic imports (a flow write with `lifecycle: import`) pass.
  *
  * @category Listener
  * @package  OCA\Planninq\Listener
@@ -32,6 +33,7 @@ declare(strict_types=1);
 
 namespace OCA\Planninq\Listener;
 
+use OCA\Planninq\Service\OpenRegisterImportScope;
 use OCA\Planninq\Service\OpenRegisterSystemScope;
 use OCA\OpenRegister\Event\ObjectCreatingEvent;
 use OCA\OpenRegister\Event\ObjectUpdatingEvent;
@@ -64,11 +66,13 @@ class ReleaseShipGuardListener implements IEventListener {
 	 * @param TaskScopeResolverInterface $scopeResolver Tells a planninq release from any other object.
 	 * @param IUserSession               $userSession   Tells a person's write from occ, cron and repair steps.
 	 * @param OpenRegisterSystemScope $systemScope OpenRegister's system-operation scope, through its contract.
+	 * @param OpenRegisterImportScope $importScope OpenRegister's historic-import scope; an import keeps the states it sends.
 	 */
 	public function __construct(
 		private TaskScopeResolverInterface $scopeResolver,
 		private IUserSession $userSession,
 		private readonly OpenRegisterSystemScope $systemScope = new OpenRegisterSystemScope(),
+		private readonly OpenRegisterImportScope $importScope = new OpenRegisterImportScope(),
 	) {
 	}//end __construct()
 
@@ -82,6 +86,11 @@ class ReleaseShipGuardListener implements IEventListener {
 	 * @spec openspec/changes/backlog-releases-roadmap/tasks.md#task-2.1
 	 */
 	public function handle(Event $event): void {
+		if ($this->importScope->isActive() === true) {
+			$this->stampImportedRelease(event: $event);
+			return;
+		}
+
 		if ($this->byPerson() === false) {
 			return;
 		}
@@ -95,6 +104,31 @@ class ReleaseShipGuardListener implements IEventListener {
 			$this->keep(event: $event, stored: (array)$event->getOldObject()?->getObject());
 		}
 	}//end handle()
+
+	/**
+	 * A release imported as released without a time gets the server's time.
+	 *
+	 * @param Event $event The dispatched event.
+	 *
+	 * @return void
+	 *
+	 * @spec openspec/changes/import-keeps-planning-states/tasks.md#task-1.2
+	 */
+	private function stampImportedRelease(Event $event): void {
+		if ($event instanceof ObjectCreatingEvent === false && $event instanceof ObjectUpdatingEvent === false) {
+			return;
+		}
+
+		$object = self::subjectOf(event: $event);
+		if ($this->isRelease(object: $object) === false) {
+			return;
+		}
+
+		$data = (array)$object->getObject();
+		if (($data['status'] ?? null) === self::RELEASED && ($data['releasedAt'] ?? null) === null) {
+			$event->setModifiedData(array_merge($event->getModifiedData(), ['releasedAt' => (new \DateTimeImmutable())->format(\DateTimeInterface::ATOM)]));
+		}
+	}//end stampImportedRelease()
 
 	/**
 	 * Restore `releasedAt`, and `status` when it moves into released.
@@ -159,6 +193,8 @@ class ReleaseShipGuardListener implements IEventListener {
 	private function byPerson(): bool {
 		$scope = $this->systemScope;
 
-		return ($this->userSession->getUser() !== null && ($scope->available() === false || $scope->isActive() === false));
+		return ($this->userSession->getUser() !== null
+			&& ($scope->available() === false || $scope->isActive() === false)
+			&& $this->importScope->isActive() === false);
 	}//end byPerson()
 }//end class
