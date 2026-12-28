@@ -173,11 +173,8 @@ class ProjectReferenceLookup {
 				return null;
 			}
 
-			return [
-				$project,
-				$this->rows(schema: 'projectPhase', filters: ['project' => $project['id']]),
-				$this->rows(schema: 'task', filters: ['project' => $project['id']]),
-			];
+			$filters = ['project' => $project['id']];
+			return [$project, $this->rows(schema: 'projectPhase', filters: $filters), $this->rows(schema: 'task', filters: $filters)];
 		} catch (Throwable $e) {
 			$this->logger->warning('Planninq: a reference lookup could not read', ['exception' => $e->getMessage()]);
 			return null;
