@@ -134,7 +134,7 @@ final class SettingValueValidator {
 	 */
 	public function optionalNames(string $raw, int $maxLength): ?string {
 		$decoded = json_decode($raw, true);
-		if (is_array($decoded) === false || array_is_list($decoded) === false) {
+		if (self::isNameList(value: $decoded, maxLength: $maxLength) === false) {
 			return null;
 		}
 
@@ -142,14 +142,42 @@ final class SettingValueValidator {
 			return '[]';
 		}
 
-		foreach ($decoded as $name) {
-			if (is_string($name) === false || mb_strlen(trim($name)) > $maxLength) {
-				return null;
+		return $this->distinctNames(raw: $raw);
+	}//end optionalNames()
+
+	/**
+	 * Whether a decoded value is a list of strings of at most `$maxLength` characters once trimmed.
+	 *
+	 * @param mixed $value     The decoded value.
+	 * @param int   $maxLength The longest accepted name.
+	 *
+	 * @return bool True for a list of such names, the empty list included.
+	 */
+	private static function isNameList(mixed $value, int $maxLength): bool {
+		if (is_array($value) === false || array_is_list($value) === false) {
+			return false;
+		}
+
+		foreach ($value as $name) {
+			if (self::isShortName(name: $name, maxLength: $maxLength) === false) {
+				return false;
 			}
 		}
 
-		return $this->distinctNames(raw: $raw);
-	}//end optionalNames()
+		return true;
+	}//end isNameList()
+
+	/**
+	 * Whether a value is a string of at most `$maxLength` characters once trimmed.
+	 *
+	 * @param mixed $name      The value.
+	 * @param int   $maxLength The longest accepted name.
+	 *
+	 * @return bool
+	 */
+	private static function isShortName(mixed $name, int $maxLength): bool {
+		return is_string($name) === true && mb_strlen(trim($name)) <= $maxLength;
+	}//end isShortName()
 
 	/**
 	 * A whole number from a settings form within [min, max], or null.
