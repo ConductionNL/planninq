@@ -482,15 +482,27 @@ class ProjectMembershipService implements ProjectMembershipServiceInterface {
 			}
 		}
 
+		return array_merge($children, $this->taskTimeEntries(objectService: $objectService, taskIds: $taskIds));
+	}//end childrenOf()
+
+	/**
+	 * The time entries that name one of these tasks, searched in chunks.
+	 *
+	 * @param object            $objectService OpenRegister's ObjectService.
+	 * @param array<int,string> $taskIds       The project's task ids.
+	 *
+	 * @return array<string, array{schema: string, id: string, data: array<string,mixed>}> Keyed `schema/id`.
+	 */
+	private function taskTimeEntries(object $objectService, array $taskIds): array {
+		$entries = [];
 		foreach (array_chunk($taskIds, self::IN_CHUNK) as $chunk) {
-			$entries = $this->search(objectService: $objectService, schema: self::TIME_ENTRY_SCHEMA, filters: ['task' => $chunk]);
-			foreach ($entries as $row) {
-				$children[self::TIME_ENTRY_SCHEMA . '/' . $row['id']] = ['schema' => self::TIME_ENTRY_SCHEMA] + $row;
+			foreach ($this->search(objectService: $objectService, schema: self::TIME_ENTRY_SCHEMA, filters: ['task' => $chunk]) as $row) {
+				$entries[self::TIME_ENTRY_SCHEMA . '/' . $row['id']] = ['schema' => self::TIME_ENTRY_SCHEMA] + $row;
 			}
 		}
 
-		return $children;
-	}//end childrenOf()
+		return $entries;
+	}//end taskTimeEntries()
 
 	/**
 	 * Write one access field onto one object.
