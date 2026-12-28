@@ -57,6 +57,8 @@ class TaskReferenceGuardListenerTest extends TestCase {
 		$this->objects->seed('column', 'col-a', ['title' => 'Todo', 'project' => 'proj-a']);
 		$this->objects->seed('column', 'col-b', ['title' => 'Todo', 'project' => 'proj-b']);
 		$this->objects->seed('projectRelease', 'rel-b', ['title' => '1.0', 'project' => 'proj-b']);
+		$this->objects->seed('iteration', 'it-a', ['name' => 'Sprint 1', 'project' => 'proj-a']);
+		$this->objects->seed('iteration', 'it-b', ['name' => 'Sprint 9', 'project' => 'proj-b']);
 	}//end setUp()
 
 	/**
@@ -131,6 +133,8 @@ class TaskReferenceGuardListenerTest extends TestCase {
 		self::assertTrue($this->refusesCreate(extra: ['column' => 'col-b']), 'another project\'s column');
 		self::assertTrue($this->refusesCreate(extra: ['epic' => 'epic-b']), 'another project\'s epic');
 		self::assertTrue($this->refusesCreate(extra: ['release' => 'rel-b']), 'another project\'s release');
+		self::assertTrue($this->refusesCreate(extra: ['iteration' => 'it-b']), 'another project\'s iteration');
+		self::assertFalse($this->refusesCreate(extra: ['iteration' => 'it-a']), 'its own project\'s iteration');
 		self::assertTrue($this->refusesCreate(extra: ['parent' => 'missing']), 'a parent that does not exist');
 		self::assertFalse($this->refusesCreate(extra: ['column' => 'col-a', 'epic' => 'epic-a', 'parent' => 'story-a']));
 	}//end testReferencesStayInTheTasksProject()

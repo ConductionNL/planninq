@@ -72,6 +72,7 @@ interface ProjectMembershipServiceInterface {
 		'risk',
 		'projectStatusReport',
 		'projectRelease',
+		'iteration',
 		'boardFilter',
 		'forgeLink',
 		'dependency',

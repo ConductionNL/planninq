@@ -87,6 +87,7 @@ class ProjectCopyService {
 	private const TASK_DROPPED = [
 		'id', 'uuid', '@self', 'key', 'members', 'portfolioReaders', 'reporter', 'watchers', 'completedAt', 'resolvedAt',
 		'resolution', 'calendarEventUid', 'zaakUuid', 'percentComplete', 'remainingEstimate', 'release',
+		'iteration',
 	];
 
 	/**

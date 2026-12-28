@@ -120,6 +120,7 @@
 				<BoardFilterBar
 					:filter="boardFilter"
 					:labels="labels"
+					:iterations="iterations"
 					:people="filterPeople"
 					:savedFilters="savedFilters"
 					:manageable="manageableFilters"
@@ -734,6 +735,7 @@ export default {
 			/** @type {string|null} Id of the label the board is filtered by, null for all. */
 			/** @type {Array} The saved filters of this project the user may read. */
 			savedFilters: [],
+			iterations: [],
 			/** @type {object|null} `{ saved }` while the save or rename dialog is open. */
 			savingFilter: null,
 			/** @type {string} A line the filter bar announces, such as a saved filter that changed. */
@@ -1116,6 +1118,7 @@ export default {
 		await this.syncLiveSubscription(id)
 		await this.loadLabels()
 		await this.loadSavedFilters(id)
+		await this.loadIterations(id)
 		await this.loadBoardView(id)
 	},
 
@@ -1394,6 +1397,21 @@ export default {
 		setFilter(filter) {
 			this.filterNotice = ''
 			this.$router.replace({ query: withFilterQuery(this.$route.query, filter) })
+		},
+
+		/**
+		 * Read the project's iterations, for the board's iteration filter.
+		 *
+		 * @param {string} projectId The project UUID.
+		 * @return {Promise<void>}
+		 *
+		 * @spec openspec/changes/iterations/tasks.md#task-3.5
+		 */
+		async loadIterations(projectId) {
+			if (this.accessDenied) {
+				return
+			}
+			this.iterations = await this.projectsStore.fetchIterations(projectId)
 		},
 
 		/**

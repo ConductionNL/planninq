@@ -3,7 +3,7 @@
   "info": {
     "title": "Planninq Register",
     "description": "Register containing all schemas for the Planninq application.",
-    "version": "0.52.0"
+    "version": "0.53.0"
   },
   "x-openregister": {
     "type": "application",
@@ -35,6 +35,7 @@
           "financeLine",
           "projectField",
           "projectRelease",
+          "iteration",
           "timetableWish",
           "timetableScenario",
           "boardFilter",
@@ -676,6 +677,15 @@
             "format": "uuid",
             "nullable": true,
             "$ref": "projectRelease"
+          },
+          "iteration": {
+            "title": "Iteration",
+            "type": "string",
+            "description": "The iteration (sprint) this task is planned in",
+            "format": "uuid",
+            "nullable": true,
+            "$ref": "iteration",
+            "facetable": true
           },
           "metadata": {
             "title": "Metadata",
@@ -4419,6 +4429,270 @@
             "description": "When the release was marked as released",
             "format": "date-time",
             "nullable": true
+          },
+          "viewers": {
+            "title": "Viewers",
+            "type": "array",
+            "description": "Nextcloud user ids who may read this through the project",
+            "items": {
+              "type": "string"
+            },
+            "default": [],
+            "visible": false,
+            "x-notes": "Kept by planninq, never edited by a person: a copy of the project's list, because OpenRegister evaluates no lookup into the project (planninq#681)."
+          },
+          "memberGroups": {
+            "title": "Member groups",
+            "type": "array",
+            "description": "Nextcloud groups whose members may change this through the project",
+            "items": {
+              "type": "string"
+            },
+            "default": [],
+            "visible": false,
+            "x-notes": "Kept by planninq, never edited by a person: a copy of the project's list, because OpenRegister evaluates no lookup into the project (planninq#681)."
+          },
+          "viewerGroups": {
+            "title": "Viewer groups",
+            "type": "array",
+            "description": "Nextcloud groups whose members may read this through the project",
+            "items": {
+              "type": "string"
+            },
+            "default": [],
+            "visible": false,
+            "x-notes": "Kept by planninq, never edited by a person: a copy of the project's list, because OpenRegister evaluates no lookup into the project (planninq#681)."
+          }
+        }
+      },
+      "iteration": {
+        "slug": "iteration",
+        "icon": "TimerSand",
+        "version": "0.1.0",
+        "title": "Iteration",
+        "description": "A named time box (a sprint) of one project that its tasks are planned into. Closing it writes a versioned progress snapshot, so a chart of a closed iteration reads what it was, not what the work became. It is also the time box pipelinq programmes plan in (it replaces pipelinq programmeCycle).",
+        "x-schema-org": "schema:Event",
+        "type": "object",
+        "required": [
+          "name",
+          "project"
+        ],
+        "authorization": {
+          "read": [
+            {
+              "group": "authenticated",
+              "match": {
+                "members": {
+                  "$contains": "$userId"
+                }
+              }
+            },
+            {
+              "group": "authenticated",
+              "match": {
+                "viewers": {
+                  "$contains": "$userId"
+                }
+              }
+            },
+            {
+              "group": "authenticated",
+              "match": {
+                "memberGroups": {
+                  "$contains": "$user.groups"
+                }
+              }
+            },
+            {
+              "group": "authenticated",
+              "match": {
+                "viewerGroups": {
+                  "$contains": "$user.groups"
+                }
+              }
+            },
+            {
+              "group": "authenticated",
+              "match": {
+                "portfolioReaders": {
+                  "$contains": "$userId"
+                }
+              }
+            },
+            {
+              "group": "admin"
+            }
+          ],
+          "create": [
+            {
+              "group": "authenticated"
+            },
+            {
+              "group": "admin"
+            }
+          ],
+          "update": [
+            {
+              "group": "authenticated",
+              "match": {
+                "members": {
+                  "$contains": "$userId"
+                }
+              }
+            },
+            {
+              "group": "authenticated",
+              "match": {
+                "memberGroups": {
+                  "$contains": "$user.groups"
+                }
+              }
+            },
+            {
+              "group": "admin"
+            }
+          ],
+          "delete": [
+            {
+              "group": "authenticated",
+              "match": {
+                "members": {
+                  "$contains": "$userId"
+                }
+              }
+            },
+            {
+              "group": "authenticated",
+              "match": {
+                "memberGroups": {
+                  "$contains": "$user.groups"
+                }
+              }
+            },
+            {
+              "group": "admin"
+            }
+          ]
+        },
+        "properties": {
+          "name": {
+            "title": "Name",
+            "type": "string",
+            "description": "What the iteration is called, for example Sprint 12"
+          },
+          "project": {
+            "title": "Project",
+            "type": "string",
+            "description": "The project this iteration belongs to",
+            "format": "uuid",
+            "$ref": "project",
+            "facetable": true
+          },
+          "members": {
+            "title": "Members",
+            "type": "array",
+            "description": "Nextcloud user UIDs of project members",
+            "items": {
+              "type": "string"
+            },
+            "default": [],
+            "visible": false,
+            "x-notes": "Kept by planninq, never edited by a person: the project's members plus its owner. It is this object's access rule, {\"members\": {\"$contains\": \"$userId\"}}, because OpenRegister cannot match across schemas. ProjectMemberAccessListener writes it on every create and update, ProjectMembershipSyncListener when the project's membership changes, and the BackfillProjectMembers repair step on upgrade (planninq#681)."
+          },
+          "portfolioReaders": {
+            "title": "Portfolio readers",
+            "type": "array",
+            "description": "Nextcloud user UIDs of the managers of the project's portfolio",
+            "items": {
+              "type": "string"
+            },
+            "default": [],
+            "visible": false,
+            "x-notes": "Kept by planninq, never edited by a person: the managers of the project's portfolio, who read the project and its objects without being members. ProjectPortfolioListener writes it on the project whenever the project moves or its portfolio's managers change, and ProjectMemberAccessListener copies it onto every project-scoped object (projects-grouping-hierarchy-fields, design decision 2)."
+          },
+          "goal": {
+            "title": "Goal",
+            "type": "string",
+            "description": "What the iteration sets out to deliver",
+            "nullable": true
+          },
+          "startDate": {
+            "title": "Start date",
+            "type": "string",
+            "description": "When the iteration opens",
+            "format": "date",
+            "nullable": true
+          },
+          "endDate": {
+            "title": "End date",
+            "type": "string",
+            "description": "When the iteration closes",
+            "format": "date",
+            "nullable": true
+          },
+          "status": {
+            "title": "Status",
+            "type": "string",
+            "description": "Whether the iteration is planned, running or closed",
+            "enum": [
+              "planned",
+              "active",
+              "closed"
+            ],
+            "default": "planned",
+            "x-enum-labels": {
+              "planned": "Planned",
+              "active": "Active",
+              "closed": "Closed"
+            },
+            "facetable": true
+          },
+          "programme": {
+            "title": "Programme",
+            "type": "string",
+            "description": "The pipelinq programme this iteration is a cycle of",
+            "format": "uuid",
+            "nullable": true,
+            "facetable": true,
+            "x-notes": "An opaque reference to a pipelinq deliveryProgramme uuid. planninq does not read pipelinq and does not need it installed; pipelinq lists a programme's cycles by filtering iterations on this field."
+          },
+          "snapshots": {
+            "title": "Snapshots",
+            "type": "array",
+            "description": "One entry per close; closing again adds a new version.",
+            "default": [],
+            "x-notes": "Written only by the close action (POST /api/iterations/{id}/close); IterationCloseGuardListener puts a person's own change back.",
+            "items": {
+              "type": "object",
+              "properties": {
+                "version": {
+                  "type": "integer",
+                  "title": "Version",
+                  "description": "1 for the first close, 2 for the next."
+                },
+                "closedAt": {
+                  "type": "string",
+                  "title": "Closed at",
+                  "format": "date-time",
+                  "description": "When this close happened."
+                },
+                "closedBy": {
+                  "type": "string",
+                  "title": "Closed by",
+                  "description": "Who closed it."
+                },
+                "done": {
+                  "type": "integer",
+                  "title": "Done",
+                  "description": "Tasks done or cancelled as they stood."
+                },
+                "total": {
+                  "type": "integer",
+                  "title": "Total",
+                  "description": "Tasks in the iteration as they stood."
+                }
+              }
+            }
           },
           "viewers": {
             "title": "Viewers",
