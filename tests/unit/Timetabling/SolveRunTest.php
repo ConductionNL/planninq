@@ -21,9 +21,12 @@ use OCA\Planninq\Timetabling\SeededRandom;
 use OCA\Planninq\Timetabling\SolveRun;
 use OCA\Planninq\Timetabling\SolverInput;
 use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\UsesClass;
 use PHPUnit\Framework\TestCase;
 
 #[CoversClass(\OCA\Planninq\Timetabling\SolveRun::class)]
+#[UsesClass(\OCA\Planninq\Timetabling\SeededRandom::class)]
+#[UsesClass(\OCA\Planninq\Timetabling\SolverInput::class)]
 class SolveRunTest extends TestCase {
 
 	/**

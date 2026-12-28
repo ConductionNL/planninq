@@ -20,9 +20,11 @@ namespace OCA\Planninq\Tests\Unit\Timetabling;
 use OCA\Planninq\Timetabling\SearchOutcome;
 use OCA\Planninq\Timetabling\SearchState;
 use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\UsesClass;
 use PHPUnit\Framework\TestCase;
 
 #[CoversClass(\OCA\Planninq\Timetabling\SearchOutcome::class)]
+#[UsesClass(\OCA\Planninq\Timetabling\SearchState::class)]
 class SearchOutcomeTest extends TestCase {
 
 	/**
