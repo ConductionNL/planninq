@@ -129,28 +129,27 @@ class ProjectReferenceLookup {
 	/**
 	 * The client's view of the project, or null.
 	 *
-	 * @param string $reference The number the client knows the project by (upper case).
-	 * @param string $postcode  The postcode as `1234AB`.
-	 * @param string $locale    `nl` or `en`.
-	 * @param string $today     Today as Y-m-d; empty for the real today.
+	 * @param array{reference:string,postcode:string,locale:string} $query The reference the client knows the project by
+	 *                                                                     (upper case), the postcode as `1234AB`, and `nl` or `en`.
+	 * @param string                                                 $today Today as Y-m-d; empty for the real today.
 	 *
 	 * @return array<string, mixed>|null `{title, facts, sections}`.
 	 *
 	 * @spec openspec/changes/a-client-follows-their-project-by-reference-and-postcode/tasks.md#task-2
 	 */
-	public function answer(string $reference, string $postcode, string $locale, string $today=''): ?array {
-		if (trim($reference) === '' || preg_match('/^[1-9][0-9]{3}[A-Z]{2}$/', $postcode) !== 1) {
+	public function answer(array $query, string $today=''): ?array {
+		if (trim($query['reference']) === '' || preg_match('/^[1-9][0-9]{3}[A-Z]{2}$/', $query['postcode']) !== 1) {
 			return null;
 		}
 
-		$read = $this->projectRows(reference: $reference, postcode: $postcode);
+		$read = $this->projectRows(reference: $query['reference'], postcode: $query['postcode']);
 		if ($read === null) {
 			return null;
 		}
 
 		[$project, $phases, $tasks] = $read;
 
-		$words = (self::WORDS[$locale] ?? self::WORDS['nl']);
+		$words = (self::WORDS[$query['locale']] ?? self::WORDS['nl']);
 		$today = self::dayOr(today: $today);
 		$next  = $this->nextFacts(next: $this->nextTask(tasks: $tasks, today: $today), words: $words, today: $today);
 
@@ -163,7 +162,7 @@ class ProjectReferenceLookup {
 	 * @param string $reference The number the client knows the project by (upper case).
 	 * @param string $postcode  The postcode as `1234AB`.
 	 *
-	 * @return array{0:array<string, mixed>,1:array<int, array<string, mixed>>,2:array<int, array<string, mixed>>}|null
+	 * @return array<int, array<mixed>>|null The project, its phases and its tasks.
 	 *
 	 * @spec openspec/changes/a-client-follows-their-project-by-reference-and-postcode/tasks.md#task-2
 	 */

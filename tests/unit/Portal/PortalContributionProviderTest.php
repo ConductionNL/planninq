@@ -731,7 +731,7 @@ final class PortalContributionProviderTest extends TestCase {
 	public function testLookupByReferenceAsksTheLookup(): void {
 		$lookup = $this->createMock(ProjectReferenceLookup::class);
 		$lookup->expects($this->once())->method('answer')
-			->with('PQ-1', '1234AB', 'en')
+			->with(['reference' => 'PQ-1', 'postcode' => '1234AB', 'locale' => 'en'])
 			->willReturn(['title' => 'Warmtepomp']);
 		$container = $this->createMock(ContainerInterface::class);
 		$container->method('get')->with(ProjectReferenceLookup::class)->willReturn($lookup);
