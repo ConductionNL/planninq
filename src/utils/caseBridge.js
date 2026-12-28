@@ -1,4 +1,4 @@
-/**
+/*!
  * Pure helpers for the case bridge (integration-case-bridge): the query of the
  * "New project" link on a case or client page, the New project dialog's
  * prefill from that query, and when "Hand over to case" is offered.
@@ -8,6 +8,7 @@
  *
  * @spec openspec/changes/integration-case-bridge/tasks.md#task-2.1
  */
+
 import { isCaseHost } from '../integrations/projectScope.js'
 
 /**

@@ -1,4 +1,4 @@
-/**
+/*!
  * The dashboard's "Due this week" list and project progress (dashboard-my-work).
  *
  * SPDX-License-Identifier: EUPL-1.2
@@ -6,6 +6,7 @@
  *
  * @spec openspec/specs/dashboard-my-work/spec.md#scenario-tasks-due-this-week
  */
+
 import { describe, expect, it } from 'vitest'
 import { dueSoonLabel, dueThisWeek, progressByProject } from '../../src/utils/myWork.js'
 

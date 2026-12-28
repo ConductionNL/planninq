@@ -1,4 +1,4 @@
-/**
+/*!
  * Golden test for projectRole: every caller shape against every project
  * shape, so both the roles a caller gets and the ones they are refused are
  * pinned. Recorded inline from the code before it was split.
@@ -6,6 +6,7 @@
  * SPDX-License-Identifier: EUPL-1.2
  * SPDX-FileCopyrightText: 2026 Conduction B.V.
  */
+
 import { describe, expect, it, vi } from 'vitest'
 
 vi.mock('@nextcloud/initial-state', () => ({ loadState: (app, key, fallback) => fallback }))

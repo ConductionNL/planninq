@@ -1,9 +1,10 @@
-/**
+/*!
  * Tests for the phase file list and upload against OpenRegister's file endpoints.
  *
  * SPDX-License-Identifier: EUPL-1.2
  * SPDX-FileCopyrightText: 2026 Conduction B.V.
  */
+
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 const server = { answers: [], calls: [] }

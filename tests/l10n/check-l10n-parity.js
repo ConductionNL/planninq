@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/**
+/*!
  * l10n translation-PARITY gate.
  *
  * SPDX-FileCopyrightText: 2026 Conduction B.V. <info@conduction.nl>
@@ -153,8 +153,9 @@ const sets = [
 		file: (loc) => path.join(L10N_DIR, `${loc}.js`),
 		load: loadJs,
 		source: () => ({
+			// en.js also carries the library's strings (build-l10n-js.js merges
+			// them in); they are not this app's keys.
 			...loadJsonSet(path.join(L10N_DIR, 'source', 'en.json')),
-			...loadJs(path.join(L10N_DIR, 'en.js')),
 		}),
 	},
 	{

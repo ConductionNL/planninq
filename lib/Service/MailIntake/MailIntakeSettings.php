@@ -313,24 +313,51 @@ class MailIntakeSettings {
 			return false;
 		}
 
+		$reference = $this->handOver(password: $password, owner: $user->getUID());
+		if ($reference === null) {
+			return false;
+		}
+
+		$this->keepReference(reference: $reference, owner: $user->getUID());
+
+		return true;
+	}//end storePassword()
+
+	/**
+	 * Hand a password to the broker; its reference, or null when the broker refused.
+	 *
+	 * @param string $password The password.
+	 * @param string $owner    The user who stores it.
+	 *
+	 * @return string|null
+	 */
+	private function handOver(#[SensitiveParameter] string $password, string $owner): ?string {
 		$settings = $this->get();
 		try {
-			$reference = $this->credentials->store(
+			return $this->credentials->store(
 				password: $password,
-				owner: $user->getUID(),
+				owner: $owner,
 				username: $settings[self::USERNAME],
 				host: $settings[self::HOST]
 			);
 		} catch (Throwable $e) {
 			$this->logger->warning('Planninq: the mail intake password could not be stored', ['exception' => get_class($e)]);
-			return false;
+			return null;
 		}
+	}//end handOver()
 
+	/**
+	 * Keep the broker's reference to the password and the user who stored it.
+	 *
+	 * @param string $reference The broker's reference.
+	 * @param string $owner     The user who stored the password.
+	 *
+	 * @return void
+	 */
+	private function keepReference(string $reference, string $owner): void {
 		$this->appConfig->setValueString(AppIdentity::APP_ID, self::CREDENTIAL_REF, $reference);
-		$this->appConfig->setValueString(AppIdentity::APP_ID, self::CREDENTIAL_OWNER, $user->getUID());
-
-		return true;
-	}//end storePassword()
+		$this->appConfig->setValueString(AppIdentity::APP_ID, self::CREDENTIAL_OWNER, $owner);
+	}//end keepReference()
 
 	/**
 	 * A switch as `1` or `0`.

@@ -1,4 +1,4 @@
-/**
+/*!
  * The task dialog refuses a start date after the due date (tasks-dates 3.1).
  *
  * Renders TaskFormDialog on the server with its package components stubbed

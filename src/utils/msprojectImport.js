@@ -1,4 +1,4 @@
-/**
+/*!
  * Pure helpers for the Microsoft Project import (integration-msproject-import):
  * the check on a file before it is uploaded, the refusal reason the dialog
  * explains, and the order the preview lists what does not carry over.

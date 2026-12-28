@@ -1,4 +1,4 @@
-/**
+/*!
  * The time entries store reads a task's or the current user's entries from
  * humaniq, decides who may change an entry, and deletes one; the dependencies store deletes an
  * edge and keeps the server's refusal. Only the object store, fetch and the
@@ -10,6 +10,7 @@
  * @spec openspec/specs/time-tracking/spec.md
  * @spec openspec/changes/task-dependencies/specs/task-dependencies/spec.md
  */
+
 import { createPinia, setActivePinia } from 'pinia'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 

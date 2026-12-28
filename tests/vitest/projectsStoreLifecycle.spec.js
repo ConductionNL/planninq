@@ -1,4 +1,4 @@
-/**
+/*!
  * The projects store's lifecycle and phase actions: the project key check,
  * the live-updated project list, shipping a release, the phase list, phase
  * reordering and closing, the available actions and the archive and restore
@@ -10,6 +10,7 @@
  *
  * @spec openspec/specs/projects/spec.md
  */
+
 import { createPinia, setActivePinia } from 'pinia'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 

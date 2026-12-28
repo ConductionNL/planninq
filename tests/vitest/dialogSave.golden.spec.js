@@ -1,4 +1,4 @@
-/**
+/*!
  * Golden test for save() of the edit dialogs that write through the projects
  * store: what each one writes, its saving flag and error while the write
  * runs, and what it shows or emits when the write succeeds or fails, for a
@@ -8,6 +8,7 @@
  * SPDX-License-Identifier: EUPL-1.2
  * SPDX-FileCopyrightText: 2026 Conduction B.V. <info@conduction.nl>
  */
+
 import fs from 'node:fs'
 import path from 'node:path'
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest'

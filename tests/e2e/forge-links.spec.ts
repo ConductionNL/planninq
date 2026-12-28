@@ -1,4 +1,4 @@
-/*
+/*!
  * SPDX-FileCopyrightText: 2026 Conduction B.V.
  * SPDX-License-Identifier: EUPL-1.2
  *
@@ -17,6 +17,7 @@
  *
  * @spec openspec/changes/archive/2026-09-30-integration-code-forge-links/tasks.md#task-2.2
  */
+
 import { expect, test } from '@playwright/test'
 import { BASE_URL } from './base-url.ts'
 import { inputByTestId, PLANNINQ_ROOT } from './nav.ts'

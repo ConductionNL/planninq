@@ -1,4 +1,4 @@
-/**
+/*!
  * Reading a value that should be a list.
  *
  * SPDX-FileCopyrightText: 2026 Conduction B.V. <info@conduction.nl>

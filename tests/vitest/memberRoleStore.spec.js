@@ -1,4 +1,4 @@
-/**
+/*!
  * The projects store's setMemberRole and removeMember write only the role
  * lists that change (projects-members-and-roles, task 4.4).
  *
@@ -7,6 +7,7 @@
  *
  * @spec openspec/changes/archive/2026-11-24-projects-members-and-roles/tasks.md#task-4.4
  */
+
 import { createPinia, setActivePinia } from 'pinia'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 

@@ -1,4 +1,4 @@
-/**
+/*!
  * Tests for starting a project export and the message of a failed start
  * (project-data-export, task 4.2).
  *
@@ -7,6 +7,7 @@
  *
  * @spec openspec/changes/archive/2026-11-24-project-data-export/tasks.md#task-4.2
  */
+
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 const server = { answers: [], calls: [] }

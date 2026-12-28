@@ -1,4 +1,4 @@
-/**
+/*!
  * The portfolio a portfolio page shows: the one in the address
  * (?portfolio=), else the first one, and the picker that changes it.
  *
@@ -9,6 +9,7 @@
  *
  * @spec openspec/changes/portfolio-status-overview/tasks.md#task-2.1
  */
+
 import { filterByPortfolio, sortPortfolios } from '../utils/portfolioGrouping.js'
 
 export default {

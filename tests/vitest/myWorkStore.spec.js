@@ -1,4 +1,4 @@
-/**
+/*!
  * The projects store's fetchMyTasks (portfolio-my-work-dashboard), with the
  * object store replaced by one that pages like OpenRegister.
  *
@@ -7,6 +7,7 @@
  *
  * @spec openspec/changes/portfolio-my-work-dashboard/tasks.md#task-1.1
  */
+
 import { createPinia, setActivePinia } from 'pinia'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 

@@ -1,9 +1,10 @@
-/**
+/*!
  * Roles on a project in the interface (projects-members-and-roles, section 4).
  *
  * SPDX-License-Identifier: EUPL-1.2
  * SPDX-FileCopyrightText: 2026 Conduction B.V.
  */
+
 import Ajv from 'ajv'
 import { readFileSync } from 'node:fs'
 import { describe, expect, it, vi } from 'vitest'

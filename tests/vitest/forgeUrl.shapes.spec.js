@@ -1,7 +1,8 @@
-/**
+/*!
  * SPDX-FileCopyrightText: 2026 Conduction B.V. <info@conduction.nl>
  * SPDX-License-Identifier: EUPL-1.2
  */
+
 /**
  * The forge address shapes forgeUrl.spec.js does not pin: a GitLab commit and
  * branch, a GitHub issue, and addresses that are not http(s).

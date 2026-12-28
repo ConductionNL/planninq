@@ -1,4 +1,4 @@
-/**
+/*!
  * The time entries store edits with PATCH, so the entry keeps its author and
  * project, and dates a new entry in Dutch local time. The hours are edited on
  * humaniq's TimeEntry (plannedtimeentry-reads-humaniqs-hours).
@@ -8,6 +8,7 @@
  *
  * @spec openspec/specs/time-tracking/spec.md
  */
+
 import { createPinia, setActivePinia } from 'pinia'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 

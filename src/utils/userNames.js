@@ -1,4 +1,4 @@
-/**
+/*!
  * Display names of Nextcloud users, for pages that list people by name.
  *
  * Reads Nextcloud's own autocomplete endpoint, which every signed-in user may
@@ -8,6 +8,7 @@
  * SPDX-License-Identifier: EUPL-1.2
  * SPDX-FileCopyrightText: 2026 Conduction B.V.
  */
+
 import { getCurrentUser } from '@nextcloud/auth'
 import { generateOcsUrl } from '@nextcloud/router'
 

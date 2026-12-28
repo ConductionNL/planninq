@@ -1,10 +1,11 @@
-/**
+/*!
  * Pure helpers for the project overview, the project tabs and the project log
  * (projects-overview-logs-risks).
  *
  * SPDX-License-Identifier: EUPL-1.2
  * SPDX-FileCopyrightText: 2026 Conduction B.V.
  */
+
 import { buildMovePatch, sortColumns } from './columnHelpers.js'
 
 /** The log entry types, in the order the filter shows them. */

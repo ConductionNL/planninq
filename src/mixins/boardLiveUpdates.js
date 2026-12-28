@@ -71,21 +71,7 @@ export default {
 			const epoch = this.liveEpoch
 			this.liveSubscribing = true
 			try {
-				// Registers the task type, with the slug hints the event key needs.
-				this.projectsStore._objectStore()
-				const handle = await objectStore.subscribe(LIVE_TASK_TYPE)
-				if (this.liveEpoch !== epoch) {
-					// Left the board while subscribing: drop the late subscription.
-					objectStore.unsubscribe(handle)
-					return
-				}
-				this.liveHandle = handle
-				// Every live event stamps liveLastEventAt; the board's own reads do not,
-				// so reading again on it never feeds itself.
-				this.liveUnwatch = this.$watch(
-					() => objectStore.liveLastEventAt,
-					() => this.onLiveTasksHint(),
-				)
+				await this.subscribeBoard(objectStore, epoch)
 			} catch (e) {
 				this.liveHandle = null
 				console.warn('[ProjectBoard] live subscription failed:', e?.message ?? e)
@@ -94,6 +80,31 @@ export default {
 					this.liveSubscribing = false
 				}
 			}
+		},
+
+		/**
+		 * Subscribe to the task collection and watch the store's live events.
+		 *
+		 * @param {object} objectStore The object store.
+		 * @param {number} epoch The release counter when the subscribe started.
+		 * @return {Promise<void>}
+		 */
+		async subscribeBoard(objectStore, epoch) {
+			// Registers the task type, with the slug hints the event key needs.
+			this.projectsStore._objectStore()
+			const handle = await objectStore.subscribe(LIVE_TASK_TYPE)
+			if (this.liveEpoch !== epoch) {
+				// Left the board while subscribing: drop the late subscription.
+				objectStore.unsubscribe(handle)
+				return
+			}
+			this.liveHandle = handle
+			// Every live event stamps liveLastEventAt; the board's own reads do not,
+			// so reading again on it never feeds itself.
+			this.liveUnwatch = this.$watch(
+				() => objectStore.liveLastEventAt,
+				() => this.onLiveTasksHint(),
+			)
 		},
 
 		/**

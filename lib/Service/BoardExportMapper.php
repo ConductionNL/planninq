@@ -144,20 +144,7 @@ class BoardExportMapper {
 	private function mapJson(array $config, array $document): array {
 		$this->rowLabel = 'project';
 		$project        = $this->mapFields(fields: (array)($config['project'] ?? []), row: $document);
-
-		$columns = [];
-		$spec    = (array)($config['columns'] ?? []);
-		foreach ($this->listAt(document: $document, pointer: (string)($spec['source'] ?? '')) as $list) {
-			if ($this->skipped(row: $list, skip: (array)($spec['skip'] ?? [])) === true) {
-				continue;
-			}
-
-			$title = trim((string)self::pointer(document: $list, pointer: (string)($spec['title'] ?? '')));
-			$key   = (string)self::pointer(document: $list, pointer: (string)($spec['key'] ?? ''));
-			if ($title !== '' && $key !== '') {
-				$columns[] = ['key' => $key, 'title' => $title];
-			}
-		}
+		$columns        = $this->jsonColumns(document: $document, spec: (array)($config['columns'] ?? []));
 
 		$this->lookups      = $this->lookups(document: $document, specs: (array)($config['lookups'] ?? []));
 		$this->knownColumns = array_flip(array_column($columns, 'key'));
@@ -170,6 +157,31 @@ class BoardExportMapper {
 	}//end mapJson()
 
 	/**
+	 * The columns of a JSON document: one per list with a title and a key.
+	 *
+	 * @param array<mixed>        $document The decoded export.
+	 * @param array<string,mixed> $spec     The `columns` configuration.
+	 *
+	 * @return array<int,array{key: string, title: string}>
+	 */
+	private function jsonColumns(array $document, array $spec): array {
+		$columns = [];
+		foreach ($this->listAt(document: $document, pointer: (string)($spec['source'] ?? '')) as $list) {
+			if ($this->skipped(row: $list, skip: (array)($spec['skip'] ?? [])) === true) {
+				continue;
+			}
+
+			$title = trim((string)self::pointer(document: $list, pointer: (string)($spec['title'] ?? '')));
+			$key   = (string)self::pointer(document: $list, pointer: (string)($spec['key'] ?? ''));
+			if ($title !== '' && $key !== '') {
+				$columns[] = ['key' => $key, 'title' => $title];
+			}
+		}
+
+		return $columns;
+	}//end jsonColumns()
+
+	/**
 	 * Map CSV rows, the columns being the distinct values of one task column.
 	 *
 	 * @param array<string,mixed>              $config   The mapping configuration.
@@ -180,8 +192,25 @@ class BoardExportMapper {
 	private function mapCsv(array $config, array $rows): array {
 		$this->rowLabel = 'project';
 		$project        = $this->mapFields(fields: (array)($config['project'] ?? []), row: ($rows[0] ?? []));
+		$titles         = self::csvColumnTitles(spec: (array)($config['columns'] ?? []), rows: $rows);
+		$columns        = array_map(static fn (string $title): array => ['key' => $title, 'title' => $title], $titles);
 
-		$field = (string)($config['columns']['fromTaskColumn'] ?? '');
+		$this->knownColumns = array_flip($titles);
+		$tasks = $this->mapTasks(spec: (array)($config['tasks'] ?? []), rows: $rows);
+
+		return ['project' => $project['data'], 'columns' => $columns, 'tasks' => $tasks, 'losses' => $this->losses];
+	}//end mapCsv()
+
+	/**
+	 * The distinct values of the CSV column the columns come from, the configured order first.
+	 *
+	 * @param array<string,mixed>             $spec The `columns` configuration.
+	 * @param array<int,array<string,string>> $rows The rows by header.
+	 *
+	 * @return array<int,string> The column titles.
+	 */
+	private static function csvColumnTitles(array $spec, array $rows): array {
+		$field = (string)($spec['fromTaskColumn'] ?? '');
 		$seen  = [];
 		foreach ($rows as $row) {
 			$value = trim((string)($row[$field] ?? ''));
@@ -190,15 +219,9 @@ class BoardExportMapper {
 			}
 		}
 
-		$preferred = array_values(array_filter((array)($config['columns']['order'] ?? []), static fn (mixed $title): bool => isset($seen[(string)$title])));
-		$titles    = array_values(array_unique(array_merge(array_map('strval', $preferred), array_map('strval', array_keys($seen)))));
-		$columns   = array_map(static fn (string $title): array => ['key' => $title, 'title' => $title], $titles);
-
-		$this->knownColumns = array_flip($titles);
-		$tasks = $this->mapTasks(spec: (array)($config['tasks'] ?? []), rows: $rows);
-
-		return ['project' => $project['data'], 'columns' => $columns, 'tasks' => $tasks, 'losses' => $this->losses];
-	}//end mapCsv()
+		$preferred = array_values(array_filter((array)($spec['order'] ?? []), static fn (mixed $title): bool => isset($seen[(string)$title])));
+		return array_values(array_unique(array_merge(array_map('strval', $preferred), array_map('strval', array_keys($seen)))));
+	}//end csvColumnTitles()
 
 	/**
 	 * Map the task rows onto the columns in knownColumns.
@@ -218,27 +241,56 @@ class BoardExportMapper {
 			}
 
 			$this->rowLabel = 'row ' . ($index + 1);
-			$mapped         = $this->mapFields(fields: (array)($spec['fields'] ?? []), row: $row);
-			if ($mapped['complete'] === false) {
-				continue;
+			$task           = $this->mapTask(spec: $spec, row: $row);
+			if ($task !== null) {
+				$tasks[] = $task;
 			}
-
-			$column = trim((string)self::read(row: $row, source: (string)($spec['column'] ?? '')));
-			if (isset($this->knownColumns[$column]) === false) {
-				$this->losses[] = $this->rowLabel . ': its list or status "' . $column . '" is not imported, so it was left out.';
-				continue;
-			}
-
-			$tasks[] = [
-				'column'   => $column,
-				'sourceId' => (string)self::read(row: $row, source: (string)($spec['sourceId'] ?? '')),
-				'data'     => $mapped['data'],
-				'users'    => $mapped['users'],
-			];
-		}//end foreach
+		}
 
 		return $tasks;
 	}//end mapTasks()
+
+	/**
+	 * Map one task row; rowLabel names the row in a loss.
+	 *
+	 * @param array<string,mixed> $spec The `tasks` configuration.
+	 * @param array<mixed>        $row  The source row.
+	 *
+	 * @return array{column: string, sourceId: string, data: array<string,mixed>, users: array<string,string>}|null
+	 *     The task, or null when it is left out.
+	 */
+	private function mapTask(array $spec, array $row): ?array {
+		$mapped = $this->mapFields(fields: (array)($spec['fields'] ?? []), row: $row);
+		if ($mapped['complete'] === false) {
+			return null;
+		}
+
+		$column = $this->taskColumn(spec: $spec, row: $row);
+		if ($column === null) {
+			return null;
+		}
+
+		$sourceId = (string)self::read(row: $row, source: (string)($spec['sourceId'] ?? ''));
+		return ['column' => $column, 'sourceId' => $sourceId, 'data' => $mapped['data'], 'users' => $mapped['users']];
+	}//end mapTask()
+
+	/**
+	 * The column of a task row, or null (with a loss) when that column is not imported.
+	 *
+	 * @param array<string,mixed> $spec The `tasks` configuration.
+	 * @param array<mixed>        $row  The source row.
+	 *
+	 * @return string|null The column key.
+	 */
+	private function taskColumn(array $spec, array $row): ?string {
+		$column = trim((string)self::read(row: $row, source: (string)($spec['column'] ?? '')));
+		if (isset($this->knownColumns[$column]) === false) {
+			$this->losses[] = $this->rowLabel . ': its list or status "' . $column . '" is not imported, so it was left out.';
+			return null;
+		}
+
+		return $column;
+	}//end taskColumn()
 
 	/**
 	 * Map one row's fields; rowLabel names the row in a loss.

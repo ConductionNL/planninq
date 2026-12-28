@@ -64,23 +64,35 @@ final class PlacementOptions {
 			$key       = (string)$lesson['key'];
 			$signature = (string)($lesson['roomType'] ?? '')."\n".(int)($lesson['length'] ?? 1);
 			$shared[$signature] ??= $this->allOptions(input: $input, grid: $grid, lesson: $lesson);
-			$options[$key]  = [];
-			$blockers[$key] = [];
-			foreach ($shared[$signature] as $option) {
-				$blocking = $this->blocking(wishes: $hard, lesson: $lesson, periods: $option['periods'], room: $option['room']);
-				if ($blocking !== null) {
-					$blockers[$key][$blocking] = $blocking;
-					continue;
-				}
-
-				$options[$key][] = $option;
-			}
-
-			$blockers[$key] = array_values($blockers[$key]);
+			[$options[$key], $blockers[$key]] = $this->split(shared: $shared[$signature], against: ['wishes' => $hard, 'lesson' => $lesson]);
 		}
 
 		return ['options' => $options, 'blockers' => $blockers];
 	}//end build()
+
+	/**
+	 * The options of a lesson that no hard wish removes, and the ids of the hard wishes that removed the others.
+	 *
+	 * @param array<int,array{period:string,room:string,periods:array<int,string>}> $shared  The options of the lesson's signature.
+	 * @param array{wishes:array<int,array<string,mixed>>,lesson:array<string,mixed>} $against The hard wishes and the lesson.
+	 *
+	 * @return array{0:array<int,array<string,mixed>>,1:array<int,string>} The options kept, and the blocking wish ids.
+	 */
+	private function split(array $shared, array $against): array {
+		$options  = [];
+		$blockers = [];
+		foreach ($shared as $option) {
+			$blocking = $this->blocking(wishes: $against['wishes'], lesson: $against['lesson'], periods: $option['periods'], room: $option['room']);
+			if ($blocking !== null) {
+				$blockers[$blocking] = $blocking;
+				continue;
+			}
+
+			$options[] = $option;
+		}
+
+		return [$options, array_values($blockers)];
+	}//end split()
 
 	/**
 	 * Every start period and room of the right type a lesson of this length fits in; lessons

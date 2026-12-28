@@ -1,4 +1,4 @@
-/**
+/*!
  * Load once the component is mounted, and again whenever one watched value
  * changes. The component provides load().
  *

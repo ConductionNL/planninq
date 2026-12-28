@@ -1,7 +1,8 @@
-/**
+/*!
  * SPDX-FileCopyrightText: 2026 Conduction B.V. <info@conduction.nl>
  * SPDX-License-Identifier: EUPL-1.2
  */
+
 /**
  * A stored `YYYY-MM-DD` keeps its calendar day in every time zone, and a start
  * date after the due date is refused.

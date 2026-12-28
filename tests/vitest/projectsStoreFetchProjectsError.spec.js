@@ -1,4 +1,4 @@
-/**
+/*!
  * The projects store's fetchProjects on a refused read: the list's error
  * state ("Could not load projects" + Retry) needs `error` set, and the shared
  * object store answers a refused collection read with [] rather than a throw.
@@ -8,6 +8,7 @@
  *
  * @spec openspec/specs/projects/spec.md
  */
+
 import { createPinia, setActivePinia } from 'pinia'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 

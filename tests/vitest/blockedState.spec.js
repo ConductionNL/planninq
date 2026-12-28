@@ -1,4 +1,4 @@
-/**
+/*!
  * Blocking and unblocking a task (blocked-task-reason-and-filter): the
  * blockedStatePatch helper, the store's optimistic setTaskBlocked with only
  * fetch and the Nextcloud globals stood in for, and the board filter's blocked
@@ -9,6 +9,7 @@
  *
  * @spec openspec/changes/archive/2026-12-05-blocked-task-reason-and-filter/specs/kanban-board/spec.md
  */
+
 import { createPinia, setActivePinia } from 'pinia'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 

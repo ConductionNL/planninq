@@ -1,4 +1,4 @@
-/**
+/*!
  * Display names on the Members tab (live pass P6, 2 Oct).
  *
  * Nextcloud's autocomplete never returns the caller, so the caller's own row
@@ -7,6 +7,7 @@
  * SPDX-License-Identifier: EUPL-1.2
  * SPDX-FileCopyrightText: 2026 Conduction B.V.
  */
+
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
 vi.mock('@nextcloud/router', () => ({ generateOcsUrl: (path) => '/ocs/v2.php' + path }))

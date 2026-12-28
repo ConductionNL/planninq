@@ -1,4 +1,4 @@
-/**
+/*!
  * Pure derived-state helpers for the personal timesheet view.
  *
  * Kept free of Vue/DOM so the grouping + totals logic can be unit-tested in a

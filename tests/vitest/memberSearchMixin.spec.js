@@ -1,4 +1,4 @@
-/**
+/*!
  * Tests for the member search input mixin and the two load-trigger mixins,
  * run as plain component options against the Nextcloud autocomplete endpoint
  * (fetch is the only double).
@@ -6,6 +6,7 @@
  * SPDX-License-Identifier: EUPL-1.2
  * SPDX-FileCopyrightText: 2026 Conduction B.V.
  */
+
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 vi.mock('@nextcloud/router', () => ({ generateOcsUrl: (p) => '/ocs/v2.php' + p }))

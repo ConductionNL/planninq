@@ -104,9 +104,7 @@ class WikiPageParentGuard {
 			return null;
 		}
 
-		$pageId    = (string) ($page['id'] ?? '');
-		$projectId = self::referenceId(value: ($page['project'] ?? null));
-
+		$pageId = (string) ($page['id'] ?? '');
 		if ($pageId !== '' && $parentId === $pageId) {
 			return self::cycle();
 		}
@@ -116,16 +114,31 @@ class WikiPageParentGuard {
 			return ['code' => self::ERROR_UNKNOWN, 'message' => 'The parent page does not exist.'];
 		}
 
-		if (self::referenceId(value: ($parent['project'] ?? null)) !== $projectId) {
+		return $this->parentRefusal(parent: $parent, page: $page);
+	}//end refusal()
+
+	/**
+	 * Why an existing parent page may not take the page: another project, or a cycle.
+	 *
+	 * @param array<string,mixed> $parent The parent page's data.
+	 * @param array<string,mixed> $page   The page's data; its id is empty while it is being created.
+	 *
+	 * @return array{code: string, message: string}|null The refusal, or null.
+	 *
+	 * @spec openspec/changes/projects-wiki/tasks.md#task-1.2
+	 */
+	private function parentRefusal(array $parent, array $page): ?array {
+		if (self::referenceId(value: ($parent['project'] ?? null)) !== self::referenceId(value: ($page['project'] ?? null))) {
 			return ['code' => self::ERROR_PROJECT, 'message' => 'A page can only sit under a page of the same project.'];
 		}
 
+		$pageId = (string) ($page['id'] ?? '');
 		if ($pageId !== '' && $this->hasAncestor(page: $parent, ancestorId: $pageId) === true) {
 			return self::cycle();
 		}
 
 		return null;
-	}//end refusal()
+	}//end parentRefusal()
 
 	/**
 	 * Whether the page, or any page above it, is the given ancestor.
@@ -136,24 +149,19 @@ class WikiPageParentGuard {
 	 * @return bool True when the ancestor is in the chain, or the chain is too long to trust.
 	 */
 	private function hasAncestor(array $page, string $ancestorId): bool {
-		$seen = [];
+		// The ancestor sits in the seen set from the start, so reaching it and meeting a page twice (a cycle) end the same way.
+		$seen = [$ancestorId => true];
 		for ($depth = 0; $depth < self::MAX_DEPTH; $depth++) {
 			$parentId = self::referenceId(value: ($page['parent'] ?? null));
-			if ($parentId === '') {
-				return false;
-			}
-
-			if ($parentId === $ancestorId || isset($seen[$parentId]) === true) {
-				return true;
+			if ($parentId === '' || isset($seen[$parentId]) === true) {
+				return $parentId !== '';
 			}
 
 			$seen[$parentId] = true;
-			$next = $this->membership->objectData(schema: self::SCHEMA, id: $parentId);
-			if ($next === null) {
+			$page = $this->membership->objectData(schema: self::SCHEMA, id: $parentId);
+			if ($page === null) {
 				return false;
 			}
-
-			$page = $next;
 		}
 
 		return true;

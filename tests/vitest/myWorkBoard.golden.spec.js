@@ -1,4 +1,4 @@
-/**
+/*!
  * Golden test for the my work, board view, label, column rule and timeline
  * helpers and the timeline reads: seeded inputs and scripted server answers,
  * compared with a recorded fixture of every answer.
@@ -9,6 +9,7 @@
  *
  * @spec openspec/changes/portfolio-my-work-dashboard/tasks.md#task-1.1
  */
+
 import fs from 'node:fs'
 import path from 'node:path'
 import { afterAll, describe, expect, it, vi } from 'vitest'

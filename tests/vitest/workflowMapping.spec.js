@@ -1,7 +1,8 @@
-/**
+/*!
  * SPDX-FileCopyrightText: 2026 Conduction B.V. <info@conduction.nl>
  * SPDX-License-Identifier: EUPL-1.2
  */
+
 /**
  * Vitest tests for moving a project onto a workflow: where its tasks land,
  * what the confirm dialog says and writes, and column editing on a project

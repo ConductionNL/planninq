@@ -1,4 +1,4 @@
-/**
+/*!
  * Reading the body of an answer that may not be JSON.
  *
  * SPDX-FileCopyrightText: 2026 Conduction B.V. <info@conduction.nl>

@@ -1,4 +1,4 @@
-/**
+/*!
  * Tests for the board import api (projects-import-from-other-tools task 1.2).
  *
  * SPDX-License-Identifier: EUPL-1.2
@@ -6,6 +6,7 @@
  *
  * @spec openspec/changes/projects-import-from-other-tools/tasks.md#task-1.2
  */
+
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 const server = { answers: [], calls: [] }

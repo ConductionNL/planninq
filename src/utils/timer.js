@@ -1,4 +1,4 @@
-/**
+/*!
  * The running timer: elapsed time, the minutes a stop books, and when to warn.
  *
  * SPDX-FileCopyrightText: 2026 Conduction B.V. <info@conduction.nl>

@@ -122,25 +122,13 @@ class PortfolioReaderSync {
 	 * @return void
 	 */
 	private function writeProject(string $projectId, array $data): void {
-		$objectService = $this->openRegister->objectService();
-		$calls         = null;
-		if ($objectService !== null) {
-			$calls = new ObjectServiceCalls(
-				objectService: $objectService,
-				register: ProjectMembershipServiceInterface::REGISTER,
-				schema: ProjectMembershipServiceInterface::PROJECT_SCHEMA, systemScope: $this->systemScope
-			);
-		}
-
-		if ($calls === null || $calls->hasSystemScope() === false) {
+		$calls = $this->systemCalls();
+		if ($calls === null) {
 			$this->logger->warning('Planninq: OpenRegister has no system-operation scope; portfolio readers were not updated', ['project' => $projectId]);
 			return;
 		}
 
-		try {
-			$calls->saveInSystemScope(data: $data, uuid: $projectId);
-		} catch (\Throwable $e) {
-			$this->logger->error('Planninq: could not update the portfolio readers of a project', ['project' => $projectId, 'exception' => $e->getMessage()]);
+		if ($this->saveAsSystem(calls: $calls, project: ['id' => $projectId, 'data' => $data]) === false) {
 			return;
 		}
 
@@ -149,4 +137,61 @@ class PortfolioReaderSync {
 		$written += $this->finance->syncProject(projectId: $projectId);
 		$this->logger->info('Planninq: portfolio readers updated on a project and its objects', ['project' => $projectId, 'written' => $written]);
 	}//end writeProject()
+
+	/**
+	 * Save a project's data in the system scope; false, logged, when OpenRegister refuses it.
+	 *
+	 * @param ObjectServiceCalls                         $calls   The project schema's calls.
+	 * @param array{id: string, data: array<string,mixed>} $project The project's UUID and its new data.
+	 *
+	 * @return bool
+	 */
+	private function saveAsSystem(ObjectServiceCalls $calls, array $project): bool {
+		try {
+			$calls->saveInSystemScope(data: $project['data'], uuid: $project['id']);
+		} catch (\Throwable $e) {
+			$this->logger->error(
+				'Planninq: could not update the portfolio readers of a project',
+				['project' => $project['id'], 'exception' => $e->getMessage()]
+			);
+			return false;
+		}
+
+		return true;
+	}//end saveAsSystem()
+
+	/**
+	 * The project schema's calls in the system scope; null when OpenRegister has no such scope.
+	 *
+	 * @return ObjectServiceCalls|null
+	 */
+	private function systemCalls(): ?ObjectServiceCalls {
+		$objectService = $this->openRegister->objectService();
+		if ($objectService === null) {
+			return null;
+		}
+
+		$calls = $this->callsOn(objectService: $objectService);
+		if ($calls->hasSystemScope() === false) {
+			return null;
+		}
+
+		return $calls;
+	}//end systemCalls()
+
+	/**
+	 * The project schema's calls over an object service.
+	 *
+	 * @param object $objectService OpenRegister's object service.
+	 *
+	 * @return ObjectServiceCalls
+	 */
+	private function callsOn(object $objectService): ObjectServiceCalls {
+		return new ObjectServiceCalls(
+			objectService: $objectService,
+			register: ProjectMembershipServiceInterface::REGISTER,
+			schema: ProjectMembershipServiceInterface::PROJECT_SCHEMA,
+			systemScope: $this->systemScope
+		);
+	}//end callsOn()
 }//end class

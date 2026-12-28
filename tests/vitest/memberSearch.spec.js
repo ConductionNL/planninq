@@ -1,10 +1,11 @@
-/**
+/*!
  * Member search through Nextcloud's own autocomplete endpoint
  * (projects-members-and-roles, section 3).
  *
  * SPDX-License-Identifier: EUPL-1.2
  * SPDX-FileCopyrightText: 2026 Conduction B.V.
  */
+
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 vi.mock('@nextcloud/router', () => ({ generateOcsUrl: (path) => `/ocs/v2.php${path}` }))

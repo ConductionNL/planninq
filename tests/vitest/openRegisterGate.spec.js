@@ -1,4 +1,4 @@
-/**
+/*!
  * The screen a person sees when OpenRegister is not installed: App.vue's
  * dependency-missing slot, read without mounting it, and the manifest
  * dependency that triggers it. Only the Nextcloud router is stood in for.
@@ -6,6 +6,7 @@
  * SPDX-License-Identifier: EUPL-1.2
  * SPDX-FileCopyrightText: 2026 Conduction B.V. <info@conduction.nl>
  */
+
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { loadSfcWithImports } from './support/sfc.js'

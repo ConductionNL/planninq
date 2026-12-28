@@ -1,4 +1,4 @@
-/**
+/*!
  * Golden test for the board filter in src/utils/boardFilter.js: seeded
  * filters, page queries and tasks, compared with a recorded fixture of the
  * normalised, encoded and decoded filters, the due values and every match.
@@ -9,6 +9,7 @@
  *
  * @spec openspec/changes/archive/2026-09-30-boards-filters/tasks.md#task-1.1
  */
+
 import fs from 'node:fs'
 import path from 'node:path'
 import { afterAll, describe, expect, it } from 'vitest'

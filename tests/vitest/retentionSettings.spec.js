@@ -1,4 +1,4 @@
-/**
+/*!
  * The Retention admin section (retention-on-planninq-records task 2.1): the
  * picker options from OpenRegister's selection list, reading and saving the
  * pick per schema, and the component's load, pick and save steps with the
@@ -9,6 +9,7 @@
  * SPDX-FileCopyrightText: 2026 Conduction B.V. <info@conduction.nl>
  * SPDX-License-Identifier: EUPL-1.2
  */
+
 import { describe, expect, it } from 'vitest'
 import { categoryOptions, loadRetention, normalisePicks, saveRetention } from '../../src/utils/retention.js'
 import { loadSfcWithImports } from './support/sfc.js'

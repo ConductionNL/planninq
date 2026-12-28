@@ -1,4 +1,4 @@
-/**
+/*!
  * Helpers for comparing timetable scenarios (timetabling-generator, section 7).
  *
  * The metrics are the ones the scorer stored on each scenario (design decision 5),

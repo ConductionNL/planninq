@@ -1,7 +1,8 @@
-/**
+/*!
  * SPDX-FileCopyrightText: 2026 Conduction B.V. <info@conduction.nl>
  * SPDX-License-Identifier: EUPL-1.2
  */
+
 /**
  * Vitest tests for the workflows section of the admin page: the stored
  * workflow, the workflow API, the edit dialog and deleting a workflow.

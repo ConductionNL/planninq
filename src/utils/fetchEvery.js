@@ -1,4 +1,4 @@
-/**
+/*!
  * Reading a whole OpenRegister collection, page by page.
  *
  * SPDX-FileCopyrightText: 2026 Conduction B.V. <info@conduction.nl>

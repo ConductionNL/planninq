@@ -47,18 +47,9 @@ final class SettingValueValidator {
 	 * @spec openspec/changes/archive/2026-11-24-adopt-cnapproot-manifest-shell/tasks.md#task-5.1
 	 */
 	public function nonEmptyNames(string $raw): ?string {
-		$decoded = json_decode($raw, true);
-		if (is_array($decoded) === false || count($decoded) === 0) {
+		$normalised = $this->trimmedNames(items: $this->decodedList(raw: $raw));
+		if ($normalised === null || $normalised === []) {
 			return null;
-		}
-
-		$normalised = [];
-		foreach ($decoded as $item) {
-			if (is_string($item) === false || trim($item) === '') {
-				return null;
-			}
-
-			$normalised[] = trim($item);
 		}
 
 		$encoded = json_encode($normalised);
@@ -68,6 +59,42 @@ final class SettingValueValidator {
 
 		return $encoded;
 	}//end nonEmptyNames()
+
+	/**
+	 * The names trimmed, or null when one is not a non-empty string.
+	 *
+	 * @param array<mixed> $items The decoded list.
+	 *
+	 * @return array<int,string>|null
+	 */
+	private function trimmedNames(array $items): ?array {
+		$names = [];
+		foreach ($items as $item) {
+			if (is_string($item) === false || trim($item) === '') {
+				return null;
+			}
+
+			$names[] = trim($item);
+		}
+
+		return $names;
+	}//end trimmedNames()
+
+	/**
+	 * The JSON list decoded; an empty array when it is not an array at all.
+	 *
+	 * @param string $raw Raw value submitted by the client.
+	 *
+	 * @return array<mixed>
+	 */
+	private function decodedList(string $raw): array {
+		$decoded = json_decode($raw, true);
+		if (is_array($decoded) === false) {
+			return [];
+		}
+
+		return $decoded;
+	}//end decodedList()
 
 	/**
 	 * Validate a list of distinct names: non-empty, none repeated (case and spaces ignored).

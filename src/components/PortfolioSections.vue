@@ -29,11 +29,11 @@
 					</button>
 				</h3>
 				<div v-show="!folded[group.id]" :id="`portfolio-section-${group.id}`">
-					<slot :projects="group.projects" />
+					<slot :projects="group.projects" :label="group.title || t('planninq', 'No portfolio')" />
 				</div>
 			</section>
 		</template>
-		<slot v-else :projects="allProjects" />
+		<slot v-else :projects="allProjects" label="" />
 	</div>
 </template>
 

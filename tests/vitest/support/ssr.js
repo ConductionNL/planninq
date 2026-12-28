@@ -1,4 +1,4 @@
-/**
+/*!
  * Render a single-file component to HTML on the server, with every package
  * component replaced by a stub that prints its attributes and slots, and
  * record what clicking each button does.
@@ -11,6 +11,7 @@
  * SPDX-FileCopyrightText: 2026 Conduction B.V. <info@conduction.nl>
  * SPDX-License-Identifier: EUPL-1.2
  */
+
 import { compile } from '@vue/compiler-dom'
 import { createPinia } from 'pinia'
 import * as Vue from 'vue'
@@ -113,6 +114,7 @@ function sceneOptions(options, run) {
 	const data = options.data
 	return {
 		...options,
+		...(scene.setup ? { setup: scene.setup } : {}),
 		computed,
 		methods,
 		data() {
@@ -188,11 +190,12 @@ function closeDialogs(registry, log) {
  * Render a component file in one scene, click each of its buttons, then close each of its dialogs.
  *
  * A scene has props (a '<function>' value becomes a recorder), data and
- * computed overrides, spy: method names replaced by recorders, and modules:
- * stand-ins by import path for a package or store the component imports.
+ * computed overrides, spy: method names replaced by recorders, modules:
+ * stand-ins by import path for a package or store the component imports, and
+ * setup: a replacement for the component's setup() when it calls a package composable.
  *
  * @param {URL} url - the .vue file
- * @param {object} scene - props, data, computed, spy and modules
+ * @param {object} scene - props, data, computed, spy, modules and setup
  * @return {Promise<{html: string, clicks: Array<string>, closing?: Array<string>}>} the rendered HTML, the click effects and the closing effects
  */
 export async function renderScene(url, scene) {

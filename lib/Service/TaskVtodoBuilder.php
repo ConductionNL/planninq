@@ -75,18 +75,46 @@ class TaskVtodoBuilder {
 	 * @spec openspec/changes/archive/2026-09-30-planning-calendar/tasks.md#task-2.2
 	 */
 	public function build(array $task, array $meta): string {
-		$lines = [
-			'BEGIN:VCALENDAR',
-			'VERSION:2.0',
-			'PRODID:-//Conduction//Planninq//EN',
-			'BEGIN:VTODO',
+		$lines = array_merge(
+			['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Conduction//Planninq//EN', 'BEGIN:VTODO'],
+			$this->coreLines(task: $task, meta: $meta)
+		);
+		$lines = array_merge($lines, $this->optionalLines(task: $task, meta: $meta));
+
+		$lines[] = 'END:VTODO';
+		$lines[] = 'END:VCALENDAR';
+
+		return implode("\r\n", array_map(fn (string $line): string => $this->fold(line: $line), $lines)) . "\r\n";
+	}//end build()
+
+	/**
+	 * UID, DTSTAMP, SUMMARY, DESCRIPTION and STATUS, which every VTODO carries.
+	 *
+	 * @param array<string,mixed> $task The task data.
+	 * @param array{uid: string, projectTitle: string, url: string, managedNote: string, stamp: string} $meta The VTODO metadata.
+	 *
+	 * @return string[] The unfolded property lines.
+	 */
+	private function coreLines(array $task, array $meta): array {
+		return [
 			'UID:' . $this->escape(value: $meta['uid']),
 			'DTSTAMP:' . $meta['stamp'],
 			'SUMMARY:' . $this->escape(value: $this->text(value: ($task['title'] ?? ''))),
 			'DESCRIPTION:' . $this->escape(value: $this->description(task: $task, managedNote: $meta['managedNote'])),
 			'STATUS:' . (self::STATUS[$this->text(value: ($task['status'] ?? ''))] ?? 'NEEDS-ACTION'),
 		];
+	}//end coreLines()
 
+	/**
+	 * PRIORITY, the dates, CATEGORIES and URL, each only when the task or its metadata has it.
+	 *
+	 * @param array<string,mixed> $task The task data.
+	 * @param array{uid: string, projectTitle: string, url: string, managedNote: string, stamp: string} $meta The VTODO metadata.
+	 *
+	 * @return string[] The unfolded property lines.
+	 */
+	private function optionalLines(array $task, array $meta): array {
+		$lines    = [];
 		$priority = $this->text(value: ($task['priority'] ?? ''));
 		if (isset(self::PRIORITY[$priority]) === true) {
 			$lines[] = 'PRIORITY:' . self::PRIORITY[$priority];
@@ -102,11 +130,8 @@ class TaskVtodoBuilder {
 			$lines[] = 'URL:' . $meta['url'];
 		}
 
-		$lines[] = 'END:VTODO';
-		$lines[] = 'END:VCALENDAR';
-
-		return implode("\r\n", array_map(fn (string $line): string => $this->fold(line: $line), $lines)) . "\r\n";
-	}//end build()
+		return $lines;
+	}//end optionalLines()
 
 	/**
 	 * DUE, DTSTART, PERCENT-COMPLETE and COMPLETED, each only when the task has it.

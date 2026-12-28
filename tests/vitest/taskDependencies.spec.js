@@ -1,7 +1,8 @@
-/**
+/*!
  * SPDX-FileCopyrightText: 2026 Conduction B.V. <info@conduction.nl>
  * SPDX-License-Identifier: EUPL-1.2
  */
+
 /**
  * The dependencies of a task on its page: what blocks it (with a banner for the blockers that
  * are still open), what it blocks, the related links that never block, a picker that offers

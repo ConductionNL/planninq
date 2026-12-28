@@ -1,7 +1,8 @@
-/**
+/*!
  * SPDX-FileCopyrightText: 2026 Conduction B.V. <info@conduction.nl>
  * SPDX-License-Identifier: EUPL-1.2
  */
+
 /**
  * The wiki page editor's form: a required title, a Markdown field with a preview when the
  * Text app offers no editor, an Attach file button, notices for a refused attachment or

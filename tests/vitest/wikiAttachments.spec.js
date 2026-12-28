@@ -1,4 +1,4 @@
-/**
+/*!
  * SPDX-FileCopyrightText: 2026 Conduction B.V. <info@conduction.nl>
  * SPDX-License-Identifier: EUPL-1.2
  *
@@ -10,6 +10,7 @@
  *
  * @spec openspec/changes/projects-wiki/specs/project-wiki/spec.md#requirement-a-project-member-keeps-wiki-pages-next-to-the-tasks
  */
+
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 const server = { answers: [], calls: [] }

@@ -1,4 +1,4 @@
-/**
+/*!
  * The bundle entry modules: the SPA bootstrap (main.js), the admin settings
  * bootstrap (settings.js), the leaves-only bundle (leaves.js) and the shared
  * pinia instance. Vue, vue-router, the component library and the Nextcloud
@@ -9,6 +9,7 @@
  *
  * @spec openspec/changes/archive/2026-11-24-adopt-cnapproot-manifest-shell/tasks.md
  */
+
 import { readFileSync } from 'node:fs'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 

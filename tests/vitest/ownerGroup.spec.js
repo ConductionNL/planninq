@@ -1,4 +1,4 @@
-/**
+/*!
  * "Owned by group" on the Members tab (projects-members-and-roles, task 5.1):
  * only the owner, the owning group and admins set it, the search offers
  * groups only, and the store writes `ownerGroups` alone.
@@ -8,6 +8,7 @@
  *
  * @spec openspec/changes/archive/2026-11-24-projects-members-and-roles/tasks.md#task-5.1
  */
+
 import Ajv from 'ajv'
 import { readFileSync } from 'node:fs'
 import { createPinia, setActivePinia } from 'pinia'

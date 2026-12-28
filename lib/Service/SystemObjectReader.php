@@ -79,26 +79,57 @@ final class SystemObjectReader {
 			return null;
 		}
 
+		return $this->lookup(schema: $schema, id: $id);
+	}//end find()
+
+	/**
+	 * The object as the system reads it, or null when it is absent, of another schema or unreadable.
+	 *
+	 * @param string $schema The schema slug.
+	 * @param string $id     The identifier.
+	 *
+	 * @return object|null
+	 */
+	private function lookup(string $schema, string $id): ?object {
 		try {
-			$entity = $this->container->get('OCA\\OpenRegister\\Service\\ObjectService')->find(
-				id: $id,
-				options: new ObjectFindOptions(register: self::REGISTER, schema: $schema, render: false, audit: false),
-				_rbac: false,
-				_multitenancy: false
-			);
+			$objects = $this->container->get('OCA\\OpenRegister\\Service\\ObjectService');
+			$entity  = $objects->find(id: $id, options: self::readOptions(schema: $schema), _rbac: false, _multitenancy: false);
 			if ($entity === null || $this->scopeResolver()->isObjectOfSchema(entity: $entity, schema: $schema) === false) {
 				return null;
 			}
+
+			return $entity;
 		} catch (\Throwable $e) {
-			$this->logger->debug(
-				'Planninq: could not read a planninq object as the system',
-				['schema' => $schema, 'object' => $id, 'exception' => $e->getMessage()]
-			);
+			$this->logUnreadable(context: ['schema' => $schema, 'object' => $id], error: $e);
 			return null;
 		}
+	}//end lookup()
 
-		return $entity;
-	}//end find()
+	/**
+	 * Log, at debug level, an object the system could not read.
+	 *
+	 * @param array<string,string> $context The schema and the identifier.
+	 * @param \Throwable           $error   What went wrong.
+	 *
+	 * @return void
+	 */
+	private function logUnreadable(array $context, \Throwable $error): void {
+		$this->logger->debug(
+			'Planninq: could not read a planninq object as the system',
+			($context + ['exception' => $error->getMessage()])
+		);
+	}//end logUnreadable()
+
+	/**
+	 * The read options for one planninq schema: no rendering, no audit.
+	 *
+	 * @param string $schema The schema slug.
+	 *
+	 * @return ObjectFindOptions
+	 */
+	private static function readOptions(string $schema): ObjectFindOptions {
+		return new ObjectFindOptions(register: self::REGISTER, schema: $schema, render: false, audit: false);
+	}//end readOptions()
 
 	/**
 	 * One planninq object of this schema as its own uuid and its data, or null.

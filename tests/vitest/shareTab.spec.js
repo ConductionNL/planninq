@@ -1,4 +1,4 @@
-/**
+/*!
  * The Share tab's link handling (projects-public-share task 3.1): the share
  * view of a project, the end-date rules and the listing of a project's live
  * links, including a link someone else made, with only fetch and the
@@ -7,6 +7,7 @@
  * SPDX-License-Identifier: EUPL-1.2
  * SPDX-FileCopyrightText: 2026 Conduction B.V. <info@conduction.nl>
  */
+
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
 vi.mock('@conduction/nextcloud-vue', () => ({ buildHeaders: () => ({ requesttoken: 'tok' }) }))

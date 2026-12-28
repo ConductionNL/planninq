@@ -1,4 +1,4 @@
-/**
+/*!
  * Logged hours live once, on humaniq's TimeEntry: logging 90 minutes writes one
  * humaniq entry of 1.5 hours and one plannedTimeEntry referencing it, each
  * checked against the real schema; a rate stays in planninq; without humaniq
@@ -10,6 +10,7 @@
  *
  * @spec openspec/changes/archive/2026-11-28-plannedtimeentry-reads-humaniqs-hours/specs/time-hours-owner/spec.md
  */
+
 import fs from 'node:fs'
 import path from 'node:path'
 import { createPinia, setActivePinia } from 'pinia'
