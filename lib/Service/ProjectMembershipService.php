@@ -523,7 +523,7 @@ class ProjectMembershipService implements ProjectMembershipServiceInterface {
 	 * Save a child object's data in place, with no events and no validation.
 	 *
 	 * @param object              $objectService OpenRegister's object service.
-	 * @param array<string,mixed> $child         The child: its `id`, its `schema` and the `data` to save.
+	 * @param array<string,mixed> $child         The child: its `id` and `schema`, and in `data` the data to save.
 	 *
 	 * @return void
 	 */

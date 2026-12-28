@@ -134,14 +134,14 @@ class Notifier implements INotifier {
 	 * The subject of a failed export: the project and the reason in the user's words.
 	 *
 	 * @param IL10N               $l          The translator.
-	 * @param array<string,mixed> $parameters The notification's `project` name and failure `reason` code.
+	 * @param array<string,mixed> $parameters The notification's subject parameters: `project` and `reason`.
 	 *
 	 * @return string
 	 */
 	private function failedSubject(IL10N $l, array $parameters): string {
-		$reason = (string)($parameters['reason'] ?? '');
+		$reason = $this->reason(l: $l, reason: (string)($parameters['reason'] ?? ''));
 
-		return $l->t('Export of %1$s failed: %2$s', [(string)($parameters['project'] ?? ''), $this->reason(l: $l, reason: $reason)]);
+		return $l->t('Export of %1$s failed: %2$s', [(string)($parameters['project'] ?? ''), $reason]);
 	}//end failedSubject()
 
 	/**

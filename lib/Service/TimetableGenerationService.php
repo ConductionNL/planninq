@@ -214,21 +214,15 @@ class TimetableGenerationService {
 	 * @return array<string,mixed>
 	 */
 	private function stepData(array $scenario, array $step): array {
-		$result   = $step['result'];
-		$progress = $step['progress'];
-
 		return array_merge(
 			$scenario,
-			$result->toScenario(),
-			[
-				'status'  => $progress['status'],
-				'metrics' => $this->stepMetrics(scenario: $scenario, step: $step),
-			]
+			$step['result']->toScenario(),
+			['status' => $step['progress']['status'], 'metrics' => $this->stepMetrics(scenario: $scenario, step: $step)]
 		);
 	}//end stepData()
 
 	/**
-	 * The scenario's metrics after one step: what the result measured, the cost and the time spent.
+	 * The scenario's metrics after one step: the result's, its cost, the time spent and the step count.
 	 *
 	 * @param array<string,mixed> $scenario The stored scenario.
 	 * @param array<string,mixed> $step     What the step found (`result`) and the `progress` made.

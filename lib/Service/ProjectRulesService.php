@@ -299,7 +299,7 @@ class ProjectRulesService {
 	 */
 	private function unknownKey(array $values, array $stored, array $fields): ?string {
 		foreach ($values as $key => $value) {
-			if (isset($fields[(string)$key]) === false && (array_key_exists($key, $stored) === true && $stored[$key] === $value) === false) {
+			if (isset($fields[(string)$key]) === false && (array_key_exists($key, $stored) === false || $stored[$key] !== $value)) {
 				return (string)$key;
 			}
 		}

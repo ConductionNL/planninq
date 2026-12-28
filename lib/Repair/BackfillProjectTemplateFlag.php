@@ -87,7 +87,8 @@ class BackfillProjectTemplateFlag implements IRepairStep {
 		}
 
 		try {
-			$written = $this->backfill(objectService: $this->container->get('OCA\\OpenRegister\\Service\\ObjectService'));
+			$objectService = $this->container->get('OCA\\OpenRegister\\Service\\ObjectService');
+			$written       = $this->backfill(objectService: $objectService);
 			$output->info(sprintf('Marked %d project(s) as not a template.', $written));
 		} catch (\Throwable $e) {
 			$this->reportFailure(output: $output, error: $e);

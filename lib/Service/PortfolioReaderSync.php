@@ -141,8 +141,8 @@ class PortfolioReaderSync {
 	/**
 	 * Save a project's data in the system scope; false, logged, when OpenRegister refuses it.
 	 *
-	 * @param ObjectServiceCalls  $calls   The project schema's calls.
-	 * @param array<string,mixed> $project The project's `id` (UUID) and its new `data`.
+	 * @param ObjectServiceCalls                         $calls   The project schema's calls.
+	 * @param array{id: string, data: array<string,mixed>} $project The project's UUID and its new data.
 	 *
 	 * @return bool
 	 */
@@ -150,7 +150,10 @@ class PortfolioReaderSync {
 		try {
 			$calls->saveInSystemScope(data: $project['data'], uuid: $project['id']);
 		} catch (\Throwable $e) {
-			$this->logger->error('Planninq: could not update the portfolio readers of a project', ['project' => $project['id'], 'exception' => $e->getMessage()]);
+			$this->logger->error(
+				'Planninq: could not update the portfolio readers of a project',
+				['project' => $project['id'], 'exception' => $e->getMessage()]
+			);
 			return false;
 		}
 
