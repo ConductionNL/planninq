@@ -90,4 +90,63 @@ class TimetableScenarioStoreTest extends TestCase {
 
 		$this->store()->save(id: 's-1', data: ['title' => 'Try', '@self' => ['id' => 's-1'], 'id' => 's-1']);
 	}//end testASaveWithoutAnAnswerIsAnError()
+
+	/**
+	 * A store whose search answers these rows, whatever the filters.
+	 *
+	 * @param array<int,array<string,mixed>> $rows The rows.
+	 *
+	 * @return TimetableScenarioStore
+	 */
+	private function storeWith(array $rows): TimetableScenarioStore {
+		$objects = new class($rows) {
+			public function __construct(private array $rows) {
+			}
+
+			public function searchObjectsBySlug(mixed ...$args): array {
+				return ['results' => $this->rows];
+			}
+		};
+		$container = $this->createMock(ContainerInterface::class);
+		$container->method('get')->willReturn($objects);
+
+		return new TimetableScenarioStore(container: $container);
+	}//end storeWith()
+
+	/**
+	 * Scheduled lessons are re-checked here: only scheduled ones that start inside the window, bounds included.
+	 *
+	 * @return void
+	 */
+	public function testScheduledLessonsKeepOnlyScheduledOnesInsideTheWindow(): void {
+		$store = $this->storeWith(rows: [
+			['id' => 'a', 'status' => 'scheduled', 'startsAt' => '2026-10-05T09:00:00+00:00'],
+			['id' => 'b', 'status' => 'draft', 'startsAt' => '2026-10-05T10:00:00+00:00'],
+			['id' => 'c', 'status' => 'scheduled', 'startsAt' => '2026-10-12T09:00:00+00:00'],
+			['id' => 'd', 'status' => 'scheduled', 'startsAt' => ''],
+			['id' => 'e', 'status' => 'scheduled', 'startsAt' => '2026-10-09T17:00:00+00:00'],
+		]);
+
+		$lessons = $store->scheduledLessons(from: '2026-10-05T09:00:00+00:00', to: '2026-10-09T17:00:00+00:00');
+
+		$this->assertSame(['a', 'e'], array_column($lessons, 'id'));
+	}//end testScheduledLessonsKeepOnlyScheduledOnesInsideTheWindow()
+
+	/**
+	 * Lessons from a source keep drafts and scheduled ones of that source inside the window.
+	 *
+	 * @return void
+	 */
+	public function testLessonsFromKeepOnlyThatSourceInsideTheWindow(): void {
+		$store = $this->storeWith(rows: [
+			['id' => 'a', 'sourceSystem' => 'generator', 'status' => 'draft', 'startsAt' => '2026-10-05T09:00:00+00:00'],
+			['id' => 'b', 'sourceSystem' => 'manual', 'startsAt' => '2026-10-05T10:00:00+00:00'],
+			['id' => 'c', 'sourceSystem' => 'generator', 'status' => 'scheduled', 'startsAt' => '2026-10-04T09:00:00+00:00'],
+			['id' => 'd', 'sourceSystem' => 'generator', 'status' => 'scheduled', 'startsAt' => '2026-10-06T09:00:00+00:00'],
+		]);
+
+		$lessons = $store->lessonsFrom(source: 'generator', from: '2026-10-05T00:00:00+00:00', to: '2026-10-09T23:59:59+00:00');
+
+		$this->assertSame(['a', 'd'], array_column($lessons, 'id'));
+	}//end testLessonsFromKeepOnlyThatSourceInsideTheWindow()
 }//end class
