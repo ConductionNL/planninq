@@ -357,18 +357,30 @@ class RetentionCategoryService {
 				continue;
 			}
 
-			$byCategory[$category] = [
-				'category' => $category,
-				'description' => trim((string)($data['omschrijving'] ?? '')),
-				'period' => trim((string)($data['bewaartermijn'] ?? '')),
-				'action' => trim((string)($data['archiefnominatie'] ?? '')),
-			];
+			$byCategory[$category] = self::categoryRow(data: $data, category: $category);
 		}
 
 		ksort($byCategory, SORT_NATURAL);
 
 		return array_values($byCategory);
 	}//end categoryRows()
+
+	/**
+	 * The picker row of one category, read from its selection-list data.
+	 *
+	 * @param array<string,mixed> $data     The object's data.
+	 * @param string              $category The category it belongs to.
+	 *
+	 * @return array{category: string, description: string, period: string, action: string}
+	 */
+	private static function categoryRow(array $data, string $category): array {
+		return [
+			'category' => $category,
+			'description' => trim((string)($data['omschrijving'] ?? '')),
+			'period' => trim((string)($data['bewaartermijn'] ?? '')),
+			'action' => trim((string)($data['archiefnominatie'] ?? '')),
+		];
+	}//end categoryRow()
 
 	/**
 	 * The data of one selection-list object.
