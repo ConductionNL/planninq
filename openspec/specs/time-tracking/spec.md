@@ -83,18 +83,21 @@ The system MUST allow users to log time spent on a task.
 - AND the task MUST show total logged time of 1h 45m
 
 #### Scenario: Edit a time entry
+@e2e exclude covered in part by tests/vitest/timeEntriesStore.spec.js 'PATCHes only the edited fields' and 'returns null and keeps the entry when the server refuses' (vitest): an edited duration and description are PATCHed to humaniq's TimeEntry and the store entry is updated, and a refusal leaves the entry unchanged. The recalculated task total is not asserted, and the edit form is not driven
 - GIVEN a user has a time entry on a task
 - WHEN the user edits the entry's duration or description
 - THEN the system MUST update the entry
 - AND the task's total logged time MUST recalculate immediately
 
 #### Scenario: Delete a time entry
+@e2e exclude covered in part by tests/vitest/timeEntriesAndDependenciesStore.spec.js 'removes a deleted entry and its planninq row, and keeps it when the delete is refused or fails' (vitest): the entry and its planninq row are deleted and dropped from the store, and a refused or failed delete keeps it. The recalculated task total is not asserted
 - GIVEN a user has a time entry
 - WHEN the user deletes it
 - THEN the system MUST remove the entry
 - AND the task's total logged time MUST recalculate
 
 #### Scenario: User cannot edit or delete another user's time entry
+@e2e exclude covered in part by tests/vitest/timeEntryOwnership.spec.js 'gives another user who is not an admin no edit or delete on the entry' and tests/vitest/timeEntriesAndDependenciesStore.spec.js 'lets the author or an admin change an entry, nobody else' (vitest): the store offers edit and delete only to the entry's author or an admin. The refusal of a direct API call is humaniq's and is not asserted here
 
 
 - GIVEN UserA has a time entry on a task
