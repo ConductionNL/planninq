@@ -1,4 +1,4 @@
-/**
+/*!
  * Pure helpers for releases and the project roadmap (backlog-releases-roadmap).
  *
  * A release belongs to one project and a task points at no release or one.
@@ -12,6 +12,7 @@
  *
  * @spec openspec/changes/backlog-releases-roadmap/tasks.md#task-2.2
  */
+
 import { MS_PER_DAY, parseDay } from './timelineHelpers.js'
 
 /** The `issueType` that makes a task an epic. */

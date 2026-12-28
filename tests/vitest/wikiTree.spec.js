@@ -1,4 +1,4 @@
-/**
+/*!
  * SPDX-FileCopyrightText: 2026 Conduction B.V. <info@conduction.nl>
  * SPDX-License-Identifier: EUPL-1.2
  *
@@ -9,6 +9,7 @@
  *
  * @spec openspec/changes/projects-wiki/specs/project-wiki/spec.md#requirement-a-project-member-organises-pages-in-a-tree
  */
+
 import { describe, expect, it } from 'vitest'
 import {
 	breadcrumb,

@@ -1,4 +1,4 @@
-/**
+/*!
  * The admin's list of work types, as the settings carry it.
  *
  * SPDX-FileCopyrightText: 2026 Conduction B.V. <info@conduction.nl>

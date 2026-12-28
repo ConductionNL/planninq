@@ -1,4 +1,4 @@
-/**
+/*!
  * A person's default project view (admin-user-settings, User Settings
  * Dialog): a project opened without a view in its link opens in it, a link
  * that names a view still opens that view, and switching back to the default
@@ -9,6 +9,7 @@
  *
  * @spec openspec/specs/admin-user-settings/spec.md#requirement-user-settings-dialog-mvp
  */
+
 import { describe, expect, it } from 'vitest'
 import { defaultPageView, PAGE_VIEWS, pageView, pageViewQuery } from '../../src/utils/boardView.js'
 

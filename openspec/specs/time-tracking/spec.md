@@ -47,6 +47,7 @@ The system MUST allow users to set a time estimate on a task.
 #### Scenario: Estimate input — accepted formats
 
 @e2e exclude covered by tests/vitest/durationParser.spec.js (vitest: `parseDuration` turns "2h 30m", "150m", "1.5h", "90" and "2h" into whole minutes, and `formatDuration` turns 90 back into "1h 30m"). The input field itself is not driven.
+
 - GIVEN a user is entering a time estimate
 - WHEN the user types any of: "2h 30m", "150m", "1.5h", "90", "2h"
 - THEN the system MUST parse the value and store it as an integer number of minutes
@@ -55,6 +56,7 @@ The system MUST allow users to set a time estimate on a task.
 #### Scenario: Estimate input — invalid format
 
 @e2e exclude covered by tests/vitest/durationParser.spec.js (vitest: `parseDuration` returns null for "lots", "-5" and "0", the value the caller refuses to save). The inline validation message is not asserted.
+
 - GIVEN a user is entering a time estimate
 - WHEN the user types an unparseable value (e.g., "lots", "-5", "0")
 - THEN the system MUST show an inline validation error
@@ -95,6 +97,8 @@ The system MUST allow users to log time spent on a task.
 - AND the task's total logged time MUST recalculate
 
 #### Scenario: User cannot edit or delete another user's time entry
+
+
 - GIVEN UserA has a time entry on a task
 - WHEN UserB (not an admin) views the same task detail
 - THEN UserB MUST NOT see edit or delete controls on UserA's time entries
@@ -107,6 +111,7 @@ The system MUST provide a timesheet view showing the current user's time entries
 #### Scenario: View my timesheet
 
 @e2e exclude covered by tests/vitest/timesheet.spec.js (vitest: `groupEntriesByDate` groups entries by date, newest first, with a total per day, and `sumDuration` and `currentWeekRange` are tested on their own, not combined into the weekly total). The rendered rows, with task title and project, are not driven.
+
 - GIVEN a user has logged time on multiple tasks
 - WHEN the user opens the Timesheet view
 - THEN the system MUST show all entries grouped by date (newest first)
@@ -117,6 +122,7 @@ The system MUST provide a timesheet view showing the current user's time entries
 #### Scenario: Filter timesheet by date range
 
 @e2e exclude covered by tests/vitest/timesheet.spec.js (vitest: `filterByRange` keeps the entries inside an inclusive range and treats a missing bound as open, and `sumDuration` totals them). The date picker itself is not driven.
+
 - GIVEN the timesheet is open
 - WHEN the user selects a date range (e.g., "This week" or a custom range)
 - THEN the system MUST filter entries to the selected range

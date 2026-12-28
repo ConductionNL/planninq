@@ -1,4 +1,4 @@
-/**
+/*!
  * Golden test for the task helpers in src/utils/taskHelpers.js: seeded
  * task lists, dependency edges and due dates, compared with a recorded
  * fixture of every helper's answer.
@@ -9,6 +9,7 @@
  *
  * @spec openspec/changes/task-dependencies/specs/task-dependencies/spec.md
  */
+
 import fs from 'node:fs'
 import path from 'node:path'
 import { afterAll, describe, expect, it } from 'vitest'

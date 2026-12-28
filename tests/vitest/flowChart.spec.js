@@ -1,7 +1,8 @@
-/**
+/*!
  * SPDX-FileCopyrightText: 2026 Conduction B.V. <info@conduction.nl>
  * SPDX-License-Identifier: EUPL-1.2
  */
+
 /**
  * The Flow tab's pure helpers (portfolio-flow-reports 2.1, 2.2).
  *

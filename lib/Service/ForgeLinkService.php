@@ -101,26 +101,7 @@ class ForgeLinkService {
 	 */
 	public function linkedTask(array $data): ?array {
 		$membership = $this->membership();
-		$task       = null;
-
-		$taskId = '';
-		if (is_string($data['task'] ?? null) === true) {
-			$taskId = trim($data['task']);
-		}
-		if ($taskId !== '') {
-			$task = (new SystemObjectReader(container: $this->container, logger: $this->logger))->row(schema: 'task', id: $taskId);
-		}
-
-		if ($taskId === '') {
-			preg_match_all(self::TASK_KEY_PATTERN, strtoupper((string)($data['taskKey'] ?? '')), $matches);
-			foreach (array_unique($matches[0]) as $key) {
-				$task = ($membership->rows(schema: 'task', filters: ['key' => $key])[0] ?? null);
-				if ($task !== null) {
-					break;
-				}
-			}
-		}
-
+		$task       = $this->taskOf(data: $data, membership: $membership);
 		if ($task === null) {
 			return null;
 		}
@@ -129,6 +110,51 @@ class ForgeLinkService {
 
 		return $task;
 	}//end linkedTask()
+
+	/**
+	 * The task a link names: by its task UUID when it has one, else by a task key in its text.
+	 *
+	 * @param array<string,mixed>      $data       The link data.
+	 * @param ProjectMembershipService $membership The membership service that reads the tasks.
+	 *
+	 * @return array{id:string,data:array<string,mixed>}|null The task, or null when none resolves.
+	 *
+	 * @spec openspec/changes/archive/2026-09-30-integration-code-forge-links/tasks.md#task-1.2
+	 */
+	private function taskOf(array $data, ProjectMembershipService $membership): ?array {
+		$taskId = '';
+		if (is_string($data['task'] ?? null) === true) {
+			$taskId = trim($data['task']);
+		}
+
+		if ($taskId !== '') {
+			return (new SystemObjectReader(container: $this->container, logger: $this->logger))->row(schema: 'task', id: $taskId);
+		}
+
+		return $this->taskByKey(taskKey: (string)($data['taskKey'] ?? ''), membership: $membership);
+	}//end taskOf()
+
+	/**
+	 * The first task whose key appears in a link's task key text.
+	 *
+	 * @param string                   $taskKey    The text that may name task keys (PQ-12 and the like).
+	 * @param ProjectMembershipService $membership The membership service that reads the tasks.
+	 *
+	 * @return array{id:string,data:array<string,mixed>}|null The task, or null when no key resolves.
+	 *
+	 * @spec openspec/changes/archive/2026-09-30-integration-code-forge-links/tasks.md#task-1.2
+	 */
+	private function taskByKey(string $taskKey, ProjectMembershipService $membership): ?array {
+		preg_match_all(self::TASK_KEY_PATTERN, strtoupper($taskKey), $matches);
+		foreach (array_unique($matches[0]) as $key) {
+			$task = ($membership->rows(schema: 'task', filters: ['key' => $key])[0] ?? null);
+			if ($task !== null) {
+				return $task;
+			}
+		}
+
+		return null;
+	}//end taskByKey()
 
 	/**
 	 * The links on a task that already point at a forge item.

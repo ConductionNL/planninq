@@ -1,4 +1,4 @@
-/**
+/*!
  * CnProjectsWidget's load: the OpenRegister read it makes for its surface,
  * the rows it keeps from each answer shape, and what it shows after a failed
  * read.
@@ -8,6 +8,7 @@
  *
  * @spec openspec/specs/project-delivery/spec.md#requirement-the-leaf-answers-the-question-its-surface-asked-v1
  */
+
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { loadSfcWithImports } from './support/sfc.js'
 

@@ -1,7 +1,8 @@
-/**
+/*!
  * SPDX-FileCopyrightText: 2026 Conduction B.V. <info@conduction.nl>
  * SPDX-License-Identifier: EUPL-1.2
  */
+
 /**
  * Vitest tests for project templates: the Templates chip of the project list,
  * and the "Use as template" switch of the project settings sidebar.

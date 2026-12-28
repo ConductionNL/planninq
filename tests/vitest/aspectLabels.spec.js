@@ -1,4 +1,4 @@
-/**
+/*!
  * The six status aspects StatusReportDialog and ProjectStatus show, in order,
  * with their translated labels.
  *
@@ -7,6 +7,7 @@
  *
  * @spec openspec/changes/portfolio-status-overview/tasks.md#task-1.3
  */
+
 import { describe, expect, it } from 'vitest'
 import { loadSfcWithImports } from './support/sfc.js'
 

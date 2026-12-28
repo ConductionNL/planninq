@@ -1,4 +1,4 @@
-/**
+/*!
  * Every literal string the frontend translates has an entry in the English
  * catalogue, so the parity gate (tests/l10n/check-l10n-parity.js) sees it and
  * every locale must carry it. Without this, a string used in src/ but missing
@@ -9,6 +9,7 @@
  *
  * @spec openspec/changes/fix-l10n-parity-gate/tasks.md#task-5.1
  */
+
 import { readdirSync, readFileSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'

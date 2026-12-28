@@ -1,4 +1,4 @@
-/**
+/*!
  * The MS Project import API client: the preview and the import post the plan
  * file as multipart form data to their endpoints, answer the status and body
  * of a server answer (also a refusal), and rethrow a failure that has no
@@ -9,6 +9,7 @@
  *
  * @spec openspec/changes/integration-msproject-import/tasks.md#task-3.1
  */
+
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 const server = vi.hoisted(() => ({ answers: [], calls: [] }))

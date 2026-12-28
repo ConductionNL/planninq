@@ -827,32 +827,64 @@ class SettingsService {
 	public function writeDueReminderOverride(string $userId, ?array $override): bool {
 		$preferenceService = $this->getNotificationPreferenceService();
 		if ($preferenceService === null) {
-			$this->logger->info(
-				'Planninq: OpenRegister unavailable, notify_due_reminder override skipped',
-				['user' => $userId]
-			);
-			return false;
+			return $this->noteOverrideSkipped(userId: $userId);
 		}
 
 		try {
-			$preferenceService->storeOverride(
-				write: new PreferenceWrite(
-					party: $userId,
-					address: new PreferenceAddress(
-						schemaSlug: self::TASK_SCHEMA_SLUG,
-						notificationKey: self::DUE_REMINDER_RULE_KEY
-					),
-					value: $override
-				)
-			);
+			$preferenceService->storeOverride(write: $this->dueReminderWrite(userId: $userId, override: $override));
 			return true;
 		} catch (\Throwable $e) {
-			$this->logger->warning(
-				'Planninq: failed to write notify_due_reminder OR override',
-				['user' => $userId, 'exception' => $e->getMessage()]
-			);
-			return false;
-		}//end try
-
+			return $this->warnOverrideFailed(userId: $userId, error: $e);
+		}
 	}//end writeDueReminderOverride()
+
+	/**
+	 * Log that a due-reminder override was skipped because OpenRegister is unavailable.
+	 *
+	 * @param string $userId The user.
+	 *
+	 * @return bool Always false: the override was not stored.
+	 */
+	private function noteOverrideSkipped(string $userId): bool {
+		$this->logger->info(
+			'Planninq: OpenRegister unavailable, notify_due_reminder override skipped',
+			['user' => $userId]
+		);
+
+		return false;
+	}//end noteOverrideSkipped()
+
+	/**
+	 * Log a failed due-reminder override write.
+	 *
+	 * @param string     $userId The user.
+	 * @param \Throwable $error  What went wrong.
+	 *
+	 * @return bool Always false: the override was not stored.
+	 */
+	private function warnOverrideFailed(string $userId, \Throwable $error): bool {
+		$this->logger->warning(
+			'Planninq: failed to write notify_due_reminder OR override',
+			['user' => $userId, 'exception' => $error->getMessage()]
+		);
+
+		return false;
+	}//end warnOverrideFailed()
+
+	/**
+	 * The preference write that stores a user's due-reminder override.
+	 *
+	 * @param string                    $userId   The user.
+	 * @param array<string,mixed>|null $override The override, or null to clear it.
+	 *
+	 * @return PreferenceWrite
+	 */
+	private function dueReminderWrite(string $userId, ?array $override): PreferenceWrite {
+		$address = new PreferenceAddress(
+			schemaSlug: self::TASK_SCHEMA_SLUG,
+			notificationKey: self::DUE_REMINDER_RULE_KEY
+		);
+
+		return new PreferenceWrite(party: $userId, address: $address, value: $override);
+	}//end dueReminderWrite()
 }//end class

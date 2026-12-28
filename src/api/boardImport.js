@@ -1,4 +1,4 @@
-/**
+/*!
  * The board import endpoints (projects-import-from-other-tools): the list of
  * imports this instance offers, and importing an export as a new project.
  * Admin-only on the server.
@@ -8,6 +8,7 @@
  *
  * @spec openspec/changes/projects-import-from-other-tools/tasks.md#task-1.2
  */
+
 import axios from '@nextcloud/axios'
 import { generateUrl } from '@nextcloud/router'
 

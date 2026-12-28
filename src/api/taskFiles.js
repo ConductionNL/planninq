@@ -1,4 +1,4 @@
-/**
+/*!
  * Images in a task description, stored as files of the task through
  * OpenRegister's per-object files API (task-description-images). Nothing is
  * stored by planninq itself.
@@ -8,6 +8,7 @@
  *
  * @spec openspec/changes/archive/2026-11-24-task-description-images/specs/task-editing/spec.md
  */
+
 import axios from '@nextcloud/axios'
 import { generateUrl } from '@nextcloud/router'
 import { imageMarkdown } from '../utils/descriptionImages.js'

@@ -1,4 +1,4 @@
-/**
+/*!
  * The files on a project phase, through OpenRegister's per-object files API
  * (planning-phase-gate-document). Nothing is stored by planninq itself.
  *
@@ -7,6 +7,7 @@
  *
  * @spec openspec/changes/planning-phase-gate-document/tasks.md#task-2.4
  */
+
 import axios from '@nextcloud/axios'
 import { generateUrl } from '@nextcloud/router'
 

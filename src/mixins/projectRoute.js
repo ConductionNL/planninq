@@ -1,4 +1,4 @@
-/**
+/*!
  * The project a project page shows: the id in the address (/projects/:id),
  * and a fresh load() whenever that id changes, including the first time.
  *
@@ -9,6 +9,7 @@
  *
  * @spec exclude Shared route frame of the project pages; each page's spec covers what it loads.
  */
+
 export default {
 	computed: {
 		/**

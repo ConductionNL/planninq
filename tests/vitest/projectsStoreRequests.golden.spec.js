@@ -1,4 +1,4 @@
-/**
+/*!
  * Golden test for the request actions of the projects store: every action
  * runs against a scripted server and object store, and the fixture records
  * its result, the requests it sent, the types it registered, the messages it
@@ -10,6 +10,7 @@
  *
  * @spec openspec/specs/projects/spec.md
  */
+
 import fs from 'node:fs'
 import path from 'node:path'
 import { createPinia, setActivePinia } from 'pinia'

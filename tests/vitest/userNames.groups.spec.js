@@ -1,7 +1,8 @@
-/**
+/*!
  * SPDX-FileCopyrightText: 2026 Conduction B.V. <info@conduction.nl>
  * SPDX-License-Identifier: EUPL-1.2
  */
+
 /**
  * Group names and the fallbacks of user names: an empty id, a refused or
  * failing autocomplete, and a group that only matches when it comes from the

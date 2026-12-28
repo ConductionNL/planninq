@@ -59,8 +59,6 @@ behavior.
 
 #### Scenario: Keyboard user opens a task's detail view
 
-@e2e exclude covered by tests/vitest/boardOpenTask.spec.js (vitest): the route, and the card wired to it for click, Enter and Space
-
 - GIVEN a project member is navigating the board with the keyboard only
 - WHEN the member tabs to a task card and presses Enter (or Space)
 - THEN the system MUST navigate to that task's `TaskDetail` view
@@ -68,8 +66,6 @@ behavior.
 - AND this MUST be the same destination a mouse click on the card reaches
 
 #### Scenario: Mouse user opens a task's detail view
-
-@e2e exclude covered by tests/vitest/boardOpenTask.spec.js (vitest): the route, and the card wired to it for click, Enter and Space
 
 - GIVEN a project member is using a mouse
 - WHEN the member clicks a task card (not initiating a drag)
@@ -230,7 +226,6 @@ Date comparison MUST use date-only values (ignore time component) to align with 
 
 #### Scenario: Task with no due date
 
-@e2e exclude covered by tests/vitest/dueDateStatus.spec.js, describe 'task with no due date' (vitest)
 
 - GIVEN a task has no `dueDate` set (null or undefined)
 - WHEN `dueDateStatus` is called with the task
@@ -238,7 +233,6 @@ Date comparison MUST use date-only values (ignore time component) to align with 
 
 #### Scenario: Task due date far in the future
 
-@e2e exclude covered by tests/vitest/dueDateStatus.spec.js, describe 'task with future due date' (vitest)
 
 - GIVEN a task has `dueDate` set to 5 days from today
 - WHEN `dueDateStatus` is called with the task
@@ -246,7 +240,6 @@ Date comparison MUST use date-only values (ignore time component) to align with 
 
 #### Scenario: Task due date approaching
 
-@e2e exclude covered by tests/vitest/dueDateStatus.spec.js, describe 'task with approaching due date' (vitest)
 
 - GIVEN a task has `dueDate` set to tomorrow
 - WHEN `dueDateStatus` is called with the task
@@ -254,7 +247,6 @@ Date comparison MUST use date-only values (ignore time component) to align with 
 
 #### Scenario: Task due date is today
 
-@e2e exclude covered by tests/vitest/dueDateStatus.spec.js, describe 'task with approaching due date' (vitest)
 
 - GIVEN a task has `dueDate` set to today
 - WHEN `dueDateStatus` is called with the task
@@ -262,7 +254,6 @@ Date comparison MUST use date-only values (ignore time component) to align with 
 
 #### Scenario: Task due date exactly 2 days away
 
-@e2e exclude covered by tests/vitest/dueDateStatus.spec.js, describe 'task with approaching due date' (vitest)
 
 - GIVEN a task has `dueDate` set to exactly 2 days from today
 - WHEN `dueDateStatus` is called with the task
@@ -270,7 +261,6 @@ Date comparison MUST use date-only values (ignore time component) to align with 
 
 #### Scenario: Task is overdue
 
-@e2e exclude covered by tests/vitest/dueDateStatus.spec.js, describe 'task that is overdue' (vitest)
 
 - GIVEN a task has `dueDate` set to yesterday
 - WHEN `dueDateStatus` is called with the task
@@ -287,7 +277,6 @@ The badge MUST use Nextcloud theming CSS variables for colors to ensure consiste
 
 #### Scenario: Approaching task shows yellow badge
 
-@e2e exclude covered by tests/vitest/taskCardDueBadge.spec.js (vitest)
 
 - GIVEN a task has `dueDate` set to tomorrow
 - WHEN the task card is rendered on the kanban board
@@ -295,7 +284,6 @@ The badge MUST use Nextcloud theming CSS variables for colors to ensure consiste
 
 #### Scenario: Overdue task shows red badge
 
-@e2e exclude covered by tests/vitest/taskCardDueBadge.spec.js (vitest)
 
 - GIVEN a task has `dueDate` set to 3 days ago
 - WHEN the task card is rendered on the kanban board
@@ -303,7 +291,6 @@ The badge MUST use Nextcloud theming CSS variables for colors to ensure consiste
 
 #### Scenario: Normal task shows no badge
 
-@e2e exclude covered by tests/vitest/taskCardDueBadge.spec.js (vitest)
 
 - GIVEN a task has `dueDate` set to 10 days from now
 - WHEN the task card is rendered on the kanban board
@@ -311,7 +298,6 @@ The badge MUST use Nextcloud theming CSS variables for colors to ensure consiste
 
 #### Scenario: Task without due date shows no badge
 
-@e2e exclude covered by tests/vitest/taskCardDueBadge.spec.js (vitest)
 
 - GIVEN a task has no `dueDate`
 - WHEN the task card is rendered on the kanban board
@@ -324,6 +310,7 @@ contains the current date, and SHALL place each task of the project in the colum
 day it is scheduled for.
 
 #### Scenario: Seven day columns are shown
+
 
 - **Given** a project with tasks
 - **When** a user opens the week view
@@ -345,6 +332,7 @@ day it is scheduled for.
 
 #### Scenario: A task without a day is shown as unscheduled
 
+
 - **Given** a task of the project has no due date
 - **When** a user opens the week view
 - **Then** the task's card is shown in an "Unscheduled" area next to the seven day columns
@@ -363,6 +351,7 @@ The week view SHALL visually mark every task whose `assignedTo` equals the curre
 Nextcloud user id, and the mark SHALL be distinguishable without relying on colour alone.
 
 #### Scenario: A task assigned to the current user is marked
+
 
 - **Given** a task of the project is assigned to the current user and falls on Tuesday of the current week
 - **When** the current user opens the week view
@@ -395,6 +384,7 @@ fails.
 
 #### Scenario: Dragging a task to another day moves it
 
+
 - **Given** a task of the project is shown in the Monday column of the week view
 - **When** a user drags the card and drops it on the Wednesday column
 - **Then** the card is shown in the Wednesday column and no longer in the Monday column
@@ -426,6 +416,7 @@ fails.
 
 #### Scenario: A task without a day can be scheduled by dragging
 
+
 - **Given** a task of the project is shown in the "Unscheduled" area of the week view
 - **When** a user drags the card and drops it on the Thursday column
 - **Then** the task is shown in the Thursday column
@@ -443,12 +434,14 @@ The system SHALL store an optional free-text reason on a task, readable back thr
 
 #### Scenario: Reason is optional
 
+
 - **Given** a task exists on a board
 - **When** a project member sets the task's status to `blocked` and enters no reason
 - **Then** the task is stored with `status: "blocked"` and no `blockedReason` value
 - **And** the board shows the task as blocked without a reason line
 
 #### Scenario: A task that is not blocked has no reason shown
+
 
 - **Given** a task has `status: "open"` and a leftover `blockedReason` value
 - **When** a project member opens the board
@@ -467,6 +460,7 @@ The board SHALL show the blocked reason on the task's card without the task bein
 
 #### Scenario: A long reason is truncated but fully readable
 
+
 - **Given** a task on the board has a blocked reason longer than the card's reason line
 - **When** a project member opens the board
 - **Then** the card shows a shortened reason line
@@ -484,7 +478,6 @@ The board SHALL offer a blocked filter that, when selected, shows only tasks who
 
 #### Scenario: Selecting the blocked filter hides unblocked tasks
 
-@e2e exclude covered by tests/vitest/blockedState.spec.js, describe 'the blocked filter dimension' (vitest)
 
 - **Given** a board holds one blocked task and one task that is not blocked
 - **When** a project member selects the blocked filter
@@ -492,7 +485,6 @@ The board SHALL offer a blocked filter that, when selected, shows only tasks who
 
 #### Scenario: Clearing the blocked filter restores the board
 
-@e2e exclude covered by tests/vitest/blockedState.spec.js, describe 'the blocked filter dimension' (vitest)
 
 - **Given** the blocked filter is selected and only the blocked task is visible
 - **When** a project member clears the blocked filter
@@ -500,7 +492,6 @@ The board SHALL offer a blocked filter that, when selected, shows only tasks who
 
 #### Scenario: The blocked filter composes with the label filter
 
-@e2e exclude covered by tests/vitest/blockedState.spec.js, describe 'the blocked filter dimension' (vitest)
 
 - **Given** a board holds a blocked task with label "Bug" and a blocked task with label "Feature"
 - **When** a project member selects the blocked filter and the "Bug" label filter
@@ -514,6 +505,7 @@ The board SHALL offer a blocked filter that, when selected, shows only tasks who
 
 #### Scenario: The blocked filter shows an empty board when nothing is blocked
 
+
 - **Given** no task on the board has `status: "blocked"`
 - **When** a project member selects the blocked filter
 - **Then** the board shows no task cards
@@ -524,6 +516,7 @@ The board SHALL offer a blocked filter that, when selected, shows only tasks who
 The task detail surface SHALL let a project member set a task's status to `blocked` with a reason and clear the blocked state again, and SHALL persist the change through the shared object store.
 
 #### Scenario: A member blocks a task from the detail surface
+
 
 - **Given** a project member has a task's detail surface open
 - **When** the member marks the task blocked and enters the reason "waiting on design" and saves
@@ -546,6 +539,7 @@ The task detail surface SHALL let a project member set a task's status to `block
 - **And** no save control for the blocked state is offered
 
 #### Scenario: A failed save leaves the stored state unchanged
+
 
 - **Given** a project member marks a task blocked and saves
 - **When** the write to the object store fails

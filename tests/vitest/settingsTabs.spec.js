@@ -1,4 +1,4 @@
-/**
+/*!
  * The admin form draws one tab's sections (admin-settings-tabs): Labels holds
  * Label management and its dialogs, Herinneringen the due-date reminders,
  * Werkdagen the working calendar, Codeforges the code forges, and every other
@@ -9,6 +9,7 @@
  * SPDX-FileCopyrightText: 2026 Conduction B.V. <info@conduction.nl>
  * SPDX-License-Identifier: EUPL-1.2
  */
+
 import { parse } from '@vue/compiler-sfc'
 import { readFileSync } from 'node:fs'
 import { describe, expect, it, vi } from 'vitest'

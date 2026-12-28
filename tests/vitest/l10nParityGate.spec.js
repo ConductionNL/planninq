@@ -1,4 +1,4 @@
-/**
+/*!
  * The l10n parity gate (tests/l10n/check-l10n-parity.js, `npm run check:l10n`)
  * run for real on small fixture catalogues: a key English has and a locale
  * lacks fails the gate and is named with that locale, and a complete set
@@ -9,6 +9,7 @@
  *
  * @spec openspec/specs/i18n-locale-completeness/spec.md#requirement-required-locale-translation-parity-is-enforced-in-ci
  */
+
 import { spawnSync } from 'node:child_process'
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'

@@ -28,26 +28,36 @@ human-readable label.
 Labels MUST be translatable (ADR-007), supporting at minimum Dutch and English.
 
 #### Scenario: Active status
+
+
 - GIVEN a project with `status` = `active`
 - WHEN the project list item computes its status label
 - THEN it MUST return the translated "Active" label
 
 #### Scenario: Archived status
+
+
 - GIVEN a project with `status` = `archived`
 - WHEN the project list item computes its status label
 - THEN it MUST return the translated "Archived" label
 
 #### Scenario: Completed status
+
+
 - GIVEN a project with `status` = `completed`
 - WHEN the project list item computes its status label
 - THEN it MUST return the translated "Completed" label
 
 #### Scenario: Unknown status falls back to raw value
+
+
 - GIVEN a project with `status` = `on-hold` (not a known value)
 - WHEN the project list item computes its status label
 - THEN it MUST return the raw string `on-hold`
 
 #### Scenario: Empty status falls back to Active
+
+
 - GIVEN a project with no `status` set (null or empty)
 - WHEN the project list item computes its status label
 - THEN it MUST return the translated "Active" label
@@ -62,21 +72,29 @@ conveys the status semantics.
 - Any unknown or empty `status` MUST map to chip type `default`.
 
 #### Scenario: Active status is a success chip
+
+
 - GIVEN a project with `status` = `active`
 - WHEN the project list item computes its chip type
 - THEN it MUST return `success`
 
 #### Scenario: Archived status is a warning chip
+
+
 - GIVEN a project with `status` = `archived`
 - WHEN the project list item computes its chip type
 - THEN it MUST return `warning`
 
 #### Scenario: Completed status is a default chip
+
+
 - GIVEN a project with `status` = `completed`
 - WHEN the project list item computes its chip type
 - THEN it MUST return `default`
 
 #### Scenario: Unknown status is a default chip
+
+
 - GIVEN a project with an unrecognized `status`
 - WHEN the project list item computes its chip type
 - THEN it MUST return `default`
@@ -111,11 +129,15 @@ non-negative integer.
 - When `members` is missing or not an array, the count MUST be `0`.
 
 #### Scenario: Project with members
+
+
 - GIVEN a project whose `members` array contains 3 entries
 - WHEN the project list item computes its member count
 - THEN it MUST return `3`
 
 #### Scenario: Project with no members array
+
+
 - GIVEN a project with no `members` property (null or undefined)
 - WHEN the project list item computes its member count
 - THEN it MUST return `0`

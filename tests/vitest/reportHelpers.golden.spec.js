@@ -1,4 +1,4 @@
-/**
+/*!
  * Golden test for the report helpers: the flow chart bands and the combined
  * portfolio flow, the portfolio timeline layout, the status report
  * suggestions and payload, and the risk payload and scale. Seeded inputs are
@@ -10,6 +10,7 @@
  *
  * @spec openspec/changes/portfolio-status-overview/tasks.md#task-1.3
  */
+
 import fs from 'node:fs'
 import path from 'node:path'
 import { afterAll, describe, expect, it } from 'vitest'

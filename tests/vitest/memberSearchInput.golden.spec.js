@@ -1,4 +1,4 @@
-/**
+/*!
  * Golden test for the search input of MemberSearch and OwnerGroupPicker:
  * typing, the 300 ms pause, aborting a search that is overtaken, a failed or
  * aborted search, picking a result and closing the component. Each step
@@ -9,6 +9,7 @@
  * SPDX-License-Identifier: EUPL-1.2
  * SPDX-FileCopyrightText: 2026 Conduction B.V. <info@conduction.nl>
  */
+
 import fs from 'node:fs'
 import path from 'node:path'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'

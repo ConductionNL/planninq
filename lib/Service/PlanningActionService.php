@@ -236,24 +236,8 @@ class PlanningActionService {
 	 * @throws ProjectActionException When a blocked task would start before its blocker is due.
 	 */
 	private function assertLinksHold(array $tasks, array $moved): void {
-		$ids   = array_map('strval', $moved);
-		$edges = [];
-		foreach (['blocker', 'blocked'] as $side) {
-			foreach ($this->membership->rows(schema: 'dependency', filters: [$side => $ids]) as $edge) {
-				$edges[(string)($edge['id'] ?? count($edges))] = $edge;
-			}
-		}
-
-		foreach ($edges as $edge) {
-			$blocker = (string)($edge['data']['blocker'] ?? '');
-			$blocked = (string)($edge['data']['blocked'] ?? '');
-			if (($edge['data']['type'] ?? 'blocks') !== 'blocks' || isset($tasks[$blocker], $tasks[$blocked]) === false) {
-				continue;
-			}
-
-			$due   = substr((string)($tasks[$blocker]['dueDate'] ?? ''), 0, 10);
-			$start = substr((string)($tasks[$blocked]['startDate'] ?? ''), 0, 10);
-			if ($due !== '' && $start !== '' && $start <= $due) {
+		foreach ($this->edgesAround(moved: $moved) as $edge) {
+			if ($this->edgeBroken(edge: $edge, tasks: $tasks) === true) {
 				throw new ProjectActionException(
 					reason: 'planninq-schedule-conflict',
 					status: 409,
@@ -262,6 +246,45 @@ class PlanningActionService {
 			}
 		}
 	}//end assertLinksHold()
+
+	/**
+	 * Whether a blocking edge has its blocked task starting on or before the day its blocker is due.
+	 *
+	 * @param array<string,mixed>               $edge  The dependency edge.
+	 * @param array<string,array<string,mixed>> $tasks The project's tasks with the run applied.
+	 *
+	 * @return bool True when the link no longer holds
+	 */
+	private function edgeBroken(array $edge, array $tasks): bool {
+		$blocker = (string)($edge['data']['blocker'] ?? '');
+		$blocked = (string)($edge['data']['blocked'] ?? '');
+		if (($edge['data']['type'] ?? 'blocks') !== 'blocks' || isset($tasks[$blocker], $tasks[$blocked]) === false) {
+			return false;
+		}
+
+		$due   = substr((string)($tasks[$blocker]['dueDate'] ?? ''), 0, 10);
+		$start = substr((string)($tasks[$blocked]['startDate'] ?? ''), 0, 10);
+		return $due !== '' && $start !== '' && $start <= $due;
+	}//end edgeBroken()
+
+	/**
+	 * The dependency edges with a moved task on either end, keyed by edge id.
+	 *
+	 * @param array<int,string|int> $moved The ids the run moves.
+	 *
+	 * @return array<string,array<string,mixed>> The edges
+	 */
+	private function edgesAround(array $moved): array {
+		$ids   = array_map('strval', $moved);
+		$edges = [];
+		foreach (['blocker', 'blocked'] as $side) {
+			foreach ($this->membership->rows(schema: 'dependency', filters: [$side => $ids]) as $edge) {
+				$edges[(string)($edge['id'] ?? count($edges))] = $edge;
+			}
+		}
+
+		return $edges;
+	}//end edgesAround()
 
 	/**
 	 * Create an action task from a log entry and link it from the entry, as one action.
@@ -290,20 +313,34 @@ class PlanningActionService {
 			options: new ObjectSaveOptions(target: new ObjectFindTarget(register: ProjectMembershipService::REGISTER, schema: 'task'))
 		);
 		$taskId = (string)$saved->getUuid();
+		$linked = $this->linkAction(entryId: $entryId, link: ['entry' => $entry, 'taskId' => $taskId]);
 
+		return ['task' => ['id' => $taskId] + (array)$saved->getObject(), 'entry' => $linked];
+	}//end addAction()
+
+	/**
+	 * Add the action to the log entry's list; the new task is deleted again when the entry cannot be saved.
+	 *
+	 * @param string              $entryId The log entry's uuid.
+	 * @param array<string,mixed> $link    The log entry's data (`entry`) and the new task's uuid (`taskId`).
+	 *
+	 * @return array<string,mixed> The saved entry.
+	 *
+	 * @throws \Throwable When the entry cannot be saved.
+	 */
+	private function linkAction(string $entryId, array $link): array {
+		$taskId = $link['taskId'];
 		try {
-			$linked = $this->support->asSystem(
+			return (array)$this->support->asSystem(
 				writes: fn (): array => $this->support->save(
 					schema: 'projectLogEntry',
 					id: $entryId,
-					data: array_merge($entry, ['actions' => array_values(array_merge((array)($entry['actions'] ?? []), [$taskId]))])
+					data: array_merge($link['entry'], ['actions' => array_values(array_merge((array)($link['entry']['actions'] ?? []), [$taskId]))])
 				)
 			);
 		} catch (\Throwable $e) {
 			$this->support->asSystem(writes: fn () => $this->support->deleteAsSystem(schema: 'task', id: $taskId));
 			throw $e;
 		}
-
-		return ['task' => ['id' => $taskId] + (array)$saved->getObject(), 'entry' => $linked];
-	}//end addAction()
+	}//end linkAction()
 }//end class

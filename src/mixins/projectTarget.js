@@ -1,4 +1,4 @@
-/**
+/*!
  * The target-project state of the move and copy dialogs: the projects the
  * object may go to, the picked one, and the write that moves it there.
  *
@@ -7,6 +7,7 @@
  *
  * @spec openspec/changes/tasks-move-between-projects/tasks.md#task-2.2
  */
+
 import { idOf } from '../utils/taskMove.js'
 
 export default {

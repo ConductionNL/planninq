@@ -50,13 +50,6 @@ use OCA\Planninq\Service\DemoDataService;
  */
 class SetupController extends Controller {
 	/**
-	 * Setup contract version; matches manifest.setup.version.
-	 *
-	 * @var integer
-	 */
-	private const SETUP_VERSION = 1;
-
-	/**
 	 * App-config key recording that the demo-data step was DEALT WITH.
 	 *
 	 * Not "objects exist": an operator who declines has finished the step, and
@@ -68,7 +61,7 @@ class SetupController extends Controller {
 	 *
 	 * @var string
 	 */
-	private const DEMO_DECIDED_KEY = 'demo_data_decided';
+	private const DEMO_DECIDED_KEY = SetupStatusReport::DEMO_DECIDED_KEY;
 
 	/**
 	 * App-config key holding the dataset the operator picked.
@@ -80,7 +73,7 @@ class SetupController extends Controller {
 	 *
 	 * @var string
 	 */
-	private const DATASET_KEY = 'demo_dataset';
+	private const DATASET_KEY = SetupStatusReport::DATASET_KEY;
 
 	/**
 	 * Constructor.
@@ -115,30 +108,7 @@ class SetupController extends Controller {
 	 */
 	#[AuthorizedAdminSetting(AdminSettings::class)]
 	public function status(): JSONResponse {
-		$demoDecided = $this->appConfig->getValueString(AppIdentity::APP_ID, self::DEMO_DECIDED_KEY, '') !== '';
-		$picked      = $this->appConfig->getValueString(AppIdentity::APP_ID, self::DATASET_KEY, '');
-
-		return new JSONResponse(
-			data: [
-				'version'   => self::SETUP_VERSION,
-				'completed' => true,
-				// The choice step reads its options from here: it declares
-				// `optionsSource: datasets` and no options of its own, so a
-				// dataset missing from this list is a dataset nobody can pick.
-				'datasets'  => $this->demoDataService->listChoices(),
-				// Every id of `manifest.setup.steps`, asserted by the status
-				// contract test: a step the server never reports stays open,
-				// and an open step reopens the wizard on every page.
-				'steps'     => [
-					'welcome' => ['done' => true],
-					// Answered once a card was picked ("None" included) or a load
-					// ran. A pick without a load still counts: a wizard that
-					// predates `loadAction` can only record the pick.
-					'demo-data' => ['done' => ($demoDecided === true || $picked !== '')],
-					'done' => ['done' => true],
-				],
-			]
-		);
+		return new JSONResponse(data: (new SetupStatusReport($this->appConfig, $this->demoDataService))->payload());
 
 	}//end status()
 

@@ -89,7 +89,6 @@ deleted; the confirmation MUST offer to cancel it instead. Tier: MVP.
 
 #### Scenario: A plain member cannot delete someone else's task
 
-@e2e exclude covered by tests/unit/Listener/TaskReporterGuardListenerTest.php::testAPlainMemberCannotDeleteSomeoneElsesTask (phpunit, the 403) and tests/vitest/taskEditing.spec.js 'canDeleteTask' (vitest, the hidden action)
 
 - **GIVEN** a project member who is neither the reporter nor the owner
 - **WHEN** they open the task page

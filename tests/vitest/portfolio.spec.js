@@ -1,4 +1,4 @@
-/**
+/*!
  * Unit tests for the portfolio capacity-summary helper.
  *
  * SPDX-FileCopyrightText: 2026 Planninq Contributors
@@ -7,6 +7,7 @@
  * @spec openspec/specs/capacity-planning-resource/spec.md
  * @spec openspec/changes/portfolio-people-capacity/tasks.md#task-1.1
  */
+
 import { describe, expect, it } from 'vitest'
 import { isDueSoon, remainingMinutes, summariseByAssignee, summariseProjectTasks, UNASSIGNED } from '../../src/utils/portfolioHelpers.js'
 
@@ -35,6 +36,19 @@ describe('summariseProjectTasks', () => {
 			overdue: 0,
 			total: 1,
 		})
+	})
+
+	it('closed tasks are excluded from open and overdue counts (scenario: closed-tasks-are-excluded-from-open-overdue-counts)', () => {
+		const closedOnly = [
+			{ status: 'done', dueDate: '2026-01-01' },
+			{ status: 'cancelled', dueDate: '2026-02-01' },
+			{ status: 'done' },
+		]
+		expect(summariseProjectTasks(closedOnly, NOW)).toEqual({ open: 0, overdue: 0, total: 3 })
+
+		// One open task beside them is the only one counted.
+		const mixed = [...closedOnly, { status: 'open', dueDate: '2026-07-01' }]
+		expect(summariseProjectTasks(mixed, NOW)).toEqual({ open: 1, overdue: 1, total: 4 })
 	})
 
 	it('returns zeros for an empty list', () => {

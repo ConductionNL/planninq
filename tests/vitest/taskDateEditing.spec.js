@@ -1,7 +1,8 @@
-/**
+/*!
  * SPDX-FileCopyrightText: 2026 Conduction B.V. <info@conduction.nl>
  * SPDX-License-Identifier: EUPL-1.2
  */
+
 /**
  * The date half of task editing: what the dialog and the task page PATCH,
  * what a new task carries, and the round trip between a stored `YYYY-MM-DD`

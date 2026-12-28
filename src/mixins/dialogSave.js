@@ -1,4 +1,4 @@
-/**
+/*!
  * The save step of an edit dialog: it marks the dialog as saving, clears
  * the last error, runs the write, and then shows the failure text when the
  * write returns nothing or emits `saved` with what it returned.
@@ -8,6 +8,7 @@
  *
  * @spec exclude Shared save frame of the edit dialogs; each dialog's spec covers what it writes.
  */
+
 export default {
 	data() {
 		return {

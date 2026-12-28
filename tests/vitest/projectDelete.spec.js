@@ -1,4 +1,4 @@
-/**
+/*!
  * Deleting a project ends its board links (projects-public-share task 3.2):
  * after the server deleted the project, the store revokes the project's links
  * and deletes its share view, with only fetch and the Nextcloud globals stood in for.
@@ -6,6 +6,7 @@
  * SPDX-License-Identifier: EUPL-1.2
  * SPDX-FileCopyrightText: 2026 Conduction B.V. <info@conduction.nl>
  */
+
 import { createPinia, setActivePinia } from 'pinia'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 

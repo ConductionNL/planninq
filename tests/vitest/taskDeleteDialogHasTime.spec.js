@@ -1,4 +1,4 @@
-/**
+/*!
  * The delete dialog switches to the logged-time branch when the task's time
  * entries arrive after it opened.
  *
@@ -7,6 +7,7 @@
  *
  * @spec openspec/changes/tasks-create-edit-delete/tasks.md#task-2.2
  */
+
 import { describe, expect, it } from 'vitest'
 import { loadSfcWithImports } from './support/sfc.js'
 

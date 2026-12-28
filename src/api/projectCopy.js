@@ -1,4 +1,4 @@
-/**
+/*!
  * Copying a project, or starting one from a template, through planninq's copy
  * endpoint (projects-templates-shared-workflow): the server checks the
  * creation policy and remaps every reference inside the copy.
@@ -8,6 +8,7 @@
  *
  * @spec openspec/changes/archive/2026-11-24-projects-templates-shared-workflow/tasks.md#task-1.3
  */
+
 import axios from '@nextcloud/axios'
 import { generateUrl } from '@nextcloud/router'
 

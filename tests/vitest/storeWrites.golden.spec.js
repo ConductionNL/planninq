@@ -1,4 +1,4 @@
-/**
+/*!
  * Golden test for the write actions of the labels, time entries and
  * dependencies stores and the collection read of the object module: every
  * action runs against a scripted server, and the fixture records its result,
@@ -12,6 +12,7 @@
  * @spec openspec/specs/time-tracking/spec.md
  * @spec openspec/changes/task-dependencies/specs/task-dependencies/spec.md
  */
+
 import fs from 'node:fs'
 import path from 'node:path'
 import { createPinia, setActivePinia } from 'pinia'

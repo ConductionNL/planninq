@@ -1,10 +1,11 @@
-/**
+/*!
  * Tests for the OpenRegister projects-leaf registration: the descriptor it
  * enqueues and the way it bootstraps the integration registry on a host global.
  *
  * SPDX-License-Identifier: EUPL-1.2
  * SPDX-FileCopyrightText: 2026 Conduction B.V.
  */
+
 import { describe, expect, it, vi } from 'vitest'
 
 vi.mock('@nextcloud/l10n', () => ({ translate: (app, text) => text }))

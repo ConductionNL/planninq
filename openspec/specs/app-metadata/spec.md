@@ -29,5 +29,5 @@ EUPL token used MUST be the one the deployed Nextcloud `app-info.xsd` accepts at
 - **WHEN** the tree is grepped for the app's own licence declaration
 - **THEN** no `agpl`/`AGPL` value MUST remain that refers to planninq's own licence (dependency-allowlist mentions of other licences are unaffected)
 
-@e2e exclude manifest-licence consistency + xsd validity is a static metadata check, not a UI flow.
+- @e2e exclude covered by tests/Unit/AppInfo/InfoXmlLicenceTest.php::testTheManifestLicenceMatchesTheShippedFilesAndTheNextcloudRange (phpunit: info.xml holds no AGPL text, and composer.json, publiccode.yml and LICENSE all declare EUPL-1.2; seen failing when `agpl` was added to info.xml)
 

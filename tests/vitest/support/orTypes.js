@@ -1,4 +1,4 @@
-/**
+/*!
  * Make an OpenRegister property readable by Ajv.
  *
  * OpenRegister knows a `file` type (task.photos is an array of files) that

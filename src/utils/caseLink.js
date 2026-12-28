@@ -1,4 +1,4 @@
-/**
+/*!
  * The case link of a project (`caseReference`) and of a task (`zaakUuid`):
  * whether the case app is there, who may change a project's link, the case's
  * name and address, and the search the Case field offers.
@@ -12,6 +12,7 @@
  *
  * @spec openspec/changes/archive/2026-11-24-case-link-editing/tasks.md#task-1.1
  */
+
 import axios from '@nextcloud/axios'
 import { generateUrl } from '@nextcloud/router'
 

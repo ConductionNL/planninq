@@ -1,4 +1,4 @@
-/**
+/*!
  * Logged hours live once, on humaniq's `TimeEntry` (plannedtimeentry-reads-humaniqs-hours).
  *
  * planninq keeps a `plannedTimeEntry` beside each one, holding only what the
@@ -12,6 +12,7 @@
  *
  * @spec openspec/changes/archive/2026-11-28-plannedtimeentry-reads-humaniqs-hours/specs/time-hours-owner/spec.md#requirement-logged-hours-are-stored-once-on-humaniqs-time-entry
  */
+
 /** The app that owns the hours. */
 export const HOURS_APP = 'humaniq'
 

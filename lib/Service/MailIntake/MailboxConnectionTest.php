@@ -79,30 +79,57 @@ class MailboxConnectionTest {
 	 */
 	public function run(): array {
 		$settings = $this->settings->get();
-		foreach ([MailIntakeSettings::HOST, MailIntakeSettings::USERNAME, MailIntakeSettings::CREDENTIAL_REF] as $required) {
-			if ($settings[$required] === '') {
-				return self::failed(reason: self::INCOMPLETE);
-			}
+		$reason   = $this->notReady(settings: $settings);
+		if ($reason !== null) {
+			return self::failed(reason: $reason);
 		}
 
-		if ($this->connector === null) {
-			return self::failed(reason: self::NO_CLIENT);
-		}
+		return $this->connect(settings: $settings);
+	}//end run()
 
+	/**
+	 * Open the mailbox with its stored password and count its messages.
+	 *
+	 * @param array<string,mixed> $settings The mailbox settings.
+	 *
+	 * @return array{ok: bool, reason: string|null, messages: int|null} The result of the test.
+	 */
+	private function connect(array $settings): array {
 		$password = $this->settings->password();
 		if ($password === null) {
 			return self::failed(reason: self::NO_PASSWORD);
 		}
 
 		try {
-			$messages = $this->connector->connect(settings: $settings, password: $password)->count();
+			$messages = $this->connector?->connect(settings: $settings, password: $password)->count();
 		} catch (Throwable $e) {
 			$this->logger->warning('Planninq: the intake mailbox connection test failed', ['exception' => get_class($e)]);
 			return self::failed(reason: self::CONNECT_FAILED);
 		}
 
 		return ['ok' => true, 'reason' => null, 'messages' => $messages];
-	}//end run()
+	}//end connect()
+
+	/**
+	 * Why the test cannot start yet: a required setting is empty, or no IMAP client is installed.
+	 *
+	 * @param array<string,mixed> $settings The mailbox settings.
+	 *
+	 * @return string|null The reason, or null when the test can start.
+	 */
+	private function notReady(array $settings): ?string {
+		foreach ([MailIntakeSettings::HOST, MailIntakeSettings::USERNAME, MailIntakeSettings::CREDENTIAL_REF] as $required) {
+			if ($settings[$required] === '') {
+				return self::INCOMPLETE;
+			}
+		}
+
+		if ($this->connector === null) {
+			return self::NO_CLIENT;
+		}
+
+		return null;
+	}//end notReady()
 
 	/**
 	 * A failed test.

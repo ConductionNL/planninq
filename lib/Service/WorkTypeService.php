@@ -108,22 +108,60 @@ class WorkTypeService {
 	 * @spec openspec/changes/archive/2026-11-24-time-timer-and-work-type/tasks.md#task-2.1
 	 */
 	public function rename(mixed $value): ?array {
+		$pair = self::namePair(value: $value);
+		if ($pair === null || self::isValidRename(from: $pair['from'], to: $pair['to']) === false) {
+			return null;
+		}
+
+		return $pair;
+	}//end rename()
+
+	/**
+	 * The trimmed `from` and `to` names of a rename value, or null when either is not a string.
+	 *
+	 * @param mixed $value `{from, to}` or its JSON.
+	 *
+	 * @return array{from:string,to:string}|null
+	 */
+	private static function namePair(mixed $value): ?array {
+		$value = self::decodedObject(value: $value);
+		if (is_string($value['from'] ?? null) === false || is_string($value['to'] ?? null) === false) {
+			return null;
+		}
+
+		return ['from' => trim($value['from']), 'to' => trim($value['to'])];
+	}//end namePair()
+
+	/**
+	 * A rename value as an array: decoded when it is JSON, empty when it is not an object.
+	 *
+	 * @param mixed $value `{from, to}` or its JSON.
+	 *
+	 * @return array<mixed>
+	 */
+	private static function decodedObject(mixed $value): array {
 		if (is_string($value) === true) {
 			$value = json_decode($value, true);
 		}
 
-		if (is_array($value) === false || is_string($value['from'] ?? null) === false || is_string($value['to'] ?? null) === false) {
-			return null;
+		if (is_array($value) === false) {
+			return [];
 		}
 
-		$from = trim($value['from']);
-		$to   = trim($value['to']);
-		if ($from === '' || $to === '' || $from === $to || mb_strlen($to) > self::MAX_NAME_LENGTH) {
-			return null;
-		}
+		return $value;
+	}//end decodedObject()
 
-		return ['from' => $from, 'to' => $to];
-	}//end rename()
+	/**
+	 * Whether two trimmed names make a rename: both set, different, and the new one not too long.
+	 *
+	 * @param string $from The old name.
+	 * @param string $to   The new name.
+	 *
+	 * @return bool
+	 */
+	private static function isValidRename(string $from, string $to): bool {
+		return $from !== '' && $to !== '' && $from !== $to && mb_strlen($to) <= self::MAX_NAME_LENGTH;
+	}//end isValidRename()
 
 	/**
 	 * Write the new name on every time entry that carries the old one.
@@ -141,23 +179,13 @@ class WorkTypeService {
 	 */
 	public function renameEntries(string $from, string $to): int {
 		$objectService = $this->objects->objectService();
-		if ($objectService === null || $from === '' || $to === '' || $from === $to) {
+		if ($objectService === null || self::namesDiffer(from: $from, to: $to) === false) {
 			return 0;
 		}
 
-		$results = $objectService->searchObjectsBySlug(
-			target: new RegisterSchemaSlugs(register: ProjectMembershipService::REGISTER, schema: self::SCHEMA),
-			filters: ['workType' => $from],
-			_rbac: false,
-			_multitenancy: false
-		);
-		if (is_array($results) === true && array_key_exists('results', $results) === true) {
-			$results = (array)$results['results'];
-		}
-
 		$renamed = 0;
-		foreach ((array)$results as $row) {
-			$renamed += $this->renameOne(objectService: $objectService, row: $row, from: $from, to: $to);
+		foreach (self::entriesNamed(objectService: $objectService, name: $from) as $row) {
+			$renamed += $this->renameOne(objectService: $objectService, row: $row, names: ['from' => $from, 'to' => $to]);
 		}
 
 		$this->logger->info('Planninq: renamed a work type on existing entries', ['from' => $from, 'to' => $to, 'entries' => $renamed]);
@@ -166,42 +194,93 @@ class WorkTypeService {
 	}//end renameEntries()
 
 	/**
-	 * Rename one entry; 1 when written, 0 when skipped or refused.
+	 * Whether two names are both set and different.
+	 *
+	 * @param string $from The old name.
+	 * @param string $to   The new name.
+	 *
+	 * @return bool
+	 */
+	private static function namesDiffer(string $from, string $to): bool {
+		return $from !== '' && $to !== '' && $from !== $to;
+	}//end namesDiffer()
+
+	/**
+	 * Every time entry carrying this work type, read as the system across all organisations.
 	 *
 	 * @param object $objectService OpenRegister's object service.
-	 * @param mixed  $row           The entry as found.
-	 * @param string $from          The old name.
-	 * @param string $to            The new name.
+	 * @param string $name          The work type.
+	 *
+	 * @return array<mixed>
+	 */
+	private static function entriesNamed(object $objectService, string $name): array {
+		$results = $objectService->searchObjectsBySlug(
+			target: new RegisterSchemaSlugs(register: ProjectMembershipService::REGISTER, schema: self::SCHEMA),
+			filters: ['workType' => $name],
+			_rbac: false,
+			_multitenancy: false
+		);
+		if (is_array($results) === true && array_key_exists('results', $results) === true) {
+			$results = (array)$results['results'];
+		}
+
+		return (array)$results;
+	}//end entriesNamed()
+
+	/**
+	 * Rename one entry; 1 when written, 0 when skipped or refused.
+	 *
+	 * @param object               $objectService OpenRegister's object service.
+	 * @param mixed                $row           The entry as found.
+	 * @param array<string,string> $names         The old name (`from`) and the new one (`to`).
 	 *
 	 * @return int
 	 *
 	 * @spec openspec/changes/archive/2026-11-24-time-timer-and-work-type/tasks.md#task-2.1
 	 */
-	private function renameOne(object $objectService, mixed $row, string $from, string $to): int {
+	private function renameOne(object $objectService, mixed $row, array $names): int {
 		$id   = $this->extractId(row: $row);
 		$data = $this->data(row: $row);
-		if ($id === '' || ($data['workType'] ?? null) !== $from) {
+		if ($id === '' || ($data['workType'] ?? null) !== $names['from']) {
 			return 0;
 		}
 
+		return $this->saveRenamed(objectService: $objectService, entry: ['id' => $id, 'data' => ['workType' => $names['to']] + $data]);
+	}//end renameOne()
+
+	/**
+	 * Write one renamed entry; 1 when saved, 0 when OpenRegister refuses it.
+	 *
+	 * @param object               $objectService OpenRegister's object service.
+	 * @param array<string,mixed> $entry         The entry's uuid (`id`) and its data with the new work type (`data`).
+	 *
+	 * @return int
+	 */
+	private function saveRenamed(object $objectService, array $entry): int {
 		try {
-			$objectService->saveObject(
-				object: ['workType' => $to] + $data,
-				options: new ObjectSaveOptions(
-					target: new ObjectFindTarget(register: ProjectMembershipService::REGISTER, schema: self::SCHEMA),
-					uuid: $id,
-					policy: new SavePolicy(silent: true)
-				),
-				_rbac: false,
-				_multitenancy: false
-			);
+			$objectService->saveObject(object: $entry['data'], options: self::silentSave(id: $entry['id']), _rbac: false, _multitenancy: false);
 		} catch (\Throwable $e) {
-			$this->logger->warning('Planninq: could not rename the work type of an entry', ['object' => $id, 'exception' => $e->getMessage()]);
+			$this->logger->warning('Planninq: could not rename the work type of an entry', ['object' => $entry['id'], 'exception' => $e->getMessage()]);
 			return 0;
 		}
 
 		return 1;
-	}//end renameOne()
+	}//end saveRenamed()
+
+	/**
+	 * The options to update one time entry in place without events.
+	 *
+	 * @param string $id The entry's uuid.
+	 *
+	 * @return ObjectSaveOptions
+	 */
+	private static function silentSave(string $id): ObjectSaveOptions {
+		return new ObjectSaveOptions(
+			target: new ObjectFindTarget(register: ProjectMembershipService::REGISTER, schema: self::SCHEMA),
+			uuid: $id,
+			policy: new SavePolicy(silent: true)
+		);
+	}//end silentSave()
 
 	/**
 	 * The object data of a found row.

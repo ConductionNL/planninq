@@ -281,6 +281,36 @@ class SettingsServiceTest extends TestCase {
 	}//end testGetAdminSettingsReturnsDefaults()
 
 	/**
+	 * Test that updateSettings() stores the default column list exactly as the admin sent it.
+	 *
+	 * @spec openspec/specs/admin-user-settings/spec.md#scenario-configure-default-columns
+	 *
+	 * @return void
+	 */
+	public function testUpdateSettingsStoresTheDefaultColumnListAsSent(): void {
+		$stored = [];
+		$this->appConfig->method('setValueString')
+			->willReturnCallback(
+				function (string $appId, string $key, string $value) use (&$stored): bool {
+					$stored[$key] = $value;
+					return true;
+				}
+			);
+		$this->appConfig->method('getValueString')
+			->willReturnCallback(
+				function (string $appId, string $key, string $default = '') use (&$stored): string {
+					return ($stored[$key] ?? $default);
+				}
+			);
+		$this->appManager->method('isInstalled')->willReturn(false);
+		$this->userSession->method('getUser')->willReturn(null);
+
+		$this->service->updateSettings(['default_columns' => '["Intake","Work","Closed"]']);
+
+		self::assertSame(expected: '["Intake","Work","Closed"]', actual: $stored['default_columns']);
+	}//end testUpdateSettingsStoresTheDefaultColumnListAsSent()
+
+	/**
 	 * Test that updateSettings() stores only known admin keys and ignores unknown ones.
 	 *
 	 * The private setAdminSettings() is exercised via the public updateSettings()

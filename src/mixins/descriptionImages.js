@@ -1,4 +1,4 @@
-/**
+/*!
  * Images pasted or dropped into a task description: each is stored as a file
  * of the task through OpenRegister and linked in the Markdown where the cursor
  * was (task-description-images). The host keeps the task in `task` and the
@@ -9,6 +9,7 @@
  *
  * @spec openspec/changes/archive/2026-11-24-task-description-images/specs/task-editing/spec.md
  */
+
 import { imagesIn, insertAt } from '../utils/descriptionImages.js'
 
 export default {

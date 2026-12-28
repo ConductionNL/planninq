@@ -1,4 +1,4 @@
-/**
+/*!
  * Pure helpers for the portfolio overview (portfolio-status-overview,
  * section 2): the roll-up of the six aspects over a portfolio's projects,
  * the out-of-date marker and who sees the money columns.
@@ -6,6 +6,7 @@
  * SPDX-License-Identifier: EUPL-1.2
  * SPDX-FileCopyrightText: 2026 Conduction B.V.
  */
+
 import { aspectKey, ASPECTS, STATUSES, worstStatus } from './statusReports.js'
 
 /** The reporting period when the admin setting is missing or not a whole number. */

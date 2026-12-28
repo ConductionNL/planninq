@@ -1,4 +1,4 @@
-/**
+/*!
  * My tasks and the personal project order (portfolio-my-work-dashboard).
  *
  * SPDX-License-Identifier: EUPL-1.2
@@ -6,6 +6,7 @@
  *
  * @spec openspec/changes/portfolio-my-work-dashboard/tasks.md#task-1.1
  */
+
 import { describe, expect, it } from 'vitest'
 import { filterMyTasks, groupMyTasks, isMine, movePinned, orderProjects, togglePin } from '../../src/utils/myWork.js'
 

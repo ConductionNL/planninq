@@ -1,4 +1,4 @@
-/**
+/*!
  * Card colours and swimlanes on the board (boards-card-display).
  *
  * Pure helpers: the colour edge of a card, the swimlane groups of a board, the
@@ -9,6 +9,7 @@
  *
  * @spec openspec/changes/boards-card-display/tasks.md#task-2.1
  */
+
 import { PRIORITIES, responsiblePatch } from './taskPeople.js'
 
 /** Colour modes. */

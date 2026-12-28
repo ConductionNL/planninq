@@ -1,4 +1,4 @@
-/**
+/*!
  * Render a single-file component to HTML on the server, with every package
  * component replaced by a stub that prints its attributes and slots, and
  * record what clicking each button does.
@@ -11,6 +11,7 @@
  * SPDX-FileCopyrightText: 2026 Conduction B.V. <info@conduction.nl>
  * SPDX-License-Identifier: EUPL-1.2
  */
+
 import { compile } from '@vue/compiler-dom'
 import { createPinia } from 'pinia'
 import * as Vue from 'vue'
@@ -26,10 +27,11 @@ const FUNCTION = '<function>'
  * import replaced by a stub.
  *
  * @param {URL} url - the .vue file
+ * @param {object} [modules] - stand-in modules by import path, for imports node cannot load (a scene's `modules`)
  * @return {Promise<object>} the component options
  */
-export async function loadComponent(url) {
-	const { options, template } = await loadSfcWithImports(url, { vue: loadComponent })
+export async function loadComponent(url, modules = {}) {
+	const { options, template } = await loadSfcWithImports(url, { vue: (child) => loadComponent(child, modules), modules })
 	const { code } = compile(template, { mode: 'function', prefixIdentifiers: true })
 	const components = Object.fromEntries(Object.entries(options.components || {})
 		.map(([name, component]) => [name, component || stub(name)]))
@@ -112,6 +114,7 @@ function sceneOptions(options, run) {
 	const data = options.data
 	return {
 		...options,
+		...(scene.setup ? { setup: scene.setup } : {}),
 		computed,
 		methods,
 		data() {
@@ -187,18 +190,21 @@ function closeDialogs(registry, log) {
  * Render a component file in one scene, click each of its buttons, then close each of its dialogs.
  *
  * A scene has props (a '<function>' value becomes a recorder), data and
- * computed overrides, and spy: method names replaced by recorders.
+ * computed overrides, spy: method names replaced by recorders, modules:
+ * stand-ins by import path for a package or store the component imports, and
+ * setup: a replacement for the component's setup() when it calls a package composable.
  *
  * @param {URL} url - the .vue file
- * @param {object} scene - props, data, computed and spy
+ * @param {object} scene - props, data, computed, spy, modules and setup
  * @return {Promise<{html: string, clicks: Array<string>, closing?: Array<string>}>} the rendered HTML, the click effects and the closing effects
  */
 export async function renderScene(url, scene) {
-	const options = await loadComponent(url)
+	const options = await loadComponent(url, scene.modules || {})
 	const log = []
 	const registry = []
 	const app = Vue.createSSRApp(sceneOptions(options, { scene, log }), sceneProps(options, { scene, log }))
 	app.mixin({ methods: { t: (_app, text) => text, n: (_app, one, many, count) => (count === 1 ? one : many) } })
+	app.config.globalProperties.$router = { push: (to) => log.push(`router push ${JSON.stringify(to)}`) }
 	app.use(createPinia())
 	app.provide(REGISTRY, registry)
 	const html = (await renderToString(app)).replace(/<!--[\s\S]*?-->/g, '')
