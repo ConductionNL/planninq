@@ -6,7 +6,7 @@
 
 ## 2. Storage (story ConductionNL/planninq#1776)
 - [ ] 2.1 Saving in the builder writes a template
-- [ ] 2.2 One-off repair step from `taskReport` to template, idempotent, with tests
+- [x] 2.2 One-off repair step from `taskReport` to template, idempotent, with tests
 
 ## 3. Render and removal (story ConductionNL/planninq#1777)
 - [ ] 3.1 The report page and exports read the engine
