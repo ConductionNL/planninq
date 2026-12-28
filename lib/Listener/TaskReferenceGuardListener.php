@@ -11,7 +11,7 @@
  * any UUID and any user id, so a client could:
  *
  * - put a task under another project's column, whose automation rules then
- *   run on it, or link it to another project's epic, parent, phase or release;
+ *   run on it, or link it to another project's epic, parent, phase, release or iteration;
  * - put an epic under an epic;
  * - make someone outside the project responsible for a task, or share it with
  *   them, so planninq notifies them of a task they cannot read.
@@ -72,11 +72,12 @@ class TaskReferenceGuardListener implements IEventListener {
 	 * @var array<string,string>
 	 */
 	private const SAME_PROJECT = [
-		'epic'    => 'task',
-		'parent'  => 'task',
-		'column'  => 'column',
-		'release' => 'projectRelease',
-		'phase'   => 'projectPhase',
+		'epic'      => 'task',
+		'parent'    => 'task',
+		'column'    => 'column',
+		'release'   => 'projectRelease',
+		'iteration' => 'iteration',
+		'phase'     => 'projectPhase',
 	];
 
 	/**
@@ -171,7 +172,7 @@ class TaskReferenceGuardListener implements IEventListener {
 	}//end readProject()
 
 	/**
-	 * Why a changed epic, parent, column, release or phase may not be saved, or null.
+	 * Why a changed epic, parent, column, release, iteration or phase may not be saved, or null.
 	 *
 	 * @param TaskReferenceRun $run The save under check.
 	 *

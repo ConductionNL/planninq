@@ -162,7 +162,8 @@ import ContentSaveIcon from 'vue-material-design-icons/ContentSave.vue'
 import DeleteIcon from 'vue-material-design-icons/Delete.vue'
 import FilterVariantIcon from 'vue-material-design-icons/FilterVariant.vue'
 import PencilIcon from 'vue-material-design-icons/Pencil.vue'
-import { activeDimensions, emptyFilter, isBlockedOnly, ME, UNASSIGNED, withBlockedOnly } from '../utils/boardFilter.js'
+import { activeDimensions, emptyFilter, isBlockedOnly, ME, NO_ITERATION, UNASSIGNED, withBlockedOnly } from '../utils/boardFilter.js'
+import { sortIterations } from '../utils/iterationHelpers.js'
 import { labelId, sortLabelsByTitle } from '../utils/labelHelpers.js'
 
 export default {
@@ -193,6 +194,12 @@ export default {
 
 		/** Every label. */
 		labels: {
+			type: Array,
+			default: () => [],
+		},
+
+		/** The project's iterations; the iteration dimension shows only when there are any. */
+		iterations: {
 			type: Array,
 			default: () => [],
 		},
@@ -282,7 +289,7 @@ export default {
 		 * @spec openspec/changes/archive/2026-09-30-boards-filters/tasks.md#task-2.1
 		 */
 		selectDimensions() {
-			return [this.assigneeDimension, this.priorityDimension, this.dueDimension]
+			return [this.assigneeDimension, this.priorityDimension, this.dueDimension, ...((this.iterations || []).length ? [this.iterationDimension] : [])]
 		},
 
 		/**
@@ -333,6 +340,22 @@ export default {
 					{ id: 'overdue', label: this.t('planninq', 'Overdue') },
 					{ id: 'thisWeek', label: this.t('planninq', 'Due this week') },
 					{ id: 'none', label: this.t('planninq', 'No date') },
+				],
+			}
+		},
+
+		/**
+		 * The iteration dimension: the project's iterations, then no iteration.
+		 *
+		 * @spec openspec/changes/iterations/tasks.md#task-3.5
+		 */
+		iterationDimension() {
+			return {
+				id: 'iteration',
+				label: this.t('planninq', 'Iteration'),
+				options: [
+					...sortIterations(this.iterations).map((iteration) => ({ id: String(iteration.id), label: iteration.name || String(iteration.id) })),
+					{ id: NO_ITERATION, label: this.t('planninq', 'No iteration') },
 				],
 			}
 		},

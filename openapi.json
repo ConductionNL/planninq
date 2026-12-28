@@ -118,6 +118,10 @@
         {
             "name": "board-order",
             "description": "Board card and lane ordering, each in one request."
+        },
+        {
+            "name": "iteration",
+            "description": "Iteration (sprint) actions done on the server."
         }
     ],
     "paths": {
@@ -1275,6 +1279,48 @@
                     },
                     "401": {
                         "$ref": "#/components/responses/Problem401"
+                    }
+                }
+            }
+        },
+        "/iterations/{iterationId}/close": {
+            "post": {
+                "operationId": "iteration-close",
+                "summary": "Close an iteration with a snapshot of its tasks. A person who works on the project only",
+                "description": "Close an iteration with a snapshot of its tasks, at the server's time. A person who works on the project only. Needs a signed-in Nextcloud user.",
+                "tags": [
+                    "iteration"
+                ],
+                "parameters": [
+                    {
+                        "name": "iterationId",
+                        "in": "path",
+                        "required": true,
+                        "description": "The iteration UUID.",
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "The request succeeded.",
+                        "headers": {
+                            "API-Version": {
+                                "$ref": "#/components/headers/API-Version"
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Problem401"
+                    },
+                    "409": {
+                        "description": "The iteration is already closed."
                     }
                 }
             }

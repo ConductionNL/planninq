@@ -77,6 +77,7 @@ class ProjectExportService {
 		'projectStatusReport',
 		'financeLine',
 		'projectRelease',
+		'iteration',
 		'boardFilter',
 		'forgeLink',
 	];

@@ -111,3 +111,43 @@ export function budgetOf(projects) {
 	const list = Array.isArray(projects) ? projects : []
 	return list.reduce((sum, p) => sum + (Number(p && p.budgetAmount) || 0), 0)
 }
+
+/**
+ * The query parameters that read the planninq tasks linked to a case.
+ *
+ * @param {string} caseId The case uuid.
+ * @return {object} Query parameters for the task read.
+ *
+ * @spec openspec/changes/iterations/tasks.md#task-4.1
+ */
+export function caseTaskParams(caseId) {
+	return { zaakUuid: caseId }
+}
+
+/**
+ * Only the tasks whose `zaakUuid` is the case, whatever the server returned.
+ *
+ * @param {Array} rows The rows the API returned.
+ * @param {string} caseId The case uuid.
+ * @return {Array} The case's tasks.
+ *
+ * @spec openspec/changes/iterations/tasks.md#task-4.1
+ */
+export function guardCaseTasks(rows, caseId) {
+	const list = Array.isArray(rows) ? rows : []
+	return caseId ? list.filter((r) => r && r.zaakUuid === caseId) : []
+}
+
+/**
+ * The distinct ids a list of tasks references in one field.
+ *
+ * @param {Array} tasks The tasks.
+ * @param {string} field The reference field, such as `iteration` or `release`.
+ * @return {Array<string>} The ids.
+ *
+ * @spec openspec/changes/iterations/tasks.md#task-4.1
+ */
+export function referencedIds(tasks, field) {
+	const ids = (Array.isArray(tasks) ? tasks : []).map((task) => idOf(typeof task?.[field] === 'object' ? task[field] : { id: task?.[field] }))
+	return [...new Set(ids.filter((id) => id !== ''))]
+}
