@@ -1,4 +1,4 @@
-/**
+/*!
  * The label dialog refuses a colour that is not a 6-digit hex code: it shows
  * the validation error and save() sends nothing to the labels store.
  *
@@ -7,6 +7,7 @@
  * SPDX-FileCopyrightText: 2026 Conduction B.V. <info@conduction.nl>
  * SPDX-License-Identifier: EUPL-1.2
  */
+
 import { describe, expect, it } from 'vitest'
 import { isValidHexColor } from '../../src/utils/labelHelpers.js'
 import { loadSfcWithImports } from './support/sfc.js'

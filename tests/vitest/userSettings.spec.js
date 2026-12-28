@@ -1,7 +1,8 @@
-/**
+/*!
  * SPDX-FileCopyrightText: 2026 Conduction B.V. <info@conduction.nl>
  * SPDX-License-Identifier: EUPL-1.2
  */
+
 /**
  * Planninq's own user settings: notifications on by default, mail only for someone with an
  * email address (with a hint when there is none), the default project view, and the export

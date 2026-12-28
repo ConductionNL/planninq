@@ -1,7 +1,8 @@
-/**
+/*!
  * SPDX-FileCopyrightText: 2026 Conduction B.V. <info@conduction.nl>
  * SPDX-License-Identifier: EUPL-1.2
  */
+
 /**
  * The flow reports of a project or portfolio: the cumulative flow diagram with a table view
  * of the same numbers, the note about tasks without history, and the lead and cycle time of

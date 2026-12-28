@@ -1,7 +1,8 @@
-/**
+/*!
  * SPDX-FileCopyrightText: 2026 Conduction B.V. <info@conduction.nl>
  * SPDX-License-Identifier: EUPL-1.2
  */
+
 /**
  * One card in the week view: draggable unless the board is read-only, and a text mark
  * "Mine" on a task assigned to the current user, so the highlight is never colour alone.

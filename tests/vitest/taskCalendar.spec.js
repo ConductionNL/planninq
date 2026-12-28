@@ -1,7 +1,8 @@
-/**
+/*!
  * SPDX-FileCopyrightText: 2026 Conduction B.V. <info@conduction.nl>
  * SPDX-License-Identifier: EUPL-1.2
  */
+
 /**
  * The planning calendar: month, week and list views of the tasks with a date, a task on the
  * day it is due (or the day it starts, said in words), the open view announced as pressed,

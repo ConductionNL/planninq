@@ -1,4 +1,4 @@
-/**
+/*!
  * The dashboard's "Projects I am in" figure counts the signed-in user's own
  * projects, for an admin as for anyone else: its source filters on
  * `members: "@me"`, which the app root resolves to the signed-in user, never
@@ -13,6 +13,7 @@
  *
  *   @e2e my-work::an-admins-count
  */
+
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 

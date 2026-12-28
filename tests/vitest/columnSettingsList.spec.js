@@ -1,7 +1,8 @@
-/**
+/*!
  * SPDX-FileCopyrightText: 2026 Conduction B.V. <info@conduction.nl>
  * SPDX-License-Identifier: EUPL-1.2
  */
+
 /**
  * The Columns tab of the project settings sidebar: the columns as a plain ordered list, the
  * done column marked in words, and the column actions and the Add column button only for

@@ -1,7 +1,8 @@
-/**
+/*!
  * SPDX-FileCopyrightText: 2026 Conduction B.V. <info@conduction.nl>
  * SPDX-License-Identifier: EUPL-1.2
  */
+
 /**
  * "Hand over to case" in the project settings: offered only to the owner or an admin of a
  * project linked to a case when the case app is there, with the handovers made so far, newest

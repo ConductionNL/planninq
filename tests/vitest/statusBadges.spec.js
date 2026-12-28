@@ -1,4 +1,4 @@
-/**
+/*!
  * The two small status badges: BlockedBadge (its tooltip counts the open
  * blockers) and HealthStatus (one icon and one word per status, and "No
  * report" when there is none). Their options are read with the translation
@@ -10,6 +10,7 @@
  * @spec openspec/changes/task-dependencies/specs/kanban-board/spec.md
  * @spec openspec/changes/portfolio-status-overview/tasks.md#task-1.3
  */
+
 import { describe, expect, it } from 'vitest'
 import { loadSfcWithImports } from './support/sfc.js'
 

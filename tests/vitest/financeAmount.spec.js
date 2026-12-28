@@ -1,7 +1,8 @@
-/**
+/*!
  * SPDX-FileCopyrightText: 2026 Conduction B.V. <info@conduction.nl>
  * SPDX-License-Identifier: EUPL-1.2
  */
+
 /**
  * One cell of a finance table: the amount as euros, nothing for a missing amount, and
  * the words "over budget" for an overrun of the remaining column, so an overrun does

@@ -1,7 +1,8 @@
-/**
+/*!
  * SPDX-FileCopyrightText: 2026 Conduction B.V. <info@conduction.nl>
  * SPDX-License-Identifier: EUPL-1.2
  */
+
 /**
  * The Share tab of the project settings: a form to create a read-only board link with an end
  * date and an optional password (the end date field refuses a date that is too late or too

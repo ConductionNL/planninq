@@ -1,4 +1,4 @@
-/**
+/*!
  * Who may edit or delete a time entry: its owner and an admin, nobody else.
  * The store hides the controls the schema's per-owner guard would refuse, so
  * UserB (not an admin) gets no edit or delete on UserA's entry. A refused
@@ -12,6 +12,7 @@
  *
  *   @e2e time-tracking::user-cannot-edit-or-delete-another-users-time-entry
  */
+
 import { createPinia, setActivePinia } from 'pinia'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 

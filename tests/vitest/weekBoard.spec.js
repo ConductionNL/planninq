@@ -1,7 +1,8 @@
-/**
+/*!
  * SPDX-FileCopyrightText: 2026 Conduction B.V. <info@conduction.nl>
  * SPDX-License-Identifier: EUPL-1.2
  */
+
 /**
  * The week view of the planning board: seven day columns that each name their day and count
  * their tasks, a task on the day it is due, a task of the current user marked "Mine", cards

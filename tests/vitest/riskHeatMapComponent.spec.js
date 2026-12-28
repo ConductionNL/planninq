@@ -1,7 +1,8 @@
-/**
+/*!
  * SPDX-FileCopyrightText: 2026 Conduction B.V. <info@conduction.nl>
  * SPDX-License-Identifier: EUPL-1.2
  */
+
 /**
  * The risk heat map: likelihood against impact on the admin's scale. Each cell
  * carries its count and its band as text, so colour is never the only signal.
