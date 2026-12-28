@@ -724,6 +724,8 @@ class PlanninqRegisterSchemaTest extends TestCase {
 
 			$source = (string)file_get_contents($file->getPathname());
 			self::assertStringNotContainsString('OCP\\Notification\\IManager', $source, $file->getPathname().' dispatches notifications itself');
+			self::assertStringNotContainsString('INotificationManager', $source, $file->getPathname().' dispatches notifications through the manager');
+			self::assertStringNotContainsString('->notify(', $source, $file->getPathname().' sends a notification itself');
 		}
 
 	}//end testAssignmentRulesUseCanonicalDialect()
