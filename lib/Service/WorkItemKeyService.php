@@ -229,9 +229,8 @@ class WorkItemKeyService {
 	 * work runs. Numbers the work does not use stay unused, as a deleted task's
 	 * number does.
 	 *
-	 * @param string   $projectId The project UUID.
-	 * @param int      $count     How many tasks the work creates at most.
-	 * @param callable $work      The writes.
+	 * @param array{project:string,count:int} $reservation The project UUID and how many tasks the work creates at most.
+	 * @param callable                        $work        The writes.
 	 *
 	 * @return mixed What the work returns.
 	 *
@@ -239,12 +238,13 @@ class WorkItemKeyService {
 	 *
 	 * @spec openspec/changes/tasks-readable-keys/tasks.md#task-2.2
 	 */
-	public function withKeysReserved(string $projectId, int $count, callable $work): mixed {
-		if ($projectId === '' || $count < 2 || array_key_exists($projectId, self::$pools) === true) {
+	public function withKeysReserved(array $reservation, callable $work): mixed {
+		$projectId = $reservation['project'];
+		if ($projectId === '' || $reservation['count'] < 2 || array_key_exists($projectId, self::$pools) === true) {
 			return $work();
 		}
 
-		$keys = $this->reserve(projectId: $projectId, count: $count);
+		$keys = $this->reserve(projectId: $projectId, count: $reservation['count']);
 		self::$pools[$projectId] = ['keyless' => ($keys === []), 'keys' => $keys];
 		try {
 			return $work();
@@ -352,17 +352,14 @@ class WorkItemKeyService {
 	 */
 	private function storeCounter(array $project, array $counter): void {
 		$projectId = $counter['projectId'];
-		$value     = $counter['value'];
 		self::$counterWrites[$projectId] = true;
 		try {
-			if ($this->mergeCounter(projectId: $projectId, value: $value) === true) {
-				return;
+			if ($this->mergeCounter(counter: $counter) === false) {
+				$this->writeAsSystem(
+					target: ['schema' => ProjectMembershipServiceInterface::PROJECT_SCHEMA, 'uuid' => $projectId],
+					data: array_merge($project, [self::COUNTER => $counter['value']])
+				);
 			}
-
-			$this->writeAsSystem(
-				target: ['schema' => ProjectMembershipServiceInterface::PROJECT_SCHEMA, 'uuid' => $projectId],
-				data: array_merge($project, [self::COUNTER => $value])
-			);
 		} finally {
 			unset(self::$counterWrites[$projectId]);
 		}
@@ -371,39 +368,46 @@ class WorkItemKeyService {
 	/**
 	 * Merge the counter into the stored project in one bulk write.
 	 *
-	 * @param string $projectId The project UUID.
-	 * @param int    $value     The new counter value.
+	 * @param array{projectId: string, value: int} $counter The project UUID and the new counter value.
 	 *
 	 * @return bool True when the counter was written, false when the full save has to write it.
 	 *
 	 * @spec openspec/changes/tasks-readable-keys/tasks.md#task-2.2
 	 */
-	private function mergeCounter(string $projectId, int $value): bool {
-		if ($this->openRegisterAvailable() === false) {
+	private function mergeCounter(array $counter): bool {
+		$objectService = $this->bulkObjectService();
+		if ($objectService === null) {
 			return false;
 		}
 
-		$objectService = $this->container->get('OCA\\OpenRegister\\Service\\ObjectService');
-		if (method_exists($objectService, 'saveObjects') === false) {
-			return false;
-		}
-
+		$fields = [$counter['projectId'] => [self::COUNTER => $counter['value']]];
 		try {
-			$merged = (new ObjectFieldMerge())->merge(
-				objectService: $objectService,
-				schema: ProjectMembershipServiceInterface::PROJECT_SCHEMA,
-				fields: [$projectId => [self::COUNTER => $value]]
-			);
+			$merged = (new ObjectFieldMerge(objectService: $objectService))->merge(schema: ProjectMembershipServiceInterface::PROJECT_SCHEMA, fields: $fields);
 		} catch (\Throwable $e) {
-			$this->logger->warning(
-				'Planninq: the task counter merge failed; saving the project instead',
-				['project' => $projectId, 'exception' => $e->getMessage()]
-			);
+			$this->logger->warning('Planninq: the task counter merge failed', ['project' => $counter['projectId'], 'exception' => $e->getMessage()]);
 			return false;
 		}
 
 		return $merged['written'] === 1;
 	}//end mergeCounter()
+
+	/**
+	 * OpenRegister's ObjectService when it has a bulk save, or null.
+	 *
+	 * @return object|null
+	 */
+	private function bulkObjectService(): ?object {
+		if ($this->openRegisterAvailable() === false) {
+			return null;
+		}
+
+		$objectService = $this->container->get('OCA\\OpenRegister\\Service\\ObjectService');
+		if (is_object($objectService) === false || method_exists($objectService, 'saveObjects') === false) {
+			return null;
+		}
+
+		return $objectService;
+	}//end bulkObjectService()
 
 	/**
 	 * Take the lock, waiting a moment for a create that holds it.

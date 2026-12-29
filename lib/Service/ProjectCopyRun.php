@@ -130,7 +130,7 @@ final class ProjectCopyRun {
 			return false;
 		}
 
-		$merged = (new ObjectFieldMerge())->merge(objectService: $this->objectService, schema: $schema, fields: $fields);
+		$merged = (new ObjectFieldMerge(objectService: $this->objectService))->merge(schema: $schema, fields: $fields);
 
 		return $merged['refused'] === 0 && $merged['written'] === count($fields);
 	}//end mergeInto()

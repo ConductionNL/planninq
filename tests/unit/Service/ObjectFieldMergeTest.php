@@ -82,7 +82,7 @@ class ObjectFieldMergeTest extends TestCase {
 	public function testTheFieldsGoInOneSystemBulkWrite(): void {
 		$objects = $this->objectService(statistics: ['updated' => 2, 'unchanged' => 0]);
 
-		$result = (new ObjectFieldMerge())->merge(objectService: $objects, schema: 'task', fields: ['t-1' => ['members' => ['anna']], 't-2' => ['members' => ['anna']]]);
+		$result = (new ObjectFieldMerge(objectService: $objects))->merge(schema: 'task', fields: ['t-1' => ['members' => ['anna']], 't-2' => ['members' => ['anna']]]);
 
 		$this->assertSame(['written' => 2, 'refused' => 0], $result);
 		$this->assertCount(1, $objects->calls);
@@ -105,7 +105,7 @@ class ObjectFieldMergeTest extends TestCase {
 	public function testRefusedRowsAreCounted(): void {
 		$objects = $this->objectService(statistics: ['updated' => 1, 'unchanged' => 1, 'invalid' => 1]);
 
-		$result = (new ObjectFieldMerge())->merge(objectService: $objects, schema: 'column', fields: ['a' => ['x' => 1], 'b' => ['x' => 1], 'c' => ['x' => 1]]);
+		$result = (new ObjectFieldMerge(objectService: $objects))->merge(schema: 'column', fields: ['a' => ['x' => 1], 'b' => ['x' => 1], 'c' => ['x' => 1]]);
 
 		$this->assertSame(['written' => 2, 'refused' => 1], $result);
 	}//end testRefusedRowsAreCounted()
@@ -118,7 +118,7 @@ class ObjectFieldMergeTest extends TestCase {
 	public function testNoFieldsSendNothing(): void {
 		$objects = $this->objectService(statistics: []);
 
-		$this->assertSame(['written' => 0, 'refused' => 0], (new ObjectFieldMerge())->merge(objectService: $objects, schema: 'task', fields: []));
+		$this->assertSame(['written' => 0, 'refused' => 0], (new ObjectFieldMerge(objectService: $objects))->merge(schema: 'task', fields: []));
 		$this->assertSame([], $objects->calls);
 	}//end testNoFieldsSendNothing()
 }//end class

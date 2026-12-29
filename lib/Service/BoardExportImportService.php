@@ -208,8 +208,7 @@ class BoardExportImportService {
 		}
 
 		return $this->keys->withKeysReserved(
-			projectId: (string)$board['project'],
-			count: count($tasks),
+			reservation: ['project' => (string)$board['project'], 'count' => count($tasks)],
 			work: fn (): array => $this->saveTasks(tasks: $tasks, board: $board)
 		);
 	}//end saveTasksReservingKeys()

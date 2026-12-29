@@ -102,8 +102,7 @@ class WorkItemKeyServiceTest extends TestCase {
 		$keys    = $this->keyService(project: ['key' => 'verg', 'nextTaskNumber' => 7], objectService: $objects);
 
 		$handedOut = $keys->withKeysReserved(
-			projectId: 'p-1',
-			count: 3,
+			reservation: ['project' => 'p-1', 'count' => 3],
 			work: static fn (): array => [$keys->nextTaskKey(projectId: 'p-1'), $keys->nextTaskKey(projectId: 'p-1'), $keys->nextTaskKey(projectId: 'p-1')]
 		);
 
@@ -124,8 +123,7 @@ class WorkItemKeyServiceTest extends TestCase {
 		$keys    = $this->keyService(project: ['title' => 'No key'], objectService: $objects, reads: 1);
 
 		$handedOut = $keys->withKeysReserved(
-			projectId: 'p-2',
-			count: 2,
+			reservation: ['project' => 'p-2', 'count' => 2],
 			work: static fn (): array => [$keys->nextTaskKey(projectId: 'p-2'), $keys->nextTaskKey(projectId: 'p-2')]
 		);
 
@@ -142,7 +140,7 @@ class WorkItemKeyServiceTest extends TestCase {
 		$objects = $this->bulkObjectService();
 		$keys    = $this->keyService(project: ['key' => 'VERG', 'nextTaskNumber' => 4], objectService: $objects, reads: 0);
 
-		$this->assertSame('done', $keys->withKeysReserved(projectId: 'p-3', count: 1, work: static fn (): string => 'done'));
+		$this->assertSame('done', $keys->withKeysReserved(reservation: ['project' => 'p-3', 'count' => 1], work: static fn (): string => 'done'));
 		$this->assertSame([], $objects->merged);
 	}//end testASingleCreateReservesNothingUpFront()
 

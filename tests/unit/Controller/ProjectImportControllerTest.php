@@ -485,8 +485,8 @@ class ProjectImportControllerTest extends TestCase {
 		$counts = [];
 		$keys   = $this->createMock(WorkItemKeyService::class);
 		$keys->method('withKeysReserved')->willReturnCallback(
-			static function (string $projectId, int $count, callable $work) use (&$counts): mixed {
-				$counts[] = [$projectId, $count];
+			static function (array $reservation, callable $work) use (&$counts): mixed {
+				$counts[] = [$reservation['project'], $reservation['count']];
 				return $work();
 			}
 		);

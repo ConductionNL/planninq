@@ -171,17 +171,26 @@ class MsProjectImportService {
 			return $write();
 		}
 
-		$created = 0;
-		foreach (['tasks', 'subtasks'] as $kind) {
-			foreach ($scope['mapped'][$kind] as $object) {
-				if (isset($scope['existing']['task'][$object['uid']]) === false) {
-					$created++;
-				}
+		return $this->keys->withKeysReserved(reservation: ['project' => $scope['project'], 'count' => self::newTaskCount(scope: $scope)], work: $write);
+	}//end writeReservingKeys()
+
+	/**
+	 * How many tasks and subtasks of the plan no earlier import created.
+	 *
+	 * @param array<string,mixed> $scope The `mapped` plan and the `existing` objects by schema and uid.
+	 *
+	 * @return int
+	 */
+	private static function newTaskCount(array $scope): int {
+		$count = 0;
+		foreach (array_merge($scope['mapped']['tasks'], $scope['mapped']['subtasks']) as $object) {
+			if (isset($scope['existing']['task'][$object['uid']]) === false) {
+				$count++;
 			}
 		}
 
-		return $this->keys->withKeysReserved(projectId: $scope['project'], count: $created, work: $write);
-	}//end writeReservingKeys()
+		return $count;
+	}//end newTaskCount()
 
 	/**
 	 * Write the mapped objects in order, counting each as created or updated.
@@ -328,13 +337,10 @@ class MsProjectImportService {
 		$uuid = null;
 		if ($match !== null) {
 			$uuid = $match['id'];
-			unset($data['status'], $match['data']['@self'], $match['data']['id']);
-			$merged = array_merge($match['data'], $data);
-			if (self::sameData(left: $merged, right: $match['data']) === true) {
+			$data = self::updateOf(data: $data, match: $match);
+			if ($data === null) {
 				return $uuid;
 			}
-
-			$data = $merged;
 		}
 
 		$saved = $objectService->saveObject(
@@ -344,6 +350,27 @@ class MsProjectImportService {
 
 		return $this->idOf(row: $saved, fallback: (string)$uuid);
 	}//end write()
+
+	/**
+	 * The stored object with what the plan owns written over it, or null when it already holds all of that.
+	 *
+	 * The plan's status is left out: a member moves a task on in planninq.
+	 *
+	 * @param array<string,mixed>                       $data  The mapped payload.
+	 * @param array{id:string,data:array<string,mixed>} $match The earlier object.
+	 *
+	 * @return array<string,mixed>|null
+	 */
+	private static function updateOf(array $data, array $match): ?array {
+		$stored = $match['data'];
+		unset($data['status'], $stored['@self'], $stored['id']);
+		$merged = array_merge($stored, $data);
+		if (self::sameData(left: $merged, right: $stored) === true) {
+			return null;
+		}
+
+		return $merged;
+	}//end updateOf()
 
 	/**
 	 * Whether two object payloads hold the same values, whatever the key order.

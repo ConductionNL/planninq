@@ -49,45 +49,71 @@ final class ObjectFieldMerge {
 	private const REGISTER = 'planninq';
 
 	/**
+	 * Constructor.
+	 *
+	 * @param object $objectService OpenRegister's ObjectService; the caller checks that it has saveObjects().
+	 */
+	public function __construct(
+		private readonly object $objectService,
+	) {
+	}//end __construct()
+
+	/**
 	 * Merge fields into stored objects of one schema.
 	 *
 	 * A row whose uuid names no stored object would be created by the bulk
-	 * save, so only uuids just read from the store belong here. The caller
-	 * checks that the service has saveObjects().
+	 * save, so only uuids just read from the store belong here.
 	 *
-	 * @param object                             $objectService OpenRegister's ObjectService.
-	 * @param string                             $schema        The schema slug.
-	 * @param array<string,array<string,mixed>>  $fields        The fields to write, by object uuid.
+	 * @param string                            $schema The schema slug.
+	 * @param array<string,array<string,mixed>> $fields The fields to write, by object uuid.
 	 *
 	 * @return array{written:int,refused:int} The objects written and refused.
 	 *
 	 * @spec openspec/changes/archive/2026-11-24-projects-members-and-roles/tasks.md#task-2.3
 	 */
-	public function merge(object $objectService, string $schema, array $fields): array {
+	public function merge(string $schema, array $fields): array {
 		if ($fields === []) {
 			return ['written' => 0, 'refused' => 0];
 		}
 
+		$rows   = self::rows(fields: $fields);
+		$result = $this->objectService->saveObjects(objects: $rows, options: self::options(schema: $schema), _rbac: false, _multitenancy: false);
+
+		$statistics = (array)($result['statistics'] ?? []);
+		$written    = ((int)($statistics['updated'] ?? 0) + (int)($statistics['unchanged'] ?? 0));
+
+		return ['written' => $written, 'refused' => max(0, (count($fields) - $written))];
+	}//end merge()
+
+	/**
+	 * The options of the bookkeeping write: the schema in planninq's register, no validation, events or audit rows.
+	 *
+	 * @param string $schema The schema slug.
+	 *
+	 * @return BulkSaveOptions
+	 */
+	private static function options(string $schema): BulkSaveOptions {
+		return new BulkSaveOptions(
+			defaults: new BulkBatchDefaults(register: self::REGISTER, schema: $schema),
+			validation: false,
+			events: false,
+			audit: false
+		);
+	}//end options()
+
+	/**
+	 * The bulk rows: each object's id with the fields to write.
+	 *
+	 * @param array<string,array<string,mixed>> $fields The fields to write, by object uuid.
+	 *
+	 * @return array<int,array<string,mixed>>
+	 */
+	private static function rows(array $fields): array {
 		$rows = [];
 		foreach ($fields as $uuid => $values) {
 			$rows[] = ['id' => (string)$uuid] + $values;
 		}
 
-		$result = $objectService->saveObjects(
-			objects: $rows,
-			options: new BulkSaveOptions(
-				defaults: new BulkBatchDefaults(register: self::REGISTER, schema: $schema),
-				validation: false,
-				events: false,
-				audit: false
-			),
-			_rbac: false,
-			_multitenancy: false
-		);
-
-		$statistics = (array)($result['statistics'] ?? []);
-		$written    = ((int)($statistics['updated'] ?? 0) + (int)($statistics['unchanged'] ?? 0));
-
-		return ['written' => $written, 'refused' => max(0, (count($rows) - $written))];
-	}//end merge()
+		return $rows;
+	}//end rows()
 }//end class
