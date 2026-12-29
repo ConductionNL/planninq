@@ -109,6 +109,17 @@ class BoardViewPreferenceServiceTest extends TestCase {
 	}//end testUnknownChoicesAndBrokenValuesAreRefused()
 
 	/**
+	 * A stored entry without a project id, or whose view is not a list of choices, is left out.
+	 *
+	 * @return void
+	 */
+	public function testStoredEntriesThatAreNoProjectViewAreLeftOut(): void {
+		$this->values['dana/'.Application::APP_ID.'/'.BoardViewPreferenceService::KEY] = json_encode(['p-1' => 'blue', '' => ['colour' => 'priority'], 'p-2' => []]);
+
+		self::assertSame(expected: ['p-2' => ['colour' => 'none', 'group' => 'none']], actual: $this->service->views(userId: 'dana'));
+	}//end testStoredEntriesThatAreNoProjectViewAreLeftOut()
+
+	/**
 	 * At most MAX boards are kept; saving a board again makes it the newest.
 	 *
 	 * @return void
