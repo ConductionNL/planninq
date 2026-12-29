@@ -73,6 +73,7 @@ Planninq MUST publish task lifecycle events to the Nextcloud Activity stream via
 - WHEN `alice` moves a task to the Done column (status becomes `done`)
 - THEN `bob`'s Nextcloud Activity stream MUST contain a Planninq entry stating that `alice` changed the task's status
 - AND `alice` MUST NOT see an activity entry for her own change
+- @e2e exclude covered in part by tests/unit/Listener/TaskActivityListenerTest.php::testStatusChangePublished (phpunit: with alice as the actor, moving a task to done publishes one `task_status_changed` entry carrying the status `done`, so alice, the actor, gets none) and ::testCreatePublishesToMembersExceptActor (phpunit: the entry's affected user is bob and its author is alice). Not asserted: that bob's Nextcloud Activity stream renders the entry, which is the Activity app's own view
 
 #### Scenario: Planninq filter in the Activity app
 - GIVEN task events have been published
