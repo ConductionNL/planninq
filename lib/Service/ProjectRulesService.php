@@ -335,13 +335,27 @@ class ProjectRulesService {
 	 */
 	private function unknownKey(array $values, array $stored, array $fields): ?string {
 		foreach ($values as $key => $value) {
-			if (isset($fields[(string)$key]) === false && (array_key_exists($key, $stored) === false || $stored[$key] !== $value)) {
+			if (self::definedOrUnchanged(key: (string)$key, value: $value, stored: $stored, fields: $fields) === false) {
 				return (string)$key;
 			}
 		}
 
 		return null;
 	}//end unknownKey()
+
+	/**
+	 * Whether a key is defined by a field, or holds the value already stored under it.
+	 *
+	 * @param string                            $key    The key.
+	 * @param mixed                             $value  The new value.
+	 * @param array<string,mixed>               $stored The stored values.
+	 * @param array<string,array<string,mixed>> $fields The definitions by key.
+	 *
+	 * @return bool
+	 */
+	private static function definedOrUnchanged(string $key, mixed $value, array $stored, array $fields): bool {
+		return isset($fields[$key]) === true || (array_key_exists($key, $stored) === true && $stored[$key] === $value);
+	}//end definedOrUnchanged()
 
 	/**
 	 * What is wrong with one field's value, or null.

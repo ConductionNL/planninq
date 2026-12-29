@@ -101,4 +101,18 @@ class ProjectRulesServiceTest extends TestCase {
 		$this->assertFalse($rules->readableBy(project: $project, reader: ['uid' => 'eve', 'groupIds' => ['staff']]));
 		$this->assertFalse($rules->readableBy(project: ['owner' => ''], reader: ['uid' => '', 'groupIds' => []]));
 	}//end testOwnersAndListedPeopleRead()
+
+	/**
+	 * A key no field defines is refused, unless it keeps the value already stored under it.
+	 *
+	 * @return void
+	 */
+	public function testAnUndefinedFieldIsRefusedUnlessItIsStoredUnchanged(): void {
+		$rules = $this->rules();
+
+		$this->assertSame('There is no project field "colour".', $rules->problem(values: ['colour' => 'red']));
+		$this->assertNull($rules->problem(values: ['colour' => 'red'], stored: ['colour' => 'red']));
+		$this->assertSame('There is no project field "colour".', $rules->problem(values: ['colour' => 'blue'], stored: ['colour' => 'red']));
+		$this->assertSame('There is no project field "size".', $rules->problem(values: ['colour' => 'red', 'size' => 3], stored: ['colour' => 'red']));
+	}//end testAnUndefinedFieldIsRefusedUnlessItIsStoredUnchanged()
 }//end class
