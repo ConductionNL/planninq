@@ -26,13 +26,17 @@ require_once __DIR__ . '/../Support/ObjectServiceDouble.php';
 require_once __DIR__ . '/../Support/InMemoryObjectService.php';
 require_once __DIR__ . '/../Support/MembershipFixture.php';
 
+use OCA\Planninq\Service\ObjectFieldMerge;
+use OCA\Planninq\Tests\Unit\Support\InMemoryObjectService;
 use OCA\Planninq\Tests\Unit\Support\MembershipFixture;
+use PHPUnit\Framework\Attributes\UsesClass;
 use PHPUnit\Framework\TestCase;
 use RuntimeException;
 
 /**
- * The edges of the project membership service: empty ids, malformed lists, references.
+ * The edges of the project membership service: empty ids, malformed lists, references, bulk writes.
  */
+#[UsesClass(ObjectFieldMerge::class)]
 class ProjectMembershipServiceTest extends TestCase {
 	use MembershipFixture;
 
@@ -169,4 +173,102 @@ class ProjectMembershipServiceTest extends TestCase {
 		$this->assertSame(expected: ['anna'], actual: $this->objects->rows['task'][self::TASK]['members']);
 		$this->assertSame(expected: ['anna', 'carla'], actual: $this->objects->rows['column']['c1']['members']);
 	}//end testARefusedWriteDoesNotStopTheOthers()
+
+	/**
+	 * An in-memory ObjectService that also has OpenRegister's bulk save, merging each row into the stored object.
+	 *
+	 * @param array<int,string> $refused Uuids the bulk save refuses.
+	 *
+	 * @return InMemoryObjectService
+	 */
+	private function bulkObjects(array $refused = []): InMemoryObjectService {
+		return new class($refused) extends InMemoryObjectService {
+			/**
+			 * Every bulk save, as [schema, rows].
+			 *
+			 * @var list<array{0: string, 1: array}>
+			 */
+			public array $bulk = [];
+
+			/**
+			 * Constructor.
+			 *
+			 * @param array<int,string> $refused Uuids the bulk save refuses.
+			 */
+			public function __construct(private array $refused) {
+			}
+
+			/**
+			 * Merge each row into its stored object, as OpenRegister's bulk save does.
+			 *
+			 * @param array $objects       The rows.
+			 * @param mixed $options       The options.
+			 * @param bool  $_rbac         Whether RBAC applies.
+			 * @param bool  $_multitenancy Whether multitenancy applies.
+			 *
+			 * @return array
+			 */
+			public function saveObjects(array $objects, mixed $options, bool $_rbac = true, bool $_multitenancy = true): array {
+				$schema       = (string)$options->defaults->schema;
+				$this->bulk[] = [$schema, $objects];
+				$updated      = 0;
+				foreach ($objects as $row) {
+					if (in_array($row['id'], $this->refused, true) === true) {
+						continue;
+					}
+
+					$fields = $row;
+					unset($fields['id']);
+					$this->rows[$schema][$row['id']] = array_merge($this->rows[$schema][$row['id']], $fields);
+					$updated++;
+				}
+
+				return ['statistics' => ['updated' => $updated, 'invalid' => (count($objects) - $updated)]];
+			}
+		};
+	}//end bulkObjects()
+
+	/**
+	 * With OpenRegister's bulk save, the objects of a schema are written in one call that carries only the field.
+	 *
+	 * @return void
+	 */
+	public function testOneBulkWritePerSchemaCarriesOnlyTheField(): void {
+		$this->objects = $this->bulkObjects();
+		$this->container();
+		$this->objects->seed('task', self::TASK, ['title' => 'Draft', 'project' => self::PROJECT, 'members' => ['anna']]);
+		$this->objects->seed('task', 't-2', ['title' => 'Second', 'project' => self::PROJECT]);
+		$this->objects->seed('column', 'c1', ['title' => 'Todo', 'project' => self::PROJECT, 'members' => ['anna']]);
+
+		$written = $this->membershipService()->syncProjectMembers(projectId: self::PROJECT, members: ['anna', 'carla']);
+
+		$this->assertSame(3, $written);
+		$this->assertSame([], $this->objects->saves, 'no object saved one by one');
+		$this->assertSame(
+			[
+				['task', [['id' => self::TASK, 'members' => ['anna', 'carla']], ['id' => 't-2', 'members' => ['anna', 'carla']]]],
+				['column', [['id' => 'c1', 'members' => ['anna', 'carla']]]],
+			],
+			$this->objects->bulk
+		);
+		$this->assertSame('Second', $this->objects->rows['task']['t-2']['title'], 'the rest of the object stays');
+	}//end testOneBulkWritePerSchemaCarriesOnlyTheField()
+
+	/**
+	 * A row the bulk save refuses sends that schema's objects through the single save, so each is still tried.
+	 *
+	 * @return void
+	 */
+	public function testARefusedBulkRowFallsBackToOneByOne(): void {
+		$this->objects = $this->bulkObjects(refused: ['t-2']);
+		$this->container();
+		$this->objects->seed('task', self::TASK, ['title' => 'Draft', 'project' => self::PROJECT]);
+		$this->objects->seed('task', 't-2', ['title' => 'Second', 'project' => self::PROJECT]);
+
+		$written = $this->membershipService()->syncProjectMembers(projectId: self::PROJECT, members: ['anna']);
+
+		$this->assertSame(2, $written);
+		$this->assertSame([self::TASK, 't-2'], array_column($this->objects->saves, 'uuid'));
+		$this->assertSame(['anna'], $this->objects->rows['task']['t-2']['members']);
+	}//end testARefusedBulkRowFallsBackToOneByOne()
 }//end class

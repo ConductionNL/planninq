@@ -114,4 +114,24 @@ final class ProjectCopyRun {
 
 		return $shifted;
 	}//end shifted()
+
+	/**
+	 * Merge fields into objects of the copy in one bulk write, where OpenRegister has one.
+	 *
+	 * @param string                            $schema The schema slug.
+	 * @param array<string,array<string,mixed>> $fields The fields to write, by object uuid.
+	 *
+	 * @return bool True when every object was written, false when the caller has to save them itself.
+	 *
+	 * @spec openspec/changes/archive/2026-11-24-projects-templates-shared-workflow/tasks.md#task-1.2
+	 */
+	public function mergeInto(string $schema, array $fields): bool {
+		if (method_exists($this->objectService, 'saveObjects') === false) {
+			return false;
+		}
+
+		$merged = (new ObjectFieldMerge())->merge(objectService: $this->objectService, schema: $schema, fields: $fields);
+
+		return $merged['refused'] === 0 && $merged['written'] === count($fields);
+	}//end mergeInto()
 }//end class

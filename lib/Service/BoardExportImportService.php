@@ -76,6 +76,7 @@ class BoardExportImportService {
 	 * @param OpenRegisterObjects $objects   OpenRegister's ObjectService, when OpenRegister is installed.
 	 * @param LoggerInterface     $logger    The logger.
 	 * @param string|null         $configDir Where the mapping configurations live; the shipped directory when null.
+	 * @param WorkItemKeyService|null $keys    Reserves the imported tasks' keys in one counter write.
 	 *
 	 * @spec openspec/changes/projects-import-from-other-tools/tasks.md#task-1.1
 	 * @spec openspec/changes/archive/2026-11-24-adopt-cnapproot-manifest-shell/tasks.md#task-5.2
@@ -87,6 +88,7 @@ class BoardExportImportService {
 		private OpenRegisterObjects $objects,
 		private LoggerInterface $logger,
 		private ?string $configDir = null,
+		private ?WorkItemKeyService $keys = null,
 	) {
 	}//end __construct()
 
@@ -163,7 +165,7 @@ class BoardExportImportService {
 		);
 
 		$board  = ['tool' => $tool, 'project' => $projectId] + $this->saveColumns(columns: $plan['columns'], projectId: $projectId);
-		$losses = array_merge($plan['losses'], $this->saveTasks(tasks: $plan['tasks'], board: $board));
+		$losses = array_merge($plan['losses'], $this->saveTasksReservingKeys(tasks: $plan['tasks'], board: $board));
 
 		$this->logger->info('Planninq: imported a board export', ['tool' => $tool, 'project' => $projectId, 'tasks' => count($plan['tasks'])]);
 
@@ -189,6 +191,28 @@ class BoardExportImportService {
 
 		return ['columnIds' => $columnIds, 'statuses' => $statuses];
 	}//end saveColumns()
+
+	/**
+	 * Save the planned tasks with their keys reserved in one counter write.
+	 *
+	 * @param array<int,array<string,mixed>> $tasks The planned tasks.
+	 * @param array<string,mixed>            $board tool, project, columnIds and statuses.
+	 *
+	 * @return array<int,string> The named people who have no account here.
+	 *
+	 * @spec openspec/changes/projects-import-from-other-tools/tasks.md#task-1.1
+	 */
+	private function saveTasksReservingKeys(array $tasks, array $board): array {
+		if ($this->keys === null) {
+			return $this->saveTasks(tasks: $tasks, board: $board);
+		}
+
+		return $this->keys->withKeysReserved(
+			projectId: (string)$board['project'],
+			count: count($tasks),
+			work: fn (): array => $this->saveTasks(tasks: $tasks, board: $board)
+		);
+	}//end saveTasksReservingKeys()
 
 	/**
 	 * Save the planned tasks in their columns, in export order.

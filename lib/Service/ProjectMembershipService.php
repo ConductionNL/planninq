@@ -382,17 +382,68 @@ class ProjectMembershipService implements ProjectMembershipServiceInterface {
 		}
 
 		$objectService = $this->objectService();
-		$written = 0;
+		$stale = [];
 		foreach ($this->childrenOf(objectService: $objectService, projectId: $projectId) as $child) {
-			if ($this->normalise(members: ($child['data'][$field] ?? null)) === $values) {
-				continue;
+			if ($this->normalise(members: ($child['data'][$field] ?? null)) !== $values) {
+				$stale[$child['schema']][] = $child;
 			}
+		}
 
-			$written += $this->writeField(objectService: $objectService, child: $child, field: $field, values: $values);
+		$written = 0;
+		foreach ($stale as $schema => $children) {
+			$written += $this->writeFieldToAll(
+				objectService: $objectService,
+				write: ['schema' => $schema, 'children' => $children, 'field' => $field, 'values' => $values]
+			);
 		}
 
 		return $written;
 	}//end syncField()
+
+	/**
+	 * Write one access field onto the out-of-step objects of one schema.
+	 *
+	 * One bulk write merges the field into every object; the per-object save
+	 * runs ten times longer, because OpenRegister fires its update events for
+	 * each. Where the bulk write is not there or fails, the objects are written
+	 * one by one, so one refusal still does not stop the rest.
+	 *
+	 * @param object              $objectService OpenRegister's ObjectService.
+	 * @param array<string,mixed> $write         The `schema` slug, its `children`, the `field` and its `values`.
+	 *
+	 * @return int The number of objects written.
+	 *
+	 * @spec openspec/changes/archive/2026-11-24-projects-members-and-roles/tasks.md#task-2.3
+	 */
+	private function writeFieldToAll(object $objectService, array $write): int {
+		$fields = [];
+		foreach ($write['children'] as $child) {
+			$fields[$child['id']] = [$write['field'] => $write['values']];
+		}
+
+		$merged = null;
+		try {
+			if (method_exists($objectService, 'saveObjects') === true) {
+				$merged = (new ObjectFieldMerge())->merge(objectService: $objectService, schema: $write['schema'], fields: $fields);
+			}
+		} catch (\Throwable $e) {
+			$this->logger->warning(
+				'Planninq: the bulk write of an access list failed; writing the objects one by one',
+				['schema' => $write['schema'], 'field' => $write['field'], 'exception' => $e->getMessage()]
+			);
+		}
+
+		if ($merged !== null && $merged['refused'] === 0) {
+			return $merged['written'];
+		}
+
+		$written = 0;
+		foreach ($write['children'] as $child) {
+			$written += $this->writeField(objectService: $objectService, child: $child, field: $write['field'], values: $write['values']);
+		}
+
+		return $written;
+	}//end writeFieldToAll()
 
 	/**
 	 * Bring every project's objects in step: the upgrade back-fill.

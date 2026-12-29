@@ -35,6 +35,7 @@ use OCA\Planninq\Service\BoardExportMapper;
 use OCA\Planninq\Service\OpenRegisterObjects;
 use OCA\Planninq\Service\ProjectMembershipService;
 use OCA\Planninq\Service\SettingsService;
+use OCA\Planninq\Service\WorkItemKeyService;
 use OCA\Planninq\Tests\Unit\Support\InMemoryObjectService;
 use OCP\App\IAppManager;
 use OCP\IUserManager;
@@ -66,7 +67,7 @@ class BoardExportImportServiceTest extends TestCase {
 	 *
 	 * @return BoardExportImportService
 	 */
-	private function service(bool $openRegister = true): BoardExportImportService {
+	private function service(bool $openRegister = true, ?WorkItemKeyService $keys = null): BoardExportImportService {
 		$this->objects = new InMemoryObjectService();
 		$container     = $this->createMock(ContainerInterface::class);
 		$container->method('get')->willReturnCallback(
@@ -89,8 +90,29 @@ class BoardExportImportServiceTest extends TestCase {
 		$installed->method('isInstalled')->willReturn($openRegister);
 		$objects = new OpenRegisterObjects(appManager: $installed, container: $container);
 
-		return new BoardExportImportService(mapper: new BoardExportMapper(), columns: $columns, users: $users, objects: $objects, logger: $logger);
+		return new BoardExportImportService(mapper: new BoardExportMapper(), columns: $columns, users: $users, objects: $objects, logger: $logger, keys: $keys);
 	}//end service()
+
+	/**
+	 * A board import reserves the keys of its tasks in one go.
+	 *
+	 * @return void
+	 */
+	public function testABoardImportReservesTheKeysOfItsTasksOnce(): void {
+		$counts = [];
+		$keys   = $this->createMock(WorkItemKeyService::class);
+		$keys->method('withKeysReserved')->willReturnCallback(
+			static function (string $projectId, int $count, callable $work) use (&$counts): mixed {
+				$counts[] = [$projectId, $count];
+				return $work();
+			}
+		);
+
+		$result = $this->service(keys: $keys)->import(tool: 'trello', file: self::upload('Vergunningen.json'), owner: 'carol');
+
+		self::assertSame([[$result['project'], 3]], $counts);
+		self::assertCount(3, $this->saved('task'));
+	}//end testABoardImportReservesTheKeysOfItsTasksOnce()
 
 	/**
 	 * A sample export as an upload.

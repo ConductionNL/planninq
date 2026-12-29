@@ -543,6 +543,10 @@ class ProjectCopyService {
 			)
 		);
 		unset($stored['id'], $stored['@self'], $stored['metadata']['copyState']);
+		if ($this->mergeMetadata(run: $run, id: $id, metadata: (array)($stored['metadata'] ?? [])) === true) {
+			return ['id' => $id] + $stored;
+		}
+
 		$run->objectService->saveObject(
 			object: $stored,
 			options: new ObjectSaveOptions(target: new ObjectFindTarget(register: self::REGISTER, schema: 'project'), uuid: $id),
@@ -551,6 +555,32 @@ class ProjectCopyService {
 
 		return ['id' => $id] + $stored;
 	}//end finish()
+
+	/**
+	 * Write the finished copy's metadata as a one-field bulk merge.
+	 *
+	 * Only `copyState` leaves the metadata, so nothing else of the project is
+	 * written again and no update events fire for it.
+	 *
+	 * @param ProjectCopyRun      $run      The copy.
+	 * @param string              $id       The new project's UUID.
+	 * @param array<string,mixed> $metadata The metadata without `copyState`.
+	 *
+	 * @return bool True when written, false when the full save has to write it.
+	 *
+	 * @spec openspec/changes/archive/2026-11-24-projects-templates-shared-workflow/tasks.md#task-1.2
+	 */
+	private function mergeMetadata(ProjectCopyRun $run, string $id, array $metadata): bool {
+		try {
+			return $run->mergeInto(schema: 'project', fields: [$id => ['metadata' => $metadata]]);
+		} catch (Throwable $e) {
+			$this->logger->warning(
+				'Planninq: the copy could not mark itself finished in one write; saving the project instead',
+				['project' => $id, 'exception' => $e->getMessage()]
+			);
+			return false;
+		}
+	}//end mergeMetadata()
 
 	/**
 	 * The source's rows of one schema, by id, read as the system: the caller already passed the read check on the project.

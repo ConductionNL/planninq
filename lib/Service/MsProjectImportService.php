@@ -75,6 +75,7 @@ class MsProjectImportService {
 	 * @param DependencyRepository $repository   Resolves OpenRegister's ObjectService.
 	 * @param DependencyService    $dependencies Checks and writes the links.
 	 * @param LoggerInterface      $logger       The logger.
+	 * @param WorkItemKeyService|null $keys      Reserves the new tasks' keys in one counter write.
 	 */
 	public function __construct(
 		private MsProjectPlanParser $parser,
@@ -82,6 +83,7 @@ class MsProjectImportService {
 		private DependencyRepository $repository,
 		private DependencyService $dependencies,
 		private LoggerInterface $logger,
+		private ?WorkItemKeyService $keys = null,
 	) {
 	}//end __construct()
 
@@ -141,7 +143,7 @@ class MsProjectImportService {
 
 		try {
 			$scope = ['objectService' => $objectService, 'mapped' => $mapped, 'project' => $projectId, 'existing' => $existing];
-			$ids   = $this->writeObjects(scope: $scope, result: $result);
+			$ids   = $this->writeReservingKeys(scope: $scope, result: $result);
 			$this->linkAll(import: ['projectId' => $projectId, 'links' => $this->linksOf(mapped: $mapped, ids: $ids)], result: $result);
 		} catch (\Throwable $e) {
 			$this->logger->error('Planninq: Microsoft Project import stopped part-way', ['project' => $projectId, 'exception' => $e->getMessage()]);
@@ -150,6 +152,36 @@ class MsProjectImportService {
 
 		return $result;
 	}//end import()
+
+	/**
+	 * Write the mapped objects with the keys of the tasks the import creates reserved in one go.
+	 *
+	 * @param array<string,mixed> $scope  The `objectService`, the `mapped` plan, the `project` UUID and the `existing` objects by schema and uid.
+	 * @param array<string,mixed> $result The report, counted into as the objects are written.
+	 *
+	 * @return array<string,string> The stored id of each object by Project UID.
+	 *
+	 * @spec openspec/changes/integration-msproject-import/tasks.md#task-2.2
+	 */
+	private function writeReservingKeys(array $scope, array &$result): array {
+		$write = function () use ($scope, &$result): array {
+			return $this->writeObjects(scope: $scope, result: $result);
+		};
+		if ($this->keys === null) {
+			return $write();
+		}
+
+		$created = 0;
+		foreach (['tasks', 'subtasks'] as $kind) {
+			foreach ($scope['mapped'][$kind] as $object) {
+				if (isset($scope['existing']['task'][$object['uid']]) === false) {
+					$created++;
+				}
+			}
+		}
+
+		return $this->keys->withKeysReserved(projectId: $scope['project'], count: $created, work: $write);
+	}//end writeReservingKeys()
 
 	/**
 	 * Write the mapped objects in order, counting each as created or updated.
@@ -281,7 +313,9 @@ class MsProjectImportService {
 	 * Create an object, or update the one an earlier import made.
 	 *
 	 * An update changes only what the plan owns; status, column, assignee and
-	 * everything else a member set in planninq stays.
+	 * everything else a member set in planninq stays. An object that already
+	 * carries everything the plan says is left as it is: importing the same
+	 * plan again writes nothing.
 	 *
 	 * @param object                                         $objectService OpenRegister's ObjectService.
 	 * @param string                                         $schema        The schema slug.
@@ -295,7 +329,12 @@ class MsProjectImportService {
 		if ($match !== null) {
 			$uuid = $match['id'];
 			unset($data['status'], $match['data']['@self'], $match['data']['id']);
-			$data = array_merge($match['data'], $data);
+			$merged = array_merge($match['data'], $data);
+			if (self::sameData(left: $merged, right: $match['data']) === true) {
+				return $uuid;
+			}
+
+			$data = $merged;
 		}
 
 		$saved = $objectService->saveObject(
@@ -305,6 +344,29 @@ class MsProjectImportService {
 
 		return $this->idOf(row: $saved, fallback: (string)$uuid);
 	}//end write()
+
+	/**
+	 * Whether two object payloads hold the same values, whatever the key order.
+	 *
+	 * @param array<string,mixed> $left  One payload.
+	 * @param array<string,mixed> $right The other.
+	 *
+	 * @return bool
+	 */
+	private static function sameData(array $left, array $right): bool {
+		$sorted = static function (array $data) use (&$sorted): array {
+			ksort($data);
+			foreach ($data as $field => $value) {
+				if (is_array($value) === true && array_is_list($value) === false) {
+					$data[$field] = $sorted($value);
+				}
+			}
+
+			return $data;
+		};
+
+		return $sorted($left) === $sorted($right);
+	}//end sameData()
 
 	/**
 	 * The project's phases and tasks an earlier import created, by Project UID.
