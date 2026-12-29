@@ -355,6 +355,8 @@ class ProjectActionServiceTest extends TestCase {
 
 	/**
 	 * An action is created in the entry's project and linked from the entry in the same request.
+	 *
+	 * @spec openspec/specs/project-logs/spec.md#scenario-turning-a-meeting-outcome-into-an-action
 	 */
 	public function testAnActionIsCreatedAndLinked(): void {
 		$this->objects->seed('projectLogEntry', 'log-1', ['title' => 'Steering group', 'project' => 'proj-a', 'actions' => ['old-task']]);
