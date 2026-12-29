@@ -293,25 +293,57 @@ final class LocalSearchSolver implements TimetableSolver {
 	 * @return int|null The cost after the move, or null when the move was undone.
 	 */
 	private function tryMove(SearchState $state, array $move): ?int {
-		$run     = $move['run'];
-		$key     = $move['key'];
-		$options = $run->built['options'][$key];
-		$target  = $options[$run->random->below(max: count($options))];
-		$before  = $state->remove(key: $key);
-		if ($state->place(key: $key, option: $target) === false) {
+		$key    = $move['key'];
+		$before = $state->remove(key: $key);
+		$next   = $this->costAfterPlacing(
+			state: $state,
+			move: ($move + ['option' => $this->randomOption(run: $move['run'], key: $key)])
+		);
+		if ($next === null) {
 			$this->restore(state: $state, key: $key, option: $before);
+		}
+
+		return $next;
+	}//end tryMove()
+
+	/**
+	 * One of the lesson's own options, drawn at random.
+	 *
+	 * @param SolveRun $run The run.
+	 * @param string   $key The lesson.
+	 *
+	 * @return array<string,mixed> The option.
+	 */
+	private function randomOption(SolveRun $run, string $key): array {
+		$options = $run->built['options'][$key];
+		return $options[$run->random->below(max: count($options))];
+	}//end randomOption()
+
+	/**
+	 * Place the lesson on the drawn option and give the cost when the move is accepted.
+	 *
+	 * A lesson that cannot be placed, or a move that is not accepted, leaves the
+	 * lesson out of the state and gives null.
+	 *
+	 * @param SearchState                                                            $state The state, with the lesson taken out.
+	 * @param array{run:SolveRun,key:string,cost:int,progress:float,option:array<string,mixed>} $move  The move and its drawn option.
+	 *
+	 * @return int|null The cost after the move, or null when it was not made.
+	 */
+	private function costAfterPlacing(SearchState $state, array $move): ?int {
+		$run = $move['run'];
+		if ($state->place(key: $move['key'], option: $move['option']) === false) {
 			return null;
 		}
 
 		$next = $this->cost(input: $run->input, state: $state);
 		if ($this->accept(delta: ($next - $move['cost']), progress: $move['progress'], random: $run->random) === false) {
-			$state->remove(key: $key);
-			$this->restore(state: $state, key: $key, option: $before);
+			$state->remove(key: $move['key']);
 			return null;
 		}
 
 		return $next;
-	}//end tryMove()
+	}//end costAfterPlacing()
 
 	/**
 	 * Whether to keep a move.

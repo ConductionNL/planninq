@@ -62,22 +62,31 @@ final class MimeCharset {
 	 */
 	private static function knownCharsets(): array {
 		static $known = null;
-		if ($known === null) {
-			$known = [];
-			// Transfer encodings and entity forms are not character sets.
-			$notCharsets = ['base64', 'uuencode', 'html-entities', 'quoted-printable', '7bit', '8bit', 'pass', 'wchar'];
-			foreach (mb_list_encodings() as $encoding) {
-				if (in_array(strtolower($encoding), $notCharsets, true) === true) {
-					continue;
-				}
+		$known ??= self::listCharsets();
 
-				$known[strtolower($encoding)] = true;
-				foreach (mb_encoding_aliases($encoding) as $alias) {
-					$known[strtolower($alias)] = true;
-				}
+		return $known;
+	}//end knownCharsets()
+
+	/**
+	 * Read the character sets from mbstring, without the transfer encodings.
+	 *
+	 * @return array<string,true>
+	 */
+	private static function listCharsets(): array {
+		$known = [];
+		// Transfer encodings and entity forms are not character sets.
+		$notCharsets = ['base64', 'uuencode', 'html-entities', 'quoted-printable', '7bit', '8bit', 'pass', 'wchar'];
+		foreach (mb_list_encodings() as $encoding) {
+			if (in_array(strtolower($encoding), $notCharsets, true) === true) {
+				continue;
+			}
+
+			$known[strtolower($encoding)] = true;
+			foreach (mb_encoding_aliases($encoding) as $alias) {
+				$known[strtolower($alias)] = true;
 			}
 		}
 
 		return $known;
-	}//end knownCharsets()
+	}//end listCharsets()
 }//end class
