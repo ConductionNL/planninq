@@ -136,4 +136,63 @@ class ProjectMembershipServiceTest extends TestCase {
 
 		$this->assertSame(expected: ['dave'], actual: $this->objects->rows['task']['elsewhere']['members']);
 	}//end testANewMemberIsWrittenToEveryExistingTask()
+
+	/**
+	 * A new member is copied onto every object of the project, time entries of its tasks included.
+	 *
+	 * @return void
+	 */
+	public function testANewMemberIsCopiedToEveryObjectOfTheProject(): void {
+		$this->container();
+		$this->objects->seed('task', self::TASK, ['title' => 'Draft', 'project' => self::PROJECT, 'members' => ['anna', 'bram']]);
+		$this->objects->seed('column', 'c1', ['title' => 'Todo', 'project' => self::PROJECT, 'members' => ['anna', 'bram']]);
+		$this->objects->seed('plannedTimeEntry', 'e1', ['task' => self::TASK, 'members' => ['anna']]);
+		$this->objects->seed('task', 'other', ['title' => 'Elsewhere', 'project' => 'another-project', 'members' => ['dora']]);
+
+		$written = $this->membershipService()->syncProjectMembers(projectId: self::PROJECT, members: ['anna', 'bram', 'carla']);
+
+		$this->assertSame(expected: 3, actual: $written);
+		$this->assertSame(expected: ['anna', 'bram', 'carla'], actual: $this->objects->rows['task'][self::TASK]['members']);
+		$this->assertSame(expected: ['anna', 'bram', 'carla'], actual: $this->objects->rows['column']['c1']['members']);
+		$this->assertSame(expected: ['anna', 'bram', 'carla'], actual: $this->objects->rows['plannedTimeEntry']['e1']['members']);
+		$this->assertSame(expected: ['dora'], actual: $this->objects->rows['task']['other']['members']);
+	}//end testANewMemberIsCopiedToEveryObjectOfTheProject()
+
+	/**
+	 * An object whose list already matches is not written again, whatever the order or repeats of the new list.
+	 *
+	 * @return void
+	 */
+	public function testAnObjectInStepIsLeftAlone(): void {
+		$this->container();
+		$this->objects->seed('task', self::TASK, ['title' => 'Draft', 'project' => self::PROJECT, 'members' => ['anna', 'bram']]);
+		$this->objects->seed('column', 'c1', ['title' => 'Todo', 'project' => self::PROJECT]);
+
+		$written = $this->membershipService()->syncProjectMembers(projectId: self::PROJECT, members: ['bram', 'anna', 'anna', '']);
+
+		$this->assertSame(expected: 1, actual: $written);
+		$this->assertCount(expectedCount: 1, haystack: $this->objects->saves);
+		$this->assertSame(expected: 'c1', actual: $this->objects->saves[0]['uuid']);
+		$this->assertFalse(condition: $this->objects->saves[0]['_rbac']);
+		$this->assertTrue(condition: $this->objects->saves[0]['silent']);
+		$this->assertSame(expected: ['anna', 'bram'], actual: $this->objects->rows['column']['c1']['members']);
+	}//end testAnObjectInStepIsLeftAlone()
+
+	/**
+	 * One object that refuses the write does not stop the others and is not counted.
+	 *
+	 * @return void
+	 */
+	public function testARefusedWriteDoesNotStopTheOthers(): void {
+		$this->container();
+		$this->objects->seed('task', self::TASK, ['title' => 'Draft', 'project' => self::PROJECT, 'members' => ['anna']]);
+		$this->objects->seed('column', 'c1', ['title' => 'Todo', 'project' => self::PROJECT, 'members' => ['anna']]);
+		$this->objects->failingSaves = [self::TASK];
+
+		$written = $this->membershipService()->syncProjectMembers(projectId: self::PROJECT, members: ['anna', 'carla']);
+
+		$this->assertSame(expected: 1, actual: $written);
+		$this->assertSame(expected: ['anna'], actual: $this->objects->rows['task'][self::TASK]['members']);
+		$this->assertSame(expected: ['anna', 'carla'], actual: $this->objects->rows['column']['c1']['members']);
+	}//end testARefusedWriteDoesNotStopTheOthers()
 }//end class

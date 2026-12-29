@@ -29,7 +29,7 @@ The system MUST allow project members to link two tasks of the same project with
 - THEN the system MUST reject it with a validation error
 
 #### Scenario: Non-member cannot create dependencies
-@e2e exclude covered in part by tests/unit/Service/DependencyServiceTest.php::testCreateRejectsNonMember (phpunit: a create by a non-member is refused with the forbidden code); the delete endpoint's refusal has no test
+@e2e exclude covered by tests/unit/Service/DependencyServiceTest.php::testCreateRejectsNonMember (phpunit: a create by a non-member is refused with the forbidden code) and, for the delete endpoint, by tests/unit/Service/DependencyDeleteGoldenTest.php::testTheGuardChecksTheEdgeThatIsDeleted (phpunit: a non-member's delete is refused with the forbidden code and the edge stays)
 - GIVEN a user who is not a member of the tasks' project
 - WHEN that user calls the dependency create or delete endpoint
 - THEN the system MUST reject the request (authorization error)
