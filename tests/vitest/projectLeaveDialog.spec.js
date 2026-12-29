@@ -96,7 +96,8 @@ describe('the leave-project dialog', () => {
 
 	it('shows an error and does not announce leaving when it fails', async () => {
 		const showError = vi.fn()
-		const { options, vm } = await instance({ leaveProject: async () => { throw new Error('no') } }, showError)
+		const leaveProject = vi.fn().mockRejectedValue(new Error('no'))
+		const { options, vm } = await instance({ leaveProject }, showError)
 		await options.methods.confirm.call(vm)
 
 		expect(showError).toHaveBeenCalledWith('Could not leave project')
