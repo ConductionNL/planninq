@@ -2,8 +2,6 @@
  * SPDX-FileCopyrightText: 2026 Conduction B.V.
  * SPDX-License-Identifier: EUPL-1.2
  *
- * @e2e openspec/specs/project-display/spec.md
- *
  * How the project list shows a project's status and members: the status
  * label, the chip variant and the member count on each row.
  *

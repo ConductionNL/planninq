@@ -36,7 +36,7 @@ The system MUST turn a mail sent to a project's address, or to the mailbox with 
 - **WHEN** she mails planninq+VC@gemeente.nl with subject "Printer 2nd floor broken", a short body and a photo, and the intake job runs
 - **THEN** project VC has a new task "Printer 2nd floor broken" in its backlog with that body as description and Anna as reporter
 - **AND** the photo is attached to the task
-- @e2e exclude The intake is a background job reading an IMAP mailbox the CI e2e run does not have, with no screen; covered by tests/unit/Service/MailIntakeServiceTest.php::testTaskFieldsFromMail (phpunit)
+- @e2e task-mail-intake::a-members-mail-becomes-a-backlog-task-with-its-attachment tests/e2e/mail-intake.spec.ts "a member's mail becomes a backlog task with its attachment, and they get the task key back"; unit: tests/unit/Service/MailIntakeServiceTest.php::testTaskFieldsFromMail (phpunit)
 
 #### Scenario: A member receives a confirmation with the task key
 

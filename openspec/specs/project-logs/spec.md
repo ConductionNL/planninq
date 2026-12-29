@@ -28,7 +28,7 @@ Every project MUST have a log where its members record issues, lessons learned, 
 A project member MUST be able to create an action from an issue, meeting or decision entry. The action MUST be a task in the same project, linked from the entry, so it can be assigned, dated and moved on the board like any other task. Tier: V1 (docs/FEATURES.md has no row; tender 365739 requirement 4012).
 
 #### Scenario: Turning a meeting outcome into an action
-@e2e exclude covered in part by tests/unit/Service/ProjectActionServiceTest.php::testAnActionIsCreatedAndLinked (phpunit: the action is created in the entry's project as an action and linked from the entry in one request); the "Add action" dialog, the board card and the "Actions" filter are not asserted
+@e2e project-logs::turning-a-meeting-outcome-into-an-action tests/e2e/project-log.spec.ts "turning a meeting outcome into an action"; unit: tests/unit/Service/ProjectActionServiceTest.php::testAnActionIsCreatedAndLinked (phpunit: the action is created in the entry's project as an action and linked from the entry in one request)
 
 - **GIVEN** a meeting entry "Kick-off" in the project log
 - **WHEN** a project member presses "Add action" on that entry, types "Send the planning to the steering group", assigns it to "Ada Jansen" and saves
