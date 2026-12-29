@@ -644,6 +644,63 @@ class DependencyServiceTest extends TestCase {
 		self::assertSame([false, false], $objectService->deleteRbac, 'the cascade deletes as the server');
 	}//end testRemoveEdgesForTaskCascades()
 
+	/**
+	 * Remove a dependency: a project member deletes the edge by the uuid it stores, as the server.
+	 *
+	 * @return void
+	 */
+	public function testDeleteByAProjectMemberRemovesTheEdge(): void {
+		$deleted = [];
+		$objectService = $this->makeObjectService(
+			tasks: [
+				'A' => ['project' => 'P1'],
+				'B' => ['project' => 'P1'],
+			],
+			projects: ['P1' => ['members' => ['alice']]],
+			edges: [
+				['id' => 'e1', 'blocker' => 'A', 'blocked' => 'B'],
+				['id' => 'e2', 'blocker' => 'B', 'blocked' => 'C'],
+			],
+			deleteSink: $deleted,
+		);
+		$this->container->method('get')->willReturn($objectService);
+		$this->setUser('alice');
+
+		$this->service()->delete('e1');
+
+		self::assertSame(['e1'], $deleted, 'only the named edge is deleted');
+		self::assertSame([false], $objectService->deleteRbac, 'the delete runs as the server, after the member check');
+	}//end testDeleteByAProjectMemberRemovesTheEdge()
+
+	/**
+	 * A user who is not a member of the edge's project cannot remove it.
+	 *
+	 * @return void
+	 */
+	public function testDeleteByANonMemberIsForbiddenAndDeletesNothing(): void {
+		$deleted = [];
+		$objectService = $this->makeObjectService(
+			tasks: [
+				'A' => ['project' => 'P1'],
+				'B' => ['project' => 'P1'],
+			],
+			projects: ['P1' => ['members' => ['bob']]],
+			edges: [['id' => 'e1', 'blocker' => 'A', 'blocked' => 'B']],
+			deleteSink: $deleted,
+		);
+		$this->container->method('get')->willReturn($objectService);
+		$this->setUser('alice');
+
+		try {
+			$this->service()->delete('e1');
+			self::fail('A non-member must be refused.');
+		} catch (DependencyValidationException $e) {
+			self::assertSame(DependencyValidationException::CODE_FORBIDDEN, $e->getCode());
+		}
+
+		self::assertSame([], $deleted);
+	}//end testDeleteByANonMemberIsForbiddenAndDeletesNothing()
+
 	// ── OpenRegister availability (ADR-083 rule 1) ───────────────────────────
 
 	/**
@@ -918,6 +975,13 @@ class DependencyServiceTest extends TestCase {
 					 */
 					public function getObject(): array {
 						return $this->data;
+					}
+
+					/**
+					 * @return string|null
+					 */
+					public function getUuid(): ?string {
+						return isset($this->data['id']) === true ? (string)$this->data['id'] : null;
 					}
 
 					/**
