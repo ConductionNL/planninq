@@ -33,7 +33,6 @@ namespace OCA\Planninq\Controller;
 use OCA\Planninq\Exception\MsProjectImportException;
 use OCA\Planninq\Kernel\AppIdentity;
 use OCA\Planninq\Service\MsProjectImportService;
-use OCA\Planninq\Service\MsProjectPlanParser;
 use OCA\Planninq\Kernel\Contracts\ProjectMembershipServiceInterface;
 use OCP\AppFramework\Controller;
 use OCP\AppFramework\Http;
@@ -184,7 +183,7 @@ class ProjectImportController extends Controller {
 			return new JSONResponse(['error' => 'Choose a file to import.', 'reason' => 'noFile'], Http::STATUS_BAD_REQUEST);
 		}
 
-		if ((int)($file['size'] ?? 0) > MsProjectPlanParser::MAX_BYTES) {
+		if ((int)($file['size'] ?? 0) > MsProjectImportService::MAX_BYTES) {
 			return new JSONResponse(
 				['error' => 'The file is larger than 10 MB.', 'reason' => MsProjectImportException::TOO_LARGE],
 				Http::STATUS_UNPROCESSABLE_ENTITY
