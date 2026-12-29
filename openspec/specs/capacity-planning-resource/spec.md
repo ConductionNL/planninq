@@ -47,7 +47,7 @@ aggregation endpoint).
 - GIVEN a project has tasks in `done` or `cancelled` status
 - WHEN the capacity summary is computed
 - THEN those tasks MUST NOT contribute to the open or overdue counts
-- @e2e exclude A pure summing helper with no screen of its own; covered by tests/vitest/portfolio.spec.js 'closed tasks are excluded from open and overdue counts' (vitest)
+- @e2e capacity-planning-resource::closed-tasks-are-excluded-from-openoverdue-counts tests/e2e/capacity-by-project.spec.ts "the by-project view lists members, open and overdue per project, counts closed work in neither and sizes a bar by open tasks"; unit: tests/vitest/portfolio.spec.js 'closed tasks are excluded from open and overdue counts' (vitest)
 
 #### Scenario: Overdue counts only open tasks past their due date
 - GIVEN an open task whose `dueDate` is strictly before today
