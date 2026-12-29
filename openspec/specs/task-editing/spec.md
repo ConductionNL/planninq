@@ -94,6 +94,7 @@ deleted; the confirmation MUST offer to cancel it instead. Tier: MVP.
 - **WHEN** they open the task page
 - **THEN** no "Delete task" action is shown
 - **AND** a DELETE on the OpenRegister objects API for that task answers 403
+- @e2e exclude covered by tests/vitest/taskEditing.spec.js::"shows Delete task to the reporter, the project owner and an admin (scenario: a plain member cannot delete)" (vitest: a member who is neither reporter, owner nor admin gets no Delete task action) and tests/unit/Listener/TaskReporterGuardListenerTest.php::testAPlainMemberCannotDeleteSomeoneElsesTask (phpunit: the delete is stopped with `planninq-task-delete-not-allowed` and status 403). Not asserted: the live DELETE through OpenRegister's objects API and the page rendering without the action
 
 ### Requirement: An image pasted into a task description is stored with the task
 
