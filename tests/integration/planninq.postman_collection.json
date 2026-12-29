@@ -1538,7 +1538,7 @@
 									"});",
 									"pm.test(\"the body has the recorded shape\", function () {",
 									"    if (pm.response.code !== 204) { return; }",
-									"    pm.expect((pm.response.headers.get('Content-Type') || '').split(';')[0].trim().toLowerCase()).to.eql(\"application/json\");",
+									"    pm.expect(pm.response.text()).to.eql('');",
 									"});"
 								]
 							}
@@ -1766,7 +1766,7 @@
 									"});",
 									"pm.test(\"the body has the recorded shape\", function () {",
 									"    if (pm.response.code !== 204) { return; }",
-									"    pm.expect((pm.response.headers.get('Content-Type') || '').split(';')[0].trim().toLowerCase()).to.eql(\"application/json\");",
+									"    pm.expect(pm.response.text()).to.eql('');",
 									"});"
 								]
 							}
@@ -1802,7 +1802,7 @@
 									"});",
 									"pm.test(\"the body has the recorded shape\", function () {",
 									"    if (pm.response.code !== 204) { return; }",
-									"    pm.expect((pm.response.headers.get('Content-Type') || '').split(';')[0].trim().toLowerCase()).to.eql(\"application/json\");",
+									"    pm.expect(pm.response.text()).to.eql('');",
 									"});"
 								]
 							}
@@ -1996,7 +1996,7 @@
 									"});",
 									"pm.test(\"the body has the recorded shape\", function () {",
 									"    if (pm.response.code !== 204) { return; }",
-									"    pm.expect((pm.response.headers.get('Content-Type') || '').split(';')[0].trim().toLowerCase()).to.eql(\"application/json\");",
+									"    pm.expect(pm.response.text()).to.eql('');",
 									"});"
 								]
 							}
@@ -2032,7 +2032,7 @@
 									"});",
 									"pm.test(\"the body has the recorded shape\", function () {",
 									"    if (pm.response.code !== 204) { return; }",
-									"    pm.expect((pm.response.headers.get('Content-Type') || '').split(';')[0].trim().toLowerCase()).to.eql(\"application/json\");",
+									"    pm.expect(pm.response.text()).to.eql('');",
 									"});"
 								]
 							}
@@ -2295,7 +2295,7 @@
 									"});",
 									"pm.test(\"the body has the recorded shape\", function () {",
 									"    if (pm.response.code !== 204) { return; }",
-									"    pm.expect((pm.response.headers.get('Content-Type') || '').split(';')[0].trim().toLowerCase()).to.eql(\"application/json\");",
+									"    pm.expect(pm.response.text()).to.eql('');",
 									"});"
 								]
 							}
@@ -2331,7 +2331,7 @@
 									"});",
 									"pm.test(\"the body has the recorded shape\", function () {",
 									"    if (pm.response.code !== 204) { return; }",
-									"    pm.expect((pm.response.headers.get('Content-Type') || '').split(';')[0].trim().toLowerCase()).to.eql(\"application/json\");",
+									"    pm.expect(pm.response.text()).to.eql('');",
 									"});"
 								]
 							}
@@ -2527,7 +2527,7 @@
 									"});",
 									"pm.test(\"the body has the recorded shape\", function () {",
 									"    if (pm.response.code !== 204) { return; }",
-									"    pm.expect((pm.response.headers.get('Content-Type') || '').split(';')[0].trim().toLowerCase()).to.eql(\"application/json\");",
+									"    pm.expect(pm.response.text()).to.eql('');",
 									"});"
 								]
 							}
@@ -2563,7 +2563,7 @@
 									"});",
 									"pm.test(\"the body has the recorded shape\", function () {",
 									"    if (pm.response.code !== 204) { return; }",
-									"    pm.expect((pm.response.headers.get('Content-Type') || '').split(';')[0].trim().toLowerCase()).to.eql(\"application/json\");",
+									"    pm.expect(pm.response.text()).to.eql('');",
 									"});"
 								]
 							}
@@ -2719,7 +2719,7 @@
 									"});",
 									"pm.test(\"the body has the recorded shape\", function () {",
 									"    if (pm.response.code !== 204) { return; }",
-									"    pm.expect((pm.response.headers.get('Content-Type') || '').split(';')[0].trim().toLowerCase()).to.eql(\"application/json\");",
+									"    pm.expect(pm.response.text()).to.eql('');",
 									"});"
 								]
 							}
@@ -3368,7 +3368,7 @@
 									"});",
 									"pm.test(\"the body has the recorded shape\", function () {",
 									"    if (pm.response.code !== 204) { return; }",
-									"    pm.expect((pm.response.headers.get('Content-Type') || '').split(';')[0].trim().toLowerCase()).to.eql(\"application/json\");",
+									"    pm.expect(pm.response.text()).to.eql('');",
 									"});"
 								]
 							}
@@ -3923,7 +3923,7 @@
 									"pm.test('removed', function () { pm.expect(pm.response.code).to.be.oneOf([200, 204]); });",
 									"pm.test(\"the body has the recorded shape\", function () {",
 									"    if (pm.response.code !== 204) { return; }",
-									"    pm.expect((pm.response.headers.get('Content-Type') || '').split(';')[0].trim().toLowerCase()).to.eql(\"application/json\");",
+									"    pm.expect(pm.response.text()).to.eql('');",
 									"});"
 								]
 							}
@@ -3957,7 +3957,7 @@
 									"pm.test('removed', function () { pm.expect(pm.response.code).to.be.oneOf([200, 204]); });",
 									"pm.test(\"the body has the recorded shape\", function () {",
 									"    if (pm.response.code !== 204) { return; }",
-									"    pm.expect((pm.response.headers.get('Content-Type') || '').split(';')[0].trim().toLowerCase()).to.eql(\"application/json\");",
+									"    pm.expect(pm.response.text()).to.eql('');",
 									"});"
 								]
 							}
@@ -4483,7 +4483,7 @@
 									"});",
 									"pm.test(\"the body has the recorded shape\", function () {",
 									"    if (pm.response.code !== 204) { return; }",
-									"    pm.expect((pm.response.headers.get('Content-Type') || '').split(';')[0].trim().toLowerCase()).to.eql(\"application/json\");",
+									"    pm.expect(pm.response.text()).to.eql('');",
 									"});"
 								]
 							}
@@ -5154,7 +5154,7 @@
 									"pm.test('removed', function () { pm.expect(pm.response.code).to.be.oneOf([200, 204, 404]); });",
 									"pm.test(\"the body has the recorded shape\", function () {",
 									"    if (pm.response.code !== 204) { return; }",
-									"    pm.expect((pm.response.headers.get('Content-Type') || '').split(';')[0].trim().toLowerCase()).to.eql(\"application/json\");",
+									"    pm.expect(pm.response.text()).to.eql('');",
 									"});"
 								]
 							}
@@ -5669,7 +5669,7 @@
 									"});",
 									"pm.test(\"the body has the recorded shape\", function () {",
 									"    if (pm.response.code !== 204) { return; }",
-									"    pm.expect((pm.response.headers.get('Content-Type') || '').split(';')[0].trim().toLowerCase()).to.eql(\"application/json\");",
+									"    pm.expect(pm.response.text()).to.eql('');",
 									"});"
 								]
 							}
@@ -5705,7 +5705,7 @@
 									"});",
 									"pm.test(\"the body has the recorded shape\", function () {",
 									"    if (pm.response.code !== 204) { return; }",
-									"    pm.expect((pm.response.headers.get('Content-Type') || '').split(';')[0].trim().toLowerCase()).to.eql(\"application/json\");",
+									"    pm.expect(pm.response.text()).to.eql('');",
 									"});"
 								]
 							}
@@ -5741,7 +5741,7 @@
 									"});",
 									"pm.test(\"the body has the recorded shape\", function () {",
 									"    if (pm.response.code !== 204) { return; }",
-									"    pm.expect((pm.response.headers.get('Content-Type') || '').split(';')[0].trim().toLowerCase()).to.eql(\"application/json\");",
+									"    pm.expect(pm.response.text()).to.eql('');",
 									"});"
 								]
 							}
