@@ -29,7 +29,7 @@ Labels MUST be translatable (ADR-007), supporting at minimum Dutch and English.
 
 #### Scenario: Active status
 
-@e2e exclude covered by tests/vitest/projectDisplay.spec.js::"labels an active project Active" (vitest)
+@e2e project-display::active-status tests/e2e/project-display.spec.ts "an active project reads Active on a success chip"; unit: tests/vitest/projectDisplay.spec.js "labels an active project Active" (vitest)
 
 
 - GIVEN a project with `status` = `active`
@@ -38,7 +38,7 @@ Labels MUST be translatable (ADR-007), supporting at minimum Dutch and English.
 
 #### Scenario: Archived status
 
-@e2e exclude covered by tests/vitest/projectDisplay.spec.js::"labels an archived project Archived" (vitest)
+@e2e project-display::archived-status tests/e2e/project-display.spec.ts "an archived project reads Archived on a warning chip"; unit: tests/vitest/projectDisplay.spec.js "labels an archived project Archived" (vitest)
 
 
 - GIVEN a project with `status` = `archived`
@@ -47,7 +47,7 @@ Labels MUST be translatable (ADR-007), supporting at minimum Dutch and English.
 
 #### Scenario: Completed status
 
-@e2e exclude covered by tests/vitest/projectDisplay.spec.js::"labels a completed project Completed" (vitest)
+@e2e project-display::completed-status tests/e2e/project-display.spec.ts "a completed project reads Completed on the default chip"; unit: tests/vitest/projectDisplay.spec.js "labels a completed project Completed" (vitest)
 
 
 - GIVEN a project with `status` = `completed`
@@ -56,7 +56,7 @@ Labels MUST be translatable (ADR-007), supporting at minimum Dutch and English.
 
 #### Scenario: Unknown status falls back to raw value
 
-@e2e exclude covered by tests/vitest/projectDisplay.spec.js::"shows the raw status when it is not a known one" (vitest)
+@e2e project-display::unknown-status-falls-back-to-raw-value tests/e2e/project-display.spec.ts "an unknown status shows its raw value on the default chip"; unit: tests/vitest/projectDisplay.spec.js "shows the raw status when it is not a known one" (vitest)
 
 
 - GIVEN a project with `status` = `on-hold` (not a known value)
@@ -65,7 +65,7 @@ Labels MUST be translatable (ADR-007), supporting at minimum Dutch and English.
 
 #### Scenario: Empty status falls back to Active
 
-@e2e exclude covered by tests/vitest/projectDisplay.spec.js::"labels a project without a status Active" (vitest)
+@e2e project-display::empty-status-falls-back-to-active tests/e2e/project-display.spec.ts "an empty status reads Active"; unit: tests/vitest/projectDisplay.spec.js "labels a project without a status Active" (vitest)
 
 
 - GIVEN a project with no `status` set (null or empty)
@@ -83,7 +83,7 @@ conveys the status semantics.
 
 #### Scenario: Active status is a success chip
 
-@e2e exclude covered by tests/vitest/projectDisplay.spec.js::"shows an active project as a success chip" (vitest)
+@e2e project-display::active-status-is-a-success-chip tests/e2e/project-display.spec.ts "an active project reads Active on a success chip"; unit: tests/vitest/projectDisplay.spec.js "shows an active project as a success chip" (vitest)
 
 
 - GIVEN a project with `status` = `active`
@@ -92,7 +92,7 @@ conveys the status semantics.
 
 #### Scenario: Archived status is a warning chip
 
-@e2e exclude covered by tests/vitest/projectDisplay.spec.js::"shows an archived project as a warning chip" (vitest)
+@e2e project-display::archived-status-is-a-warning-chip tests/e2e/project-display.spec.ts "an archived project reads Archived on a warning chip"; unit: tests/vitest/projectDisplay.spec.js "shows an archived project as a warning chip" (vitest)
 
 
 - GIVEN a project with `status` = `archived`
@@ -101,7 +101,7 @@ conveys the status semantics.
 
 #### Scenario: Completed status is a default chip
 
-@e2e exclude covered by tests/vitest/projectDisplay.spec.js::"shows a completed project as the chip default" (vitest)
+@e2e project-display::completed-status-is-a-default-chip tests/e2e/project-display.spec.ts "a completed project reads Completed on the default chip"; unit: tests/vitest/projectDisplay.spec.js "shows a completed project as the chip default" (vitest)
 
 
 - GIVEN a project with `status` = `completed`
@@ -110,7 +110,7 @@ conveys the status semantics.
 
 #### Scenario: Unknown status is a default chip
 
-@e2e exclude covered by tests/vitest/projectDisplay.spec.js::"shows an unknown or empty status as the chip default" (vitest)
+@e2e project-display::unknown-status-is-a-default-chip tests/e2e/project-display.spec.ts "an unknown status shows its raw value on the default chip"; unit: tests/vitest/projectDisplay.spec.js "shows an unknown or empty status as the chip default" (vitest)
 
 
 - GIVEN a project with an unrecognized `status`
@@ -148,7 +148,7 @@ non-negative integer.
 
 #### Scenario: Project with members
 
-@e2e exclude covered by tests/vitest/projectDisplay.spec.js::"counts the entries of the members array" (vitest)
+@e2e project-display::project-with-members tests/e2e/project-display.spec.ts "a project with three members shows 3 members"; unit: tests/vitest/projectDisplay.spec.js "counts the entries of the members array" (vitest)
 
 
 - GIVEN a project whose `members` array contains 3 entries
@@ -157,7 +157,7 @@ non-negative integer.
 
 #### Scenario: Project with no members array
 
-@e2e exclude covered by tests/vitest/projectDisplay.spec.js::"is 0 without a members array" (vitest)
+@e2e project-display::project-with-no-members-array tests/e2e/project-display.spec.ts "a project without a members array shows 0 members"; unit: tests/vitest/projectDisplay.spec.js "is 0 without a members array" (vitest)
 
 
 - GIVEN a project with no `members` property (null or undefined)
