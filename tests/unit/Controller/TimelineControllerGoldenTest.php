@@ -145,9 +145,13 @@ class TimelineControllerGoldenTest extends TestCase {
 		);
 
 		$request    = $this->createMock(type: IRequest::class);
+		if (is_array($arguments) === true) {
+			$request->method('getParam')->willReturnMap([['from', null, $arguments[1]], ['to', null, $arguments[2]]]);
+		}
+
 		$controller = new TimelineController(request: $request, userSession: $session, container: $container, logger: $logger);
 		if (is_array($arguments) === true) {
-			$response = $controller->forProject(projectId: $arguments[0], from: $arguments[1], to: $arguments[2]);
+			$response = $controller->forProject(projectId: $arguments[0]);
 		} else {
 			$response = $controller->forProjects(projects: $arguments);
 		}
