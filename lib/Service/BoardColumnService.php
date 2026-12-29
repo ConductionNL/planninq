@@ -334,21 +334,54 @@ class BoardColumnService {
 	 * @spec openspec/changes/boards-configurable-columns/tasks.md#task-2.1
 	 */
 	public function columnForStatus(array $columns, string $status): ?array {
-		$wanted = [
-			static fn (array $column): bool => ($status === 'done' && ($column['type'] ?? 'active') === 'done'),
-			static fn (array $column): bool => (($column['status'] ?? null) === $status),
-			static fn (array $column): bool => ($status !== 'done' && ($column['type'] ?? 'active') !== 'done'),
-		];
-		foreach ($wanted as $match) {
-			foreach ($columns as $column) {
-				if ($match($column) === true) {
-					return $column;
-				}
+		foreach ($this->statusMatchers(status: $status) as $match) {
+			$column = $this->firstMatching(columns: $columns, match: $match);
+			if ($column !== null) {
+				return $column;
 			}
 		}
 
 		return ($columns[0] ?? null);
 	}//end columnForStatus()
+
+	/**
+	 * The column tests for a task status, most specific first: the done column
+	 * for a done task, a column mapped to the status, then any active column for
+	 * a task that is not done.
+	 *
+	 * @param string $status The task status.
+	 *
+	 * @return array<int,callable(array<string,mixed>):bool>
+	 *
+	 * @spec openspec/changes/boards-configurable-columns/tasks.md#task-2.1
+	 */
+	private function statusMatchers(string $status): array {
+		return [
+			static fn (array $column): bool => ($status === 'done' && ($column['type'] ?? 'active') === 'done'),
+			static fn (array $column): bool => (($column['status'] ?? null) === $status),
+			static fn (array $column): bool => ($status !== 'done' && ($column['type'] ?? 'active') !== 'done'),
+		];
+	}//end statusMatchers()
+
+	/**
+	 * The first column, in order, that the test accepts.
+	 *
+	 * @param array<int,array<string,mixed>> $columns The project's columns, in order.
+	 * @param callable                       $match   The test a column must pass.
+	 *
+	 * @return array<string,mixed>|null
+	 *
+	 * @spec openspec/changes/boards-configurable-columns/tasks.md#task-2.1
+	 */
+	private function firstMatching(array $columns, callable $match): ?array {
+		foreach ($columns as $column) {
+			if ($match($column) === true) {
+				return $column;
+			}
+		}
+
+		return null;
+	}//end firstMatching()
 
 	/**
 	 * Store a task's column, logging and counting nothing on failure.
