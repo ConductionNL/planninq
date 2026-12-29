@@ -25,13 +25,15 @@ namespace OCA\Planninq\Tests\Unit\Service;
 use OCA\Planninq\Exception\DependencyValidationException;
 use OCA\Planninq\Service\DependencyRepository;
 use OCP\App\IAppManager;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 use Psr\Container\ContainerInterface;
 use Psr\Log\LoggerInterface;
 
 /**
- * @covers \OCA\Planninq\Service\DependencyRepository
+ * Unit tests for DependencyRepository.
  */
+#[CoversClass(DependencyRepository::class)]
 class DependencyRepositoryTest extends TestCase {
 
 	/**
