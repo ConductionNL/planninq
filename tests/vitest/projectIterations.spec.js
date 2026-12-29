@@ -94,9 +94,18 @@ describe('the project iterations', () => {
 		expect(html).toContain('Closed')
 	})
 
-	it('disables Start, Close and Reopen while a save is running', async () => {
-		const { html } = await renderScene(ITERATIONS, { modules, props: { projectId: 'p1' }, data: { iterations: [{ id: 'a', name: 'S' }], busy: true } })
+	it('disables Start and Close on a planned row, and Reopen on a closed one, only while a save is running', async () => {
+		const scene = (iterations, busy) => renderScene(ITERATIONS, { modules, props: { projectId: 'p1' }, data: { iterations, busy } })
+		const planned = [{ id: 'a', name: 'S' }]
+		const closed = [{ id: 'b', name: 'S', status: 'closed' }]
 
-		expect(html).toMatch(/data-testid="iteration-start"[^>]*disabled|disabled[^>]*data-testid="iteration-start"/)
+		for (const [iterations, ids] of [[planned, ['iteration-start', 'iteration-close']], [closed, ['iteration-reopen']]]) {
+			const busy = (await scene(iterations, true)).html
+			const idle = (await scene(iterations, false)).html
+			for (const id of ids) {
+				expect(busy).toContain(`:data-testid="${id}" :disabled="true"`)
+				expect(idle).toContain(`:data-testid="${id}" :disabled="false"`)
+			}
+		}
 	})
 })
