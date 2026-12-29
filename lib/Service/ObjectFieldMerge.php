@@ -9,9 +9,10 @@
  * Writes a few fields onto many stored planninq objects of one schema in one
  * OpenRegister bulk write. OpenRegister's bulk save merges: a row changes only
  * the fields it carries and keeps the rest. The write is the system's: no
- * lifecycle events, no audit rows and no validation, with RBAC and
- * multitenancy off, so it is for bookkeeping fields planninq keeps in step
- * itself (access lists, the task counter), never for a user's edit.
+ * audit rows, no validation and no update events (only the pre-save guard of
+ * a schema with a lifecycle), with RBAC and multitenancy off, so it is for
+ * bookkeeping fields planninq keeps in step itself (access lists, the state
+ * of a copy), never for a user's edit.
  *
  * @category Service
  * @package  OCA\Planninq\Service

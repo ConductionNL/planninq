@@ -223,8 +223,8 @@ class WorkItemKeyService {
 	 * Run a write of many new tasks with their keys taken from the counter in one go.
 	 *
 	 * Every task create numbers itself through nextTaskKey(), which locks the
-	 * counter and saves the project once per task. A bulk write (a plan import,
-	 * a project copy, a board import) knows how many tasks it creates, so the
+	 * counter and saves the project once per task. A bulk write (a plan import
+	 * or a board import) knows how many tasks it creates, so the
 	 * numbers are reserved once up front and handed out from memory while the
 	 * work runs. Numbers the work does not use stay unused, as a deleted task's
 	 * number does.
@@ -339,75 +339,24 @@ class WorkItemKeyService {
 	/**
 	 * Write the project's counter without re-triggering the counter listener.
 	 *
-	 * The counter goes in as a one-field bulk merge: it changes nothing else on
-	 * the project and fires no update events, where a full project save fires
-	 * them all for every numbered task. The full save stays the fallback.
-	 *
 	 * @param array<string,mixed>                $project The project data.
 	 * @param array{projectId: string, value: int} $counter The project UUID and the new counter value.
 	 *
 	 * @return void
-	 *
-	 * @spec openspec/changes/tasks-readable-keys/tasks.md#task-2.2
 	 */
 	private function storeCounter(array $project, array $counter): void {
 		$projectId = $counter['projectId'];
+		$value     = $counter['value'];
 		self::$counterWrites[$projectId] = true;
 		try {
-			if ($this->mergeCounter(counter: $counter) === false) {
-				$this->writeAsSystem(
-					target: ['schema' => ProjectMembershipServiceInterface::PROJECT_SCHEMA, 'uuid' => $projectId],
-					data: array_merge($project, [self::COUNTER => $counter['value']])
-				);
-			}
+			$this->writeAsSystem(
+				target: ['schema' => ProjectMembershipServiceInterface::PROJECT_SCHEMA, 'uuid' => $projectId],
+				data: array_merge($project, [self::COUNTER => $value])
+			);
 		} finally {
 			unset(self::$counterWrites[$projectId]);
 		}
 	}//end storeCounter()
-
-	/**
-	 * Merge the counter into the stored project in one bulk write.
-	 *
-	 * @param array{projectId: string, value: int} $counter The project UUID and the new counter value.
-	 *
-	 * @return bool True when the counter was written, false when the full save has to write it.
-	 *
-	 * @spec openspec/changes/tasks-readable-keys/tasks.md#task-2.2
-	 */
-	private function mergeCounter(array $counter): bool {
-		$objectService = $this->bulkObjectService();
-		if ($objectService === null) {
-			return false;
-		}
-
-		$fields = [$counter['projectId'] => [self::COUNTER => $counter['value']]];
-		try {
-			$merged = (new ObjectFieldMerge(objectService: $objectService))->merge(schema: ProjectMembershipServiceInterface::PROJECT_SCHEMA, fields: $fields);
-		} catch (\Throwable $e) {
-			$this->logger->warning('Planninq: the task counter merge failed', ['project' => $counter['projectId'], 'exception' => $e->getMessage()]);
-			return false;
-		}
-
-		return $merged['written'] === 1;
-	}//end mergeCounter()
-
-	/**
-	 * OpenRegister's ObjectService when it has a bulk save, or null.
-	 *
-	 * @return object|null
-	 */
-	private function bulkObjectService(): ?object {
-		if ($this->openRegisterAvailable() === false) {
-			return null;
-		}
-
-		$objectService = $this->container->get('OCA\\OpenRegister\\Service\\ObjectService');
-		if (is_object($objectService) === false || method_exists($objectService, 'saveObjects') === false) {
-			return null;
-		}
-
-		return $objectService;
-	}//end bulkObjectService()
 
 	/**
 	 * Take the lock, waiting a moment for a create that holds it.

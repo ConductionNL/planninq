@@ -25,11 +25,9 @@ namespace OCA\Planninq\Tests\Unit\Service;
 require_once __DIR__ . '/../Support/InMemoryLockingProvider.php';
 
 use OCA\Planninq\Kernel\Contracts\ProjectMembershipServiceInterface;
-use OCA\Planninq\Service\ObjectFieldMerge;
 use OCA\Planninq\Service\WorkItemKeyService;
 use OCA\Planninq\Tests\Support\FunctionShadow;
 use OCA\Planninq\Tests\Unit\Support\InMemoryLockingProvider;
-use PHPUnit\Framework\Attributes\UsesClass;
 use PHPUnit\Framework\TestCase;
 use Psr\Container\ContainerInterface;
 use Psr\Log\LoggerInterface;
@@ -38,42 +36,41 @@ use ReflectionMethod;
 /**
  * The key service without OpenRegister to write to, and its bulk reservations.
  */
-#[UsesClass(ObjectFieldMerge::class)]
 class WorkItemKeyServiceTest extends TestCase {
 
 	/**
-	 * An ObjectService double with a bulk save, recording the counter rows it is sent.
+	 * An ObjectService double recording the counter values the project saves write.
 	 *
 	 * @return object
 	 */
-	private function bulkObjectService(): object {
+	private function countingObjectService(): object {
 		return new class {
 			/**
-			 * The rows of each bulk save.
+			 * The counter value of each project save.
 			 *
-			 * @var list<array>
+			 * @var list<int|null>
 			 */
-			public array $merged = [];
+			public array $counters = [];
 
 			/**
-			 * Record a bulk save; every row is written.
+			 * Record a save.
 			 *
-			 * @param array $objects       The rows.
-			 * @param mixed $options       The options.
+			 * @param array $object        The data.
+			 * @param mixed $options       The save options.
 			 * @param bool  $_rbac         Whether RBAC applies.
 			 * @param bool  $_multitenancy Whether multitenancy applies.
 			 *
 			 * @return array
 			 */
-			public function saveObjects(array $objects, mixed $options, bool $_rbac = true, bool $_multitenancy = true): array {
-				$this->merged[] = $objects;
-				return ['statistics' => ['updated' => count($objects)]];
+			public function saveObject(array $object, mixed $options, bool $_rbac = true, bool $_multitenancy = true): array {
+				$this->counters[] = ($object['nextTaskNumber'] ?? null);
+				return $object;
 			}
 		};
-	}//end bulkObjectService()
+	}//end countingObjectService()
 
 	/**
-	 * The key service over a project with this data and a bulk-saving ObjectService.
+	 * The key service over a project with this data and an ObjectService double.
 	 *
 	 * @param array|null $project       The stored project, null when there is none.
 	 * @param object     $objectService The ObjectService double.
@@ -98,7 +95,7 @@ class WorkItemKeyServiceTest extends TestCase {
 	 * @return void
 	 */
 	public function testABulkWriteReservesItsKeysInOneCounterWrite(): void {
-		$objects = $this->bulkObjectService();
+		$objects = $this->countingObjectService();
 		$keys    = $this->keyService(project: ['key' => 'verg', 'nextTaskNumber' => 7], objectService: $objects);
 
 		$handedOut = $keys->withKeysReserved(
@@ -107,10 +104,10 @@ class WorkItemKeyServiceTest extends TestCase {
 		);
 
 		$this->assertSame(['VERG-7', 'VERG-8', 'VERG-9'], $handedOut);
-		$this->assertSame([[['id' => 'p-1', 'nextTaskNumber' => 10]]], $objects->merged, 'one counter write for the three');
+		$this->assertSame([10], $objects->counters, 'one counter write for the three');
 
 		$this->assertSame('VERG-7', $keys->nextTaskKey(projectId: 'p-1'), 'outside the bulk write the counter is read again');
-		$this->assertCount(2, $objects->merged);
+		$this->assertCount(2, $objects->counters);
 	}//end testABulkWriteReservesItsKeysInOneCounterWrite()
 
 	/**
@@ -119,7 +116,7 @@ class WorkItemKeyServiceTest extends TestCase {
 	 * @return void
 	 */
 	public function testAKeylessProjectIsReadOnceForTheBulkWrite(): void {
-		$objects = $this->bulkObjectService();
+		$objects = $this->countingObjectService();
 		$keys    = $this->keyService(project: ['title' => 'No key'], objectService: $objects, reads: 1);
 
 		$handedOut = $keys->withKeysReserved(
@@ -128,7 +125,7 @@ class WorkItemKeyServiceTest extends TestCase {
 		);
 
 		$this->assertSame([null, null], $handedOut);
-		$this->assertSame([], $objects->merged);
+		$this->assertSame([], $objects->counters);
 	}//end testAKeylessProjectIsReadOnceForTheBulkWrite()
 
 	/**
@@ -137,11 +134,11 @@ class WorkItemKeyServiceTest extends TestCase {
 	 * @return void
 	 */
 	public function testASingleCreateReservesNothingUpFront(): void {
-		$objects = $this->bulkObjectService();
+		$objects = $this->countingObjectService();
 		$keys    = $this->keyService(project: ['key' => 'VERG', 'nextTaskNumber' => 4], objectService: $objects, reads: 0);
 
 		$this->assertSame('done', $keys->withKeysReserved(reservation: ['project' => 'p-3', 'count' => 1], work: static fn (): string => 'done'));
-		$this->assertSame([], $objects->merged);
+		$this->assertSame([], $objects->counters);
 	}//end testASingleCreateReservesNothingUpFront()
 
 	/**
