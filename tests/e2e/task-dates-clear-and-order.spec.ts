@@ -2,8 +2,6 @@
  * SPDX-FileCopyrightText: 2026 Conduction B.V.
  * SPDX-License-Identifier: EUPL-1.2
  *
- * @e2e openspec/specs/task-dates/spec.md
- *
  * Clearing a due date on the task page, and a start date after the due date
  * being refused. Each test seeds its own project, column and task as the
  * admin and removes them.

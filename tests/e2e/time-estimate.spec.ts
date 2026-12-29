@@ -2,8 +2,6 @@
  * SPDX-FileCopyrightText: 2026 Conduction B.V.
  * SPDX-License-Identifier: EUPL-1.2
  *
- * @e2e openspec/specs/time-tracking/spec.md
- *
  * The estimate on a task: typed on the task detail, stored as minutes on the
  * task, shown back in hours and minutes and on the board's card, and refused
  * with an inline error when it does not parse. Each test builds its own
