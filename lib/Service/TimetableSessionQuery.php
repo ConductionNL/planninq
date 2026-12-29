@@ -193,16 +193,25 @@ class TimetableSessionQuery {
 			return false;
 		}
 
-		if ($this->includeCancelled === false && ($session['status'] ?? '') === 'cancelled') {
-			return false;
-		}
-
-		if ($this->includeDrafts === false && ($session['status'] ?? '') === 'draft') {
+		if ($this->hidesStatus(status: (string)($session['status'] ?? '')) === true) {
 			return false;
 		}
 
 		return $this->overlapsWindow(start: strtotime((string)($session['startsAt'] ?? '')), end: strtotime((string)($session['endsAt'] ?? '')));
 	}//end matches()
+
+	/**
+	 * Whether this read leaves out sessions with this status: cancelled ones and
+	 * drafts, unless the caller asked for them.
+	 *
+	 * @param string $status The session's status.
+	 *
+	 * @return bool
+	 */
+	private function hidesStatus(string $status): bool {
+		return ($status === 'cancelled' && $this->includeCancelled === false)
+			|| ($status === 'draft' && $this->includeDrafts === false);
+	}//end hidesStatus()
 
 	/**
 	 * Whether the session carries every identity filter of this read.
