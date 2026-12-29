@@ -382,17 +382,92 @@ class ProjectMembershipService implements ProjectMembershipServiceInterface {
 		}
 
 		$objectService = $this->objectService();
+		$sync    = ['project' => $projectId, 'field' => $field, 'values' => $values];
 		$written = 0;
-		foreach ($this->childrenOf(objectService: $objectService, projectId: $projectId) as $child) {
-			if ($this->normalise(members: ($child['data'][$field] ?? null)) === $values) {
-				continue;
-			}
-
-			$written += $this->writeField(objectService: $objectService, child: $child, field: $field, values: $values);
+		foreach ($this->staleChildren(objectService: $objectService, sync: $sync) as $schema => $children) {
+			$written += $this->writeFieldToAll(objectService: $objectService, write: ['schema' => $schema, 'children' => $children] + $sync);
 		}
 
 		return $written;
 	}//end syncField()
+
+	/**
+	 * A project's objects whose access field is out of step, by schema.
+	 *
+	 * @param object              $objectService OpenRegister's ObjectService.
+	 * @param array<string,mixed> $sync          The `project` uuid, the `field` and its normalised `values`.
+	 *
+	 * @return array<string,array<int,array{schema: string, id: string, data: array<string,mixed>}>>
+	 */
+	private function staleChildren(object $objectService, array $sync): array {
+		$stale = [];
+		foreach ($this->childrenOf(objectService: $objectService, projectId: $sync['project']) as $child) {
+			if ($this->normalise(members: ($child['data'][$sync['field']] ?? null)) !== $sync['values']) {
+				$stale[$child['schema']][] = $child;
+			}
+		}
+
+		return $stale;
+	}//end staleChildren()
+
+	/**
+	 * Write one access field onto the out-of-step objects of one schema.
+	 *
+	 * One bulk write merges the field into every object; the per-object save
+	 * runs ten times longer, because OpenRegister fires its update events for
+	 * each. Where the bulk write is not there or refuses an object, the objects
+	 * are written one by one, so one refusal still does not stop the rest.
+	 *
+	 * @param object              $objectService OpenRegister's ObjectService.
+	 * @param array<string,mixed> $write         The `schema` slug, its `children`, the `field` and its `values`.
+	 *
+	 * @return int The number of objects written.
+	 *
+	 * @spec openspec/changes/archive/2026-11-24-projects-members-and-roles/tasks.md#task-2.3
+	 */
+	private function writeFieldToAll(object $objectService, array $write): int {
+		$merged = null;
+		if (method_exists($objectService, 'saveObjects') === true) {
+			$merged = $this->mergeField(objectService: $objectService, write: $write);
+		}
+
+		if ($merged !== null) {
+			return $merged;
+		}
+
+		$written = 0;
+		foreach ($write['children'] as $child) {
+			$written += $this->writeField(objectService: $objectService, child: $child, field: $write['field'], values: $write['values']);
+		}
+
+		return $written;
+	}//end writeFieldToAll()
+
+	/**
+	 * Merge one access field into the objects of one schema in a single bulk write.
+	 *
+	 * @param object              $objectService OpenRegister's ObjectService.
+	 * @param array<string,mixed> $write         The `schema` slug, its `children`, the `field` and its `values`.
+	 *
+	 * @return int|null The objects written, or null when they have to be written one by one.
+	 *
+	 * @spec openspec/changes/archive/2026-11-24-projects-members-and-roles/tasks.md#task-2.3
+	 */
+	private function mergeField(object $objectService, array $write): ?int {
+		$fields = array_fill_keys(array_column($write['children'], 'id'), [$write['field'] => $write['values']]);
+		try {
+			$merged = (new ObjectFieldMerge(objectService: $objectService))->merge(schema: $write['schema'], fields: $fields);
+		} catch (\Throwable $e) {
+			$this->logger->warning('Planninq: the bulk write of an access list failed', ['schema' => $write['schema'], 'exception' => $e->getMessage()]);
+			return null;
+		}
+
+		if ($merged['refused'] > 0) {
+			return null;
+		}
+
+		return $merged['written'];
+	}//end mergeField()
 
 	/**
 	 * Bring every project's objects in step: the upgrade back-fill.

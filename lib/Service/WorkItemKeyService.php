@@ -84,6 +84,13 @@ class WorkItemKeyService {
 	private static array $counterWrites = [];
 
 	/**
+	 * Keys reserved for a bulk write still running, by project UUID; `keyless` when the project has no key.
+	 *
+	 * @var array<string,array{keyless:bool,keys:array<int,string>}>
+	 */
+	private static array $pools = [];
+
+	/**
 	 * Constructor.
 	 *
 	 * @param ProjectMembershipServiceInterface $membership Reads projects and tasks as the system.
@@ -196,10 +203,55 @@ class WorkItemKeyService {
 	 * @spec openspec/changes/tasks-readable-keys/tasks.md#task-2.2
 	 */
 	public function nextTaskKey(string $projectId): ?string {
+		if (array_key_exists($projectId, self::$pools) === true) {
+			$pool = self::$pools[$projectId];
+			if ($pool['keyless'] === true) {
+				return null;
+			}
+
+			if ($pool['keys'] !== []) {
+				return array_shift(self::$pools[$projectId]['keys']);
+			}
+		}
+
 		$keys = $this->reserve(projectId: $projectId, count: 1);
 
 		return ($keys[0] ?? null);
 	}//end nextTaskKey()
+
+	/**
+	 * Run a write of many new tasks with their keys taken from the counter in one go.
+	 *
+	 * Every task create numbers itself through nextTaskKey(), which locks the
+	 * counter and saves the project once per task. A bulk write (a plan import
+	 * or a board import) knows how many tasks it creates, so the
+	 * numbers are reserved once up front and handed out from memory while the
+	 * work runs. Numbers the work does not use stay unused, as a deleted task's
+	 * number does.
+	 *
+	 * @param array{project:string,count:int} $reservation The project UUID and how many tasks the work creates at most.
+	 * @param callable                        $work        The writes.
+	 *
+	 * @return mixed What the work returns.
+	 *
+	 * @throws LockedException When the counter stays locked by other creates.
+	 *
+	 * @spec openspec/changes/tasks-readable-keys/tasks.md#task-2.2
+	 */
+	public function withKeysReserved(array $reservation, callable $work): mixed {
+		$projectId = $reservation['project'];
+		if ($projectId === '' || $reservation['count'] < 2 || array_key_exists($projectId, self::$pools) === true) {
+			return $work();
+		}
+
+		$keys = $this->reserve(projectId: $projectId, count: $reservation['count']);
+		self::$pools[$projectId] = ['keyless' => ($keys === []), 'keys' => $keys];
+		try {
+			return $work();
+		} finally {
+			unset(self::$pools[$projectId]);
+		}
+	}//end withKeysReserved()
 
 	/**
 	 * Give a project's keyless tasks keys, oldest first; tasks with a key keep it.

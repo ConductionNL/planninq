@@ -257,66 +257,6 @@
             true,
             null,
             "uuid"
-        ],
-        [
-            "projectPhase",
-            false,
-            "Ruwbouw",
-            "uuid"
-        ],
-        [
-            "projectPhase",
-            false,
-            "Afbouw",
-            "uuid"
-        ],
-        [
-            "task",
-            false,
-            "Fundering",
-            "uuid"
-        ],
-        [
-            "task",
-            false,
-            "Metselwerk",
-            "uuid"
-        ],
-        [
-            "task",
-            false,
-            "Kozijnen",
-            "uuid"
-        ],
-        [
-            "task",
-            false,
-            "Oplevering ruwbouw",
-            "uuid"
-        ],
-        [
-            "task",
-            false,
-            "Schilderwerk",
-            "uuid"
-        ],
-        [
-            "task",
-            false,
-            "Asbestsanering",
-            "uuid"
-        ],
-        [
-            "task",
-            false,
-            "Kozijnen voorbereiden",
-            "uuid"
-        ],
-        [
-            "task",
-            false,
-            "Maatvoering",
-            "uuid"
         ]
     ],
     "refused": {

@@ -34,9 +34,112 @@ use Psr\Log\LoggerInterface;
 use ReflectionMethod;
 
 /**
- * The key service without OpenRegister to write to.
+ * The key service without OpenRegister to write to, and its bulk reservations.
  */
 class WorkItemKeyServiceTest extends TestCase {
+
+	/**
+	 * An ObjectService double recording the counter values the project saves write.
+	 *
+	 * @return object
+	 */
+	private function countingObjectService(): object {
+		return new class {
+			/**
+			 * The counter value of each project save.
+			 *
+			 * @var list<int|null>
+			 */
+			public array $counters = [];
+
+			/**
+			 * Record a save.
+			 *
+			 * @param array $object        The data.
+			 * @param mixed $options       The save options.
+			 * @param bool  $_rbac         Whether RBAC applies.
+			 * @param bool  $_multitenancy Whether multitenancy applies.
+			 *
+			 * @return array
+			 */
+			public function saveObject(array $object, mixed $options, bool $_rbac = true, bool $_multitenancy = true): array {
+				$this->counters[] = ($object['nextTaskNumber'] ?? null);
+				return $object;
+			}
+		};
+	}//end countingObjectService()
+
+	/**
+	 * The key service over a project with this data and an ObjectService double.
+	 *
+	 * @param array|null $project       The stored project, null when there is none.
+	 * @param object     $objectService The ObjectService double.
+	 * @param int|null   $reads         How often the project may be read, null for any.
+	 *
+	 * @return WorkItemKeyService
+	 */
+	private function keyService(?array $project, object $objectService, ?int $reads = null): WorkItemKeyService {
+		$membership = $this->createMock(ProjectMembershipServiceInterface::class);
+		$membership->method('isAvailable')->willReturn(true);
+		$read = $membership->expects($reads === null ? $this->any() : $this->exactly($reads))->method('objectData');
+		$read->willReturn($project);
+		$container = $this->createMock(ContainerInterface::class);
+		$container->method('get')->willReturn($objectService);
+
+		return new WorkItemKeyService(membership: $membership, container: $container, locking: new InMemoryLockingProvider(), logger: $this->createMock(LoggerInterface::class));
+	}//end keyService()
+
+	/**
+	 * A bulk write takes its numbers in one counter write and hands them out in order; after it, a create takes its own.
+	 *
+	 * @return void
+	 */
+	public function testABulkWriteReservesItsKeysInOneCounterWrite(): void {
+		$objects = $this->countingObjectService();
+		$keys    = $this->keyService(project: ['key' => 'verg', 'nextTaskNumber' => 7], objectService: $objects);
+
+		$handedOut = $keys->withKeysReserved(
+			reservation: ['project' => 'p-1', 'count' => 3],
+			work: static fn (): array => [$keys->nextTaskKey(projectId: 'p-1'), $keys->nextTaskKey(projectId: 'p-1'), $keys->nextTaskKey(projectId: 'p-1')]
+		);
+
+		$this->assertSame(['VERG-7', 'VERG-8', 'VERG-9'], $handedOut);
+		$this->assertSame([10], $objects->counters, 'one counter write for the three');
+
+		$this->assertSame('VERG-7', $keys->nextTaskKey(projectId: 'p-1'), 'outside the bulk write the counter is read again');
+		$this->assertCount(2, $objects->counters);
+	}//end testABulkWriteReservesItsKeysInOneCounterWrite()
+
+	/**
+	 * A project without a key is read once for the whole bulk write, and its tasks get no key.
+	 *
+	 * @return void
+	 */
+	public function testAKeylessProjectIsReadOnceForTheBulkWrite(): void {
+		$objects = $this->countingObjectService();
+		$keys    = $this->keyService(project: ['title' => 'No key'], objectService: $objects, reads: 1);
+
+		$handedOut = $keys->withKeysReserved(
+			reservation: ['project' => 'p-2', 'count' => 2],
+			work: static fn (): array => [$keys->nextTaskKey(projectId: 'p-2'), $keys->nextTaskKey(projectId: 'p-2')]
+		);
+
+		$this->assertSame([null, null], $handedOut);
+		$this->assertSame([], $objects->counters);
+	}//end testAKeylessProjectIsReadOnceForTheBulkWrite()
+
+	/**
+	 * A write of one task reserves nothing up front; the create numbers itself.
+	 *
+	 * @return void
+	 */
+	public function testASingleCreateReservesNothingUpFront(): void {
+		$objects = $this->countingObjectService();
+		$keys    = $this->keyService(project: ['key' => 'VERG', 'nextTaskNumber' => 4], objectService: $objects, reads: 0);
+
+		$this->assertSame('done', $keys->withKeysReserved(reservation: ['project' => 'p-3', 'count' => 1], work: static fn (): string => 'done'));
+		$this->assertSame([], $objects->counters);
+	}//end testASingleCreateReservesNothingUpFront()
 
 	/**
 	 * Without OpenRegister the key is still handed out, the counter is not written, and that is logged.
