@@ -75,12 +75,14 @@ after a confirmation, and MUST refuse other members. A task with logged time MUS
 deleted; the confirmation MUST offer to cancel it instead. Tier: MVP.
 
 #### Scenario: Delete a task without logged time
+@e2e exclude partly covered by tests/unit/Listener/TaskReporterGuardListenerTest.php::testTheReporterTheOwnerAndAnAdminMayDelete (phpunit: the reporter, the owner and an admin pass the delete guard) and tests/vitest/taskEditing.spec.js 'shows Delete task to the reporter, the project owner and an admin' (vitest). That the confirmation removes the dependency links and returns to the board is not asserted here.
 
 - **GIVEN** the reporter of a task with no logged time is on its task page
 - **WHEN** they choose "Delete task" and confirm
 - **THEN** the task is deleted, its dependency links are removed, and they return to the board without the card
 
 #### Scenario: A task with logged time is cancelled instead
+@e2e exclude partly covered by tests/unit/Listener/TaskReporterGuardListenerTest.php::testATaskWithLoggedTimeIsNotDeleted (phpunit: the delete is refused with planninq-task-has-logged-time, 409) and tests/vitest/taskEditing.spec.js 'maps the server codes to what the dialog says' (vitest: that code becomes the has-time dialog). That choosing Cancel task sets the status to cancelled and keeps the time entries is not asserted here.
 
 - **GIVEN** the project owner is on the task page of a task with two hours logged
 - **WHEN** they choose "Delete task"
@@ -88,6 +90,7 @@ deleted; the confirmation MUST offer to cancel it instead. Tier: MVP.
 - **AND** choosing it sets the status to `cancelled` and keeps the time entries
 
 #### Scenario: A plain member cannot delete someone else's task
+@e2e exclude covered by tests/unit/Listener/TaskReporterGuardListenerTest.php::testAPlainMemberCannotDeleteSomeoneElsesTask (phpunit: the delete of another member's task is stopped with planninq-task-delete-not-allowed and status 403) and tests/vitest/taskEditing.spec.js 'shows Delete task to the reporter, the project owner and an admin' (vitest: canDeleteTask is false for a plain member, so no action is shown).
 
 
 - **GIVEN** a project member who is neither the reporter nor the owner
