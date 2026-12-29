@@ -250,10 +250,16 @@ class BoardColumnServiceTest extends TestCase {
 			['id' => 'finished', 'type' => 'done'],
 		];
 
-		self::assertSame('finished', $this->service()->columnForStatus(columns: $columns, status: 'done')['id']);
-		self::assertSame('review', $this->service()->columnForStatus(columns: $columns, status: 'review')['id']);
-		self::assertSame('todo', $this->service()->columnForStatus(columns: $columns, status: 'open')['id']);
-		self::assertSame('mapped-done', $this->service()->columnForStatus(columns: array_slice($columns, 0, 3), status: 'done')['id'], 'without a done column, a done task takes the column mapped to done');
+		$service = $this->service();
+
+		self::assertSame(expected: 'finished', actual: $service->columnForStatus(columns: $columns, status: 'done')['id']);
+		self::assertSame(expected: 'review', actual: $service->columnForStatus(columns: $columns, status: 'review')['id']);
+		self::assertSame(expected: 'todo', actual: $service->columnForStatus(columns: $columns, status: 'open')['id']);
+		self::assertSame(
+			expected: 'mapped-done',
+			actual: $service->columnForStatus(columns: array_slice($columns, 0, 3), status: 'done')['id'],
+			message: 'without a done column, a done task takes the column mapped to done'
+		);
 	}//end testColumnForStatusPrefersTheMostSpecificColumn()
 
 	/**
