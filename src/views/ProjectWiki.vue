@@ -294,7 +294,7 @@ export default {
 
 		/** @param {string} id The page to open. */
 		openPage(id) {
-			this.$router.push({ name: 'ProjectWikiPage', params: { id: this.projectId, pageId: id } })
+			this.$router.push({ name: 'ProjectWiki', params: { id: this.projectId, pageId: id } })
 		},
 
 		/**
