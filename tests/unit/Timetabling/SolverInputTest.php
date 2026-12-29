@@ -1,21 +1,14 @@
 <?php
 
 /**
- * Planninq Solver Input Test
- *
- * What the timetable generator is asked to place: an input with no lessons is
- * empty, and the scenario shape keeps the data but not the reason.
+ * Unit tests for SolverInput: whether a solve has lessons and how it is handed to the solver.
  *
  * @category Test
  * @package  OCA\Planninq\Tests\Unit\Timetabling
  *
- * @author    Conduction Development Team <dev@conduction.nl>
+ * @author    Conduction Development Team <info@conduction.nl>
  * @copyright 2026 Conduction B.V.
  * @license   EUPL-1.2 https://joinup.ec.europa.eu/collection/eupl/eupl-text-eupl-12
- *
- * @version GIT: <git-id>
- *
- * @link https://conduction.nl
  *
  * SPDX-FileCopyrightText: 2026 Conduction B.V. <info@conduction.nl>
  * SPDX-License-Identifier: EUPL-1.2
@@ -33,44 +26,44 @@ use PHPUnit\Framework\TestCase;
 class SolverInputTest extends TestCase {
 
 	/**
-	 * An input with lessons has something to place; one without lessons does not.
+	 * An input without lessons is empty and keeps its reason, and one with a lesson is not.
 	 *
 	 * @return void
 	 */
-	public function testAnInputIsEmptyOnlyWithoutLessons(): void {
-		$empty = new SolverInput(periods: ['mon-1'], rooms: [], lessons: [], wishes: [], source: 'none', reason: 'No activities.');
-		$full  = new SolverInput(periods: ['mon-1'], rooms: [], lessons: [['key' => 'l1']], wishes: [], source: 'csv');
+	public function testAnInputWithoutLessonsIsEmpty(): void {
+		$empty = new SolverInput(periods: ['mon-1'], rooms: [], lessons: [], wishes: [], source: 'csv', reason: 'none');
+		$full  = new SolverInput(periods: ['mon-1'], rooms: [], lessons: [['key' => 'L1']], wishes: [], source: 'csv');
 
-		self::assertTrue(condition: $empty->isEmpty());
-		self::assertFalse(condition: $full->isEmpty());
-		self::assertSame(expected: 'No activities.', actual: $empty->reason);
-		self::assertNull(actual: $full->reason);
-	}//end testAnInputIsEmptyOnlyWithoutLessons()
+		$this->assertTrue(condition: $empty->isEmpty());
+		$this->assertFalse(condition: $full->isEmpty());
+		$this->assertSame(expected: 'none', actual: $empty->reason);
+		$this->assertNull(actual: $full->reason);
+	}//end testAnInputWithoutLessonsIsEmpty()
 
 	/**
-	 * The scenario shape carries the five data fields and leaves the reason out.
+	 * The array form carries the five solver fields and leaves the reason out.
 	 *
 	 * @return void
 	 */
-	public function testTheScenarioShapeLeavesTheReasonOut(): void {
+	public function testTheArrayFormCarriesTheSolverFieldsWithoutTheReason(): void {
 		$input = new SolverInput(
-			periods: ['mon-1', 'mon-2'],
-			rooms: [['reference' => 'r1', 'capacity' => 30]],
-			lessons: [['key' => 'l1', 'length' => 1]],
-			wishes: [['id' => 'w1', 'kind' => 'avoid']],
-			source: 'csv',
-			reason: 'ignored',
+			periods: ['mon-1'],
+			rooms: [['reference' => 'R1']],
+			lessons: [['key' => 'L1']],
+			wishes: [['lesson' => 'L1']],
+			source: 'orr',
+			reason: 'because'
 		);
 
-		self::assertSame(
+		$this->assertSame(
 			expected: [
-				'periods' => ['mon-1', 'mon-2'],
-				'rooms'   => [['reference' => 'r1', 'capacity' => 30]],
-				'lessons' => [['key' => 'l1', 'length' => 1]],
-				'wishes'  => [['id' => 'w1', 'kind' => 'avoid']],
-				'source'  => 'csv',
+				'periods' => ['mon-1'],
+				'rooms'   => [['reference' => 'R1']],
+				'lessons' => [['key' => 'L1']],
+				'wishes'  => [['lesson' => 'L1']],
+				'source'  => 'orr',
 			],
-			actual: $input->toArray(),
+			actual: $input->toArray()
 		);
-	}//end testTheScenarioShapeLeavesTheReasonOut()
+	}//end testTheArrayFormCarriesTheSolverFieldsWithoutTheReason()
 }//end class

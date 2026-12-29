@@ -17,6 +17,7 @@ The system MUST allow project members to link two tasks of the same project with
 - AND "Fix login" MUST list "Deploy" under "Blocks"
 
 #### Scenario: Remove a dependency
+@e2e exclude covered in part by tests/unit/Service/DependencyServiceTest.php::testDeleteByAProjectMemberRemovesTheEdge (phpunit: a project member's delete removes exactly the named edge, as the server) and ::testDeleteByANonMemberIsForbiddenAndDeletesNothing (phpunit: a non-member is refused and nothing is deleted); the Dependencies section on both task pages is not asserted
 - GIVEN "Deploy" is blocked by "Fix login"
 - WHEN a project member removes the link from either task's Dependencies section
 - THEN the edge MUST be deleted
@@ -29,7 +30,7 @@ The system MUST allow project members to link two tasks of the same project with
 - THEN the system MUST reject it with a validation error
 
 #### Scenario: Non-member cannot create dependencies
-@e2e exclude covered in part by tests/unit/Service/DependencyServiceTest.php::testCreateRejectsNonMember (phpunit: a create by a non-member is refused with the forbidden code); the delete endpoint's refusal has no test
+@e2e exclude covered by tests/unit/Service/DependencyServiceTest.php::testCreateRejectsNonMember (phpunit: a create by a non-member is refused with the forbidden code) and, for the delete endpoint, by tests/unit/Service/DependencyDeleteGoldenTest.php::testTheGuardChecksTheEdgeThatIsDeleted (phpunit: a non-member's delete is refused with the forbidden code and the edge stays)
 - GIVEN a user who is not a member of the tasks' project
 - WHEN that user calls the dependency create or delete endpoint
 - THEN the system MUST reject the request (authorization error)

@@ -277,6 +277,8 @@ class RetentionCategoryServiceTest extends TestCase {
 	/**
 	 * Without a configured selection list, or without OpenRegister, there is nothing to pick.
 	 *
+	 * @spec openspec/specs/record-retention/spec.md#scenario-planninq-records-carry-a-retention-category
+	 *
 	 * @return void
 	 */
 	public function testNoSelectionListMeansNoCategories(): void {
