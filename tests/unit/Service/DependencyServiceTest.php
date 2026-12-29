@@ -501,6 +501,39 @@ class DependencyServiceTest extends TestCase {
 	}//end testCreateRejectsCycleWithPath()
 
 	/**
+	 * Two tasks that block each other are refused with a message naming both, and no edge is stored.
+	 *
+	 * @spec openspec/specs/task-dependencies/spec.md#scenario-direct-cycle-rejected
+	 *
+	 * @return void
+	 */
+	public function testCreateRejectsADirectCycleAndStoresNothing(): void {
+		$objectService = $this->makeObjectService(
+			tasks: [
+				'A' => ['project' => 'P1', 'title' => 'Alpha'],
+				'B' => ['project' => 'P1', 'title' => 'Bravo'],
+			],
+			projects: ['P1' => ['members' => ['alice']]],
+			projectTaskIds: ['A', 'B'],
+			edges: [['id' => 'e1', 'blocker' => 'B', 'blocked' => 'A']],
+		);
+		$this->container->method('get')->willReturn($objectService);
+		$this->setUser('alice');
+
+		try {
+			// A is blocked by B; adding "B blocked by A" closes the loop.
+			$this->service()->create('A', 'B');
+			self::fail('A direct cycle must be refused.');
+		} catch (DependencyValidationException $e) {
+			self::assertMatchesRegularExpression('/cycle/i', $e->getMessage());
+			self::assertStringContainsString('Alpha', $e->getMessage());
+			self::assertStringContainsString('Bravo', $e->getMessage());
+		}
+
+		self::assertSame([], $objectService->savedObjects, 'a refused cycle stores no edge');
+	}//end testCreateRejectsADirectCycleAndStoresNothing()
+
+	/**
 	 * A legal edge is saved via ObjectService and the stored edge is returned.
 	 *
 	 * @return void
@@ -586,6 +619,8 @@ class DependencyServiceTest extends TestCase {
 
 	/**
 	 * Task-delete cascade removes every edge in which the task participates.
+	 *
+	 * @spec openspec/specs/task-dependencies/spec.md#scenario-task-delete-removes-its-edges
 	 *
 	 * @return void
 	 */

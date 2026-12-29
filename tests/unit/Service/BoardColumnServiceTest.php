@@ -88,6 +88,8 @@ class BoardColumnServiceTest extends TestCase {
 
 	/**
 	 * Scenario "The admin changed the defaults": Intake, Work and Closed, with Closed the done column.
+	 *
+	 * @spec openspec/specs/admin-user-settings/spec.md#scenario-configure-default-columns
 	 */
 	public function testAdminDefaultsBecomeColumnsWithTheLastAsDone(): void {
 		$saved = $this->service()->createDefaultColumns(projectId: self::PROJECT);

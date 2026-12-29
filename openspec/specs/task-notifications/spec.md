@@ -49,27 +49,27 @@ A task MUST be detected as due-soon when ALL of the following hold at evaluation
 Tasks outside the window, without a due date, completed, or unassigned MUST NOT trigger the reminder.
 
 #### Scenario: Task due within the lead window is detected
-@e2e exclude background scheduled-job behavior, covered by Newman integration test
+@e2e exclude covered in part by tests/unit/Settings/PlanninqRegisterSchemaTest.php::testTaskSchemaHasDueSoonNotificationRule (phpunit: the task schema declares an hourly scheduled taskDueSoon rule that filters dueDate withinNext and sends a nc-notification to assignedTo with the title in the subject); that the engine then sends it is OpenRegister's and is not tested here
 - GIVEN a task assigned to user `alice` with `dueDate` 12 hours from now and status `in-progress`
 - AND the lead time is the default 24 hours
 - WHEN the engine's scheduled evaluation runs
 - THEN `alice` MUST receive one `task_due_soon` Nextcloud notification naming the task title
 
 #### Scenario: Task due far in the future is not detected
-@e2e exclude background scheduled-job behavior, covered by Newman integration test
+@e2e exclude covered in part by tests/unit/Settings/PlanninqRegisterSchemaTest.php::testTaskSchemaHasDueSoonNotificationRule (phpunit: the rule's trigger filters dueDate withinNext, so a later due date is outside it); the engine's evaluation is OpenRegister's and is not tested here
 - GIVEN a task with `dueDate` 3 days from now
 - AND the lead time is the default 24 hours
 - WHEN the engine's scheduled evaluation runs
 - THEN no `task_due_soon` notification MUST be sent for that task
 
 #### Scenario: Completed task is not detected
-@e2e exclude background scheduled-job behavior, covered by Newman integration test
+@e2e exclude covered in part by tests/unit/Settings/PlanninqRegisterSchemaTest.php::testTaskSchemaHasDueSoonNotificationRule (phpunit: the rule's trigger filters status notEquals done); the engine's evaluation is OpenRegister's and is not tested here
 - GIVEN a task with `dueDate` 12 hours from now and status `done`
 - WHEN the engine's scheduled evaluation runs
 - THEN no `task_due_soon` notification MUST be sent for that task
 
 #### Scenario: Task without due date or assignee is skipped
-@e2e exclude background scheduled-job behavior, covered by Newman integration test
+@e2e exclude covered in part by tests/unit/Settings/PlanninqRegisterSchemaTest.php::testTaskSchemaHasDueSoonNotificationRule (phpunit: the rule filters on dueDate and names assignedTo as its recipient field); how the engine treats a task with no assignee is OpenRegister's and is not tested here
 - GIVEN one task with no `dueDate` and one task with `dueDate` 12 hours from now but no `assignee`
 - WHEN the engine's scheduled evaluation runs
 - THEN no `task_due_soon` notification MUST be sent for either task
@@ -79,7 +79,7 @@ Tasks outside the window, without a due date, completed, or unassigned MUST NOT 
 The reminder lead time MUST be configurable by a Nextcloud admin via the `IAppConfig` key `due_reminder_lead_hours` (integer string, default `24`, accepted range 1–336). Changing the setting MUST update the `taskDueSoon` rule's window on the live schema, and a subsequent register re-import MUST NOT reset a customised lead time back to the default.
 
 #### Scenario: Default lead time is 24 hours
-@e2e exclude config-default assertion, covered by PHPUnit on SettingsService
+@e2e exclude covered by tests/unit/Service/SettingsServiceTest.php::testGetDueReminderLeadHoursDefault (phpunit: with nothing stored the effective lead time is 24 hours)
 - GIVEN a fresh planninq install where the admin has never changed the setting
 - WHEN the effective lead time is resolved
 - THEN it MUST be 24 hours
@@ -93,7 +93,7 @@ The reminder lead time MUST be configurable by a Nextcloud admin via the `IAppCo
 - AND a task due in 30 hours MUST now be detected as due-soon on the next evaluation
 
 #### Scenario: Out-of-range lead time is rejected
-@e2e exclude input validation, covered by PHPUnit on SettingsService
+@e2e exclude covered by tests/unit/Service/SettingsServiceTest.php::testValidateLeadHoursBounds (phpunit: 0, 337, 1000, text, an empty value, a fraction and a negative number are refused, 1, 24 and 336 pass) and ::testSetAdminSettingsStoresValidValuesAndLogsRefusals (a refused value is logged and never stored)
 - GIVEN an admin submits a lead time of `0` or `1000` hours
 - WHEN the setting is saved
 - THEN the system MUST reject the value with a validation error
