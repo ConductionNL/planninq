@@ -981,7 +981,11 @@ class DependencyServiceTest extends TestCase {
 					 * @return string|null
 					 */
 					public function getUuid(): ?string {
-						return isset($this->data['id']) === true ? (string)$this->data['id'] : null;
+						if (isset($this->data['id']) === false) {
+							return null;
+						}
+
+						return (string)$this->data['id'];
 					}
 
 					/**
