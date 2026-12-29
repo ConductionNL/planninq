@@ -33,17 +33,23 @@ The system MUST show a personal dashboard when a user opens Planninq.
   - In progress (status: in_progress)
 - AND each KPI card MUST be clickable and navigate to the relevant My Work filter
 
+@e2e dashboard-my-work::dashboard-kpi-cards tests/e2e/dashboard-my-work.spec.ts "the four task figures count my tasks and each opens My tasks narrowed to it"
+
 #### Scenario: Recent projects list
 - GIVEN a user is a member of multiple projects
 - WHEN the dashboard loads
 - THEN the system MUST show the 5 most recently active projects
 - AND each project entry MUST show: title, color/icon, task count, progress bar (done/total)
 
+@e2e dashboard-my-work::recent-projects-list tests/e2e/dashboard-projects-and-due.spec.ts "My projects lists at most five projects, each with its title and done-of-total progress"
+
 #### Scenario: Tasks due this week
 - GIVEN a user has tasks with due dates
 - WHEN the dashboard loads
 - THEN the system MUST show tasks due within the next 7 days, sorted by due date
 - AND tasks MUST show: title, project name, due date (highlighted if today or tomorrow)
+
+@e2e dashboard-my-work::tasks-due-this-week tests/e2e/dashboard-projects-and-due.spec.ts "Due this week lists my open tasks due within seven days, soonest first, today highlighted"
 
 ### Requirement: My Work View [MVP]
 The system MUST provide a "My Work" view showing all tasks assigned to the current user, grouped by urgency.
@@ -57,11 +63,15 @@ The system MUST provide a "My Work" view showing all tasks assigned to the curre
   3. **Later** — open tasks with no due date or due after this week (the my-work spec's name for this group)
 - AND within each group, tasks MUST be sorted by priority (urgent → high → normal → low)
 
+@e2e dashboard-my-work::display-my-work tests/e2e/dashboard-my-work.spec.ts "My tasks groups my tasks into Overdue, This week and Later, most urgent first"
+
 #### Scenario: Quick status update from My Work
 - GIVEN a task is shown in My Work
 - WHEN the user clicks the status indicator on a task row
 - THEN the system MUST show a dropdown with available statuses
 - AND selecting a status MUST update the task without navigating away from My Work
+
+@e2e dashboard-my-work::quick-status-update-from-my-work tests/e2e/dashboard-my-work.spec.ts "a status changed on My tasks is saved without leaving, and a title opens the task with Back returning here"
 
 #### Scenario: Navigate to task detail from My Work
 - GIVEN a task is shown in My Work
@@ -69,10 +79,14 @@ The system MUST provide a "My Work" view showing all tasks assigned to the curre
 - THEN the system MUST navigate to the task detail view (CnDetailPage)
 - AND the browser back button MUST return to My Work
 
+@e2e dashboard-my-work::navigate-to-task-detail-from-my-work tests/e2e/dashboard-my-work.spec.ts "a status changed on My tasks is saved without leaving, and a title opens the task with Back returning here"
+
 #### Scenario: Empty My Work
 - GIVEN the user has no tasks assigned
 - WHEN the user opens My Work
 - THEN the system MUST show a CnEmptyState with message "No tasks assigned to you" and a "Browse projects" action
+
+@e2e dashboard-my-work::empty-my-work tests/e2e/my-work-empty.spec.ts "a user with no tasks sees \"No tasks assigned to you\" and a Browse projects action that opens the projects"
 
 ### Requirement: Dashboard Empty State [MVP]
 The system MUST guide new users who have no projects or tasks yet.
@@ -85,12 +99,16 @@ The system MUST guide new users who have no projects or tasks yet.
 - AND a "Create project" button MUST be shown (navigates to the new project form)
 - AND KPI cards MUST all show 0 (not be hidden)
 
+@e2e dashboard-my-work::dashboard-new-user-with-no-projects tests/e2e/dashboard-panels.spec.ts "a user in no project sees No projects yet with Create project, and every figure at 0"
+
 #### Scenario: Dashboard — member of projects but no assigned tasks
 - GIVEN a user is a member of projects but has no tasks assigned to them
 - WHEN the user opens the Planninq dashboard
 - THEN KPI cards MUST show 0 for Open, Overdue, In Progress, and Completed Today
 - AND the "Due this week" section MUST show a CnEmptyState: "No tasks due this week"
 - AND recent projects MUST still render normally
+
+@e2e dashboard-my-work::dashboard-member-of-projects-but-no-assigned-tasks tests/e2e/dashboard-panels.spec.ts "a member of a project with no task of their own sees the project, No tasks due this week and figures at 0"
 
 ## User Stories
 
