@@ -26,7 +26,7 @@ use PHPUnit\Framework\TestCase;
 class SolverInputTest extends TestCase {
 
 	/**
-	 * An input without lessons is empty, and one with a lesson is not.
+	 * An input without lessons is empty and keeps its reason, and one with a lesson is not.
 	 *
 	 * @return void
 	 */
@@ -36,6 +36,8 @@ class SolverInputTest extends TestCase {
 
 		$this->assertTrue(condition: $empty->isEmpty());
 		$this->assertFalse(condition: $full->isEmpty());
+		$this->assertSame(expected: 'none', actual: $empty->reason);
+		$this->assertNull(actual: $full->reason);
 	}//end testAnInputWithoutLessonsIsEmpty()
 
 	/**

@@ -53,6 +53,8 @@ class RetentionSettingsControllerTest extends TestCase {
 	/**
 	 * A non-admin can neither read nor save.
 	 *
+	 * @spec openspec/specs/record-retention/spec.md#scenario-planninq-records-carry-a-retention-category
+	 *
 	 * @return void
 	 */
 	public function testANonAdminIsRefused(): void {
@@ -69,6 +71,8 @@ class RetentionSettingsControllerTest extends TestCase {
 
 	/**
 	 * The admin reads the categories and the current pick.
+	 *
+	 * @spec openspec/specs/record-retention/spec.md#scenario-planninq-records-carry-a-retention-category
 	 *
 	 * @return void
 	 */

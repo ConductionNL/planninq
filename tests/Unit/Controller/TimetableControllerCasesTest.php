@@ -26,7 +26,7 @@ use RuntimeException;
  * status each service outcome maps to.
  */
 #[AllowMockObjectsWithoutExpectations]
-class TimetableControllerTest extends TestCase {
+class TimetableControllerCasesTest extends TestCase {
 	private IRequest $request;
 	private IUserSession $userSession;
 	private TimetableSessionService $sessions;

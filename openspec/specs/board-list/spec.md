@@ -14,12 +14,16 @@ page address. Tier: V1.
 
 #### Scenario: Switch to the list
 
+@e2e board-list::switch-to-the-list tests/e2e/board-list.spec.ts "the list shows the board's cards and survives a reload"; unit: tests/vitest/boardListScenarios.spec.js "board-list: switch to the list" (vitest)
+
 - **GIVEN** project "Vergunningen" has two cards in To do and one in Done
 - **WHEN** a member opens its board and chooses "List"
 - **THEN** a list shows the three cards, the two To do cards first, each with its column
 - **AND** after a reload the page still shows the list
 
 #### Scenario: The list follows the label filter
+
+@e2e board-list::the-list-follows-the-label-filter tests/e2e/board-list.spec.ts "the list follows the label filter"; unit: tests/vitest/boardListScenarios.spec.js "board-list: the list follows the label filter" (vitest)
 
 - **GIVEN** one of the three cards carries the label "Urgent client"
 - **WHEN** the member picks that label in the filter and chooses "List"
