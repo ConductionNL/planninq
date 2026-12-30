@@ -191,6 +191,100 @@ class BoardColumnServiceTest extends TestCase {
 	}//end testARefusedDefaultColumnIsLoggedAndSkipped()
 
 	/**
+	 * With OpenRegister's bulk save the default columns are created in one write, each under a new uuid.
+	 *
+	 * @return void
+	 */
+	public function testWithBulkSavesTheDefaultColumnsAreOneWrite(): void {
+		$bulk = $this->useBulkSaves(refused: []);
+
+		$saved = $this->service()->createDefaultColumns(projectId: self::PROJECT);
+
+		self::assertSame(['Intake', 'Work', 'Closed'], array_column($saved, 'title'));
+		self::assertCount(1, $bulk->writes);
+		self::assertSame(array_column($saved, 'id'), array_column($bulk->writes[0][0], 'id'));
+		self::assertSame(['planninq', 'column', true, true, true], [$bulk->writes[0][1]->defaults->register, $bulk->writes[0][1]->defaults->schema, $bulk->writes[0][1]->validation, $bulk->writes[0][1]->events, $bulk->writes[0][1]->audit]);
+		self::assertMatchesRegularExpression('/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/', $saved[0]['id']);
+		self::assertSame([], $bulk->saves, 'no column is saved one by one');
+	}//end testWithBulkSavesTheDefaultColumnsAreOneWrite()
+
+	/**
+	 * A column the bulk write does not create is logged and left out; a failed write creates none.
+	 *
+	 * @return void
+	 */
+	public function testABulkWriteLogsTheColumnsItDidNotCreate(): void {
+		$this->useBulkSaves(refused: ['Work']);
+		$logger = $this->createMock(type: LoggerInterface::class);
+		$logger->expects($this->once())->method('error')->with(
+			'Planninq: could not create a default column',
+			['project' => self::PROJECT, 'column' => 'Work']
+		);
+
+		self::assertSame(['Intake', 'Closed'], array_column($this->serviceWithLogger(logger: $logger)->createDefaultColumns(projectId: self::PROJECT), 'title'));
+
+		$this->useBulkSaves(refused: ['*']);
+		$failing = $this->createMock(type: LoggerInterface::class);
+		$failing->expects($this->once())->method('error')->with('Planninq: could not create the default columns');
+
+		self::assertSame([], $this->serviceWithLogger(logger: $failing)->createDefaultColumns(projectId: self::PROJECT));
+	}//end testABulkWriteLogsTheColumnsItDidNotCreate()
+
+	/**
+	 * Swap the store for one with OpenRegister's bulk save.
+	 *
+	 * @param list<string> $refused Titles the bulk save does not create; `*` makes the whole write throw.
+	 *
+	 * @return InMemoryObjectService The store, with `writes` (every bulk write, as [rows, options]).
+	 */
+	private function useBulkSaves(array $refused): InMemoryObjectService {
+		$this->objects = new class($refused) extends InMemoryObjectService {
+			/**
+			 * Every bulk write, as [rows, options].
+			 *
+			 * @var list<array{0: array, 1: object}>
+			 */
+			public array $writes = [];
+
+			/**
+			 * Constructor.
+			 *
+			 * @param list<string> $refused The titles not created.
+			 */
+			public function __construct(private readonly array $refused) {
+			}
+
+			/**
+			 * Create every row whose title is not refused.
+			 *
+			 * @param array  $objects       The rows.
+			 * @param object $options       The options.
+			 * @param bool   $_rbac         Whether RBAC applies.
+			 * @param bool   $_multitenancy Whether multitenancy applies.
+			 *
+			 * @return array
+			 */
+			public function saveObjects(array $objects, object $options, bool $_rbac = true, bool $_multitenancy = true): array {
+				$this->writes[] = [$objects, $options];
+				if ($this->refused === ['*']) {
+					throw new \RuntimeException('bulk refused');
+				}
+
+				$saved = [];
+				foreach ($objects as $row) {
+					if (in_array($row['title'], $this->refused, true) === false) {
+						$saved[] = ['@self' => ['id' => $row['id']], 'title' => $row['title']];
+					}
+				}
+
+				return ['saved' => $saved, 'statistics' => ['saved' => count($saved)]];
+			}
+		};
+
+		return $this->objects;
+	}//end useBulkSaves()
+
+	/**
 	 * Without a project id no column is written at all.
 	 *
 	 * @return void

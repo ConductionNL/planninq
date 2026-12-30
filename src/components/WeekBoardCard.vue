@@ -73,8 +73,17 @@ export default {
 /* The current user's own tasks. The border is the colour cue; the "Mine"
    text mark inside the card is the non-colour cue (WCAG 1.4.1). */
 .week-board__card--mine {
-	border-inline-start: 3px solid var(--color-primary-element);
 	border-radius: 8px;
+}
+
+/* The edge stops where the corner curve starts: a straight bar, never one that bends into the radius. */
+.week-board__card--mine::before {
+	content: '';
+	position: absolute;
+	inset-inline-start: 0;
+	inset-block: 8px;
+	border-inline-start: 3px solid var(--color-primary-element);
+	pointer-events: none;
 }
 
 .week-board__mine-mark {

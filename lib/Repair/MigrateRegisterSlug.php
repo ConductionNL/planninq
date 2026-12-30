@@ -150,23 +150,10 @@ class MigrateRegisterSlug implements IRepairStep {
 	 * @spec openspec/specs/register-schemas/spec.md
 	 */
 	public function run(IOutput $output): void {
-		$existing = $this->existingSlugs();
-		$plan = $this->decisions->plan(map: self::SLUG_MAP, existing: $existing);
+		$plan = $this->decisions->plan(map: self::SLUG_MAP, existing: $this->existingSlugs());
 
-		foreach ($plan['refused'] as $old => $why) {
-			$this->logger->warning(
-				'MigrateRegisterSlug: ' . $why . '; renaming neither.',
-				['old' => $old]
-			);
-		}
-
-		$renamed = 0;
-		foreach ($plan['renames'] as $old => $new) {
-			if ($this->renameSlug(old: $old, new: $new) === true) {
-				$renamed++;
-			}
-		}
-
+		$this->warnRefused(refused: $plan['refused']);
+		$renamed = $this->renameAll(renames: $plan['renames']);
 		$rekeyed = $this->migrateStoredSlugValues();
 
 		$output->info(
@@ -178,6 +165,40 @@ class MigrateRegisterSlug implements IRepairStep {
 			)
 		);
 	}//end run()
+
+	/**
+	 * Log each rename the plan refused.
+	 *
+	 * @param array<string,string> $refused The old slug mapped to why it is refused.
+	 *
+	 * @return void
+	 */
+	private function warnRefused(array $refused): void {
+		foreach ($refused as $old => $why) {
+			$this->logger->warning(
+				'MigrateRegisterSlug: ' . $why . '; renaming neither.',
+				['old' => $old]
+			);
+		}
+	}//end warnRefused()
+
+	/**
+	 * Apply the planned renames.
+	 *
+	 * @param array<string,string> $renames The old slug mapped to the new one.
+	 *
+	 * @return int Number of rows renamed.
+	 */
+	private function renameAll(array $renames): int {
+		$renamed = 0;
+		foreach ($renames as $old => $new) {
+			if ($this->renameSlug(old: $old, new: $new) === true) {
+				$renamed++;
+			}
+		}
+
+		return $renamed;
+	}//end renameAll()
 
 	/**
 	 * Re-point app-config values that still name an old register slug.
