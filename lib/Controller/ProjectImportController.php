@@ -61,7 +61,6 @@ class ProjectImportController extends Controller {
 	 * @param IUserSession                      $userSession   The caller.
 	 * @param IGroupManager                     $groupManager  Tells an admin.
 	 * @param LoggerInterface                   $logger        The logger.
-	 * @param PlanUploadGuard                   $uploadGuard   Refuses an upload the import cannot read.
 	 */
 	public function __construct(
 		IRequest $request,
@@ -70,7 +69,6 @@ class ProjectImportController extends Controller {
 		private IUserSession $userSession,
 		private IGroupManager $groupManager,
 		private LoggerInterface $logger,
-		private PlanUploadGuard $uploadGuard,
 	) {
 		parent::__construct(appName: AppIdentity::APP_ID, request: $request);
 	}//end __construct()
@@ -158,7 +156,7 @@ class ProjectImportController extends Controller {
 	 */
 	private function withUpload(callable $run): JSONResponse {
 		$file    = $this->request->getUploadedFile('file');
-		$refusal = $this->uploadGuard->refusal(file: $file);
+		$refusal = (new PlanUploadGuard())->refusal(file: $file);
 		if ($refusal !== null) {
 			return $refusal;
 		}
