@@ -11,6 +11,8 @@ A project owner or manager MUST be able to write a dated status report that sets
 
 #### Scenario: Writing a status report
 
+@e2e project-status-report::writing-a-status-report tests/e2e/project-status.spec.ts "writing a status report"; unit: tests/vitest/statusSuggestions.spec.js "worstStatus and sortReports lists the newest report first" (vitest)
+
 - **GIVEN** a project manager on the Status tab at /projects/:id/status
 - **WHEN** the manager presses "New report", sets time to "At risk" with the note "Permit delayed by 3 weeks", sets the other five aspects to "On track" and saves
 - **THEN** the tab shows the report with today's date, the manager's name and the overall status "At risk"
@@ -28,6 +30,8 @@ A project owner or manager MUST be able to write a dated status report that sets
 The report form MUST show a suggested status with its reason for money, time and risk, based on the project's budget and costs, its task due dates and end date, and its open risks. It MUST NOT choose a status for the project leader. Tier: Enterprise (docs/FEATURES.md has no row).
 
 #### Scenario: A time suggestion from late tasks
+
+@e2e project-status-report::a-time-suggestion-from-late-tasks tests/e2e/project-status.spec.ts "a time suggestion from late tasks"; unit: tests/vitest/statusSuggestions.spec.js "suggestTime suggests at risk with the count of late open tasks" (vitest)
 
 - **GIVEN** a project with 3 open tasks past their due date
 - **WHEN** a project manager opens "New report" on the Status tab
