@@ -156,7 +156,7 @@ class ProjectImportController extends Controller {
 	 */
 	private function withUpload(callable $run): JSONResponse {
 		$file    = $this->request->getUploadedFile('file');
-		$refusal = PlanUploadGuard::refusal(file: $file);
+		$refusal = (new PlanUploadGuard())->refusal(file: $file);
 		if ($refusal !== null) {
 			return $refusal;
 		}

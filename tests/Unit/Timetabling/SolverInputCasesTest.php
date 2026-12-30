@@ -25,7 +25,7 @@ use PHPUnit\Framework\TestCase;
  * Pins what a generator run's input reports as empty and what it stores.
  */
 #[CoversClass(\OCA\Planninq\Timetabling\SolverInput::class)]
-class SolverInputTest extends TestCase {
+class SolverInputCasesTest extends TestCase {
 
 	/**
 	 * An input without lessons has nothing to place.
