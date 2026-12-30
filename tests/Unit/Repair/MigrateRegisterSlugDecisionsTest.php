@@ -1,103 +1,113 @@
 <?php
 
 /**
+ * Unit tests for the register-slug migration decisions.
+ *
+ * @category Test
+ * @package  OCA\Planninq\Tests\Unit\Repair
+ * @author   Conduction Development Team <info@conduction.nl>
+ * @license  EUPL-1.2 https://joinup.ec.europa.eu/collection/eupl/eupl-text-eupl-12
+ * @link     https://conduction.nl
+ *
  * SPDX-FileCopyrightText: 2026 Conduction B.V. <info@conduction.nl>
  * SPDX-License-Identifier: EUPL-1.2
  */
 
-namespace Unit\Repair;
+declare(strict_types=1);
 
-// phpcs:disable CustomSniffs.Functions.NamedParameters.RequireNamedParameters -- PHPUnit assertion helpers use positional args.
+namespace OCA\Planninq\Tests\Unit\Repair;
 
 use OCA\Planninq\Repair\MigrateRegisterSlugDecisions;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 
 /**
- * The register slug migration plans its renames before it touches a row: it renames what exists and refuses what would collide.
+ * Pins which register slugs may be renamed, which are refused and how the IN clause is built.
  */
+#[CoversClass(\OCA\Planninq\Repair\MigrateRegisterSlugDecisions::class)]
 class MigrateRegisterSlugDecisionsTest extends TestCase {
 
 	/**
-	 * A slug that exists and whose target is free is renamed.
+	 * A register that holds the old slug and not the new one is renamed.
 	 *
 	 * @return void
 	 */
-	public function testAnExistingSlugWithAFreeTargetIsRenamed(): void {
-		$plan = (new MigrateRegisterSlugDecisions())->plan(['old' => 'new'], ['old', 'other']);
+	public function testPlanRenamesWhenOnlyTheOldSlugExists(): void {
+		$plan = (new MigrateRegisterSlugDecisions())->plan(map: ['old' => 'new'], existing: ['old', 'other']);
 
 		$this->assertSame(['old' => 'new'], $plan['renames']);
 		$this->assertSame([], $plan['refused']);
-	}//end testAnExistingSlugWithAFreeTargetIsRenamed()
+	}//end testPlanRenamesWhenOnlyTheOldSlugExists()
 
 	/**
-	 * A slug that is not in the register is skipped, neither renamed nor refused.
+	 * An absent old slug is not a refusal, so a second run does nothing.
 	 *
 	 * @return void
 	 */
-	public function testAMissingSlugIsSkipped(): void {
-		$plan = (new MigrateRegisterSlugDecisions())->plan(['old' => 'new'], ['other']);
+	public function testPlanSkipsAnAbsentOldSlugWithoutRefusing(): void {
+		$plan = (new MigrateRegisterSlugDecisions())->plan(map: ['old' => 'new'], existing: ['new']);
 
 		$this->assertSame([], $plan['renames']);
 		$this->assertSame([], $plan['refused']);
-	}//end testAMissingSlugIsSkipped()
+	}//end testPlanSkipsAnAbsentOldSlugWithoutRefusing()
 
 	/**
-	 * A target that already exists is refused with the reason, and the slug is not renamed.
+	 * A target slug that already exists refuses the rename and names the slug.
 	 *
 	 * @return void
 	 */
-	public function testATakenTargetIsRefusedWithItsReason(): void {
-		$plan = (new MigrateRegisterSlugDecisions())->plan(['old' => 'new'], ['old', 'new']);
+	public function testPlanRefusesWhenTheTargetSlugExists(): void {
+		$plan = (new MigrateRegisterSlugDecisions())->plan(map: ['old' => 'new'], existing: ['old', 'new']);
 
 		$this->assertSame([], $plan['renames']);
 		$this->assertSame(['old' => "target slug 'new' already exists"], $plan['refused']);
-	}//end testATakenTargetIsRefusedWithItsReason()
+	}//end testPlanRefusesWhenTheTargetSlugExists()
 
 	/**
-	 * Two slugs mapped to the same target: the first takes it, the second is refused.
+	 * Two entries aiming at one name: the first renames, the second is refused.
 	 *
 	 * @return void
 	 */
-	public function testTwoSlugsCannotTakeTheSameTarget(): void {
-		$plan = (new MigrateRegisterSlugDecisions())->plan(['a' => 'shared', 'b' => 'shared'], ['a', 'b']);
+	public function testPlanSeesEarlierRenamesWhenCheckingLaterOnes(): void {
+		$plan = (new MigrateRegisterSlugDecisions())->plan(map: ['a' => 'same', 'b' => 'same'], existing: ['a', 'b']);
 
-		$this->assertSame(['a' => 'shared'], $plan['renames']);
-		$this->assertSame(['b' => "target slug 'shared' already exists"], $plan['refused']);
-	}//end testTwoSlugsCannotTakeTheSameTarget()
+		$this->assertSame(['a' => 'same'], $plan['renames']);
+		$this->assertSame(['b' => "target slug 'same' already exists"], $plan['refused']);
+	}//end testPlanSeesEarlierRenamesWhenCheckingLaterOnes()
 
 	/**
-	 * The slugs are read from rows, and a row without a slug reads as an empty one.
+	 * A row without a slug yields an empty string instead of a type error.
 	 *
 	 * @return void
 	 */
-	public function testSlugsAreReadFromRows(): void {
-		$slugs = (new MigrateRegisterSlugDecisions())->slugsFrom([['slug' => 'one'], ['id' => 3], ['slug' => 'two']]);
+	public function testSlugsFromTurnsAMissingOrNullSlugIntoAnEmptyString(): void {
+		$slugs = (new MigrateRegisterSlugDecisions())->slugsFrom(rows: [['slug' => 'planninq'], ['slug' => null], ['id' => 3]]);
 
-		$this->assertSame(['one', '', 'two'], $slugs);
-	}//end testSlugsAreReadFromRows()
+		$this->assertSame(['planninq', '', ''], $slugs);
+	}//end testSlugsFromTurnsAMissingOrNullSlugIntoAnEmptyString()
 
 	/**
-	 * Both the old and the new slugs are read, each once.
+	 * Both sides of the map are read, without duplicates.
 	 *
 	 * @return void
 	 */
-	public function testBothSidesOfTheMapAreReadOnce(): void {
-		$slugs = (new MigrateRegisterSlugDecisions())->slugsToRead(['a' => 'b', 'b' => 'c']);
+	public function testSlugsToReadHoldsOldAndNewSlugsOnce(): void {
+		$slugs = (new MigrateRegisterSlugDecisions())->slugsToRead(map: ['a' => 'b', 'b' => 'c']);
 
 		$this->assertSame(['a', 'b', 'c'], $slugs);
-	}//end testBothSidesOfTheMapAreReadOnce()
+	}//end testSlugsToReadHoldsOldAndNewSlugsOnce()
 
 	/**
-	 * The query gets one placeholder per slug, and none for a count of zero or less.
+	 * The placeholder list matches the count and never goes negative.
 	 *
 	 * @return void
 	 */
 	public function testPlaceholdersMatchTheCount(): void {
 		$decisions = new MigrateRegisterSlugDecisions();
 
-		$this->assertSame('?,?,?', $decisions->placeholders(3));
-		$this->assertSame('?', $decisions->placeholders(1));
-		$this->assertSame('', $decisions->placeholders(0));
-		$this->assertSame('', $decisions->placeholders(-2));
+		$this->assertSame('?,?,?', $decisions->placeholders(count: 3));
+		$this->assertSame('?', $decisions->placeholders(count: 1));
+		$this->assertSame('', $decisions->placeholders(count: 0));
+		$this->assertSame('', $decisions->placeholders(count: -2));
 	}//end testPlaceholdersMatchTheCount()
 }//end class

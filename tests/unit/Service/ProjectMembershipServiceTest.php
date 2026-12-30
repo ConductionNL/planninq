@@ -112,6 +112,32 @@ class ProjectMembershipServiceTest extends TestCase {
 	}//end testSyncAllBackfillsOnlyDependenciesWithoutAProject()
 
 	/**
+	 * A manager adds Carla: each of the project's twelve tasks lists her, and another project's task does not.
+	 *
+	 * @return void
+	 *
+	 * @spec openspec/specs/project-membership/spec.md
+	 */
+	public function testANewMemberIsWrittenToEveryExistingTask(): void {
+		$this->container();
+		$old = ['anna', 'bram'];
+		for ($i = 1; $i <= 12; $i++) {
+			$this->objects->seed('task', 'task-' . $i, ['title' => 'Task ' . $i, 'project' => self::PROJECT, 'members' => $old]);
+		}
+
+		$this->objects->seed('task', 'elsewhere', ['title' => 'Elsewhere', 'project' => 'other-project', 'members' => ['dave']]);
+
+		$written = $this->membershipService()->syncProjectMembers(projectId: self::PROJECT, members: ['anna', 'bram', 'carla']);
+
+		$this->assertSame(expected: 12, actual: $written);
+		for ($i = 1; $i <= 12; $i++) {
+			$this->assertSame(expected: ['anna', 'bram', 'carla'], actual: $this->objects->rows['task']['task-' . $i]['members']);
+		}
+
+		$this->assertSame(expected: ['dave'], actual: $this->objects->rows['task']['elsewhere']['members']);
+	}//end testANewMemberIsWrittenToEveryExistingTask()
+
+	/**
 	 * A new member is copied onto every object of the project, time entries of its tasks included.
 	 *
 	 * @return void
