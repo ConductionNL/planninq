@@ -246,7 +246,9 @@ class TimetableControllerTest extends TestCase {
 			'',
 			[],
 			'roster-zermelo',
-			['not' => 'a list']
+			['not' => 'a list'],
+			'roster-zermelo',
+			[]
 		);
 
 		self::assertSame(expected: Http::STATUS_BAD_REQUEST, actual: $this->controller()->upsert()->getStatus());

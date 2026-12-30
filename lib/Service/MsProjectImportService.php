@@ -61,6 +61,13 @@ class MsProjectImportService {
 	private const SAMPLE_SIZE = 50;
 
 	/**
+	 * Largest plan file accepted, in bytes; the parser's own cap, so callers need not know the parser.
+	 *
+	 * @var int
+	 */
+	public const MAX_BYTES = MsProjectPlanParser::MAX_BYTES;
+
+	/**
 	 * Constructor.
 	 *
 	 * @param MsProjectPlanParser  $parser       Reads the XML.
