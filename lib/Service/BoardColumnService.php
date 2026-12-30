@@ -30,6 +30,8 @@ declare(strict_types=1);
 
 namespace OCA\Planninq\Service;
 
+use OCA\OpenRegister\Kernel\Contracts\Value\BulkBatchDefaults;
+use OCA\OpenRegister\Kernel\Contracts\Value\BulkSaveOptions;
 use OCA\OpenRegister\Kernel\Contracts\Value\ObjectFindTarget;
 use OCA\OpenRegister\Kernel\Contracts\Value\ObjectSaveOptions;
 use OCA\OpenRegister\Kernel\Contracts\Value\SavePolicy;
@@ -188,8 +190,13 @@ class BoardColumnService {
 		}
 
 		$objectService = $this->container->get('OCA\\OpenRegister\\Service\\ObjectService');
-		$saved         = [];
-		foreach ($this->columnObjects(titles: $this->defaultTitles(), projectId: $projectId) as $column) {
+		$columns       = $this->columnObjects(titles: $this->defaultTitles(), projectId: $projectId);
+		if (method_exists($objectService, 'saveObjects') === true) {
+			return $this->createAllColumns(objectService: $objectService, columns: $columns);
+		}
+
+		$saved = [];
+		foreach ($columns as $column) {
 			$id = $this->saveColumn(objectService: $objectService, column: $column);
 			if ($id !== null) {
 				$saved[] = ['id' => $id] + $column;
@@ -198,6 +205,78 @@ class BoardColumnService {
 
 		return $saved;
 	}//end createDefaultColumns()
+
+	/**
+	 * Create the default columns in one bulk write; the columns it created, id included.
+	 *
+	 * Each column gets its uuid up front, so the write creates it under that
+	 * uuid. A column the write did not create is logged and left out, as a
+	 * refused single save is.
+	 *
+	 * @param object                         $objectService OpenRegister's object service, with saveObjects().
+	 * @param array<int,array<string,mixed>> $columns       The columns to create.
+	 *
+	 * @return array<int,array<string,mixed>>
+	 */
+	private function createAllColumns(object $objectService, array $columns): array {
+		$rows = [];
+		foreach ($columns as $column) {
+			$rows[] = ['id' => self::newUuid()] + $column;
+		}
+
+		try {
+			$defaults = new BulkBatchDefaults(register: self::REGISTER, schema: 'column');
+			$result   = $objectService->saveObjects(
+				objects: $rows,
+				options: new BulkSaveOptions(defaults: $defaults, validation: true, events: true, audit: true),
+				_rbac: false,
+				_multitenancy: false
+			);
+		} catch (\Throwable $e) {
+			$context = ['project' => ($columns[0]['project'] ?? ''), 'exception' => $e->getMessage()];
+			$this->logger->error('Planninq: could not create the default columns', $context);
+			return [];
+		}
+
+		$created = array_flip(array_map(static fn (mixed $row): string => self::savedId(row: $row), (array)($result['saved'] ?? [])));
+		$saved   = [];
+		foreach ($rows as $row) {
+			if (isset($created[$row['id']]) === true) {
+				$saved[] = $row;
+				continue;
+			}
+
+			$this->logger->error('Planninq: could not create a default column', ['project' => $row['project'], 'column' => $row['title']]);
+		}
+
+		return $saved;
+	}//end createAllColumns()
+
+	/**
+	 * The uuid of one object a bulk save reports as created.
+	 *
+	 * @param mixed $row The object as the bulk save reports it.
+	 *
+	 * @return string
+	 */
+	private static function savedId(mixed $row): string {
+		$row = (array)$row;
+
+		return (string)($row['@self']['id'] ?? ($row['uuid'] ?? ($row['id'] ?? '')));
+	}//end savedId()
+
+	/**
+	 * A random version 4 uuid.
+	 *
+	 * @return string
+	 */
+	private static function newUuid(): string {
+		$bytes    = random_bytes(16);
+		$bytes[6] = chr((ord($bytes[6]) & 0x0f) | 0x40);
+		$bytes[8] = chr((ord($bytes[8]) & 0x3f) | 0x80);
+
+		return vsprintf('%s%s-%s-%s-%s-%s%s%s', str_split(bin2hex($bytes), 4));
+	}//end newUuid()
 
 	/**
 	 * Save one default column; its uuid, or null when the save failed.
