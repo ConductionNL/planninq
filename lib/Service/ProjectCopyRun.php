@@ -28,12 +28,23 @@ declare(strict_types=1);
 namespace OCA\Planninq\Service;
 
 use DateTimeImmutable;
+use OCA\OpenRegister\Kernel\Contracts\Value\BulkBatchDefaults;
+use OCA\OpenRegister\Kernel\Contracts\Value\BulkSaveOptions;
+use RuntimeException;
+
 /**
  * Mutable state of one copy, owned by ProjectCopyService.
  *
  * @spec openspec/changes/archive/2026-11-24-projects-templates-shared-workflow/tasks.md#task-1.2
  */
 final class ProjectCopyRun {
+
+	/**
+	 * The register every planninq object lives in.
+	 *
+	 * @var string
+	 */
+	private const REGISTER = 'planninq';
 
 	/**
 	 * The new project's id, once created.
@@ -221,4 +232,69 @@ final class ProjectCopyRun {
 
 		return $merged['refused'] === 0 && $merged['written'] === count($fields);
 	}//end mergeInto()
+
+	/**
+	 * Create a part's copies in one bulk write, where OpenRegister has one.
+	 *
+	 * Each copy gets its new uuid up front, so a row the bulk save does not
+	 * know yet is created under it. A short write fails the copy, and the
+	 * clean-up removes whatever was created.
+	 *
+	 * @param string                            $schema The schema slug.
+	 * @param array<string,array<string,mixed>> $copies The new objects, by the id of the object they copy.
+	 *
+	 * @return bool True when every copy was written, false when the caller has to save them one by one.
+	 *
+	 * @throws RuntimeException When the bulk save wrote fewer objects than it was given.
+	 *
+	 * @spec openspec/changes/archive/2026-11-24-projects-templates-shared-workflow/tasks.md#task-1.2
+	 */
+	public function createAll(string $schema, array $copies): bool {
+		if ($copies === [] || method_exists($this->objectService, 'saveObjects') === false) {
+			return $copies === [];
+		}
+
+		$ids    = $this->newIds(schema: $schema, oldIds: array_keys($copies));
+		$rows   = array_map(static fn (string $id, array $data): array => ['id' => $id] + $data, $ids, $copies);
+		$result = $this->objectService->saveObjects(objects: $rows, options: self::bulkOptions(schema: $schema), _rbac: false, _multitenancy: false);
+
+		$saved = (int)(((array)($result['statistics'] ?? []))['saved'] ?? 0);
+		if ($saved !== count($rows)) {
+			throw new RuntimeException('OpenRegister created ' . $saved . ' of ' . count($rows) . ' copied ' . $schema . ' objects');
+		}
+
+		return true;
+	}//end createAll()
+
+	/**
+	 * A new uuid for each copied object, remembered for the id map and the clean-up.
+	 *
+	 * @param string            $schema The schema slug.
+	 * @param array<int,string> $oldIds The ids of the objects copied.
+	 *
+	 * @return array<string,string> The new uuid by old id.
+	 */
+	private function newIds(string $schema, array $oldIds): array {
+		$ids = [];
+		foreach ($oldIds as $oldId) {
+			$ids[(string)$oldId] = (new RandomUuid())->generate();
+			$this->created[]     = [$schema, $ids[(string)$oldId]];
+			$this->idMap[(string)$oldId] = $ids[(string)$oldId];
+		}
+
+		return $ids;
+	}//end newIds()
+
+	/**
+	 * The options of a bulk create: validated, with events and audit, as a single save is.
+	 *
+	 * @param string $schema The schema slug.
+	 *
+	 * @return BulkSaveOptions
+	 */
+	private static function bulkOptions(string $schema): BulkSaveOptions {
+		$defaults = new BulkBatchDefaults(register: self::REGISTER, schema: $schema);
+
+		return new BulkSaveOptions(defaults: $defaults, validation: true, events: true, audit: true);
+	}//end bulkOptions()
 }//end class
