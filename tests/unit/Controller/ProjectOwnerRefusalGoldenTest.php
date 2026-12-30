@@ -31,6 +31,7 @@ namespace OCA\Planninq\Tests\Unit\Controller;
 
 use OCA\Planninq\Controller\CaseHandoverController;
 use OCA\Planninq\Controller\ProjectImportController;
+use OCA\Planninq\Controller\PlanUploadGuard;
 use OCA\Planninq\Service\CaseHandoverService;
 use OCA\Planninq\Service\MsProjectImportService;
 use OCA\Planninq\Service\ProjectMembershipService;
@@ -126,7 +127,7 @@ class ProjectOwnerRefusalGoldenTest extends TestCase {
 
 		$controller = $endpoint === 'handover'
 			? new CaseHandoverController($this->createMock(IRequest::class), $this->createMock(CaseHandoverService::class), $membership, $session, $groups, $logger)
-			: new ProjectImportController($this->createMock(IRequest::class), $this->createMock(MsProjectImportService::class), $membership, $session, $groups, $logger);
+			: new ProjectImportController($this->createMock(IRequest::class), $this->createMock(MsProjectImportService::class), $membership, $session, $groups, $logger, new PlanUploadGuard());
 
 		$refusal = (new ReflectionMethod($controller, 'refusal'))->invoke($controller, $project);
 		if ($refusal instanceof JSONResponse === false) {
