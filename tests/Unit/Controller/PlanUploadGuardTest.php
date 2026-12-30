@@ -69,7 +69,7 @@ final class PlanUploadGuardTest extends TestCase {
 		];
 
 		foreach ($cases as $file) {
-			$response = PlanUploadGuard::refusal($file);
+			$response = (new PlanUploadGuard())->refusal($file);
 			$this->assertNotNull($response);
 			$this->assertSame(Http::STATUS_BAD_REQUEST, $response->getStatus());
 			$this->assertSame('noFile', $response->getData()['reason']);
@@ -82,7 +82,7 @@ final class PlanUploadGuardTest extends TestCase {
 	 * @return void
 	 */
 	public function testAFileAboveTheLimitIsRefused(): void {
-		$response = PlanUploadGuard::refusal(
+		$response = (new PlanUploadGuard())->refusal(
 			['error' => UPLOAD_ERR_OK, 'tmp_name' => $this->path, 'size' => MsProjectPlanParser::MAX_BYTES + 1]
 		);
 
@@ -98,7 +98,7 @@ final class PlanUploadGuardTest extends TestCase {
 	 */
 	public function testAReadableFileWithinTheLimitIsAccepted(): void {
 		$this->assertNull(
-			PlanUploadGuard::refusal(['error' => UPLOAD_ERR_OK, 'tmp_name' => $this->path, 'size' => MsProjectPlanParser::MAX_BYTES])
+			(new PlanUploadGuard())->refusal(['error' => UPLOAD_ERR_OK, 'tmp_name' => $this->path, 'size' => MsProjectPlanParser::MAX_BYTES])
 		);
 	}
 }

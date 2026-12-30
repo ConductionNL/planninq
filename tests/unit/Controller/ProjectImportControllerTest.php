@@ -35,6 +35,7 @@ require_once __DIR__ . '/../Support/MembershipFixture.php';
 require_once __DIR__ . '/../Support/RegisterSchemaValidation.php';
 
 use OCA\OpenRegister\Contract\RegisterSchemaSlugs;
+use OCA\Planninq\Controller\PlanUploadGuard;
 use OCA\Planninq\Controller\ProjectImportController;
 use OCA\Planninq\Exception\MsProjectImportException;
 use OCA\Planninq\Service\DependencyGraph;
@@ -197,7 +198,8 @@ class ProjectImportControllerTest extends TestCase {
 			membership: $this->membershipService(),
 			userSession: $session,
 			groupManager: $groups,
-			logger: $logger
+			logger: $logger,
+			uploadGuard: new PlanUploadGuard()
 		);
 	}//end controller()
 
