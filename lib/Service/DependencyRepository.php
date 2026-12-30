@@ -235,10 +235,8 @@ class DependencyRepository {
 				_rbac: false,
 				_multitenancy: false
 			);
-			foreach ($this->normaliseResults(results: $results) as $row) {
-				$data       = $this->extractData(row: $row);
-				$data['id'] = $this->extractId(row: $row);
-				$edges[$data['id']] = $data;
+			foreach ($this->edgesFrom(results: $results) as $edge) {
+				$edges[$edge['id']] = $edge;
 			}
 		}
 
@@ -268,13 +266,24 @@ class DependencyRepository {
 			_multitenancy: false
 		);
 
+		return $this->edgesFrom(results: $results);
+	}//end fetchAllEdges()
+
+	/**
+	 * The edges of a search answer, each a plain array carrying its `id`.
+	 *
+	 * @param mixed $results What the search answered.
+	 *
+	 * @return array<int,array<string,mixed>>
+	 */
+	private function edgesFrom(mixed $results): array {
 		$edges = [];
 		foreach ($this->normaliseResults(results: $results) as $row) {
-			$data = $this->extractData(row: $row);
+			$data       = $this->extractData(row: $row);
 			$data['id'] = $this->extractId(row: $row);
-			$edges[] = $data;
+			$edges[]    = $data;
 		}
 
 		return $edges;
-	}//end fetchAllEdges()
+	}//end edgesFrom()
 }//end class
