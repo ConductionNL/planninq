@@ -32,6 +32,7 @@ use OCA\Planninq\Service\CreationPolicyService;
 use OCA\Planninq\Service\OpenRegisterObjects;
 use OCA\Planninq\Service\ProjectCopyRun;
 use OCA\Planninq\Service\ProjectCopyService;
+use OCA\Planninq\Service\RandomUuid;
 use OCA\Planninq\Service\WorkItemKeyService;
 use OCA\Planninq\Service\ObjectFieldMerge;
 use OCA\Planninq\Tests\Unit\Support\InMemoryObjectService;
@@ -51,6 +52,7 @@ use OCA\OpenRegister\Kernel\Contracts\Value\SavePolicy;
  */
 #[CoversClass(ProjectCopyService::class)]
 #[UsesClass(ProjectCopyRun::class)]
+#[UsesClass(RandomUuid::class)]
 #[UsesClass(TimetableSessionRows::class)]
 #[UsesClass(ObjectFieldMerge::class)]
 class ProjectCopyServiceTest extends TestCase {
