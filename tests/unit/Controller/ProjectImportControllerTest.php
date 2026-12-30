@@ -63,6 +63,7 @@ use OCA\OpenRegister\Kernel\Contracts\Value\SavePolicy;
 
 #[CoversClass(\OCA\Planninq\Controller\ProjectImportController::class)]
 #[CoversClass(\OCA\Planninq\Service\MsProjectImportService::class)]
+#[UsesClass(\OCA\Planninq\Controller\PlanUploadGuard::class)]
 #[UsesClass(\OCA\Planninq\Service\DependencyGraph::class)]
 #[UsesClass(\OCA\Planninq\Service\DependencyRepository::class)]
 #[UsesClass(\OCA\Planninq\Service\DependencyService::class)]

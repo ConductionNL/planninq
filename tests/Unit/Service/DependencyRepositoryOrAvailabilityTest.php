@@ -33,7 +33,7 @@ use RuntimeException;
  */
 #[CoversClass(\OCA\Planninq\Service\DependencyRepository::class)]
 #[UsesClass(\OCA\Planninq\Exception\DependencyValidationException::class)]
-class DependencyRepositoryTest extends TestCase {
+class DependencyRepositoryOrAvailabilityTest extends TestCase {
 
 	/**
 	 * The container.
