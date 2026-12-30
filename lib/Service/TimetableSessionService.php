@@ -408,6 +408,20 @@ class TimetableSessionService {
 	 * @return array<int,array<string,mixed>> The normalised rows to write.
 	 */
 	private function acceptRows(array $sessions, array &$result): array {
+		$valid = $this->validRows(sessions: $sessions, result: $result);
+
+		return $this->latestOccurrences(valid: $valid, result: $result);
+	}//end acceptRows()
+
+	/**
+	 * The rows that pass validation, keyed by their position in the batch.
+	 *
+	 * @param array<int,mixed>    $sessions The raw rows.
+	 * @param array<string,mixed> $result   The result being built (by reference); rejections are appended.
+	 *
+	 * @return array<int,array<string,mixed>> The normalised rows.
+	 */
+	private function validRows(array $sessions, array &$result): array {
 		$valid = [];
 		foreach ($sessions as $index => $raw) {
 			$checked = $this->rules->checked(raw: $raw, sourceSystem: $result['sourceSystem']);
@@ -419,16 +433,24 @@ class TimetableSessionService {
 			$valid[$index] = $checked['row'];
 		}
 
+		return $valid;
+	}//end validRows()
+
+	/**
+	 * The rows whose source id does not appear again later in the batch.
+	 *
+	 * @param array<int,array<string,mixed>> $valid  The normalised rows.
+	 * @param array<string,mixed>            $result The result being built (by reference); rejections are appended.
+	 *
+	 * @return array<int,array<string,mixed>> The rows to write, in batch order.
+	 */
+	private function latestOccurrences(array $valid, array &$result): array {
 		$lastIndexByRef = array_flip(array_map(static fn (array $row): string => $row['externalRef'], $valid));
 
 		$accepted = [];
 		foreach ($valid as $index => $row) {
 			if ($lastIndexByRef[$row['externalRef']] !== $index) {
-				$result['rejected'][] = $this->rules->rejection(
-					externalRef: $row['externalRef'],
-					code: 'duplicate-external-ref',
-					message: 'The same source id appears again later in this delivery; the later row is used.'
-				);
+				$result['rejected'][] = $this->supersededRejection(externalRef: $row['externalRef']);
 				continue;
 			}
 
@@ -436,7 +458,22 @@ class TimetableSessionService {
 		}
 
 		return $accepted;
-	}//end acceptRows()
+	}//end latestOccurrences()
+
+	/**
+	 * The rejection of a row whose source id appears again later in the batch.
+	 *
+	 * @param string $externalRef The source id.
+	 *
+	 * @return array<string,mixed> The rejection entry.
+	 */
+	private function supersededRejection(string $externalRef): array {
+		return $this->rules->rejection(
+			externalRef: $externalRef,
+			code: 'duplicate-external-ref',
+			message: 'The same source id appears again later in this delivery; the later row is used.'
+		);
+	}//end supersededRejection()
 
 	/**
 	 * Create, update or skip one validated row.
