@@ -424,7 +424,8 @@ class TimelineControllerTest extends TestCase {
 		);
 		$this->container->method('get')->willReturn($objectService);
 
-		$data = (array)$this->controller()->forProject(projectId: 'p1', from: '2026-03-01', to: '2026-03-31')->getData();
+		$this->request->method('getParam')->willReturnMap([['from', null, '2026-03-01'], ['to', null, '2026-03-31']]);
+		$data = (array)$this->controller()->forProject(projectId: 'p1')->getData();
 
 		self::assertSame(['in'], array_column($data['tasks'], 'id'));
 		self::assertSame(['none'], array_column($data['unscheduled'], 'id'));

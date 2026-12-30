@@ -15,7 +15,7 @@
 			},
 			{
 				"key": "password",
-				"value": "{{admin_password}}",
+				"value": "{{admin_token}}",
 				"type": "string"
 			}
 		]
@@ -169,6 +169,34 @@
 		{
 			"key": "ps_expired_link_id",
 			"value": ""
+		},
+		{
+			"key": "admin_token",
+			"value": ""
+		},
+		{
+			"key": "cpv_viewer_token",
+			"value": ""
+		},
+		{
+			"key": "cpv_outsider_token",
+			"value": ""
+		},
+		{
+			"key": "fl_outsider_token",
+			"value": ""
+		},
+		{
+			"key": "plb_outsider_token",
+			"value": ""
+		},
+		{
+			"key": "pex_member_token",
+			"value": ""
+		},
+		{
+			"key": "pex_manager_token",
+			"value": ""
 		}
 	],
 	"item": [
@@ -204,6 +232,74 @@
 							}
 						}
 					]
+				},
+				{
+					"name": "app password for the admin",
+					"protocolProfileBehavior": {
+						"disableCookies": true
+					},
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"an app password is issued for the admin\", function () {",
+									"    pm.response.to.have.status(200);",
+									"    const pw = pm.response.json().ocs.data.apppassword;",
+									"    pm.expect(pw).to.be.a(\"string\").and.not.empty;",
+									"    pm.collectionVariables.set(\"admin_token\", pw);",
+									"});"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "OCS-APIRequest",
+								"value": "true"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/ocs/v2.php/core/getapppassword?format=json",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"ocs",
+								"v2.php",
+								"core",
+								"getapppassword"
+							],
+							"query": [
+								{
+									"key": "format",
+									"value": "json"
+								}
+							]
+						},
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "username",
+									"value": "{{admin_user}}",
+									"type": "string"
+								},
+								{
+									"key": "password",
+									"value": "{{admin_password}}",
+									"type": "string"
+								}
+							]
+						}
+					}
 				},
 				{
 					"name": "Create the project the later requests use",
@@ -1442,7 +1538,7 @@
 									"});",
 									"pm.test(\"the body has the recorded shape\", function () {",
 									"    if (pm.response.code !== 204) { return; }",
-									"    pm.expect((pm.response.headers.get('Content-Type') || '').split(';')[0].trim().toLowerCase()).to.eql(\"application/json\");",
+									"    pm.expect(pm.response.text()).to.eql('');",
 									"});"
 								]
 							}
@@ -1670,7 +1766,7 @@
 									"});",
 									"pm.test(\"the body has the recorded shape\", function () {",
 									"    if (pm.response.code !== 204) { return; }",
-									"    pm.expect((pm.response.headers.get('Content-Type') || '').split(';')[0].trim().toLowerCase()).to.eql(\"application/json\");",
+									"    pm.expect(pm.response.text()).to.eql('');",
 									"});"
 								]
 							}
@@ -1706,7 +1802,7 @@
 									"});",
 									"pm.test(\"the body has the recorded shape\", function () {",
 									"    if (pm.response.code !== 204) { return; }",
-									"    pm.expect((pm.response.headers.get('Content-Type') || '').split(';')[0].trim().toLowerCase()).to.eql(\"application/json\");",
+									"    pm.expect(pm.response.text()).to.eql('');",
 									"});"
 								]
 							}
@@ -1900,7 +1996,7 @@
 									"});",
 									"pm.test(\"the body has the recorded shape\", function () {",
 									"    if (pm.response.code !== 204) { return; }",
-									"    pm.expect((pm.response.headers.get('Content-Type') || '').split(';')[0].trim().toLowerCase()).to.eql(\"application/json\");",
+									"    pm.expect(pm.response.text()).to.eql('');",
 									"});"
 								]
 							}
@@ -1936,7 +2032,7 @@
 									"});",
 									"pm.test(\"the body has the recorded shape\", function () {",
 									"    if (pm.response.code !== 204) { return; }",
-									"    pm.expect((pm.response.headers.get('Content-Type') || '').split(';')[0].trim().toLowerCase()).to.eql(\"application/json\");",
+									"    pm.expect(pm.response.text()).to.eql('');",
 									"});"
 								]
 							}
@@ -2199,7 +2295,7 @@
 									"});",
 									"pm.test(\"the body has the recorded shape\", function () {",
 									"    if (pm.response.code !== 204) { return; }",
-									"    pm.expect((pm.response.headers.get('Content-Type') || '').split(';')[0].trim().toLowerCase()).to.eql(\"application/json\");",
+									"    pm.expect(pm.response.text()).to.eql('');",
 									"});"
 								]
 							}
@@ -2235,7 +2331,7 @@
 									"});",
 									"pm.test(\"the body has the recorded shape\", function () {",
 									"    if (pm.response.code !== 204) { return; }",
-									"    pm.expect((pm.response.headers.get('Content-Type') || '').split(';')[0].trim().toLowerCase()).to.eql(\"application/json\");",
+									"    pm.expect(pm.response.text()).to.eql('');",
 									"});"
 								]
 							}
@@ -2431,7 +2527,7 @@
 									"});",
 									"pm.test(\"the body has the recorded shape\", function () {",
 									"    if (pm.response.code !== 204) { return; }",
-									"    pm.expect((pm.response.headers.get('Content-Type') || '').split(';')[0].trim().toLowerCase()).to.eql(\"application/json\");",
+									"    pm.expect(pm.response.text()).to.eql('');",
 									"});"
 								]
 							}
@@ -2467,7 +2563,7 @@
 									"});",
 									"pm.test(\"the body has the recorded shape\", function () {",
 									"    if (pm.response.code !== 204) { return; }",
-									"    pm.expect((pm.response.headers.get('Content-Type') || '').split(';')[0].trim().toLowerCase()).to.eql(\"application/json\");",
+									"    pm.expect(pm.response.text()).to.eql('');",
 									"});"
 								]
 							}
@@ -2623,7 +2719,7 @@
 									"});",
 									"pm.test(\"the body has the recorded shape\", function () {",
 									"    if (pm.response.code !== 204) { return; }",
-									"    pm.expect((pm.response.headers.get('Content-Type') || '').split(';')[0].trim().toLowerCase()).to.eql(\"application/json\");",
+									"    pm.expect(pm.response.text()).to.eql('');",
 									"});"
 								]
 							}
@@ -2700,6 +2796,21 @@
 						"body": {
 							"mode": "raw",
 							"raw": "{\"userid\": \"newman-cpv-viewer\", \"password\": \"{{cpv_password}}\"}"
+						},
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "username",
+									"value": "{{admin_user}}",
+									"type": "string"
+								},
+								{
+									"key": "password",
+									"value": "{{admin_password}}",
+									"type": "string"
+								}
+							]
 						}
 					},
 					"event": [
@@ -2718,7 +2829,78 @@
 								]
 							}
 						}
-					]
+					],
+					"protocolProfileBehavior": {
+						"disableCookies": true
+					}
+				},
+				{
+					"name": "app password for newman-cpv-viewer",
+					"protocolProfileBehavior": {
+						"disableCookies": true
+					},
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"an app password is issued for newman-cpv-viewer\", function () {",
+									"    pm.response.to.have.status(200);",
+									"    const pw = pm.response.json().ocs.data.apppassword;",
+									"    pm.expect(pw).to.be.a(\"string\").and.not.empty;",
+									"    pm.collectionVariables.set(\"cpv_viewer_token\", pw);",
+									"});"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "OCS-APIRequest",
+								"value": "true"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/ocs/v2.php/core/getapppassword?format=json",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"ocs",
+								"v2.php",
+								"core",
+								"getapppassword"
+							],
+							"query": [
+								{
+									"key": "format",
+									"value": "json"
+								}
+							]
+						},
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "username",
+									"value": "newman-cpv-viewer",
+									"type": "string"
+								},
+								{
+									"key": "password",
+									"value": "{{cpv_password}}",
+									"type": "string"
+								}
+							]
+						}
+					}
 				},
 				{
 					"name": "create user newman-cpv-outsider",
@@ -2740,6 +2922,21 @@
 						"body": {
 							"mode": "raw",
 							"raw": "{\"userid\": \"newman-cpv-outsider\", \"password\": \"{{cpv_password}}\"}"
+						},
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "username",
+									"value": "{{admin_user}}",
+									"type": "string"
+								},
+								{
+									"key": "password",
+									"value": "{{admin_password}}",
+									"type": "string"
+								}
+							]
 						}
 					},
 					"event": [
@@ -2758,7 +2955,78 @@
 								]
 							}
 						}
-					]
+					],
+					"protocolProfileBehavior": {
+						"disableCookies": true
+					}
+				},
+				{
+					"name": "app password for newman-cpv-outsider",
+					"protocolProfileBehavior": {
+						"disableCookies": true
+					},
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"an app password is issued for newman-cpv-outsider\", function () {",
+									"    pm.response.to.have.status(200);",
+									"    const pw = pm.response.json().ocs.data.apppassword;",
+									"    pm.expect(pw).to.be.a(\"string\").and.not.empty;",
+									"    pm.collectionVariables.set(\"cpv_outsider_token\", pw);",
+									"});"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "OCS-APIRequest",
+								"value": "true"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/ocs/v2.php/core/getapppassword?format=json",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"ocs",
+								"v2.php",
+								"core",
+								"getapppassword"
+							],
+							"query": [
+								{
+									"key": "format",
+									"value": "json"
+								}
+							]
+						},
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "username",
+									"value": "newman-cpv-outsider",
+									"type": "string"
+								},
+								{
+									"key": "password",
+									"value": "{{cpv_password}}",
+									"type": "string"
+								}
+							]
+						}
+					}
 				},
 				{
 					"name": "save a view shared with the viewer, claiming someone else as owner",
@@ -2876,7 +3144,7 @@
 								},
 								{
 									"key": "password",
-									"value": "{{cpv_password}}",
+									"value": "{{cpv_viewer_token}}",
 									"type": "string"
 								}
 							]
@@ -2937,7 +3205,7 @@
 								},
 								{
 									"key": "password",
-									"value": "{{cpv_password}}",
+									"value": "{{cpv_outsider_token}}",
 									"type": "string"
 								}
 							]
@@ -3003,7 +3271,7 @@
 								},
 								{
 									"key": "password",
-									"value": "{{cpv_password}}",
+									"value": "{{cpv_viewer_token}}",
 									"type": "string"
 								}
 							]
@@ -3100,7 +3368,7 @@
 									"});",
 									"pm.test(\"the body has the recorded shape\", function () {",
 									"    if (pm.response.code !== 204) { return; }",
-									"    pm.expect((pm.response.headers.get('Content-Type') || '').split(';')[0].trim().toLowerCase()).to.eql(\"application/json\");",
+									"    pm.expect(pm.response.text()).to.eql('');",
 									"});"
 								]
 							}
@@ -3123,7 +3391,22 @@
 								"value": "application/json",
 								"type": "text"
 							}
-						]
+						],
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "username",
+									"value": "{{admin_user}}",
+									"type": "string"
+								},
+								{
+									"key": "password",
+									"value": "{{admin_password}}",
+									"type": "string"
+								}
+							]
+						}
 					},
 					"event": [
 						{
@@ -3139,7 +3422,10 @@
 								]
 							}
 						}
-					]
+					],
+					"protocolProfileBehavior": {
+						"disableCookies": true
+					}
 				},
 				{
 					"name": "remove user newman-cpv-outsider",
@@ -3157,7 +3443,22 @@
 								"value": "application/json",
 								"type": "text"
 							}
-						]
+						],
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "username",
+									"value": "{{admin_user}}",
+									"type": "string"
+								},
+								{
+									"key": "password",
+									"value": "{{admin_password}}",
+									"type": "string"
+								}
+							]
+						}
 					},
 					"event": [
 						{
@@ -3173,7 +3474,10 @@
 								]
 							}
 						}
-					]
+					],
+					"protocolProfileBehavior": {
+						"disableCookies": true
+					}
 				}
 			]
 		},
@@ -3244,6 +3548,21 @@
 						"body": {
 							"mode": "raw",
 							"raw": "{\"userid\": \"newman-fl-outsider\", \"password\": \"{{fl_password}}\"}"
+						},
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "username",
+									"value": "{{admin_user}}",
+									"type": "string"
+								},
+								{
+									"key": "password",
+									"value": "{{admin_password}}",
+									"type": "string"
+								}
+							]
 						}
 					},
 					"event": [
@@ -3262,7 +3581,78 @@
 								]
 							}
 						}
-					]
+					],
+					"protocolProfileBehavior": {
+						"disableCookies": true
+					}
+				},
+				{
+					"name": "app password for newman-fl-outsider",
+					"protocolProfileBehavior": {
+						"disableCookies": true
+					},
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"an app password is issued for newman-fl-outsider\", function () {",
+									"    pm.response.to.have.status(200);",
+									"    const pw = pm.response.json().ocs.data.apppassword;",
+									"    pm.expect(pw).to.be.a(\"string\").and.not.empty;",
+									"    pm.collectionVariables.set(\"fl_outsider_token\", pw);",
+									"});"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "OCS-APIRequest",
+								"value": "true"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/ocs/v2.php/core/getapppassword?format=json",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"ocs",
+								"v2.php",
+								"core",
+								"getapppassword"
+							],
+							"query": [
+								{
+									"key": "format",
+									"value": "json"
+								}
+							]
+						},
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "username",
+									"value": "newman-fl-outsider",
+									"type": "string"
+								},
+								{
+									"key": "password",
+									"value": "{{fl_password}}",
+									"type": "string"
+								}
+							]
+						}
+					}
 				},
 				{
 					"name": "create a task that gets a key",
@@ -3471,7 +3861,7 @@
 								},
 								{
 									"key": "password",
-									"value": "{{fl_password}}",
+									"value": "{{fl_outsider_token}}",
 									"type": "string"
 								}
 							]
@@ -3533,7 +3923,7 @@
 									"pm.test('removed', function () { pm.expect(pm.response.code).to.be.oneOf([200, 204]); });",
 									"pm.test(\"the body has the recorded shape\", function () {",
 									"    if (pm.response.code !== 204) { return; }",
-									"    pm.expect((pm.response.headers.get('Content-Type') || '').split(';')[0].trim().toLowerCase()).to.eql(\"application/json\");",
+									"    pm.expect(pm.response.text()).to.eql('');",
 									"});"
 								]
 							}
@@ -3567,7 +3957,7 @@
 									"pm.test('removed', function () { pm.expect(pm.response.code).to.be.oneOf([200, 204]); });",
 									"pm.test(\"the body has the recorded shape\", function () {",
 									"    if (pm.response.code !== 204) { return; }",
-									"    pm.expect((pm.response.headers.get('Content-Type') || '').split(';')[0].trim().toLowerCase()).to.eql(\"application/json\");",
+									"    pm.expect(pm.response.text()).to.eql('');",
 									"});"
 								]
 							}
@@ -3590,7 +3980,22 @@
 								"value": "application/json",
 								"type": "text"
 							}
-						]
+						],
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "username",
+									"value": "{{admin_user}}",
+									"type": "string"
+								},
+								{
+									"key": "password",
+									"value": "{{admin_password}}",
+									"type": "string"
+								}
+							]
+						}
 					},
 					"event": [
 						{
@@ -3606,7 +4011,10 @@
 								]
 							}
 						}
-					]
+					],
+					"protocolProfileBehavior": {
+						"disableCookies": true
+					}
 				}
 			]
 		},
@@ -3636,7 +4044,22 @@
 								"type": "text"
 							}
 						],
-						"description": "The app password the API client authenticates with from here on."
+						"description": "The app password the API client authenticates with from here on.",
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "username",
+									"value": "{{admin_user}}",
+									"type": "string"
+								},
+								{
+									"key": "password",
+									"value": "{{admin_password}}",
+									"type": "string"
+								}
+							]
+						}
 					},
 					"event": [
 						{
@@ -3653,7 +4076,10 @@
 								]
 							}
 						}
-					]
+					],
+					"protocolProfileBehavior": {
+						"disableCookies": true
+					}
 				},
 				{
 					"name": "Create a task with the app password",
@@ -3859,6 +4285,21 @@
 						"body": {
 							"mode": "raw",
 							"raw": "{\"userid\": \"plb-outsider\", \"password\": \"Plb-outsider-{{admin_password}}-2026!\"}"
+						},
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "username",
+									"value": "{{admin_user}}",
+									"type": "string"
+								},
+								{
+									"key": "password",
+									"value": "{{admin_password}}",
+									"type": "string"
+								}
+							]
 						}
 					},
 					"event": [
@@ -3874,7 +4315,78 @@
 								]
 							}
 						}
-					]
+					],
+					"protocolProfileBehavior": {
+						"disableCookies": true
+					}
+				},
+				{
+					"name": "app password for plb-outsider",
+					"protocolProfileBehavior": {
+						"disableCookies": true
+					},
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"an app password is issued for plb-outsider\", function () {",
+									"    pm.response.to.have.status(200);",
+									"    const pw = pm.response.json().ocs.data.apppassword;",
+									"    pm.expect(pw).to.be.a(\"string\").and.not.empty;",
+									"    pm.collectionVariables.set(\"plb_outsider_token\", pw);",
+									"});"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "OCS-APIRequest",
+								"value": "true"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/ocs/v2.php/core/getapppassword?format=json",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"ocs",
+								"v2.php",
+								"core",
+								"getapppassword"
+							],
+							"query": [
+								{
+									"key": "format",
+									"value": "json"
+								}
+							]
+						},
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "username",
+									"value": "plb-outsider",
+									"type": "string"
+								},
+								{
+									"key": "password",
+									"value": "Plb-outsider-{{admin_password}}-2026!",
+									"type": "string"
+								}
+							]
+						}
+					}
 				},
 				{
 					"name": "A non-member's list holds no task of the project",
@@ -3908,7 +4420,7 @@
 								},
 								{
 									"key": "password",
-									"value": "Plb-outsider-{{admin_password}}-2026!",
+									"value": "{{plb_outsider_token}}",
 									"type": "string"
 								}
 							]
@@ -3971,7 +4483,7 @@
 									"});",
 									"pm.test(\"the body has the recorded shape\", function () {",
 									"    if (pm.response.code !== 204) { return; }",
-									"    pm.expect((pm.response.headers.get('Content-Type') || '').split(';')[0].trim().toLowerCase()).to.eql(\"application/json\");",
+									"    pm.expect(pm.response.text()).to.eql('');",
 									"});"
 								]
 							}
@@ -3999,7 +4511,22 @@
 								"value": "application/json",
 								"type": "text"
 							}
-						]
+						],
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "username",
+									"value": "{{admin_user}}",
+									"type": "string"
+								},
+								{
+									"key": "password",
+									"value": "{{admin_password}}",
+									"type": "string"
+								}
+							]
+						}
 					},
 					"event": [
 						{
@@ -4019,7 +4546,10 @@
 								]
 							}
 						}
-					]
+					],
+					"protocolProfileBehavior": {
+						"disableCookies": true
+					}
 				},
 				{
 					"name": "Revoke the app password",
@@ -4152,6 +4682,21 @@
 						"body": {
 							"mode": "raw",
 							"raw": "{\"userid\": \"newman-pex-member\", \"password\": \"{{pex_password}}\"}"
+						},
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "username",
+									"value": "{{admin_user}}",
+									"type": "string"
+								},
+								{
+									"key": "password",
+									"value": "{{admin_password}}",
+									"type": "string"
+								}
+							]
 						}
 					},
 					"event": [
@@ -4170,7 +4715,78 @@
 								]
 							}
 						}
-					]
+					],
+					"protocolProfileBehavior": {
+						"disableCookies": true
+					}
+				},
+				{
+					"name": "app password for newman-pex-member",
+					"protocolProfileBehavior": {
+						"disableCookies": true
+					},
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"an app password is issued for newman-pex-member\", function () {",
+									"    pm.response.to.have.status(200);",
+									"    const pw = pm.response.json().ocs.data.apppassword;",
+									"    pm.expect(pw).to.be.a(\"string\").and.not.empty;",
+									"    pm.collectionVariables.set(\"pex_member_token\", pw);",
+									"});"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "OCS-APIRequest",
+								"value": "true"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/ocs/v2.php/core/getapppassword?format=json",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"ocs",
+								"v2.php",
+								"core",
+								"getapppassword"
+							],
+							"query": [
+								{
+									"key": "format",
+									"value": "json"
+								}
+							]
+						},
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "username",
+									"value": "newman-pex-member",
+									"type": "string"
+								},
+								{
+									"key": "password",
+									"value": "{{pex_password}}",
+									"type": "string"
+								}
+							]
+						}
+					}
 				},
 				{
 					"name": "create user newman-pex-manager",
@@ -4192,6 +4808,21 @@
 						"body": {
 							"mode": "raw",
 							"raw": "{\"userid\": \"newman-pex-manager\", \"password\": \"{{pex_password}}\"}"
+						},
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "username",
+									"value": "{{admin_user}}",
+									"type": "string"
+								},
+								{
+									"key": "password",
+									"value": "{{admin_password}}",
+									"type": "string"
+								}
+							]
 						}
 					},
 					"event": [
@@ -4210,7 +4841,78 @@
 								]
 							}
 						}
-					]
+					],
+					"protocolProfileBehavior": {
+						"disableCookies": true
+					}
+				},
+				{
+					"name": "app password for newman-pex-manager",
+					"protocolProfileBehavior": {
+						"disableCookies": true
+					},
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"an app password is issued for newman-pex-manager\", function () {",
+									"    pm.response.to.have.status(200);",
+									"    const pw = pm.response.json().ocs.data.apppassword;",
+									"    pm.expect(pw).to.be.a(\"string\").and.not.empty;",
+									"    pm.collectionVariables.set(\"pex_manager_token\", pw);",
+									"});"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "OCS-APIRequest",
+								"value": "true"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/ocs/v2.php/core/getapppassword?format=json",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"ocs",
+								"v2.php",
+								"core",
+								"getapppassword"
+							],
+							"query": [
+								{
+									"key": "format",
+									"value": "json"
+								}
+							]
+						},
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "username",
+									"value": "newman-pex-manager",
+									"type": "string"
+								},
+								{
+									"key": "password",
+									"value": "{{pex_password}}",
+									"type": "string"
+								}
+							]
+						}
+					}
 				},
 				{
 					"name": "create a project with a member and a manager",
@@ -4281,7 +4983,7 @@
 								},
 								{
 									"key": "password",
-									"value": "{{pex_password}}",
+									"value": "{{pex_member_token}}",
 									"type": "string"
 								}
 							]
@@ -4336,7 +5038,7 @@
 								},
 								{
 									"key": "password",
-									"value": "{{pex_password}}",
+									"value": "{{pex_manager_token}}",
 									"type": "string"
 								}
 							]
@@ -4391,7 +5093,7 @@
 								},
 								{
 									"key": "password",
-									"value": "{{pex_password}}",
+									"value": "{{pex_manager_token}}",
 									"type": "string"
 								}
 							]
@@ -4452,7 +5154,7 @@
 									"pm.test('removed', function () { pm.expect(pm.response.code).to.be.oneOf([200, 204, 404]); });",
 									"pm.test(\"the body has the recorded shape\", function () {",
 									"    if (pm.response.code !== 204) { return; }",
-									"    pm.expect((pm.response.headers.get('Content-Type') || '').split(';')[0].trim().toLowerCase()).to.eql(\"application/json\");",
+									"    pm.expect(pm.response.text()).to.eql('');",
 									"});"
 								]
 							}
@@ -4475,7 +5177,22 @@
 								"value": "application/json",
 								"type": "text"
 							}
-						]
+						],
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "username",
+									"value": "{{admin_user}}",
+									"type": "string"
+								},
+								{
+									"key": "password",
+									"value": "{{admin_password}}",
+									"type": "string"
+								}
+							]
+						}
 					},
 					"event": [
 						{
@@ -4491,7 +5208,10 @@
 								]
 							}
 						}
-					]
+					],
+					"protocolProfileBehavior": {
+						"disableCookies": true
+					}
 				},
 				{
 					"name": "remove user newman-pex-manager",
@@ -4509,7 +5229,22 @@
 								"value": "application/json",
 								"type": "text"
 							}
-						]
+						],
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "username",
+									"value": "{{admin_user}}",
+									"type": "string"
+								},
+								{
+									"key": "password",
+									"value": "{{admin_password}}",
+									"type": "string"
+								}
+							]
+						}
 					},
 					"event": [
 						{
@@ -4525,7 +5260,10 @@
 								]
 							}
 						}
-					]
+					],
+					"protocolProfileBehavior": {
+						"disableCookies": true
+					}
 				}
 			]
 		},
@@ -4931,7 +5669,7 @@
 									"});",
 									"pm.test(\"the body has the recorded shape\", function () {",
 									"    if (pm.response.code !== 204) { return; }",
-									"    pm.expect((pm.response.headers.get('Content-Type') || '').split(';')[0].trim().toLowerCase()).to.eql(\"application/json\");",
+									"    pm.expect(pm.response.text()).to.eql('');",
 									"});"
 								]
 							}
@@ -4967,7 +5705,7 @@
 									"});",
 									"pm.test(\"the body has the recorded shape\", function () {",
 									"    if (pm.response.code !== 204) { return; }",
-									"    pm.expect((pm.response.headers.get('Content-Type') || '').split(';')[0].trim().toLowerCase()).to.eql(\"application/json\");",
+									"    pm.expect(pm.response.text()).to.eql('');",
 									"});"
 								]
 							}
@@ -5003,12 +5741,82 @@
 									"});",
 									"pm.test(\"the body has the recorded shape\", function () {",
 									"    if (pm.response.code !== 204) { return; }",
-									"    pm.expect((pm.response.headers.get('Content-Type') || '').split(';')[0].trim().toLowerCase()).to.eql(\"application/json\");",
+									"    pm.expect(pm.response.text()).to.eql('');",
 									"});"
 								]
 							}
 						}
 					]
+				}
+			]
+		},
+		{
+			"name": "Teardown",
+			"item": [
+				{
+					"name": "revoke the app password of the admin",
+					"protocolProfileBehavior": {
+						"disableCookies": true
+					},
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"answers 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "OCS-APIRequest",
+								"value": "true"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/ocs/v2.php/core/apppassword?format=json",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"ocs",
+								"v2.php",
+								"core",
+								"apppassword"
+							],
+							"query": [
+								{
+									"key": "format",
+									"value": "json"
+								}
+							]
+						},
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "username",
+									"value": "{{admin_user}}",
+									"type": "string"
+								},
+								{
+									"key": "password",
+									"value": "{{admin_token}}",
+									"type": "string"
+								}
+							]
+						}
+					}
 				}
 			]
 		}

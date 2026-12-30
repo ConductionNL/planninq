@@ -9,9 +9,9 @@
 			"source": "tree",
 			"from": "the class constant LABEL_SOURCE"
 		},
-		"lib/Portal/PortalManifestWords.php::translate::$value": {
+		"lib/Portal/PortalManifestWords.php::translateEntry::$value": {
 			"source": "tree",
-			"from": "the label and group literals of PortalContributionProvider's CLIENT_MANIFEST"
+			"from": "the label, group, subtitleTemplate, titleTemplate and emptyLabel literals of PortalContributionProvider's CLIENT_MANIFEST"
 		},
 		"lib/Portal/PortalManifestWords.php::translateValues::$name": {
 			"source": "tree",

@@ -47,6 +47,7 @@ use Psr\Log\LoggerInterface;
 #[UsesClass(\OCA\Planninq\Service\CreationPolicyService::class)]
 #[UsesClass(\OCA\Planninq\Service\DefaultViewPreferenceService::class)]
 #[UsesClass(\OCA\Planninq\Service\DueReminderWindowService::class)]
+#[UsesClass(\OCA\Planninq\Service\PersonalPreferenceWriter::class)]
 #[UsesClass(\OCA\Planninq\Service\ProjectPolicySchemaService::class)]
 #[UsesClass(\OCA\Planninq\Service\RunningTimerPreferenceService::class)]
 #[UsesClass(\OCA\Planninq\Service\SettingValueValidator::class)]

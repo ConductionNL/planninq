@@ -107,8 +107,8 @@ class ClientProjectDocuments {
 				continue;
 			}
 
-			$node = ($files[(string)($document['file'] ?? '')] ?? null);
-			if ($node === null || trim((string)($document['title'] ?? '')) === '') {
+			$node = self::listedFile(document: $document, files: $files);
+			if ($node === null) {
 				continue;
 			}
 
@@ -117,6 +117,22 @@ class ClientProjectDocuments {
 
 		return $entries;
 	}//end forProject()
+
+	/**
+	 * The attached file a list entry names, or null when the file is missing or the entry has no title.
+	 *
+	 * @param array<string, mixed>  $document The list entry.
+	 * @param array<string, object> $files    The project's attached files by name.
+	 *
+	 * @return object|null
+	 */
+	private static function listedFile(array $document, array $files): ?object {
+		if (trim((string)($document['title'] ?? '')) === '') {
+			return null;
+		}
+
+		return ($files[(string)($document['file'] ?? '')] ?? null);
+	}//end listedFile()
 
 	/**
 	 * One entry: the file's id is the entry's id, so a renamed title keeps its link.
@@ -264,11 +280,22 @@ class ClientProjectDocuments {
 
 		$byName = [];
 		foreach ((array)$nodes as $node) {
-			if (is_object($node) === true && method_exists($node, 'getName') === true && method_exists($node, 'getId') === true) {
+			if (self::isFileNode(node: $node) === true) {
 				$byName[(string)$node->getName()] = $node;
 			}
 		}
 
 		return $byName;
 	}//end filesByName()
+
+	/**
+	 * Whether a node from the file service is a file with a name and an id.
+	 *
+	 * @param mixed $node The node.
+	 *
+	 * @return bool
+	 */
+	private static function isFileNode(mixed $node): bool {
+		return is_object($node) === true && method_exists($node, 'getName') === true && method_exists($node, 'getId') === true;
+	}//end isFileNode()
 }//end class

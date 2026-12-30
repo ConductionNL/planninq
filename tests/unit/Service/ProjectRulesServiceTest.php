@@ -74,6 +74,18 @@ class ProjectRulesServiceTest extends TestCase {
 	}//end testAReferenceObjectInTheChainIsFollowed()
 
 	/**
+	 * A project cannot be its own parent; a project being created cannot close a loop.
+	 *
+	 * @return void
+	 */
+	public function testAProjectIsNotItsOwnParent(): void {
+		$rules = $this->rules(projects: ['par' => ['parent' => ['id' => 'p']]]);
+
+		$this->assertSame(ProjectRulesService::CYCLE, $rules->refusal(projectId: 'p', parentId: 'p'));
+		$this->assertNull($rules->refusal(projectId: '', parentId: 'par'));
+	}//end testAProjectIsNotItsOwnParent()
+
+	/**
 	 * The owner and anyone on a reader list read a project; others do not.
 	 *
 	 * @return void
@@ -82,11 +94,25 @@ class ProjectRulesServiceTest extends TestCase {
 		$rules   = $this->rules();
 		$project = ['owner' => 'olga', 'members' => ['mo'], 'viewers' => ['vera'], 'viewerGroups' => ['auditors']];
 
-		$this->assertTrue($rules->readableBy(project: $project, uid: 'olga', groupIds: []));
-		$this->assertTrue($rules->readableBy(project: $project, uid: 'mo', groupIds: []));
-		$this->assertTrue($rules->readableBy(project: $project, uid: 'vera', groupIds: []));
-		$this->assertTrue($rules->readableBy(project: $project, uid: 'ann', groupIds: ['auditors']));
-		$this->assertFalse($rules->readableBy(project: $project, uid: 'eve', groupIds: ['staff']));
-		$this->assertFalse($rules->readableBy(project: ['owner' => ''], uid: '', groupIds: []));
+		$this->assertTrue($rules->readableBy(project: $project, reader: ['uid' => 'olga', 'groupIds' => []]));
+		$this->assertTrue($rules->readableBy(project: $project, reader: ['uid' => 'mo', 'groupIds' => []]));
+		$this->assertTrue($rules->readableBy(project: $project, reader: ['uid' => 'vera', 'groupIds' => []]));
+		$this->assertTrue($rules->readableBy(project: $project, reader: ['uid' => 'ann', 'groupIds' => ['auditors']]));
+		$this->assertFalse($rules->readableBy(project: $project, reader: ['uid' => 'eve', 'groupIds' => ['staff']]));
+		$this->assertFalse($rules->readableBy(project: ['owner' => ''], reader: ['uid' => '', 'groupIds' => []]));
 	}//end testOwnersAndListedPeopleRead()
+
+	/**
+	 * A key no field defines is refused, unless it keeps the value already stored under it.
+	 *
+	 * @return void
+	 */
+	public function testAnUndefinedFieldIsRefusedUnlessItIsStoredUnchanged(): void {
+		$rules = $this->rules();
+
+		$this->assertSame('There is no project field "colour".', $rules->problem(values: ['colour' => 'red']));
+		$this->assertNull($rules->problem(values: ['colour' => 'red'], stored: ['colour' => 'red']));
+		$this->assertSame('There is no project field "colour".', $rules->problem(values: ['colour' => 'blue'], stored: ['colour' => 'red']));
+		$this->assertSame('There is no project field "size".', $rules->problem(values: ['colour' => 'red', 'size' => 3], stored: ['colour' => 'red']));
+	}//end testAnUndefinedFieldIsRefusedUnlessItIsStoredUnchanged()
 }//end class
