@@ -26,7 +26,7 @@ use PHPUnit\Framework\TestCase;
  * The card moves, the lane order and the lane removal of BoardOrderService, over fake membership and support.
  */
 #[CoversClass(BoardOrderService::class)]
-class BoardOrderServiceTest extends TestCase {
+class BoardOrderServiceCasesTest extends TestCase {
 
 	/**
 	 * The membership double.

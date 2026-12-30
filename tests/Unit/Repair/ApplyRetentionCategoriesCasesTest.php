@@ -23,7 +23,7 @@ use PHPUnit\Framework\TestCase;
  * The warning of ApplyRetentionCategories.
  */
 #[CoversClass(ApplyRetentionCategories::class)]
-class ApplyRetentionCategoriesTest extends TestCase {
+class ApplyRetentionCategoriesCasesTest extends TestCase {
 
 	/**
 	 * A written pick gives no warning.

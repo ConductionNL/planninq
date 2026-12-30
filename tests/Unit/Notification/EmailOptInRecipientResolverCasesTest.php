@@ -22,7 +22,7 @@ use PHPUnit\Framework\TestCase;
 /**
  * A task's assignee gets mail only when they switched email on, did not switch the matching in-app kind off, and have an address.
  */
-class EmailOptInRecipientResolverTest extends TestCase {
+class EmailOptInRecipientResolverCasesTest extends TestCase {
 
 	/**
 	 * Per-user config values the test hands out, keyed by setting.

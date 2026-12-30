@@ -25,7 +25,7 @@ use PHPUnit\Framework\TestCase;
  * Pins which register slugs may be renamed, which are refused and how the IN clause is built.
  */
 #[CoversClass(\OCA\Planninq\Repair\MigrateRegisterSlugDecisions::class)]
-class MigrateRegisterSlugDecisionsTest extends TestCase {
+class MigrateRegisterSlugDecisionsCasesTest extends TestCase {
 
 	/**
 	 * A register that holds the old slug and not the new one is renamed.

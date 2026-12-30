@@ -28,7 +28,7 @@ use PHPUnit\Framework\TestCase;
  * The account lookup, the automatic reply and the task link of MailCorrespondent.
  */
 #[CoversClass(MailCorrespondent::class)]
-class MailCorrespondentTest extends TestCase {
+class MailCorrespondentCasesTest extends TestCase {
 
 	/**
 	 * A user manager that finds the given users for any address.
