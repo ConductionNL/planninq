@@ -27,6 +27,7 @@ declare(strict_types=1);
 
 namespace OCA\Planninq\Service;
 
+use DateTimeImmutable;
 /**
  * Mutable state of one copy, owned by ProjectCopyService.
  *
@@ -81,8 +82,10 @@ final class ProjectCopyRun {
 	 *
 	 * @param object               $objectService OpenRegister's ObjectService.
 	 * @param string               $sourceId      The project copied.
-	 * @param array<string, mixed> $plan          `parts` (which parts to copy), `shiftDays` (days to move
-	 *                                            dates by; null copies no dates) and `identity` (title, key, owner).
+	 * @param array<string, mixed> $plan          `parts` (which parts to copy), `starts` (the source's and the
+	 *                                            requested start date, from which the shift is worked out) or
+	 *                                            `shiftDays` (days to move dates by; null copies no dates), and
+	 *                                            `identity` (title, key, owner).
 	 */
 	public function __construct(
 		public readonly object $objectService,
@@ -90,9 +93,26 @@ final class ProjectCopyRun {
 		array $plan,
 	) {
 		$this->parts     = (array)($plan['parts'] ?? []);
-		$this->shiftDays = $plan['shiftDays'] ?? null;
+		$starts          = (array)($plan['starts'] ?? []);
+		$this->shiftDays = $this->shiftOf(plan: $plan, starts: $starts);
 		$this->identity  = (array)($plan['identity'] ?? []) + ['title' => '', 'key' => '', 'owner' => ''];
 	}//end __construct()
+
+	/**
+	 * The days to shift by: worked out from the two starts when given, else as planned.
+	 *
+	 * @param array<string,mixed>  $plan   The copy plan.
+	 * @param array<string,string> $starts The source's and the requested start date, or empty.
+	 *
+	 * @return int|null
+	 */
+	private function shiftOf(array $plan, array $starts): ?int {
+		if ($starts === []) {
+			return ($plan['shiftDays'] ?? null);
+		}
+
+		return self::shiftDays(sourceStart: (string)($starts['source'] ?? ''), newStart: (string)($starts['new'] ?? ''));
+	}//end shiftOf()
 
 	/**
 	 * Dates moved by the copy's shift, as Y-m-d; every field null when dates are not copied.
@@ -114,6 +134,73 @@ final class ProjectCopyRun {
 
 		return $shifted;
 	}//end shifted()
+
+	/**
+	 * The valid date fields of a row, as days.
+	 *
+	 * @param array<int,string>   $fields The schema's date fields.
+	 * @param array<string,mixed> $data   The source row.
+	 *
+	 * @return array<string,DateTimeImmutable>
+	 *
+	 * @spec openspec/changes/archive/2026-11-24-projects-templates-shared-workflow/tasks.md#task-1.2
+	 */
+	public function datesOf(array $fields, array $data): array {
+		$dates = [];
+		foreach ($fields as $field) {
+			$day = self::day(value: (string)($data[$field] ?? ''));
+			if ($day !== null) {
+				$dates[$field] = $day;
+			}
+		}
+
+		return $dates;
+	}//end datesOf()
+
+	/**
+	 * Days to move every date by, or null to copy no dates.
+	 *
+	 * Without a new start date dates are kept; a source without a start date
+	 * has nothing to measure from, so its dates are not copied (design, risks).
+	 *
+	 * @param string $sourceStart The source's start date.
+	 * @param string $newStart    The requested start date.
+	 *
+	 * @return int|null
+	 *
+	 * @spec openspec/changes/archive/2026-11-24-projects-templates-shared-workflow/tasks.md#task-1.2
+	 */
+	public static function shiftDays(string $sourceStart, string $newStart): ?int {
+		if ($newStart === '') {
+			return 0;
+		}
+
+		$from = self::day(value: $sourceStart);
+		$to   = self::day(value: $newStart);
+		if ($from === null || $to === null) {
+			return null;
+		}
+
+		return (int)$from->diff($to)->format('%r%a');
+	}//end shiftDays()
+
+	/**
+	 * A `YYYY-MM-DD` as a day, or null.
+	 *
+	 * @param string $value The date.
+	 *
+	 * @return DateTimeImmutable|null
+	 *
+	 * @spec openspec/changes/archive/2026-11-24-adopt-cnapproot-manifest-shell/tasks.md#task-5.1
+	 */
+	public static function day(string $value): ?DateTimeImmutable {
+		$day = date_create_immutable_from_format('!Y-m-d', $value);
+		if ($day === false || $day->format('Y-m-d') !== $value) {
+			return null;
+		}
+
+		return $day;
+	}//end day()
 
 	/**
 	 * Merge fields into objects of the copy in one bulk write, where OpenRegister has one.
