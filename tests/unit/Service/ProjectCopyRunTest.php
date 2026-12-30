@@ -29,7 +29,9 @@ namespace OCA\Planninq\Tests\Unit\Service;
 
 use DateTimeImmutable;
 use OCA\Planninq\Service\ProjectCopyRun;
+use OCA\Planninq\Service\RandomUuid;
 use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\UsesClass;
 use PHPUnit\Framework\TestCase;
 use stdClass;
 
@@ -38,6 +40,7 @@ use stdClass;
  * @spec openspec/changes/archive/2026-11-24-projects-templates-shared-workflow/tasks.md#task-1.2
  */
 #[CoversClass(\OCA\Planninq\Service\ProjectCopyRun::class)]
+#[UsesClass(RandomUuid::class)]
 class ProjectCopyRunTest extends TestCase {
 
 	/**
