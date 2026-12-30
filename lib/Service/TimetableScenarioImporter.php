@@ -177,26 +177,53 @@ class TimetableScenarioImporter {
 		$counts  = [];
 		$week    = ['lessons' => [], 'rooms' => [], 'placements' => [], 'unplaced' => []];
 		foreach ($sessions as $session) {
-			$group    = (string)($session['groupReference'] ?? ($session['cohortId'] ?? ''));
-			$subject  = (string)($session['subject'] ?? '');
-			$activity = $group.':'.$subject;
-			$counts[$activity] = (($counts[$activity] ?? 0) + 1);
-			$key  = $activity.':'.$counts[$activity];
-			$slot = $this->slotOf(session: $session, periods: $periods);
-			$room = (string)($session['roomReference'] ?? '');
-			$week['lessons'][]    = $this->lessonRow(session: $session, lesson: compact('group', 'subject', 'key') + ['length' => ($slot['length'] ?? 1)]);
+			$lesson = $this->identified(session: $session, counts: $counts);
+			$slot   = $this->slotOf(session: $session, periods: $periods);
+			$room   = (string)($session['roomReference'] ?? '');
+			$week['lessons'][]    = $this->lessonRow(session: $session, lesson: $lesson + ['length' => ($slot['length'] ?? 1)]);
 			$week['rooms'][$room] = ['reference' => $room, 'capacity' => 0, 'type' => ''];
-			if ($slot === null) {
-				$week['unplaced'][] = ['lesson' => $key, 'wish' => null, 'reason' => 'offGrid'];
-				continue;
-			}
-
-			$week['placements'][] = ['lesson' => $key, 'period' => $slot['period'], 'room' => $room];
-		}//end foreach
+			$this->placed(week: $week, slot: $slot, lessonKey: $lesson['key'], room: $room);
+		}
 
 		$week['rooms'] = array_values($week['rooms']);
 		return $week;
 	}//end weekOf()
+
+	/**
+	 * The group, subject and unique key of a lesson; the key counts the lessons of one activity.
+	 *
+	 * @param array<string,mixed> $session The stored lesson.
+	 * @param array<string,int>   $counts  The lessons seen per activity so far (by reference).
+	 *
+	 * @return array{group: string, subject: string, key: string}
+	 */
+	private function identified(array $session, array &$counts): array {
+		$group    = (string)($session['groupReference'] ?? ($session['cohortId'] ?? ''));
+		$subject  = (string)($session['subject'] ?? '');
+		$activity = $group.':'.$subject;
+		$counts[$activity] = (($counts[$activity] ?? 0) + 1);
+
+		return ['group' => $group, 'subject' => $subject, 'key' => $activity.':'.$counts[$activity]];
+	}//end identified()
+
+	/**
+	 * Record a lesson as placed, or as unplaced with the reason `offGrid` when it has no period.
+	 *
+	 * @param array<string,mixed>      $week      The week being built (by reference).
+	 * @param array<string,mixed>|null $slot      The lesson's period and length, or null.
+	 * @param string                   $lessonKey The lesson's unique key.
+	 * @param string                   $room      The room reference.
+	 *
+	 * @return void
+	 */
+	private function placed(array &$week, ?array $slot, string $lessonKey, string $room): void {
+		if ($slot === null) {
+			$week['unplaced'][] = ['lesson' => $lessonKey, 'wish' => null, 'reason' => 'offGrid'];
+			return;
+		}
+
+		$week['placements'][] = ['lesson' => $lessonKey, 'period' => $slot['period'], 'room' => $room];
+	}//end placed()
 
 	/**
 	 * One lesson row of a week, as the timetable input reads it.
