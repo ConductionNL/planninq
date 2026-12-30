@@ -11,6 +11,8 @@ The portfolio overview MUST list, for a chosen portfolio, every project in it th
 
 #### Scenario: A portfolio manager opens the overview
 
+@e2e portfolio-overview::a-portfolio-manager-opens-the-overview tests/e2e/portfolio-status.spec.ts "a portfolio manager opens the overview, and the roll-up of a portfolio"
+
 - **GIVEN** a portfolio manager of "Ruimte", which holds three projects, one of them completed, and the manager is a member of none
 - **WHEN** the manager opens the portfolio overview at /portfolio/status and picks "Ruimte"
 - **THEN** all three projects are listed with their lifecycle status, progress and dates
@@ -21,6 +23,8 @@ The portfolio overview MUST list, for a chosen portfolio, every project in it th
 Above the list, the overview MUST show for each aspect how many projects are on track, at risk and off track, and the portfolio's state for that aspect, which is the worst state among its projects. Projects without a report MUST be counted apart as "No report". A report older than the reporting period MUST be marked out of date. Tier: Enterprise (docs/FEATURES.md has no row; tender 365739 requirements 4020 and 64437).
 
 #### Scenario: The roll-up of a portfolio
+
+@e2e portfolio-overview::the-roll-up-of-a-portfolio tests/e2e/portfolio-status.spec.ts "a portfolio manager opens the overview, and the roll-up of a portfolio"
 
 - **GIVEN** the portfolio "Ruimte" with four projects: two report money on track, one reports money off track, and one has no report
 - **WHEN** a portfolio manager opens /portfolio/status for "Ruimte"

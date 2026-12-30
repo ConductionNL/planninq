@@ -33,12 +33,18 @@ the current user is a member of, each navigating to that project's existing
 kanban board without duplicating the board component.
 
 #### Scenario: Open a board from the index
+
+@e2e portfolio-dashboard-pmo::open-a-board-from-the-index tests/e2e/boards-index.spec.ts "the Boards index lists the projects the user is a member of, not the others, and a card opens that project's board"
+
 - GIVEN the current user is a member of a project
 - WHEN the user opens the Boards index and activates that project's card
 - THEN the system MUST navigate to `/projects/:id` (the existing
   `ProjectBoard`)
 
 #### Scenario: Only member projects are listed
+
+@e2e portfolio-dashboard-pmo::only-member-projects-are-listed tests/e2e/boards-index.spec.ts "the Boards index lists the projects the user is a member of, not the others, and a card opens that project's board"
+
 - GIVEN the current user is a member of some projects but not others
 - WHEN the Boards index loads
 - THEN it MUST list only the projects the user is a member of
@@ -49,6 +55,9 @@ The system MUST provide a Portfolio landing page that hosts the
 capacity-planning MVP summary.
 
 #### Scenario: View the portfolio landing
+
+@e2e portfolio-dashboard-pmo::view-the-portfolio-landing tests/e2e/portfolio-landing.spec.ts "the Portfolio landing renders the capacity summary of the user's projects"
+
 - GIVEN the current user is a member of one or more projects
 - WHEN the user opens the Portfolio view
 - THEN the system MUST render the per-project capacity summary defined in
