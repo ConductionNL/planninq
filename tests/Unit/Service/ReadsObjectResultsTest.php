@@ -82,7 +82,7 @@ class ReadsObjectResultsTest extends TestCase {
 	 */
 	#[DataProvider('answers')]
 	public function testAnAnswerBecomesAListOfRows(mixed $answer, array $expected): void {
-		$this->assertSame(expected: $expected, actual: $this->host()->rows(results: $answer));
+		$this->assertSame($expected, $this->host()->rows(results: $answer));
 	}//end testAnAnswerBecomesAListOfRows()
 
 	/**
@@ -104,9 +104,9 @@ class ReadsObjectResultsTest extends TestCase {
 		};
 		$host = $this->host();
 
-		$this->assertSame(expected: ['title' => 'Sprint'], actual: $host->data(row: $entity));
-		$this->assertSame(expected: ['title' => 'Plan'], actual: $host->data(row: ['title' => 'Plan']));
-		$this->assertSame(expected: [], actual: $host->data(row: new \stdClass()));
-		$this->assertSame(expected: [], actual: $host->data(row: 'text'));
+		$this->assertSame(['title' => 'Sprint'], $host->data(row: $entity));
+		$this->assertSame(['title' => 'Plan'], $host->data(row: ['title' => 'Plan']));
+		$this->assertSame([], $host->data(row: new \stdClass()));
+		$this->assertSame([], $host->data(row: 'text'));
 	}//end testARowGivesItsData()
 }//end class
