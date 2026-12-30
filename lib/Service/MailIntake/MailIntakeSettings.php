@@ -208,6 +208,20 @@ class MailIntakeSettings {
 			self::ENABLED, self::REQUIRE_AUTH => self::flag(value: $value),
 			self::PORT => self::wholeNumber(value: $value, min: 1, max: 65535),
 			self::SIZE_LIMIT_MB => self::wholeNumber(value: $value, min: 1, max: 100),
+			default => self::validatedText(key: $key, value: $value),
+		};
+	}//end validated()
+
+	/**
+	 * A submitted text setting normalised for storage, or null when it is invalid.
+	 *
+	 * @param string $key   The key.
+	 * @param string $value The submitted value, as plain text.
+	 *
+	 * @return string|null
+	 */
+	private static function validatedText(string $key, string $value): ?string {
+		return match ($key) {
 			self::ENCRYPTION => self::oneOf(value: strtolower($value), allowed: ['ssl', 'tls', 'none']),
 			self::HOST => self::matching(value: $value, pattern: '/^([A-Za-z0-9]([A-Za-z0-9.-]{0,251}[A-Za-z0-9])?)?$/'),
 			self::ADDRESS => self::address(value: $value),
@@ -215,7 +229,7 @@ class MailIntakeSettings {
 			self::FOLDER => self::matching(value: $value, pattern: '/^.{1,255}$/su'),
 			default => null,
 		};
-	}//end validated()
+	}//end validatedText()
 
 	/**
 	 * A submitted value as trimmed text: a boolean as 1 or 0, nothing for a

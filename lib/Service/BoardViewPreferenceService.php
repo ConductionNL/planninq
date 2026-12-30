@@ -94,13 +94,25 @@ class BoardViewPreferenceService {
 
 		$views = [];
 		foreach ($decoded as $projectId => $view) {
-			if (is_string($projectId) === true && $projectId !== '' && is_array($view) === true) {
+			if (self::isProjectView(projectId: $projectId, view: $view) === true) {
 				$views[$projectId] = $this->normalise(view: $view);
 			}
 		}
 
 		return $views;
 	}//end views()
+
+	/**
+	 * Whether a stored entry is a view of a named project: a non-empty project id with an array view.
+	 *
+	 * @param mixed $projectId The stored key.
+	 * @param mixed $view      The stored view.
+	 *
+	 * @return bool
+	 */
+	private static function isProjectView(mixed $projectId, mixed $view): bool {
+		return is_string($projectId) === true && $projectId !== '' && is_array($view) === true;
+	}//end isProjectView()
 
 	/**
 	 * Store a person's view of one project board.

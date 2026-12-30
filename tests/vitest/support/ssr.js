@@ -27,10 +27,11 @@ const FUNCTION = '<function>'
  * import replaced by a stub.
  *
  * @param {URL} url - the .vue file
+ * @param {object} [modules] - stand-in modules by import path, for imports node cannot load (a scene's `modules`)
  * @return {Promise<object>} the component options
  */
-export async function loadComponent(url) {
-	const { options, template } = await loadSfcWithImports(url, { vue: loadComponent })
+export async function loadComponent(url, modules = {}) {
+	const { options, template } = await loadSfcWithImports(url, { vue: (child) => loadComponent(child, modules), modules })
 	const { code } = compile(template, { mode: 'function', prefixIdentifiers: true })
 	const components = Object.fromEntries(Object.entries(options.components || {})
 		.map(([name, component]) => [name, component || stub(name)]))
@@ -189,19 +190,21 @@ function closeDialogs(registry, log) {
  * Render a component file in one scene, click each of its buttons, then close each of its dialogs.
  *
  * A scene has props (a '<function>' value becomes a recorder), data and
- * computed overrides, spy: method names replaced by recorders, and setup: a
- * replacement for the component's setup() when it calls a package composable.
+ * computed overrides, spy: method names replaced by recorders, modules:
+ * stand-ins by import path for a package or store the component imports, and
+ * setup: a replacement for the component's setup() when it calls a package composable.
  *
  * @param {URL} url - the .vue file
- * @param {object} scene - props, data, computed, spy and setup
+ * @param {object} scene - props, data, computed, spy, modules and setup
  * @return {Promise<{html: string, clicks: Array<string>, closing?: Array<string>}>} the rendered HTML, the click effects and the closing effects
  */
 export async function renderScene(url, scene) {
-	const options = await loadComponent(url)
+	const options = await loadComponent(url, scene.modules || {})
 	const log = []
 	const registry = []
 	const app = Vue.createSSRApp(sceneOptions(options, { scene, log }), sceneProps(options, { scene, log }))
 	app.mixin({ methods: { t: (_app, text) => text, n: (_app, one, many, count) => (count === 1 ? one : many) } })
+	app.config.globalProperties.$router = { push: (to) => log.push(`router push ${JSON.stringify(to)}`) }
 	app.use(createPinia())
 	app.provide(REGISTRY, registry)
 	const html = (await renderToString(app)).replace(/<!--[\s\S]*?-->/g, '')

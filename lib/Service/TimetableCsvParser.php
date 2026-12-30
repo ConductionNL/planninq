@@ -52,6 +52,16 @@ class TimetableCsvParser {
 	public const ACTIVITY_COLUMNS = ['group', 'subject', 'teacher', 'lessons per week', 'lesson length', 'room type'];
 
 	/**
+	 * The activity columns read as whole numbers, by the key they get in a row.
+	 *
+	 * @var array<string,string>
+	 */
+	private const ACTIVITY_NUMBERS = [
+		'lessonsPerWeek' => 'lessons per week',
+		'lessonLength'   => 'lesson length',
+	];
+
+	/**
 	 * The row key each activities column is stored under.
 	 *
 	 * @var array<string,string>
@@ -103,26 +113,70 @@ class TimetableCsvParser {
 		$rows   = [];
 		$errors = [];
 		foreach ($this->records(sheet: ['csv' => $csv, 'columns' => self::ACTIVITY_COLUMNS], errors: $errors) as $line => $cells) {
-			$lessons = $this->wholeNumber(value: $cells['lessons per week'], line: $line, field: 'lessons per week', errors: $errors);
-			$length  = $this->wholeNumber(value: $cells['lesson length'], line: $line, field: 'lesson length', errors: $errors);
-			$filled  = $this->filled(cells: $cells, line: $line, errors: $errors);
-			$known   = $this->knownRoomType(type: $cells['room type'], roomTypes: $roomTypes, line: $line, errors: $errors);
-			if ($filled === false || $known === false || $lessons === null || $length === null) {
-				continue;
+			$row = $this->activityLine(line: ['number' => $line, 'cells' => $cells, 'roomTypes' => $roomTypes], errors: $errors);
+			if ($row !== null) {
+				$rows[] = $row;
 			}
-
-			$row = [];
-			foreach (self::ACTIVITY_KEYS as $column => $key) {
-				$row[$key] = $cells[$column];
-			}
-
-			$row['lessonsPerWeek'] = $lessons;
-			$row['lessonLength']   = $length;
-			$rows[] = $row;
 		}
 
 		return ['rows' => $rows, 'errors' => $errors];
 	}//end parseActivities()
+
+	/**
+	 * Check one activity line and build its row; every check runs, so a line reports all its errors.
+	 *
+	 * @param array{number:int,cells:array<string,string>,roomTypes:array<int,string>} $line   The line number, its cells and the known room types.
+	 * @param array<int,array{line:int,field:string,code:string,message:string}>     $errors Errors, appended to.
+	 *
+	 * @return array<string,string|int>|null The row, or null when the line has an error.
+	 */
+	private function activityLine(array $line, array &$errors): ?array {
+		$numbers = $this->activityNumbers(line: $line, errors: $errors);
+		$checks  = [
+			$this->filled(cells: $line['cells'], line: $line['number'], errors: $errors),
+			$this->knownRoomType(type: $line['cells']['room type'], roomTypes: $line['roomTypes'], line: $line['number'], errors: $errors),
+			in_array(null, $numbers, true) === false,
+		];
+		if (in_array(false, $checks, true) === true) {
+			return null;
+		}
+
+		return self::activityRow(cells: $line['cells'], numbers: $numbers);
+	}//end activityLine()
+
+	/**
+	 * The line's lessons per week and lesson length as whole numbers; null for one that is not.
+	 *
+	 * @param array{number:int,cells:array<string,string>,roomTypes:array<int,string>} $line   The line number and its cells.
+	 * @param array<int,array{line:int,field:string,code:string,message:string}>     $errors Errors, appended to.
+	 *
+	 * @return array<string,int|null> lessonsPerWeek and lessonLength.
+	 */
+	private function activityNumbers(array $line, array &$errors): array {
+		$numbers = [];
+		foreach (self::ACTIVITY_NUMBERS as $key => $column) {
+			$numbers[$key] = $this->wholeNumber(value: $line['cells'][$column], line: $line['number'], field: $column, errors: $errors);
+		}
+
+		return $numbers;
+	}//end activityNumbers()
+
+	/**
+	 * One activity row: the sheet's cells under their keys, with the two numbers parsed.
+	 *
+	 * @param array<string,string> $cells   The line's cells, keyed by column.
+	 * @param array<string,int>    $numbers lessonsPerWeek and lessonLength.
+	 *
+	 * @return array<string,string|int>
+	 */
+	private static function activityRow(array $cells, array $numbers): array {
+		$row = [];
+		foreach (self::ACTIVITY_KEYS as $column => $key) {
+			$row[$key] = $cells[$column];
+		}
+
+		return array_merge($row, $numbers);
+	}//end activityRow()
 
 	/**
 	 * The data lines by line number, cells keyed by column; a wrong header adds one error and yields nothing.

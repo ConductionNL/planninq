@@ -33,7 +33,6 @@ namespace OCA\Planninq\Controller;
 use OCA\Planninq\Exception\MsProjectImportException;
 use OCA\Planninq\Kernel\AppIdentity;
 use OCA\Planninq\Service\MsProjectImportService;
-use OCA\Planninq\Service\MsProjectPlanParser;
 use OCA\Planninq\Kernel\Contracts\ProjectMembershipServiceInterface;
 use OCP\AppFramework\Controller;
 use OCP\AppFramework\Http;
@@ -156,19 +155,10 @@ class ProjectImportController extends Controller {
 	 * @return JSONResponse
 	 */
 	private function withUpload(callable $run): JSONResponse {
-		$file = $this->request->getUploadedFile('file');
-		if (is_array($file) === false
-			|| (int)($file['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_OK
-			|| is_readable((string)($file['tmp_name'] ?? '')) === false
-		) {
-			return new JSONResponse(['error' => 'Choose a file to import.', 'reason' => 'noFile'], Http::STATUS_BAD_REQUEST);
-		}
-
-		if ((int)($file['size'] ?? 0) > MsProjectPlanParser::MAX_BYTES) {
-			return new JSONResponse(
-				['error' => 'The file is larger than 10 MB.', 'reason' => MsProjectImportException::TOO_LARGE],
-				Http::STATUS_UNPROCESSABLE_ENTITY
-			);
+		$file    = $this->request->getUploadedFile('file');
+		$refusal = PlanUploadGuard::refusal(file: $file);
+		if ($refusal !== null) {
+			return $refusal;
 		}
 
 		try {

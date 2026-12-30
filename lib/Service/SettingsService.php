@@ -580,18 +580,7 @@ class SettingsService {
 			$this->saveDashboardOrder(userId: $userId, order: $data[self::DASHBOARD_ORDER_KEY]);
 		}
 
-		if (array_key_exists(RunningTimerPreferenceService::KEY, $data) === true) {
-			$this->runningTimer()->save(userId: $userId, value: $data[RunningTimerPreferenceService::KEY]);
-		}
-
-		if (array_key_exists(DefaultViewPreferenceService::KEY, $data) === true) {
-			$this->defaultView()->save(userId: $userId, value: $data[DefaultViewPreferenceService::KEY]);
-		}
-
-		$view = ($data['board_view'] ?? null);
-		if (is_array($view) === true && is_string($view['project'] ?? null) === true) {
-			$this->boardViews()->save(userId: $userId, projectId: $view['project'], view: $view);
-		}
+		(new PersonalPreferenceWriter(config: $this->config))->save(userId: $userId, data: $data);
 
 		return $this->getSettings();
 	}//end updateUserSettings()

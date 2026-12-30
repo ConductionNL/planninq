@@ -100,6 +100,7 @@ import { NcButton, NcChip } from '@nextcloud/vue'
 import ChevronDown from 'vue-material-design-icons/ChevronDown.vue'
 import ChevronRight from 'vue-material-design-icons/ChevronRight.vue'
 import CaseBadge from './CaseBadge.vue'
+import { memberCountOf, statusLabelOf, statusVariantOf } from '../utils/projectDisplay.js'
 
 export default {
 	name: 'ProjectListItem',
@@ -143,14 +144,14 @@ export default {
 		 * @spec openspec/changes/retrofit-2026-05-26-planix-display-capabilities/tasks.md#task-4
 		 */
 		memberCount() {
-			return Array.isArray(this.project.members) ? this.project.members.length : 0
+			return memberCountOf(this.project)
 		},
 
 		/**
 		 * @spec openspec/changes/retrofit-2026-05-26-planix-display-capabilities/tasks.md#task-1
 		 */
 		statusLabel() {
-			const map = {
+			const labels = {
 				active: this.t('planninq', 'Active'),
 				archived: this.t('planninq', 'Archived'),
 				completed: this.t('planninq', 'Completed'),
@@ -158,7 +159,7 @@ export default {
 				requested: this.t('planninq', 'Requested'),
 				rejected: this.t('planninq', 'Not approved'),
 			}
-			return map[this.project.status] || this.project.status || this.t('planninq', 'Active')
+			return statusLabelOf(this.project.status, { labels, fallback: this.t('planninq', 'Active') })
 		},
 
 		/**
@@ -169,13 +170,7 @@ export default {
 			// code returned 'default', which was never a valid NcChip value in
 			// either major — it only ever tripped the prop validator and fell
 			// through to the base styling.
-			const map = {
-				active: 'success',
-				archived: 'warning',
-				completed: 'secondary',
-				cancelled: 'error',
-			}
-			return map[this.project.status] || 'secondary'
+			return statusVariantOf(this.project.status)
 		},
 
 		/**

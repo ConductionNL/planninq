@@ -34,6 +34,7 @@ namespace OCA\Planninq\Service;
 
 use Psr\Container\ContainerInterface;
 use Throwable;
+use WeakMap;
 
 /**
  * OpenRegister's system-operation scope through its contract.
@@ -53,6 +54,17 @@ final class OpenRegisterSystemScope {
 	 * @var string
 	 */
 	public const CONTEXT = 'OCA\\OpenRegister\\Service\\SystemOperationContext';
+
+	/**
+	 * The contract service each container resolved, so a request looks it up once.
+	 *
+	 * Every guard listener asks whether a system write is running on each
+	 * object event, and the container lookup of OpenRegister's service from
+	 * planninq's container took about 6 ms a time (some 35 ms of a task create).
+	 *
+	 * @var WeakMap<ContainerInterface,object>|null
+	 */
+	private static ?WeakMap $resolved = null;
 
 	/**
 	 * Constructor.
@@ -133,12 +145,44 @@ final class OpenRegisterSystemScope {
 	 * @return object|null The service, or null.
 	 */
 	private function contract(): ?object {
-		if (interface_exists(self::CONTRACT) === false) {
+		if (interface_exists(self::CONTRACT) === false || $this->container === null) {
 			return null;
 		}
 
+		return self::cachedContract(container: $this->container);
+	}//end contract()
+
+	/**
+	 * The contract service of a container, looked up once per request.
+	 *
+	 * @param ContainerInterface $container The container.
+	 *
+	 * @return object|null The service, or null when the container has none or answers something else.
+	 */
+	private static function cachedContract(ContainerInterface $container): ?object {
+		self::$resolved ??= new WeakMap();
+		if (isset(self::$resolved[$container]) === false) {
+			$context = self::lookupContract(container: $container);
+			if ($context === null) {
+				return null;
+			}
+
+			self::$resolved[$container] = $context;
+		}
+
+		return self::$resolved[$container];
+	}//end cachedContract()
+
+	/**
+	 * Ask a container for the contract service.
+	 *
+	 * @param ContainerInterface $container The container.
+	 *
+	 * @return object|null The service, or null when the container has none or answers something else.
+	 */
+	private static function lookupContract(ContainerInterface $container): ?object {
 		try {
-			$context = $this->container?->get(self::CONTRACT);
+			$context = $container->get(self::CONTRACT);
 		} catch (Throwable) {
 			return null;
 		}
@@ -147,7 +191,7 @@ final class OpenRegisterSystemScope {
 			true => $context,
 			false => null,
 		};
-	}//end contract()
+	}//end lookupContract()
 
 	/**
 	 * OpenRegister's scope class as an instance, when no container resolved the contract.

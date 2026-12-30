@@ -168,7 +168,7 @@ final class ProjectReferenceLookupTest extends TestCase {
 	 * @return void
 	 */
 	public function testTheRightPairShowsTheProject(): void {
-		$answer = $this->lookup()->answer(reference: 'ZI-2026-0917', postcode: '2999DA', locale: 'nl', today: '2026-12-03');
+		$answer = $this->lookup()->answer(query: ['reference' => 'ZI-2026-0917', 'postcode' => '2999DA', 'locale' => 'nl'], today: '2026-12-03');
 
 		$this->assertSame('Warmtepomp Dijkweg 14', $answer['title']);
 		$this->assertSame(
@@ -195,7 +195,7 @@ final class ProjectReferenceLookupTest extends TestCase {
 	 * @return void
 	 */
 	public function testEnglishAndTomorrow(): void {
-		$answer = $this->lookup()->answer(reference: 'ZI-2026-0917', postcode: '2999DA', locale: 'en', today: '2026-12-02');
+		$answer = $this->lookup()->answer(query: ['reference' => 'ZI-2026-0917', 'postcode' => '2999DA', 'locale' => 'en'], today: '2026-12-02');
 		$facts  = array_column($answer['facts'], 'value', 'label');
 
 		$this->assertSame('Tomorrow: Inbedrijfstelling om 14.00 uur', $facts['Next appointment']);
@@ -208,11 +208,11 @@ final class ProjectReferenceLookupTest extends TestCase {
 	 * @return void
 	 */
 	public function testEveryMissIsNull(): void {
-		$this->assertNull($this->lookup()->answer(reference: 'ZI-2026-0917', postcode: '2999DB', locale: 'nl'));
-		$this->assertNull($this->lookup()->answer(reference: 'ZI-2026-9999', postcode: '2999DA', locale: 'nl'));
-		$this->assertNull($this->lookup()->answer(reference: 'ZI-2026-0001', postcode: '2999DA', locale: 'nl'));
-		$this->assertNull($this->lookup(address: 'Dijkweg 14, Zuiddrecht')->answer(reference: 'ZI-2026-0917', postcode: '2999DA', locale: 'nl'));
-		$this->assertNull($this->lookup()->answer(reference: 'ZI-2026-0917', postcode: '2999 DA', locale: 'nl'));
+		$this->assertNull($this->lookup()->answer(query: ['reference' => 'ZI-2026-0917', 'postcode' => '2999DB', 'locale' => 'nl']));
+		$this->assertNull($this->lookup()->answer(query: ['reference' => 'ZI-2026-9999', 'postcode' => '2999DA', 'locale' => 'nl']));
+		$this->assertNull($this->lookup()->answer(query: ['reference' => 'ZI-2026-0001', 'postcode' => '2999DA', 'locale' => 'nl']));
+		$this->assertNull($this->lookup(address: 'Dijkweg 14, Zuiddrecht')->answer(query: ['reference' => 'ZI-2026-0917', 'postcode' => '2999DA', 'locale' => 'nl']));
+		$this->assertNull($this->lookup()->answer(query: ['reference' => 'ZI-2026-0917', 'postcode' => '2999 DA', 'locale' => 'nl']));
 	}
 
 	/**
@@ -221,7 +221,7 @@ final class ProjectReferenceLookupTest extends TestCase {
 	 * @return void
 	 */
 	public function testAMissReadsNothingMore(): void {
-		$this->lookup()->answer(reference: 'ZI-2026-0917', postcode: '2999DB', locale: 'nl');
+		$this->lookup()->answer(query: ['reference' => 'ZI-2026-0917', 'postcode' => '2999DB', 'locale' => 'nl']);
 		$this->assertSame(['planninq/project'], $this->objects->searched);
 	}
 
@@ -243,7 +243,7 @@ final class ProjectReferenceLookupTest extends TestCase {
 	 * @return void
 	 */
 	public function testNothingPlanned(): void {
-		$answer = $this->lookup()->answer(reference: 'ZI-2026-0917', postcode: '2999DA', locale: 'nl', today: '2026-12-10');
+		$answer = $this->lookup()->answer(query: ['reference' => 'ZI-2026-0917', 'postcode' => '2999DA', 'locale' => 'nl'], today: '2026-12-10');
 		$facts  = array_column($answer['facts'], 'value', 'label');
 		$this->assertSame('Er staat geen afspraak meer gepland.', $facts['Volgende afspraak']);
 		$this->assertArrayNotHasKey('Monteur', $facts);

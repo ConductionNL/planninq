@@ -38,6 +38,19 @@ describe('summariseProjectTasks', () => {
 		})
 	})
 
+	it('closed tasks are excluded from open and overdue counts (scenario: closed-tasks-are-excluded-from-open-overdue-counts)', () => {
+		const closedOnly = [
+			{ status: 'done', dueDate: '2026-01-01' },
+			{ status: 'cancelled', dueDate: '2026-02-01' },
+			{ status: 'done' },
+		]
+		expect(summariseProjectTasks(closedOnly, NOW)).toEqual({ open: 0, overdue: 0, total: 3 })
+
+		// One open task beside them is the only one counted.
+		const mixed = [...closedOnly, { status: 'open', dueDate: '2026-07-01' }]
+		expect(summariseProjectTasks(mixed, NOW)).toEqual({ open: 1, overdue: 1, total: 4 })
+	})
+
 	it('returns zeros for an empty list', () => {
 		expect(summariseProjectTasks([], NOW)).toEqual({
 			open: 0,
