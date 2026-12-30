@@ -19,6 +19,7 @@ use OCA\Planninq\Service\BoardOrderService;
 use OCA\Planninq\Service\ProjectActionSupport;
 use OCP\IUser;
 use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\UsesClass;
 use PHPUnit\Framework\MockObject\Stub;
 use PHPUnit\Framework\TestCase;
 
@@ -26,6 +27,7 @@ use PHPUnit\Framework\TestCase;
  * The card moves, the lane order and the lane removal of BoardOrderService, over fake membership and support.
  */
 #[CoversClass(BoardOrderService::class)]
+#[UsesClass(ProjectActionException::class)]
 class BoardOrderServiceCasesTest extends TestCase {
 
 	/**
