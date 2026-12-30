@@ -367,34 +367,29 @@ class ProjectCopyService {
 	 * @return void
 	 */
 	private function copyTasks(ProjectCopyRun $run): void {
-		$dropped = self::TASK_DROPPED;
-		if ($run->parts['people'] === false) {
-			$dropped = array_merge($dropped, self::TASK_PEOPLE);
-		}
-
 		$rows = self::parentsFirst(rows: $this->sourceRows(run: $run, schema: 'task'));
 		if ($this->keys === null) {
-			$this->saveTasks(run: $run, rows: $rows, dropped: $dropped);
+			$this->saveTasks(run: $run, rows: $rows);
 			return;
 		}
 
 		// Each new task otherwise locks and saves the project's key counter once.
 		$this->keys->withKeysReserved(
 			reservation: ['project' => (string)$run->projectId, 'count' => count($rows)],
-			work: fn () => $this->saveTasks(run: $run, rows: $rows, dropped: $dropped)
+			work: fn () => $this->saveTasks(run: $run, rows: $rows)
 		);
 	}//end copyTasks()
 
 	/**
 	 * Save the copied tasks in the order given, remapping their references.
 	 *
-	 * @param ProjectCopyRun                    $run     The copy.
-	 * @param array<string,array<string,mixed>> $rows    The source tasks by id, parents first.
-	 * @param array<int,string>                 $dropped The fields a copy does not keep.
+	 * @param ProjectCopyRun                    $run  The copy.
+	 * @param array<string,array<string,mixed>> $rows The source tasks by id, parents first.
 	 *
 	 * @return void
 	 */
-	private function saveTasks(ProjectCopyRun $run, array $rows, array $dropped): void {
+	private function saveTasks(ProjectCopyRun $run, array $rows): void {
+		$dropped = self::droppedTaskFields(run: $run);
 		foreach ($rows as $oldId => $row) {
 			$data = array_diff_key($row, array_flip(array_merge($dropped, self::TASK_REFERENCES)));
 			$data = array_merge(
@@ -406,6 +401,21 @@ class ProjectCopyService {
 			$run->idMap[$oldId] = $this->save(run: $run, schema: 'task', data: $data);
 		}
 	}//end saveTasks()
+
+	/**
+	 * The task fields a copy does not keep; people only come along when chosen.
+	 *
+	 * @param ProjectCopyRun $run The copy.
+	 *
+	 * @return array<int,string>
+	 */
+	private static function droppedTaskFields(ProjectCopyRun $run): array {
+		if ($run->parts['people'] === false) {
+			return array_merge(self::TASK_DROPPED, self::TASK_PEOPLE);
+		}
+
+		return self::TASK_DROPPED;
+	}//end droppedTaskFields()
 
 	/**
 	 * A task's column, phase, parent and epic, pointed at their copies; a
