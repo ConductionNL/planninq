@@ -349,14 +349,81 @@ class WorkItemKeyService {
 		$value     = $counter['value'];
 		self::$counterWrites[$projectId] = true;
 		try {
-			$this->writeAsSystem(
-				target: ['schema' => ProjectMembershipServiceInterface::PROJECT_SCHEMA, 'uuid' => $projectId],
-				data: array_merge($project, [self::COUNTER => $value])
-			);
+			if ($this->mergeCounter(projectId: $projectId, value: $value) === false) {
+				$this->writeAsSystem(
+					target: ['schema' => ProjectMembershipServiceInterface::PROJECT_SCHEMA, 'uuid' => $projectId],
+					data: array_merge($project, [self::COUNTER => $value])
+				);
+			}
 		} finally {
 			unset(self::$counterWrites[$projectId]);
 		}
 	}//end storeCounter()
+
+	/**
+	 * Write only the counter field onto the stored project, in one bulk merge.
+	 *
+	 * A full save of the project ran its update path (events, guards, the
+	 * whole object) for every new task, about a third of a task create. The
+	 * merge writes the one field as the system and nothing else of the project.
+	 *
+	 * @param string $projectId The project UUID, just read from the store.
+	 * @param int    $value     The new counter value.
+	 *
+	 * @return bool Whether the merge wrote the counter; false means write it with a full save.
+	 */
+	private function mergeCounter(string $projectId, int $value): bool {
+		$fields = [$projectId => [self::COUNTER => $value]];
+		try {
+			$merged = $this->runMerge(fields: $fields);
+		} catch (\Throwable $e) {
+			$this->logger->warning('Planninq: the counter merge failed; saving the project instead', ['exception' => $e->getMessage()]);
+			return false;
+		}
+
+		return ($merged !== null && $merged['written'] === 1 && $merged['refused'] === 0);
+	}//end mergeCounter()
+
+	/**
+	 * Run the project merge, in the system scope when OpenRegister has one.
+	 *
+	 * @param array<string,array<string,mixed>> $fields The fields to write, by project uuid.
+	 *
+	 * @return array{written:int,refused:int}|null The merge's counts, or null when OpenRegister cannot merge.
+	 */
+	private function runMerge(array $fields): ?array {
+		$objectService = $this->mergingObjectService();
+		if ($objectService === null) {
+			return null;
+		}
+
+		$merge = static fn (): array => (new ObjectFieldMerge(objectService: $objectService))->merge(
+			schema: ProjectMembershipServiceInterface::PROJECT_SCHEMA,
+			fields: $fields
+		);
+
+		return match ($this->systemScope->available()) {
+			true => $this->systemScope->run($merge),
+			false => $merge(),
+		};
+	}//end runMerge()
+
+	/**
+	 * OpenRegister's ObjectService when it can bulk-merge, else null.
+	 *
+	 * @return object|null
+	 */
+	private function mergingObjectService(): ?object {
+		if ($this->openRegisterAvailable() === false) {
+			return null;
+		}
+
+		$objectService = $this->container->get('OCA\\OpenRegister\\Service\\ObjectService');
+		return match (method_exists($objectService, 'saveObjects')) {
+			true => $objectService,
+			false => null,
+		};
+	}//end mergingObjectService()
 
 	/**
 	 * Take the lock, waiting a moment for a create that holds it.

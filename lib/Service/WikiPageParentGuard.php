@@ -104,8 +104,7 @@ class WikiPageParentGuard {
 			return null;
 		}
 
-		$pageId = (string) ($page['id'] ?? '');
-		if ($pageId !== '' && $parentId === $pageId) {
+		if (self::isOwnParent(page: $page, parentId: $parentId) === true) {
 			return self::cycle();
 		}
 
@@ -116,6 +115,19 @@ class WikiPageParentGuard {
 
 		return $this->parentRefusal(parent: $parent, page: $page);
 	}//end refusal()
+
+	/**
+	 * Whether an existing page asks to become its own parent.
+	 *
+	 * @param array{id: string, project: mixed} $page     The page; its id is empty while it is being created.
+	 * @param string                            $parentId The parent page asked for.
+	 *
+	 * @return bool
+	 */
+	private static function isOwnParent(array $page, string $parentId): bool {
+		$pageId = (string) ($page['id'] ?? '');
+		return $pageId !== '' && $parentId === $pageId;
+	}//end isOwnParent()
 
 	/**
 	 * Why an existing parent page may not take the page: another project, or a cycle.

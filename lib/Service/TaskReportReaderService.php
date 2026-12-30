@@ -188,16 +188,7 @@ class TaskReportReaderService {
 	private function write(string $id, array $data): int {
 		unset($data['@self'], $data['id']);
 		try {
-			$this->container->get('OCA\\OpenRegister\\Service\\ObjectService')->saveObject(
-				object: $data,
-				options: new ObjectSaveOptions(
-					target: new ObjectFindTarget(register: ProjectMembershipService::REGISTER, schema: self::SCHEMA),
-					uuid: $id,
-					policy: new SavePolicy(silent: true)
-				),
-				_rbac: false,
-				_multitenancy: false
-			);
+			$this->saveSilently(id: $id, data: $data);
 		} catch (\Throwable $e) {
 			$this->logger->error('Planninq: could not update who reads a shared report', ['report' => $id, 'exception' => $e->getMessage()]);
 			return 0;
@@ -205,4 +196,27 @@ class TaskReportReaderService {
 
 		return 1;
 	}//end write()
+
+	/**
+	 * Save one report as the system, without the save's own side effects.
+	 *
+	 * @param string              $id   The report UUID.
+	 * @param array<string,mixed> $data The report data.
+	 *
+	 * @return void
+	 *
+	 * @throws \Throwable When the save is refused.
+	 */
+	private function saveSilently(string $id, array $data): void {
+		$this->container->get('OCA\\OpenRegister\\Service\\ObjectService')->saveObject(
+			object: $data,
+			options: new ObjectSaveOptions(
+				target: new ObjectFindTarget(register: ProjectMembershipService::REGISTER, schema: self::SCHEMA),
+				uuid: $id,
+				policy: new SavePolicy(silent: true)
+			),
+			_rbac: false,
+			_multitenancy: false
+		);
+	}//end saveSilently()
 }//end class

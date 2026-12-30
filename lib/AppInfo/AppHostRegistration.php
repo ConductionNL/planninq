@@ -111,9 +111,20 @@ class AppHostRegistration {
 	 * @spec openspec/specs/app-shell-and-data-store/spec.md
 	 */
 	public function registerUi(IRegistrationContext $context): void {
+		$this->registerDashboardController(context: $context);
+		$this->registerPreferencesController(context: $context);
+	}//end registerUi()
+
+	/**
+	 * Alias the dashboard SPA controller, with its history-mode catch-all.
+	 *
+	 * @param IRegistrationContext $context The registration context.
+	 *
+	 * @return void
+	 */
+	private function registerDashboardController(IRegistrationContext $context): void {
 		$appId = AppIdentity::APP_ID;
 
-		// Dashboard SPA + history-mode catch-all.
 		$context->registerService(
 			self::LEAF_DASHBOARD_CONTROLLER,
 			static function (ContainerInterface $c) use ($appId) {
@@ -124,9 +135,20 @@ class AppHostRegistration {
 				);
 			}
 		);
+	}//end registerDashboardController()
 
-		// Per-user UI preferences (shared nextcloud-vue widgets). Pure engine
-		// capability — backs the canonical preferences#* routes.
+	/**
+	 * Alias the per-user UI preferences controller (shared nextcloud-vue
+	 * widgets). Pure engine capability: it backs the canonical preferences#*
+	 * routes.
+	 *
+	 * @param IRegistrationContext $context The registration context.
+	 *
+	 * @return void
+	 */
+	private function registerPreferencesController(IRegistrationContext $context): void {
+		$appId = AppIdentity::APP_ID;
+
 		$context->registerService(
 			self::LEAF_PREFERENCES_CONTROLLER,
 			static function (ContainerInterface $c) use ($appId) {
@@ -139,7 +161,7 @@ class AppHostRegistration {
 				);
 			}
 		);
-	}//end registerUi()
+	}//end registerPreferencesController()
 
 	/**
 	 * Alias the admin settings panel and its settings section.

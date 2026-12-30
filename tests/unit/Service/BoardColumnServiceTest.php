@@ -238,6 +238,33 @@ class BoardColumnServiceTest extends TestCase {
 	}//end testColumnForStatusFallsBackToTheFirstColumn()
 
 	/**
+	 * The column tests apply in order: a done task takes the done column before a
+	 * column mapped to "done", and a mapped status takes its column before the
+	 * first active one.
+	 *
+	 * @return void
+	 */
+	public function testColumnForStatusPrefersTheMostSpecificColumn(): void {
+		$columns = [
+			['id' => 'todo', 'type' => 'active'],
+			['id' => 'review', 'type' => 'active', 'status' => 'review'],
+			['id' => 'mapped-done', 'type' => 'active', 'status' => 'done'],
+			['id' => 'finished', 'type' => 'done'],
+		];
+
+		$service = $this->service();
+
+		self::assertSame(expected: 'finished', actual: $service->columnForStatus(columns: $columns, status: 'done')['id']);
+		self::assertSame(expected: 'review', actual: $service->columnForStatus(columns: $columns, status: 'review')['id']);
+		self::assertSame(expected: 'todo', actual: $service->columnForStatus(columns: $columns, status: 'open')['id']);
+		self::assertSame(
+			expected: 'mapped-done',
+			actual: $service->columnForStatus(columns: array_slice($columns, 0, 3), status: 'done')['id'],
+			message: 'without a done column, a done task takes the column mapped to done'
+		);
+	}//end testColumnForStatusPrefersTheMostSpecificColumn()
+
+	/**
 	 * The service with a logger the test can watch.
 	 *
 	 * @param LoggerInterface $logger The logger double.

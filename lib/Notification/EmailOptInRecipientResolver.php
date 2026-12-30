@@ -82,17 +82,31 @@ abstract class EmailOptInRecipientResolver implements RecipientResolverInterface
 			return [];
 		}
 
-		$byEmail = $this->config->getUserValue($uid, AppIdentity::APP_ID, NotificationSwitchService::EMAIL_KEY, 'false');
-		$inApp   = $this->config->getUserValue($uid, AppIdentity::APP_ID, $this->inAppSwitch(), 'true');
-		if ($byEmail !== 'true' || $inApp === 'false') {
-			return [];
-		}
-
-		$user = $this->userManager->get($uid);
-		if ($user === null || (string)$user->getEMailAddress() === '') {
+		if ($this->mailsTo(uid: $uid) === false) {
 			return [];
 		}
 
 		return [$uid];
 	}//end resolve()
+
+	/**
+	 * Whether this person gets the mail: e-mail switched on, this kind of
+	 * notification not switched off, and an e-mail address on the account.
+	 *
+	 * @param string $uid The assignee's uid.
+	 *
+	 * @return bool
+	 *
+	 * @spec openspec/changes/archive/2026-09-30-collaboration-notifications/tasks.md#task-2.2
+	 */
+	private function mailsTo(string $uid): bool {
+		$byEmail = $this->config->getUserValue($uid, AppIdentity::APP_ID, NotificationSwitchService::EMAIL_KEY, 'false');
+		$inApp   = $this->config->getUserValue($uid, AppIdentity::APP_ID, $this->inAppSwitch(), 'true');
+		if ($byEmail !== 'true' || $inApp === 'false') {
+			return false;
+		}
+
+		$user = $this->userManager->get($uid);
+		return ($user !== null && (string)$user->getEMailAddress() !== '');
+	}//end mailsTo()
 }//end class
