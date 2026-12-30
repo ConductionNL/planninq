@@ -27,7 +27,6 @@ declare(strict_types=1);
 
 namespace OCA\Planninq\Service;
 
-use DateTimeImmutable;
 use OCA\OpenRegister\Contract\RegisterSchemaSlugs;
 use OCA\OpenRegister\Kernel\Contracts\Value\ObjectDeletion;
 use OCA\OpenRegister\Kernel\Contracts\Value\ObjectFindOptions;
@@ -119,14 +118,16 @@ class ProjectCopyService {
 	/**
 	 * Constructor.
 	 *
-	 * @param OpenRegisterObjects   $objects        Locates OpenRegister's ObjectService.
-	 * @param CreationPolicyService $creationPolicy Whether the caller may create a project.
-	 * @param LoggerInterface       $logger         Logs a failed copy and its clean-up.
+	 * @param OpenRegisterObjects     $objects        Locates OpenRegister's ObjectService.
+	 * @param CreationPolicyService   $creationPolicy Whether the caller may create a project.
+	 * @param LoggerInterface         $logger         Logs a failed copy and its clean-up.
+	 * @param WorkItemKeyService|null $keys           Reserves the copied tasks' keys in one counter write.
 	 */
 	public function __construct(
 		private OpenRegisterObjects $objects,
 		private CreationPolicyService $creationPolicy,
 		private LoggerInterface $logger,
+		private ?WorkItemKeyService $keys = null,
 	) {
 	}//end __construct()
 
@@ -177,7 +178,7 @@ class ProjectCopyService {
 	private static function plan(array $request, array $source, string $uid): array {
 		return [
 			'parts'     => self::parts(requested: (array)($request['parts'] ?? [])),
-			'shiftDays' => self::shiftDays(sourceStart: (string)($source['startDate'] ?? ''), newStart: (string)($request['startDate'] ?? '')),
+			'starts'    => ['source' => (string)($source['startDate'] ?? ''), 'new' => (string)($request['startDate'] ?? '')],
 			'identity'  => ['title' => trim((string)($request['title'] ?? '')), 'key' => (string)($request['key'] ?? ''), 'owner' => $uid],
 		];
 	}//end plan()
@@ -282,49 +283,6 @@ class ProjectCopyService {
 	}//end parts()
 
 	/**
-	 * Days to move every date by, or null to copy no dates.
-	 *
-	 * Without a new start date dates are kept; a source without a start date
-	 * has nothing to measure from, so its dates are not copied (design, risks).
-	 *
-	 * @param string $sourceStart The source's start date.
-	 * @param string $newStart    The requested start date.
-	 *
-	 * @return int|null
-	 */
-	private static function shiftDays(string $sourceStart, string $newStart): ?int {
-		if ($newStart === '') {
-			return 0;
-		}
-
-		$from = self::day(value: $sourceStart);
-		$to   = self::day(value: $newStart);
-		if ($from === null || $to === null) {
-			return null;
-		}
-
-		return (int)$from->diff($to)->format('%r%a');
-	}//end shiftDays()
-
-	/**
-	 * A `YYYY-MM-DD` as a day, or null.
-	 *
-	 * @param string $value The date.
-	 *
-	 * @return DateTimeImmutable|null
-	 *
-	 * @spec openspec/changes/archive/2026-11-24-adopt-cnapproot-manifest-shell/tasks.md#task-5.1
-	 */
-	private static function day(string $value): ?DateTimeImmutable {
-		$day = date_create_immutable_from_format('!Y-m-d', $value);
-		if ($day === false || $day->format('Y-m-d') !== $value) {
-			return null;
-		}
-
-		return $day;
-	}//end day()
-
-	/**
 	 * Create the project, owned by the caller and marked as being copied.
 	 * Its title, key and owner come from the run's identity.
 	 *
@@ -343,7 +301,7 @@ class ProjectCopyService {
 		$body = array_merge(
 			$body,
 			['title' => $run->identity['title'], 'status' => 'active', 'owner' => $run->identity['owner'], 'isTemplate' => false],
-			$run->shifted(dates: self::datesOf(schema: 'project', data: $source))
+			$run->shifted(dates: $run->datesOf(fields: self::DATE_FIELDS['project'], data: $source))
 		);
 		if ($run->identity['key'] !== '') {
 			$body['key'] = strtoupper($run->identity['key']);
@@ -394,8 +352,9 @@ class ProjectCopyService {
 	 */
 	private function copyRows(ProjectCopyRun $run, string $schema): void {
 		foreach ($this->sourceRows(run: $run, schema: $schema) as $oldId => $row) {
-			$data = array_diff_key($row, array_flip(['id', 'uuid', '@self', 'members']));
-			$data = array_merge($data, ['project' => $run->projectId], $run->shifted(dates: self::datesOf(schema: $schema, data: $row)));
+			$data  = array_diff_key($row, array_flip(['id', 'uuid', '@self', 'members']));
+			$dates = $run->datesOf(fields: (self::DATE_FIELDS[$schema] ?? []), data: $row);
+			$data  = array_merge($data, ['project' => $run->projectId], $run->shifted(dates: $dates));
 			$run->idMap[$oldId] = $this->save(run: $run, schema: $schema, data: $data);
 		}
 	}//end copyRows()
@@ -413,17 +372,40 @@ class ProjectCopyService {
 			$dropped = array_merge($dropped, self::TASK_PEOPLE);
 		}
 
-		foreach (self::parentsFirst(rows: $this->sourceRows(run: $run, schema: 'task')) as $oldId => $row) {
+		$rows = self::parentsFirst(rows: $this->sourceRows(run: $run, schema: 'task'));
+		if ($this->keys === null) {
+			$this->saveTasks(run: $run, rows: $rows, dropped: $dropped);
+			return;
+		}
+
+		// Each new task otherwise locks and saves the project's key counter once.
+		$this->keys->withKeysReserved(
+			reservation: ['project' => (string)$run->projectId, 'count' => count($rows)],
+			work: fn () => $this->saveTasks(run: $run, rows: $rows, dropped: $dropped)
+		);
+	}//end copyTasks()
+
+	/**
+	 * Save the copied tasks in the order given, remapping their references.
+	 *
+	 * @param ProjectCopyRun                    $run     The copy.
+	 * @param array<string,array<string,mixed>> $rows    The source tasks by id, parents first.
+	 * @param array<int,string>                 $dropped The fields a copy does not keep.
+	 *
+	 * @return void
+	 */
+	private function saveTasks(ProjectCopyRun $run, array $rows, array $dropped): void {
+		foreach ($rows as $oldId => $row) {
 			$data = array_diff_key($row, array_flip(array_merge($dropped, self::TASK_REFERENCES)));
 			$data = array_merge(
 				$data,
 				self::remapped(run: $run, row: $row),
 				['project' => $run->projectId, 'status' => 'open'],
-				$run->shifted(dates: self::datesOf(schema: 'task', data: $row))
+				$run->shifted(dates: $run->datesOf(fields: self::DATE_FIELDS['task'], data: $row))
 			);
 			$run->idMap[$oldId] = $this->save(run: $run, schema: 'task', data: $data);
 		}
-	}//end copyTasks()
+	}//end saveTasks()
 
 	/**
 	 * A task's column, phase, parent and epic, pointed at their copies; a
@@ -607,28 +589,6 @@ class ProjectCopyService {
 
 		return $rows;
 	}//end sourceRows()
-
-	/**
-	 * The valid date fields of a row, as days.
-	 *
-	 * @param string              $schema The schema slug.
-	 * @param array<string,mixed> $data   The source row.
-	 *
-	 * @return array<string,DateTimeImmutable>
-	 *
-	 * @spec openspec/changes/archive/2026-11-24-projects-templates-shared-workflow/tasks.md#task-1.2
-	 */
-	private static function datesOf(string $schema, array $data): array {
-		$dates = [];
-		foreach (self::DATE_FIELDS[$schema] ?? [] as $field) {
-			$day = self::day(value: (string)($data[$field] ?? ''));
-			if ($day !== null) {
-				$dates[$field] = $day;
-			}
-		}
-
-		return $dates;
-	}//end datesOf()
 
 	/**
 	 * Save one new object and remember it for the clean-up.

@@ -32,6 +32,7 @@ use OCA\Planninq\Service\CreationPolicyService;
 use OCA\Planninq\Service\OpenRegisterObjects;
 use OCA\Planninq\Service\ProjectCopyRun;
 use OCA\Planninq\Service\ProjectCopyService;
+use OCA\Planninq\Service\WorkItemKeyService;
 use OCA\Planninq\Service\ObjectFieldMerge;
 use OCA\Planninq\Tests\Unit\Support\InMemoryObjectService;
 use PHPUnit\Framework\Attributes\CoversClass;
@@ -300,6 +301,37 @@ class ProjectCopyServiceTest extends TestCase {
 	}//end testACopyRemapsEveryReferenceAndShiftsTheDates()
 
 	/**
+	 * The copied tasks take their keys from one counter reservation, not one counter write each.
+	 *
+	 * @return void
+	 */
+	public function testTheCopiedTasksReserveTheirKeysOnce(): void {
+		$locator = $this->createStub(OpenRegisterObjects::class);
+		$locator->method('objectService')->willReturn($this->objects);
+		$policy = $this->createStub(CreationPolicyService::class);
+		$policy->method('canCreate')->willReturn(true);
+		$keys = $this->createMock(WorkItemKeyService::class);
+
+		$reservations = [];
+		$keys->expects($this->once())->method('withKeysReserved')->willReturnCallback(
+			function (array $reservation, callable $work) use (&$reservations): mixed {
+				$before = count($this->objects->rows['task'] ?? []);
+				$result = $work();
+				$reservations[] = $reservation + ['saved' => count($this->objects->rows['task'] ?? []) - $before];
+				return $result;
+			}
+		);
+
+		$service = new ProjectCopyService(objects: $locator, creationPolicy: $policy, logger: $this->createStub(LoggerInterface::class), keys: $keys);
+		$result = $service->copy(sourceId: self::SOURCE, uid: 'dave', request: ['title' => 'Woo 2026-015']);
+
+		$this->assertSame(201, $result['status']);
+		$copied = count($this->rowsOf(schema: 'task', projectId: $result['project']['id']));
+		$this->assertSame(3, $copied);
+		$this->assertSame([['project' => $result['project']['id'], 'count' => 3, 'saved' => 3]], $reservations, 'one reservation for the copy, and every task saved inside it');
+	}//end testTheCopiedTasksReserveTheirKeysOnce()
+
+	/**
 	 * With people chosen the lists and assignees come along, and the caller still owns the copy.
 	 *
 	 * @return void
@@ -385,22 +417,6 @@ class ProjectCopyServiceTest extends TestCase {
 
 		$this->assertSame(['id' => self::SOURCE, 'register' => 'planninq', 'schema' => 'project', '_rbac' => true, '_multitenancy' => true], $this->objects->finds[0]);
 	}//end testTheSourceIsReadAsTheCaller()
-
-	/**
-	 * A day reads only as an existing `YYYY-MM-DD`: 30 February and other spellings are no day.
-	 *
-	 * @return void
-	 *
-	 * @spec openspec/changes/archive/2026-11-24-adopt-cnapproot-manifest-shell/tasks.md#task-5.1
-	 */
-	public function testADayIsAnExistingIsoDate(): void {
-		$day = new \ReflectionMethod(ProjectCopyService::class, 'day');
-
-		$this->assertSame(expected: '2026-03-01', actual: $day->invoke(null, '2026-03-01')->format('Y-m-d'));
-		$this->assertSame(expected: '00:00:00', actual: $day->invoke(null, '2026-03-01')->format('H:i:s'));
-		$this->assertNull(actual: $day->invoke(null, '2026-02-30'));
-		$this->assertNull(actual: $day->invoke(null, '01-03-2026'));
-	}//end testADayIsAnExistingIsoDate()
 
 	/**
 	 * Without OpenRegister nothing is read and the copy is unavailable.
