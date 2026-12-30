@@ -80,6 +80,12 @@
 			"budgetMs": 150,
 			"expires": "2027-03-01",
 			"reason": "Importing a Jira or Trello export creates the project, its lanes and every task in OpenRegister object by object (123-153 ms measured for a 3-4 task board); needs a bulk save in OpenRegister to fit 100 ms."
+		},
+		{
+			"request": "POST /index.php/apps/planninq/api/settings/load",
+			"budgetMs": 400,
+			"expires": "2027-03-01",
+			"reason": "An admin maintenance action, not a user path: it re-imports planninq_register.json on purpose, regardless of version, and saves every schema and seed object again (349-356 ms measured warm and 701 ms cold on a sandbox without Xdebug, 988 ms on the 28 Dec 2026 release run). Needs a faster register import in OpenRegister to fit 100 ms."
 		}
 	]
 }
