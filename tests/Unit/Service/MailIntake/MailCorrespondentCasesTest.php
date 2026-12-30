@@ -22,12 +22,14 @@ use OCP\Mail\Headers\AutoSubmitted;
 use OCP\Mail\IMailer;
 use OCP\Mail\IMessage;
 use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\UsesClass;
 use PHPUnit\Framework\TestCase;
 
 /**
  * The account lookup, the automatic reply and the task link of MailCorrespondent.
  */
 #[CoversClass(MailCorrespondent::class)]
+#[UsesClass(IncomingMail::class)]
 class MailCorrespondentCasesTest extends TestCase {
 
 	/**

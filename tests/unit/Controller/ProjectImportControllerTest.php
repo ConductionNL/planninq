@@ -74,7 +74,6 @@ use OCA\OpenRegister\Kernel\Contracts\Value\SavePolicy;
 #[UsesClass(\OCA\Planninq\Exception\MsProjectImportException::class)]
 #[UsesClass(\OCA\Planninq\Listener\TaskScopeResolver::class)]
 #[UsesClass(\OCA\Planninq\Controller\ProjectOwnerGuard::class)]
-#[UsesClass(\OCA\Planninq\Controller\PlanUploadGuard::class)]
 #[UsesClass(\OCA\Planninq\Service\ObjectRows::class)]
 #[UsesClass(\OCA\Planninq\Service\SystemObjectReader::class)]
 class ProjectImportControllerTest extends TestCase {
