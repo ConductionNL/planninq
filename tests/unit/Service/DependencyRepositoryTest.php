@@ -26,6 +26,7 @@ use OCA\Planninq\Exception\DependencyValidationException;
 use OCA\Planninq\Service\DependencyRepository;
 use OCP\App\IAppManager;
 use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\UsesClass;
 use PHPUnit\Framework\TestCase;
 use Psr\Container\ContainerInterface;
 use Psr\Log\LoggerInterface;
@@ -34,6 +35,7 @@ use Psr\Log\LoggerInterface;
  * Unit tests for DependencyRepository.
  */
 #[CoversClass(DependencyRepository::class)]
+#[UsesClass(\OCA\Planninq\Exception\DependencyValidationException::class)]
 class DependencyRepositoryTest extends TestCase {
 
 	/**
