@@ -185,6 +185,9 @@ class TaskScopeResolverTest extends TestCase {
 			/** @var array<int,string> */
 			public array $calls = [];
 
+			/** The options of the last find. */
+			public ?ObjectFindOptions $lastOptions = null;
+
 			/**
 			 * @param object|null $entity Entity.
 			 * @param bool $throws Throw flag.
@@ -215,6 +218,7 @@ class TaskScopeResolverTest extends TestCase {
 			public function find(string $id, ?ObjectFindOptions $options = null, bool $_rbac = true, bool $_multitenancy = true): ?object {
 				$register = $options?->register;
 				$schema = $options?->schema;
+				$this->lastOptions = $options;
 				$this->calls[] = 'find:' . $id . ':' . $register . ':' . $schema;
 				if ($this->throws === true) {
 					throw new \RuntimeException('boom');
@@ -436,6 +440,9 @@ class TaskScopeResolverTest extends TestCase {
 
 		$this->assertSame(['alice', '42', 'olga'], $resolver->projectMembers(projectId: 'p-1'));
 		$this->assertSame(['register:planninq', 'schema:project', 'find:p-1:planninq:project'], $objects->calls);
+		// The audience lookup needs only the raw members and owner: no render pass and no audit or processing-read row.
+		$this->assertFalse($objects->lastOptions?->render);
+		$this->assertFalse($objects->lastOptions?->audit);
 
 	}//end testProjectMembersIncludeTheOwner()
 
