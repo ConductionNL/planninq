@@ -204,21 +204,22 @@ class TaskScopeResolver implements TaskScopeResolverInterface {
 	private function projectEntity(object $objectService, string $projectId): ?object {
 		$objectService->setRegister(self::REGISTER_SLUG);
 		$objectService->setSchema(self::PROJECT_SCHEMA_SLUG);
-		$entity = $objectService->find(
-			id: $projectId,
-			options: new ObjectFindOptions(
-				register: self::REGISTER_SLUG,
-				schema: self::PROJECT_SCHEMA_SLUG,
-				render: false,
-				audit: false
-			)
-		);
+		$entity = $objectService->find(id: $projectId, options: self::projectReadOptions());
 		if ($entity === null || $this->isObjectOfSchema(entity: $entity, schema: self::PROJECT_SCHEMA_SLUG) === false) {
 			return null;
 		}
 
 		return $entity;
 	}//end projectEntity()
+
+	/**
+	 * The options of the project read: unrendered and without an audit row.
+	 *
+	 * @return ObjectFindOptions
+	 */
+	private static function projectReadOptions(): ObjectFindOptions {
+		return new ObjectFindOptions(register: self::REGISTER_SLUG, schema: self::PROJECT_SCHEMA_SLUG, render: false, audit: false);
+	}//end projectReadOptions()
 
 	/**
 	 * The member ids of a project's data, its owner included.
