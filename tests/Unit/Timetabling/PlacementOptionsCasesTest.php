@@ -32,7 +32,7 @@ use PHPUnit\Framework\TestCase;
 #[UsesClass(\OCA\Planninq\Timetabling\SolverInput::class)]
 #[UsesClass(\OCA\Planninq\Timetabling\WeekGrid::class)]
 #[UsesClass(\OCA\Planninq\Timetabling\WishChecker::class)]
-class PlacementOptionsTest extends TestCase {
+class PlacementOptionsCasesTest extends TestCase {
 
 	/**
 	 * Build a solver input.

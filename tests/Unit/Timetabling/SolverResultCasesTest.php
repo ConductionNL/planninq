@@ -21,7 +21,7 @@ use PHPUnit\Framework\TestCase;
  * The scenario fields of SolverResult.
  */
 #[CoversClass(SolverResult::class)]
-class SolverResultTest extends TestCase {
+class SolverResultCasesTest extends TestCase {
 
 	/**
 	 * The scenario holds the placements, the unplaced lessons, the broken wishes and the metrics, and nothing of the search itself.
