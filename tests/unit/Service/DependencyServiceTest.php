@@ -642,6 +642,11 @@ class DependencyServiceTest extends TestCase {
 		self::assertContains('e2', $deleted);
 		self::assertNotContains('e3', $deleted);
 		self::assertSame([false, false], $objectService->deleteRbac, 'the cascade deletes as the server');
+		self::assertSame(
+			expected: [['blocker' => 'A'], ['blocked' => 'A']],
+			actual: $objectService->edgeFilters,
+			message: 'the cascade reads only the task\'s own edges'
+		);
 	}//end testRemoveEdgesForTaskCascades()
 
 	// ── OpenRegister availability (ADR-083 rule 1) ───────────────────────────
@@ -746,6 +751,13 @@ class DependencyServiceTest extends TestCase {
 
 			/** @var array<int,array<string,mixed>> */
 			private array $edges;
+
+			/**
+			 * The filters each dependency search was given.
+			 *
+			 * @var array<int,array<string,mixed>>
+			 */
+			public array $edgeFilters = [];
 
 			private ?object $saveReturn;
 
@@ -855,8 +867,14 @@ class DependencyServiceTest extends TestCase {
 				if ($schemaSlug === 'task') {
 					return array_map(fn ($id) => ['@self' => ['id' => $id]], $this->projectTaskIds);
 				}
-				// dependency
-				return $this->edges;
+				// Dependencies: a blocker or blocked filter narrows the edges, as OpenRegister's search does.
+				$this->edgeFilters[] = $filters;
+				return array_values(
+					array_filter(
+						$this->edges,
+						fn (array $edge): bool => array_diff_assoc(array_intersect_key($filters, ['blocker' => 1, 'blocked' => 1]), $edge) === []
+					)
+				);
 			}
 
 			/**
