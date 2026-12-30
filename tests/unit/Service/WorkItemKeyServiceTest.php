@@ -174,6 +174,97 @@ class WorkItemKeyServiceTest extends TestCase {
 	}//end tearDown()
 
 	/**
+	 * An ObjectService double that bulk-merges, answering each merge with this many rows written.
+	 *
+	 * @param int $written The rows each merge reports as updated.
+	 *
+	 * @return object
+	 */
+	private function mergingObjectService(int $written): object {
+		return new class ($written) {
+			/**
+			 * The rows of each bulk merge.
+			 *
+			 * @var list<array>
+			 */
+			public array $merges = [];
+
+			/**
+			 * The counter value of each full project save.
+			 *
+			 * @var list<int|null>
+			 */
+			public array $counters = [];
+
+			/**
+			 * Constructor.
+			 *
+			 * @param int $written The rows each merge reports as updated.
+			 */
+			public function __construct(private int $written) {
+			}
+
+			/**
+			 * Record a bulk merge.
+			 *
+			 * @param array $objects       The rows.
+			 * @param mixed $options       The bulk options.
+			 * @param bool  $_rbac         Whether RBAC applies.
+			 * @param bool  $_multitenancy Whether multitenancy applies.
+			 *
+			 * @return array
+			 */
+			public function saveObjects(array $objects, mixed $options, bool $_rbac = true, bool $_multitenancy = true): array {
+				$this->merges[] = $objects;
+				return ['statistics' => ['updated' => $this->written]];
+			}
+
+			/**
+			 * Record a full save.
+			 *
+			 * @param array $object        The data.
+			 * @param mixed $options       The save options.
+			 * @param bool  $_rbac         Whether RBAC applies.
+			 * @param bool  $_multitenancy Whether multitenancy applies.
+			 *
+			 * @return array
+			 */
+			public function saveObject(array $object, mixed $options, bool $_rbac = true, bool $_multitenancy = true): array {
+				$this->counters[] = ($object['nextTaskNumber'] ?? null);
+				return $object;
+			}
+		};
+	}//end mergingObjectService()
+
+	/**
+	 * A create writes only the counter field onto the project, in one merge, and saves no whole project.
+	 *
+	 * @return void
+	 */
+	public function testTheCounterIsMergedAsOneField(): void {
+		$objects = $this->mergingObjectService(written: 1);
+		$keys    = $this->keyService(project: ['key' => 'verg', 'title' => 'Vergunningen', 'nextTaskNumber' => 4], objectService: $objects);
+
+		$this->assertSame('VERG-4', $keys->nextTaskKey(projectId: 'p-1'));
+		$this->assertSame([[['id' => 'p-1', 'nextTaskNumber' => 5]]], $objects->merges);
+		$this->assertSame([], $objects->counters, 'no full save of the project');
+	}//end testTheCounterIsMergedAsOneField()
+
+	/**
+	 * A merge that writes nothing falls back to the full save of the project, so the counter still moves.
+	 *
+	 * @return void
+	 */
+	public function testARefusedMergeFallsBackToTheFullSave(): void {
+		$objects = $this->mergingObjectService(written: 0);
+		$keys    = $this->keyService(project: ['key' => 'verg', 'nextTaskNumber' => 4], objectService: $objects);
+
+		$this->assertSame('VERG-4', $keys->nextTaskKey(projectId: 'p-1'));
+		$this->assertCount(1, $objects->merges);
+		$this->assertSame([5], $objects->counters);
+	}//end testARefusedMergeFallsBackToTheFullSave()
+
+	/**
 	 * An OpenRegister without the system-operation scope still gets the write, unscoped, and that is logged.
 	 *
 	 * @return void

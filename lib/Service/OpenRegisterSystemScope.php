@@ -34,6 +34,7 @@ namespace OCA\Planninq\Service;
 
 use Psr\Container\ContainerInterface;
 use Throwable;
+use WeakMap;
 
 /**
  * OpenRegister's system-operation scope through its contract.
@@ -53,6 +54,17 @@ final class OpenRegisterSystemScope {
 	 * @var string
 	 */
 	public const CONTEXT = 'OCA\\OpenRegister\\Service\\SystemOperationContext';
+
+	/**
+	 * The contract service each container resolved, so a request looks it up once.
+	 *
+	 * Every guard listener asks whether a system write is running on each
+	 * object event, and the container lookup of OpenRegister's service from
+	 * planninq's container took about 6 ms a time (some 35 ms of a task create).
+	 *
+	 * @var WeakMap<ContainerInterface,object>|null
+	 */
+	private static ?WeakMap $resolved = null;
 
 	/**
 	 * Constructor.
@@ -137,16 +149,27 @@ final class OpenRegisterSystemScope {
 			return null;
 		}
 
+		if ($this->container === null) {
+			return null;
+		}
+
+		self::$resolved ??= new WeakMap();
+		if (isset(self::$resolved[$this->container]) === true) {
+			return self::$resolved[$this->container];
+		}
+
 		try {
-			$context = $this->container?->get(self::CONTRACT);
+			$context = $this->container->get(self::CONTRACT);
 		} catch (Throwable) {
 			return null;
 		}
 
-		return match (is_a($context, self::CONTRACT)) {
-			true => $context,
-			false => null,
-		};
+		if (is_a($context, self::CONTRACT) === false) {
+			return null;
+		}
+
+		self::$resolved[$this->container] = $context;
+		return $context;
 	}//end contract()
 
 	/**

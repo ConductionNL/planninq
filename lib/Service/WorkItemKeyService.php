@@ -349,14 +349,57 @@ class WorkItemKeyService {
 		$value     = $counter['value'];
 		self::$counterWrites[$projectId] = true;
 		try {
-			$this->writeAsSystem(
-				target: ['schema' => ProjectMembershipServiceInterface::PROJECT_SCHEMA, 'uuid' => $projectId],
-				data: array_merge($project, [self::COUNTER => $value])
-			);
+			if ($this->mergeCounter(projectId: $projectId, value: $value) === false) {
+				$this->writeAsSystem(
+					target: ['schema' => ProjectMembershipServiceInterface::PROJECT_SCHEMA, 'uuid' => $projectId],
+					data: array_merge($project, [self::COUNTER => $value])
+				);
+			}
 		} finally {
 			unset(self::$counterWrites[$projectId]);
 		}
 	}//end storeCounter()
+
+	/**
+	 * Write only the counter field onto the stored project, in one bulk merge.
+	 *
+	 * A full save of the project ran its update path (events, guards, the
+	 * whole object) for every new task, about a third of a task create. The
+	 * merge writes the one field as the system and nothing else of the project.
+	 *
+	 * @param string $projectId The project UUID, just read from the store.
+	 * @param int    $value     The new counter value.
+	 *
+	 * @return bool Whether the merge wrote the counter; false means write it with a full save.
+	 */
+	private function mergeCounter(string $projectId, int $value): bool {
+		if ($this->openRegisterAvailable() === false) {
+			return false;
+		}
+
+		$objectService = $this->container->get('OCA\\OpenRegister\\Service\\ObjectService');
+		if (method_exists($objectService, 'saveObjects') === false) {
+			return false;
+		}
+
+		$merge = static fn (): array => (new ObjectFieldMerge(objectService: $objectService))->merge(
+			schema: ProjectMembershipServiceInterface::PROJECT_SCHEMA,
+			fields: [$projectId => [self::COUNTER => $value]]
+		);
+
+		try {
+			if ($this->systemScope->available() === true) {
+				$merged = $this->systemScope->run($merge);
+			} else {
+				$merged = $merge();
+			}
+		} catch (\Throwable $e) {
+			$this->logger->warning('Planninq: the counter merge failed; saving the project instead', ['exception' => $e->getMessage()]);
+			return false;
+		}
+
+		return (is_array($merged) === true && ($merged['written'] ?? 0) === 1 && ($merged['refused'] ?? 1) === 0);
+	}//end mergeCounter()
 
 	/**
 	 * Take the lock, waiting a moment for a create that holds it.
