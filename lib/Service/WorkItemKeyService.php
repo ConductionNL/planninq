@@ -388,11 +388,10 @@ class WorkItemKeyService {
 		);
 
 		try {
-			if ($this->systemScope->available() === true) {
-				$merged = $this->systemScope->run($merge);
-			} else {
-				$merged = $merge();
-			}
+			$merged = match ($this->systemScope->available()) {
+				true => $this->systemScope->run($merge),
+				false => $merge(),
+			};
 		} catch (\Throwable $e) {
 			$this->logger->warning('Planninq: the counter merge failed; saving the project instead', ['exception' => $e->getMessage()]);
 			return false;
