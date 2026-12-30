@@ -210,23 +210,51 @@ class TimetableScenarioPublisher {
 			return null;
 		}
 
+		return $this->draftRow(lesson: $lesson, when: $this->when(run: $run, placement: $placement));
+	}//end row()
+
+	/**
+	 * Where and when a placed lesson happens: its source id, start, end and room.
+	 *
+	 * @param ScenarioDraftRun     $run       The scenario being written.
+	 * @param array<string,string> $placement The placement; its lesson and period are known to the run.
+	 *
+	 * @return array<string,string>
+	 */
+	private function when(ScenarioDraftRun $run, array $placement): array {
+		$lesson = $run->lessons[$placement['lesson']];
+		$first  = $run->times[$placement['period']];
 		[$day, $number] = explode('-', $placement['period'], 2);
 		$last = ($run->times[$day.'-'.((int)$number + max(1, (int)($lesson['length'] ?? 1)) - 1)] ?? $first);
 		$date = $run->monday->modify('+'.self::DAY_OFFSETS[$day].' days');
-		$row  = [
-			'externalRef'    => $run->id.':'.$lesson['key'].':'.$date->format('Y-m-d'),
+
+		return [
+			'externalRef'   => $run->id.':'.$lesson['key'].':'.$date->format('Y-m-d'),
+			'startsAt'      => $this->atTime(date: $date, time: $first['start']),
+			'endsAt'        => $this->atTime(date: $date, time: $last['end']),
+			'roomReference' => (string)$placement['room'],
+		];
+	}//end when()
+
+	/**
+	 * The draft lesson row, without the fields that are empty.
+	 *
+	 * @param array<string,mixed>  $lesson The lesson of the run.
+	 * @param array<string,string> $when   Its source id, start, end and room.
+	 *
+	 * @return array<string,string>
+	 */
+	private function draftRow(array $lesson, array $when): array {
+		$row = $when + [
 			'subject'        => (string)$lesson['subject'],
 			'title'          => (string)$lesson['subject'].' '.(string)$lesson['group'],
-			'startsAt'       => $this->atTime(date: $date, time: $first['start']),
-			'endsAt'         => $this->atTime(date: $date, time: $last['end']),
 			'groupReference' => (string)$lesson['group'],
 			'teacherUserId'  => (string)$lesson['teacher'],
-			'roomReference'  => (string)$placement['room'],
 			'status'         => 'draft',
 		];
 
 		return array_filter($row, static fn (string $value): bool => $value !== '');
-	}//end row()
+	}//end draftRow()
 
 	/**
 	 * A date at a time of day, as ISO 8601 in the server's time zone.
