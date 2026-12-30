@@ -373,32 +373,57 @@ class WorkItemKeyService {
 	 * @return bool Whether the merge wrote the counter; false means write it with a full save.
 	 */
 	private function mergeCounter(string $projectId, int $value): bool {
-		if ($this->openRegisterAvailable() === false) {
-			return false;
-		}
-
-		$objectService = $this->container->get('OCA\\OpenRegister\\Service\\ObjectService');
-		if (method_exists($objectService, 'saveObjects') === false) {
-			return false;
-		}
-
-		$merge = static fn (): array => (new ObjectFieldMerge(objectService: $objectService))->merge(
-			schema: ProjectMembershipServiceInterface::PROJECT_SCHEMA,
-			fields: [$projectId => [self::COUNTER => $value]]
-		);
-
+		$fields = [$projectId => [self::COUNTER => $value]];
 		try {
-			$merged = match ($this->systemScope->available()) {
-				true => $this->systemScope->run($merge),
-				false => $merge(),
-			};
+			$merged = $this->runMerge(fields: $fields);
 		} catch (\Throwable $e) {
 			$this->logger->warning('Planninq: the counter merge failed; saving the project instead', ['exception' => $e->getMessage()]);
 			return false;
 		}
 
-		return (is_array($merged) === true && ($merged['written'] ?? 0) === 1 && ($merged['refused'] ?? 1) === 0);
+		return ($merged !== null && $merged['written'] === 1 && $merged['refused'] === 0);
 	}//end mergeCounter()
+
+	/**
+	 * Run the project merge, in the system scope when OpenRegister has one.
+	 *
+	 * @param array<string,array<string,mixed>> $fields The fields to write, by project uuid.
+	 *
+	 * @return array{written:int,refused:int}|null The merge's counts, or null when OpenRegister cannot merge.
+	 */
+	private function runMerge(array $fields): ?array {
+		$objectService = $this->mergingObjectService();
+		if ($objectService === null) {
+			return null;
+		}
+
+		$merge = static fn (): array => (new ObjectFieldMerge(objectService: $objectService))->merge(
+			schema: ProjectMembershipServiceInterface::PROJECT_SCHEMA,
+			fields: $fields
+		);
+
+		return match ($this->systemScope->available()) {
+			true => $this->systemScope->run($merge),
+			false => $merge(),
+		};
+	}//end runMerge()
+
+	/**
+	 * OpenRegister's ObjectService when it can bulk-merge, else null.
+	 *
+	 * @return object|null
+	 */
+	private function mergingObjectService(): ?object {
+		if ($this->openRegisterAvailable() === false) {
+			return null;
+		}
+
+		$objectService = $this->container->get('OCA\\OpenRegister\\Service\\ObjectService');
+		return match (method_exists($objectService, 'saveObjects')) {
+			true => $objectService,
+			false => null,
+		};
+	}//end mergingObjectService()
 
 	/**
 	 * Take the lock, waiting a moment for a create that holds it.

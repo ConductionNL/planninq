@@ -265,6 +265,66 @@ class WorkItemKeyServiceTest extends TestCase {
 	}//end testARefusedMergeFallsBackToTheFullSave()
 
 	/**
+	 * A merge that throws falls back to the full save of the project, and the failure is logged.
+	 *
+	 * @return void
+	 */
+	public function testAThrowingMergeFallsBackToTheFullSave(): void {
+		$objects = new class {
+			/**
+			 * The counter value of each full project save.
+			 *
+			 * @var list<int|null>
+			 */
+			public array $counters = [];
+
+			/**
+			 * Fail the bulk merge.
+			 *
+			 * @param array $objects       The rows.
+			 * @param mixed $options       The bulk options.
+			 * @param bool  $_rbac         Whether RBAC applies.
+			 * @param bool  $_multitenancy Whether multitenancy applies.
+			 *
+			 * @return array
+			 */
+			public function saveObjects(array $objects, mixed $options, bool $_rbac = true, bool $_multitenancy = true): array {
+				throw new \RuntimeException('bulk save unavailable');
+			}
+
+			/**
+			 * Record a full save.
+			 *
+			 * @param array $object        The data.
+			 * @param mixed $options       The save options.
+			 * @param bool  $_rbac         Whether RBAC applies.
+			 * @param bool  $_multitenancy Whether multitenancy applies.
+			 *
+			 * @return array
+			 */
+			public function saveObject(array $object, mixed $options, bool $_rbac = true, bool $_multitenancy = true): array {
+				$this->counters[] = ($object['nextTaskNumber'] ?? null);
+				return $object;
+			}
+		};
+		$membership = $this->createMock(ProjectMembershipServiceInterface::class);
+		$membership->method('isAvailable')->willReturn(true);
+		$membership->method('objectData')->willReturn(['key' => 'verg', 'nextTaskNumber' => 4]);
+		$container = $this->createMock(ContainerInterface::class);
+		$container->method('get')->willReturn($objects);
+		$warnings = [];
+		$logger   = $this->createMock(LoggerInterface::class);
+		$logger->method('warning')->willReturnCallback(static function (string $message) use (&$warnings): void {
+			$warnings[] = $message;
+		});
+		$keys = new WorkItemKeyService(membership: $membership, container: $container, locking: new InMemoryLockingProvider(), logger: $logger);
+
+		$this->assertSame('VERG-4', $keys->nextTaskKey(projectId: 'p-1'));
+		$this->assertSame([5], $objects->counters);
+		$this->assertContains('Planninq: the counter merge failed; saving the project instead', $warnings);
+	}//end testAThrowingMergeFallsBackToTheFullSave()
+
+	/**
 	 * An OpenRegister without the system-operation scope still gets the write, unscoped, and that is logged.
 	 *
 	 * @return void

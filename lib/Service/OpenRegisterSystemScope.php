@@ -145,32 +145,53 @@ final class OpenRegisterSystemScope {
 	 * @return object|null The service, or null.
 	 */
 	private function contract(): ?object {
-		if (interface_exists(self::CONTRACT) === false) {
+		if (interface_exists(self::CONTRACT) === false || $this->container === null) {
 			return null;
 		}
 
-		if ($this->container === null) {
-			return null;
-		}
+		return self::cachedContract(container: $this->container);
+	}//end contract()
 
+	/**
+	 * The contract service of a container, looked up once per request.
+	 *
+	 * @param ContainerInterface $container The container.
+	 *
+	 * @return object|null The service, or null when the container has none or answers something else.
+	 */
+	private static function cachedContract(ContainerInterface $container): ?object {
 		self::$resolved ??= new WeakMap();
-		if (isset(self::$resolved[$this->container]) === true) {
-			return self::$resolved[$this->container];
+		if (isset(self::$resolved[$container]) === false) {
+			$context = self::lookupContract(container: $container);
+			if ($context === null) {
+				return null;
+			}
+
+			self::$resolved[$container] = $context;
 		}
 
+		return self::$resolved[$container];
+	}//end cachedContract()
+
+	/**
+	 * Ask a container for the contract service.
+	 *
+	 * @param ContainerInterface $container The container.
+	 *
+	 * @return object|null The service, or null when the container has none or answers something else.
+	 */
+	private static function lookupContract(ContainerInterface $container): ?object {
 		try {
-			$context = $this->container->get(self::CONTRACT);
+			$context = $container->get(self::CONTRACT);
 		} catch (Throwable) {
 			return null;
 		}
 
-		if (is_a($context, self::CONTRACT) === false) {
-			return null;
-		}
-
-		self::$resolved[$this->container] = $context;
-		return $context;
-	}//end contract()
+		return match (is_a($context, self::CONTRACT)) {
+			true => $context,
+			false => null,
+		};
+	}//end lookupContract()
 
 	/**
 	 * OpenRegister's scope class as an instance, when no container resolved the contract.
