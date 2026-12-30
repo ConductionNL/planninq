@@ -28,12 +28,23 @@ declare(strict_types=1);
 namespace OCA\Planninq\Service;
 
 use DateTimeImmutable;
+use OCA\OpenRegister\Kernel\Contracts\Value\BulkBatchDefaults;
+use OCA\OpenRegister\Kernel\Contracts\Value\BulkSaveOptions;
+use RuntimeException;
+
 /**
  * Mutable state of one copy, owned by ProjectCopyService.
  *
  * @spec openspec/changes/archive/2026-11-24-projects-templates-shared-workflow/tasks.md#task-1.2
  */
 final class ProjectCopyRun {
+
+	/**
+	 * The register every planninq object lives in.
+	 *
+	 * @var string
+	 */
+	private const REGISTER = 'planninq';
 
 	/**
 	 * The new project's id, once created.
@@ -221,4 +232,65 @@ final class ProjectCopyRun {
 
 		return $merged['refused'] === 0 && $merged['written'] === count($fields);
 	}//end mergeInto()
+
+	/**
+	 * Create a part's copies in one bulk write, where OpenRegister has one.
+	 *
+	 * Each copy gets its new uuid up front, so a row the bulk save does not
+	 * know yet is created under it. A short write fails the copy, and the
+	 * clean-up removes whatever was created.
+	 *
+	 * @param string                            $schema The schema slug.
+	 * @param array<string,array<string,mixed>> $copies The new objects, by the id of the object they copy.
+	 *
+	 * @return bool True when every copy was written, false when the caller has to save them one by one.
+	 *
+	 * @throws RuntimeException When the bulk save wrote fewer objects than it was given.
+	 *
+	 * @spec openspec/changes/archive/2026-11-24-projects-templates-shared-workflow/tasks.md#task-1.2
+	 */
+	public function createAll(string $schema, array $copies): bool {
+		if ($copies === [] || method_exists($this->objectService, 'saveObjects') === false) {
+			return $copies === [];
+		}
+
+		$rows = [];
+		$ids  = [];
+		foreach ($copies as $oldId => $data) {
+			$ids[$oldId] = self::newUuid();
+			$rows[]      = ['id' => $ids[$oldId]] + $data;
+		}
+
+		$defaults = new BulkBatchDefaults(register: self::REGISTER, schema: $schema);
+		$result   = $this->objectService->saveObjects(
+			objects: $rows,
+			options: new BulkSaveOptions(defaults: $defaults, validation: true, events: true, audit: true),
+			_rbac: false,
+			_multitenancy: false
+		);
+		foreach ($ids as $oldId => $id) {
+			$this->created[]      = [$schema, $id];
+			$this->idMap[$oldId] = $id;
+		}
+
+		$saved = (int)(((array)($result['statistics'] ?? []))['saved'] ?? 0);
+		if ($saved !== count($rows)) {
+			throw new RuntimeException('OpenRegister created ' . $saved . ' of ' . count($rows) . ' copied ' . $schema . ' objects');
+		}
+
+		return true;
+	}//end createAll()
+
+	/**
+	 * A random version 4 uuid.
+	 *
+	 * @return string
+	 */
+	private static function newUuid(): string {
+		$bytes    = random_bytes(16);
+		$bytes[6] = chr((ord($bytes[6]) & 0x0f) | 0x40);
+		$bytes[8] = chr((ord($bytes[8]) & 0x3f) | 0x80);
+
+		return vsprintf('%s%s-%s-%s-%s-%s%s%s', str_split(bin2hex($bytes), 4));
+	}//end newUuid()
 }//end class

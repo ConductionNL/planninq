@@ -351,10 +351,18 @@ class ProjectCopyService {
 	 * @spec openspec/changes/archive/2026-11-24-projects-templates-shared-workflow/tasks.md#task-1.2
 	 */
 	private function copyRows(ProjectCopyRun $run, string $schema): void {
+		$copies = [];
 		foreach ($this->sourceRows(run: $run, schema: $schema) as $oldId => $row) {
 			$data  = array_diff_key($row, array_flip(['id', 'uuid', '@self', 'members']));
 			$dates = $run->datesOf(fields: (self::DATE_FIELDS[$schema] ?? []), data: $row);
-			$data  = array_merge($data, ['project' => $run->projectId], $run->shifted(dates: $dates));
+			$copies[(string)$oldId] = array_merge($data, ['project' => $run->projectId], $run->shifted(dates: $dates));
+		}
+
+		if ($run->createAll(schema: $schema, copies: $copies) === true) {
+			return;
+		}
+
+		foreach ($copies as $oldId => $data) {
 			$run->idMap[$oldId] = $this->save(run: $run, schema: $schema, data: $data);
 		}
 	}//end copyRows()

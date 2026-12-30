@@ -144,6 +144,101 @@ class ProjectCopyRunTest extends TestCase {
 	}//end testDatesOfReadsOnlyValidDates()
 
 	/**
+	 * Without OpenRegister's bulk save the caller saves the copies itself; with nothing to copy there is nothing to do.
+	 *
+	 * @return void
+	 */
+	public function testCreateAllNeedsTheBulkSave(): void {
+		$run = $this->copyRun(plan: []);
+
+		$this->assertFalse($run->createAll(schema: 'column', copies: ['old-1' => ['title' => 'To do']]));
+		$this->assertTrue($run->createAll(schema: 'column', copies: []));
+		$this->assertSame(expected: [], actual: $run->created);
+	}//end testCreateAllNeedsTheBulkSave()
+
+	/**
+	 * Every copy gets a new uuid, is created in one write and is remembered for the clean-up.
+	 *
+	 * @return void
+	 */
+	public function testCreateAllWritesEveryCopyOnce(): void {
+		$store = $this->bulkStore(saved: 2);
+		$run   = new ProjectCopyRun(objectService: $store, sourceId: 'source-1', plan: []);
+
+		$this->assertTrue($run->createAll(schema: 'column', copies: ['old-1' => ['title' => 'To do'], 'old-2' => ['title' => 'Done']]));
+
+		$this->assertCount(expectedCount: 1, haystack: $store->writes);
+		[$rows, $options] = $store->writes[0];
+		$this->assertSame(expected: ['planninq', 'column'], actual: [$options->defaults->register, $options->defaults->schema]);
+		$this->assertSame(expected: [true, true, true], actual: [$options->validation, $options->events, $options->audit]);
+		$this->assertSame(expected: [$run->idMap['old-1'], $run->idMap['old-2']], actual: array_column($rows, 'id'));
+		$this->assertSame(expected: ['To do', 'Done'], actual: array_column($rows, 'title'));
+		$this->assertNotSame(expected: $run->idMap['old-1'], actual: $run->idMap['old-2']);
+		$this->assertMatchesRegularExpression('/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/', $run->idMap['old-1']);
+		$this->assertSame(expected: [['column', $run->idMap['old-1']], ['column', $run->idMap['old-2']]], actual: $run->created);
+	}//end testCreateAllWritesEveryCopyOnce()
+
+	/**
+	 * A short bulk write throws, and every copy it was given is left for the clean-up.
+	 *
+	 * @return void
+	 */
+	public function testAShortCreateAllThrows(): void {
+		$run = new ProjectCopyRun(objectService: $this->bulkStore(saved: 1), sourceId: 'source-1', plan: []);
+
+		try {
+			$run->createAll(schema: 'projectPhase', copies: ['old-1' => ['title' => 'Intake'], 'old-2' => ['title' => 'Build']]);
+			$this->fail('a short write must throw');
+		} catch (\RuntimeException $e) {
+			$this->assertStringContainsString(needle: '1 of 2', haystack: $e->getMessage());
+		}
+
+		$this->assertCount(expectedCount: 2, haystack: $run->created);
+	}//end testAShortCreateAllThrows()
+
+	/**
+	 * A stand-in ObjectService whose bulk save records its writes and reports a number created.
+	 *
+	 * @param int $saved The number of objects each write reports as created.
+	 *
+	 * @return object
+	 */
+	private function bulkStore(int $saved): object {
+		return new class($saved) {
+			/**
+			 * Every bulk write, as [rows, options].
+			 *
+			 * @var list<array{0: array, 1: object}>
+			 */
+			public array $writes = [];
+
+			/**
+			 * Constructor.
+			 *
+			 * @param int $saved The number each write reports as created.
+			 */
+			public function __construct(private readonly int $saved) {
+			}
+
+			/**
+			 * Record the write.
+			 *
+			 * @param array  $objects       The rows.
+			 * @param object $options       The options.
+			 * @param bool   $_rbac         Whether RBAC applies.
+			 * @param bool   $_multitenancy Whether multitenancy applies.
+			 *
+			 * @return array
+			 */
+			public function saveObjects(array $objects, object $options, bool $_rbac = true, bool $_multitenancy = true): array {
+				$this->writes[] = [$objects, $options];
+
+				return ['statistics' => ['saved' => $this->saved]];
+			}
+		};
+	}//end bulkStore()
+
+	/**
 	 * A run over a stand-in ObjectService.
 	 *
 	 * @param array<string,mixed> $plan The copy plan.

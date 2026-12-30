@@ -176,7 +176,75 @@ class ProjectCopyServiceTest extends TestCase {
 	 * @return void
 	 */
 	public function testAFinishedCopyMergesItsMetadata(): void {
+		$bulk = $this->useBulkSaves();
+
+		$result = $this->service()->copy(sourceId: self::SOURCE, uid: 'dave', request: ['title' => 'Woo 2026-016']);
+
+		$copy        = $result['project']['id'];
+		$projectBulk = array_values(array_filter($bulk->bulk, static fn (array $write): bool => $write[0] === 'project'));
+		$this->assertSame([['project', [['id' => $copy, 'metadata' => ['origin' => 'seed', 'copiedFrom' => self::SOURCE]]]]], $projectBulk);
+		$this->assertSame(['origin' => 'seed', 'copiedFrom' => self::SOURCE], $bulk->rows['project'][$copy]['metadata']);
+		$projectSaves = array_filter($bulk->saves, static fn (array $save): bool => $save['schema'] === 'project');
+		$this->assertCount(1, $projectSaves, 'the project is saved once, when it is created');
+	}//end testAFinishedCopyMergesItsMetadata()
+
+	/**
+	 * With OpenRegister's bulk save, the columns and the phases are each created in one write, and the tasks point at them.
+	 *
+	 * @return void
+	 */
+	public function testWithBulkSavesEachPartIsCreatedInOneWrite(): void {
+		$bulk = $this->useBulkSaves();
+
+		$result = $this->service()->copy(sourceId: self::SOURCE, uid: 'dave', request: ['title' => 'Woo 2026-017']);
+
+		$this->assertSame(201, $result['status']);
+		$copy   = $result['project']['id'];
+		$writes = array_map(static fn (array $write): array => [$write[0], count($write[1])], $bulk->bulk);
+		$this->assertSame([['column', 2], ['projectPhase', 1], ['project', 1]], $writes);
+		$columnSaves = array_filter($bulk->saves, static fn (array $save): bool => in_array($save['schema'], ['column', 'projectPhase'], true));
+		$this->assertSame([], $columnSaves, 'no column or phase is saved one by one');
+
+		$columns = $this->rowsOf(schema: 'column', projectId: $copy);
+		$phases  = $this->rowsOf(schema: 'projectPhase', projectId: $copy);
+		$this->assertSame(['To do', 'Done'], array_column(array_values($columns), 'title'));
+		$this->assertMatchesRegularExpression('/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/', array_keys($columns)[0]);
+		[, $child] = $this->copiedTask(projectId: $copy, title: 'Child');
+		$this->assertSame(array_keys($columns)[1], $child['column']);
+		$this->assertSame(array_keys($phases)[0], $child['phase']);
+	}//end testWithBulkSavesEachPartIsCreatedInOneWrite()
+
+	/**
+	 * A bulk write that creates fewer objects than it was given fails the copy and leaves nothing.
+	 *
+	 * @return void
+	 */
+	public function testAShortBulkWriteLeavesNothing(): void {
+		$before        = $this->objects->rows;
+		$bulk          = $this->useBulkSaves();
+		$bulk->shortBy = 1;
+
+		$result = $this->service()->copy(sourceId: self::SOURCE, uid: 'dave', request: ['title' => 'Doomed']);
+
+		$this->assertSame(500, $result['status']);
+		$this->assertSame([['column', 2]], array_map(static fn (array $write): array => [$write[0], count($write[1])], $bulk->bulk), 'the copy stops at the short write');
+		$this->assertSame($before, array_filter($bulk->rows, static fn (array $rows): bool => $rows !== []), 'every written row is gone again');
+	}//end testAShortBulkWriteLeavesNothing()
+
+	/**
+	 * Swap the store for one with OpenRegister's bulk save, keeping its rows.
+	 *
+	 * @return InMemoryObjectService The store, with `bulk` (every bulk write) and `shortBy`.
+	 */
+	private function useBulkSaves(): InMemoryObjectService {
 		$bulk = new class extends InMemoryObjectService {
+			/**
+			 * How many rows of each bulk write are left unwritten.
+			 *
+			 * @var int
+			 */
+			public int $shortBy = 0;
+
 			/**
 			 * Every bulk save, as [schema, rows].
 			 *
@@ -185,7 +253,16 @@ class ProjectCopyServiceTest extends TestCase {
 			public array $bulk = [];
 
 			/**
-			 * Merge each row into its stored object.
+			 * {@inheritDoc}
+			 */
+			public function searchObjectsBySlug(RegisterSchemaSlugs $target, array $filters = [], bool $_rbac = true, bool $_multitenancy = true): array|int {
+				// As OpenRegister: `_`-prefixed keys page and sort, they do not filter.
+				$filters = array_filter($filters, static fn ($key): bool => str_starts_with((string)$key, '_') === false, ARRAY_FILTER_USE_KEY);
+				return parent::searchObjectsBySlug(target: $target, filters: $filters, _rbac: $_rbac, _multitenancy: $_multitenancy);
+			}
+
+			/**
+			 * Create each new row and merge each known one into its stored object.
 			 *
 			 * @param array $objects       The rows.
 			 * @param mixed $options       The options.
@@ -197,26 +274,22 @@ class ProjectCopyServiceTest extends TestCase {
 			public function saveObjects(array $objects, mixed $options, bool $_rbac = true, bool $_multitenancy = true): array {
 				$schema       = (string)$options->defaults->schema;
 				$this->bulk[] = [$schema, $objects];
-				foreach ($objects as $row) {
+				$created = 0;
+				foreach (array_slice($objects, 0, (count($objects) - $this->shortBy)) as $row) {
 					$id = $row['id'];
 					unset($row['id']);
-					$this->rows[$schema][$id] = array_merge($this->rows[$schema][$id], $row);
+					$created += (int)(isset($this->rows[$schema][$id]) === false);
+					$this->rows[$schema][$id] = array_merge(($this->rows[$schema][$id] ?? []), $row);
 				}
 
-				return ['statistics' => ['updated' => count($objects)]];
+				return ['statistics' => ['saved' => $created, 'updated' => (count($objects) - $this->shortBy - $created)]];
 			}
 		};
 		$bulk->rows    = $this->objects->rows;
 		$this->objects = $bulk;
 
-		$result = $this->service()->copy(sourceId: self::SOURCE, uid: 'dave', request: ['title' => 'Woo 2026-016']);
-
-		$copy = $result['project']['id'];
-		$this->assertSame([['project', [['id' => $copy, 'metadata' => ['origin' => 'seed', 'copiedFrom' => self::SOURCE]]]]], $bulk->bulk);
-		$this->assertSame(['origin' => 'seed', 'copiedFrom' => self::SOURCE], $bulk->rows['project'][$copy]['metadata']);
-		$projectSaves = array_filter($bulk->saves, static fn (array $save): bool => $save['schema'] === 'project');
-		$this->assertCount(1, $projectSaves, 'the project is saved once, when it is created');
-	}//end testAFinishedCopyMergesItsMetadata()
+		return $bulk;
+	}//end useBulkSaves()
 
 	/**
 	 * The rows of a schema that belong to a project.
