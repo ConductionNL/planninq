@@ -103,15 +103,8 @@ class TaskScopeResolver implements TaskScopeResolverInterface {
 	 * @spec openspec/specs/task-collaboration/spec.md
 	 */
 	public function isPlanninqTask(string $registerId, string $schemaId): bool {
-		if ($registerId === '' || $schemaId === '') {
-			return false;
-		}
-
-		if ($this->resolveSlug(service: 'OCA\\OpenRegister\\Db\\RegisterMapper', id: $registerId) !== self::REGISTER_SLUG) {
-			return false;
-		}
-
-		return $this->resolveSlug(service: 'OCA\\OpenRegister\\Db\\SchemaMapper', id: $schemaId) === self::TASK_SCHEMA_SLUG;
+		// Through the per-request slug cache: every task event asks this, and each uncached answer read the register and the schema.
+		return $this->planninqSchemaSlug(registerId: $registerId, schemaId: $schemaId) === self::TASK_SCHEMA_SLUG;
 	}//end isPlanninqTask()
 
 	/**

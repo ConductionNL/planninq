@@ -335,6 +335,25 @@ class TaskScopeResolverTest extends TestCase {
 	}//end testEntityWithoutSlugAccessorResolvesEmpty()
 
 	/**
+	 * Asking again whether a pair is a task reads the register and the schema once, and shares the slug cache.
+	 *
+	 * @return void
+	 */
+	public function testTaskCheckIsCachedPerPair(): void {
+		$registers = $this->mapper(slugs: ['1' => 'planninq']);
+		$schemas = $this->mapper(slugs: ['7' => 'task', '8' => 'project']);
+		$resolver = $this->resolver(services: [self::REGISTER_MAPPER => $registers, self::SCHEMA_MAPPER => $schemas]);
+
+		$this->assertTrue($resolver->isPlanninqTask(registerId: '1', schemaId: '7'));
+		$this->assertTrue($resolver->isPlanninqTask(registerId: '1', schemaId: '7'));
+		$this->assertFalse($resolver->isPlanninqTask(registerId: '1', schemaId: '8'));
+		$this->assertSame('task', $resolver->planninqSchemaSlug(registerId: '1', schemaId: '7'));
+		$this->assertCount(2, $registers->calls);
+		$this->assertCount(2, $schemas->calls);
+
+	}//end testTaskCheckIsCachedPerPair()
+
+	/**
 	 * The schema slug is resolved once per register/schema pair.
 	 *
 	 * @return void
