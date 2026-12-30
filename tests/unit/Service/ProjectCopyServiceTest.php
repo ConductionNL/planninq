@@ -32,6 +32,7 @@ use OCA\Planninq\Service\CreationPolicyService;
 use OCA\Planninq\Service\OpenRegisterObjects;
 use OCA\Planninq\Service\ProjectCopyRun;
 use OCA\Planninq\Service\ProjectCopyService;
+use OCA\Planninq\Service\ObjectFieldMerge;
 use OCA\Planninq\Tests\Unit\Support\InMemoryObjectService;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\UsesClass;
@@ -50,6 +51,7 @@ use OCA\OpenRegister\Kernel\Contracts\Value\SavePolicy;
 #[CoversClass(ProjectCopyService::class)]
 #[UsesClass(ProjectCopyRun::class)]
 #[UsesClass(TimetableSessionRows::class)]
+#[UsesClass(ObjectFieldMerge::class)]
 class ProjectCopyServiceTest extends TestCase {
 
 	private const SOURCE = '11111111-1111-4111-8111-111111111111';
@@ -166,6 +168,54 @@ class ProjectCopyServiceTest extends TestCase {
 
 		return new ProjectCopyService(objects: $locator, creationPolicy: $policy, logger: ($logger ?? $this->createMock(LoggerInterface::class)));
 	}//end service()
+
+	/**
+	 * With OpenRegister's bulk save, the finished copy drops `copyState` with a metadata merge, not a second project save.
+	 *
+	 * @return void
+	 */
+	public function testAFinishedCopyMergesItsMetadata(): void {
+		$bulk = new class extends InMemoryObjectService {
+			/**
+			 * Every bulk save, as [schema, rows].
+			 *
+			 * @var list<array{0: string, 1: array}>
+			 */
+			public array $bulk = [];
+
+			/**
+			 * Merge each row into its stored object.
+			 *
+			 * @param array $objects       The rows.
+			 * @param mixed $options       The options.
+			 * @param bool  $_rbac         Whether RBAC applies.
+			 * @param bool  $_multitenancy Whether multitenancy applies.
+			 *
+			 * @return array
+			 */
+			public function saveObjects(array $objects, mixed $options, bool $_rbac = true, bool $_multitenancy = true): array {
+				$schema       = (string)$options->defaults->schema;
+				$this->bulk[] = [$schema, $objects];
+				foreach ($objects as $row) {
+					$id = $row['id'];
+					unset($row['id']);
+					$this->rows[$schema][$id] = array_merge($this->rows[$schema][$id], $row);
+				}
+
+				return ['statistics' => ['updated' => count($objects)]];
+			}
+		};
+		$bulk->rows    = $this->objects->rows;
+		$this->objects = $bulk;
+
+		$result = $this->service()->copy(sourceId: self::SOURCE, uid: 'dave', request: ['title' => 'Woo 2026-016']);
+
+		$copy = $result['project']['id'];
+		$this->assertSame([['project', [['id' => $copy, 'metadata' => ['origin' => 'seed', 'copiedFrom' => self::SOURCE]]]]], $bulk->bulk);
+		$this->assertSame(['origin' => 'seed', 'copiedFrom' => self::SOURCE], $bulk->rows['project'][$copy]['metadata']);
+		$projectSaves = array_filter($bulk->saves, static fn (array $save): bool => $save['schema'] === 'project');
+		$this->assertCount(1, $projectSaves, 'the project is saved once, when it is created');
+	}//end testAFinishedCopyMergesItsMetadata()
 
 	/**
 	 * The rows of a schema that belong to a project.

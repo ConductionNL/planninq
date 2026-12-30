@@ -539,6 +539,68 @@
       {
         "@self": {
           "register": "planninq",
+          "schema": "iteration",
+          "slug": "demo-iteration-portal-sprint-1",
+          "id": "0000de00-0000-4000-8000-001900000001"
+        },
+        "name": "Portal sprint 1",
+        "project": "0000de00-0000-4000-8000-000100000001",
+        "members": [
+          "@operator"
+        ],
+        "goal": "The dashboard shows live figures.",
+        "startDate": "2026-09-21",
+        "endDate": "2026-10-02",
+        "status": "closed",
+        "snapshots": [
+          {
+            "version": 1,
+            "closedAt": "2026-10-02T16:00:00+00:00",
+            "closedBy": "@operator",
+            "done": 4,
+            "total": 5
+          }
+        ]
+      },
+      {
+        "@self": {
+          "register": "planninq",
+          "schema": "iteration",
+          "slug": "demo-iteration-portal-sprint-2",
+          "id": "0000de00-0000-4000-8000-001900000002"
+        },
+        "name": "Portal sprint 2",
+        "project": "0000de00-0000-4000-8000-000100000001",
+        "members": [
+          "@operator"
+        ],
+        "goal": "The REST API is documented.",
+        "startDate": "2026-10-05",
+        "endDate": "2026-10-16",
+        "status": "active",
+        "snapshots": []
+      },
+      {
+        "@self": {
+          "register": "planninq",
+          "schema": "iteration",
+          "slug": "demo-iteration-migration-sprint-1",
+          "id": "0000de00-0000-4000-8000-001900000003"
+        },
+        "name": "Cutover sprint 1",
+        "project": "0000de00-0000-4000-8000-000100000002",
+        "members": [
+          "@operator"
+        ],
+        "goal": "The first services run on the new cluster.",
+        "startDate": "2026-09-14",
+        "endDate": "2026-09-25",
+        "status": "planned",
+        "snapshots": []
+      },
+      {
+        "@self": {
+          "register": "planninq",
           "schema": "task",
           "slug": "demo-design-dashboard-widgets",
           "id": "0000de00-0000-4000-8000-000300000001"

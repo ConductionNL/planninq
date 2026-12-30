@@ -95,6 +95,7 @@ class ProjectMemberAccessListener implements IEventListener {
 		'projectLogEntry',
 		'risk',
 		'projectRelease',
+		'iteration',
 		'boardFilter',
 		'forgeLink',
 		'wikiPage',

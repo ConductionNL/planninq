@@ -109,9 +109,10 @@ webpackConfig.resolve.alias = {
 	...(useLocalLib ? { '@conduction/nextcloud-vue': localLib } : {}),
 	// Deduplicate shared packages so the aliased library source uses
 	// the same instances as the app (prevents dual-Pinia / dual-Vue bugs).
-	// `vue` and `pinia` still declare `main`, so a directory alias resolves.
+	// `vue` still declares `main`, so a directory alias resolves. Pinia 4
+	// declares only an `exports` map, so its alias names the entry file.
 	vue$: path.resolve(__dirname, 'node_modules/vue'),
-	pinia$: path.resolve(__dirname, 'node_modules/pinia'),
+	pinia$: path.resolve(__dirname, 'node_modules/pinia/dist/pinia.js'),
 	// MANDATORY, not an optimisation. `@nextcloud/vue@9` hard-depends on
 	// `vue-router ^5.1.0` while this app is on `vue-router@4`, so npm installs
 	// BOTH — `node_modules/vue-router` (4.x) and

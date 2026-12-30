@@ -125,7 +125,7 @@ The `notify_due_reminder` user setting MUST be written through to the OpenRegist
 - AND the user's OpenRegister override for (`task`, `taskDueSoon`) MUST be cleared (schema default applies)
 
 #### Scenario: Existing opt-outs reconciled on upgrade
-@e2e exclude one-shot upgrade repair step, covered by PHPUnit on the repair step
+@e2e exclude covered by tests/unit/Repair/ReconcileDueReminderOverridesTest.php::testSeedsOverridesForOptedOutUsers (phpunit: each opted-out user gets `{"enabled": false}`) and ::testDoesNotClobberExistingOverride (a user who already has an override keeps it)
 - GIVEN users who set `notify_due_reminder = false` before this change shipped
 - WHEN planninq is upgraded and the reconciliation repair step runs
 - THEN each such user MUST have an OR override `{"enabled": false}` seeded for (`task`, `taskDueSoon`)
@@ -198,7 +198,7 @@ Deleting a label MUST require a confirmation dialog stating the usage count. On 
 - AND the chip MUST disappear from board cards and the label filter
 
 #### Scenario: Cascade is idempotent after partial failure
-@e2e exclude failure-recovery path, covered by PHPUnit on the cascade service
+@e2e exclude covered by tests/unit/Service/LabelServiceTest.php::testDeleteWithCascadeIdempotentRerun (phpunit: after a partial run only the task that still carries the label is saved, the swept task is not touched again)
 - GIVEN a cascade delete failed after sweeping only part of the referencing tasks
 - WHEN the admin retries the delete
 - THEN the remaining tasks MUST be swept

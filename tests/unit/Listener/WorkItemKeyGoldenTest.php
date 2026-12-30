@@ -54,6 +54,7 @@ use Psr\Log\AbstractLogger;
 #[UsesClass(\OCA\Planninq\Service\ObjectRows::class)]
 #[UsesClass(\OCA\Planninq\Service\SystemObjectReader::class)]
 #[UsesClass(\OCA\Planninq\Service\OpenRegisterSystemScope::class)]
+#[UsesClass(\OCA\Planninq\Service\OpenRegisterImportScope::class)]
 class WorkItemKeyGoldenTest extends TestCase {
 	use MembershipFixture;
 

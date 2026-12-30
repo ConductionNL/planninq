@@ -89,6 +89,7 @@ deleted; the confirmation MUST offer to cancel it instead. Tier: MVP.
 
 #### Scenario: A plain member cannot delete someone else's task
 
+
 - **GIVEN** a project member who is neither the reporter nor the owner
 - **WHEN** they open the task page
 - **THEN** no "Delete task" action is shown

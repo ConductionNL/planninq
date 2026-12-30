@@ -224,6 +224,28 @@
 			"saved"
 		]
 	},
+	"IterationEditDialog.vue": {
+		"props": {
+			"iteration": {
+				"types": [
+					"Object"
+				],
+				"required": false,
+				"default": null
+			},
+			"projectId": {
+				"types": [
+					"String"
+				],
+				"required": true,
+				"default": "<none>"
+			}
+		},
+		"emits": [
+			"close",
+			"saved"
+		]
+	},
 	"LabelDeleteDialog.vue": {
 		"props": {
 			"label": {

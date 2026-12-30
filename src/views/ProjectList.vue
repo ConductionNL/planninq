@@ -111,8 +111,8 @@
 
 		<!-- Project list, grouped by portfolio -->
 		<PortfolioSections v-else :groups="groupedProjects" :showHeadings="portfolios.length > 0">
-			<template #default="{ projects: groupProjects }">
-				<ul class="project-list__items" role="listbox">
+			<template #default="{ projects: groupProjects, label: groupLabel }">
+				<ul class="project-list__items" role="listbox" :aria-label="groupLabel || t('planninq', 'Projects')">
 					<ProjectListItem
 						v-for="row in treeRows(groupProjects, folded)"
 						:key="row.project.id"

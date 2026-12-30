@@ -4,173 +4,133 @@
  */
 
 /**
- * Vitest unit tests for the task-dependency derived-state helpers.
+ * The dependencies of a task on its page: what blocks it (with a banner for the blockers that
+ * are still open), what it blocks, the related links that never block, a picker that offers
+ * same-project tasks not yet blocking it, and the error the store reports.
  *
- * Covers the isBlocked / deriveBlockedTaskIds / openBlockerIds derivation
- * (open blocker → blocked, done/cancelled blocker → not blocked, dangling edge
- * ignored, cyclic artifact terminates) and the picker candidate exclusion.
- *
- * @spec openspec/changes/task-dependencies/specs/task-dependencies/spec.md
+ * @spec openspec/changes/planning-dependencies-on-task-page/tasks.md#task-3.2
  */
 import { describe, expect, it } from 'vitest'
-import {
-	dependencyPickerCandidates,
-	deriveBlockedTaskIds,
-	isBlocked,
-	linkGroups,
-	newLinkFor,
-	openBlockerIds,
-	statusMapFromTasks,
-} from '../../src/utils/taskHelpers.js'
+import { renderScene } from './support/ssr.js'
 
-const statusById = {
-	A: 'open',
-	B: 'in_progress',
-	C: 'done',
-	D: 'cancelled',
-	E: 'open',
+const DEPENDENCIES = new URL('../../src/components/TaskDependencies.vue', import.meta.url)
+
+const task = { id: 'a', project: 'p1', title: 'Open the doors' }
+const projectTasks = [
+	task,
+	{ id: 'b', project: 'p1', title: 'Hang banners', status: 'open' },
+	{ id: 'c', project: 'p1', title: 'Print flyers', status: 'done' },
+	{ id: 'd', project: 'p1', title: 'Thank the crew', status: 'open' },
+	{ id: 'e', project: 'p1', title: 'Book the stage', status: 'open' },
+]
+
+/**
+ * Render the task's dependencies with the edges the store holds.
+ *
+ * @param {Array<object>} edges The dependency edges.
+ * @param {object} extra The store's error and the props.
+ * @return {Promise<string>} The rendered HTML.
+ */
+async function render(edges = [], extra = {}) {
+	const { error = '', props = {} } = extra
+	const modules = {
+		'@nextcloud/l10n': {
+			translate: (_app, text) => text,
+			translatePlural: (_app, one, many, count) => (count === 1 ? one : many),
+		},
+		'../store/dependencies.js': { useDependenciesStore: () => ({ edges, error }) },
+	}
+	const { html } = await renderScene(DEPENDENCIES, { modules, props: { task, projectTasks, ...props } })
+	return html
 }
 
-describe('isBlocked', () => {
-	it('is true when a blocker is open', () => {
-		const edges = [{ blocker: 'A', blocked: 'B' }]
-		expect(isBlocked('B', edges, statusById)).toBe(true)
+describe('the task dependencies', () => {
+	it('says there is nothing blocking and nothing blocked when the task has no links', async () => {
+		const html = await render()
+
+		expect(html).toContain('No blocking tasks.')
+		expect(html).toContain('This task blocks no other tasks.')
+		expect(html).not.toContain('task-dependencies__banner')
+		expect(html).not.toContain('data-testid="task-links-related"')
 	})
 
-	it('is false when the only blocker is done', () => {
-		const edges = [{ blocker: 'C', blocked: 'B' }]
-		expect(isBlocked('B', edges, statusById)).toBe(false)
+	it('lists the tasks that block this one by title, each with a remove button, and warns about the open ones', async () => {
+		const html = await render([
+			{ id: 'e1', blocker: 'b', blocked: 'a' },
+			{ id: 'e2', blocker: 'c', blocked: 'a' },
+		])
+
+		expect(html).toContain('Hang banners')
+		expect(html).toContain('Print flyers')
+		expect(html.match(/aria-label="Remove dependency"/g)).toHaveLength(2)
+		expect(html).toContain('is-open')
+		expect(html).toContain('is-done')
+		expect(html).toContain('This task is blocked by {count} unfinished task.')
+		expect(html).not.toContain('No blocking tasks.')
 	})
 
-	it('is false when the only blocker is cancelled', () => {
-		const edges = [{ blocker: 'D', blocked: 'B' }]
-		expect(isBlocked('B', edges, statusById)).toBe(false)
+	it('uses the plural sentence when several unfinished tasks block it, and no banner when the blockers are done', async () => {
+		const several = await render([
+			{ id: 'e1', blocker: 'b', blocked: 'a' },
+			{ id: 'e2', blocker: 'd', blocked: 'a' },
+		])
+		const done = await render([{ id: 'e2', blocker: 'c', blocked: 'a' }])
+
+		expect(several).toContain('This task is blocked by {count} unfinished tasks.')
+		expect(done).not.toContain('task-dependencies__banner')
 	})
 
-	it('is true when at least one of several blockers is open', () => {
-		const edges = [
-			{ blocker: 'C', blocked: 'B' },
-			{ blocker: 'A', blocked: 'B' },
-		]
-		expect(isBlocked('B', edges, statusById)).toBe(true)
+	it('lists the tasks this one blocks, and they do not count towards the banner', async () => {
+		const html = await render([{ id: 'e3', blocker: 'a', blocked: 'd' }])
+
+		expect(html).toContain('Thank the crew')
+		expect(html).not.toContain('This task blocks no other tasks.')
+		expect(html).toContain('No blocking tasks.')
+		expect(html).not.toContain('task-dependencies__banner')
 	})
 
-	it('ignores a dangling edge whose blocker no longer resolves', () => {
-		const edges = [{ blocker: 'GHOST', blocked: 'B' }]
-		expect(isBlocked('B', edges, statusById)).toBe(false)
+	it('shows related links with their type in words, from either side, and never as blockers', async () => {
+		const html = await render([
+			{ id: 'e4', blocker: 'a', blocked: 'b', type: 'relates' },
+			{ id: 'e5', blocker: 'd', blocked: 'a', type: 'duplicates' },
+		])
+
+		expect(html).toContain('data-testid="task-links-related"')
+		expect(html).toContain('Relates to: Hang banners')
+		expect(html).toContain('Duplicates: Thank the crew')
+		expect(html.match(/aria-label="Remove link"/g)).toHaveLength(2)
+		expect(html).toContain('No blocking tasks.')
+		expect(html).not.toContain('task-dependencies__banner')
 	})
 
-	it('is false for a task with no incoming edges', () => {
-		const edges = [{ blocker: 'A', blocked: 'B' }]
-		expect(isBlocked('A', edges, statusById)).toBe(false)
+	it('names a task that is not in the project tasks by its id, with an unknown status', async () => {
+		const html = await render([{ id: 'e6', blocker: 'zz', blocked: 'a' }])
+
+		expect(html).toContain('>zz<')
+		expect(html).toContain('is-unknown')
 	})
 
-	it('terminates on a cyclic artifact (does not loop)', () => {
-		// A pathological cycle A→B, B→A that should never have been stored.
-		const edges = [
-			{ blocker: 'A', blocked: 'B' },
-			{ blocker: 'B', blocked: 'A' },
-		]
-		// Each call inspects each edge once; both resolve to a boolean.
-		expect(isBlocked('A', edges, statusById)).toBe(true)
-		expect(isBlocked('B', edges, statusById)).toBe(true)
+	it('ignores links between other tasks', async () => {
+		const html = await render([{ id: 'e7', blocker: 'b', blocked: 'd' }])
+
+		expect(html).toContain('No blocking tasks.')
+		expect(html).toContain('This task blocks no other tasks.')
 	})
 
-	it('returns false for an empty task id', () => {
-		expect(isBlocked('', [{ blocker: 'A', blocked: 'B' }], statusById)).toBe(false)
-	})
-})
+	it('has a link type picker, a task picker and an Add button that waits for a picked task', async () => {
+		const html = await render()
 
-describe('deriveBlockedTaskIds', () => {
-	it('returns the sorted set of blocked tasks across the board', () => {
-		const edges = [
-			{ blocker: 'A', blocked: 'B' }, // A open → B blocked
-			{ blocker: 'C', blocked: 'E' }, // C done → E not blocked by this
-			{ blocker: 'B', blocked: 'A' }, // B in_progress → A blocked
-		]
-		expect(deriveBlockedTaskIds(edges, statusById)).toEqual(['A', 'B'])
+		expect(html).toContain('data-testid="task-link-type"')
+		expect(html).toContain('data-testid="task-link-picker"')
+		expect(html).toMatch(/data-testid="task-link-add"[^>]*:disabled="true"|:disabled="true"[^>]*data-testid="task-link-add"/)
 	})
 
-	it('ignores dangling edges and resolved blockers', () => {
-		const edges = [
-			{ blocker: 'GHOST', blocked: 'B' },
-			{ blocker: 'C', blocked: 'A' },
-			{ blocker: 'D', blocked: 'E' },
-		]
-		expect(deriveBlockedTaskIds(edges, statusById)).toEqual([])
-	})
+	it('shows the error the store reports, as an alert, only when there is one', async () => {
+		const quiet = await render()
+		const loud = await render([], { error: 'That would make a cycle.' })
 
-	it('de-duplicates a task blocked by two open blockers', () => {
-		const edges = [
-			{ blocker: 'A', blocked: 'E' },
-			{ blocker: 'B', blocked: 'E' },
-		]
-		expect(deriveBlockedTaskIds(edges, statusById)).toEqual(['E'])
-	})
-})
-
-describe('openBlockerIds', () => {
-	it('lists only the open blockers of a task', () => {
-		const edges = [
-			{ blocker: 'A', blocked: 'E' },
-			{ blocker: 'C', blocked: 'E' }, // done — excluded
-		]
-		expect(openBlockerIds('E', edges, statusById)).toEqual(['A'])
-	})
-})
-
-describe('statusMapFromTasks', () => {
-	it('maps both flat and OR-enveloped task shapes', () => {
-		const tasks = [
-			{ id: 'A', status: 'open' },
-			{ '@self': { id: 'B' }, status: 'done' },
-			null,
-		]
-		expect(statusMapFromTasks(tasks)).toEqual({ A: 'open', B: 'done' })
-	})
-})
-
-describe('dependencyPickerCandidates', () => {
-	const current = { id: 'A', project: 'P1' }
-	const tasks = [
-		{ id: 'A', project: 'P1' }, // self — excluded
-		{ id: 'B', project: 'P1' }, // same project — included
-		{ id: 'C', project: 'P2' }, // other project — excluded
-		{ '@self': { id: 'D' }, project: 'P1' }, // OR-shaped same project — included
-	]
-
-	it('excludes self and other-project tasks', () => {
-		const ids = dependencyPickerCandidates(current, tasks).map((t) => t.id || t['@self']?.id)
-		expect(ids).toEqual(['B', 'D'])
-	})
-
-	it('returns empty for a null current task', () => {
-		expect(dependencyPickerCandidates(null, tasks)).toEqual([])
-	})
-})
-
-describe('linkGroups (planning-dependencies-on-task-page, task 3.2)', () => {
-	const edges = [
-		{ id: 'e1', blocker: 'A', blocked: 'B' },
-		{ id: 'e2', blocker: 'B', blocked: 'C', type: 'blocks' },
-		{ id: 'e3', blocker: 'B', blocked: 'D', type: 'relates' },
-		{ id: 'e4', blocker: 'E', blocked: 'B', type: 'duplicates' },
-	]
-
-	it('splits a task\'s links into blocked by, blocks and related, related in both directions', () => {
-		const groups = linkGroups('B', edges)
-		expect(groups.blockedBy.map((link) => [link.edgeId, link.otherId])).toEqual([['e1', 'A']])
-		expect(groups.blocks.map((link) => [link.edgeId, link.otherId])).toEqual([['e2', 'C']])
-		expect(groups.related.map((link) => [link.edgeId, link.otherId, link.type])).toEqual([['e3', 'D', 'relates'], ['e4', 'E', 'duplicates']])
-	})
-
-	it('a related link does not block', () => {
-		expect(isBlocked('D', edges, { B: 'open', D: 'open' })).toBe(false)
-		expect(isBlocked('C', edges, { B: 'open', C: 'open' })).toBe(true)
-	})
-
-	it('builds the new link the picker asks for: a blocker for "Blocked by", this task first for a related link', () => {
-		expect(newLinkFor('B', 'X', 'blocks')).toEqual({ blocker: 'X', blocked: 'B', type: 'blocks' })
-		expect(newLinkFor('B', 'X', 'relates')).toEqual({ blocker: 'B', blocked: 'X', type: 'relates' })
+		expect(quiet).not.toContain('data-testid="task-link-error"')
+		expect(loud).toContain('role="alert"')
+		expect(loud).toContain('That would make a cycle.')
 	})
 })

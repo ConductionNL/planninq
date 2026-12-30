@@ -63,6 +63,7 @@ class ProjectActionService {
 		'projectStatusReport',
 		'financeLine',
 		'projectRelease',
+		'iteration',
 		'wikiPage',
 		'projectPhase',
 	];

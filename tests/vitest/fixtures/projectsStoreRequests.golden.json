@@ -144,6 +144,16 @@
 			],
 			[
 				"register",
+				"iteration",
+				"iteration",
+				"planninq",
+				{
+					"registerSlug": "planninq",
+					"schemaSlug": "iteration"
+				}
+			],
+			[
+				"register",
 				"boardFilter",
 				"boardFilter",
 				"planninq",
@@ -327,6 +337,16 @@
 				{
 					"registerSlug": "planninq",
 					"schemaSlug": "projectRelease"
+				}
+			],
+			[
+				"register",
+				"iteration",
+				"iteration",
+				"planninq",
+				{
+					"registerSlug": "planninq",
+					"schemaSlug": "iteration"
 				}
 			],
 			[
@@ -518,6 +538,16 @@
 			],
 			[
 				"register",
+				"iteration",
+				"iteration",
+				"planninq",
+				{
+					"registerSlug": "planninq",
+					"schemaSlug": "iteration"
+				}
+			],
+			[
+				"register",
 				"boardFilter",
 				"boardFilter",
 				"planninq",
@@ -669,6 +699,16 @@
 				{
 					"registerSlug": "planninq",
 					"schemaSlug": "projectRelease"
+				}
+			],
+			[
+				"register",
+				"iteration",
+				"iteration",
+				"planninq",
+				{
+					"registerSlug": "planninq",
+					"schemaSlug": "iteration"
 				}
 			],
 			[
@@ -830,6 +870,16 @@
 			],
 			[
 				"register",
+				"iteration",
+				"iteration",
+				"planninq",
+				{
+					"registerSlug": "planninq",
+					"schemaSlug": "iteration"
+				}
+			],
+			[
+				"register",
 				"boardFilter",
 				"boardFilter",
 				"planninq",
@@ -987,6 +1037,16 @@
 			],
 			[
 				"register",
+				"iteration",
+				"iteration",
+				"planninq",
+				{
+					"registerSlug": "planninq",
+					"schemaSlug": "iteration"
+				}
+			],
+			[
+				"register",
 				"boardFilter",
 				"boardFilter",
 				"planninq",
@@ -1112,6 +1172,16 @@
 			],
 			[
 				"register",
+				"iteration",
+				"iteration",
+				"planninq",
+				{
+					"registerSlug": "planninq",
+					"schemaSlug": "iteration"
+				}
+			],
+			[
+				"register",
 				"forgeLink",
 				"forgeLink",
 				"planninq",
@@ -1219,6 +1289,16 @@
 			],
 			[
 				"register",
+				"iteration",
+				"iteration",
+				"planninq",
+				{
+					"registerSlug": "planninq",
+					"schemaSlug": "iteration"
+				}
+			],
+			[
+				"register",
 				"forgeLink",
 				"forgeLink",
 				"planninq",
@@ -1322,6 +1402,16 @@
 				{
 					"registerSlug": "planninq",
 					"schemaSlug": "projectField"
+				}
+			],
+			[
+				"register",
+				"iteration",
+				"iteration",
+				"planninq",
+				{
+					"registerSlug": "planninq",
+					"schemaSlug": "iteration"
 				}
 			],
 			[

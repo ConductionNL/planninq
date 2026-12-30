@@ -724,6 +724,8 @@ class PlanninqRegisterSchemaTest extends TestCase {
 
 			$source = (string)file_get_contents($file->getPathname());
 			self::assertStringNotContainsString('OCP\\Notification\\IManager', $source, $file->getPathname().' dispatches notifications itself');
+			self::assertStringNotContainsString('INotificationManager', $source, $file->getPathname().' dispatches notifications through the manager');
+			self::assertStringNotContainsString('->notify(', $source, $file->getPathname().' sends a notification itself');
 		}
 
 	}//end testAssignmentRulesUseCanonicalDialect()
@@ -852,14 +854,14 @@ class PlanninqRegisterSchemaTest extends TestCase {
 	 * (backlog-releases-roadmap), `timetableWish` and `timetableScenario`
 	 * (timetabling-generator), `boardFilter` (boards-filters), `boardView`
 	 * (boards-cross-project-board), `taskReport` (portfolio-flow-reports), `installation`
-	 * (client-sees-their-installations), `clientMoneyLine` (client-sees-money-and-subsidy). `example` must not be present.
+	 * (client-sees-their-installations), `clientMoneyLine` (client-sees-money-and-subsidy), `iteration` (iterations). `example` must not be present.
 	 *
 	 * @return void
 	 *
 	 * @spec openspec/changes/archive/2026-09-30-timetabling-generator/tasks.md#task-1.1
 	 */
 	public function testRegisterDeclaresExactlyTwentyThreeSchemas(): void {
-		$expected = ['task', 'project', 'projectPhase', 'column', 'plannedTimeEntry', 'label', 'dependency', 'timetableSession', 'projectLogEntry', 'risk', 'projectStatusReport', 'projectPortfolio', 'financeLine', 'projectField', 'projectRelease', 'timetableWish', 'timetableScenario', 'boardFilter', 'boardView', 'forgeLink', 'taskReport', 'wikiPage', 'workflow', 'installation', 'clientMoneyLine'];
+		$expected = ['task', 'project', 'projectPhase', 'column', 'plannedTimeEntry', 'label', 'dependency', 'timetableSession', 'projectLogEntry', 'risk', 'projectStatusReport', 'projectPortfolio', 'financeLine', 'projectField', 'projectRelease', 'iteration', 'timetableWish', 'timetableScenario', 'boardFilter', 'boardView', 'forgeLink', 'taskReport', 'wikiPage', 'workflow', 'installation', 'clientMoneyLine'];
 
 		$listed = $this->register['components']['registers']['planninq']['schemas'];
 		sort($listed);
@@ -1165,7 +1167,7 @@ class PlanninqRegisterSchemaTest extends TestCase {
 	 * @return void
 	 */
 	public function testProjectScopedSchemasCarryAHiddenMembersList(): void {
-		foreach (['task', 'column', 'projectPhase', 'plannedTimeEntry', 'projectLogEntry', 'risk', 'projectStatusReport', 'projectRelease', 'boardFilter', 'forgeLink'] as $slug) {
+		foreach (['task', 'column', 'projectPhase', 'plannedTimeEntry', 'projectLogEntry', 'risk', 'projectStatusReport', 'projectRelease', 'iteration', 'boardFilter', 'forgeLink'] as $slug) {
 			$schema = $this->register['components']['schemas'][$slug];
 			$members = ($schema['properties']['members'] ?? null);
 
@@ -1193,7 +1195,7 @@ class PlanninqRegisterSchemaTest extends TestCase {
 	 * @return void
 	 */
 	public function testProjectScopedSchemasMatchTheMembersList(): void {
-		foreach (['task', 'column', 'projectPhase', 'projectLogEntry', 'risk', 'projectStatusReport', 'projectRelease'] as $slug) {
+		foreach (['task', 'column', 'projectPhase', 'projectLogEntry', 'risk', 'projectStatusReport', 'projectRelease', 'iteration'] as $slug) {
 			$authorization = $this->register['components']['schemas'][$slug]['authorization'];
 
 			self::assertSame(
@@ -1238,7 +1240,7 @@ class PlanninqRegisterSchemaTest extends TestCase {
 	 * @return void
 	 */
 	public function testProjectScopedCreateIsGatedByTheListenerNotByAMatch(): void {
-		foreach (['task', 'column', 'projectPhase', 'projectLogEntry', 'risk', 'projectStatusReport', 'projectRelease'] as $slug) {
+		foreach (['task', 'column', 'projectPhase', 'projectLogEntry', 'risk', 'projectStatusReport', 'projectRelease', 'iteration'] as $slug) {
 			// A task also takes a client's fault report from the portal, written
 			// as the app portaliq without a user; the listener then stamps the
 			// project's members onto it like any other create.
@@ -1721,6 +1723,60 @@ class PlanninqRegisterSchemaTest extends TestCase {
 		self::assertSame(expected: [], actual: $this->registerSchemaErrors(slug: 'task', payload: $task));
 
 	}//end testTaskReleaseReferenceIsNullable()
+
+	/**
+	 * An iteration is a project-scoped time box that takes over pipelinq's programme cycle.
+	 *
+	 * It carries the programme cycle's fields (name, dates, status, versioned
+	 * snapshots) plus a goal and an optional programme reference. A planned and
+	 * a closed payload pass the real validator; pipelinq's old `open` status does not.
+	 *
+	 * @return void
+	 *
+	 * @spec openspec/changes/iterations/tasks.md#task-1.1
+	 */
+	public function testIterationSchemaIsProjectScoped(): void {
+		$schema = $this->register['components']['schemas']['iteration'];
+
+		self::assertSame(expected: ['name', 'project'], actual: $schema['required']);
+		self::assertSame(expected: 'project', actual: $schema['properties']['project']['$ref']);
+		self::assertSame(expected: ['planned', 'active', 'closed'], actual: $schema['properties']['status']['enum']);
+		self::assertSame(expected: 'planned', actual: $schema['properties']['status']['default']);
+		self::assertSame(
+			expected: ['version', 'closedAt', 'closedBy', 'done', 'total'],
+			actual: array_keys($schema['properties']['snapshots']['items']['properties'])
+		);
+		self::assertContains(needle: 'iteration', haystack: \OCA\Planninq\Service\ProjectMembershipService::SCOPED_SCHEMAS);
+
+		$planned = ['name' => 'Sprint 12', 'project' => '00000000-0000-4000-8000-000000000001', 'goal' => 'Export works', 'startDate' => '2027-01-04', 'endDate' => '2027-01-15', 'status' => 'planned', 'programme' => null];
+		self::assertSame(expected: [], actual: $this->registerSchemaErrors(slug: 'iteration', payload: $planned));
+
+		$closed = ['status' => 'closed', 'snapshots' => [['version' => 1, 'closedAt' => '2027-01-15T17:00:00+00:00', 'closedBy' => 'alice', 'done' => 3, 'total' => 5]]] + $planned;
+		self::assertSame(expected: [], actual: $this->registerSchemaErrors(slug: 'iteration', payload: $closed));
+
+		self::assertNotSame(expected: [], actual: $this->registerSchemaErrors(slug: 'iteration', payload: ['status' => 'open'] + $planned));
+
+	}//end testIterationSchemaIsProjectScoped()
+
+	/**
+	 * A task is planned in no iteration or in one iteration.
+	 *
+	 * @return void
+	 *
+	 * @spec openspec/changes/iterations/tasks.md#task-1.1
+	 */
+	public function testTaskIterationReferenceIsNullable(): void {
+		$iteration = $this->register['components']['schemas']['task']['properties']['iteration'];
+
+		self::assertSame(expected: 'iteration', actual: $iteration['$ref']);
+		self::assertTrue(condition: $iteration['nullable']);
+
+		$task = ['title' => 'Export to CSV', 'project' => '00000000-0000-4000-8000-000000000001', 'iteration' => null];
+		self::assertSame(expected: [], actual: $this->registerSchemaErrors(slug: 'task', payload: $task));
+		$task['iteration'] = '00000000-0000-4000-8000-000000000003';
+		self::assertSame(expected: [], actual: $this->registerSchemaErrors(slug: 'task', payload: $task));
+
+	}//end testTaskIterationReferenceIsNullable()
 
 	/**
 	 * Task 1.1: a wish is about a teacher, group, room or activity, is hard or

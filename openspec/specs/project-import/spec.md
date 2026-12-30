@@ -13,6 +13,7 @@ cards or issues MUST become tasks.
 
 #### Scenario: Import a Trello board
 
+
 - **GIVEN** an admin with a Trello board export "Vergunningen.json" with three lists
 - **WHEN** they import it on the planninq admin page
 - **THEN** a project "Vergunningen" exists with three columns named after the lists
