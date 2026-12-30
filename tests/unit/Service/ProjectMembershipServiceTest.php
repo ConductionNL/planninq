@@ -116,6 +116,25 @@ class ProjectMembershipServiceTest extends TestCase {
 	}//end testSyncAllBackfillsOnlyDependenciesWithoutAProject()
 
 	/**
+	 * A members sync reaches the project's tasks and the planned time entries that name only one of its tasks.
+	 *
+	 * @return void
+	 */
+	public function testSyncReachesTimeEntriesThroughTheirTask(): void {
+		$this->container();
+		$this->objects->seed('task', self::TASK, ['title' => 'Draft', 'project' => self::PROJECT]);
+		$this->objects->seed('plannedTimeEntry', 'e1', ['task' => self::TASK]);
+		$this->objects->seed('plannedTimeEntry', 'e2', ['task' => 'another-task']);
+
+		$written = $this->membershipService()->syncProjectMembers(projectId: self::PROJECT, members: ['alice']);
+
+		$saved = array_column(array: $this->objects->saves, column_key: 'uuid');
+		sort($saved);
+		$this->assertSame(expected: 2, actual: $written);
+		$this->assertSame(expected: [self::TASK, 'e1'], actual: $saved);
+	}//end testSyncReachesTimeEntriesThroughTheirTask()
+
+	/**
 	 * A new member is copied onto every object of the project, time entries of its tasks included.
 	 *
 	 * @return void

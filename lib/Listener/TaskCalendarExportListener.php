@@ -108,25 +108,47 @@ class TaskCalendarExportListener implements IEventListener {
 	 */
 	private function onChange(object $object, ?array $old): void {
 		$data = $this->taskData(object: $object);
-		if ($data === null) {
-			return;
-		}
-
-		if ($old !== null && $this->onlyUidChanged(old: $old, new: $data) === true) {
+		if ($data === null || $this->isUidOnlyUpdate(old: $old, new: $data) === true) {
 			return;
 		}
 
 		$taskId = (string)($object->getUuid() ?? '');
 		$now    = $this->export->recipients(task: $data);
-		if ($old !== null) {
-			$left = array_values(array_diff($this->export->recipients(task: $old), $now));
-			if ($left !== []) {
-				$this->export->removeTask(taskId: $taskId, users: $left);
-			}
+		$left   = $this->leavers(old: $old, now: $now);
+		if ($left !== []) {
+			$this->export->removeTask(taskId: $taskId, users: $left);
 		}
 
 		$this->export->exportTask(taskId: $taskId, task: $data, users: $now);
 	}//end onChange()
+
+	/**
+	 * Whether this is an update that only stored the export uid, which needs no new export.
+	 *
+	 * @param array<string,mixed>|null $old The task data before, or null on create.
+	 * @param array<string,mixed>      $new The task data now.
+	 *
+	 * @return bool
+	 */
+	private function isUidOnlyUpdate(?array $old, array $new): bool {
+		return ($old !== null && $this->onlyUidChanged(old: $old, new: $new) === true);
+	}//end isUidOnlyUpdate()
+
+	/**
+	 * The people who were on the task before and are not now; nobody on create.
+	 *
+	 * @param array<string,mixed>|null $old The task data before, or null on create.
+	 * @param array<int,string>        $now The people on the task now.
+	 *
+	 * @return array<int,string>
+	 */
+	private function leavers(?array $old, array $now): array {
+		if ($old === null) {
+			return [];
+		}
+
+		return array_values(array_diff($this->export->recipients(task: $old), $now));
+	}//end leavers()
 
 	/**
 	 * Remove a deleted task's VTODO from every list that holds it.

@@ -156,7 +156,7 @@ class ProjectImportController extends Controller {
 	 */
 	private function withUpload(callable $run): JSONResponse {
 		$file    = $this->request->getUploadedFile('file');
-		$refusal = self::uploadRefusal(file: $file);
+		$refusal = PlanUploadGuard::refusal(file: $file);
 		if ($refusal !== null) {
 			return $refusal;
 		}
@@ -170,41 +170,4 @@ class ProjectImportController extends Controller {
 			return new JSONResponse(['error' => 'The plan could not be read. Please try again.'], Http::STATUS_INTERNAL_SERVER_ERROR);
 		}
 	}//end withUpload()
-
-	/**
-	 * Why an upload cannot be imported: 400 without a readable file, 422 above the size limit; null when it can.
-	 *
-	 * @param mixed $file The uploaded file as the request gives it.
-	 *
-	 * @return JSONResponse|null
-	 */
-	private static function uploadRefusal(mixed $file): ?JSONResponse {
-		if (self::isReadableUpload(file: $file) === false) {
-			return new JSONResponse(['error' => 'Choose a file to import.', 'reason' => 'noFile'], Http::STATUS_BAD_REQUEST);
-		}
-
-		if ((int)($file['size'] ?? 0) > MsProjectImportService::MAX_BYTES) {
-			return new JSONResponse(
-				['error' => 'The file is larger than 10 MB.', 'reason' => MsProjectImportException::TOO_LARGE],
-				Http::STATUS_UNPROCESSABLE_ENTITY
-			);
-		}
-
-		return null;
-	}//end uploadRefusal()
-
-	/**
-	 * Whether the request holds an upload that arrived whole and can be read.
-	 *
-	 * @param mixed $file The uploaded file as the request gives it.
-	 *
-	 * @return bool
-	 *
-	 * @psalm-assert-if-true array $file
-	 */
-	private static function isReadableUpload(mixed $file): bool {
-		return is_array($file) === true
-			&& (int)($file['error'] ?? UPLOAD_ERR_NO_FILE) === UPLOAD_ERR_OK
-			&& is_readable((string)($file['tmp_name'] ?? '')) === true;
-	}//end isReadableUpload()
 }//end class
