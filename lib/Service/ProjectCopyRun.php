@@ -277,7 +277,7 @@ final class ProjectCopyRun {
 	private function newIds(string $schema, array $oldIds): array {
 		$ids = [];
 		foreach ($oldIds as $oldId) {
-			$ids[(string)$oldId] = self::newUuid();
+			$ids[(string)$oldId] = RandomUuid::v4();
 			$this->created[]     = [$schema, $ids[(string)$oldId]];
 			$this->idMap[(string)$oldId] = $ids[(string)$oldId];
 		}
@@ -297,17 +297,4 @@ final class ProjectCopyRun {
 
 		return new BulkSaveOptions(defaults: $defaults, validation: true, events: true, audit: true);
 	}//end bulkOptions()
-
-	/**
-	 * A random version 4 uuid.
-	 *
-	 * @return string
-	 */
-	private static function newUuid(): string {
-		$bytes    = random_bytes(16);
-		$bytes[6] = chr((ord($bytes[6]) & 0x0f) | 0x40);
-		$bytes[8] = chr((ord($bytes[8]) & 0x3f) | 0x80);
-
-		return vsprintf('%s%s-%s-%s-%s-%s%s%s', str_split(bin2hex($bytes), 4));
-	}//end newUuid()
 }//end class
