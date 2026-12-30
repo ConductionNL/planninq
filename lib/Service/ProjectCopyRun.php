@@ -277,7 +277,7 @@ final class ProjectCopyRun {
 	private function newIds(string $schema, array $oldIds): array {
 		$ids = [];
 		foreach ($oldIds as $oldId) {
-			$ids[(string)$oldId] = RandomUuid::v4();
+			$ids[(string)$oldId] = (new RandomUuid())->generate();
 			$this->created[]     = [$schema, $ids[(string)$oldId]];
 			$this->idMap[(string)$oldId] = $ids[(string)$oldId];
 		}

@@ -36,7 +36,7 @@ final class RandomUuidTest extends TestCase {
 	 * @return void
 	 */
 	public function testAUuidIsAVersionFourUuid(): void {
-		self::assertMatchesRegularExpression('/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/', RandomUuid::v4());
+		self::assertMatchesRegularExpression('/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/', (new RandomUuid())->generate());
 	}//end testAUuidIsAVersionFourUuid()
 
 	/**
@@ -45,6 +45,6 @@ final class RandomUuidTest extends TestCase {
 	 * @return void
 	 */
 	public function testEveryCallGivesANewUuid(): void {
-		self::assertNotSame(RandomUuid::v4(), RandomUuid::v4());
+		self::assertNotSame((new RandomUuid())->generate(), (new RandomUuid())->generate());
 	}//end testEveryCallGivesANewUuid()
 }//end class
