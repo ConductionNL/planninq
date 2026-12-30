@@ -140,18 +140,7 @@ class ProjectPrincipalCleanupListener implements IEventListener {
 	private function saveProject(array $project, string $principal): void {
 		$this->objectService = ($this->objectService ?? $this->container->get('OCA\\OpenRegister\\Service\\ObjectService'));
 		try {
-			$this->objectService->saveObject(
-				object: $project['data'],
-				options: new ObjectSaveOptions(
-					target: new ObjectFindTarget(
-							register: ProjectMembershipService::REGISTER,
-							schema: ProjectMembershipService::PROJECT_SCHEMA
-						),
-					uuid: $project['id']
-				),
-				_rbac: false,
-				_multitenancy: false
-			);
+			$this->writeProject(project: $project);
 		} catch (\Throwable $e) {
 			$this->logger->error(
 				'Planninq: could not take a deleted account or group off a project',
@@ -159,4 +148,27 @@ class ProjectPrincipalCleanupListener implements IEventListener {
 			);
 		}
 	}//end saveProject()
+
+	/**
+	 * Write one project through OpenRegister without the caller's own rights.
+	 *
+	 * The object service is resolved by saveProject before it calls this.
+	 *
+	 * @param array{id: string, data: array<string,mixed>} $project The project's uuid and new data.
+	 *
+	 * @return void
+	 */
+	private function writeProject(array $project): void {
+		$target = new ObjectFindTarget(
+			register: ProjectMembershipService::REGISTER,
+			schema: ProjectMembershipService::PROJECT_SCHEMA
+		);
+
+		$this->objectService->saveObject(
+			object: $project['data'],
+			options: new ObjectSaveOptions(target: $target, uuid: $project['id']),
+			_rbac: false,
+			_multitenancy: false
+		);
+	}//end writeProject()
 }//end class
