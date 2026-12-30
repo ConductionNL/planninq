@@ -17,6 +17,7 @@ The system MUST allow project members to link two tasks of the same project with
 - AND "Fix login" MUST list "Deploy" under "Blocks"
 
 #### Scenario: Remove a dependency
+@e2e exclude covered in part by tests/unit/Service/DependencyServiceTest.php::testDeleteByAProjectMemberRemovesTheEdge (phpunit: a project member's delete removes exactly the named edge, as the server) and ::testDeleteByANonMemberIsForbiddenAndDeletesNothing (phpunit: a non-member is refused and nothing is deleted); the Dependencies section on both task pages is not asserted
 - GIVEN "Deploy" is blocked by "Fix login"
 - WHEN a project member removes the link from either task's Dependencies section
 - THEN the edge MUST be deleted

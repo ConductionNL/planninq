@@ -11,6 +11,8 @@ A signed-in user MUST be able to build a report by choosing its projects, equali
 
 #### Scenario: Open tasks per assignee across two projects
 
+@e2e custom-reports::open-tasks-per-assignee-across-two-projects tests/e2e/custom-reports.spec.ts "open tasks per assignee across two projects"; unit: tests/vitest/reportTemplate.spec.js "taskReportToTemplate" (vitest)
+
 - **GIVEN** a user on the projects "Omgevingsvisie" and "Wegbeheer"
 - **WHEN** the user presses "New report" on Your reports at /reports/custom (a card on the Reports page), picks both projects, filters status "open", groups by assignee, counts tasks, picks "Bar" and saves it as "Open work per person"
 - **THEN** the report page at /reports/custom/:id shows a bar per assignee with their number of open tasks across both projects
@@ -21,6 +23,8 @@ A signed-in user MUST be able to build a report by choosing its projects, equali
 A report owner MUST be able to share a report with everyone who can read its projects. Every viewer MUST run the report with their own rights, and the report MUST say how many of its projects the viewer cannot see. Tier: V1 (docs/FEATURES.md, "Project-level access control (members only)").
 
 #### Scenario: A viewer on fewer projects
+
+@e2e custom-reports::a-viewer-on-fewer-projects tests/e2e/custom-reports.spec.ts "a viewer on fewer projects"; unit: tests/unit/Listener/TaskReportReadersListenerTest.php::testASharedReportIsReadByTheReadersOfItsProjects (phpunit)
 
 - **GIVEN** a shared report over five projects
 - **AND** a user who can read two of those projects
