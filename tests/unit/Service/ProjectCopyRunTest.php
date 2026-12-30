@@ -106,6 +106,44 @@ class ProjectCopyRunTest extends TestCase {
 	}//end testThePlanIsReadWithDefaults()
 
 	/**
+	 * A day is an existing `YYYY-MM-DD` at midnight, anything else is null.
+	 *
+	 * @return void
+	 */
+	public function testADayIsAnExistingIsoDate(): void {
+		$this->assertSame(expected: '2026-03-01', actual: ProjectCopyRun::day(value: '2026-03-01')?->format('Y-m-d'));
+		$this->assertSame(expected: '00:00:00', actual: ProjectCopyRun::day(value: '2026-03-01')?->format('H:i:s'));
+		$this->assertNull(actual: ProjectCopyRun::day(value: '2026-02-30'));
+		$this->assertNull(actual: ProjectCopyRun::day(value: '01-03-2026'));
+	}//end testADayIsAnExistingIsoDate()
+
+	/**
+	 * The shift is the days between the two starts; no new start keeps the dates, an unreadable start copies none.
+	 *
+	 * @return void
+	 */
+	public function testTheShiftIsTheDaysBetweenTheStarts(): void {
+		$this->assertSame(expected: 14, actual: ProjectCopyRun::shiftDays(sourceStart: '2026-03-01', newStart: '2026-03-15'));
+		$this->assertSame(expected: -28, actual: ProjectCopyRun::shiftDays(sourceStart: '2026-03-01', newStart: '2026-02-01'));
+		$this->assertSame(expected: 0, actual: ProjectCopyRun::shiftDays(sourceStart: '', newStart: ''));
+		$this->assertNull(actual: ProjectCopyRun::shiftDays(sourceStart: '', newStart: '2026-03-15'));
+		$this->assertNull(actual: ProjectCopyRun::shiftDays(sourceStart: '2026-03-01', newStart: '2026-02-30'));
+		$this->assertSame(expected: 14, actual: $this->copyRun(plan: ['starts' => ['source' => '2026-03-01', 'new' => '2026-03-15']])->shiftDays);
+	}//end testTheShiftIsTheDaysBetweenTheStarts()
+
+	/**
+	 * Only a row's valid dates are read, as days.
+	 *
+	 * @return void
+	 */
+	public function testDatesOfReadsOnlyValidDates(): void {
+		$dates = $this->copyRun(plan: [])->datesOf(fields: ['startDate', 'dueDate', 'endDate'], data: ['startDate' => '2026-03-01', 'dueDate' => 'soon', 'title' => 'x']);
+
+		$this->assertSame(expected: ['startDate'], actual: array_keys($dates));
+		$this->assertSame(expected: '2026-03-01', actual: $dates['startDate']->format('Y-m-d'));
+	}//end testDatesOfReadsOnlyValidDates()
+
+	/**
 	 * A run over a stand-in ObjectService.
 	 *
 	 * @param array<string,mixed> $plan The copy plan.

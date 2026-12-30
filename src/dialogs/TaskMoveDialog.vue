@@ -183,10 +183,20 @@ export default {
 
 <style scoped>
 .task-move-dialog__warning {
+	position: relative;
 	padding: 8px 12px;
-	border-inline-start: 4px solid var(--color-warning);
 	background-color: var(--color-background-hover);
 	border-radius: var(--border-radius);
+}
+
+/* The edge stops where the corner curve starts: a straight bar, never one that bends into the radius. */
+.task-move-dialog__warning::before {
+	content: '';
+	position: absolute;
+	inset-inline-start: 0;
+	inset-block: var(--border-radius);
+	border-inline-start: 4px solid var(--color-warning);
+	pointer-events: none;
 }
 
 .task-move-dialog__warning ul {
