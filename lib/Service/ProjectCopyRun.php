@@ -254,24 +254,9 @@ final class ProjectCopyRun {
 			return $copies === [];
 		}
 
-		$rows = [];
-		$ids  = [];
-		foreach ($copies as $oldId => $data) {
-			$ids[$oldId] = self::newUuid();
-			$rows[]      = ['id' => $ids[$oldId]] + $data;
-		}
-
-		$defaults = new BulkBatchDefaults(register: self::REGISTER, schema: $schema);
-		$result   = $this->objectService->saveObjects(
-			objects: $rows,
-			options: new BulkSaveOptions(defaults: $defaults, validation: true, events: true, audit: true),
-			_rbac: false,
-			_multitenancy: false
-		);
-		foreach ($ids as $oldId => $id) {
-			$this->created[]      = [$schema, $id];
-			$this->idMap[$oldId] = $id;
-		}
+		$ids    = $this->newIds(schema: $schema, oldIds: array_keys($copies));
+		$rows   = array_map(static fn (string $id, array $data): array => ['id' => $id] + $data, $ids, $copies);
+		$result = $this->objectService->saveObjects(objects: $rows, options: self::bulkOptions(schema: $schema), _rbac: false, _multitenancy: false);
 
 		$saved = (int)(((array)($result['statistics'] ?? []))['saved'] ?? 0);
 		if ($saved !== count($rows)) {
@@ -280,6 +265,38 @@ final class ProjectCopyRun {
 
 		return true;
 	}//end createAll()
+
+	/**
+	 * A new uuid for each copied object, remembered for the id map and the clean-up.
+	 *
+	 * @param string            $schema The schema slug.
+	 * @param array<int,string> $oldIds The ids of the objects copied.
+	 *
+	 * @return array<string,string> The new uuid by old id.
+	 */
+	private function newIds(string $schema, array $oldIds): array {
+		$ids = [];
+		foreach ($oldIds as $oldId) {
+			$ids[(string)$oldId] = self::newUuid();
+			$this->created[]     = [$schema, $ids[(string)$oldId]];
+			$this->idMap[(string)$oldId] = $ids[(string)$oldId];
+		}
+
+		return $ids;
+	}//end newIds()
+
+	/**
+	 * The options of a bulk create: validated, with events and audit, as a single save is.
+	 *
+	 * @param string $schema The schema slug.
+	 *
+	 * @return BulkSaveOptions
+	 */
+	private static function bulkOptions(string $schema): BulkSaveOptions {
+		$defaults = new BulkBatchDefaults(register: self::REGISTER, schema: $schema);
+
+		return new BulkSaveOptions(defaults: $defaults, validation: true, events: true, audit: true);
+	}//end bulkOptions()
 
 	/**
 	 * A random version 4 uuid.
