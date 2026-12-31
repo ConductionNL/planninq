@@ -53,6 +53,29 @@ A project owner or manager in a linked portfolio MUST be able to pick, on the pr
 - **THEN** the project overview shows #58 with a bar at 62 % and "Open in OpenProject"
 - **AND** the next summary pushed to OpenProject carries `goals` [58]
 
+### Requirement: A project manager updates a key result from planninq
+
+A project owner or manager MUST be able to set the current value of a key result of a goal their project names, when OpenProject marks it writable, through integration_openproject with their own token, sending when the value was measured and which value it was based on. Planninq MUST store the key result only as OpenProject answers it, MUST keep nothing when OpenProject refuses, and MUST show the newer value with who set it when OpenProject answers that the value changed meanwhile. Tier: Enterprise.
+
+#### Scenario: A manager updates a key result
+@e2e exclude Needs a running OpenProject; asserted by PHPUnit ProjectKeyResultControllerTest with a fake OpenProjectAPIService and Vitest KeyResultUpdateDialog.spec.js.
+- **GIVEN** "Omgevingsvisie" names goal #58 with the key result #59 at 1,240 of 2,000
+- **WHEN** its manager presses Update on #59, enters 1,310 with the note "Counted from the roll-out list" and saves
+- **THEN** OpenProject receives `PATCH portfoliq/key_results/59` with `current` 1310 and `basedOn` the measurement time of 1,240
+- **AND** the Goals card shows 1,310 of 2,000
+
+#### Scenario: Changed in OpenProject meanwhile
+@e2e exclude Needs a running OpenProject; asserted by PHPUnit ProjectKeyResultControllerTest.
+- **GIVEN** the manager saw #59 at 1,240 AND Kees set it to 1,300 in OpenProject since
+- **WHEN** the manager saves 1,310
+- **THEN** OpenProject answers 409 AND the dialog shows "Changed in OpenProject: 1,300 by Kees" AND the copy shows 1,300
+
+#### Scenario: Not a manager
+@e2e exclude API-level guard; asserted by PHPUnit ProjectKeyResultControllerTest.
+- **GIVEN** a project member who is neither owner nor manager of "Omgevingsvisie"
+- **WHEN** they call `PATCH /api/projects/{id}/key-results/59`
+- **THEN** the answer is 403 and nothing is sent to OpenProject
+
 ### Requirement: The link fails soft
 
 Without integration_openproject, without a connected OpenProject account, or when OpenProject answers 404, planninq MUST hide every OpenProject part and work as before. When OpenProject refuses the linking person's token, the link MUST show "Reconnect needed" with that person's name and pushes for that portfolio MUST stop until it is relinked. When the linked OpenProject portfolio is gone, the link MUST show that and keep the planninq portfolio as it is. Tier: Enterprise.
