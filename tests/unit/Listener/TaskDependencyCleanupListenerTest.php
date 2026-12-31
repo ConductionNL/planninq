@@ -32,14 +32,12 @@ use OCA\OpenRegister\Event\ObjectUpdatingEvent;
 use OCA\Planninq\Listener\TaskDependencyCleanupListener;
 use OCA\Planninq\Listener\TaskScopeResolver;
 use OCA\Planninq\Service\DependencyService;
-use OCA\Planninq\Service\ProjectDeletionScope;
 use OCP\EventDispatcher\Event;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 use Psr\Log\LoggerInterface;
 
 #[CoversClass(\OCA\Planninq\Listener\TaskDependencyCleanupListener::class)]
-#[\PHPUnit\Framework\Attributes\UsesClass(ProjectDeletionScope::class)]
 class TaskDependencyCleanupListenerTest extends TestCase {
 
 	/**
@@ -135,42 +133,6 @@ class TaskDependencyCleanupListenerTest extends TestCase {
 		$this->listener($service, $resolver)->handle($this->deletingEvent('task-uuid'));
 
 	}//end testCascadesForAPlanninqTask()
-
-	/**
-	 * A task removed by its project's own delete keeps no edge lookup: the delete removes the edges itself.
-	 *
-	 * @return void
-	 */
-	public function testATaskOfAProjectBeingDeletedLooksUpNoEdges(): void {
-		$resolver = $this->createMock(type: TaskScopeResolver::class);
-		$resolver->method('isPlanninqTask')->willReturn(true);
-
-		$service = $this->createMock(type: DependencyService::class);
-		$service->expects(self::never())->method('removeEdgesForTask');
-
-		$listener = $this->listener($service, $resolver);
-		$event    = new ObjectDeletingEvent($this->task('task-uuid', ['project' => 'project-uuid']));
-		(new ProjectDeletionScope())->run(projectId: 'project-uuid', work: static fn () => $listener->handle(event: $event));
-
-	}//end testATaskOfAProjectBeingDeletedLooksUpNoEdges()
-
-	/**
-	 * A task of another project still has its edges removed while some project is being deleted.
-	 *
-	 * @return void
-	 */
-	public function testATaskOfAnotherProjectStillLosesItsEdges(): void {
-		$resolver = $this->createMock(type: TaskScopeResolver::class);
-		$resolver->method('isPlanninqTask')->willReturn(true);
-
-		$service = $this->createMock(type: DependencyService::class);
-		$service->expects(self::once())->method('removeEdgesForTask')->with('task-uuid')->willReturn(1);
-
-		$listener = $this->listener($service, $resolver);
-		$event    = new ObjectDeletingEvent($this->task('task-uuid', ['project' => 'other-project']));
-		(new ProjectDeletionScope())->run(projectId: 'project-uuid', work: static fn () => $listener->handle(event: $event));
-
-	}//end testATaskOfAnotherProjectStillLosesItsEdges()
 
 	/**
 	 * A task without a uuid has no edges to look up, so nothing is removed.

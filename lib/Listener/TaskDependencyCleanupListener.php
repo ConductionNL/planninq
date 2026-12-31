@@ -52,7 +52,6 @@ use OCA\OpenRegister\Event\ObjectDeletingEvent;
 use OCA\OpenRegister\Event\ObjectUpdatingEvent;
 use OCA\Planninq\Kernel\Contracts\TaskScopeResolverInterface;
 use OCA\Planninq\Service\DependencyService;
-use OCA\Planninq\Service\ProjectDeletionScope;
 use OCP\EventDispatcher\Event;
 use OCP\EventDispatcher\IEventListener;
 use Psr\Log\LoggerInterface;
@@ -73,7 +72,6 @@ class TaskDependencyCleanupListener implements IEventListener {
 	 * @param DependencyService $dependencyService Dependency edge writes.
 	 * @param TaskScopeResolverInterface $scopeResolver Resolves whether an object is a Planninq task.
 	 * @param LoggerInterface $logger The logger.
-	 * @param ProjectDeletionScope $deletions The projects being deleted in this request.
 	 *
 	 * @return void
 	 */
@@ -81,7 +79,6 @@ class TaskDependencyCleanupListener implements IEventListener {
 		private DependencyService $dependencyService,
 		private TaskScopeResolverInterface $scopeResolver,
 		private LoggerInterface $logger,
-		private ProjectDeletionScope $deletions = new ProjectDeletionScope(),
 	) {
 	}//end __construct()
 
@@ -122,7 +119,8 @@ class TaskDependencyCleanupListener implements IEventListener {
 	 * @return void
 	 */
 	private function removeEdges(Event $event): void {
-		$taskId = $this->taskToClean(event: $event);
+		$object = $this->taskLeavingItsProject(event: $event);
+		$taskId = (string)($object?->getUuid() ?? '');
 		if ($taskId === '') {
 			return;
 		}
@@ -135,27 +133,6 @@ class TaskDependencyCleanupListener implements IEventListener {
 			);
 		}
 	}//end removeEdges()
-
-	/**
-	 * The uuid of the task whose edges must go, or an empty string.
-	 *
-	 * Empty when the event moves or deletes no planninq task, and when the
-	 * task's project is being deleted: that delete removes every dependency of
-	 * the project itself.
-	 *
-	 * @param Event $event The dispatched event.
-	 *
-	 * @return string
-	 */
-	private function taskToClean(Event $event): string {
-		$object    = $this->taskLeavingItsProject(event: $event);
-		$projectId = (string)(((array)$object?->getObject())['project'] ?? '');
-		if ($object === null || $this->deletions->isDeleting(projectId: $projectId) === true) {
-			return '';
-		}
-
-		return (string)($object->getUuid() ?? '');
-	}//end taskToClean()
 
 	/**
 	 * The Planninq task an event deletes or moves to another project, or null.

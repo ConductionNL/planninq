@@ -191,7 +191,8 @@ class ProjectMemberAccessListener implements IEventListener {
 
 		$data      = (array)$object->getObject();
 		$projectId = $this->membership->projectIdFor(schemaSlug: $schemaSlug, data: $data);
-		// The whole project is being deleted: its children need no member stamp.
+		// The whole project is being deleted: its children need no member stamp, and no
+		// refusal either, since deleteProject checked the caller first and deletes as the system.
 		if ($this->deletions->isDeleting(projectId: $projectId) === true) {
 			return null;
 		}
