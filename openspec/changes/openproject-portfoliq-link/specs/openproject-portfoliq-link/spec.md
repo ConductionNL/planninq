@@ -76,6 +76,34 @@ A project owner or manager MUST be able to set the current value of a key result
 - **WHEN** they call `PATCH /api/projects/{id}/key-results/59`
 - **THEN** the answer is 403 and nothing is sent to OpenProject
 
+### Requirement: A key result follows a planninq figure
+
+A project owner or manager MUST be able to bind a writable key result of a goal their project names to one figure of the project (share of done tasks, done tasks, closed phases, or spent for a finance reader) and to stop following it; the push job MUST then send the figure to OpenProject with the binder's token when it changes, at most once per five minutes per project and once a day, and MUST stop sending a binding that OpenProject ended, refused or no longer knows. A manual update from planninq MUST first end the binding. Tier: Enterprise.
+
+#### Scenario: A figure moves a key result
+@e2e exclude Background job against OpenProject; asserted by PHPUnit OpenProjectPushJobTest with a fake OpenProjectAPIService.
+- **GIVEN** the key result #60 bound by Anke to the share of done tasks of "Omgevingsvisie", at 40, and 9 of its 20 tasks are done
+- **WHEN** a tenth task is set to done and the push job runs
+- **THEN** OpenProject receives `PATCH portfoliq/key_results/60` with `figure` `tasksDonePercent` and `current` 50 with Anke's token
+
+#### Scenario: Ended in OpenProject
+@e2e exclude Background job; asserted by PHPUnit OpenProjectPushJobTest.
+- **GIVEN** Kees changed #60 by hand in OpenProject
+- **WHEN** the push job sends the next figure and OpenProject answers 409
+- **THEN** the binding's state becomes `ended`, no further pushes for #60 are sent AND the Goals card shows "No longer follows the share of done tasks: changed in OpenProject"
+
+#### Scenario: Money only for finance readers
+@e2e exclude API-level guard; asserted by PHPUnit KeyResultBindingControllerTest.
+- **GIVEN** a manager of "Omgevingsvisie" who is not a finance reader
+- **WHEN** they bind #61 to the figure `spent`
+- **THEN** the answer is 403 and nothing is sent to OpenProject
+
+#### Scenario: Setting a bound key result by hand
+@e2e exclude Needs a running OpenProject; asserted by Vitest KeyResultUpdateDialog.spec.js and PHPUnit ProjectKeyResultControllerTest.
+- **GIVEN** #60 is bound
+- **WHEN** the manager chooses "Unbind and set by hand" and saves 55
+- **THEN** OpenProject receives the DELETE of the binding before the PATCH with 55
+
 ### Requirement: The link fails soft
 
 Without integration_openproject, without a connected OpenProject account, or when OpenProject answers 404, planninq MUST hide every OpenProject part and work as before. When OpenProject refuses the linking person's token, the link MUST show "Reconnect needed" with that person's name and pushes for that portfolio MUST stop until it is relinked. When the linked OpenProject portfolio is gone, the link MUST show that and keep the planninq portfolio as it is. Tier: Enterprise.
