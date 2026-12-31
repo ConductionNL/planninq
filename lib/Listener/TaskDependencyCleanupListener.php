@@ -52,6 +52,7 @@ use OCA\OpenRegister\Event\ObjectDeletingEvent;
 use OCA\OpenRegister\Event\ObjectUpdatingEvent;
 use OCA\Planninq\Kernel\Contracts\TaskScopeResolverInterface;
 use OCA\Planninq\Service\DependencyService;
+use OCA\Planninq\Service\ProjectDeletionScope;
 use OCP\EventDispatcher\Event;
 use OCP\EventDispatcher\IEventListener;
 use Psr\Log\LoggerInterface;
@@ -72,6 +73,7 @@ class TaskDependencyCleanupListener implements IEventListener {
 	 * @param DependencyService $dependencyService Dependency edge writes.
 	 * @param TaskScopeResolverInterface $scopeResolver Resolves whether an object is a Planninq task.
 	 * @param LoggerInterface $logger The logger.
+	 * @param ProjectDeletionScope $deletions The projects being deleted in this request.
 	 *
 	 * @return void
 	 */
@@ -79,6 +81,7 @@ class TaskDependencyCleanupListener implements IEventListener {
 		private DependencyService $dependencyService,
 		private TaskScopeResolverInterface $scopeResolver,
 		private LoggerInterface $logger,
+		private ProjectDeletionScope $deletions = new ProjectDeletionScope(),
 	) {
 	}//end __construct()
 
@@ -122,6 +125,12 @@ class TaskDependencyCleanupListener implements IEventListener {
 		$object = $this->taskLeavingItsProject(event: $event);
 		$taskId = (string)($object?->getUuid() ?? '');
 		if ($taskId === '') {
+			return;
+		}
+
+		// A project delete removes every dependency of the project itself.
+		$projectId = (string)(((array)$object->getObject())['project'] ?? '');
+		if ($this->deletions->isDeleting(projectId: $projectId) === true) {
 			return;
 		}
 

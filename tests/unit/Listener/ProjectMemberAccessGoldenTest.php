@@ -44,6 +44,7 @@ use Psr\Log\NullLogger;
  * Records refusal, error and stamped lists over schemas, targets, write kinds and actors.
  */
 #[CoversClass(\OCA\Planninq\Listener\ProjectMemberAccessListener::class)]
+#[\PHPUnit\Framework\Attributes\UsesClass(\OCA\Planninq\Service\ProjectDeletionScope::class)]
 #[UsesClass(\OCA\Planninq\Service\ProjectMembershipService::class)]
 #[UsesClass(\OCA\Planninq\Listener\TaskScopeResolver::class)]
 #[UsesClass(\OCA\Planninq\Service\ForgeLinkService::class)]
