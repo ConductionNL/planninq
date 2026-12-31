@@ -122,15 +122,8 @@ class TaskDependencyCleanupListener implements IEventListener {
 	 * @return void
 	 */
 	private function removeEdges(Event $event): void {
-		$object = $this->taskLeavingItsProject(event: $event);
-		$taskId = (string)($object?->getUuid() ?? '');
+		$taskId = $this->taskToClean(event: $event);
 		if ($taskId === '') {
-			return;
-		}
-
-		// A project delete removes every dependency of the project itself.
-		$projectId = (string)(((array)$object->getObject())['project'] ?? '');
-		if ($this->deletions->isDeleting(projectId: $projectId) === true) {
 			return;
 		}
 
@@ -142,6 +135,27 @@ class TaskDependencyCleanupListener implements IEventListener {
 			);
 		}
 	}//end removeEdges()
+
+	/**
+	 * The uuid of the task whose edges must go, or an empty string.
+	 *
+	 * Empty when the event moves or deletes no planninq task, and when the
+	 * task's project is being deleted: that delete removes every dependency of
+	 * the project itself.
+	 *
+	 * @param Event $event The dispatched event.
+	 *
+	 * @return string
+	 */
+	private function taskToClean(Event $event): string {
+		$object    = $this->taskLeavingItsProject(event: $event);
+		$projectId = (string)(((array)$object?->getObject())['project'] ?? '');
+		if ($object === null || $this->deletions->isDeleting(projectId: $projectId) === true) {
+			return '';
+		}
+
+		return (string)($object->getUuid() ?? '');
+	}//end taskToClean()
 
 	/**
 	 * The Planninq task an event deletes or moves to another project, or null.

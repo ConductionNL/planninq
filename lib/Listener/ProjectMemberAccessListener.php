@@ -184,11 +184,8 @@ class ProjectMemberAccessListener implements IEventListener {
 	 *   null when the object is not project-scoped, or its project is being deleted
 	 */
 	private function target(object $object): ?array {
-		$schemaSlug = $this->scopeResolver->planninqSchemaSlug(
-			registerId: (string)($object->getRegister() ?? ''),
-			schemaId: (string)($object->getSchema() ?? '')
-		);
-		if (in_array($schemaSlug, ProjectMembershipServiceInterface::SCOPED_SCHEMAS, true) === false) {
+		$schemaSlug = $this->scopedSchemaSlug(object: $object);
+		if ($schemaSlug === null) {
 			return null;
 		}
 
@@ -209,6 +206,25 @@ class ProjectMemberAccessListener implements IEventListener {
 			'lists'     => $this->listsOf(project: $project),
 		];
 	}//end target()
+
+	/**
+	 * The object's planninq schema slug when that schema is project-scoped, else null.
+	 *
+	 * @param object $object The object being written.
+	 *
+	 * @return string|null
+	 */
+	private function scopedSchemaSlug(object $object): ?string {
+		$schemaSlug = $this->scopeResolver->planninqSchemaSlug(
+			registerId: (string)($object->getRegister() ?? ''),
+			schemaId: (string)($object->getSchema() ?? '')
+		);
+
+		return match (in_array($schemaSlug, ProjectMembershipServiceInterface::SCOPED_SCHEMAS, true)) {
+			true => $schemaSlug,
+			false => null,
+		};
+	}//end scopedSchemaSlug()
 
 	/**
 	 * A project's data, or null when there is none or it does not resolve.
