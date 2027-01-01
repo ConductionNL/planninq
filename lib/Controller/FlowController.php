@@ -33,6 +33,7 @@ use OCA\OpenRegister\Contract\RegisterSchemaSlugs;
 use OCA\Planninq\Kernel\AppIdentity;
 use OCA\Planninq\Service\FlowHistoryService;
 use OCA\Planninq\Service\FlowProjectQuery;
+use OCA\Planninq\Service\PortfolioFlowCombiner;
 use OCP\AppFramework\Controller;
 use OCP\AppFramework\Http;
 use OCP\AppFramework\Http\Attribute\NoAdminRequired;
@@ -76,6 +77,7 @@ class FlowController extends Controller {
 	 * @param IUserSession       $userSession The signed-in user
 	 * @param ContainerInterface $container   Resolves OpenRegister's ObjectService
 	 * @param FlowHistoryService $flow        The flow reader
+	 * @param PortfolioFlowCombiner $combiner Adds the projects' flows up
 	 * @param LoggerInterface    $logger      Logger
 	 */
 	public function __construct(
@@ -83,6 +85,7 @@ class FlowController extends Controller {
 		private IUserSession $userSession,
 		private ContainerInterface $container,
 		private FlowHistoryService $flow,
+		private PortfolioFlowCombiner $combiner,
 		private LoggerInterface $logger,
 	) {
 		parent::__construct(appName: AppIdentity::APP_ID, request: $request);
@@ -145,6 +148,56 @@ class FlowController extends Controller {
 		[$objectService, $window] = $started;
 		return new JSONResponse($this->portfolioBody(objectService: $objectService, portfolio: ['id' => $portfolioId, 'window' => $window]));
 	}//end forPortfolio()
+
+	/**
+	 * The summed flow of a portfolio's readable projects, for the flow dashboard:
+	 * `GET /api/portfolio-flow?portfolio=&period=&projects=`.
+	 *
+	 * `portfolio` is the portfolio's UUID; `period` the number of days ending today
+	 * (default 90); `projects` a comma separated list of project UUIDs to add up
+	 * (default: all). The answer is that of forPortfolio() plus `combined`: the
+	 * chosen projects' columns, days, finished tasks and summary added up.
+	 *
+	 * @return JSONResponse 200 with the flow; 400 without a portfolio or on a bad
+	 *                      period; 401, 403 and 503 as forProject().
+	 *
+	 * @spec openspec/changes/declarative-pages-g3-2-portfolio-flow/tasks.md#task-2.2
+	 */
+	#[NoAdminRequired]
+	#[NoCSRFRequired]
+	public function combined(): JSONResponse {
+		$portfolioId = (string)$this->request->getParam('portfolio', '');
+		$days        = (int)$this->request->getParam('period', 90);
+		if ($portfolioId === '' || $days < 1 || $days > FlowHistoryService::MAX_DAYS) {
+			return $this->badWindow();
+		}
+
+		$objectService = $this->begin();
+		if ($objectService instanceof JSONResponse) {
+			return $objectService;
+		}
+
+		$end    = $this->flow->window(from: null, to: null)[1];
+		$window = $this->flow->window(from: $end->modify('-' . ($days - 1) . ' days')->format('Y-m-d'), to: null);
+		if ($window === null) {
+			return $this->badWindow();
+		}
+
+		if ($this->flow->canRead(objectService: $objectService, schema: 'projectPortfolio', id: $portfolioId) === false) {
+			return new JSONResponse(['error' => 'Portfolio not found or not accessible.'], Http::STATUS_FORBIDDEN);
+		}
+
+		$body  = $this->portfolioBody(objectService: $objectService, portfolio: ['id' => $portfolioId, 'window' => $window]);
+		$chosen = array_filter(explode(',', (string)$this->request->getParam('projects', '')));
+		$shown  = $body['projects'];
+		if ($chosen !== []) {
+			$shown = array_values(array_filter($shown, static fn (array $project): bool => in_array($project['projectId'] ?? '', $chosen, true)));
+		}
+
+		$body['combined'] = $this->combiner->combine(projects: $shown);
+
+		return new JSONResponse($body);
+	}//end combined()
 
 	/**
 	 * The ObjectService and the window of a flow request, once the caller may read its project or portfolio.

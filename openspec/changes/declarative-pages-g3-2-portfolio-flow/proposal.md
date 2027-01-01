@@ -23,14 +23,14 @@ Every function stays reachable, with the same rights check (the caller sees only
 
 ## What changes
 
-- `GET /api/portfolios/{id}/flow` keeps answering as today. A new read-only endpoint `GET /api/portfolio-flow` (`PortfolioFlowController`) answers the summed flow for the `portfolio`, `period` and `projects` asked: `{ combined: { columns, days, finished, summary, withoutHistory }, projects: [...], skipped }`. The summing moves from `combineProjectFlows` in the browser to a `PortfolioFlowReport` service on the server, over the flow the caller may already read, so the rights check is the same.
+- `GET /api/portfolios/{id}/flow` keeps answering as today. A new read-only endpoint `GET /api/portfolio-flow` (`FlowController::combined`) answers the summed flow for the `portfolio`, `period` and `projects` asked: `{ combined: { columns, days, finished, summary, withoutHistory }, projects: [...], skipped }`. The summing moves from `combineProjectFlows` in the browser to a `PortfolioFlowCombiner` service on the server, over the flow the caller may already read, so the rights check is the same.
 - `PortfolioFlow` becomes a `type: "dashboard"` page in `src/manifest.json`, with the three page filters and chart widgets over that endpoint. It names no component.
 - `src/views/PortfolioFlow.vue` is deleted, with its CSS and the helpers only it used. `FlowCharts` stays while the project Flow tab uses it.
 - `@conduction/nextcloud-vue` moves from `2.313.0-dev.18` to a release that carries #3807 (2.313.0-dev.67 or later), as in planninq#2063.
 
 ## Impact
 
-- `lib/Controller/PortfolioFlowController.php`, `lib/Service/PortfolioFlowReport.php`, `appinfo/routes.php`, with unit tests.
+- `lib/Service/PortfolioFlowCombiner.php`, `appinfo/routes.php`, with unit tests.
 - `src/manifest.json`, `src/registry.js`, `src/views/PortfolioFlow.vue` (removed), `package.json`.
 - Spec `flow-metrics`: the portfolio flow report is declared over the endpoint.
 
