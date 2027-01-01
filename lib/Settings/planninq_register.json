@@ -3964,6 +3964,11 @@
             "title": "Risk scale",
             "type": "string",
             "description": "This portfolio's own risk scale as JSON, in the same shape as the app-wide one. Empty means the app-wide scale."
+          },
+          "openproject": {
+            "title": "OpenProject link",
+            "type": "object",
+            "description": "The OpenProject portfolio or programme this portfolio is linked to: projectId, name, href, linkedBy, syncedAt and state (linked, gone, reconnect). Written only by the link and unlink actions."
           }
         }
       },
