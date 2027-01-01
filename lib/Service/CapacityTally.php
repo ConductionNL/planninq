@@ -148,7 +148,11 @@ class CapacityTally
             $value = $task[$field] ?? null;
             if ($value !== null && $value !== '' && is_numeric($value) === true) {
                 $number = (float) $value;
-                return max(0, ($number === floor($number)) ? (int) $number : $number);
+                if ($number === floor($number)) {
+                    return max(0, (int) $number);
+                }
+
+                return max(0, $number);
             }
         }
 
