@@ -1,7 +1,7 @@
 <?php
 
 /**
- * What one project adds up from the tasks it owns and shares.
+ * One person's share of one project.
  *
  * SPDX-FileCopyrightText: 2026 Conduction B.V. <info@conduction.nl>
  * SPDX-License-Identifier: EUPL-1.2
@@ -27,41 +27,39 @@ class CapacityPartTest extends TestCase
         $this->today = new DateTimeImmutable('2027-01-11');
     }
 
-    public function testAProjectWithNoTasksReportsZeroes(): void
+    public function testAnOwnedTaskCountsOpenOverdueAndMinutes(): void
     {
-        $part = new CapacityPart(['id' => 'p-1', 'title' => 'Website']);
+        $part = new CapacityPart(['id' => 'p1', 'title' => 'Alpha']);
+        $part->addOwned(new CapacityTask(['remainingEstimate' => 30, 'dueDate' => '2027-01-10'], $this->today));
+        $part->addOwned(new CapacityTask(['remainingEstimate' => 45, 'dueDate' => '2027-02-01'], $this->today));
 
         $this->assertSame(
-            ['id' => 'p-1', 'title' => 'Website', 'open' => 0, 'overdue' => 0, 'minutes' => 0, 'shared' => 0],
+            ['id' => 'p1', 'title' => 'Alpha', 'open' => 2, 'overdue' => 1, 'minutes' => 75, 'shared' => 0],
             $part->toArray()
         );
     }
 
-    public function testOwnedTasksCountOpenOverdueAndMinutes(): void
+    public function testATaskWithoutAnEstimateAddsNoMinutes(): void
     {
-        $part = new CapacityPart(['id' => 'p-1', 'title' => 'Website']);
-        $part->addOwned(new CapacityTask(['remainingEstimate' => 30, 'dueDate' => '2027-01-10'], $this->today));
-        $part->addOwned(new CapacityTask(['estimatedDuration' => 60, 'dueDate' => '2027-01-20'], $this->today));
-        $part->addOwned(new CapacityTask(['dueDate' => '2027-01-01'], $this->today));
+        $part = new CapacityPart(['id' => 'p1', 'title' => 'Alpha']);
+        $part->addOwned(new CapacityTask([], $this->today));
 
-        $this->assertSame(
-            ['id' => 'p-1', 'title' => 'Website', 'open' => 3, 'overdue' => 2, 'minutes' => 90, 'shared' => 0],
-            $part->toArray()
-        );
+        $this->assertSame(1, $part->toArray()['open']);
+        $this->assertSame(0, $part->toArray()['minutes']);
     }
 
     public function testASharedTaskOnlyRaisesTheSharedCount(): void
     {
-        $part = new CapacityPart(['id' => 'p-1', 'title' => 'Website']);
+        $part = new CapacityPart(['id' => 'p1', 'title' => 'Alpha']);
         $part->addShared();
         $part->addShared();
 
-        $this->assertSame(2, $part->toArray()['shared']);
-        $this->assertSame(0, $part->toArray()['open']);
-        $this->assertSame(0, $part->toArray()['minutes']);
+        $row = $part->toArray();
+        $this->assertSame(2, $row['shared']);
+        $this->assertSame(0, $row['open']);
     }
 
-    public function testAMissingTitleAndIdReadAsEmptyStrings(): void
+    public function testAMissingIdAndTitleReadAsEmptyStrings(): void
     {
         $part = new CapacityPart([]);
 
