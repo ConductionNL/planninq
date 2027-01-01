@@ -501,6 +501,39 @@ class DependencyServiceTest extends TestCase {
 	}//end testCreateRejectsCycleWithPath()
 
 	/**
+	 * Two tasks that block each other are refused with a message naming both, and no edge is stored.
+	 *
+	 * @spec openspec/specs/task-dependencies/spec.md#scenario-direct-cycle-rejected
+	 *
+	 * @return void
+	 */
+	public function testCreateRejectsADirectCycleAndStoresNothing(): void {
+		$objectService = $this->makeObjectService(
+			tasks: [
+				'A' => ['project' => 'P1', 'title' => 'Alpha'],
+				'B' => ['project' => 'P1', 'title' => 'Bravo'],
+			],
+			projects: ['P1' => ['members' => ['alice']]],
+			projectTaskIds: ['A', 'B'],
+			edges: [['id' => 'e1', 'blocker' => 'B', 'blocked' => 'A']],
+		);
+		$this->container->method('get')->willReturn($objectService);
+		$this->setUser('alice');
+
+		try {
+			// A is blocked by B; adding "B blocked by A" closes the loop.
+			$this->service()->create('A', 'B');
+			self::fail('A direct cycle must be refused.');
+		} catch (DependencyValidationException $e) {
+			self::assertMatchesRegularExpression('/cycle/i', $e->getMessage());
+			self::assertStringContainsString('Alpha', $e->getMessage());
+			self::assertStringContainsString('Bravo', $e->getMessage());
+		}
+
+		self::assertSame([], $objectService->savedObjects, 'a refused cycle stores no edge');
+	}//end testCreateRejectsADirectCycleAndStoresNothing()
+
+	/**
 	 * A legal edge is saved via ObjectService and the stored edge is returned.
 	 *
 	 * @return void
@@ -587,6 +620,8 @@ class DependencyServiceTest extends TestCase {
 	/**
 	 * Task-delete cascade removes every edge in which the task participates.
 	 *
+	 * @spec openspec/specs/task-dependencies/spec.md#scenario-task-delete-removes-its-edges
+	 *
 	 * @return void
 	 */
 	public function testRemoveEdgesForTaskCascades(): void {
@@ -607,7 +642,69 @@ class DependencyServiceTest extends TestCase {
 		self::assertContains('e2', $deleted);
 		self::assertNotContains('e3', $deleted);
 		self::assertSame([false, false], $objectService->deleteRbac, 'the cascade deletes as the server');
+		self::assertSame(
+			expected: [['blocker' => 'A'], ['blocked' => 'A']],
+			actual: $objectService->edgeFilters,
+			message: 'the cascade reads only the task\'s own edges'
+		);
 	}//end testRemoveEdgesForTaskCascades()
+
+	/**
+	 * Remove a dependency: a project member deletes the edge by the uuid it stores, as the server.
+	 *
+	 * @return void
+	 */
+	public function testDeleteByAProjectMemberRemovesTheEdge(): void {
+		$deleted = [];
+		$objectService = $this->makeObjectService(
+			tasks: [
+				'A' => ['project' => 'P1'],
+				'B' => ['project' => 'P1'],
+			],
+			projects: ['P1' => ['members' => ['alice']]],
+			edges: [
+				['id' => 'e1', 'blocker' => 'A', 'blocked' => 'B'],
+				['id' => 'e2', 'blocker' => 'B', 'blocked' => 'C'],
+			],
+			deleteSink: $deleted,
+		);
+		$this->container->method('get')->willReturn($objectService);
+		$this->setUser('alice');
+
+		$this->service()->delete('e1');
+
+		self::assertSame(['e1'], $deleted, 'only the named edge is deleted');
+		self::assertSame([false], $objectService->deleteRbac, 'the delete runs as the server, after the member check');
+	}//end testDeleteByAProjectMemberRemovesTheEdge()
+
+	/**
+	 * A user who is not a member of the edge's project cannot remove it.
+	 *
+	 * @return void
+	 */
+	public function testDeleteByANonMemberIsForbiddenAndDeletesNothing(): void {
+		$deleted = [];
+		$objectService = $this->makeObjectService(
+			tasks: [
+				'A' => ['project' => 'P1'],
+				'B' => ['project' => 'P1'],
+			],
+			projects: ['P1' => ['members' => ['bob']]],
+			edges: [['id' => 'e1', 'blocker' => 'A', 'blocked' => 'B']],
+			deleteSink: $deleted,
+		);
+		$this->container->method('get')->willReturn($objectService);
+		$this->setUser('alice');
+
+		try {
+			$this->service()->delete('e1');
+			self::fail('A non-member must be refused.');
+		} catch (DependencyValidationException $e) {
+			self::assertSame(DependencyValidationException::CODE_FORBIDDEN, $e->getCode());
+		}
+
+		self::assertSame([], $deleted);
+	}//end testDeleteByANonMemberIsForbiddenAndDeletesNothing()
 
 	// ── OpenRegister availability (ADR-083 rule 1) ───────────────────────────
 
@@ -711,6 +808,13 @@ class DependencyServiceTest extends TestCase {
 
 			/** @var array<int,array<string,mixed>> */
 			private array $edges;
+
+			/**
+			 * The filters each dependency search was given.
+			 *
+			 * @var array<int,array<string,mixed>>
+			 */
+			public array $edgeFilters = [];
 
 			private ?object $saveReturn;
 
@@ -820,8 +924,14 @@ class DependencyServiceTest extends TestCase {
 				if ($schemaSlug === 'task') {
 					return array_map(fn ($id) => ['@self' => ['id' => $id]], $this->projectTaskIds);
 				}
-				// dependency
-				return $this->edges;
+				// Dependencies: a blocker or blocked filter narrows the edges, as OpenRegister's search does.
+				$this->edgeFilters[] = $filters;
+				return array_values(
+					array_filter(
+						$this->edges,
+						fn (array $edge): bool => array_diff_assoc(array_intersect_key($filters, ['blocker' => 1, 'blocked' => 1]), $edge) === []
+					)
+				);
 			}
 
 			/**
@@ -883,6 +993,17 @@ class DependencyServiceTest extends TestCase {
 					 */
 					public function getObject(): array {
 						return $this->data;
+					}
+
+					/**
+					 * @return string|null
+					 */
+					public function getUuid(): ?string {
+						if (isset($this->data['id']) === false) {
+							return null;
+						}
+
+						return (string)$this->data['id'];
 					}
 
 					/**

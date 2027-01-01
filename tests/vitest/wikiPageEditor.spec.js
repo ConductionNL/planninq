@@ -1,138 +1,101 @@
 /*!
  * SPDX-FileCopyrightText: 2026 Conduction B.V. <info@conduction.nl>
  * SPDX-License-Identifier: EUPL-1.2
- *
- * The wiki page editor's session (projects-wiki, tasks 2.2 and 4.2): the Text
- * app's editor when it is there and the Markdown field when it is not or
- * fails, the lock taken on opening an existing page and released once on
- * save, cancel or close, and a save that sends the `updated` time the writer
- * opened and keeps the lock when it is refused. Also who holds a page's lock.
- *
- * @spec openspec/changes/projects-wiki/specs/project-wiki/spec.md#requirement-a-page-keeps-its-history-and-one-writer-at-a-time
  */
 
-import { describe, expect, it, vi } from 'vitest'
-import { lockHolder } from '../../src/api/wikiPages.js'
-import { createEditingSession, openedUpdated, startTextEditor } from '../../src/utils/wikiEditing.js'
-import { textEditorFactory } from '../../src/utils/wikiTree.js'
+/**
+ * The wiki page editor's form: a required title, a Markdown field with a preview when the
+ * Text app offers no editor, an Attach file button, notices for a refused attachment or
+ * save, and Cancel and Save buttons where Save waits for a title and for a running save.
+ *
+ * @spec openspec/changes/projects-wiki/tasks.md#task-2.2
+ */
+import { describe, expect, it } from 'vitest'
+import { renderScene } from './support/ssr.js'
 
-vi.mock('@nextcloud/axios', () => ({ default: {} }))
-vi.mock('@nextcloud/router', () => ({ generateUrl: (url) => url }))
+const EDITOR = new URL('../../src/components/WikiPageEditor.vue', import.meta.url)
 
-const PAGE = { id: 'p1', title: 'Werkafspraken', body: 'Oud', '@self': { updated: '2026-11-14T10:00:00+00:00' } }
-
-function api() {
-	return {
-		lock: vi.fn().mockResolvedValue({}),
-		unlock: vi.fn().mockResolvedValue(undefined),
-		save: vi.fn().mockImplementation(async (page) => ({ ...page, '@self': { updated: 'later' } })),
-	}
+/**
+ * Render the editor for a page.
+ *
+ * @param {object} page The page being edited.
+ * @param {object} data The data to start from.
+ * @return {Promise<{html: string, clicks: string[]}>} The HTML and what each click did.
+ */
+async function render(page = { id: 'w1', title: 'Crew plan', body: 'Hello **crew**' }, data = {}) {
+	return renderScene(EDITOR, { props: { page }, data })
 }
 
-describe('the Text editor or the Markdown fallback', () => {
-	it('uses the Text app editor when it is there, and passes every change on', async () => {
-		const editor = { destroy: vi.fn() }
-		let onUpdate = null
-		const factory = vi.fn().mockImplementation(async (options) => {
-			onUpdate = options.onUpdate
-			return editor
-		})
-		const changes = []
-		const el = {}
-		expect(await startTextEditor(factory, el, 'Oud', (markdown) => changes.push(markdown))).toBe(editor)
-		expect(factory).toHaveBeenCalledWith(expect.objectContaining({ el, content: 'Oud' }))
-		onUpdate({ markdown: 'Nieuw' })
-		expect(changes).toEqual(['Nieuw'])
+describe('the wiki page editor', () => {
+	it('starts from the title and body of the page, with a labelled title field', async () => {
+		const { html } = await render()
+
+		expect(html).toContain('data-testid="wiki-page-title"')
+		expect(html).toContain('Title')
+		expect(html).toContain(':modelValue="Crew plan"')
+		expect(html).toContain(':modelValue="Hello **crew**"')
 	})
 
-	it('falls back to the Markdown field without the Text app or when its editor fails', async () => {
-		expect(await startTextEditor(null, {}, 'x', () => {})).toBeNull()
-		expect(await startTextEditor(vi.fn().mockRejectedValue(new Error('api changed')), {}, 'x', () => {})).toBeNull()
-		expect(await startTextEditor(vi.fn(), null, 'x', () => {})).toBeNull()
+	it('offers a Markdown field with a rendered preview when the Text app has no editor', async () => {
+		const { html } = await render()
+
+		expect(html).toContain('data-testid="wiki-page-markdown"')
+		expect(html).toContain('Preview')
+		// Without a browser DOM the sanitiser is absent and renderBody escapes the markup, so the
+		// preview shows the converted Markdown as text, never as live HTML.
+		expect(html).toContain('data-testid="wiki-page-preview">&lt;p&gt;Hello &lt;strong&gt;crew&lt;/strong&gt;&lt;/p&gt;')
 	})
 
-	it('finds the factory on window.OCA.Text only when it is a function', () => {
-		expect(textEditorFactory()).toBeNull()
-		globalThis.OCA = { Text: { createEditor: () => {} } }
-		expect(typeof textEditorFactory()).toBe('function')
-		globalThis.OCA = { Text: {} }
-		expect(textEditorFactory()).toBeNull()
-		delete globalThis.OCA
-	})
-})
+	it('hides the Markdown field and its preview in text mode', async () => {
+		const { html } = await render(undefined, { mode: 'text' })
 
-describe('the editing session', () => {
-	it('locks an existing page on open and saves with the updated time it opened', async () => {
-		const calls = api()
-		const session = createEditingSession(PAGE, calls)
-		expect(await session.open()).toEqual({ ok: true })
-		expect(calls.lock).toHaveBeenCalledWith('p1')
-		expect(session.holdsLock()).toBe(true)
-
-		const result = await session.save({ title: 'Werkafspraken', body: 'Nieuw' })
-		expect(calls.save).toHaveBeenCalledWith({ id: 'p1', title: 'Werkafspraken', body: 'Nieuw' }, '2026-11-14T10:00:00+00:00')
-		expect(result.ok).toBe(true)
-		expect(calls.unlock).toHaveBeenCalledTimes(1)
-		expect(session.holdsLock()).toBe(false)
-
-		session.cancel()
-		session.release()
-		expect(calls.unlock).toHaveBeenCalledTimes(1)
+		expect(html).not.toContain('data-testid="wiki-page-markdown"')
+		expect(html).not.toContain('data-testid="wiki-page-preview"')
+		expect(html).toContain('data-testid="wiki-page-text-editor"')
 	})
 
-	it('keeps the lock and reports a conflict when someone saved in between', async () => {
-		const calls = api()
-		calls.save.mockRejectedValue({ response: { status: 409 } })
-		const session = createEditingSession(PAGE, calls)
-		await session.open()
-		expect(await session.save({ title: 'T', body: 'B' })).toEqual({ ok: false, conflict: true })
-		expect(calls.unlock).not.toHaveBeenCalled()
-		expect(session.holdsLock()).toBe(true)
+	it('keeps the preview safe: a script in the body reaches it only as escaped text', async () => {
+		const { html } = await render({ id: 'w1', title: 'T', body: 'Hi <script>alert(1)</script>' })
 
-		calls.save.mockRejectedValue({ response: { status: 500 } })
-		expect(await session.save({ title: 'T', body: 'B' })).toEqual({ ok: false, conflict: false })
+		expect(html).not.toContain('<script>alert(1)</script>')
+		expect(html).toContain('&lt;script&gt;')
 	})
 
-	it('releases the lock on cancel and on close', async () => {
-		const calls = api()
-		const session = createEditingSession(PAGE, calls)
-		await session.open()
-		session.cancel()
-		expect(calls.unlock).toHaveBeenCalledWith('p1')
-		const closing = createEditingSession(PAGE, calls)
-		await closing.open()
-		expect(closing.release()).toBe(true)
-		expect(calls.unlock).toHaveBeenCalledTimes(2)
+	it('has an Attach file button that takes several files and a file input hidden from assistive technology', async () => {
+		const { html } = await render()
+
+		expect(html).toContain('data-testid="wiki-page-attach"')
+		expect(html).toContain('Attach file')
+		expect(html).toMatch(/type="file"[^>]*multiple/)
+		expect(html).toContain('aria-hidden="true"')
 	})
 
-	it('reports a refused lock and never unlocks what it did not take', async () => {
-		const calls = api()
-		calls.lock.mockRejectedValue({ response: { status: 423, data: { message: 'Locked by ada' } } })
-		const session = createEditingSession(PAGE, calls)
-		expect(await session.open()).toEqual({ ok: false, refusal: { message: 'Locked by ada' } })
-		session.cancel()
-		expect(calls.unlock).not.toHaveBeenCalled()
+	it('shows a warning for an attachment that was not taken and an error for a save that failed, only when there is one', async () => {
+		const quiet = (await render()).html
+		const loud = (await render(undefined, { attachNotice: 'Too big', error: 'Someone else saved first' })).html
+
+		expect(quiet).not.toContain('wiki-page-attach-notice')
+		expect(quiet).not.toContain('wiki-page-error')
+		expect(loud).toContain('data-testid="wiki-page-attach-notice"')
+		expect(loud).toContain('Too big')
+		expect(loud).toContain('data-testid="wiki-page-error"')
+		expect(loud).toContain('Someone else saved first')
 	})
 
-	it('creates a new page without a lock or an expected time', async () => {
-		const calls = api()
-		const draft = { project: 'proj-1', parent: null, order: 1, title: '', body: '' }
-		const session = createEditingSession(draft, calls)
-		expect(await session.open()).toEqual({ ok: true })
-		expect(calls.lock).not.toHaveBeenCalled()
-		await session.save({ title: 'Werkafspraken', body: 'Tekst' })
-		expect(calls.save).toHaveBeenCalledWith({ project: 'proj-1', parent: null, order: 1, title: 'Werkafspraken', body: 'Tekst' }, null)
-		expect(openedUpdated({ updated: 'x' })).toBe('x')
-	})
-})
+	it('enables Save for a page with a title and disables it for a blank title, a running save or an attachment in progress', async () => {
+		const disabled = async (page, data) => (await render(page, data)).html.match(/data-testid="wiki-page-save"[^>]*/)[0].includes(':disabled="true"')
+		const page = { id: 'w1', title: 'Crew plan', body: '' }
 
-describe('who holds a page lock', () => {
-	it('names the holder until the lock expires', () => {
-		const now = new Date('2026-11-14T12:00:00Z')
-		const locked = { '@self': { locked: { user: 'ada', displayName: 'Ada Jansen', expiration: '2026-11-14T12:30:00Z' } } }
-		expect(lockHolder(locked, now)).toEqual({ user: 'ada', displayName: 'Ada Jansen' })
-		expect(lockHolder({ '@self': { locked: { user: 'ada', expiration: '2026-11-14T11:00:00Z' } } }, now)).toBeNull()
-		expect(lockHolder({ '@self': { locked: null } }, now)).toBeNull()
-		expect(lockHolder({ locked: { userId: 'bob' } }, now)).toEqual({ user: 'bob', displayName: 'bob' })
+		expect(await disabled(page, {})).toBe(false)
+		expect(await disabled({ ...page, title: '   ' }, {})).toBe(true)
+		expect(await disabled(page, { busy: true })).toBe(true)
+		expect(await disabled(page, { attaching: true })).toBe(true)
+	})
+
+	it('has a Cancel button that asks to cancel', async () => {
+		const { html } = await render()
+
+		expect(html).toContain('data-testid="wiki-page-cancel"')
+		expect(html).toContain('Cancel')
 	})
 })

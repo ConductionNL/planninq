@@ -113,8 +113,25 @@ class TaskReporterGuardListener implements IEventListener {
 
 		if ($event instanceof ObjectCreatingEvent === true) {
 			$this->stampReporter(event: $event, uid: $uid);
+			return;
 		}
 
+		$this->guardTaskChange(event: $event, uid: $uid);
+	}//end handle()
+
+	/**
+	 * Keep the reporter of a task being updated, and guard a task being deleted.
+	 *
+	 * Events for other objects are left alone.
+	 *
+	 * @param Event  $event The update or delete event.
+	 * @param string $uid   The caller's user id.
+	 *
+	 * @return void
+	 *
+	 * @spec openspec/changes/tasks-create-edit-delete/tasks.md#task-5.1
+	 */
+	private function guardTaskChange(Event $event, string $uid): void {
 		if ($event instanceof ObjectUpdatingEvent === true && $this->isTask(object: $event->getNewObject()) === true) {
 			$this->keepReporter(event: $event);
 		}
@@ -122,7 +139,7 @@ class TaskReporterGuardListener implements IEventListener {
 		if ($event instanceof ObjectDeletingEvent === true && $this->isTask(object: $event->getObject()) === true) {
 			$this->guardDelete(event: $event, uid: $uid);
 		}
-	}//end handle()
+	}//end guardTaskChange()
 
 	/**
 	 * Record the caller as the reporter of a task being created.

@@ -43,6 +43,7 @@ use OCA\Planninq\Service\DependencyService;
 use OCA\Planninq\Service\MsProjectImportService;
 use OCA\Planninq\Service\MsProjectPlanMapper;
 use OCA\Planninq\Service\MsProjectPlanParser;
+use OCA\Planninq\Service\WorkItemKeyService;
 use OCA\Planninq\Tests\Unit\Support\InMemoryObjectService;
 use OCA\Planninq\Tests\Unit\Support\MembershipFixture;
 use OCA\Planninq\Tests\Unit\Support\RegisterSchemaValidation;
@@ -62,6 +63,7 @@ use OCA\OpenRegister\Kernel\Contracts\Value\SavePolicy;
 
 #[CoversClass(\OCA\Planninq\Controller\ProjectImportController::class)]
 #[CoversClass(\OCA\Planninq\Service\MsProjectImportService::class)]
+#[UsesClass(\OCA\Planninq\Controller\PlanUploadGuard::class)]
 #[UsesClass(\OCA\Planninq\Service\DependencyGraph::class)]
 #[UsesClass(\OCA\Planninq\Service\DependencyRepository::class)]
 #[UsesClass(\OCA\Planninq\Service\DependencyService::class)]
@@ -149,9 +151,11 @@ class ProjectImportControllerTest extends TestCase {
 	 * @param string|null $uid   The caller, null for none.
 	 * @param bool        $admin Whether the caller is an admin.
 	 *
+	 * @param WorkItemKeyService|null $keys The key service the import reserves task keys through.
+	 *
 	 * @return ProjectImportController
 	 */
-	private function controller(?string $uid, bool $admin = false, ?array $file = null): ProjectImportController {
+	private function controller(?string $uid, bool $admin = false, ?array $file = null, ?WorkItemKeyService $keys = null): ProjectImportController {
 		$session = $this->createMock(IUserSession::class);
 		$user    = null;
 		if ($uid !== null) {
@@ -182,7 +186,8 @@ class ProjectImportControllerTest extends TestCase {
 			mapper: new MsProjectPlanMapper(),
 			repository: $repository,
 			dependencies: new DependencyService(repository: $repository, graph: new DependencyGraph(), userSession: $session, logger: $logger),
-			logger: $logger
+			logger: $logger,
+			keys: $keys
 		);
 
 		return new ProjectImportController(
@@ -471,6 +476,50 @@ class ProjectImportControllerTest extends TestCase {
 			$this->one(schema: 'task', title: $title);
 		}
 	}//end testRerunAfterFailureCreatesNoDuplicates()
+
+	/**
+	 * The import reserves the keys of the tasks it creates in one go, and a re-import, which creates none, reserves none.
+	 *
+	 * @return void
+	 */
+	public function testTheImportReservesTheKeysOfItsNewTasksOnce(): void {
+		$counts = [];
+		$keys   = $this->createMock(WorkItemKeyService::class);
+		$keys->method('withKeysReserved')->willReturnCallback(
+			static function (array $reservation, callable $work) use (&$counts): mixed {
+				$counts[] = [$reservation['project'], $reservation['count']];
+				return $work();
+			}
+		);
+
+		self::assertSame(Http::STATUS_OK, $this->controller(uid: 'olga', keys: $keys)->import(projectId: self::PROJECT)->getStatus());
+		self::assertSame(Http::STATUS_OK, $this->controller(uid: 'olga', keys: $keys)->import(projectId: self::PROJECT)->getStatus());
+
+		self::assertSame([[self::PROJECT, 8], [self::PROJECT, 0]], $counts, 'six tasks and two subtasks, then none');
+		self::assertCount(8, $this->objects->rows['task']);
+	}//end testTheImportReservesTheKeysOfItsNewTasksOnce()
+
+	/**
+	 * A re-import of the same plan writes no object: every one is already in step.
+	 *
+	 * @return void
+	 */
+	public function testAReimportOfTheSamePlanWritesNothing(): void {
+		$this->controller(uid: 'olga')->import(projectId: self::PROJECT);
+		$written = count($this->objects->saves);
+
+		$again = $this->controller(uid: 'olga')->import(projectId: self::PROJECT)->getData();
+
+		self::assertSame(['phases' => 2, 'tasks' => 6, 'subtasks' => 2], $again['updated']);
+		self::assertSame($written, count($this->objects->saves));
+
+		$renamed = array_key_first(array_filter($this->objects->rows['task'], static fn (array $task): bool => ($task['title'] ?? '') === 'Fundering'));
+		$this->objects->rows['task'][$renamed]['title'] = 'Renamed in planninq';
+		$this->controller(uid: 'olga')->import(projectId: self::PROJECT);
+
+		self::assertSame($written + 1, count($this->objects->saves), 'only the object that left the plan is written');
+		self::assertSame('Fundering', $this->objects->rows['task'][$renamed]['title']);
+	}//end testAReimportOfTheSamePlanWritesNothing()
 
 	/**
 	 * The answers and writes of a preview, an import and a re-import, recorded on the code before its parameters changed.

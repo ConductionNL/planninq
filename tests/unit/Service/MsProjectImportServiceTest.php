@@ -325,4 +325,16 @@ class MsProjectImportServiceTest extends TestCase {
 		);
 		self::assertSame(['phases' => 2, 'tasks' => 5, 'subtasks' => 2, 'milestones' => 1, 'links' => 3], $mapped['counts']);
 	}//end testLossesAreCounted()
+
+	/**
+	 * The import service publishes the parser's size cap, so the controller checks uploads against the same limit.
+	 *
+	 * @return void
+	 */
+	public function testImportServiceSharesTheParserSizeCap(): void {
+		self::assertSame(expected: MsProjectPlanParser::MAX_BYTES, actual: \OCA\Planninq\Service\MsProjectImportService::MAX_BYTES);
+		self::assertSame(expected: 10485760, actual: \OCA\Planninq\Service\MsProjectImportService::MAX_BYTES);
+
+	}//end testImportServiceSharesTheParserSizeCap()
+
 }//end class

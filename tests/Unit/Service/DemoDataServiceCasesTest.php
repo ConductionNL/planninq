@@ -24,7 +24,7 @@ use RuntimeException;
  * operator who just asked for demo data: "nothing happened" must never be
  * presentable as success, so each one must THROW rather than return empty.
  */
-class DemoDataServiceTest extends TestCase {
+class DemoDataServiceCasesTest extends TestCase {
 	private string $appPath;
 	private IAppManager $appManager;
 	private ContainerInterface $container;

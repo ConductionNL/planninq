@@ -371,21 +371,7 @@ class DemoDataService {
 	 */
 	private function fitValue(mixed $value, array $fit): mixed {
 		if (is_array($value) === true) {
-			$out = [];
-			foreach ($value as $key => $item) {
-				if ($key === '@self') {
-					$out[$key] = $item;
-					continue;
-				}
-
-				$out[$key] = $this->fitValue(value: $item, fit: $fit);
-			}
-
-			if (array_is_list($out) === true && in_array($fit['operator'], $out, true) === true) {
-				$out = array_values(array_unique($out, SORT_REGULAR));
-			}
-
-			return $out;
+			return $this->fitArray(value: $value, fit: $fit);
 		}
 
 		if (is_string($value) === false) {
@@ -394,6 +380,33 @@ class DemoDataService {
 
 		return $this->fitString(value: $value, fit: $fit);
 	}//end fitValue()
+
+	/**
+	 * Fit every entry of an array except its `@self` block; a list that names the
+	 * admin is de-duplicated, so the placeholder and the admin do not both appear.
+	 *
+	 * @param array<mixed>                     $value The array.
+	 * @param array{operator:string,days:int} $fit   The admin's uid and the days to add to every date.
+	 *
+	 * @return array<mixed> The fitted array.
+	 */
+	private function fitArray(array $value, array $fit): array {
+		$out = [];
+		foreach ($value as $key => $item) {
+			if ($key === '@self') {
+				$out[$key] = $item;
+				continue;
+			}
+
+			$out[$key] = $this->fitValue(value: $item, fit: $fit);
+		}
+
+		if (array_is_list($out) === true && in_array($fit['operator'], $out, true) === true) {
+			$out = array_values(array_unique($out, SORT_REGULAR));
+		}
+
+		return $out;
+	}//end fitArray()
 
 	/**
 	 * Replace the placeholder, or shift a date or date-time, in one string.

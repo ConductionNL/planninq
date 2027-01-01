@@ -384,27 +384,25 @@ class MsProjectPlanMapper {
 	 * @return array<string,int>
 	 */
 	private function counts(array $out, array $links): array {
-		$milestones = 0;
-		$tasks      = 0;
-		$subtasks   = 0;
-		foreach (['tasks', 'subtasks'] as $kind) {
-			foreach ($out[$kind] as $task) {
-				if (($task['data']['issueType'] ?? '') === 'milestone') {
-					$milestones++;
-					continue;
-				}
-
-				$tasks    += (int)($kind === 'tasks');
-				$subtasks += (int)($kind === 'subtasks');
-			}
-		}
+		$milestones = $this->milestoneCount(items: $out['tasks']) + $this->milestoneCount(items: $out['subtasks']);
 
 		return [
 			'phases'     => count($out['phases']),
-			'tasks'      => $tasks,
-			'subtasks'   => $subtasks,
+			'tasks'      => count($out['tasks']) - $this->milestoneCount(items: $out['tasks']),
+			'subtasks'   => count($out['subtasks']) - $this->milestoneCount(items: $out['subtasks']),
 			'milestones' => $milestones,
 			'links'      => count($links),
 		];
 	}//end counts()
+
+	/**
+	 * How many of the mapped items are milestones.
+	 *
+	 * @param list<array<string,mixed>> $items The mapped tasks or sub-tasks.
+	 *
+	 * @return int
+	 */
+	private function milestoneCount(array $items): int {
+		return count(array_filter($items, static fn (array $item): bool => ($item['data']['issueType'] ?? '') === 'milestone'));
+	}//end milestoneCount()
 }//end class

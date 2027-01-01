@@ -128,7 +128,7 @@ class ProjectRulesService {
 		}
 
 		$ancestors = $this->ancestors(parentId: $parentId);
-		if ($projectId !== '' && ($parentId === $projectId || in_array($projectId, $ancestors, true) === true)) {
+		if (self::closesLoop(projectId: $projectId, chain: array_merge([$parentId], $ancestors)) === true) {
 			return self::CYCLE;
 		}
 
@@ -140,6 +140,18 @@ class ProjectRulesService {
 
 		return null;
 	}//end refusal()
+
+	/**
+	 * Whether an existing project would sit under itself: it is the parent or one of the parent's ancestors.
+	 *
+	 * @param string            $projectId The project, '' for one being created.
+	 * @param array<int,string> $chain     The new parent followed by its ancestors.
+	 *
+	 * @return bool
+	 */
+	private static function closesLoop(string $projectId, array $chain): bool {
+		return $projectId !== '' && in_array($projectId, $chain, true) === true;
+	}//end closesLoop()
 
 	/**
 	 * Whether the signed-in caller may read a project; true without a session or for an admin.
@@ -161,7 +173,7 @@ class ProjectRulesService {
 			return false;
 		}
 
-		return $this->readableBy(project: $project, uid: $user->getUID(), groupIds: $this->groupManager->getUserGroupIds($user));
+		return $this->readableBy(project: $project, reader: ['uid' => $user->getUID(), 'groupIds' => $this->groupManager->getUserGroupIds($user)]);
 	}//end callerReads()
 
 	/**
@@ -169,25 +181,49 @@ class ProjectRulesService {
 	 * its portfolio readers, or in one of its groups. The same people the
 	 * project's read rule admits.
 	 *
-	 * @param array<string,mixed> $project  The project data.
-	 * @param string              $uid      The user id.
-	 * @param array<int,string>   $groupIds The user's groups.
+	 * @param array<string,mixed>                          $project The project data.
+	 * @param array{uid:string,groupIds:array<int,string>} $reader  The user id and the user's groups.
 	 *
 	 * @return bool
 	 *
 	 * @spec openspec/changes/projects-grouping-hierarchy-fields/tasks.md#task-2.1
 	 */
-	public function readableBy(array $project, string $uid, array $groupIds): bool {
-		if ($uid !== '' && ($project['owner'] ?? null) === $uid) {
+	public function readableBy(array $project, array $reader): bool {
+		if ($reader['uid'] !== '' && ($project['owner'] ?? null) === $reader['uid']) {
 			return true;
 		}
 
+		return $this->onUserList(project: $project, uid: $reader['uid']) === true
+			|| $this->inGroupList(project: $project, groupIds: $reader['groupIds']) === true;
+	}//end readableBy()
+
+	/**
+	 * Whether the user is on one of the project's reader user lists.
+	 *
+	 * @param array<string,mixed> $project The project data.
+	 * @param string              $uid     The user id.
+	 *
+	 * @return bool
+	 */
+	private function onUserList(array $project, string $uid): bool {
 		foreach (self::READER_USER_LISTS as $field) {
 			if (in_array($uid, $this->membership->normalise(members: ($project[$field] ?? null)), true) === true) {
 				return true;
 			}
 		}
 
+		return false;
+	}//end onUserList()
+
+	/**
+	 * Whether one of the user's groups is on one of the project's reader group lists.
+	 *
+	 * @param array<string,mixed> $project  The project data.
+	 * @param array<int,string>   $groupIds The user's groups.
+	 *
+	 * @return bool
+	 */
+	private function inGroupList(array $project, array $groupIds): bool {
 		foreach (self::READER_GROUP_LISTS as $field) {
 			if (array_intersect($this->membership->normalise(members: ($project[$field] ?? null)), $groupIds) !== []) {
 				return true;
@@ -195,7 +231,7 @@ class ProjectRulesService {
 		}
 
 		return false;
-	}//end readableBy()
+	}//end inGroupList()
 
 	/**
 	 * The parent and its ancestors, nearest first.
@@ -299,13 +335,27 @@ class ProjectRulesService {
 	 */
 	private function unknownKey(array $values, array $stored, array $fields): ?string {
 		foreach ($values as $key => $value) {
-			if (isset($fields[(string)$key]) === false && (array_key_exists($key, $stored) === false || $stored[$key] !== $value)) {
+			if (self::definedOrUnchanged(key: (string)$key, value: $value, stored: $stored, fields: $fields) === false) {
 				return (string)$key;
 			}
 		}
 
 		return null;
 	}//end unknownKey()
+
+	/**
+	 * Whether a key is defined by a field, or holds the value already stored under it.
+	 *
+	 * @param string                            $key    The key.
+	 * @param mixed                             $value  The new value.
+	 * @param array<string,mixed>               $stored The stored values.
+	 * @param array<string,array<string,mixed>> $fields The definitions by key.
+	 *
+	 * @return bool
+	 */
+	private static function definedOrUnchanged(string $key, mixed $value, array $stored, array $fields): bool {
+		return isset($fields[$key]) === true || (array_key_exists($key, $stored) === true && $stored[$key] === $value);
+	}//end definedOrUnchanged()
 
 	/**
 	 * What is wrong with one field's value, or null.
