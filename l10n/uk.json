@@ -34,6 +34,7 @@
         "Requested": "Запитано",
         "Only the reporter, the project owner or an admin can delete this task.": "Видалити це завдання може лише автор, власник проєкту або адміністратор.",
         "Copy of {title}": "Копія: {title}",
+        "Unassigned": "Не призначені",
         "My tasks": "Мої завдання",
         "Project creation is restricted to administrators.": "Створювати проєкти можуть лише адміністратори.",
         "Log time": "Облікувати час",

@@ -17,6 +17,8 @@ use DateTimeImmutable;
 use OCA\Planninq\Service\CapacityReport;
 use OCA\Planninq\Service\CapacityTally;
 use OCA\Planninq\Service\OpenRegisterObjects;
+use OCP\IL10N;
+use OCP\IUserManager;
 use PHPUnit\Framework\TestCase;
 
 class CapacityReportTest extends TestCase
@@ -62,7 +64,11 @@ class CapacityReportTest extends TestCase
     {
         $objects = $this->createMock(OpenRegisterObjects::class);
         $objects->method('objectService')->willReturn($service);
-        return new CapacityReport($objects, new CapacityTally());
+        $users = $this->createStub(IUserManager::class);
+        $users->method('getDisplayName')->willReturnCallback(static fn (string $uid): ?string => $uid === 'anna' ? 'Anna de Vries' : null);
+        $l10n = $this->createStub(IL10N::class);
+        $l10n->method('t')->willReturnArgument(0);
+        return new CapacityReport($objects, new CapacityTally(), $users, $l10n);
     }
 
     public function testEveryReadableActiveProjectIsCounted(): void
@@ -72,6 +78,8 @@ class CapacityReportTest extends TestCase
         $this->assertSame(['p1', 'p2', 'p3'], array_column($result['projects'], 'id'));
         $this->assertSame(['anna', 'bram', 'cees'], array_column($result['people'], 'uid'));
         $this->assertSame(2, $result['people'][0]['open']);
+        $this->assertSame(['Anna de Vries', 'bram', 'cees'], array_column($result['people'], 'name'));
+        $this->assertSame(0, $result['people'][0]['hours']);
         $this->assertSame(['project', ['status' => 'active', '_limit' => 5000]], $this->service->calls[0]);
         $this->assertSame(['task', ['project' => 'p2', '_limit' => 5000]], $this->service->calls[2]);
     }

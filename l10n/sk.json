@@ -34,6 +34,7 @@
         "Requested": "Požadované",
         "Only the reporter, the project owner or an admin can delete this task.": "Túto úlohu môže odstrániť iba ten, kto ju nahlásil, vlastník projektu alebo správca.",
         "Copy of {title}": "Kópia: {title}",
+        "Unassigned": "Nepriradené",
         "My tasks": "Moje úlohy",
         "Project creation is restricted to administrators.": "Projekty môžu vytvárať iba správcovia.",
         "Log time": "Zapísať čas",

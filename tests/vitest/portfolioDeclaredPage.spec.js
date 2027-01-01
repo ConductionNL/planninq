@@ -39,7 +39,7 @@ describe('the Portfolio page', () => {
 
 	it('shows every count the old tables showed', () => {
 		const keys = (id) => page.config.widgets.find((w) => w.id === id).content.columns.map((c) => c.key)
-		expect(keys('capacity-people')).toEqual(['uid', 'open', 'overdue', 'minutes', 'withoutEstimate', 'dueSoon', 'shared'])
+		expect(keys('capacity-people')).toEqual(['name', 'open', 'overdue', 'hours', 'withoutEstimate', 'dueSoon', 'shared'])
 		expect(keys('capacity-projects')).toEqual(['title', 'members', 'open', 'overdue'])
 	})
 

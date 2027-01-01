@@ -32,6 +32,8 @@ namespace OCA\Planninq\Service;
 
 use DateTimeInterface;
 use OCA\OpenRegister\Contract\RegisterSchemaSlugs;
+use OCP\IL10N;
+use OCP\IUserManager;
 
 /**
  * Reads the caller's projects and tasks and hands them to the tally.
@@ -56,10 +58,14 @@ class CapacityReport
     /**
      * @param OpenRegisterObjects $objects The OpenRegister object service, when installed.
      * @param CapacityTally       $tally   The counts.
+     * @param IUserManager        $users   For each person's display name.
+     * @param IL10N               $l10n    For the "Unassigned" row's name.
      */
     public function __construct(
         private readonly OpenRegisterObjects $objects,
         private readonly CapacityTally $tally,
+        private readonly IUserManager $users,
+        private readonly IL10N $l10n,
     ) {
     }//end __construct()
 
@@ -98,10 +104,32 @@ class CapacityReport
         }
 
         return [
-            'people'   => $this->tally->byPerson(tasksByProject: $tasksByProject, now: $now),
+            'people'   => array_map(
+                fn (array $row): array => $this->named(row: $row),
+                $this->tally->byPerson(tasksByProject: $tasksByProject, now: $now)
+            ),
             'projects' => $this->tally->byProject(tasksByProject: $tasksByProject, now: $now),
         ];
     }//end report()
+
+    /**
+     * A person row with their display name and the time left in whole hours.
+     *
+     * @param array<string, mixed> $row The tally row.
+     *
+     * @return array<string, mixed>
+     */
+    private function named(array $row): array
+    {
+        $uid         = (string) $row['uid'];
+        $row['name'] = $this->l10n->t('Unassigned');
+        if ($uid !== CapacityTally::UNASSIGNED) {
+            $row['name'] = $this->users->getDisplayName($uid) ?? $uid;
+        }
+
+        $row['hours'] = (int) round(((float) $row['minutes']) / 60);
+        return $row;
+    }//end named()
 
     /**
      * The portfolio id a project belongs to, or ''.

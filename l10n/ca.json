@@ -33,6 +33,7 @@
         "Requested": "Sol·licitat",
         "Only the reporter, the project owner or an admin can delete this task.": "Només qui l'ha informada, el propietari del projecte o un administrador pot suprimir aquesta tasca.",
         "Copy of {title}": "Còpia de {title}",
+        "Unassigned": "Sense assignar",
         "My tasks": "Les meves tasques",
         "Project creation is restricted to administrators.": "Només els administradors poden crear projectes.",
         "Log time": "Registra temps",

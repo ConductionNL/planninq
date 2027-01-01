@@ -34,6 +34,7 @@
         "Requested": "Beðið um",
         "Only the reporter, the project owner or an admin can delete this task.": "Aðeins sá sem tilkynnti það, eigandi verkefnisins eða stjórnandi getur eytt þessu verkefni.",
         "Copy of {title}": "Afrit af {title}",
+        "Unassigned": "Ekki úthlutað",
         "My tasks": "Verkin mín",
         "Project creation is restricted to administrators.": "Aðeins stjórnendur geta stofnað verkefni.",
         "Log time": "Skrá tíma",

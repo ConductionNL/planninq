@@ -34,6 +34,7 @@
         "Requested": "Zahtevano",
         "Only the reporter, the project owner or an admin can delete this task.": "To nalogo lahko izbriše le prijavitelj, lastnik projekta ali skrbnik.",
         "Copy of {title}": "Kopija: {title}",
+        "Unassigned": "Nedodeljeno",
         "My tasks": "Moje naloge",
         "Project creation is restricted to administrators.": "Projekte lahko ustvarjajo samo skrbniki.",
         "Log time": "Zabeleži čas",
