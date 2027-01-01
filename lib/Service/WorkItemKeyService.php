@@ -84,6 +84,13 @@ class WorkItemKeyService {
 	private static array $counterWrites = [];
 
 	/**
+	 * Keys reserved for a bulk write still running, by project UUID; `keyless` when the project has no key.
+	 *
+	 * @var array<string,array{keyless:bool,keys:array<int,string>}>
+	 */
+	private static array $pools = [];
+
+	/**
 	 * Constructor.
 	 *
 	 * @param ProjectMembershipServiceInterface $membership Reads projects and tasks as the system.
@@ -196,10 +203,55 @@ class WorkItemKeyService {
 	 * @spec openspec/changes/tasks-readable-keys/tasks.md#task-2.2
 	 */
 	public function nextTaskKey(string $projectId): ?string {
+		if (array_key_exists($projectId, self::$pools) === true) {
+			$pool = self::$pools[$projectId];
+			if ($pool['keyless'] === true) {
+				return null;
+			}
+
+			if ($pool['keys'] !== []) {
+				return array_shift(self::$pools[$projectId]['keys']);
+			}
+		}
+
 		$keys = $this->reserve(projectId: $projectId, count: 1);
 
 		return ($keys[0] ?? null);
 	}//end nextTaskKey()
+
+	/**
+	 * Run a write of many new tasks with their keys taken from the counter in one go.
+	 *
+	 * Every task create numbers itself through nextTaskKey(), which locks the
+	 * counter and saves the project once per task. A bulk write (a plan import
+	 * or a board import) knows how many tasks it creates, so the
+	 * numbers are reserved once up front and handed out from memory while the
+	 * work runs. Numbers the work does not use stay unused, as a deleted task's
+	 * number does.
+	 *
+	 * @param array{project:string,count:int} $reservation The project UUID and how many tasks the work creates at most.
+	 * @param callable                        $work        The writes.
+	 *
+	 * @return mixed What the work returns.
+	 *
+	 * @throws LockedException When the counter stays locked by other creates.
+	 *
+	 * @spec openspec/changes/tasks-readable-keys/tasks.md#task-2.2
+	 */
+	public function withKeysReserved(array $reservation, callable $work): mixed {
+		$projectId = $reservation['project'];
+		if ($projectId === '' || $reservation['count'] < 2 || array_key_exists($projectId, self::$pools) === true) {
+			return $work();
+		}
+
+		$keys = $this->reserve(projectId: $projectId, count: $reservation['count']);
+		self::$pools[$projectId] = ['keyless' => ($keys === []), 'keys' => $keys];
+		try {
+			return $work();
+		} finally {
+			unset(self::$pools[$projectId]);
+		}
+	}//end withKeysReserved()
 
 	/**
 	 * Give a project's keyless tasks keys, oldest first; tasks with a key keep it.
@@ -297,14 +349,81 @@ class WorkItemKeyService {
 		$value     = $counter['value'];
 		self::$counterWrites[$projectId] = true;
 		try {
-			$this->writeAsSystem(
-				target: ['schema' => ProjectMembershipServiceInterface::PROJECT_SCHEMA, 'uuid' => $projectId],
-				data: array_merge($project, [self::COUNTER => $value])
-			);
+			if ($this->mergeCounter(projectId: $projectId, value: $value) === false) {
+				$this->writeAsSystem(
+					target: ['schema' => ProjectMembershipServiceInterface::PROJECT_SCHEMA, 'uuid' => $projectId],
+					data: array_merge($project, [self::COUNTER => $value])
+				);
+			}
 		} finally {
 			unset(self::$counterWrites[$projectId]);
 		}
 	}//end storeCounter()
+
+	/**
+	 * Write only the counter field onto the stored project, in one bulk merge.
+	 *
+	 * A full save of the project ran its update path (events, guards, the
+	 * whole object) for every new task, about a third of a task create. The
+	 * merge writes the one field as the system and nothing else of the project.
+	 *
+	 * @param string $projectId The project UUID, just read from the store.
+	 * @param int    $value     The new counter value.
+	 *
+	 * @return bool Whether the merge wrote the counter; false means write it with a full save.
+	 */
+	private function mergeCounter(string $projectId, int $value): bool {
+		$fields = [$projectId => [self::COUNTER => $value]];
+		try {
+			$merged = $this->runMerge(fields: $fields);
+		} catch (\Throwable $e) {
+			$this->logger->warning('Planninq: the counter merge failed; saving the project instead', ['exception' => $e->getMessage()]);
+			return false;
+		}
+
+		return ($merged !== null && $merged['written'] === 1 && $merged['refused'] === 0);
+	}//end mergeCounter()
+
+	/**
+	 * Run the project merge, in the system scope when OpenRegister has one.
+	 *
+	 * @param array<string,array<string,mixed>> $fields The fields to write, by project uuid.
+	 *
+	 * @return array{written:int,refused:int}|null The merge's counts, or null when OpenRegister cannot merge.
+	 */
+	private function runMerge(array $fields): ?array {
+		$objectService = $this->mergingObjectService();
+		if ($objectService === null) {
+			return null;
+		}
+
+		$merge = static fn (): array => (new ObjectFieldMerge(objectService: $objectService))->merge(
+			schema: ProjectMembershipServiceInterface::PROJECT_SCHEMA,
+			fields: $fields
+		);
+
+		return match ($this->systemScope->available()) {
+			true => $this->systemScope->run($merge),
+			false => $merge(),
+		};
+	}//end runMerge()
+
+	/**
+	 * OpenRegister's ObjectService when it can bulk-merge, else null.
+	 *
+	 * @return object|null
+	 */
+	private function mergingObjectService(): ?object {
+		if ($this->openRegisterAvailable() === false) {
+			return null;
+		}
+
+		$objectService = $this->container->get('OCA\\OpenRegister\\Service\\ObjectService');
+		return match (method_exists($objectService, 'saveObjects')) {
+			true => $objectService,
+			false => null,
+		};
+	}//end mergingObjectService()
 
 	/**
 	 * Take the lock, waiting a moment for a create that holds it.

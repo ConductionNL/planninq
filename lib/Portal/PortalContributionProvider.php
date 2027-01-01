@@ -926,6 +926,6 @@ class PortalContributionProvider {
 			return null;
 		}
 
-		return $lookup->answer(reference: $reference, postcode: $postcode, locale: $locale);
+		return $lookup->answer(query: ['reference' => $reference, 'postcode' => $postcode, 'locale' => $locale]);
 	}//end lookupByReference()
 }//end class

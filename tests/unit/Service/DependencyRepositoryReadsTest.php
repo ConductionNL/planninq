@@ -274,6 +274,27 @@ class DependencyRepositoryReadsTest extends TestCase {
 	}//end testFetchAllEdgesNormalisesEntityAndScalarRows()
 
 	/**
+	 * A task's edges are read with a blocker and a blocked filter, as the system, and an edge both reads return is kept once.
+	 *
+	 * @return void
+	 */
+	public function testFetchEdgesOfTaskReadsBothSidesAndKeepsEachEdgeOnce(): void {
+		$objects = $this->objectService(searchResult: [$this->entity(uuid: 'e-1', data: ['blocker' => 'A', 'blocked' => 'B'])]);
+
+		self::assertSame(
+			expected: [['blocker' => 'A', 'blocked' => 'B', 'id' => 'e-1']],
+			actual: $this->repository()->fetchEdgesOfTask(objectService: $objects, taskId: 'A')
+		);
+		self::assertSame(
+			expected: [
+				['schema' => 'dependency', 'filters' => ['blocker' => 'A'], '_rbac' => false, '_multitenancy' => false],
+				['schema' => 'dependency', 'filters' => ['blocked' => 'A'], '_rbac' => false, '_multitenancy' => false],
+			],
+			actual: $objects->searches
+		);
+	}//end testFetchEdgesOfTaskReadsBothSidesAndKeepsEachEdgeOnce()
+
+	/**
 	 * A project's edges are those whose blocker is one of its tasks.
 	 *
 	 * @return void

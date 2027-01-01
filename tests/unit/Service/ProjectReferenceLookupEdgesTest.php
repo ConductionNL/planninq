@@ -166,7 +166,7 @@ final class ProjectReferenceLookupEdgesTest extends TestCase {
 				new FakeLookupEntity(uuid: 'f3', data: ['title' => 'Schilderen', 'status' => 'cancelled', 'order' => 3]),
 			],
 			tasks: [new FakeLookupEntity(uuid: 't1', data: ['title' => 'Nazorg', 'status' => 'open', 'startDate' => '2026-12-05T09:00:00', 'assignedTo' => 'sanne'])]
-		)->answer(reference: 'ZI-1', postcode: '2999DA', locale: 'nl', today: '2026-12-01');
+		)->answer(query: ['reference' => 'ZI-1', 'postcode' => '2999DA', 'locale' => 'nl'], today: '2026-12-01');
 
 		$this->assertSame('Dakkapel', $answer['title']);
 		$this->assertSame(
@@ -189,7 +189,7 @@ final class ProjectReferenceLookupEdgesTest extends TestCase {
 		$answer = $this->lookup(
 			phases: [new FakeLookupEntity(uuid: 'f1', data: ['title' => 'Survey', 'status' => 'open', 'order' => 1])],
 			tasks: [new FakeLookupEntity(uuid: 't1', data: ['title' => 'Survey visit', 'status' => 'in_progress', 'startDate' => '2026-12-07', 'assignedTo' => 'joost'])]
-		)->answer(reference: 'ZI-1', postcode: '2999DA', locale: 'en', today: '2026-12-01');
+		)->answer(query: ['reference' => 'ZI-1', 'postcode' => '2999DA', 'locale' => 'en'], today: '2026-12-01');
 		$facts  = array_column($answer['facts'], 'value', 'label');
 
 		$this->assertSame('Survey', $facts['Where it stands']);
@@ -207,7 +207,7 @@ final class ProjectReferenceLookupEdgesTest extends TestCase {
 		$answer = $this->lookup(
 			phases: [],
 			tasks: [new FakeLookupEntity(uuid: 't1', data: ['title' => 'Offerte', 'status' => 'open', 'startDate' => '2099-01-01'])]
-		)->answer(reference: 'ZI-1', postcode: '2999DA', locale: 'nl');
+		)->answer(query: ['reference' => 'ZI-1', 'postcode' => '2999DA', 'locale' => 'nl']);
 
 		$this->assertSame(['Klusnummer', 'Volgende afspraak'], array_column($answer['facts'], 'label'));
 		$this->assertStringEndsWith(': Offerte', $answer['facts'][1]['value']);
@@ -220,7 +220,7 @@ final class ProjectReferenceLookupEdgesTest extends TestCase {
 	 * @return void
 	 */
 	public function testAMissingClientIsNull(): void {
-		$this->assertNull($this->lookup(phases: [], tasks: [], clients: [])->answer(reference: 'ZI-1', postcode: '2999DA', locale: 'nl'));
+		$this->assertNull($this->lookup(phases: [], tasks: [], clients: [])->answer(query: ['reference' => 'ZI-1', 'postcode' => '2999DA', 'locale' => 'nl']));
 	}
 
 	/**
@@ -235,6 +235,6 @@ final class ProjectReferenceLookupEdgesTest extends TestCase {
 			['exception' => 'database gone']
 		);
 
-		$this->assertNull($this->lookup(phases: [], tasks: [], fail: true, logger: $logger)->answer(reference: 'ZI-1', postcode: '2999DA', locale: 'nl'));
+		$this->assertNull($this->lookup(phases: [], tasks: [], fail: true, logger: $logger)->answer(query: ['reference' => 'ZI-1', 'postcode' => '2999DA', 'locale' => 'nl']));
 	}
 }

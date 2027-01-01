@@ -196,12 +196,14 @@ class ProjectActionServiceTest extends TestCase {
 	}//end testShippingMovesUnfinishedTasksAtTheServersTime()
 
 	/**
-	 * Shipping is refused for an outsider, an unknown choice and a target in another project.
+	 * Shipping is refused for an outsider, an unknown choice, and a move to another project's release, to the shipped release itself or to none.
 	 */
 	public function testShippingRefusals(): void {
 		$this->assertRefused(action: fn () => $this->service(actor: 'dave')->shipRelease(releaseId: 'rel-1', choice: 'keep', targetId: null), code: 'planninq-not-a-project-member', status: 403);
 		$this->assertRefused(action: fn () => $this->service(actor: 'bob')->shipRelease(releaseId: 'rel-1', choice: 'drop', targetId: null), code: 'planninq-invalid-choice', status: 400);
 		$this->assertRefused(action: fn () => $this->service(actor: 'bob')->shipRelease(releaseId: 'rel-1', choice: 'move', targetId: 'rel-b'), code: 'planninq-invalid-target', status: 400);
+		$this->assertRefused(action: fn () => $this->service(actor: 'bob')->shipRelease(releaseId: 'rel-1', choice: 'move', targetId: 'rel-1'), code: 'planninq-invalid-target', status: 400);
+		$this->assertRefused(action: fn () => $this->service(actor: 'bob')->shipRelease(releaseId: 'rel-1', choice: 'move', targetId: null), code: 'planninq-invalid-target', status: 400);
 		self::assertSame('planned', $this->objects->rows['projectRelease']['rel-1']['status']);
 	}//end testShippingRefusals()
 
@@ -355,6 +357,8 @@ class ProjectActionServiceTest extends TestCase {
 
 	/**
 	 * An action is created in the entry's project and linked from the entry in the same request.
+	 *
+	 * @spec openspec/specs/project-logs/spec.md#scenario-turning-a-meeting-outcome-into-an-action
 	 */
 	public function testAnActionIsCreatedAndLinked(): void {
 		$this->objects->seed('projectLogEntry', 'log-1', ['title' => 'Steering group', 'project' => 'proj-a', 'actions' => ['old-task']]);

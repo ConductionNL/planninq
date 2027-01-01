@@ -213,6 +213,37 @@ class DependencyRepository {
 	}//end fetchProjectTaskIds()
 
 	/**
+	 * Fetch the dependency edges in which a task is the blocker or the blocked task.
+	 *
+	 * Two filtered reads instead of every edge in the register: a task delete
+	 * or move runs this inside the user's write, and the full edge list grows
+	 * with every project.
+	 *
+	 * @param object $objectService The OR ObjectService.
+	 * @param string $taskId        UUID of the task.
+	 *
+	 * @return array<int,array<string,mixed>> The edges, each once, normalised as fetchAllEdges() does.
+	 *
+	 * @spec openspec/specs/task-dependencies/spec.md
+	 */
+	public function fetchEdgesOfTask(object $objectService, string $taskId): array {
+		$edges = [];
+		foreach (['blocker', 'blocked'] as $side) {
+			$results = $objectService->searchObjectsBySlug(
+				target: new RegisterSchemaSlugs(register: self::REGISTER, schema: self::SCHEMA),
+				filters: [$side => $taskId],
+				_rbac: false,
+				_multitenancy: false
+			);
+			foreach ($this->edgesFrom(results: $results) as $edge) {
+				$edges[$edge['id']] = $edge;
+			}
+		}
+
+		return array_values($edges);
+	}//end fetchEdgesOfTask()
+
+	/**
 	 * Fetch every dependency edge in the register, normalised to plain arrays
 	 * carrying at least `id`, `blocker`, and `blocked`.
 	 *
@@ -235,13 +266,24 @@ class DependencyRepository {
 			_multitenancy: false
 		);
 
+		return $this->edgesFrom(results: $results);
+	}//end fetchAllEdges()
+
+	/**
+	 * The edges of a search answer, each a plain array carrying its `id`.
+	 *
+	 * @param mixed $results What the search answered.
+	 *
+	 * @return array<int,array<string,mixed>>
+	 */
+	private function edgesFrom(mixed $results): array {
 		$edges = [];
 		foreach ($this->normaliseResults(results: $results) as $row) {
-			$data = $this->extractData(row: $row);
+			$data       = $this->extractData(row: $row);
 			$data['id'] = $this->extractId(row: $row);
-			$edges[] = $data;
+			$edges[]    = $data;
 		}
 
 		return $edges;
-	}//end fetchAllEdges()
+	}//end edgesFrom()
 }//end class

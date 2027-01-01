@@ -54,6 +54,14 @@ parameters:
         - tests/stubs/openregister/Contract/RegisterSchemaSlugs.php
     reportUnmatchedIgnoredErrors: false
     ignoreErrors:
+        # A controller using the RunsProjectAction trait holds the `$logger` that
+        # the trait reads. When PHPStan analyses the controller alone (diff scope
+        # on a pull request or a merge), it does not scan the trait and sees the
+        # property only written. The full run reads it through the trait.
+        -
+            identifier: property.onlyWritten
+            message: '#^Property OCA\\Planninq\\Controller\\\w+::\$logger is never read, only written\.$#'
+            path: lib/Controller/*Controller.php
         # Nextcloud server internals (\OC, OC_App, OC\) not stubbed in nextcloud/ocp
         - '#Call to an undefined method OC::#'
         - '#Class OC not found#'

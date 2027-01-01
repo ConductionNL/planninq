@@ -219,7 +219,7 @@ class ProjectActionService {
 		$release   = $this->support->readable(schema: 'projectRelease', id: $releaseId);
 		$projectId = $this->membership->projectIdFor(schemaSlug: 'projectRelease', data: $release);
 		$this->support->assertWrites(projectId: $projectId);
-		$value = $this->shipTarget(choice: $choice, targetId: $targetId, projectId: $projectId, releaseId: $releaseId);
+		$value = $this->shipTarget(choice: $choice, ship: ['targetId' => $targetId, 'projectId' => $projectId, 'releaseId' => $releaseId]);
 
 		$moves = [];
 		if ($choice !== 'keep') {
@@ -413,16 +413,14 @@ class ProjectActionService {
 	/**
 	 * The release value the shipped release's unfinished tasks get.
 	 *
-	 * @param string      $choice    `move`, `clear` or `keep`.
-	 * @param string|null $targetId  The release to move to.
-	 * @param string      $projectId The project.
-	 * @param string      $releaseId The release being shipped.
+	 * @param string                                                     $choice `move`, `clear` or `keep`.
+	 * @param array{targetId:?string,projectId:string,releaseId:string} $ship   The release to move to, the project and the release being shipped.
 	 *
 	 * @return string|null
 	 *
 	 * @throws ProjectActionException For an unknown choice or a target outside the project.
 	 */
-	private function shipTarget(string $choice, ?string $targetId, string $projectId, string $releaseId): ?string {
+	private function shipTarget(string $choice, array $ship): ?string {
 		if (in_array($choice, ['move', 'clear', 'keep'], true) === false) {
 			throw new ProjectActionException(reason: 'planninq-invalid-choice', status: 400, message: 'Choose to move, clear or keep the unfinished tasks.');
 		}
@@ -431,13 +429,28 @@ class ProjectActionService {
 			return null;
 		}
 
-		$target = $this->membership->objectData(schema: 'projectRelease', id: (string)$targetId);
-		if ($target === null || $targetId === $releaseId || $this->membership->projectIdFor(schemaSlug: 'projectRelease', data: $target) !== $projectId) {
+		if ($this->isOtherReleaseOfProject(ship: $ship) === false) {
 			throw new ProjectActionException(reason: 'planninq-invalid-target', status: 400, message: 'Choose another release of this project.');
 		}
 
-		return $targetId;
+		return $ship['targetId'];
 	}//end shipTarget()
+
+	/**
+	 * Whether the move target is a release of the same project, other than the one being shipped.
+	 *
+	 * @param array{targetId:?string,projectId:string,releaseId:string} $ship The release to move to, the project and the release being shipped.
+	 *
+	 * @return bool
+	 */
+	private function isOtherReleaseOfProject(array $ship): bool {
+		$target = $this->membership->objectData(schema: 'projectRelease', id: (string)$ship['targetId']);
+		if ($target === null || $ship['targetId'] === $ship['releaseId']) {
+			return false;
+		}
+
+		return $this->membership->projectIdFor(schemaSlug: 'projectRelease', data: $target) === $ship['projectId'];
+	}//end isOtherReleaseOfProject()
 
 	/**
 	 * Refuse unless every task may be deleted by the caller and none has logged time.

@@ -127,9 +127,9 @@ class TimelineController extends Controller {
 	 * whose blocker task belongs to this project — the timeline renders what
 	 * `task-dependencies` already persists and never creates a new edge.
 	 *
+	 * The optional query parameters `from` and `to` (ISO dates) bound the window.
+	 *
 	 * @param string $projectId The OR UUID of the project.
-	 * @param string|null $from Optional ISO date lower bound for the window.
-	 * @param string|null $to Optional ISO date upper bound for the window.
 	 *
 	 * @return JSONResponse 200 with the timeline payload; 401 if unauthenticated;
 	 *                      403 if the caller cannot access the project; 503 if OR
@@ -139,7 +139,24 @@ class TimelineController extends Controller {
 	 */
 	#[NoAdminRequired]
 	#[NoCSRFRequired]
-	public function forProject(string $projectId, ?string $from = null, ?string $to = null): JSONResponse {
+	public function forProject(string $projectId): JSONResponse {
+		$objectService = $this->projectReader(projectId: $projectId);
+		if ($objectService instanceof JSONResponse) {
+			return $objectService;
+		}
+
+		$request = ['projectId' => $projectId, 'from' => $this->queryParam(name: 'from'), 'to' => $this->queryParam(name: 'to')];
+		return new JSONResponse($this->projectTimeline(objectService: $objectService, request: $request));
+	}//end forProject()
+
+	/**
+	 * The ObjectService once the signed-in caller may read the project; else 401, 503 or 403.
+	 *
+	 * @param string $projectId The OR UUID of the project.
+	 *
+	 * @return object|JSONResponse
+	 */
+	private function projectReader(string $projectId): object {
 		if ($this->userSession->getUser() === null) {
 			return new JSONResponse(['error' => 'Authentication required.'], Http::STATUS_UNAUTHORIZED);
 		}
@@ -155,9 +172,24 @@ class TimelineController extends Controller {
 			return new JSONResponse(['error' => 'Project not found or not accessible.'], Http::STATUS_FORBIDDEN);
 		}
 
-		return new JSONResponse($this->projectTimeline(objectService: $objectService, request: ['projectId' => $projectId, 'from' => $from, 'to' => $to]));
+		return $objectService;
+	}//end projectReader()
 
-	}//end forProject()
+	/**
+	 * A query parameter of the request as a string, or null when it is absent.
+	 *
+	 * @param string $name The parameter, `from` or `to` (ISO date).
+	 *
+	 * @return string|null
+	 */
+	private function queryParam(string $name): ?string {
+		$value = $this->request->getParam($name);
+		if (is_string($value) === false) {
+			return null;
+		}
+
+		return $value;
+	}//end queryParam()
 
 	/**
 	 * The OpenRegister ObjectService, or a 503 answer when it is not available.
