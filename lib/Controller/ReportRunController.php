@@ -35,8 +35,6 @@ use OCP\AppFramework\Http\Attribute\NoCSRFRequired;
 use OCP\AppFramework\Http\JSONResponse;
 use OCP\IRequest;
 use OCP\IUserSession;
-use Psr\Container\ContainerInterface;
-use Psr\Log\LoggerInterface;
 
 /**
  * A saved report, run with the caller's own rights.
@@ -49,21 +47,15 @@ use Psr\Log\LoggerInterface;
  */
 class ReportRunController extends Controller
 {
-    private const OR_OBJECT_SERVICE = 'OCA\\OpenRegister\\Service\\ObjectService';
-
     /**
-     * @param IRequest           $request     The request.
-     * @param IUserSession       $userSession The signed-in user.
-     * @param ContainerInterface $container   Resolves OpenRegister's ObjectService.
-     * @param ReportRunService   $reports     Runs the report.
-     * @param LoggerInterface    $logger      Logger.
+     * @param IRequest         $request     The request.
+     * @param IUserSession     $userSession The signed-in user.
+     * @param ReportRunService $reports     Runs the report.
      */
     public function __construct(
         IRequest $request,
         private IUserSession $userSession,
-        private ContainerInterface $container,
         private ReportRunService $reports,
-        private LoggerInterface $logger,
     ) {
         parent::__construct(appName: AppIdentity::APP_ID, request: $request);
     }//end __construct()
@@ -83,28 +75,33 @@ class ReportRunController extends Controller
     #[NoCSRFRequired]
     public function run(string $reportId): JSONResponse
     {
-        $user = $this->userSession->getUser();
-        if ($user === null) {
+        $uid = $this->userSession->getUser()?->getUID();
+        if ($uid === null) {
             return new JSONResponse(['error' => 'Authentication required.'], Http::STATUS_UNAUTHORIZED);
         }
 
-        try {
-            $objectService = $this->container->get(self::OR_OBJECT_SERVICE);
-        } catch (\Throwable $e) {
-            $this->logger->error('Planninq: OpenRegister ObjectService unavailable', ['exception' => $e->getMessage()]);
+        return $this->answer(caller: ['id' => $reportId, 'user' => $uid]);
+    }//end run()
+
+    /**
+     * The answer for a signed-in caller: the run, a 404 or a 503.
+     *
+     * @param array{id: string, user: string} $caller The report's UUID and the caller.
+     *
+     * @return JSONResponse
+     */
+    private function answer(array $caller): JSONResponse
+    {
+        $objects = $this->reports->objects();
+        if ($objects === null) {
             return new JSONResponse(['error' => 'OpenRegister is not available.'], Http::STATUS_SERVICE_UNAVAILABLE);
         }
 
-        // Drop a register or schema an earlier caller left on the shared service (openregister#2820).
-        if (method_exists($objectService, 'clearCurrents') === true) {
-            $objectService->clearCurrents();
-        }
-
-        $answer = $this->reports->run(objectService: $objectService, reportId: $reportId, userId: $user->getUID());
+        $answer = $this->reports->checkReadAndRun(objectService: $objects, caller: $caller);
         if ($answer === null) {
             return new JSONResponse(['error' => 'Report not found or not accessible.'], Http::STATUS_NOT_FOUND);
         }
 
         return new JSONResponse($answer);
-    }//end run()
+    }//end answer()
 }//end class

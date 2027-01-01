@@ -43,18 +43,12 @@ final class ReportBuckets
     public function merge(array $perProject): array
     {
         $totals = [];
-        foreach ($perProject as $groups) {
-            foreach ($groups as $group) {
-                $key          = (string) ($group['key'] ?? '');
-                $totals[$key] = ($totals[$key] ?? 0) + ($group['value'] ?? 0);
-            }
+        foreach (array_merge([], ...$perProject) as $group) {
+            $key          = (string) ($group['key'] ?? '');
+            $totals[$key] = ($totals[$key] ?? 0) + ($group['value'] ?? 0);
         }
 
-        $buckets = [];
-        foreach ($totals as $key => $value) {
-            $buckets[] = ['key' => (string) $key, 'value' => $value];
-        }
-
+        $buckets = array_map(static fn ($key, $value): array => ['key' => (string) $key, 'value' => $value], array_keys($totals), $totals);
         usort($buckets, static fn (array $a, array $b): int => $b['value'] <=> $a['value']);
 
         return $buckets;

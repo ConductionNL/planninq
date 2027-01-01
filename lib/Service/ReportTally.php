@@ -42,62 +42,61 @@ final class ReportTally
     /**
      * Group the tasks of one project.
      *
-     * @param array<int, array<string, mixed>> $tasks     The project's tasks.
-     * @param array<string, string>            $query     The ReportQuery parameters: groupBy, metric and field.
-     * @param string                           $projectId The project the tasks belong to.
+     * @param array<int, array<string, mixed>> $tasks The project's tasks.
+     * @param array<string, string>            $query The ReportQuery parameters (groupBy, metric, field) and the `projectId` the tasks belong to.
      *
      * @return array<int, array{key: string, value: float}>
      *
      * @spec openspec/changes/declarative-pages-g3-2-report-page/tasks.md#task-2.4
      */
-    public function group(array $tasks, array $query, string $projectId): array
+    public function group(array $tasks, array $query): array
     {
-        $groupBy = (string) ($query['groupBy'] ?? 'status');
-        $field   = (string) ($query['field'] ?? '');
-        $sum     = ($query['metric'] ?? 'count') === 'sum';
-        $totals  = [];
+        $totals = [];
         foreach ($tasks as $task) {
-            $amount = 1.0;
-            if ($sum === true) {
-                $amount = (float) ($task[$field] ?? 0);
-            }
-
-            foreach ($this->keys(task: $task, groupBy: $groupBy, projectId: $projectId) as $key) {
+            $amount = $this->amount(task: $task, query: $query);
+            foreach ($this->keys(task: $task, query: $query) as $key) {
                 $totals[$key] = (float) ($totals[$key] ?? 0) + $amount;
             }
         }
 
-        $groups = [];
-        foreach ($totals as $key => $value) {
-            $groups[] = ['key' => (string) $key, 'value' => $value];
+        return array_map(static fn ($key, $value): array => ['key' => (string) $key, 'value' => $value], array_keys($totals), $totals);
+    }//end group()
+
+    /**
+     * What one task adds to its group: 1 for a count, the field for a sum.
+     *
+     * @param array<string, mixed>  $task  The task.
+     * @param array<string, string> $query The ReportQuery parameters.
+     *
+     * @return float
+     */
+    private function amount(array $task, array $query): float
+    {
+        if (($query['metric'] ?? 'count') !== 'sum') {
+            return 1.0;
         }
 
-        return $groups;
-    }//end group()
+        return (float) ($task[(string) ($query['field'] ?? '')] ?? 0);
+    }//end amount()
 
     /**
      * The group keys one task falls in; a task with several labels is in each.
      *
-     * @param array<string, mixed> $task      The task.
-     * @param string               $groupBy   The grouping field.
-     * @param string               $projectId The task's project.
+     * @param array<string, mixed>  $task  The task.
+     * @param array<string, string> $query The ReportQuery parameters and the `projectId`.
      *
      * @return array<int, string>
      */
-    private function keys(array $task, string $groupBy, string $projectId): array
+    private function keys(array $task, array $query): array
     {
+        $groupBy = (string) ($query['groupBy'] ?? 'status');
         if ($groupBy === 'project') {
-            return [$projectId];
+            return [(string) ($query['projectId'] ?? '')];
         }
 
         $value = $task[$groupBy] ?? null;
         if ($groupBy === 'labels') {
-            $labels = array_values(array_filter(array_map(fn ($label): string => $this->reference->idOf(value: $label), (array) $value)));
-            if ($labels === []) {
-                return [''];
-            }
-
-            return $labels;
+            return $this->labelKeys(labels: (array) $value);
         }
 
         if (is_array($value) === true) {
@@ -106,4 +105,21 @@ final class ReportTally
 
         return [(string) ($value ?? '')];
     }//end keys()
+
+    /**
+     * One key per label of a task; a task without labels falls in the empty group.
+     *
+     * @param array<int, mixed> $labels The task's labels, as ids or objects.
+     *
+     * @return array<int, string>
+     */
+    private function labelKeys(array $labels): array
+    {
+        $keys = array_values(array_filter(array_map(fn ($label): string => $this->reference->idOf(value: $label), $labels)));
+        if ($keys === []) {
+            return [''];
+        }
+
+        return $keys;
+    }//end labelKeys()
 }//end class

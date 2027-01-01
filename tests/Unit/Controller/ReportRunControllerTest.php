@@ -19,8 +19,6 @@ use OCP\IRequest;
 use OCP\IUser;
 use OCP\IUserSession;
 use PHPUnit\Framework\TestCase;
-use Psr\Container\ContainerInterface;
-use Psr\Log\LoggerInterface;
 
 class ReportRunControllerTest extends TestCase
 {
@@ -34,17 +32,11 @@ class ReportRunControllerTest extends TestCase
         }
 
         $session->method('getUser')->willReturn($user);
-        $container = $this->createStub(ContainerInterface::class);
-        if ($orAvailable === true) {
-            $container->method('get')->willReturn(new \stdClass());
-        } else {
-            $container->method('get')->willThrowException(new \RuntimeException('missing'));
-        }
-
         $reports = $this->createStub(ReportRunService::class);
-        $reports->method('run')->willReturn($answer);
+        $reports->method('objects')->willReturn($orAvailable === true ? new \stdClass() : null);
+        $reports->method('checkReadAndRun')->willReturn($answer);
 
-        return new ReportRunController($this->createStub(IRequest::class), $session, $container, $reports, $this->createStub(LoggerInterface::class));
+        return new ReportRunController($this->createStub(IRequest::class), $session, $reports);
     }
 
     public function testSignedOutIs401(): void

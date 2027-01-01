@@ -276,15 +276,19 @@
       "config": {
         "register": "planninq",
         "schema": "taskReport",
+        "layout": [
+          { "widgetId": "report-hidden", "gridX": 0, "gridY": 0, "gridWidth": 4, "gridHeight": 2 },
+          { "widgetId": "report-table", "gridX": 0, "gridY": 2, "gridWidth": 6, "gridHeight": 6 },
+          { "widgetId": "report-chart", "gridX": 6, "gridY": 2, "gridWidth": 6, "gridHeight": 6 }
+        ],
         "widgets": [
           {
             "id": "report-hidden",
             "title": "Projects you cannot see",
             "type": "stat",
-            "gridX": 0, "gridY": 0, "gridWidth": 4, "gridHeight": 2,
             "content": {
               "label": "Projects you cannot see",
-              "icon": "EyeOffOutline",
+              "icon": "AccountGroup",
               "format": { "style": "decimal", "decimals": 0 },
               "endpointSource": { "url": "/apps/planninq/api/reports/@objectId/run", "responsePath": "visibility.hidden" }
             }
@@ -292,7 +296,6 @@
           {
             "id": "report-table",
             "type": "object-table",
-            "gridX": 0, "gridY": 2, "gridWidth": 6, "gridHeight": 6,
             "content": {
               "endpointSource": { "url": "/apps/planninq/api/reports/@objectId/run", "responsePath": "buckets" },
               "emptyText": "No tasks match this report.",
@@ -302,7 +305,6 @@
           {
             "id": "report-chart",
             "type": "chart",
-            "gridX": 6, "gridY": 2, "gridWidth": 6, "gridHeight": 6,
             "content": {
               "chartKind": "bar",
               "emptyLabel": "No tasks match this report.",

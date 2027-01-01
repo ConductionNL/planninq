@@ -59,24 +59,13 @@ final class ReportQuery
     public function equalityFilters(): array
     {
         $filters = $this->report['filters'] ?? [];
-        $out     = [];
         if (is_array($filters) === false) {
-            return $out;
+            return [];
         }
 
-        foreach ($filters as $field => $value) {
-            if (in_array($field, self::FILTER_FIELDS, true) === false) {
-                continue;
-            }
+        $known = array_intersect_key($filters, array_flip(self::FILTER_FIELDS));
 
-            if (is_string($value) === true && $value !== '') {
-                $out[$field] = $value;
-            } elseif (is_int($value) === true || is_float($value) === true || is_bool($value) === true) {
-                $out[$field] = $value;
-            }
-        }
-
-        return $out;
+        return array_filter($known, fn ($value): bool => $this->isUsable(value: $value));
     }//end equalityFilters()
 
     /**
@@ -90,25 +79,64 @@ final class ReportQuery
      */
     public function parametersFor(string $projectId): array
     {
-        $params  = ['groupBy' => 'status', 'metric' => 'count'];
-        $groupBy = (string) ($this->report['groupBy'] ?? '');
-        if (in_array($groupBy, self::GROUP_BY, true) === true) {
-            $params['groupBy'] = $groupBy;
-        }
-
-        if (($this->report['metric'] ?? '') === 'sum') {
-            $params['metric'] = 'sum';
-            $params['field']  = 'storyPoints';
-            $field            = (string) ($this->report['sumField'] ?? '');
-            if (in_array($field, self::SUM_FIELDS, true) === true) {
-                $params['field'] = $field;
-            }
-        }
-
-        foreach ([...$this->equalityFilters(), ...['project' => $projectId]] as $field => $value) {
+        $params  = $this->groupParameters();
+        $filters = [...$this->equalityFilters(), ...['project' => $projectId]];
+        foreach ($filters as $field => $value) {
             $params['filter['.$field.']'] = $value;
         }
 
         return $params;
     }//end parametersFor()
+
+    /**
+     * Whether a filter value can be matched by equality.
+     *
+     * @param mixed $value The filter value.
+     *
+     * @return bool
+     */
+    private function isUsable(mixed $value): bool
+    {
+        if (is_string($value) === true) {
+            return $value !== '';
+        }
+
+        return is_scalar($value);
+    }//end isUsable()
+
+    /**
+     * The grouping, metric and sum field of the report.
+     *
+     * @return array<string, string>
+     */
+    private function groupParameters(): array
+    {
+        $groupBy = (string) ($this->report['groupBy'] ?? '');
+        $params  = ['groupBy' => $this->pick(value: $groupBy, allowed: self::GROUP_BY, fallback: 'status'), 'metric' => 'count'];
+        if (($this->report['metric'] ?? '') === 'sum') {
+            $field = (string) ($this->report['sumField'] ?? '');
+            $params['metric'] = 'sum';
+            $params['field']  = $this->pick(value: $field, allowed: self::SUM_FIELDS, fallback: 'storyPoints');
+        }
+
+        return $params;
+    }//end groupParameters()
+
+    /**
+     * A value when it is allowed, else the fallback.
+     *
+     * @param string             $value    The value.
+     * @param array<int, string> $allowed  The allowed values.
+     * @param string             $fallback The fallback.
+     *
+     * @return string
+     */
+    private function pick(string $value, array $allowed, string $fallback): string
+    {
+        if (in_array($value, $allowed, true) === true) {
+            return $value;
+        }
+
+        return $fallback;
+    }//end pick()
 }//end class

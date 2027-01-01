@@ -21,33 +21,33 @@ class ReportTallyTest extends TestCase
     public function testTasksAreCountedPerStatus(): void
     {
         $tasks  = [['status' => 'open'], ['status' => 'open'], ['status' => 'done']];
-        $groups = (new ReportTally())->group($tasks, ['groupBy' => 'status', 'metric' => 'count'], 'p1');
+        $groups = (new ReportTally())->group($tasks, ['groupBy' => 'status', 'metric' => 'count']);
         $this->assertEquals([['key' => 'open', 'value' => 2], ['key' => 'done', 'value' => 1]], $groups);
     }
 
     public function testASumAddsTheChosenField(): void
     {
         $tasks  = [['priority' => 'high', 'storyPoints' => 3], ['priority' => 'high', 'storyPoints' => '2'], ['priority' => 'low']];
-        $groups = (new ReportTally())->group($tasks, ['groupBy' => 'priority', 'metric' => 'sum', 'field' => 'storyPoints'], 'p1');
+        $groups = (new ReportTally())->group($tasks, ['groupBy' => 'priority', 'metric' => 'sum', 'field' => 'storyPoints']);
         $this->assertEquals([['key' => 'high', 'value' => 5], ['key' => 'low', 'value' => 0]], $groups);
     }
 
     public function testATaskWithTwoLabelsIsInEach(): void
     {
         $tasks  = [['labels' => ['a', ['id' => 'b']]], ['labels' => []]];
-        $groups = (new ReportTally())->group($tasks, ['groupBy' => 'labels', 'metric' => 'count'], 'p1');
+        $groups = (new ReportTally())->group($tasks, ['groupBy' => 'labels', 'metric' => 'count']);
         $this->assertEquals([['key' => 'a', 'value' => 1], ['key' => 'b', 'value' => 1], ['key' => '', 'value' => 1]], $groups);
     }
 
     public function testGroupingByProjectUsesTheProjectId(): void
     {
-        $groups = (new ReportTally())->group([['status' => 'x'], ['status' => 'y']], ['groupBy' => 'project'], 'p7');
+        $groups = (new ReportTally())->group([['status' => 'x'], ['status' => 'y']], ['groupBy' => 'project', 'projectId' => 'p7']);
         $this->assertEquals([['key' => 'p7', 'value' => 2]], $groups);
     }
 
     public function testAReferenceColumnIsGroupedByItsId(): void
     {
-        $groups = (new ReportTally())->group([['column' => ['id' => 'c1']], ['column' => null]], ['groupBy' => 'column'], 'p1');
+        $groups = (new ReportTally())->group([['column' => ['id' => 'c1']], ['column' => null]], ['groupBy' => 'column']);
         $this->assertEquals([['key' => 'c1', 'value' => 1], ['key' => '', 'value' => 1]], $groups);
     }
 }

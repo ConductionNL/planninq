@@ -17,6 +17,7 @@ use OCA\Planninq\Service\ReportRunService;
 use PHPUnit\Framework\TestCase;
 
 use OCA\Planninq\Service\FlowHistoryService;
+use Psr\Container\ContainerInterface;
 
 class ReportRunServiceTest extends TestCase
 {
@@ -52,14 +53,14 @@ class ReportRunServiceTest extends TestCase
 
     public function testAnUnreadableReportIsNull(): void
     {
-        $this->assertNull((new ReportRunService($this->rows([])))->run($this->objects(null), 'r1', 'anna'));
+        $this->assertNull((new ReportRunService($this->rows([]), $this->createStub(ContainerInterface::class)))->checkReadAndRun($this->objects(null), ['id' => 'r1', 'user' => 'anna']));
     }
 
     public function testOnlyReadableProjectsAreCountedAndTheRestIsReported(): void
     {
         $report  = ['title' => 'Open work', 'owner' => 'anna', 'projects' => ['p1', 'p2', 'p3'], 'groupBy' => 'status', 'metric' => 'count', 'filters' => ['priority' => 'high']];
         $objects = $this->objects($report);
-        $answer  = (new ReportRunService($this->rows(['p1', 'p2'])))->run($objects, 'r1', 'anna');
+        $answer  = (new ReportRunService($this->rows(['p1', 'p2']), $this->createStub(ContainerInterface::class)))->checkReadAndRun($objects, ['id' => 'r1', 'user' => 'anna']);
 
         $this->assertEquals([['key' => 'open', 'value' => 3], ['key' => 'done', 'value' => 1]], $answer['buckets']);
         $this->assertSame(['hidden' => 1, 'total' => 3], $answer['visibility']);
@@ -72,8 +73,33 @@ class ReportRunServiceTest extends TestCase
 
     public function testAnotherViewerIsNotTheOwner(): void
     {
-        $answer = (new ReportRunService($this->rows([])))->run($this->objects(['projects' => [], 'owner' => 'anna']), 'r1', 'bob');
+        $answer = (new ReportRunService($this->rows([]), $this->createStub(ContainerInterface::class)))->checkReadAndRun($this->objects(['projects' => [], 'owner' => 'anna']), ['id' => 'r1', 'user' => 'bob']);
         $this->assertFalse($answer['report']['isOwner']);
         $this->assertSame([], $answer['buckets']);
+    }
+
+    public function testTheObjectServiceIsNullWithoutOpenRegister(): void
+    {
+        $container = $this->createStub(ContainerInterface::class);
+        $container->method('get')->willThrowException(new \RuntimeException('missing'));
+
+        $this->assertNull((new ReportRunService($this->rows([]), $container))->objects());
+    }
+
+    public function testTheObjectServiceIsClearedOfEarlierRegisters(): void
+    {
+        $service   = new class() {
+            public bool $cleared = false;
+
+            public function clearCurrents(): void
+            {
+                $this->cleared = true;
+            }
+        };
+        $container = $this->createStub(ContainerInterface::class);
+        $container->method('get')->willReturn($service);
+
+        $this->assertSame($service, (new ReportRunService($this->rows([]), $container))->objects());
+        $this->assertTrue($service->cleared);
     }
 }

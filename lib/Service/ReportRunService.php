@@ -27,6 +27,7 @@ declare(strict_types=1);
 namespace OCA\Planninq\Service;
 use OCA\OpenRegister\Contract\RegisterSchemaSlugs;
 use OCA\OpenRegister\Kernel\Contracts\Value\ObjectFindOptions;
+use Psr\Container\ContainerInterface;
 
 /**
  * A saved report run over the projects the caller may read.
@@ -41,14 +42,18 @@ class ReportRunService
 {
     private const REGISTER = 'planninq';
 
+    private const OR_OBJECT_SERVICE = 'OCA\\OpenRegister\\Service\\ObjectService';
+
     /**
      * @param FlowHistoryService $rows       Reads rows and checks readability.
+     * @param ContainerInterface $container  Resolves OpenRegister's ObjectService.
      * @param ReportBuckets      $buckets    Adds the per-project answers up.
      * @param ReportTally        $tally      Groups one project's tasks.
      * @param ReportVisibility   $visibility Splits the projects by readability.
      */
     public function __construct(
         private readonly FlowHistoryService $rows,
+        private readonly ContainerInterface $container,
         private readonly ReportBuckets $buckets = new ReportBuckets(),
         private readonly ReportTally $tally = new ReportTally(),
         private readonly ReportVisibility $visibility = new ReportVisibility(),
@@ -56,51 +61,113 @@ class ReportRunService
     }//end __construct()
 
     /**
-     * Run a saved report.
+     * OpenRegister's ObjectService, cleared of any register an earlier caller left on it.
      *
-     * @param object $objectService OpenRegister's ObjectService.
-     * @param string $reportId      The report's UUID.
-     * @param string $userId        The caller, to tell whether they own the report.
+     * @return object|null Null when OpenRegister is not available.
+     *
+     * @spec openspec/changes/declarative-pages-g3-2-report-page/tasks.md#task-2.4
+     */
+    public function objects(): ?object
+    {
+        try {
+            $service = $this->container->get(self::OR_OBJECT_SERVICE);
+        } catch (\Throwable) {
+            return null;
+        }
+
+        if (method_exists($service, 'clearCurrents') === true) {
+            $service->clearCurrents();
+        }
+
+        return $service;
+    }//end objects()
+
+    /**
+     * Check the caller may read a saved report (RBAC find), then run it.
+     *
+     * @param object                    $objectService OpenRegister's ObjectService.
+     * @param array{id: string, user: string} $caller        The report's UUID and the caller, to tell whether they own it.
      *
      * @return array<string, mixed>|null The report, its buckets and visibility; null when it is not readable.
      *
      * @spec openspec/changes/declarative-pages-g3-2-report-page/tasks.md#task-2.4
      */
-    public function run(object $objectService, string $reportId, string $userId): ?array
+    public function checkReadAndRun(object $objectService, array $caller): ?array
     {
-        $report = $this->readReport(objectService: $objectService, reportId: $reportId);
+        $report = $this->readReport(objectService: $objectService, reportId: $caller['id']);
         if ($report === null) {
             return null;
         }
 
-        $reportProjects = array_map('strval', array_values((array) ($report['projects'] ?? [])));
-        $readable       = array_values(array_filter(
-            $reportProjects,
-            fn (string $id): bool => $this->rows->canRead(objectService: $objectService, schema: 'project', id: $id)
-        ));
-        $visibility     = $this->visibility->split(reportProjects: $reportProjects, readable: $readable);
-        $query          = new ReportQuery(report: $report);
-        $perProject     = [];
-        foreach ($visibility['visible'] as $projectId) {
-            $params       = $query->parametersFor(projectId: $projectId);
-            $tasks        = $this->tasks(objectService: $objectService, filters: $query->equalityFilters() + ['project' => $projectId]);
-            $perProject[] = $this->tally->group(tasks: $tasks, query: $params, projectId: $projectId);
-        }
+        $visibility = $this->visibility(objectService: $objectService, report: $report);
+        $job        = ['query' => new ReportQuery(report: $report), 'projects' => $visibility['visible']];
 
         return [
-            'report'     => [
-                'id'          => $reportId,
-                'title'       => (string) ($report['title'] ?? ''),
-                'description' => (string) ($report['description'] ?? ''),
-                'display'     => (string) ($report['display'] ?? 'bar'),
-                'metric'      => (string) ($report['metric'] ?? 'count'),
-                'groupBy'     => (string) ($report['groupBy'] ?? 'status'),
-                'isOwner'     => $userId !== '' && ($report['owner'] ?? '') === $userId,
-            ],
-            'buckets'    => $this->buckets->merge(perProject: $perProject),
+            'report'     => $this->header(report: $report, caller: $caller),
+            'buckets'    => $this->buckets->merge(perProject: $this->perProject(objectService: $objectService, job: $job)),
             'visibility' => ['hidden' => $visibility['hidden'], 'total' => $visibility['total']],
         ];
-    }//end run()
+    }//end checkReadAndRun()
+
+    /**
+     * The report's projects split by what the caller may read.
+     *
+     * @param object               $objectService OpenRegister's ObjectService.
+     * @param array<string, mixed> $report        The report.
+     *
+     * @return array{hidden: int, total: int, visible: array<int, string>}
+     */
+    private function visibility(object $objectService, array $report): array
+    {
+        $projects = array_map('strval', array_values((array) ($report['projects'] ?? [])));
+        $readable = array_filter(
+            $projects,
+            fn (string $id): bool => $this->rows->canRead(objectService: $objectService, schema: 'project', id: $id)
+        );
+
+        return $this->visibility->split(reportProjects: $projects, readable: array_values($readable));
+    }//end visibility()
+
+    /**
+     * The report's own fields the page shows.
+     *
+     * @param array<string, mixed>            $report The report.
+     * @param array{id: string, user: string} $caller The report's UUID and the caller.
+     *
+     * @return array<string, mixed>
+     */
+    private function header(array $report, array $caller): array
+    {
+        return [
+            'id'          => $caller['id'],
+            'title'       => (string) ($report['title'] ?? ''),
+            'description' => (string) ($report['description'] ?? ''),
+            'display'     => (string) ($report['display'] ?? 'bar'),
+            'metric'      => (string) ($report['metric'] ?? 'count'),
+            'groupBy'     => (string) ($report['groupBy'] ?? 'status'),
+            'isOwner'     => $caller['user'] !== '' && ($report['owner'] ?? '') === $caller['user'],
+        ];
+    }//end header()
+
+    /**
+     * The groups each readable project answers.
+     *
+     * @param object                                                $objectService OpenRegister's ObjectService.
+     * @param array{query: ReportQuery, projects: array<int, string>} $job           The report's query and the projects the caller can read.
+     *
+     * @return array<int, array<int, array{key: string, value: float}>>
+     */
+    private function perProject(object $objectService, array $job): array
+    {
+        $groups = [];
+        foreach ($job['projects'] as $projectId) {
+            $tasks    = $this->tasks(objectService: $objectService, filters: $job['query']->equalityFilters() + ['project' => $projectId]);
+            $params   = $job['query']->parametersFor(projectId: $projectId) + ['projectId' => $projectId];
+            $groups[] = $this->tally->group(tasks: $tasks, query: $params);
+        }
+
+        return $groups;
+    }//end perProject()
 
     /**
      * The saved report as a plain array, or null when it is not readable.
