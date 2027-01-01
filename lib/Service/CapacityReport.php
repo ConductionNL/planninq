@@ -137,6 +137,8 @@ class CapacityReport
      * @param array<string, mixed> $project The project.
      *
      * @return string
+     *
+     * @spec openspec/changes/declarative-pages-g3-2-portfolio/tasks.md#task-2
      */
     public function portfolioOf(array $project): string
     {
