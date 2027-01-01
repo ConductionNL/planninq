@@ -11,6 +11,7 @@ The `project` schema MUST allow a read only to a user listed in its `members`, `
 
 #### Scenario: A non-member does not see the project
 
+
 - **GIVEN** project "Vergunningen" has members Anna and Bram
 - **WHEN** Carla, who is on no list of that project and is not an admin, lists projects
 - **THEN** "Vergunningen" is not in her list
@@ -21,7 +22,7 @@ The `project` schema MUST allow a read only to a user listed in its `members`, `
 On every create and update of a `task`, `column`, `projectPhase`, `plannedTimeEntry`, `projectLogEntry`, `risk`, `projectStatusReport`, `projectRelease`, `boardFilter` or `forgeLink`, planninq MUST overwrite the object's `members` list with the members of its project, and the managers of the project's portfolio as `portfolioReaders`, whatever the client sent (`lib/Listener/ProjectMemberAccessListener.php`, registered in `lib/AppInfo/Application.php:776-797`). When a project's members change, planninq MUST copy the new list to every object of that project (`lib/Listener/ProjectMembershipSyncListener.php`, `ProjectMembershipService::syncProjectMembers()`). One object that refuses the write MUST be logged and MUST NOT stop the others.
 
 #### Scenario: A new member reads the existing tasks
-@e2e exclude Stamping on write is asserted by PHPUnit (ProjectMemberAccessListenerTest::testCreateByMemberStampsTheProjectMembers); the copy to existing objects (syncProjectMembers) has no test, and no e2e adds a person and reads back old tasks
+@e2e exclude Backend rule with no screen of its own: stamping on write is asserted by ProjectMemberAccessListenerTest::testCreateByMemberStampsTheProjectMembers; the copy to the existing tasks by ProjectMembershipServiceTest::testANewMemberIsWrittenToEveryExistingTask, testANewMemberIsCopiedToEveryObjectOfTheProject and testAnObjectInStepIsLeftAlone, and ProjectMembershipSyncListenerTest::testAddingAMemberUpdatesEveryChild; one refused write not stopping the rest by ProjectMembershipServiceTest::testARefusedWriteDoesNotStopTheOthers and ProjectMembershipSyncListenerTest::testOneFailingChildDoesNotStopTheRest
 
 - **GIVEN** project "Vergunningen" has 12 tasks and members Anna and Bram
 - **WHEN** a manager adds Carla to the project
@@ -85,6 +86,9 @@ Each person on a project MUST hold exactly one effective role: owner, manager, m
 
 #### Scenario: A viewer reads the board and cannot change it
 
+@e2e exclude covered in part by tests/vitest/projectRole.spec.js::opens the board read-only for a viewer, directly or through a group (vitest: the board is read-only for a viewer and not for an admin); the undraggable cards, the missing quick add field and the 403 on the PUT have no test
+
+
 - **GIVEN** a project member whose role a manager set to "Viewer" on the Members tab
 - **WHEN** the viewer opens the board at /projects/:id
 - **THEN** the board shows every task
@@ -111,6 +115,9 @@ Each person on a project MUST hold exactly one effective role: owner, manager, m
 A project manager MUST be able to add a Nextcloud group to a project with a role. Every current and future member of that group MUST get that role's rights on the project, and a person removed from the group MUST lose them unless they hold a role of their own. Tier: V1 (docs/FEATURES.md has no row for group sharing; it extends "Project members (add/remove users)").
 
 #### Scenario: A group member sees a project shared with the group
+
+@e2e exclude covered in part by tests/vitest/projectRole.spec.js::keeps a project shared with the caller's group in the list (vitest: the project stays in the list for a user in the group); creating a task on the board has no test
+
 
 - **GIVEN** a project manager who adds the group "Vergunningen" with the role "Member" from the Members tab
 - **AND** a user in "Vergunningen" who is not on the project in person

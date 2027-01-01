@@ -442,13 +442,8 @@ class ProjectController extends Controller {
 				continue;
 			}
 
-			try {
-				$readable = ((new ObjectServiceCalls(objectService: $objectService, register: $register, schema: $schema))->find(id: $id) !== null);
-			} catch (\Throwable $e) {
-				$readable = false;
-			}
-
-			if ($readable === false) {
+			$calls = new ObjectServiceCalls(objectService: $objectService, register: $register, schema: $schema);
+			if (self::canRead(calls: $calls, id: $id) === false) {
 				$this->logger->info('Planninq: dropped a project link the caller cannot read', ['field' => $field]);
 				unset($body[$field]);
 			}
@@ -456,6 +451,24 @@ class ProjectController extends Controller {
 
 		return $body;
 	}//end withReadableLinks()
+
+	/**
+	 * Whether the caller can read the object; a failed read counts as not readable.
+	 *
+	 * @param ObjectServiceCalls $calls The calls scoped to the object's register and schema.
+	 * @param string             $id    The object's id.
+	 *
+	 * @return bool
+	 *
+	 * @spec openspec/changes/integration-case-bridge/tasks.md#task-2.1
+	 */
+	private static function canRead(ObjectServiceCalls $calls, string $id): bool {
+		try {
+			return $calls->find(id: $id) !== null;
+		} catch (\Throwable $e) {
+			return false;
+		}
+	}//end canRead()
 
 	/**
 	 * A create body turned into a project request: status requested, the requester its only member, no review filled in.
@@ -630,35 +643,61 @@ class ProjectController extends Controller {
 	 * @spec openspec/changes/archive/2026-11-24-adopt-cnapproot-manifest-shell/tasks.md#task-5.1
 	 */
 	private function memberProject(object $objectService, array $leave): object {
-		// Fetch with _rbac=true so the visibility check still applies;
-		// the caller must be a member to even read the project. Scoped to the
-		// project table: an unscoped find answers the first table holding the
-		// id, _id, slug or uri, such as a task with a copied members list.
-		try {
-			$entity = (new ObjectServiceCalls(objectService: $objectService, register: 'planninq', schema: 'project'))->find(id: $leave['projectId']);
-		} catch (\Throwable $e) {
-			// A project the caller may not read answers like a missing one, so the
-			// leave route does not reveal which project ids exist.
-			if (is_a($e, self::NOT_FOUND_EXCEPTION) === false && get_class($e) !== self::OR_NOT_AUTHORIZED_EXCEPTION) {
-				return $this->classifyObjectServiceException(e: $e, context: 'leave project', logCtx: $leave);
-			}
-
-			$entity = null;
+		$entity = $this->readableProject(objectService: $objectService, leave: $leave);
+		if ($entity instanceof JSONResponse) {
+			return $entity;
 		}
 
 		if ($entity === null || $this->isProject(entity: $entity) === false) {
 			return new JSONResponse(['error' => 'Project not found.'], Http::STATUS_NOT_FOUND);
 		}
 
-		$project = $entity->getObject();
-
 		// Guard: the caller must be on the project, in any role.
-		if ((new ProjectRoles())->holdsUser(project: $project, uid: $leave['uid']) === false) {
+		if ((new ProjectRoles())->holdsUser(project: $entity->getObject(), uid: $leave['uid']) === false) {
 			return new JSONResponse(['error' => 'You are not a member of this project.'], Http::STATUS_FORBIDDEN);
 		}
 
 		return $entity;
 	}//end memberProject()
+
+	/**
+	 * The project as the caller may read it, null when it is missing or hidden.
+	 *
+	 * Fetched with _rbac=true so the visibility check still applies, and scoped to
+	 * the project table: an unscoped find answers the first table holding the id,
+	 * _id, slug or uri, such as a task with a copied members list.
+	 *
+	 * @param object                             $objectService OpenRegister's ObjectService.
+	 * @param array{uid:string,projectId:string} $leave         The caller and the project.
+	 *
+	 * @return object|JSONResponse|null The entity, null, or the error response.
+	 *
+	 * @spec openspec/changes/archive/2026-11-24-projects-members-and-roles/tasks.md#task-5.2
+	 */
+	private function readableProject(object $objectService, array $leave): object|null {
+		try {
+			return (new ObjectServiceCalls(objectService: $objectService, register: 'planninq', schema: 'project'))->find(id: $leave['projectId']);
+		} catch (\Throwable $e) {
+			// A project the caller may not read answers like a missing one, so the
+			// leave route does not reveal which project ids exist.
+			if (self::hidesProject(e: $e) === false) {
+				return $this->classifyObjectServiceException(e: $e, context: 'leave project', logCtx: $leave);
+			}
+
+			return null;
+		}
+	}//end readableProject()
+
+	/**
+	 * Whether a failed read answers like a missing project: not found, or not readable.
+	 *
+	 * @param \Throwable $e The failure of the read.
+	 *
+	 * @return bool
+	 */
+	private static function hidesProject(\Throwable $e): bool {
+		return is_a($e, self::NOT_FOUND_EXCEPTION) === true || get_class($e) === self::OR_NOT_AUTHORIZED_EXCEPTION;
+	}//end hidesProject()
 
 	/**
 	 * Whether a found entity is a planninq project with a uuid.

@@ -83,21 +83,31 @@ class TaskCalendarTaskStore {
 			return '';
 		}
 
+		$entity = $this->findProject(projectId: $projectId);
+		$data = $this->rowData(row: $entity);
+
+		return $this->text(value: ($data['title'] ?? ''));
+	}//end projectTitle()
+
+	/**
+	 * A project read as the system; null when it cannot be read.
+	 *
+	 * @param string $projectId The project uuid.
+	 *
+	 * @return mixed The project, or null.
+	 */
+	private function findProject(string $projectId): mixed {
 		try {
-			$entity = $this->container->get(self::OBJECT_SERVICE)->find(
+			return $this->container->get(self::OBJECT_SERVICE)->find(
 				id: $projectId,
 				options: new ObjectFindOptions(register: self::REGISTER, schema: 'project'),
 				_rbac: false,
 				_multitenancy: false
 			);
 		} catch (\Throwable $e) {
-			return '';
+			return null;
 		}
-
-		$data = $this->rowData(row: $entity);
-
-		return $this->text(value: ($data['title'] ?? ''));
-	}//end projectTitle()
+	}//end findProject()
 
 	/**
 	 * Every planninq task, keyed by uuid, read as the system (the backfill picks the user's own).

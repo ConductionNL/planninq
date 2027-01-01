@@ -29,6 +29,10 @@
         "blocked": {
          "op": "is",
          "values": []
+        },
+        "iteration": {
+         "op": "is",
+         "values": []
         }
        }
       }
@@ -77,6 +81,10 @@
         "blocked": {
          "op": "is",
          "values": []
+        },
+        "iteration": {
+         "op": "is",
+         "values": []
         }
        }
       }
@@ -115,6 +123,10 @@
          "values": []
         },
         "blocked": {
+         "op": "is",
+         "values": []
+        },
+        "iteration": {
          "op": "is",
          "values": []
         }

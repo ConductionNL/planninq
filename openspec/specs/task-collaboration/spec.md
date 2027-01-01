@@ -81,13 +81,13 @@ Planninq MUST publish task lifecycle events to the Nextcloud Activity stream via
 - AND selecting it MUST show only planninq task entries
 
 #### Scenario: Non-task and foreign-register events are ignored
-@e2e exclude listener scoping, covered by PHPUnit on TaskActivityListener
+@e2e exclude covered in part by tests/unit/Listener/TaskActivityListenerTest.php::testForeignRegisterIgnored and ::testNonTaskSchemaIgnored (phpunit: an event from another app's register, and one for the project schema, publish no activity); the column, timeEntry and label schemas are not tried one by one
 - GIVEN OpenRegister dispatches object events for other schemas (project, column, timeEntry, label) and for other apps' registers
 - WHEN the planninq activity listener handles them
 - THEN no activity MUST be published for those events
 
 #### Scenario: Malformed event does not break dispatch
-@e2e exclude resilience path, covered by PHPUnit on TaskActivityListener
+@e2e exclude covered in part by tests/unit/Listener/TaskActivityListenerTest.php::testUnresolvableProjectDoesNotThrow (phpunit: a task whose project cannot be found publishes nothing and does not throw) and ::testAFailureWhileHandlingIsLoggedAndSwallowed (a failure while handling is logged as a warning and swallowed); an event whose payload has no project reference at all is not tried
 - GIVEN an OR object event with a payload missing the task's project reference
 - WHEN the planninq activity listener handles it
 - THEN the listener MUST log and skip without throwing

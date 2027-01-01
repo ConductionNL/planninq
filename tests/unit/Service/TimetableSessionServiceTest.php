@@ -473,6 +473,36 @@ class TimetableSessionServiceTest extends TestCase {
 	}//end testInvalidRowsAreRejectedAndTheRestLands()
 
 	/**
+	 * A source id delivered three times in one batch rejects the two earlier rows and writes only the last one.
+	 *
+	 * @return void
+	 *
+	 * @spec openspec/specs/school-timetable/spec.md#requirement-upsert-validates-before-it-writes-req-003
+	 */
+	public function testOnlyTheLastOccurrenceOfARepeatedSourceIdIsWritten(): void {
+		$first = $this->batch()[0];
+		$first['roomReference'] = 'FIRST';
+		$second = $this->batch()[0];
+		$second['roomReference'] = 'SECOND';
+		$last = $this->batch()[0];
+
+		$result = $this->service->upsert(sourceSystem: 'roster-zermelo', sessions: [$first, $second, $last]);
+
+		$expected = [
+			'externalRef' => 'zm-1001',
+			'errorCode' => 'duplicate-external-ref',
+			'errorMessage' => 'The same source id appears again later in this delivery; the later row is used.',
+		];
+		self::assertSame(expected: [$expected, $expected], actual: $result['rejected']);
+		self::assertSame(expected: 1, actual: $result['created']);
+		self::assertSame(expected: 3, actual: $result['processed']);
+
+		$stored = array_column($this->objectService->rows['timetableSession'], 'roomReference', 'externalRef');
+		self::assertSame(expected: ['zm-1001' => 'A1.12'], actual: $stored);
+
+	}//end testOnlyTheLastOccurrenceOfARepeatedSourceIdIsWritten()
+
+	/**
 	 * A lesson that ends before it starts is rejected with invalid-dates and nothing is saved.
 	 *
 	 * @return void

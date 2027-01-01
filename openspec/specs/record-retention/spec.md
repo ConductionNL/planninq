@@ -21,6 +21,7 @@ destruction list.
 - **AND** without a selection list the section says so and offers nothing to pick
 
 #### Scenario: An archived project reaches a destruction list
+@e2e exclude the destruction list is built by OpenRegister's daily check, which the CI e2e run does not trigger; planninq's part, stamping the closure that the archive date is counted from, is covered by tests/unit/Listener/ProjectClosureListenerTest.php::testClosingAProjectStampsClosedAt and ::testArchivingACompletedProjectKeepsItsClosure (phpunit)
 
 - **GIVEN** an admin set the category with a retention of one year for projects, tasks and time entries
 - **AND** a project with 12 tasks that was archived more than a year ago
@@ -28,6 +29,7 @@ destruction list.
 - **THEN** a destruction list holds the project and its 12 tasks
 
 #### Scenario: An active project is not listed
+@e2e exclude the destruction check is OpenRegister's daily job, which the CI e2e run does not trigger; planninq's part, that an active project gets no closure stamp, is covered by tests/unit/Listener/ProjectClosureListenerTest.php::testAnActiveProjectGetsNoClosure (phpunit)
 
 - **GIVEN** the same category and an active project created two years ago
 - **WHEN** the daily destruction check runs

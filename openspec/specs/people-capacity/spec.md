@@ -11,6 +11,8 @@ The Capacity report MUST show one row per person who holds open work in the proj
 
 #### Scenario: Two people across two projects
 
+@e2e people-capacity::two-people-across-two-projects tests/e2e/capacity.spec.ts "two people across two projects, a shared task, the keyboard toggle and a portfolio filter"
+
 - **GIVEN** a user on the projects "Omgevingsvisie" and "Wegbeheer"
 - **AND** "Ada Jansen" has 3 open tasks in "Omgevingsvisie" with 10 hours remaining and 2 open tasks in "Wegbeheer" without an estimate
 - **AND** "Bram de Vries" has 1 open task in "Wegbeheer", past its due date, with 4 hours remaining
@@ -23,6 +25,8 @@ The Capacity report MUST show one row per person who holds open work in the proj
 
 #### Scenario: Shared tasks do not double the hours
 
+@e2e people-capacity::shared-tasks-do-not-double-the-hours tests/e2e/capacity.spec.ts "two people across two projects, a shared task, the keyboard toggle and a portfolio filter"
+
 - **GIVEN** an open task assigned to "Ada Jansen", shared with "Bram de Vries", with 6 hours remaining
 - **WHEN** a user opens the "By person" view at /portfolio
 - **THEN** "Ada Jansen" counts the 6 hours
@@ -34,12 +38,16 @@ The Capacity report MUST let the viewer limit it to one portfolio or to chosen p
 
 #### Scenario: Switching between people and projects by keyboard
 
+@e2e people-capacity::switching-between-people-and-projects-by-keyboard tests/e2e/capacity.spec.ts "two people across two projects, a shared task, the keyboard toggle and a portfolio filter"
+
 - **GIVEN** a user on the Capacity report at /portfolio with the "By person" view
 - **WHEN** the user moves focus to "By project" and presses Enter
 - **THEN** the table shows one row per project with members, open and overdue tasks
 - **AND** "By project" reports itself as pressed
 
 #### Scenario: Limiting to a portfolio
+
+@e2e people-capacity::limiting-to-a-portfolio tests/e2e/capacity.spec.ts "two people across two projects, a shared task, the keyboard toggle and a portfolio filter"
 
 - **GIVEN** a portfolio manager of "Ruimte" who is also on projects outside it
 - **WHEN** the manager picks "Ruimte" in the portfolio picker on /portfolio

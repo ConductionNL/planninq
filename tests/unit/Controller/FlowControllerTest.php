@@ -57,6 +57,13 @@ class FlowControllerTest extends TestCase {
 	private array $historyReads = [];
 
 	/**
+	 * The query parameters of the request, by name.
+	 *
+	 * @var array<string,string>
+	 */
+	private array $query = [];
+
+	/**
 	 * The controller with a fake ObjectService and an in-memory cache.
 	 *
 	 * @param object|null $objectService The ObjectService double
@@ -101,9 +108,11 @@ class FlowControllerTest extends TestCase {
 		$time = $this->createMock(type: ITimeFactory::class);
 		$time->method('now')->willReturn(new DateTimeImmutable('2026-09-30 12:00:00', new DateTimeZone('UTC')));
 		$logger = $this->createMock(type: LoggerInterface::class);
+		$request = $this->createMock(type: IRequest::class);
+		$request->method('getParam')->willReturnCallback(fn (string $key, mixed $default = null): mixed => ($this->query[$key] ?? $default));
 
 		return new FlowController(
-			request: $this->createMock(type: IRequest::class),
+			request: $request,
 			userSession: $session,
 			container: $container,
 			flow: new FlowHistoryService(container: $container, cacheFactory: $factory, timeFactory: $time, replay: new FlowReplay(), logger: $logger),
@@ -232,11 +241,15 @@ class FlowControllerTest extends TestCase {
 	public function testTheWindowIsAtMost180Days(): void {
 		$controller = $this->controller(objectService: $this->objectService(readable: ['p1']));
 
-		self::assertSame(Http::STATUS_BAD_REQUEST, $controller->forProject(projectId: 'p1', from: '2026-01-01', to: '2026-09-30')->getStatus());
-		self::assertSame(Http::STATUS_BAD_REQUEST, $controller->forProject(projectId: 'p1', from: '2026-09-30', to: '2026-09-01')->getStatus());
-		self::assertSame(Http::STATUS_BAD_REQUEST, $controller->forProject(projectId: 'p1', from: 'yesterday')->getStatus());
+		$this->query = ['from' => '2026-01-01', 'to' => '2026-09-30'];
+		self::assertSame(Http::STATUS_BAD_REQUEST, $controller->forProject(projectId: 'p1')->getStatus());
+		$this->query = ['from' => '2026-09-30', 'to' => '2026-09-01'];
+		self::assertSame(Http::STATUS_BAD_REQUEST, $controller->forProject(projectId: 'p1')->getStatus());
+		$this->query = ['from' => 'yesterday'];
+		self::assertSame(Http::STATUS_BAD_REQUEST, $controller->forProject(projectId: 'p1')->getStatus());
 
-		$ok = $controller->forProject(projectId: 'p1', from: '2026-04-04', to: '2026-09-30');
+		$this->query = ['from' => '2026-04-04', 'to' => '2026-09-30'];
+		$ok = $controller->forProject(projectId: 'p1');
 		self::assertSame(Http::STATUS_OK, $ok->getStatus());
 		self::assertCount(180, $ok->getData()['days']);
 	}//end testTheWindowIsAtMost180Days()
@@ -262,11 +275,13 @@ class FlowControllerTest extends TestCase {
 	 */
 	public function testAPastDayIsServedFromTheCache(): void {
 		$controller = $this->controller(objectService: $this->objectService(readable: ['p1']));
-		$controller->forProject(projectId: 'p1', from: '2026-09-01', to: '2026-09-29');
+		$this->query = ['from' => '2026-09-01', 'to' => '2026-09-29'];
+		$controller->forProject(projectId: 'p1');
 		self::assertSame(['t-p1'], $this->historyReads);
 
 		$this->historyReads = [];
-		$again = $controller->forProject(projectId: 'p1', from: '2026-09-01', to: '2026-09-29')->getData();
+		$this->query = ['from' => '2026-09-01', 'to' => '2026-09-29'];
+		$again = $controller->forProject(projectId: 'p1')->getData();
 
 		self::assertSame(29, $again['fromCache']);
 		self::assertSame([], $this->historyReads);
@@ -287,8 +302,9 @@ class FlowControllerTest extends TestCase {
 		}
 
 		$portfolios['secret'] = 'pf1';
+		$this->query = ['from' => '2026-09-28', 'to' => '2026-09-29'];
 		$data = $this->controller(objectService: $this->objectService(readable: $readable, portfolios: $portfolios))
-			->forPortfolio(portfolioId: 'pf1', from: '2026-09-28', to: '2026-09-29')
+			->forPortfolio(portfolioId: 'pf1')
 			->getData();
 
 		self::assertCount(50, $data['projects']);
@@ -330,7 +346,8 @@ class FlowControllerTest extends TestCase {
 		$signedOut = $this->controller(objectService: $this->objectService(readable: ['p1']), signedIn: false)->forPortfolio(portfolioId: 'pf-1');
 		self::assertSame(Http::STATUS_UNAUTHORIZED, $signedOut->getStatus());
 
-		$badWindow = $this->controller(objectService: $this->objectService(readable: ['p1']))->forPortfolio(portfolioId: 'pf-1', from: 'yesterday');
+		$this->query = ['from' => 'yesterday'];
+		$badWindow = $this->controller(objectService: $this->objectService(readable: ['p1']))->forPortfolio(portfolioId: 'pf-1');
 		self::assertSame(Http::STATUS_BAD_REQUEST, $badWindow->getStatus());
 	}//end testAPortfolioNeedsASessionAndAReadableWindow()
 }//end class

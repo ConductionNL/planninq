@@ -32,6 +32,7 @@ use OCA\Planninq\Service\OpenRegisterObjects;
 use OCA\Planninq\Service\PlanningActionService;
 use OCA\Planninq\Service\ProjectActionService;
 use OCA\Planninq\Service\ProjectActionSupport;
+use OCA\Planninq\Service\ProjectDeletionScope;
 use OCA\Planninq\Tests\Unit\Support\InMemoryObjectService;
 use OCA\Planninq\Tests\Unit\Support\MembershipFixture;
 use OCP\App\IAppManager;
@@ -148,6 +149,26 @@ class ProjectActionServiceTest extends TestCase {
 	}//end assertRefused()
 
 	/**
+	 * Every object of a project is deleted while the project is marked as being deleted,
+	 * and the mark is gone once the delete returns.
+	 */
+	public function testEveryObjectIsDeletedInsideTheDeletionScope(): void {
+		$scope = new ProjectDeletionScope();
+		$marks = [];
+
+		$this->objects->onDelete = static function (string $uuid) use ($scope, &$marks): void {
+			$marks[$uuid] = $scope->isDeleting(projectId: 'proj-a');
+		};
+
+		$count = $this->service(actor: 'frank', groupIds: ['pmo'])->deleteProject(projectId: 'proj-a');
+
+		self::assertSame(10, $count);
+		self::assertCount(10, $marks);
+		self::assertNotContains(false, $marks, 'an object was deleted outside the deletion scope');
+		self::assertFalse($scope->isDeleting(projectId: 'proj-a'), 'the mark outlives the delete');
+	}//end testEveryObjectIsDeletedInsideTheDeletionScope()
+
+	/**
 	 * Scenario "Delete a project": everything in it goes, the project last; nothing of another project.
 	 */
 	public function testAProjectIsDeletedWithEverythingInIt(): void {
@@ -196,12 +217,14 @@ class ProjectActionServiceTest extends TestCase {
 	}//end testShippingMovesUnfinishedTasksAtTheServersTime()
 
 	/**
-	 * Shipping is refused for an outsider, an unknown choice and a target in another project.
+	 * Shipping is refused for an outsider, an unknown choice, and a move to another project's release, to the shipped release itself or to none.
 	 */
 	public function testShippingRefusals(): void {
 		$this->assertRefused(action: fn () => $this->service(actor: 'dave')->shipRelease(releaseId: 'rel-1', choice: 'keep', targetId: null), code: 'planninq-not-a-project-member', status: 403);
 		$this->assertRefused(action: fn () => $this->service(actor: 'bob')->shipRelease(releaseId: 'rel-1', choice: 'drop', targetId: null), code: 'planninq-invalid-choice', status: 400);
 		$this->assertRefused(action: fn () => $this->service(actor: 'bob')->shipRelease(releaseId: 'rel-1', choice: 'move', targetId: 'rel-b'), code: 'planninq-invalid-target', status: 400);
+		$this->assertRefused(action: fn () => $this->service(actor: 'bob')->shipRelease(releaseId: 'rel-1', choice: 'move', targetId: 'rel-1'), code: 'planninq-invalid-target', status: 400);
+		$this->assertRefused(action: fn () => $this->service(actor: 'bob')->shipRelease(releaseId: 'rel-1', choice: 'move', targetId: null), code: 'planninq-invalid-target', status: 400);
 		self::assertSame('planned', $this->objects->rows['projectRelease']['rel-1']['status']);
 	}//end testShippingRefusals()
 
@@ -355,6 +378,8 @@ class ProjectActionServiceTest extends TestCase {
 
 	/**
 	 * An action is created in the entry's project and linked from the entry in the same request.
+	 *
+	 * @spec openspec/specs/project-logs/spec.md#scenario-turning-a-meeting-outcome-into-an-action
 	 */
 	public function testAnActionIsCreatedAndLinked(): void {
 		$this->objects->seed('projectLogEntry', 'log-1', ['title' => 'Steering group', 'project' => 'proj-a', 'actions' => ['old-task']]);

@@ -44,6 +44,7 @@ import TagOutline from 'vue-material-design-icons/TagOutline.vue'
 import TextBoxOutline from 'vue-material-design-icons/TextBoxOutline.vue'
 import TimelineOutline from 'vue-material-design-icons/TimelineOutline.vue'
 import TimerOutline from 'vue-material-design-icons/TimerOutline.vue'
+import TimerSand from 'vue-material-design-icons/TimerSand.vue'
 import VectorPolyline from 'vue-material-design-icons/VectorPolyline.vue'
 import ViewColumnOutline from 'vue-material-design-icons/ViewColumnOutline.vue'
 import ViewDashboardOutline from 'vue-material-design-icons/ViewDashboardOutline.vue'
@@ -80,6 +81,7 @@ export default {
 	TextBoxOutline,
 	TimelineOutline,
 	TimerOutline,
+	TimerSand,
 	VectorPolyline,
 	ViewColumnOutline,
 	ViewDashboardOutline,

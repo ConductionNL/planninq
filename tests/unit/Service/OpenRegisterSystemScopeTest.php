@@ -55,6 +55,38 @@ class OpenRegisterSystemScopeTest extends TestCase {
 	}//end testTheContractIsUsedWhereRunIsAnInstanceMethod()
 
 	/**
+	 * Scopes on the same container look the contract up once per request; another container looks it up itself.
+	 *
+	 * @return void
+	 */
+	#[RunInSeparateProcess]
+	public function testTheContractIsLookedUpOncePerContainer(): void {
+		eval(
+			'namespace OCA\\OpenRegister\\Kernel\\Contracts;'
+			. 'interface SystemOperationContextInterface { public function run(callable $operation); public function isActive(): bool; }'
+		);
+		eval(
+			'namespace OCA\\OpenRegister\\Service;'
+			. 'final class SystemOperationContext implements \\OCA\\OpenRegister\\Kernel\\Contracts\\SystemOperationContextInterface {'
+			. 'public function run(callable $operation) { return $operation(); }'
+			. 'public function isActive(): bool { return true; } }'
+		);
+		$context   = new \OCA\OpenRegister\Service\SystemOperationContext();
+		$container = $this->createMock(type: ContainerInterface::class);
+		$container->expects($this->once())->method('get')->with(OpenRegisterSystemScope::CONTRACT)->willReturn($context);
+		$other = $this->createMock(type: ContainerInterface::class);
+		$other->expects($this->once())->method('get')->with(OpenRegisterSystemScope::CONTRACT)->willReturn($context);
+
+		$first  = new OpenRegisterSystemScope(container: $container);
+		$second = new OpenRegisterSystemScope(container: $container);
+
+		$this->assertTrue(condition: $first->isActive());
+		$this->assertTrue(condition: $second->isActive());
+		$this->assertSame(expected: 'ran', actual: $second->run(static fn (): string => 'ran'));
+		$this->assertTrue(condition: (new OpenRegisterSystemScope(container: $other))->isActive());
+	}//end testTheContractIsLookedUpOncePerContainer()
+
+	/**
 	 * An OpenRegister from before the contract offers the static pair, which is used.
 	 *
 	 * @return void

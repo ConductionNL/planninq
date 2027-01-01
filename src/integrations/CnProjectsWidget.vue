@@ -24,7 +24,7 @@
 				{{ t('planninq', 'Loading projects') }}
 			</p>
 			<p
-				v-else-if="projects.length === 0 && !carded"
+				v-else-if="projects.length === 0 && caseTasks.length === 0 && !carded"
 				class="pq-projects-widget__empty">
 				{{ emptyLabel }}
 			</p>
@@ -51,6 +51,27 @@
 						class="pq-projects-widget__row-budget">
 						{{ formatAmount(project.budgetAmount) }}
 					</span>
+				</li>
+			</ul>
+
+			<ul
+				v-if="!loading && caseTasks.length > 0"
+				class="pq-projects-widget__list"
+				:aria-label="t('planninq', 'Planninq tasks of this case')"
+				data-testid="case-tasks">
+				<li
+					v-for="task in caseTasks"
+					:key="task.id"
+					class="pq-projects-widget__row">
+					<a
+						class="pq-projects-widget__row-title"
+						:href="taskUrl(task)">
+						{{ taskTitle(task) }}
+					</a>
+					<span
+						v-if="planningLabel(task)"
+						class="pq-projects-widget__row-status"
+						data-testid="case-task-planning">{{ planningLabel(task) }}</span>
 				</li>
 			</ul>
 
@@ -116,9 +137,12 @@ import { newProjectQuery } from '../utils/caseBridge.js'
 import { leafHeader, leafSummary } from './leafHeader.js'
 import {
 	budgetOf,
+	caseTaskParams,
+	guardCaseTasks,
 	guardRows,
 	idOf,
 	isCaseHost,
+	referencedIds,
 	scopeParams,
 	SINGLE_ENTITY,
 } from './projectScope.js'
@@ -128,6 +152,9 @@ const PLANNINQ_REGISTER = 'planninq'
 
 /** The schema this widget reads. */
 const PROJECT_SCHEMA = 'project'
+
+/** The schema of the tasks a case links through `zaakUuid`. */
+const TASK_SCHEMA = 'task'
 
 /**
  * The rows of an OpenRegister list answer: its `results`, the answer itself
@@ -208,6 +235,8 @@ export default {
 	data() {
 		return {
 			projects: [],
+			caseTasks: [],
+			planningNames: {},
 			total: 0,
 			loading: false,
 			error: '',
@@ -377,11 +406,18 @@ export default {
 				error: this.error,
 				total: this.total,
 				noun: t('planninq', 'projects'),
-				rows: this.visibleProjects.map((project) => ({
-					label: project.title || t('planninq', 'Untitled project'),
-					href: this.projectUrl(project),
-					icon: 'FolderOutline',
-				})),
+				rows: [
+					...this.visibleProjects.map((project) => ({
+						label: project.title || t('planninq', 'Untitled project'),
+						href: this.projectUrl(project),
+						icon: 'FolderOutline',
+					})),
+					...this.caseTasks.map((task) => ({
+						label: [this.taskTitle(task), this.planningLabel(task)].filter(Boolean).join(' · '),
+						href: this.taskUrl(task),
+						icon: 'CheckboxMarkedCircleOutline',
+					})),
+				],
 				actions,
 			})
 		},
@@ -456,6 +492,7 @@ export default {
 				// actually willing to show, never from the server's own total.
 				this.projects = guardRows(rows, this.surface, this.objectId, this.host)
 				this.total = this.projects.length
+				await this.loadCaseTasks()
 			} catch {
 				// Say so rather than render an empty list. See the docblock.
 				this.error = t('planninq', 'Could not load projects')
@@ -464,6 +501,112 @@ export default {
 			} finally {
 				this.loading = false
 			}
+		},
+
+		/**
+		 * On a case, read the planninq tasks linked to it (`task.zaakUuid`) and
+		 * the names of their iterations and releases. A failure here leaves the
+		 * projects standing and shows no tasks.
+		 *
+		 * @return {Promise<void>}
+		 *
+		 * @spec openspec/changes/iterations/tasks.md#task-4.1
+		 */
+		async loadCaseTasks() {
+			if (!this.objectId || this.surface === SINGLE_ENTITY || !isCaseHost(this.host)) {
+				return
+			}
+			this.caseTasks = []
+			this.planningNames = {}
+			try {
+				const { data } = await axios.get(this.objectsUrl(TASK_SCHEMA), { params: { _limit: 20, ...caseTaskParams(this.objectId) } })
+				this.caseTasks = guardCaseTasks(resultRows(data), this.objectId)
+				this.planningNames = await this.fetchPlanningNames()
+			} catch {
+				this.caseTasks = []
+			}
+		},
+
+		/**
+		 * The names of the iterations and releases the case's tasks point at, by id.
+		 *
+		 * @return {Promise<object>} Id to name.
+		 *
+		 * @spec openspec/changes/iterations/tasks.md#task-4.1
+		 */
+		async fetchPlanningNames() {
+			const wanted = [
+				...referencedIds(this.caseTasks, 'iteration').map((id) => ['iteration', id]),
+				...referencedIds(this.caseTasks, 'release').map((id) => ['projectRelease', id]),
+			]
+			const names = {}
+			await Promise.all(wanted.map(async ([schema, id]) => {
+				try {
+					const { data } = await axios.get(this.objectsUrl(schema) + '/' + encodeURIComponent(id))
+					names[id] = data?.name || data?.title || ''
+				} catch {
+					// A reference the reader may not open shows no name.
+				}
+			}))
+			return names
+		},
+
+		/**
+		 * The objects API url of one planninq schema.
+		 *
+		 * @param {string} schema The schema slug.
+		 * @return {string}
+		 *
+		 * @spec openspec/changes/iterations/tasks.md#task-4.1
+		 */
+		objectsUrl(schema) {
+			return generateUrl('/apps/openregister/api/objects/{register}/{schema}', { register: PLANNINQ_REGISTER, schema })
+		},
+
+		/**
+		 * A task's key and title.
+		 *
+		 * @param {object} task The task row.
+		 * @return {string}
+		 *
+		 * @spec openspec/changes/iterations/tasks.md#task-4.1
+		 */
+		taskTitle(task) {
+			const title = task.title || t('planninq', 'Untitled task')
+			return task.key ? `${task.key} ${title}` : title
+		},
+
+		/**
+		 * The iteration and release a task is planned in, as one line.
+		 *
+		 * @param {object} task The task row.
+		 * @return {string} Such as "Iteration: Sprint 12 · Release: 2.0", or ''.
+		 *
+		 * @spec openspec/changes/iterations/tasks.md#task-4.1
+		 */
+		planningLabel(task) {
+			const parts = []
+			const iteration = this.planningNames[referencedIds([task], 'iteration')[0] || '']
+			const release = this.planningNames[referencedIds([task], 'release')[0] || '']
+			if (iteration) {
+				parts.push(t('planninq', 'Iteration: {name}', { name: iteration }))
+			}
+			if (release) {
+				parts.push(t('planninq', 'Release: {name}', { name: release }))
+			}
+			return parts.join(' · ')
+		},
+
+		/**
+		 * Deep link to one task inside planninq.
+		 *
+		 * @param {object} task The task row.
+		 * @return {string}
+		 *
+		 * @spec openspec/changes/iterations/tasks.md#task-4.1
+		 */
+		taskUrl(task) {
+			return generateUrl('/apps/planninq/projects/{id}/tasks/{taskId}', { id: idOf(typeof task.project === 'object' ? task.project : { id: task.project }), taskId: idOf(task) })
 		},
 
 		/**

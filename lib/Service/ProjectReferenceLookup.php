@@ -129,39 +129,57 @@ class ProjectReferenceLookup {
 	/**
 	 * The client's view of the project, or null.
 	 *
-	 * @param string $reference The number the client knows the project by (upper case).
-	 * @param string $postcode  The postcode as `1234AB`.
-	 * @param string $locale    `nl` or `en`.
-	 * @param string $today     Today as Y-m-d; empty for the real today.
+	 * @param array{reference:string,postcode:string,locale:string} $query The reference the client knows the project by
+	 *                                                                     (upper case), the postcode as `1234AB`, and `nl` or `en`.
+	 * @param string                                                 $today Today as Y-m-d; empty for the real today.
 	 *
 	 * @return array<string, mixed>|null `{title, facts, sections}`.
 	 *
 	 * @spec openspec/changes/a-client-follows-their-project-by-reference-and-postcode/tasks.md#task-2
 	 */
-	public function answer(string $reference, string $postcode, string $locale, string $today=''): ?array {
-		if (trim($reference) === '' || preg_match('/^[1-9][0-9]{3}[A-Z]{2}$/', $postcode) !== 1) {
+	public function answer(array $query, string $today=''): ?array {
+		if (trim($query['reference']) === '' || preg_match('/^[1-9][0-9]{3}[A-Z]{2}$/', $query['postcode']) !== 1) {
 			return null;
 		}
 
+		$read = $this->projectRows(reference: $query['reference'], postcode: $query['postcode']);
+		if ($read === null) {
+			return null;
+		}
+
+		[$project, $phases, $tasks] = $read;
+
+		$words = (self::WORDS[$query['locale']] ?? self::WORDS['nl']);
+		$today = self::dayOr(today: $today);
+		$next  = $this->nextFacts(next: $this->nextTask(tasks: $tasks, today: $today), words: $words, today: $today);
+
+		return $this->view(project: $project, phases: $phases, nextFacts: $next, words: $words);
+	}//end answer()
+
+	/**
+	 * The project the reference and postcode name, with its phases and tasks; null when there is none or a read fails.
+	 *
+	 * @param string $reference The number the client knows the project by (upper case).
+	 * @param string $postcode  The postcode as `1234AB`.
+	 *
+	 * @return array<int, array<mixed>>|null The project, its phases and its tasks.
+	 *
+	 * @spec openspec/changes/a-client-follows-their-project-by-reference-and-postcode/tasks.md#task-2
+	 */
+	private function projectRows(string $reference, string $postcode): ?array {
 		try {
 			$project = $this->projectFor(reference: $reference, postcode: $postcode);
 			if ($project === null) {
 				return null;
 			}
 
-			$phases = $this->rows(schema: 'projectPhase', filters: ['project' => $project['id']]);
-			$tasks  = $this->rows(schema: 'task', filters: ['project' => $project['id']]);
+			$filters = ['project' => $project['id']];
+			return [$project, $this->rows(schema: 'projectPhase', filters: $filters), $this->rows(schema: 'task', filters: $filters)];
 		} catch (Throwable $e) {
 			$this->logger->warning('Planninq: a reference lookup could not read', ['exception' => $e->getMessage()]);
 			return null;
 		}
-
-		$words = (self::WORDS[$locale] ?? self::WORDS['nl']);
-		$today = self::dayOr(today: $today);
-		$next  = $this->nextFacts(next: $this->nextTask(tasks: $tasks, today: $today), words: $words, today: $today);
-
-		return $this->view(project: $project, phases: $phases, nextFacts: $next, words: $words);
-	}//end answer()
+	}//end projectRows()
 
 	/**
 	 * The given day, or today in Amsterdam when none is given.
@@ -430,20 +448,26 @@ class ProjectReferenceLookup {
 			$results = $results['results'];
 		}
 
-		$rows = [];
-		foreach ((array)$results as $row) {
-			$data = $this->dataOf(row: $row);
-			$id   = (string)($data['id'] ?? ($data['@self']['id'] ?? ''));
-			if (is_object($row) === true && is_callable([$row, 'getUuid']) === true) {
-				$id = (string)$row->getUuid();
-			}
+		return array_map(fn ($row): array => $this->withId(row: $row), array_values((array)$results));
+	}//end rows()
 
-			$data['id'] = $id;
-			$rows[]     = $data;
+	/**
+	 * A row's data with its `id`: the entity's uuid, else the data's own `id` or `@self.id`.
+	 *
+	 * @param mixed $row An entity, a serialised row or an array.
+	 *
+	 * @return array<string, mixed>
+	 */
+	private function withId(mixed $row): array {
+		$data = $this->dataOf(row: $row);
+		$id   = (string)($data['id'] ?? ($data['@self']['id'] ?? ''));
+		if (is_object($row) === true && is_callable([$row, 'getUuid']) === true) {
+			$id = (string)$row->getUuid();
 		}
 
-		return $rows;
-	}//end rows()
+		$data['id'] = $id;
+		return $data;
+	}//end withId()
 
 	/**
 	 * A row's data: an entity's object, a serialised row, or the array itself.

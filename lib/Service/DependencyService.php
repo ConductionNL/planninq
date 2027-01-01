@@ -575,7 +575,7 @@ class DependencyService {
 	 */
 	private function edgeIdsOfTask(string $taskId, object $objectService): array {
 		$edgeIds = [];
-		foreach ($this->repository->fetchAllEdges(objectService: $objectService) as $edge) {
+		foreach ($this->repository->fetchEdgesOfTask(objectService: $objectService, taskId: $taskId) as $edge) {
 			$edgeId = (string)($edge['id'] ?? '');
 			$touches = (string)($edge['blocker'] ?? '') === $taskId || (string)($edge['blocked'] ?? '') === $taskId;
 			if ($edgeId !== '' && $touches === true) {

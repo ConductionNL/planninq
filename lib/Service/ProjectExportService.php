@@ -77,6 +77,7 @@ class ProjectExportService {
 		'projectStatusReport',
 		'financeLine',
 		'projectRelease',
+		'iteration',
 		'boardFilter',
 		'forgeLink',
 	];
@@ -197,6 +198,23 @@ class ProjectExportService {
 			$this->assertAllowed(schema: $required, projectTitle: $title);
 		}
 
+		return [
+			'project'    => $project['stored'],
+			'title'      => $title,
+			'key'        => (string)($project['data']['key'] ?? ''),
+			'registerId' => $this->registerId,
+			...$this->readContent(projectId: $projectId),
+		];
+	}//end collect()
+
+	/**
+	 * The project's schemas, task CSV, comments and files, with what was left out.
+	 *
+	 * @param string $projectId The project uuid.
+	 *
+	 * @return array<string,mixed> The schemas, csv, comments, files and skipped entries of the export.
+	 */
+	private function readContent(string $projectId): array {
 		$skipped = [];
 		[$rows, $schemas] = $this->projectSchemas(projectId: $projectId, skipped: $skipped);
 		$taskIds = array_keys($rows['task']);
@@ -204,17 +222,13 @@ class ProjectExportService {
 		$files   = $this->files(rows: $rows, skipped: $skipped);
 
 		return [
-			'project'    => $project['stored'],
-			'title'      => $title,
-			'key'        => (string)($project['data']['key'] ?? ''),
-			'registerId' => $this->registerId,
-			'schemas'    => $schemas,
-			'csv'        => $this->tasksCsv(tasks: $rows['task'], columns: ($rows['column'] ?? [])),
-			'comments'   => $this->taskComments(taskIds: $taskIds),
-			'files'      => $files,
-			'skipped'    => $skipped,
+			'schemas'  => $schemas,
+			'csv'      => $this->tasksCsv(tasks: $rows['task'], columns: ($rows['column'] ?? [])),
+			'comments' => $this->taskComments(taskIds: $taskIds),
+			'files'    => $files,
+			'skipped'  => $skipped,
 		];
-	}//end collect()
+	}//end readContent()
 
 	/**
 	 * Refuse without OpenRegister, and forget what an earlier export of this request read.

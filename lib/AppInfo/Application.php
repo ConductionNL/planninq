@@ -494,6 +494,8 @@ class Application extends App implements IBootstrap {
 		[['ObjectCreatingEvent', 'ObjectUpdatingEvent'], ['ForgeLinkResolveListener' => ['forgeLink']]],
 		// A release is shipped only through the ship action, at the server's time.
 		[['ObjectCreatingEvent', 'ObjectUpdatingEvent'], ['ReleaseShipGuardListener' => ['projectRelease']]],
+		// An iteration is closed, with its snapshot, only through the close action (iterations).
+		[['ObjectCreatingEvent', 'ObjectUpdatingEvent'], ['IterationCloseGuardListener' => ['iteration']]],
 		// Every task change rewrites the task's VTODO in the "Planninq" task
 		// list of each person on it who switched the export on
 		// (planning-calendar). Post-events: the save has happened.
@@ -609,6 +611,7 @@ class Application extends App implements IBootstrap {
 					'risk',
 					'projectStatusReport',
 					'projectRelease',
+					'iteration',
 					'boardFilter',
 					'forgeLink',
 					'dependency',

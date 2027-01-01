@@ -96,13 +96,27 @@ final class TimetableScorer {
 			$this->counts(lessons: count($input->lessons), placed: count($slots)),
 			['clashes' => count($clashes)],
 			$this->wishMetrics(broken: $broken),
-			$this->teacherGaps(slots: $slots, grid: $run->grid),
-			['lessonsPerDayWorst' => $this->lessonsPerDayWorst(slots: $slots)],
-			$this->roomUse(input: $input, slots: $slots)
+			$this->layoutMetrics(run: $run, slots: $slots)
 		);
 
 		return ['metrics' => $metrics, 'brokenWishes' => $broken, 'clashes' => $clashes];
 	}//end score()
+
+	/**
+	 * The metrics of where the lessons sit: teacher gaps, the busiest day and room use.
+	 *
+	 * @param ScoringRun                      $run   The input and its lookups.
+	 * @param array<int,array<string,mixed>> $slots The placed lessons.
+	 *
+	 * @return array<string,mixed>
+	 */
+	private function layoutMetrics(ScoringRun $run, array $slots): array {
+		return array_merge(
+			$this->teacherGaps(slots: $slots, grid: $run->grid),
+			['lessonsPerDayWorst' => $this->lessonsPerDayWorst(slots: $slots)],
+			$this->roomUse(input: $run->input, slots: $slots)
+		);
+	}//end layoutMetrics()
 
 	/**
 	 * The lesson counts: lessons, placed and unplaced.

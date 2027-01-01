@@ -185,6 +185,9 @@ class TaskScopeResolverTest extends TestCase {
 			/** @var array<int,string> */
 			public array $calls = [];
 
+			/** The options of the last find. */
+			public ?ObjectFindOptions $lastOptions = null;
+
 			/**
 			 * @param object|null $entity Entity.
 			 * @param bool $throws Throw flag.
@@ -215,6 +218,7 @@ class TaskScopeResolverTest extends TestCase {
 			public function find(string $id, ?ObjectFindOptions $options = null, bool $_rbac = true, bool $_multitenancy = true): ?object {
 				$register = $options?->register;
 				$schema = $options?->schema;
+				$this->lastOptions = $options;
 				$this->calls[] = 'find:' . $id . ':' . $register . ':' . $schema;
 				if ($this->throws === true) {
 					throw new \RuntimeException('boom');
@@ -335,6 +339,25 @@ class TaskScopeResolverTest extends TestCase {
 	}//end testEntityWithoutSlugAccessorResolvesEmpty()
 
 	/**
+	 * Asking again whether a pair is a task reads the register and the schema once, and shares the slug cache.
+	 *
+	 * @return void
+	 */
+	public function testTaskCheckIsCachedPerPair(): void {
+		$registers = $this->mapper(slugs: ['1' => 'planninq']);
+		$schemas = $this->mapper(slugs: ['7' => 'task', '8' => 'project']);
+		$resolver = $this->resolver(services: [self::REGISTER_MAPPER => $registers, self::SCHEMA_MAPPER => $schemas]);
+
+		$this->assertTrue($resolver->isPlanninqTask(registerId: '1', schemaId: '7'));
+		$this->assertTrue($resolver->isPlanninqTask(registerId: '1', schemaId: '7'));
+		$this->assertFalse($resolver->isPlanninqTask(registerId: '1', schemaId: '8'));
+		$this->assertSame('task', $resolver->planninqSchemaSlug(registerId: '1', schemaId: '7'));
+		$this->assertCount(2, $registers->calls);
+		$this->assertCount(2, $schemas->calls);
+
+	}//end testTaskCheckIsCachedPerPair()
+
+	/**
 	 * The schema slug is resolved once per register/schema pair.
 	 *
 	 * @return void
@@ -417,6 +440,9 @@ class TaskScopeResolverTest extends TestCase {
 
 		$this->assertSame(['alice', '42', 'olga'], $resolver->projectMembers(projectId: 'p-1'));
 		$this->assertSame(['register:planninq', 'schema:project', 'find:p-1:planninq:project'], $objects->calls);
+		// The audience lookup needs only the raw members and owner: no render pass and no audit or processing-read row.
+		$this->assertFalse($objects->lastOptions?->render);
+		$this->assertFalse($objects->lastOptions?->audit);
 
 	}//end testProjectMembersIncludeTheOwner()
 

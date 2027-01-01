@@ -292,9 +292,15 @@ export default {
 			}
 		},
 
-		/** @param {string} id The page to open. */
+		/**
+		 * Open a wiki page on the one wiki route, with its id in the route.
+		 *
+		 * @param {string} id The page to open.
+		 *
+		 * @spec openspec/changes/custom-page-cleanup/specs/manifest-pages/spec.md#scenario-a-wiki-page-opens-the-wiki-page
+		 */
 		openPage(id) {
-			this.$router.push({ name: 'ProjectWikiPage', params: { id: this.projectId, pageId: id } })
+			this.$router.push({ name: 'ProjectWiki', params: { id: this.projectId, pageId: id } })
 		},
 
 		/**

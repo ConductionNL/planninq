@@ -162,7 +162,6 @@ keep:
 - backport.yml
 - container-image.yml
 - documentation.yml
-- issue-triage.yml
 - l10n-parity.yml
 - openspec-sync.yml
 - pull-request-lint-check.yaml

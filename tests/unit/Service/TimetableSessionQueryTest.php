@@ -80,4 +80,22 @@ class TimetableSessionQueryTest extends TestCase {
 		}
 
 	}//end testDraftsAreIncludedOnRequest()
+
+	/**
+	 * With includeCancelled off a cancelled lesson is left out; a draft still follows includeDrafts.
+	 *
+	 * @return void
+	 */
+	public function testCancelledLessonsAreLeftOutOnRequest(): void {
+		$query = new TimetableSessionQuery(criteria: ['teacherUserId' => 'jan', 'includeCancelled' => 'false']);
+
+		self::assertFalse(condition: $query->matches(session: $this->lesson(status: 'cancelled')));
+		self::assertFalse(condition: $query->matches(session: $this->lesson(status: 'draft')));
+		self::assertTrue(condition: $query->matches(session: $this->lesson(status: 'scheduled')));
+
+		$both = new TimetableSessionQuery(criteria: ['teacherUserId' => 'jan', 'includeCancelled' => 'false', 'includeDrafts' => 'true']);
+		self::assertFalse(condition: $both->matches(session: $this->lesson(status: 'cancelled')));
+		self::assertTrue(condition: $both->matches(session: $this->lesson(status: 'draft')));
+
+	}//end testCancelledLessonsAreLeftOutOnRequest()
 }//end class

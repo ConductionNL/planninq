@@ -174,10 +174,9 @@ class TimetableScenarioStore {
 		$last    = strtotime($to);
 		$lessons = [];
 		foreach ((new TimetableSessionRows())->listOf(results: $results) as $row) {
-			$data   = (array)$this->dataOf(object: $row);
-			$starts = strtotime((string)($data['startsAt'] ?? ''));
+			$data = (array)$this->dataOf(object: $row);
 			// Re-checked here, so the snapshot never depends on OpenRegister applying every filter.
-			if (($data['status'] ?? '') === 'scheduled' && $starts !== false && $starts >= $first && $starts <= $last) {
+			if (($data['status'] ?? '') === 'scheduled' && self::startsWithin(data: $data, first: $first, last: $last) === true) {
 				$lessons[] = $data;
 			}
 		}
@@ -202,17 +201,32 @@ class TimetableScenarioStore {
 			filters: ['sourceSystem' => $source, 'startsAt' => ['gte' => $from, 'lte' => $to], '_limit' => TimetableSessionQuery::MAX_LIMIT],
 			_rbac: false
 		);
+		$first   = strtotime($from);
+		$last    = strtotime($to);
 		$lessons = [];
 		foreach ((new TimetableSessionRows())->listOf(results: $results) as $row) {
-			$data   = (array)$this->dataOf(object: $row);
-			$starts = strtotime((string)($data['startsAt'] ?? ''));
-			if (($data['sourceSystem'] ?? '') === $source && $starts !== false && $starts >= strtotime($from) && $starts <= strtotime($to)) {
+			$data = (array)$this->dataOf(object: $row);
+			if (($data['sourceSystem'] ?? '') === $source && self::startsWithin(data: $data, first: $first, last: $last) === true) {
 				$lessons[] = $data;
 			}
 		}
 
 		return $lessons;
 	}//end lessonsFrom()
+
+	/**
+	 * Whether a lesson starts inside the window, its bounds included.
+	 *
+	 * @param array<string,mixed> $data  The lesson.
+	 * @param int|false           $first The first moment, as strtotime gives it.
+	 * @param int|false           $last  The last moment, as strtotime gives it.
+	 *
+	 * @return bool
+	 */
+	private static function startsWithin(array $data, int|false $first, int|false $last): bool {
+		$starts = strtotime((string)($data['startsAt'] ?? ''));
+		return $starts !== false && $starts >= $first && $starts <= $last;
+	}//end startsWithin()
 
 	/**
 	 * Delete one lesson.

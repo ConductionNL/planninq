@@ -91,9 +91,10 @@ class FlowController extends Controller {
 	/**
 	 * The flow of one project: `GET /api/projects/{projectId}/flow?from=&to=`.
 	 *
-	 * @param string      $projectId The project's UUID
-	 * @param string|null $from      First day, Y-m-d (default: 29 days before `to`)
-	 * @param string|null $to        Last day, Y-m-d (default: today)
+	 * The query parameters `from` (first day, Y-m-d, default 29 days before `to`)
+	 * and `to` (last day, Y-m-d, default today) set the window.
+	 *
+	 * @param string $projectId The project's UUID
 	 *
 	 * @return JSONResponse 200 with the flow; 400 on a bad or too long window;
 	 *                      401 signed out; 403 when the project is not readable;
@@ -104,22 +105,15 @@ class FlowController extends Controller {
 	 */
 	#[NoAdminRequired]
 	#[NoCSRFRequired]
-	public function forProject(string $projectId, ?string $from = null, ?string $to = null): JSONResponse {
-		$objectService = $this->begin();
-		if ($objectService instanceof JSONResponse) {
-			return $objectService;
+	public function forProject(string $projectId): JSONResponse {
+		$started = $this->start(target: ['schema' => 'project', 'id' => $projectId, 'refusal' => 'Project not found or not accessible.']);
+		if ($started instanceof JSONResponse) {
+			return $started;
 		}
 
-		$window = $this->flow->window(from: $from, to: $to);
-		if ($window === null) {
-			return $this->badWindow();
-		}
-
-		if ($this->flow->canRead(objectService: $objectService, schema: 'project', id: $projectId) === false) {
-			return new JSONResponse(['error' => 'Project not found or not accessible.'], Http::STATUS_FORBIDDEN);
-		}
-
-		$flow = $this->flow->forProject(new FlowProjectQuery(objectService: $objectService, projectId: $projectId, from: $window[0], to: $window[1]));
+		[$objectService, $window] = $started;
+		$query          = new FlowProjectQuery(objectService: $objectService, projectId: $projectId, from: $window[0], to: $window[1]);
+		$flow           = $this->flow->forProject($query);
 		$flow['window'] = ['from' => $window[0]->format('Y-m-d'), 'to' => $window[1]->format('Y-m-d')];
 
 		return new JSONResponse($flow);
@@ -129,9 +123,9 @@ class FlowController extends Controller {
 	 * The flow of every project in a portfolio the caller can read:
 	 * `GET /api/portfolios/{portfolioId}/flow?from=&to=`.
 	 *
-	 * @param string      $portfolioId The portfolio's UUID
-	 * @param string|null $from        First day, Y-m-d
-	 * @param string|null $to          Last day, Y-m-d
+	 * The query parameters `from` and `to` set the window, as for forProject().
+	 *
+	 * @param string $portfolioId The portfolio's UUID
 	 *
 	 * @return JSONResponse 200 with per-project flows and one combined
 	 *                      summary; 400, 401, 403 and 503 as forProject().
@@ -141,23 +135,57 @@ class FlowController extends Controller {
 	 */
 	#[NoAdminRequired]
 	#[NoCSRFRequired]
-	public function forPortfolio(string $portfolioId, ?string $from = null, ?string $to = null): JSONResponse {
+	public function forPortfolio(string $portfolioId): JSONResponse {
+		$target  = ['schema' => 'projectPortfolio', 'id' => $portfolioId, 'refusal' => 'Portfolio not found or not accessible.'];
+		$started = $this->start(target: $target);
+		if ($started instanceof JSONResponse) {
+			return $started;
+		}
+
+		[$objectService, $window] = $started;
+		return new JSONResponse($this->portfolioBody(objectService: $objectService, portfolio: ['id' => $portfolioId, 'window' => $window]));
+	}//end forPortfolio()
+
+	/**
+	 * The ObjectService and the window of a flow request, once the caller may read its project or portfolio.
+	 *
+	 * @param array{schema:string,id:string,refusal:string} $target The schema and id to read, and the refusal when it is not readable.
+	 *
+	 * @return array{0:object,1:array{0:\DateTimeImmutable,1:\DateTimeImmutable}}|JSONResponse The ObjectService and window, or 400, 401, 403 or 503.
+	 */
+	private function start(array $target): array|JSONResponse {
 		$objectService = $this->begin();
 		if ($objectService instanceof JSONResponse) {
 			return $objectService;
 		}
 
-		$window = $this->flow->window(from: $from, to: $to);
+		$window = $this->flow->window(from: $this->queryParam(name: 'from'), to: $this->queryParam(name: 'to'));
 		if ($window === null) {
 			return $this->badWindow();
 		}
 
-		if ($this->flow->canRead(objectService: $objectService, schema: 'projectPortfolio', id: $portfolioId) === false) {
-			return new JSONResponse(['error' => 'Portfolio not found or not accessible.'], Http::STATUS_FORBIDDEN);
+		if ($this->flow->canRead(objectService: $objectService, schema: $target['schema'], id: $target['id']) === false) {
+			return new JSONResponse(['error' => $target['refusal']], Http::STATUS_FORBIDDEN);
 		}
 
-		return new JSONResponse($this->portfolioBody(objectService: $objectService, portfolio: ['id' => $portfolioId, 'window' => $window]));
-	}//end forPortfolio()
+		return [$objectService, $window];
+	}//end start()
+
+	/**
+	 * A query parameter of the request as a string, or null when it is absent.
+	 *
+	 * @param string $name The parameter, `from` or `to` (Y-m-d).
+	 *
+	 * @return string|null
+	 */
+	private function queryParam(string $name): ?string {
+		$value = $this->request->getParam($name);
+		if (is_string($value) === false) {
+			return null;
+		}
+
+		return $value;
+	}//end queryParam()
 
 	/**
 	 * The per-project flows and combined summary of a portfolio.
