@@ -42,6 +42,7 @@ use OCA\OpenRegister\Event\ObjectCreatedEvent;
 use OCA\OpenRegister\Event\ObjectCreatingEvent;
 use OCA\OpenRegister\Event\ObjectUpdatingEvent;
 use OCA\Planninq\Listener\ProjectMemberAccessListener;
+use OCA\Planninq\Service\ProjectDeletionScope;
 use OCA\Planninq\Tests\Unit\Support\InMemoryObjectService;
 use OCA\Planninq\Tests\Unit\Support\MembershipFixture;
 use OCP\IGroupManager;
@@ -53,6 +54,7 @@ use PHPUnit\Framework\TestCase;
 use Psr\Log\LoggerInterface;
 
 #[CoversClass(\OCA\Planninq\Listener\ProjectMemberAccessListener::class)]
+#[UsesClass(ProjectDeletionScope::class)]
 #[CoversClass(\OCA\Planninq\Service\ProjectMembershipService::class)]
 #[UsesClass(\OCA\Planninq\Listener\TaskScopeResolver::class)]
 #[UsesClass(\OCA\Planninq\Service\ObjectRows::class)]
@@ -130,6 +132,21 @@ class ProjectMemberAccessListenerTest extends TestCase {
 		self::assertFalse($event->isPropagationStopped(), 'a member may create a task in their project');
 		self::assertSame(['members' => ['alice', 'bob', 'carol']], $event->getModifiedData());
 	}//end testCreateByMemberStampsTheProjectMembers()
+
+	/**
+	 * A child written while its whole project is being deleted is neither stamped nor refused.
+	 *
+	 * @return void
+	 */
+	public function testAChildOfAProjectBeingDeletedIsLeftAlone(): void {
+		$event    = new ObjectUpdatingEvent($this->object(schema: 'task', data: ['title' => 'Doomed', 'project' => 'proj-b']), $this->object(schema: 'task', data: ['title' => 'Doomed', 'project' => 'proj-b']));
+		$listener = $this->listener(actor: 'alice');
+
+		(new ProjectDeletionScope())->run(projectId: 'proj-b', work: static fn () => $listener->handle(event: $event));
+
+		self::assertFalse(condition: $event->isPropagationStopped(), message: 'the delete of project B is not refused child by child');
+		self::assertSame(expected: [], actual: $event->getModifiedData());
+	}//end testAChildOfAProjectBeingDeletedIsLeftAlone()
 
 	/**
 	 * Each of the four project-scoped schemas is stamped.

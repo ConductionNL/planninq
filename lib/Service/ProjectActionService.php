@@ -89,12 +89,14 @@ class ProjectActionService {
 	 * @param ProjectActionSupport              $support     Checks the caller and writes as the system.
 	 * @param ITimeFactory                      $timeFactory The server clock.
 	 * @param IL10N                             $l10n        Names a copy.
+	 * @param ProjectDeletionScope              $deletions   Marks the project while its objects are deleted.
 	 */
 	public function __construct(
 		private ProjectMembershipServiceInterface $membership,
 		private ProjectActionSupport $support,
 		private ITimeFactory $timeFactory,
 		private IL10N $l10n,
+		private ProjectDeletionScope $deletions = new ProjectDeletionScope(),
 	) {
 	}//end __construct()
 
@@ -115,12 +117,15 @@ class ProjectActionService {
 		$this->assertMayDeleteProject(projectId: $projectId);
 
 		$doomed = $this->projectObjects(projectId: $projectId);
-		$this->support->asSystem(
-			writes: function () use ($doomed): void {
-				foreach ($doomed as [$schema, $id]) {
-					$this->support->deleteAsSystem(schema: $schema, id: $id);
+		$this->deletions->run(
+			projectId: $projectId,
+			work: fn () => $this->support->asSystem(
+				writes: function () use ($doomed): void {
+					foreach ($doomed as [$schema, $id]) {
+						$this->support->deleteAsSystem(schema: $schema, id: $id);
+					}
 				}
-			}
+			)
 		);
 
 		return count($doomed);
