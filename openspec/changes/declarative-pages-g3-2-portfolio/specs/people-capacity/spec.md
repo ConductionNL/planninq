@@ -1,7 +1,7 @@
 ## ADDED Requirements
 
 ### Requirement: The capacity report is a declared page over one endpoint
-The system MUST declare the `Portfolio` page (route `/portfolio`) in the manifest as a `type: "dashboard"` page with no component of its own. Its widgets MUST read one endpoint, `GET /api/capacity`, which answers open work per person and per project for the chosen view, portfolio and projects, counting only the projects and tasks the caller may read. Every function the hand-written page offered MUST stay reachable.
+The system MUST declare the `Portfolio` page (route `/portfolio`) in the manifest as a `type: "dashboard"` page with no component of its own. Its widgets MUST read one endpoint, `GET /api/capacity`, which answers open work per person and per project for the chosen portfolio, counting only the projects and tasks the caller may read. The page shows the person table and the project table together, narrowed by one portfolio filter.
 
 #### Scenario: The page is declared, not hand-written
 - **GIVEN** the app's manifest
@@ -19,6 +19,7 @@ The system MUST declare the `Portfolio` page (route `/portfolio`) in the manifes
 - **THEN** that project and its tasks are in no count
 
 #### Scenario: The view and the filters narrow the report
-- **GIVEN** the report page
-- **WHEN** a user switches to per project and picks a portfolio
-- **THEN** the table lists the projects of that portfolio with their members, open, overdue and open work
+- **GIVEN** the report page with projects in two portfolios
+- **WHEN** a user picks one portfolio in the portfolio filter
+- **THEN** the project table lists only the projects of that portfolio, and the person table counts only their tasks
+

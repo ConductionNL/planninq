@@ -42,17 +42,17 @@ class CapacityTally
     /**
      * Statuses that count as closed.
      */
-    public const CLOSED_STATUSES = ['done', 'cancelled'];
+    public const CLOSED_STATUSES = CapacityTask::CLOSED_STATUSES;
 
     /**
      * The row key for tasks nobody is assigned to.
      */
-    public const UNASSIGNED = '';
+    public const UNASSIGNED = CapacityTask::UNASSIGNED;
 
     /**
      * A task is due soon when it is due today or within this many days.
      */
-    public const DUE_SOON_DAYS = 14;
+    public const DUE_SOON_DAYS = CapacityTask::DUE_SOON_DAYS;
 
     /**
      * Open work per person across the given projects.
@@ -66,21 +66,17 @@ class CapacityTally
      */
     public function byPerson(array $tasksByProject, DateTimeInterface $now): array
     {
-        $today  = new DateTimeImmutable($now->format('Y-m-d'));
-        $people = [];
+        $today  = $this->midnight(now: $now);
+        $people = new CapacityPeople();
         foreach ($tasksByProject as $entry) {
-            foreach (($entry['tasks'] ?? []) as $task) {
-                if (is_array($task) === false || $this->isClosed(task: $task) === true) {
-                    continue;
+            foreach ($this->tasksOf(entry: $entry, today: $today) as $task) {
+                if ($task->isClosed() === false) {
+                    $people->count(task: $task, project: (array) ($entry['project'] ?? []));
                 }
-
-                $owner = $this->ownerOf(task: $task);
-                $this->countOwned(people: $people, project: $entry['project'], task: $task, owner: $owner, today: $today);
-                $this->countShared(people: $people, project: $entry['project'], task: $task, owner: $owner);
             }
         }
 
-        return $this->sorted(people: $people);
+        return $people->sorted();
     }//end byPerson()
 
     /**
@@ -95,40 +91,11 @@ class CapacityTally
      */
     public function byProject(array $tasksByProject, DateTimeInterface $now): array
     {
-        $today = new DateTimeImmutable($now->format('Y-m-d'));
+        $today = $this->midnight(now: $now);
         $rows  = [];
         foreach ($tasksByProject as $entry) {
-            $project = (array) ($entry['project'] ?? []);
-            $tasks   = array_filter((array) ($entry['tasks'] ?? []), 'is_array');
-            $open    = 0;
-            $overdue = 0;
-            foreach ($tasks as $task) {
-                if ($this->isClosed(task: $task) === true) {
-                    continue;
-                }
-
-                $open++;
-                $days = $this->daysUntilDue(task: $task, today: $today);
-                if ($days !== null && $days < 0) {
-                    $overdue++;
-                }
-            }
-
-            $members = 0;
-            if (is_array($project['members'] ?? null) === true) {
-                $members = count($project['members']);
-            }
-
-            $rows[] = [
-                'id'      => (string) ($project['id'] ?? ''),
-                'title'   => (string) ($project['title'] ?? ''),
-                'icon'    => (string) ($project['icon'] ?? ''),
-                'members' => $members,
-                'open'    => $open,
-                'overdue' => $overdue,
-                'total'   => count($tasks),
-            ];
-        }//end foreach
+            $rows[] = $this->projectRow(entry: $entry, today: $today);
+        }
 
         return $rows;
     }//end byProject()
@@ -144,19 +111,7 @@ class CapacityTally
      */
     public function remainingMinutes(array $task): int|float|null
     {
-        foreach (['remainingEstimate', 'estimatedDuration'] as $field) {
-            $value = $task[$field] ?? null;
-            if ($value !== null && $value !== '' && is_numeric($value) === true) {
-                $number = (float) $value;
-                if ($number === floor($number)) {
-                    return max(0, (int) $number);
-                }
-
-                return max(0, $number);
-            }
-        }
-
-        return null;
+        return (new CapacityTask(task: $task, today: new DateTimeImmutable('today')))->minutes();
     }//end remainingMinutes()
 
     /**
@@ -171,183 +126,68 @@ class CapacityTally
      */
     public function daysUntilDue(array $task, DateTimeImmutable $today): ?int
     {
-        $raw = $task['dueDate'] ?? null;
-        if (is_string($raw) === false || $raw === '') {
-            return null;
-        }
-
-        $stamp = strtotime($raw);
-        if ($stamp === false) {
-            return null;
-        }
-
-        $due = new DateTimeImmutable(date('Y-m-d', $stamp));
-        return (int) round(($due->getTimestamp() - $today->getTimestamp()) / 86400);
+        return (new CapacityTask(task: $task, today: $today))->days();
     }//end daysUntilDue()
 
     /**
-     * @param array<string, mixed> $task The task.
+     * @param DateTimeInterface $now The moment "today" is taken from.
      *
-     * @return bool
+     * @return DateTimeImmutable
      */
-    private function isClosed(array $task): bool
+    private function midnight(DateTimeInterface $now): DateTimeImmutable
     {
-        return in_array($task['status'] ?? null, self::CLOSED_STATUSES, true);
-    }//end isClosed()
+        return new DateTimeImmutable($now->format('Y-m-d'), $now->getTimezone());
+    }//end midnight()
 
     /**
-     * @param array<string, mixed> $task The task.
+     * The entry's tasks, leaving out anything that is not a task array.
      *
-     * @return string
+     * @param array<string, mixed> $entry `project` and its `tasks`.
+     * @param DateTimeImmutable    $today Midnight of today.
+     *
+     * @return array<int, CapacityTask>
      */
-    private function ownerOf(array $task): string
+    private function tasksOf(array $entry, DateTimeImmutable $today): array
     {
-        $owner = $task['assignedTo'] ?? null;
-        if (is_string($owner) === true && $owner !== '') {
-            return $owner;
-        }
-
-        return self::UNASSIGNED;
-    }//end ownerOf()
+        $tasks = array_filter((array) ($entry['tasks'] ?? []), 'is_array');
+        return array_values(array_map(static fn (array $task): CapacityTask => new CapacityTask(task: $task, today: $today), $tasks));
+    }//end tasksOf()
 
     /**
-     * Count an open task on its owner's row and project part.
+     * @param array<string, mixed> $project The project.
      *
-     * @param array<string, array<string, mixed>> $people  The rows so far, by user id.
-     * @param array<string, mixed>                $project The task's project.
-     * @param array<string, mixed>                $task    The task.
-     * @param string                              $owner   The owner's user id.
-     * @param DateTimeImmutable                   $today   Midnight of today.
-     *
-     * @return void
+     * @return int
      */
-    private function countOwned(array &$people, array $project, array $task, string $owner, DateTimeImmutable $today): void
+    private function memberCount(array $project): int
     {
-        $this->ensurePart(people: $people, uid: $owner, project: $project);
-        $partId  = (string) ($project['id'] ?? '');
-        $minutes = $this->remainingMinutes(task: $task);
-        $days    = $this->daysUntilDue(task: $task, today: $today);
-
-        $people[$owner]['open']++;
-        $people[$owner]['projects'][$partId]['open']++;
-        if ($days !== null && $days < 0) {
-            $people[$owner]['overdue']++;
-            $people[$owner]['projects'][$partId]['overdue']++;
+        if (is_array($project['members'] ?? null) === true) {
+            return count($project['members']);
         }
 
-        if ($minutes === null) {
-            $people[$owner]['withoutEstimate']++;
-        }
-
-        if ($minutes !== null) {
-            $people[$owner]['minutes'] += $minutes;
-            $people[$owner]['projects'][$partId]['minutes'] += $minutes;
-        }
-
-        if ($days !== null && $days >= 0 && $days <= self::DUE_SOON_DAYS) {
-            $people[$owner]['dueSoon']++;
-        }
-    }//end countOwned()
+        return 0;
+    }//end memberCount()
 
     /**
-     * Count an open task as shared on the row of everyone it is shared with, except its owner.
+     * The per-project row: identity, members and the task counts.
      *
-     * @param array<string, array<string, mixed>> $people  The rows so far, by user id.
-     * @param array<string, mixed>                $project The task's project.
-     * @param array<string, mixed>                $task    The task.
-     * @param string                              $owner   The owner's user id.
+     * @param array<string, mixed> $entry `project` and its `tasks`.
+     * @param DateTimeImmutable    $today Midnight of today.
      *
-     * @return void
+     * @return array<string, mixed>
      */
-    private function countShared(array &$people, array $project, array $task, string $owner): void
+    private function projectRow(array $entry, DateTimeImmutable $today): array
     {
-        $shared = $task['sharedWith'] ?? [];
-        if (is_array($shared) === false) {
-            return;
-        }
-
-        $partId = (string) ($project['id'] ?? '');
-        foreach (array_unique(array_filter($shared, 'is_string')) as $uid) {
-            if ($uid === '' || $uid === $owner) {
-                continue;
-            }
-
-            $this->ensurePart(people: $people, uid: $uid, project: $project);
-            $people[$uid]['shared']++;
-            $people[$uid]['projects'][$partId]['shared']++;
-        }
-    }//end countShared()
-
-    /**
-     * Make sure a person's row and its part for a project exist.
-     *
-     * @param array<string, array<string, mixed>> $people  The rows so far, by user id.
-     * @param string                              $uid     The user id.
-     * @param array<string, mixed>                $project The project.
-     *
-     * @return void
-     */
-    private function ensurePart(array &$people, string $uid, array $project): void
-    {
-        if (isset($people[$uid]) === false) {
-            $people[$uid] = [
-                'uid'             => $uid,
-                'open'            => 0,
-                'overdue'         => 0,
-                'minutes'         => 0,
-                'withoutEstimate' => 0,
-                'dueSoon'         => 0,
-                'shared'          => 0,
-                'projects'        => [],
-            ];
-        }
-
-        $partId = (string) ($project['id'] ?? '');
-        if (isset($people[$uid]['projects'][$partId]) === false) {
-            $people[$uid]['projects'][$partId] = [
-                'id'      => $partId,
-                'title'   => (string) ($project['title'] ?? ''),
-                'open'    => 0,
-                'overdue' => 0,
-                'minutes' => 0,
-                'shared'  => 0,
-            ];
-        }
-    }//end ensurePart()
-
-    /**
-     * Rows busiest first, unassigned last; each row's projects by title.
-     *
-     * @param array<string, array<string, mixed>> $people The rows by user id.
-     *
-     * @return array<int, array<string, mixed>>
-     */
-    private function sorted(array $people): array
-    {
-        $rows = [];
-        foreach ($people as $row) {
-            $projects = array_values($row['projects']);
-            usort($projects, static fn (array $a, array $b): int => strcmp($a['title'], $b['title']));
-            $row['projects'] = $projects;
-            $rows[]          = $row;
-        }
-
-        usort(
-            $rows,
-            static function (array $a, array $b): int {
-                $unassigned = (int) ($a['uid'] === self::UNASSIGNED) - (int) ($b['uid'] === self::UNASSIGNED);
-                if ($unassigned !== 0) {
-                    return $unassigned;
-                }
-
-                if ($a['open'] !== $b['open']) {
-                    return $b['open'] <=> $a['open'];
-                }
-
-                return strcmp($a['uid'], $b['uid']);
-            }
-        );
-
-        return $rows;
-    }//end sorted()
+        $project = (array) ($entry['project'] ?? []);
+        $tasks   = $this->tasksOf(entry: $entry, today: $today);
+        $open    = array_filter($tasks, static fn (CapacityTask $task): bool => $task->isClosed() === false);
+        return [
+            'id'      => (string) ($project['id'] ?? ''),
+            'title'   => (string) ($project['title'] ?? ''),
+            'icon'    => (string) ($project['icon'] ?? ''),
+            'members' => $this->memberCount(project: $project),
+            'open'    => count($open),
+            'overdue' => count(array_filter($open, static fn (CapacityTask $task): bool => $task->isOverdue())),
+            'total'   => count($tasks),
+        ];
+    }//end projectRow()
 }//end class

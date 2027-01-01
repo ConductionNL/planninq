@@ -15,6 +15,7 @@ namespace Unit\Service;
 
 use DateTimeImmutable;
 use OCA\Planninq\Service\CapacityReport;
+use OCA\Planninq\Service\CapacityScope;
 use OCA\Planninq\Service\CapacityTally;
 use OCA\Planninq\Service\OpenRegisterObjects;
 use OCP\IL10N;
@@ -51,11 +52,16 @@ class CapacityReportTest extends TestCase
                 }
 
                 $tasks = [
-                    'p1' => [['status' => 'todo', 'assignedTo' => 'anna']],
-                    'p2' => [['status' => 'todo', 'assignedTo' => 'anna'], ['status' => 'todo', 'assignedTo' => 'bram']],
-                    'p3' => [['status' => 'todo', 'assignedTo' => 'cees']],
+                    'p1' => [['project' => 'p1', 'status' => 'todo', 'assignedTo' => 'anna']],
+                    'p2' => [['project' => ['id' => 'p2'], 'status' => 'todo', 'assignedTo' => 'anna'], ['project' => 'p2', 'status' => 'todo', 'assignedTo' => 'bram']],
+                    'p3' => [['project' => 'p3', 'status' => 'todo', 'assignedTo' => 'cees']],
                 ];
-                return ['results' => $tasks[$filters['project']] ?? []];
+                $found = [];
+                foreach ((array) $filters['project'] as $id) {
+                    $found = array_merge($found, $tasks[$id] ?? []);
+                }
+
+                return ['results' => $found];
             }
         };
     }
@@ -73,7 +79,7 @@ class CapacityReportTest extends TestCase
 
     public function testEveryReadableActiveProjectIsCounted(): void
     {
-        $result = $this->report($this->service)->report('', [], new DateTimeImmutable('2027-01-11'));
+        $result = $this->report($this->service)->report(new CapacityScope(), new DateTimeImmutable('2027-01-11'));
 
         $this->assertSame(['p1', 'p2', 'p3'], array_column($result['projects'], 'id'));
         $this->assertSame(['anna', 'bram', 'cees'], array_column($result['people'], 'uid'));
@@ -81,19 +87,20 @@ class CapacityReportTest extends TestCase
         $this->assertSame(['Anna de Vries', 'bram', 'cees'], array_column($result['people'], 'name'));
         $this->assertSame(0, $result['people'][0]['hours']);
         $this->assertSame(['project', ['status' => 'active', '_limit' => 5000]], $this->service->calls[0]);
-        $this->assertSame(['task', ['project' => 'p2', '_limit' => 5000]], $this->service->calls[2]);
+        $this->assertCount(2, $this->service->calls);
+        $this->assertSame(['task', ['project' => ['p1', 'p2', 'p3'], '_limit' => 5000]], $this->service->calls[1]);
     }
 
     public function testThePortfolioAndTheChosenProjectsNarrowTheReport(): void
     {
         $now = new DateTimeImmutable('2027-01-11');
-        $this->assertSame(['p2'], array_column($this->report($this->service)->report('f2', [], $now)['projects'], 'id'));
-        $this->assertSame(['p3'], array_column($this->report($this->service)->report('none', [], $now)['projects'], 'id'));
-        $this->assertSame(['p1', 'p3'], array_column($this->report($this->service)->report('', ['p1', 'p3'], $now)['projects'], 'id'));
+        $this->assertSame(['p2'], array_column($this->report($this->service)->report(new CapacityScope('f2'), $now)['projects'], 'id'));
+        $this->assertSame(['p3'], array_column($this->report($this->service)->report(new CapacityScope('none'), $now)['projects'], 'id'));
+        $this->assertSame(['p1', 'p3'], array_column($this->report($this->service)->report(new CapacityScope('', ['p1', 'p3']), $now)['projects'], 'id'));
     }
 
     public function testWithoutOpenRegisterTheReportIsEmpty(): void
     {
-        $this->assertSame(['people' => [], 'projects' => []], $this->report(null)->report('', [], new DateTimeImmutable()));
+        $this->assertSame(['people' => [], 'projects' => []], $this->report(null)->report(new CapacityScope(), new DateTimeImmutable()));
     }
 }

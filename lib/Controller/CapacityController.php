@@ -30,8 +30,10 @@ declare(strict_types=1);
 namespace OCA\Planninq\Controller;
 
 use DateTimeImmutable;
+use Exception;
 use OCA\Planninq\Kernel\AppIdentity;
 use OCA\Planninq\Service\CapacityReport;
+use OCA\Planninq\Service\CapacityScope;
 use OCP\AppFramework\Controller;
 use OCP\AppFramework\Http;
 use OCP\AppFramework\Http\Attribute\NoAdminRequired;
@@ -64,7 +66,7 @@ class CapacityController extends Controller
      * @param string $portfolio A portfolio id, `none`, or '' for every project.
      * @param string $projects  Comma-separated project ids; '' for every project of the portfolio.
      *
-     * @return JSONResponse 200 with {people, projects}; 401 when not signed in.
+     * @return JSONResponse 200 with {people, projects}; 401 when not signed in; 500 when the report cannot be read.
      *
      * @spec openspec/changes/declarative-pages-g3-2-portfolio/tasks.md#task-2
      */
@@ -76,7 +78,12 @@ class CapacityController extends Controller
             return new JSONResponse(['error' => 'Authentication required.'], Http::STATUS_UNAUTHORIZED);
         }
 
-        $ids = array_values(array_unique(array_filter(array_map('trim', explode(',', $projects)), static fn (string $id): bool => $id !== '')));
-        return new JSONResponse($this->report->report(portfolio: $portfolio, projectIds: $ids, now: new DateTimeImmutable()));
+        $ids   = array_values(array_unique(array_filter(array_map('trim', explode(',', $projects)), static fn (string $id): bool => $id !== '')));
+        $scope = new CapacityScope(portfolio: $portfolio, projectIds: $ids);
+        try {
+            return new JSONResponse($this->report->report(scope: $scope, now: new DateTimeImmutable()));
+        } catch (Exception) {
+            return new JSONResponse(['error' => 'The capacity report could not be read.'], Http::STATUS_INTERNAL_SERVER_ERROR);
+        }
     }//end index()
 }//end class
