@@ -112,31 +112,30 @@ final class ReportQuery
     private function groupParameters(): array
     {
         $groupBy = (string) ($this->report['groupBy'] ?? '');
-        $params  = ['groupBy' => $this->pick(value: $groupBy, allowed: self::GROUP_BY, fallback: 'status'), 'metric' => 'count'];
+        $params  = ['groupBy' => $this->pick(value: $groupBy, allowed: self::GROUP_BY), 'metric' => 'count'];
         if (($this->report['metric'] ?? '') === 'sum') {
             $field = (string) ($this->report['sumField'] ?? '');
             $params['metric'] = 'sum';
-            $params['field']  = $this->pick(value: $field, allowed: self::SUM_FIELDS, fallback: 'storyPoints');
+            $params['field']  = $this->pick(value: $field, allowed: self::SUM_FIELDS);
         }
 
         return $params;
     }//end groupParameters()
 
     /**
-     * A value when it is allowed, else the fallback.
+     * A value when it is allowed, else the first allowed value.
      *
      * @param string             $value    The value.
      * @param array<int, string> $allowed  The allowed values.
-     * @param string             $fallback The fallback.
      *
      * @return string
      */
-    private function pick(string $value, array $allowed, string $fallback): string
+    private function pick(string $value, array $allowed): string
     {
         if (in_array($value, $allowed, true) === true) {
             return $value;
         }
 
-        return $fallback;
+        return $allowed[0];
     }//end pick()
 }//end class
