@@ -147,7 +147,8 @@ class CapacityTally
         foreach (['remainingEstimate', 'estimatedDuration'] as $field) {
             $value = $task[$field] ?? null;
             if ($value !== null && $value !== '' && is_numeric($value) === true) {
-                return max(0, $value + 0);
+                $number = (float) $value;
+                return max(0, ($number === floor($number)) ? (int) $number : $number);
             }
         }
 

@@ -127,7 +127,7 @@ class CapacityReport
             $row['name'] = $this->users->getDisplayName($uid) ?? $uid;
         }
 
-        $row['hours'] = (int) round(((float) $row['minutes']) / 60);
+        $row['hours'] = (int) round(((float) $row['minutes']) / 60.0);
         return $row;
     }//end named()
 
