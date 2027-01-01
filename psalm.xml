@@ -51,6 +51,23 @@
         <!-- openregister #9049 value objects, so psalm checks the preference calls against their real constructors. -->
         <file name="tests/stubs/openregister/Kernel/Contracts/PreferenceAddress.php" />
         <file name="tests/stubs/openregister/Kernel/Contracts/PreferenceWrite.php" />
+        <!-- The object events the listeners narrow to, the lifecycle guard
+             contract and the notification recipient resolver contract. Without
+             them psalm 7.54 reports UndefinedMethod on the event getters and
+             skips the classes that implement the missing interfaces. -->
+        <file name="tests/stubs/openregister/Event/WriteVetoState.php" />
+        <file name="tests/stubs/openregister/Event/AbstractObjectEntityEvent.php" />
+        <file name="tests/stubs/openregister/Event/AbstractPreWriteObjectEvent.php" />
+        <file name="tests/stubs/openregister/Event/ObjectCreatedEvent.php" />
+        <file name="tests/stubs/openregister/Event/ObjectCreatingEvent.php" />
+        <file name="tests/stubs/openregister/Event/ObjectDeletedEvent.php" />
+        <file name="tests/stubs/openregister/Event/ObjectDeletingEvent.php" />
+        <file name="tests/stubs/openregister/Event/ObjectLeavingEvent.php" />
+        <file name="tests/stubs/openregister/Event/ObjectUpdatedEvent.php" />
+        <file name="tests/stubs/openregister/Event/ObjectUpdatingEvent.php" />
+        <file name="tests/stubs/openregister/Lifecycle/GuardResult.php" />
+        <file name="tests/stubs/openregister/Lifecycle/LifecycleGuardInterface.php" />
+        <file name="tests/stubs/openregister/Notifications/Service/Notification/RecipientResolverInterface.php" />
     </stubs>
     <issueHandlers>
         <UndefinedDocblockClass errorLevel="suppress"/>
