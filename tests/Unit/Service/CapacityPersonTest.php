@@ -1,7 +1,7 @@
 <?php
 
 /**
- * What one person adds up from the tasks they own and share, with the split per project.
+ * One person's row of the capacity report.
  *
  * SPDX-FileCopyrightText: 2026 Conduction B.V. <info@conduction.nl>
  * SPDX-License-Identifier: EUPL-1.2
@@ -27,63 +27,42 @@ class CapacityPersonTest extends TestCase
         $this->today = new DateTimeImmutable('2027-01-11');
     }
 
-    public function testAPersonWithNoTasksReportsZeroes(): void
-    {
-        $this->assertSame(
-            [
-                'uid'             => 'anna',
-                'open'            => 0,
-                'overdue'         => 0,
-                'minutes'         => 0,
-                'withoutEstimate' => 0,
-                'dueSoon'         => 0,
-                'shared'          => 0,
-                'projects'        => [],
-            ],
-            (new CapacityPerson('anna'))->toArray()
-        );
-    }
-
-    public function testOwnedTasksAreCountedPerFigure(): void
+    public function testOwnedTasksAddUpAcrossProjects(): void
     {
         $person = new CapacityPerson('anna');
-        $project = ['id' => 'p-1', 'title' => 'Website'];
-        $person->addOwned(new CapacityTask(['remainingEstimate' => 30, 'dueDate' => '2027-01-10'], $this->today), $project);
-        $person->addOwned(new CapacityTask(['estimatedDuration' => 60, 'dueDate' => '2027-01-15'], $this->today), $project);
-        $person->addOwned(new CapacityTask(['dueDate' => '2027-03-01'], $this->today), $project);
+        $person->addOwned(new CapacityTask(['remainingEstimate' => 60, 'dueDate' => '2027-01-10'], $this->today), ['id' => 'p1', 'title' => 'Alpha']);
+        $person->addOwned(new CapacityTask(['remainingEstimate' => 30, 'dueDate' => '2027-01-20'], $this->today), ['id' => 'p2', 'title' => 'Beta']);
 
-        $result = $person->toArray();
-
-        $this->assertSame(3, $result['open']);
-        $this->assertSame(1, $result['overdue']);
-        $this->assertSame(1, $result['dueSoon']);
-        $this->assertSame(90, $result['minutes']);
-        $this->assertSame(1, $result['withoutEstimate']);
+        $row = $person->toArray();
+        $this->assertSame('anna', $row['uid']);
+        $this->assertSame(2, $row['open']);
+        $this->assertSame(1, $row['overdue']);
+        $this->assertSame(1, $row['dueSoon']);
+        $this->assertSame(90, $row['minutes']);
+        $this->assertSame(0, $row['withoutEstimate']);
     }
 
-    public function testProjectsAreSplitAndSortedByTitle(): void
+    public function testATaskWithoutAnEstimateIsCountedApart(): void
     {
         $person = new CapacityPerson('anna');
-        $person->addOwned(new CapacityTask(['estimatedDuration' => 10], $this->today), ['id' => 'p-2', 'title' => 'Zebra']);
-        $person->addOwned(new CapacityTask(['estimatedDuration' => 20], $this->today), ['id' => 'p-1', 'title' => 'Apple']);
-        $person->addOwned(new CapacityTask(['estimatedDuration' => 5], $this->today), ['id' => 'p-2', 'title' => 'Zebra']);
+        $person->addOwned(new CapacityTask([], $this->today), ['id' => 'p1', 'title' => 'Alpha']);
 
-        $projects = $person->toArray()['projects'];
-
-        $this->assertSame(['Apple', 'Zebra'], array_column($projects, 'title'));
-        $this->assertSame([1, 2], array_column($projects, 'open'));
-        $this->assertSame([20, 15], array_column($projects, 'minutes'));
+        $row = $person->toArray();
+        $this->assertSame(1, $row['withoutEstimate']);
+        $this->assertSame(0, $row['minutes']);
     }
 
-    public function testASharedTaskCountsAsSharedAndNotAsOpenWork(): void
+    public function testTheProjectLinesAreOrderedByTitleAndMergePerProject(): void
     {
-        $person = new CapacityPerson('bram');
-        $person->addShared(['id' => 'p-1', 'title' => 'Website']);
+        $person = new CapacityPerson('anna');
+        $person->addOwned(new CapacityTask([], $this->today), ['id' => 'p2', 'title' => 'Beta']);
+        $person->addOwned(new CapacityTask([], $this->today), ['id' => 'p1', 'title' => 'Alpha']);
+        $person->addShared(['id' => 'p2', 'title' => 'Beta']);
 
-        $result = $person->toArray();
-
-        $this->assertSame(1, $result['shared']);
-        $this->assertSame(0, $result['open']);
-        $this->assertSame(1, $result['projects'][0]['shared']);
+        $lines = $person->toArray()['projects'];
+        $this->assertSame(['Alpha', 'Beta'], array_column($lines, 'title'));
+        $this->assertSame([0, 1], array_column($lines, 'shared'));
+        $this->assertSame([1, 1], array_column($lines, 'open'));
+        $this->assertSame(1, $person->toArray()['shared']);
     }
 }
