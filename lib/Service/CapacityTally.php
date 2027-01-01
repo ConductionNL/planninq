@@ -233,7 +233,9 @@ class CapacityTally
 
         if ($minutes === null) {
             $people[$owner]['withoutEstimate']++;
-        } else {
+        }
+
+        if ($minutes !== null) {
             $people[$owner]['minutes'] += $minutes;
             $people[$owner]['projects'][$partId]['minutes'] += $minutes;
         }
