@@ -85,6 +85,17 @@ class BackfillProjectMembers implements IRepairStep {
 			return;
 		}
 
+		$this->fill(output: $output);
+	}//end run()
+
+	/**
+	 * Sync every project's members list and report what was written.
+	 *
+	 * @param IOutput $output Progress output.
+	 *
+	 * @return void
+	 */
+	private function fill(IOutput $output): void {
 		try {
 			$result = $this->membership->syncAll();
 			$output->info(
@@ -95,11 +106,23 @@ class BackfillProjectMembers implements IRepairStep {
 				)
 			);
 		} catch (\Throwable $e) {
-			$output->warning('Could not fill the Planninq members lists: ' . $e->getMessage());
-			$this->logger->error(
-				'Planninq: members back-fill failed; members may not see existing tasks until it runs again',
-				['exception' => $e->getMessage()]
-			);
+			$this->reportFailure(output: $output, failure: $e);
 		}
-	}//end run()
+	}//end fill()
+
+	/**
+	 * Tell the operator and the log that the back-fill failed.
+	 *
+	 * @param IOutput    $output  Progress output.
+	 * @param \Throwable $failure What went wrong.
+	 *
+	 * @return void
+	 */
+	private function reportFailure(IOutput $output, \Throwable $failure): void {
+		$output->warning('Could not fill the Planninq members lists: ' . $failure->getMessage());
+		$this->logger->error(
+			'Planninq: members back-fill failed; members may not see existing tasks until it runs again',
+			['exception' => $failure->getMessage()]
+		);
+	}//end reportFailure()
 }//end class

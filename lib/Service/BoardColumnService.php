@@ -30,6 +30,8 @@ declare(strict_types=1);
 
 namespace OCA\Planninq\Service;
 
+use OCA\OpenRegister\Kernel\Contracts\Value\BulkBatchDefaults;
+use OCA\OpenRegister\Kernel\Contracts\Value\BulkSaveOptions;
 use OCA\OpenRegister\Kernel\Contracts\Value\ObjectFindTarget;
 use OCA\OpenRegister\Kernel\Contracts\Value\ObjectSaveOptions;
 use OCA\OpenRegister\Kernel\Contracts\Value\SavePolicy;
@@ -188,16 +190,106 @@ class BoardColumnService {
 		}
 
 		$objectService = $this->container->get('OCA\\OpenRegister\\Service\\ObjectService');
-		$saved         = [];
-		foreach ($this->columnObjects(titles: $this->defaultTitles(), projectId: $projectId) as $column) {
+		$columns       = $this->columnObjects(titles: $this->defaultTitles(), projectId: $projectId);
+		if (method_exists($objectService, 'saveObjects') === true) {
+			return $this->createAllColumns(objectService: $objectService, columns: $columns);
+		}
+
+		return $this->saveEachColumn(objectService: $objectService, columns: $columns);
+	}//end createDefaultColumns()
+
+	/**
+	 * Save the columns one by one; the columns that were saved, id included.
+	 *
+	 * @param object                         $objectService OpenRegister's object service.
+	 * @param array<int,array<string,mixed>> $columns       The columns to save.
+	 *
+	 * @return array<int,array<string,mixed>>
+	 */
+	private function saveEachColumn(object $objectService, array $columns): array {
+		$saved = [];
+		foreach ($columns as $column) {
 			$id = $this->saveColumn(objectService: $objectService, column: $column);
 			if ($id !== null) {
 				$saved[] = ['id' => $id] + $column;
 			}
-		}//end foreach
+		}
 
 		return $saved;
-	}//end createDefaultColumns()
+	}//end saveEachColumn()
+
+	/**
+	 * Create the default columns in one bulk write; the columns it created, id included.
+	 *
+	 * Each column gets its uuid up front, so the write creates it under that
+	 * uuid. A column the write did not create is logged and left out, as a
+	 * refused single save is.
+	 *
+	 * @param object                         $objectService OpenRegister's object service, with saveObjects().
+	 * @param array<int,array<string,mixed>> $columns       The columns to create.
+	 *
+	 * @return array<int,array<string,mixed>>
+	 */
+	private function createAllColumns(object $objectService, array $columns): array {
+		$rows = array_map(static fn (array $column): array => ['id' => (new RandomUuid())->generate()] + $column, $columns);
+
+		try {
+			$result = $objectService->saveObjects(objects: $rows, options: self::bulkOptions(), _rbac: false, _multitenancy: false);
+		} catch (\Throwable $e) {
+			$context = ['project' => ($columns[0]['project'] ?? ''), 'exception' => $e->getMessage()];
+			$this->logger->error('Planninq: could not create the default columns', $context);
+			return [];
+		}
+
+		return $this->createdRows(rows: $rows, result: (array)$result);
+	}//end createAllColumns()
+
+	/**
+	 * The options of the bulk column write: validated, with events and audit, as a single save is.
+	 *
+	 * @return BulkSaveOptions
+	 */
+	private static function bulkOptions(): BulkSaveOptions {
+		$defaults = new BulkBatchDefaults(register: self::REGISTER, schema: 'column');
+
+		return new BulkSaveOptions(defaults: $defaults, validation: true, events: true, audit: true);
+	}//end bulkOptions()
+
+	/**
+	 * The rows the bulk write reports as created; each other row is logged.
+	 *
+	 * @param array<int,array<string,mixed>> $rows   The rows sent, each with its uuid.
+	 * @param array<string,mixed>            $result The bulk save's result.
+	 *
+	 * @return array<int,array<string,mixed>>
+	 */
+	private function createdRows(array $rows, array $result): array {
+		$created = array_flip(array_map(static fn (mixed $row): string => self::savedId(row: $row), (array)($result['saved'] ?? [])));
+		$saved   = [];
+		foreach ($rows as $row) {
+			if (isset($created[$row['id']]) === true) {
+				$saved[] = $row;
+				continue;
+			}
+
+			$this->logger->error('Planninq: could not create a default column', ['project' => $row['project'], 'column' => $row['title']]);
+		}
+
+		return $saved;
+	}//end createdRows()
+
+	/**
+	 * The uuid of one object a bulk save reports as created.
+	 *
+	 * @param mixed $row The object as the bulk save reports it.
+	 *
+	 * @return string
+	 */
+	private static function savedId(mixed $row): string {
+		$row = (array)$row;
+
+		return (string)($row['@self']['id'] ?? ($row['uuid'] ?? ($row['id'] ?? '')));
+	}//end savedId()
 
 	/**
 	 * Save one default column; its uuid, or null when the save failed.
