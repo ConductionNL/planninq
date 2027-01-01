@@ -83,6 +83,8 @@ return \OCA\Planninq\Middleware\Support\ApiPathAliases::withVersionedAliases(\OC
     // Cumulative flow and lead/cycle time, replayed from the audit trail (portfolio-flow-reports).
     ['name' => 'flow#forProject', 'url' => '/api/projects/{projectId}/flow', 'verb' => 'GET', 'requirements' => ['projectId' => '[^/]+']],
     ['name' => 'flow#forPortfolio', 'url' => '/api/portfolios/{portfolioId}/flow', 'verb' => 'GET', 'requirements' => ['portfolioId' => '[^/]+']],
+    // A saved report run with the viewer's rights (declarative-pages-g3-2-report-page).
+    ['name' => 'reportRun#run', 'url' => '/api/reports/{reportId}/run', 'verb' => 'GET', 'requirements' => ['reportId' => '[^/]+']],
 
     // School timetable (school-timetable-target, decision D10): signed-in users
     // read a cohort's, group's or teacher's sessions; admins upsert a batch by hand.
