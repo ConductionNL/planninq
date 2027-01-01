@@ -70,6 +70,13 @@ class InMemoryObjectService extends ObjectServiceDouble {
 	public array $deletes = [];
 
 	/**
+	 * Runs at every deleteObject() call with the uuid, to observe state at delete time.
+	 *
+	 * @var (\Closure(string):void)|null
+	 */
+	public ?\Closure $onDelete = null;
+
+	/**
 	 * Every searchObjectsBySlug() call, in order.
 	 *
 	 * @var array<int, array<string,mixed>>
@@ -259,6 +266,10 @@ class InMemoryObjectService extends ObjectServiceDouble {
 		$register = $deletion->target->register;
 		$schema = $deletion->target->schema;
 		$this->deletes[] = ['uuid' => (string)$uuid, 'schema' => $schema, '_rbac' => $_rbac, '_multitenancy' => $_multitenancy];
+		if ($this->onDelete !== null) {
+			($this->onDelete)((string)$uuid);
+		}
+
 		// As OpenRegister: a named schema scopes the delete to that table.
 		$tables = array_keys($this->rows);
 		if ($schema !== null) {

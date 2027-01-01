@@ -55,6 +55,7 @@ declare(strict_types=1);
 namespace OCA\Planninq\Listener;
 
 use OCA\Planninq\Service\OpenRegisterSystemScope;
+use OCA\Planninq\Service\ProjectDeletionScope;
 use OCA\OpenRegister\Event\ObjectCreatingEvent;
 use OCA\OpenRegister\Event\ObjectUpdatingEvent;
 use OCA\Planninq\Kernel\Contracts\TaskScopeResolverInterface;
@@ -111,6 +112,7 @@ class ProjectMemberAccessListener implements IEventListener {
 	 * @param IGroupManager $groupManager Tells whether the acting user is an admin.
 	 * @param LoggerInterface $logger The logger.
 	 * @param OpenRegisterSystemScope $systemScope OpenRegister's system-operation scope, through its contract.
+	 * @param ProjectDeletionScope $deletions The projects being deleted in this request.
 	 */
 	public function __construct(
 		private ProjectMembershipServiceInterface $membership,
@@ -119,6 +121,7 @@ class ProjectMemberAccessListener implements IEventListener {
 		private IGroupManager $groupManager,
 		private LoggerInterface $logger,
 		private readonly OpenRegisterSystemScope $systemScope = new OpenRegisterSystemScope(),
+		private readonly ProjectDeletionScope $deletions = new ProjectDeletionScope(),
 	) {
 	}//end __construct()
 
@@ -178,20 +181,23 @@ class ProjectMemberAccessListener implements IEventListener {
 	 * @param object $object The object being written.
 	 *
 	 * @return array{slug:string,data:array<string,mixed>,projectId:string,project:array<string,mixed>|null,lists:array<string,array<int,string>>|null}|null
-	 *   null when the object is not project-scoped
+	 *   null when the object is not project-scoped, or its project is being deleted
 	 */
 	private function target(object $object): ?array {
-		$schemaSlug = $this->scopeResolver->planninqSchemaSlug(
-			registerId: (string)($object->getRegister() ?? ''),
-			schemaId: (string)($object->getSchema() ?? '')
-		);
-		if (in_array($schemaSlug, ProjectMembershipServiceInterface::SCOPED_SCHEMAS, true) === false) {
+		$schemaSlug = $this->scopedSchemaSlug(object: $object);
+		if ($schemaSlug === null) {
 			return null;
 		}
 
 		$data      = (array)$object->getObject();
 		$projectId = $this->membership->projectIdFor(schemaSlug: $schemaSlug, data: $data);
-		$project   = $this->projectOf(projectId: $projectId);
+		// The whole project is being deleted: its children need no member stamp, and no
+		// refusal either, since deleteProject checked the caller first and deletes as the system.
+		if ($this->deletions->isDeleting(projectId: $projectId) === true) {
+			return null;
+		}
+
+		$project = $this->projectOf(projectId: $projectId);
 
 		return [
 			'slug'      => $schemaSlug,
@@ -201,6 +207,25 @@ class ProjectMemberAccessListener implements IEventListener {
 			'lists'     => $this->listsOf(project: $project),
 		];
 	}//end target()
+
+	/**
+	 * The object's planninq schema slug when that schema is project-scoped, else null.
+	 *
+	 * @param object $object The object being written.
+	 *
+	 * @return string|null
+	 */
+	private function scopedSchemaSlug(object $object): ?string {
+		$schemaSlug = $this->scopeResolver->planninqSchemaSlug(
+			registerId: (string)($object->getRegister() ?? ''),
+			schemaId: (string)($object->getSchema() ?? '')
+		);
+
+		return match (in_array($schemaSlug, ProjectMembershipServiceInterface::SCOPED_SCHEMAS, true)) {
+			true => $schemaSlug,
+			false => null,
+		};
+	}//end scopedSchemaSlug()
 
 	/**
 	 * A project's data, or null when there is none or it does not resolve.

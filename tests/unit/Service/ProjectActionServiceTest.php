@@ -32,6 +32,7 @@ use OCA\Planninq\Service\OpenRegisterObjects;
 use OCA\Planninq\Service\PlanningActionService;
 use OCA\Planninq\Service\ProjectActionService;
 use OCA\Planninq\Service\ProjectActionSupport;
+use OCA\Planninq\Service\ProjectDeletionScope;
 use OCA\Planninq\Tests\Unit\Support\InMemoryObjectService;
 use OCA\Planninq\Tests\Unit\Support\MembershipFixture;
 use OCP\App\IAppManager;
@@ -146,6 +147,26 @@ class ProjectActionServiceTest extends TestCase {
 			self::assertSame($status, $e->getStatus());
 		}
 	}//end assertRefused()
+
+	/**
+	 * Every object of a project is deleted while the project is marked as being deleted,
+	 * and the mark is gone once the delete returns.
+	 */
+	public function testEveryObjectIsDeletedInsideTheDeletionScope(): void {
+		$scope = new ProjectDeletionScope();
+		$marks = [];
+
+		$this->objects->onDelete = static function (string $uuid) use ($scope, &$marks): void {
+			$marks[$uuid] = $scope->isDeleting(projectId: 'proj-a');
+		};
+
+		$count = $this->service(actor: 'frank', groupIds: ['pmo'])->deleteProject(projectId: 'proj-a');
+
+		self::assertSame(10, $count);
+		self::assertCount(10, $marks);
+		self::assertNotContains(false, $marks, 'an object was deleted outside the deletion scope');
+		self::assertFalse($scope->isDeleting(projectId: 'proj-a'), 'the mark outlives the delete');
+	}//end testEveryObjectIsDeletedInsideTheDeletionScope()
 
 	/**
 	 * Scenario "Delete a project": everything in it goes, the project last; nothing of another project.
