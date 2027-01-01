@@ -78,7 +78,7 @@ final class CapacityPeople
     private function person(string $uid): CapacityPerson
     {
         if (isset($this->people[$uid]) === false) {
-            $this->people[$uid] = new CapacityPerson(uid: $uid);
+            $this->people[$uid] = new CapacityPerson(person: $uid);
         }
 
         return $this->people[$uid];

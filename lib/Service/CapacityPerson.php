@@ -81,9 +81,9 @@ final class CapacityPerson
     private array $parts = [];
 
     /**
-     * @param string $uid The user id, or the unassigned key.
+     * @param string $person The user id, or the unassigned key.
      */
-    public function __construct(private readonly string $uid)
+    public function __construct(private readonly string $person)
     {
         $this->minutes = new CapacityMinutes();
     }//end __construct()
@@ -132,7 +132,7 @@ final class CapacityPerson
     public function toArray(): array
     {
         return [
-            'uid'             => $this->uid,
+            'uid'             => $this->person,
             'open'            => $this->open,
             'overdue'         => $this->overdue,
             'minutes'         => $this->minutes->value(),
