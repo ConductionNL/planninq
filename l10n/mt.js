@@ -1881,7 +1881,8 @@ OC.L10N.register(
         "When the iteration opens": "Meta tibda l-iterazzjoni",
         "When this close happened.": "Meta seħħ dan l-għeluq.",
         "Whether the iteration is planned, running or closed": "Jekk l-iterazzjoni hijiex ippjanata, għaddejja jew magħluqa",
-        "Who closed it.": "Min għalaqha."
+        "Who closed it.": "Min għalaqha.",
+        "Projects you cannot see": "Proġetti li ma tistax tara"
     },
     "nplurals=2; plural=(n != 1);"
 )

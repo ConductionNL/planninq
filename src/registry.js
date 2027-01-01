@@ -58,7 +58,7 @@ const ProjectStatus = lazy(() => import('./views/ProjectStatus.vue'))
 const ProjectsView = lazy(() => import('./views/ProjectsView.vue'))
 const ProjectTimeline = lazy(() => import('./views/ProjectTimeline.vue'))
 const ProjectWiki = lazy(() => import('./views/ProjectWiki.vue'))
-const ReportPage = lazy(() => import('./views/ReportPage.vue'))
+const ReportOwnerActions = lazy(() => import('./components/ReportOwnerActions.vue'))
 const TaskDetail = lazy(() => import('./views/TaskDetail.vue'))
 const Timesheet = lazy(() => import('./views/Timesheet.vue'))
 
@@ -96,7 +96,6 @@ export default {
 	PortfolioStatus: page(PortfolioStatus),
 	MyReports: page(MyReports),
 	PortfolioFlow: page(PortfolioFlow),
-	ReportPage: page(ReportPage),
 	PortfolioTimeline: page(PortfolioTimeline),
 	ProjectBacklog: page(ProjectBacklog),
 	ProjectBoard: page(ProjectBoard),
@@ -115,6 +114,7 @@ export default {
 	TaskDetail: page(TaskDetail),
 	Timesheet: page(Timesheet),
 	TimetableScenarioCompare: slot(TimetableScenarioCompare),
+	ReportOwnerActions: slot(ReportOwnerActions),
 	TimetableScenarioSections: slot(TimetableScenarioSections),
 	TimetableWishDialog: slot(TimetableWishDialog),
 }

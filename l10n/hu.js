@@ -1881,7 +1881,8 @@ OC.L10N.register(
         "When the iteration opens": "Mikor kezdődik az iteráció",
         "When this close happened.": "Mikor történt ez a lezárás.",
         "Whether the iteration is planned, running or closed": "Az iteráció tervezett, folyamatban lévő vagy lezárt",
-        "Who closed it.": "Ki zárta le."
+        "Who closed it.": "Ki zárta le.",
+        "Projects you cannot see": "Projektek, amelyeket nem látsz"
     },
     "nplurals=2; plural=(n != 1);"
 )

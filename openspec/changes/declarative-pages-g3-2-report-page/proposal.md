@@ -28,3 +28,8 @@ Every one of these stays reachable, with the same rights check (only projects th
 
 - `lib/Service/ReportQuery.php`, `ReportBuckets.php`, `ReportVisibility.php` with unit tests.
 - Later steps: `lib/Controller`, `appinfo/routes.php`, `src/manifest.json`, `src/registry.js`, `src/views/ReportPage.vue` (removed), `package.json`.
+
+## Deliberate differences from the old page
+
+- The report's display setting (table, bars or donut) no longer picks one drawing: the page shows the results table and a bar chart together, both from the one response.
+- The title and description are the record's, shown by the shared detail header; the hidden-projects note is a count widget, "Projects you cannot see", instead of a sentence.

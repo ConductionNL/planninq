@@ -1881,7 +1881,8 @@ OC.L10N.register(
         "When the iteration opens": "Кога започнува итерацијата",
         "When this close happened.": "Кога се случи ова затворање.",
         "Whether the iteration is planned, running or closed": "Дали итерацијата е планирана, во тек или затворена",
-        "Who closed it.": "Кој ја затвори."
+        "Who closed it.": "Кој ја затвори.",
+        "Projects you cannot see": "Проекти што не можете да ги видите"
     },
     "nplurals=2; plural=(n != 1);"
 )

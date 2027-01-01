@@ -1912,7 +1912,8 @@
         "When the iteration opens": "När iterationen börjar",
         "When this close happened.": "När stängningen skedde.",
         "Whether the iteration is planned, running or closed": "Om iterationen är planerad, pågår eller är stängd",
-        "Who closed it.": "Vem som stängde den."
+        "Who closed it.": "Vem som stängde den.",
+        "Projects you cannot see": "Projekt du inte kan se"
     },
     "plurals": null
 }

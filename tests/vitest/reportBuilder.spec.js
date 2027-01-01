@@ -10,7 +10,7 @@
  * @spec openspec/changes/archive/2026-10-01-portfolio-flow-reports/tasks.md#task-3.2
  */
 import { describe, expect, it } from 'vitest'
-import { donutSegments, equalityFilters, groupedParams, mergeBuckets, reportDataSource, splitReports, visibleProjects } from '../../src/utils/reportBuilder.js'
+import { equalityFilters, reportDataSource, splitReports, visibleProjects } from '../../src/utils/reportBuilder.js'
 
 const OPERATORS = ['$gt', '$gte', '$lt', '$lte', '$ne', '$in', '$nin', '$like', 'gt', 'gte', 'lt', 'lte', 'ne', 'in', 'like']
 
@@ -57,17 +57,8 @@ describe('reportBuilder', () => {
 		expect(Object.values(built.filter).every((value) => typeof value !== 'object')).toBe(true)
 	})
 
-	it('adds buckets up across projects, largest first', () => {
-		expect(mergeBuckets([[{ key: 'alice', value: 2 }, { key: 'bob', value: 1 }], [{ key: 'bob', value: 3 }]])).toEqual([{ key: 'bob', value: 4 }, { key: 'alice', value: 2 }])
-	})
-
 	it('a viewer on fewer projects: counts the projects they cannot see', () => {
 		expect(visibleProjects(['p1', 'p2', 'p3', 'p4', 'p5'], ['p2', 'p4', 'other'])).toEqual({ hidden: 3, total: 5, visible: ['p2', 'p4'] })
-	})
-
-	it('sends the grouped aggregation the parameters CnChartWidget sends', () => {
-		const dataSource = reportDataSource({ filters: { status: 'open' }, groupBy: 'assignedTo', metric: 'sum', sumField: 'storyPoints' }, 'p1')
-		expect(groupedParams(dataSource)).toEqual({ groupBy: 'assignedTo', metric: 'sum', field: 'storyPoints', 'filter[status]': 'open', 'filter[project]': 'p1' })
 	})
 
 	it('lists my reports and the ones others shared, by title', () => {
@@ -80,13 +71,5 @@ describe('reportBuilder', () => {
 		const { mine, shared } = splitReports(reports, 'ann')
 		expect(mine.map((report) => report.title)).toEqual(['Alpha', 'Zeta'])
 		expect(shared.map((report) => report.id)).toEqual(['r3'])
-	})
-
-	it('splits a donut into shares that start at the top', () => {
-		expect(donutSegments([{ key: 'a', value: 3 }, { key: 'b', value: 1 }])).toEqual([
-			{ key: 'a', value: 3, dash: '75 25', offset: 25 },
-			{ key: 'b', value: 1, dash: '25 75', offset: -50 },
-		])
-		expect(donutSegments([])).toEqual([])
 	})
 })

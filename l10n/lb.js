@@ -1881,7 +1881,8 @@ OC.L10N.register(
         "When the iteration opens": "Wéini d'Iteratioun ufänkt",
         "When this close happened.": "Wéini dësen Ofschloss war.",
         "Whether the iteration is planned, running or closed": "Ob d'Iteratioun geplangt, amgaang oder ofgeschloss ass",
-        "Who closed it.": "Wien se ofgeschloss huet."
+        "Who closed it.": "Wien se ofgeschloss huet.",
+        "Projects you cannot see": "Projeten, déi du net gesäis"
     },
     "nplurals=2; plural=(n != 1);"
 )

@@ -1881,7 +1881,8 @@ OC.L10N.register(
         "When the iteration opens": "Cura che l'iteraziun cumenza",
         "When this close happened.": "Cura che questa serrada è stada.",
         "Whether the iteration is planned, running or closed": "Sche l'iteraziun è planisada, en curs u serrada",
-        "Who closed it.": "Tgi che l'ha serrada."
+        "Who closed it.": "Tgi che l'ha serrada.",
+        "Projects you cannot see": "Projects che ti na vesas betg"
     },
     "nplurals=2; plural=(n != 1);"
 )

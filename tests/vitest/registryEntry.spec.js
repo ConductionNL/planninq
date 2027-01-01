@@ -41,14 +41,14 @@ vi.mock('../../src/views/ProjectStatus.vue', () => ({ default: { name: 'ProjectS
 vi.mock('../../src/views/ProjectsView.vue', () => ({ default: { name: 'ProjectsView' } }))
 vi.mock('../../src/views/ProjectTimeline.vue', () => ({ default: { name: 'ProjectTimeline' } }))
 vi.mock('../../src/views/ProjectWiki.vue', () => ({ default: { name: 'ProjectWiki' } }))
-vi.mock('../../src/views/ReportPage.vue', () => ({ default: { name: 'ReportPage' } }))
+vi.mock('../../src/components/ReportOwnerActions.vue', () => ({ default: { name: 'ReportOwnerActions' } }))
 vi.mock('../../src/views/TaskDetail.vue', () => ({ default: { name: 'TaskDetail' } }))
 vi.mock('../../src/views/Timesheet.vue', () => ({ default: { name: 'Timesheet' } }))
 
 const { default: registry } = await import('../../src/registry.js')
 const manifest = JSON.parse(readFileSync(new URL('../../src/manifest.json', import.meta.url), 'utf8'))
 
-const SLOTS = ['TimetableScenarioCompare', 'TimetableScenarioSections', 'TimetableWishDialog']
+const SLOTS = ['ReportOwnerActions', 'TimetableScenarioCompare', 'TimetableScenarioSections', 'TimetableWishDialog']
 
 /**
  * The registry kinds the installed CnAppRoot accepts, read from its source.

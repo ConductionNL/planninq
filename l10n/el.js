@@ -1881,7 +1881,8 @@ OC.L10N.register(
         "When the iteration opens": "Πότε ανοίγει η επανάληψη",
         "When this close happened.": "Πότε έγινε αυτό το κλείσιμο.",
         "Whether the iteration is planned, running or closed": "Αν η επανάληψη είναι προγραμματισμένη, σε εξέλιξη ή κλειστή",
-        "Who closed it.": "Ποιος την έκλεισε."
+        "Who closed it.": "Ποιος την έκλεισε.",
+        "Projects you cannot see": "Έργα που δεν μπορείτε να δείτε"
     },
     "nplurals=2; plural=(n != 1);"
 )

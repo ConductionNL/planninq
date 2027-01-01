@@ -67,23 +67,6 @@ export function reportDataSource(report, projectId) {
 }
 
 /**
- * Buckets from several projects added up by key.
- *
- * @param {Array<Array<{key: string, value: number}>>} perProject Buckets per project
- * @return {Array<{key: string, value: number}>} Largest first
- * @spec openspec/changes/archive/2026-10-01-portfolio-flow-reports/tasks.md#task-3.3
- */
-export function mergeBuckets(perProject) {
-	const totals = new Map()
-	for (const buckets of perProject || []) {
-		for (const bucket of buckets || []) {
-			totals.set(bucket.key, (totals.get(bucket.key) || 0) + Number(bucket.value || 0))
-		}
-	}
-	return [...totals.entries()].map(([key, value]) => ({ key, value })).sort((a, b) => b.value - a.value)
-}
-
-/**
  * How many of a report's projects the viewer cannot read.
  *
  * @param {string[]} reportProjects The report's projects
@@ -95,26 +78,6 @@ export function visibleProjects(reportProjects, readable) {
 	const can = new Set(readable || [])
 	const visible = (reportProjects || []).filter((id) => can.has(id))
 	return { hidden: (reportProjects || []).length - visible.length, total: (reportProjects || []).length, visible }
-}
-
-/**
- * The query parameters of OpenRegister's grouped aggregation for a dataSource,
- * as CnChartWidget sends them: `groupBy`, `metric`, `field` for a sum, and
- * one `filter[field]` per equality filter.
- *
- * @param {object} dataSource From reportDataSource()
- * @return {object}
- * @spec openspec/changes/archive/2026-10-01-portfolio-flow-reports/tasks.md#task-3.3
- */
-export function groupedParams(dataSource) {
-	const params = { groupBy: dataSource.aggregate.groupBy, metric: dataSource.aggregate.metric }
-	if (dataSource.aggregate.metric === 'sum') {
-		params.field = dataSource.aggregate.sumField
-	}
-	for (const [field, value] of Object.entries(dataSource.filter || {})) {
-		params[`filter[${field}]`] = value
-	}
-	return params
 }
 
 /**
@@ -132,26 +95,4 @@ export function splitReports(reports, uid) {
 		mine: list.filter((report) => report.owner === uid).sort(byTitle),
 		shared: list.filter((report) => report.owner !== uid && report.shared === 'readers').sort(byTitle),
 	}
-}
-
-/**
- * Donut segments on a circle of circumference 100 (r = 15.9155): each
- * bucket's share as a stroke dash, starting at the top and going clockwise.
- *
- * @param {Array<{key: string, value: number}>} buckets The buckets
- * @return {Array<{key: string, value: number, dash: string, offset: number}>}
- * @spec openspec/changes/archive/2026-10-01-portfolio-flow-reports/tasks.md#task-3.3
- */
-export function donutSegments(buckets) {
-	const total = (buckets || []).reduce((sum, bucket) => sum + Number(bucket.value || 0), 0)
-	if (total === 0) {
-		return []
-	}
-	let done = 0
-	return buckets.map((bucket) => {
-		const share = Math.round((Number(bucket.value || 0) / total) * 10000) / 100
-		const segment = { key: bucket.key, value: bucket.value, dash: `${share} ${Math.round((100 - share) * 100) / 100}`, offset: Math.round((25 - done) * 100) / 100 }
-		done += share
-		return segment
-	})
 }
