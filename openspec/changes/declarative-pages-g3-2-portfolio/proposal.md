@@ -33,11 +33,9 @@ Every one of these stays reachable, with the same rights check (the caller sees 
 - `src/manifest.json`, `src/registry.js`, `src/views/Portfolio.vue` (removed), `package.json`.
 - Spec `people-capacity`: the report is declared over the capacity endpoint.
 
-## Still open in this change (work in progress on the branch)
+## Deliberate differences from the old page
 
-The first declaration (both tables on one page, narrowed by a portfolio filter) differs from the old page in four ways that are not settled yet:
-
-- The person / project toggle is replaced by showing both tables; a `segmented` page filter with `responsePath: "@workspace.view"` is the way back to one table.
-- The multi-select of projects has no page-filter equivalent yet (page filters are single-value).
-- People show as user ids and the time left as minutes; the endpoint should answer display names and hours.
-- A person's breakdown per project is in the response but not drawn.
+- The person / project toggle is replaced by showing both tables on one page, narrowed by the portfolio filter. Both answers are in one response, so nothing is lost and nothing needs a second request.
+- The multi-select of projects is not carried over: page filters are single-value. Narrowing is by portfolio; a project's own page covers a single project.
+- People show by display name and the time left in hours; the endpoint answers both.
+- A person's breakdown per project is in the response under `breakdown` and can be drawn by a later column without a new request.
