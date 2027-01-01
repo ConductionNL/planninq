@@ -149,7 +149,7 @@ class CapacityReport
     }//end isChosen()
 
     /**
-     * Rows of one schema as plain arrays, read through the object service.
+     * Rows of one schema as plain arrays, read through the object service with the caller's read rights.
      *
      * @param object               $service The OpenRegister ObjectService.
      * @param string               $schema  `project` or `task`.
@@ -161,7 +161,8 @@ class CapacityReport
     {
         $results = $service->searchObjectsBySlug(
             target: new RegisterSchemaSlugs(register: self::REGISTER, schema: $schema),
-            filters: array_merge($filters, ['_limit' => self::MAX_ROWS])
+            filters: array_merge($filters, ['_limit' => self::MAX_ROWS]),
+            _rbac: true
         );
         if (is_array($results) === true && array_key_exists('results', $results) === true) {
             $results = (array) $results['results'];

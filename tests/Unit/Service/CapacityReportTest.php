@@ -34,9 +34,12 @@ class CapacityReportTest extends TestCase
             /** @var array<int, array<string, mixed>> */
             public array $calls = [];
 
-            public function searchObjectsBySlug(object $target, array $filters): array
+            public function searchObjectsBySlug(object $target, array $filters, bool $_rbac = false): array
             {
                 $this->calls[] = [$target->schema, $filters];
+                if ($_rbac !== true) {
+                    throw new \LogicException('The report must read with the caller\'s rights.');
+                }
                 if ($target->schema === 'project') {
                     return ['results' => [
                         ['id' => 'p1', 'title' => 'Archive', 'portfolio' => 'f1', 'members' => ['anna']],
