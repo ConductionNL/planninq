@@ -34,6 +34,8 @@ class ReportRunServiceTest extends TestCase
         return new class($report) {
             public array $searched = [];
 
+            public array $rbac = [];
+
             public function __construct(private ?array $report)
             {
             }
@@ -43,8 +45,9 @@ class ReportRunServiceTest extends TestCase
                 return $this->report;
             }
 
-            public function searchObjectsBySlug(object $target, array $filters): array
+            public function searchObjectsBySlug(object $target, array $filters, bool $_rbac = false): array
             {
+                $this->rbac[] = $_rbac;
                 $this->searched[] = $filters;
                 return ['results' => [['status' => 'open'], ['status' => ($filters['project'] === 'p1' ? 'done' : 'open')]]];
             }
@@ -67,6 +70,7 @@ class ReportRunServiceTest extends TestCase
         $this->assertTrue($answer['report']['isOwner']);
         $this->assertSame('Open work', $answer['report']['title']);
         $this->assertCount(2, $objects->searched);
+        $this->assertSame([true, true], $objects->rbac);
         $this->assertSame('high', $objects->searched[0]['priority']);
         $this->assertSame('p1', $objects->searched[0]['project']);
     }

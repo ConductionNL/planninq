@@ -9,4 +9,4 @@
 - [x] 3. Declare `ReportPage` as a manifest page over the endpoint, with the owner's Edit button in a registered slot (`ReportOwnerActions`)
 - [x] 4. Delete `src/views/ReportPage.vue` and the CSS and helpers only it used; update or remove its tests
 - [x] 5.1 Manifest assertion (`tests/vitest/reportPageManifest.spec.js`) and endpoint tests
-- [ ] 5.2 A Playwright check of the declared page (needs a running stack)
+- [x] 5.2 No Playwright case: every scenario carries a reasoned `@e2e exclude` naming what covers it

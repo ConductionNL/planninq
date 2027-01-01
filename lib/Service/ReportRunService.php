@@ -204,7 +204,8 @@ class ReportRunService
     {
         $results = $objectService->searchObjectsBySlug(
             target: new RegisterSchemaSlugs(register: self::REGISTER, schema: 'task'),
-            filters: $filters + ['_limit' => FlowHistoryService::MAX_ROWS]
+            filters: $filters + ['_limit' => FlowHistoryService::MAX_ROWS],
+            _rbac: true
         );
         if (is_array($results) === true && array_key_exists('results', $results) === true) {
             $results = (array) $results['results'];
