@@ -119,4 +119,27 @@ class CapacityTallyTest extends TestCase
         $this->assertSame(0, $this->tally->remainingMinutes(['remainingEstimate' => -5]));
         $this->assertNull($this->tally->remainingMinutes(['estimatedDuration' => 'soon']));
     }
+
+    public function testProjectRowsCountMembersOpenAndOverdue(): void
+    {
+        $rows = $this->tally->byProject(
+            [
+                ['project' => ['id' => 'p1', 'title' => 'Archive', 'members' => ['anna', 'bram']], 'tasks' => [
+                    ['status' => 'todo', 'dueDate' => '2027-01-01'],
+                    ['status' => 'doing'],
+                    ['status' => 'done', 'dueDate' => '2027-01-01'],
+                ]],
+                ['project' => ['id' => 'p2', 'title' => 'Website'], 'tasks' => []],
+            ],
+            $this->now
+        );
+
+        $this->assertSame(
+            [
+                ['id' => 'p1', 'title' => 'Archive', 'icon' => '', 'members' => 2, 'open' => 2, 'overdue' => 1, 'total' => 3],
+                ['id' => 'p2', 'title' => 'Website', 'icon' => '', 'members' => 0, 'open' => 0, 'overdue' => 0, 'total' => 0],
+            ],
+            $rows
+        );
+    }
 }

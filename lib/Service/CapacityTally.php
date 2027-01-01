@@ -84,6 +84,56 @@ class CapacityTally
     }//end byPerson()
 
     /**
+     * Open work per project: members, open, overdue and all tasks, in the order given.
+     *
+     * @param array<int, array<string, mixed>> $tasksByProject Each entry has `project` and its `tasks`.
+     * @param DateTimeInterface                $now            The moment "today" is taken from.
+     *
+     * @return array<int, array<string, mixed>> One row per project.
+     *
+     * @spec openspec/changes/declarative-pages-g3-2-portfolio/tasks.md#task-2
+     */
+    public function byProject(array $tasksByProject, DateTimeInterface $now): array
+    {
+        $today = new DateTimeImmutable($now->format('Y-m-d'));
+        $rows  = [];
+        foreach ($tasksByProject as $entry) {
+            $project = (array) ($entry['project'] ?? []);
+            $tasks   = array_filter((array) ($entry['tasks'] ?? []), 'is_array');
+            $open    = 0;
+            $overdue = 0;
+            foreach ($tasks as $task) {
+                if ($this->isClosed(task: $task) === true) {
+                    continue;
+                }
+
+                $open++;
+                $days = $this->daysUntilDue(task: $task, today: $today);
+                if ($days !== null && $days < 0) {
+                    $overdue++;
+                }
+            }
+
+            $members = 0;
+            if (is_array($project['members'] ?? null) === true) {
+                $members = count($project['members']);
+            }
+
+            $rows[] = [
+                'id'      => (string) ($project['id'] ?? ''),
+                'title'   => (string) ($project['title'] ?? ''),
+                'icon'    => (string) ($project['icon'] ?? ''),
+                'members' => $members,
+                'open'    => $open,
+                'overdue' => $overdue,
+                'total'   => count($tasks),
+            ];
+        }//end foreach
+
+        return $rows;
+    }//end byProject()
+
+    /**
      * Minutes left on a task: the remaining estimate, else the estimate, else null.
      *
      * @param array<string, mixed> $task The task.
