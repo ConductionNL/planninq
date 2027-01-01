@@ -32,3 +32,12 @@ Every one of these stays reachable, with the same rights check (the caller sees 
 - `lib/Controller/CapacityController.php`, `lib/Service/CapacityReport.php`, `appinfo/routes.php`, with unit tests.
 - `src/manifest.json`, `src/registry.js`, `src/views/Portfolio.vue` (removed), `package.json`.
 - Spec `people-capacity`: the report is declared over the capacity endpoint.
+
+## Still open in this change (work in progress on the branch)
+
+The first declaration (both tables on one page, narrowed by a portfolio filter) differs from the old page in four ways that are not settled yet:
+
+- The person / project toggle is replaced by showing both tables; a `segmented` page filter with `responsePath: "@workspace.view"` is the way back to one table.
+- The multi-select of projects has no page-filter equivalent yet (page filters are single-value).
+- People show as user ids and the time left as minutes; the endpoint should answer display names and hours.
+- A person's breakdown per project is in the response but not drawn.
