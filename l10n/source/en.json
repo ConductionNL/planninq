@@ -1891,7 +1891,12 @@
         "When the iteration opens": "When the iteration opens",
         "When this close happened.": "When this close happened.",
         "Whether the iteration is planned, running or closed": "Whether the iteration is planned, running or closed",
-        "Who closed it.": "Who closed it."
+        "Who closed it.": "Who closed it.",
+        "Last 14 days": "Last 14 days",
+        "Last 30 days": "Last 30 days",
+        "Last 90 days": "Last 90 days",
+        "Last 180 days": "Last 180 days",
+        "No flow in this period": "No flow in this period"
     },
     "plurals": {},
     "pluralForm": "nplurals=2; plural=(n != 1);"

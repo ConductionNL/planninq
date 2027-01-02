@@ -34,6 +34,7 @@
         "Requested": "Pyydetty",
         "Only the reporter, the project owner or an admin can delete this task.": "Vain ilmoittaja, projektin omistaja tai ylläpitäjä voi poistaa tämän tehtävän.",
         "Copy of {title}": "Kopio: {title}",
+        "Unassigned": "Ei vastuuhenkilöä",
         "My tasks": "Omat tehtävät",
         "Project creation is restricted to administrators.": "Vain ylläpitäjät voivat luoda projekteja.",
         "Log time": "Kirjaa aikaa",

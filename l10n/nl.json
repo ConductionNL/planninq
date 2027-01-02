@@ -44,6 +44,7 @@
         "Requested": "Aangevraagd",
         "Only the reporter, the project owner or an admin can delete this task.": "Alleen de melder, de projecteigenaar of een beheerder kan deze taak verwijderen.",
         "Copy of {title}": "Kopie van {title}",
+        "Unassigned": "Niet toegewezen",
         "My tasks": "Mijn taken",
         "Project creation is restricted to administrators.": "Alleen beheerders kunnen projecten aanmaken.",
         "Log time": "Tijd schrijven",

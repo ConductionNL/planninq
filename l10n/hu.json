@@ -34,6 +34,7 @@
         "Requested": "Kérve",
         "Only the reporter, the project owner or an admin can delete this task.": "Ezt a feladatot csak a bejelentő, a projekt tulajdonosa vagy egy rendszergazda törölheti.",
         "Copy of {title}": "Másolat: {title}",
+        "Unassigned": "Nincs hozzárendelve",
         "My tasks": "Saját feladataim",
         "Project creation is restricted to administrators.": "Projektet csak rendszergazdák hozhatnak létre.",
         "Log time": "Idő rögzítése",
