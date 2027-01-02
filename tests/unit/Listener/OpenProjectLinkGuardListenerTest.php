@@ -33,12 +33,14 @@ use OCA\Planninq\Tests\Unit\Support\InMemoryObjectService;
 use OCP\IUser;
 use OCP\IUserSession;
 use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\UsesClass;
 use PHPUnit\Framework\TestCase;
 
 /**
  * The create and update guard on a portfolio's `openproject` link.
  */
 #[CoversClass(OpenProjectLinkGuardListener::class)]
+#[UsesClass(\OCA\Planninq\Service\OpenRegisterSystemScope::class)]
 class OpenProjectLinkGuardListenerTest extends TestCase {
 
 	private const LINK = ['projectId' => 1, 'name' => 'Digital services', 'state' => 'linked'];
