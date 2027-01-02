@@ -15,9 +15,21 @@
  * histories by tests/unit/Service/FlowHistoryServiceTest.php.
  */
 
-import { expect, test } from '@playwright/test'
+import { expect, test, type Page } from '@playwright/test'
 import { PLANNINQ_ROOT } from './nav.ts'
 import { ADMIN_USER, adminApi, createObject, OBJECTS, removeObjects } from './portfolio-api.ts'
+
+/**
+ * Pick an option in one of the declared page's filters (an NcSelect).
+ *
+ * @param page The page under test
+ * @param choice The filter key and the visible option text
+ */
+async function pickFilterOption(page: Page, choice: { filter: string; option: string }): Promise<void> {
+	const select = page.getByTestId(`cn-page-filter-${choice.filter}`)
+	await select.getByRole('combobox').click()
+	await page.getByRole('option', { name: choice.option }).click()
+}
 
 const RUN = Date.now().toString(36)
 
@@ -69,11 +81,15 @@ test.describe('Flow', () => {
 				made.push(['task', task])
 			}
 
-			await page.goto(new URL(`portfolio/flow?portfolio=${portfolio}`, PLANNINQ_ROOT).toString())
+			// The page is declared (planninq#2062): the portfolio and project are page filters, the figures are stat widgets.
+			await page.goto(new URL('portfolio/flow', PLANNINQ_ROOT).toString())
+			await pickFilterOption(page, { filter: 'portfolio', option: `Ruimte ${RUN}` })
 
-			await expect(page.getByTestId('flow-finished')).toHaveText('3', { timeout: 30_000 })
-			await page.getByTestId('portfolio-flow-projects').getByText(`Groen ${RUN}`).click()
-			await expect(page.getByTestId('flow-finished')).toHaveText('2')
+			const finished = page.getByTestId('cn-stats-block-grid-stat').filter({ hasText: 'Finished' })
+			await expect(finished).toContainText('3', { timeout: 30_000 })
+
+			await pickFilterOption(page, { filter: 'project', option: `Groen ${RUN}` })
+			await expect(finished).toContainText('1', { timeout: 30_000 })
 		} finally {
 			await removeObjects(api, made)
 			await api.dispose()
