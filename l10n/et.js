@@ -1881,7 +1881,12 @@ OC.L10N.register(
         "When the iteration opens": "Millal iteratsioon algab",
         "When this close happened.": "Millal see sulgemine toimus.",
         "Whether the iteration is planned, running or closed": "Kas iteratsioon on planeeritud, käimas või suletud",
-        "Who closed it.": "Kes selle sulges."
+        "Who closed it.": "Kes selle sulges.",
+        "Last 14 days": "Viimased 14 päeva",
+        "Last 30 days": "Viimased 30 päeva",
+        "Last 90 days": "Viimased 90 päeva",
+        "Last 180 days": "Viimased 180 päeva",
+        "No flow in this period": "Sellel perioodil pole voogu"
     },
     "nplurals=2; plural=(n != 1);"
 )

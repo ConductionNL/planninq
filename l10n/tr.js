@@ -1881,7 +1881,12 @@ OC.L10N.register(
         "When the iteration opens": "Yineleme ne zaman açılır",
         "When this close happened.": "Bu kapanış ne zaman oldu.",
         "Whether the iteration is planned, running or closed": "Yineleme planlanmış, sürmekte veya kapalı mı",
-        "Who closed it.": "Kimin kapattığı."
+        "Who closed it.": "Kimin kapattığı.",
+        "Last 14 days": "Son 14 gün",
+        "Last 30 days": "Son 30 gün",
+        "Last 90 days": "Son 90 gün",
+        "Last 180 days": "Son 180 gün",
+        "No flow in this period": "Bu dönemde akış yok"
     },
     "nplurals=2; plural=(n != 1);"
 )

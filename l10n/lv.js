@@ -1881,7 +1881,12 @@ OC.L10N.register(
         "When the iteration opens": "Kad iterācija sākas",
         "When this close happened.": "Kad notika šī aizvēršana.",
         "Whether the iteration is planned, running or closed": "Vai iterācija ir plānota, notiek vai ir aizvērta",
-        "Who closed it.": "Kas to aizvēra."
+        "Who closed it.": "Kas to aizvēra.",
+        "Last 14 days": "Pēdējās 14 dienas",
+        "Last 30 days": "Pēdējās 30 dienas",
+        "Last 90 days": "Pēdējās 90 dienas",
+        "Last 180 days": "Pēdējās 180 dienas",
+        "No flow in this period": "Šajā periodā plūsmas nav"
     },
     "nplurals=2; plural=(n != 1);"
 )

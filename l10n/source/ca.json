@@ -1912,7 +1912,12 @@
         "When the iteration opens": "Quan comença la iteració",
         "When this close happened.": "Quan va tenir lloc aquest tancament.",
         "Whether the iteration is planned, running or closed": "Si la iteració està planificada, en curs o tancada",
-        "Who closed it.": "Qui la va tancar."
+        "Who closed it.": "Qui la va tancar.",
+        "Last 14 days": "Darrers 14 dies",
+        "Last 30 days": "Darrers 30 dies",
+        "Last 90 days": "Darrers 90 dies",
+        "Last 180 days": "Darrers 180 dies",
+        "No flow in this period": "No hi ha flux en aquest període"
     },
     "plurals": null
 }

@@ -1881,7 +1881,12 @@ OC.L10N.register(
         "When the iteration opens": "Când începe iterația",
         "When this close happened.": "Când a avut loc această închidere.",
         "Whether the iteration is planned, running or closed": "Dacă iterația este planificată, în desfășurare sau închisă",
-        "Who closed it.": "Cine a închis-o."
+        "Who closed it.": "Cine a închis-o.",
+        "Last 14 days": "Ultimele 14 zile",
+        "Last 30 days": "Ultimele 30 zile",
+        "Last 90 days": "Ultimele 90 zile",
+        "Last 180 days": "Ultimele 180 zile",
+        "No flow in this period": "Niciun flux în această perioadă"
     },
     "nplurals=2; plural=(n != 1);"
 )

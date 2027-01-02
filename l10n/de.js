@@ -1892,7 +1892,12 @@ OC.L10N.register(
         "When the iteration opens": "Wann die Iteration beginnt",
         "When this close happened.": "Wann dieser Abschluss stattfand.",
         "Whether the iteration is planned, running or closed": "Ob die Iteration geplant, laufend oder abgeschlossen ist",
-        "Who closed it.": "Wer sie abgeschlossen hat."
+        "Who closed it.": "Wer sie abgeschlossen hat.",
+        "Last 14 days": "Letzte 14 Tage",
+        "Last 30 days": "Letzte 30 Tage",
+        "Last 90 days": "Letzte 90 Tage",
+        "Last 180 days": "Letzte 180 Tage",
+        "No flow in this period": "Kein Fluss in diesem Zeitraum"
     },
     "nplurals=2; plural=(n != 1);"
 )
