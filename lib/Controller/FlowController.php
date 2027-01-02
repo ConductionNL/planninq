@@ -180,10 +180,10 @@ class FlowController extends Controller {
 			return new JSONResponse(['error' => 'Portfolio not found or not accessible.'], Http::STATUS_FORBIDDEN);
 		}
 
-		$body             = $this->portfolioBody(objectService: $objectService, portfolio: $target);
-		$body['combined'] = $this->combiner->combine(projects: $this->chosenProjects(projects: $body['projects']));
+		$body     = $this->portfolioBody(objectService: $objectService, portfolio: $target);
+		$combined = $this->combiner->combine(projects: $this->chosenProjects(projects: $body['projects']));
 
-		return new JSONResponse($body);
+		return new JSONResponse($body + ['combined' => $combined]);
 	}//end combined()
 
 	/**

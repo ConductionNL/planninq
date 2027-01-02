@@ -56,33 +56,57 @@ final class PortfolioFlowCombiner
      */
     public function combine(array $projects): array
     {
-        $titles         = [];
-        $byDate         = [];
-        $finished       = [];
-        $withoutHistory = 0;
+        $all  = $this->gather(projects: $projects);
+        $days = $this->sortedDays(byDate: $all['byDate']);
+
+        return [
+            'columns'        => array_map(static fn (string $title): array => ['id' => $title, 'title' => $title], $all['titles']),
+            'days'           => $days,
+            'dates'          => array_column($days, 'date'),
+            'series'         => $this->chartSeries(titles: $all['titles'], days: $days),
+            'finished'       => $all['finished'],
+            'summary'        => $this->replay->summarise(finished: $all['finished']),
+            'withoutHistory' => $all['withoutHistory'],
+        ];
+    }//end combine()
+
+    /**
+     * The column titles, counts per date, finished tasks and tasks without history of all projects.
+     *
+     * @param array<int,array<string,mixed>> $projects Each project's flow.
+     *
+     * @return array{titles: array<int,string>, byDate: array<string,array<string,int|float>>, finished: array<int,mixed>, withoutHistory: int}
+     */
+    private function gather(array $projects): array
+    {
+        $all = ['titles' => [], 'byDate' => [], 'finished' => [], 'withoutHistory' => 0];
         foreach ($projects as $project) {
-            $titles         = $this->withTitles(titles: $titles, project: $project);
-            $byDate         = $this->addDays(byDate: $byDate, project: $project);
-            $withoutHistory += (int)($project['withoutHistory'] ?? 0);
-            array_push($finished, ...array_values((array)($project['finished'] ?? [])));
+            $all['titles']          = $this->withTitles(titles: $all['titles'], project: $project);
+            $all['byDate']          = $this->addDays(byDate: $all['byDate'], project: $project);
+            $all['withoutHistory'] += (int)($project['withoutHistory'] ?? 0);
+            array_push($all['finished'], ...array_values((array)($project['finished'] ?? [])));
         }
 
+        return $all;
+    }//end gather()
+
+    /**
+     * The counts per date as a list of days, oldest first.
+     *
+     * @param array<string,array<string,int|float>> $byDate Counts by title, per date.
+     *
+     * @return array<int,array{date: string, counts: array<string,int|float>}>
+     */
+    private function sortedDays(array $byDate): array
+    {
         ksort($byDate);
         $days = [];
         foreach ($byDate as $date => $counts) {
             $days[] = ['date' => (string)$date, 'counts' => $counts];
         }
 
-        return [
-            'columns'        => array_map(static fn (string $title): array => ['id' => $title, 'title' => $title], $titles),
-            'days'           => $days,
-            'dates'          => array_column($days, 'date'),
-            'series'         => $this->chartSeries(titles: $titles, days: $days),
-            'finished'       => $finished,
-            'summary'        => $this->replay->summarise(finished: $finished),
-            'withoutHistory' => $withoutHistory,
-        ];
-    }//end combine()
+        return $days;
+    }//end sortedDays()
 
     /**
      * The column titles so far, with those of one more project appended in the order they come.
