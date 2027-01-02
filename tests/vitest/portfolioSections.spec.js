@@ -74,4 +74,14 @@ describe('the portfolio sections', () => {
 		expect(html).not.toContain('portfolio-section-toggle')
 		expect(html).not.toContain('data-testid="portfolio-section"')
 	})
+
+	it('links a portfolio heading to its live OpenProject portfolio, by that portfolio\'s own name', async () => {
+		const linked = [{ ...groups[0], openProject: { name: 'Festival (OpenProject)', href: 'https://op.example/projects/7' } }, groups[1]]
+		const html = await render({ showHeadings: true, groups: linked })
+
+		expect(html.match(/data-testid="portfolio-openproject-link"/g)).toHaveLength(1)
+		expect(html).toContain('href="https://op.example/projects/7"')
+		expect(html).toContain('Festival (OpenProject)')
+		expect(html).toContain('rel="noopener noreferrer"')
+	})
 })

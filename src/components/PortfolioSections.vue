@@ -27,6 +27,13 @@
 						<span>{{ group.title || t('planninq', 'No portfolio') }}</span>
 						<span class="portfolio-sections__count">({{ group.projects.length }})</span>
 					</button>
+					<a
+						v-if="group.openProject"
+						class="portfolio-sections__link"
+						:href="group.openProject.href"
+						target="_blank"
+						rel="noopener noreferrer"
+						data-testid="portfolio-openproject-link">{{ group.openProject.name }}</a>
 				</h3>
 				<div v-show="!folded[group.id]" :id="`portfolio-section-${group.id}`">
 					<slot :projects="group.projects" :label="group.title || t('planninq', 'No portfolio')" />
@@ -132,6 +139,11 @@ export default {
 
 .portfolio-sections__toggle:focus-visible {
 	outline: 2px solid var(--color-primary-element);
+}
+
+.portfolio-sections__link {
+	margin-inline-start: 8px;
+	font-weight: normal;
 }
 
 .portfolio-sections__swatch {

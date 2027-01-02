@@ -18,6 +18,7 @@ import {
 	groupByPortfolio,
 	isReadOnlyFor,
 	NO_PORTFOLIO,
+	openProjectLinkOf,
 	portfolioRiskScale,
 } from '../../src/utils/portfolioGrouping.js'
 import { DEFAULT_RISK_SCALE } from '../../src/utils/riskHelpers.js'
@@ -58,7 +59,7 @@ describe('groupByPortfolio (scenario: the project list groups by portfolio)', ()
 
 	it('treats a project whose portfolio is gone as outside any portfolio', () => {
 		const groups = groupByPortfolio([{ id: '1', title: 'A', portfolio: 'gone' }], [ruimte])
-		expect(groups).toEqual([{ id: NO_PORTFOLIO, title: '', color: '', projects: [{ id: '1', title: 'A', portfolio: 'gone' }] }])
+		expect(groups).toEqual([{ id: NO_PORTFOLIO, title: '', color: '', openProject: null, projects: [{ id: '1', title: 'A', portfolio: 'gone' }] }])
 	})
 
 	it('reads a resolved portfolio reference', () => {
@@ -94,5 +95,22 @@ describe('portfolioRiskScale (scenario: a portfolio with a three-level scale)', 
 		expect(portfolioRiskScale({ portfolio: 'p-d' }, portfolios, DEFAULT_RISK_SCALE)).toEqual(three)
 		expect(portfolioRiskScale({ portfolio: 'p-r' }, portfolios, DEFAULT_RISK_SCALE)).toBe(DEFAULT_RISK_SCALE)
 		expect(portfolioRiskScale({}, portfolios, DEFAULT_RISK_SCALE)).toBe(DEFAULT_RISK_SCALE)
+	})
+})
+
+describe('openProjectLinkOf', () => {
+	it('gives the name and address of a live link only', () => {
+		const link = { name: 'Festival', href: 'https://op.example/projects/7', state: 'linked' }
+		expect(openProjectLinkOf({ openproject: link })).toEqual({ name: 'Festival', href: 'https://op.example/projects/7' })
+		expect(openProjectLinkOf({ openproject: { ...link, state: 'gone' } })).toBeNull()
+		expect(openProjectLinkOf({ openproject: { ...link, state: 'reconnect' } })).toBeNull()
+		expect(openProjectLinkOf({ openproject: { ...link, href: 'javascript:alert(1)' } })).toBeNull()
+		expect(openProjectLinkOf({})).toBeNull()
+	})
+
+	it('puts the link on the portfolio group the projects are listed under', () => {
+		const portfolios = [{ id: 'pf1', title: 'Festival', openproject: { name: 'Festival', href: 'https://op.example/projects/7', state: 'linked' } }]
+		const groups = groupByPortfolio([{ id: 'a', portfolio: 'pf1' }], portfolios)
+		expect(groups[0].openProject).toEqual({ name: 'Festival', href: 'https://op.example/projects/7' })
 	})
 })
