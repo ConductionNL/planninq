@@ -89,7 +89,7 @@ describe('component registry', () => {
 			expect(await loaded(entry)).toEqual({ name })
 			expect(entry.kind, name).toBe(SLOTS.includes(name) ? 'section' : 'page')
 		}
-		expect(Object.keys(registry)).toHaveLength(28)
+		expect(Object.keys(registry)).toHaveLength(27)
 	})
 
 	it('uses only kinds the CnAppRoot validator accepts', () => {
