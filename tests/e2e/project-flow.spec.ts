@@ -15,7 +15,9 @@
  * histories by tests/unit/Service/FlowHistoryServiceTest.php.
  */
 
-import { expect, test, type Page } from '@playwright/test'
+import type { Page } from '@playwright/test'
+
+import { expect, test } from '@playwright/test'
 import { PLANNINQ_ROOT } from './nav.ts'
 import { ADMIN_USER, adminApi, createObject, OBJECTS, removeObjects } from './portfolio-api.ts'
 
@@ -25,7 +27,7 @@ import { ADMIN_USER, adminApi, createObject, OBJECTS, removeObjects } from './po
  * @param page The page under test
  * @param choice The filter key and the visible option text
  */
-async function pickFilterOption(page: Page, choice: { filter: string; option: string }): Promise<void> {
+async function pickFilterOption(page: Page, choice: { filter: string, option: string }): Promise<void> {
 	const select = page.getByTestId(`cn-page-filter-${choice.filter}`)
 	await select.getByRole('combobox').click()
 	await page.getByRole('option', { name: choice.option }).click()
