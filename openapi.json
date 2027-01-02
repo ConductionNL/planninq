@@ -125,6 +125,57 @@
         }
     ],
     "paths": {
+        "/capacity": {
+            "get": {
+                "operationId": "capacity-report",
+                "summary": "Return the open work per person and per project",
+                "description": "Return the open work per person and per project across the active projects the caller may read, optionally narrowed to one portfolio or to chosen projects. The response is `{people, projects}`. Needs a signed-in Nextcloud user.",
+                "tags": [
+                    "capacity"
+                ],
+                "parameters": [
+                    {
+                        "name": "portfolio",
+                        "in": "query",
+                        "required": false,
+                        "description": "A portfolio id, `none` for projects without a portfolio, or empty for every project.",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "projects",
+                        "in": "query",
+                        "required": false,
+                        "description": "Comma-separated project ids; empty for every project of the portfolio.",
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "The request succeeded.",
+                        "headers": {
+                            "API-Version": {
+                                "$ref": "#/components/headers/API-Version"
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Problem401"
+                    },
+                    "500": {
+                        "$ref": "#/components/responses/Problem500"
+                    }
+                }
+            }
+        },
         "/dependencies": {
             "post": {
                 "operationId": "dependency-create",
@@ -405,6 +456,69 @@
                     },
                     "403": {
                         "$ref": "#/components/responses/Problem403"
+                    }
+                }
+            }
+        },
+        "/portfolio-flow": {
+            "get": {
+                "operationId": "flow-combined",
+                "summary": "The flow of the chosen projects of a portfolio added up, for the portfolio flow page: `GET /api/portfolio-flow?portfolio=&period=&projects=`",
+                "description": "The flow of the chosen projects of a portfolio added up, for the portfolio flow page: `GET /api/portfolio-flow?portfolio=&period=&projects=`. `period` is the number of days up to today (default 90); `projects` is a comma separated list of project ids, all when left out. Needs a signed-in Nextcloud user.",
+                "tags": [
+                    "flow"
+                ],
+                "parameters": [
+                    {
+                        "name": "portfolio",
+                        "in": "query",
+                        "required": true,
+                        "description": "The portfolio's UUID.",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "period",
+                        "in": "query",
+                        "required": false,
+                        "description": "Days up to today, at most the flow history limit.",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "projects",
+                        "in": "query",
+                        "required": false,
+                        "description": "Comma separated project ids to add up; all when left out.",
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "The request succeeded.",
+                        "headers": {
+                            "API-Version": {
+                                "$ref": "#/components/headers/API-Version"
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Problem401"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Problem403"
+                    },
+                    "400": {
+                        "$ref": "#/components/responses/Problem400"
                     }
                 }
             }

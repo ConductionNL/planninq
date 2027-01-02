@@ -30,6 +30,7 @@
         "Requested": "Anmodet",
         "Only the reporter, the project owner or an admin can delete this task.": "Kun den der oprettede den, projektejeren eller en administrator kan slette denne opgave.",
         "Copy of {title}": "Kopi af {title}",
+        "Unassigned": "Ikke tildelt",
         "My tasks": "Mine opgaver",
         "Project creation is restricted to administrators.": "Kun administratorer kan oprette projekter.",
         "Log time": "Registrer tid",

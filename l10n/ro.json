@@ -34,6 +34,7 @@
         "Requested": "Solicitat",
         "Only the reporter, the project owner or an admin can delete this task.": "Doar cel care a raportat-o, proprietarul proiectului sau un administrator poate șterge această sarcină.",
         "Copy of {title}": "Copie a {title}",
+        "Unassigned": "Neatribuite",
         "My tasks": "Sarcinile mele",
         "Project creation is restricted to administrators.": "Doar administratorii pot crea proiecte.",
         "Log time": "Înregistrați timp",

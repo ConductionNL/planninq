@@ -80,6 +80,8 @@ return \OCA\Planninq\Middleware\Support\ApiPathAliases::withVersionedAliases(\OC
     ['name' => 'timeline#forProject', 'url' => '/api/projects/{projectId}/timeline', 'verb' => 'GET', 'requirements' => ['projectId' => '[^/]+']],
     // Several projects on one axis (portfolio timeline), same RBAC-scoped read per project.
     ['name' => 'timeline#forProjects', 'url' => '/api/timeline', 'verb' => 'GET'],
+    // The capacity report in one response, for the declared Portfolio page (planninq#2063).
+    ['name' => 'capacity#index', 'url' => '/api/capacity', 'verb' => 'GET'],
     // Cumulative flow and lead/cycle time, replayed from the audit trail (portfolio-flow-reports).
     ['name' => 'flow#forProject', 'url' => '/api/projects/{projectId}/flow', 'verb' => 'GET', 'requirements' => ['projectId' => '[^/]+']],
     ['name' => 'flow#combined', 'url' => '/api/portfolio-flow', 'verb' => 'GET'],

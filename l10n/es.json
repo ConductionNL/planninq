@@ -45,6 +45,7 @@
         "Requested": "Solicitado",
         "Only the reporter, the project owner or an admin can delete this task.": "Solo quien la informó, el propietario del proyecto o un administrador puede eliminar esta tarea.",
         "Copy of {title}": "Copia de {title}",
+        "Unassigned": "Sin asignar",
         "My tasks": "Mis tareas",
         "Project creation is restricted to administrators.": "Solo los administradores pueden crear proyectos.",
         "Log time": "Registrar tiempo",

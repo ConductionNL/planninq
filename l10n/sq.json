@@ -34,6 +34,7 @@
         "Requested": "E kërkuar",
         "Only the reporter, the project owner or an admin can delete this task.": "Këtë detyrë mund ta fshijë vetëm raportuesi, pronari i projektit ose një administrator.",
         "Copy of {title}": "Kopje e {title}",
+        "Unassigned": "Pa caktuar",
         "My tasks": "Detyrat e mia",
         "Project creation is restricted to administrators.": "Projektet mund t'i krijojnë vetëm administratorët.",
         "Log time": "Regjistro kohë",

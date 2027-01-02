@@ -166,9 +166,8 @@ class FlowController extends Controller {
 	#[NoAdminRequired]
 	#[NoCSRFRequired]
 	public function combined(): JSONResponse {
-		$portfolioId = (string)$this->request->getParam('portfolio', '');
-		$days        = (int)$this->request->getParam('period', 90);
-		if ($portfolioId === '' || $days < 1 || $days > FlowHistoryService::MAX_DAYS) {
+		$target = $this->combinedTarget();
+		if ($target === null) {
 			return $this->badWindow();
 		}
 
@@ -177,27 +176,64 @@ class FlowController extends Controller {
 			return $objectService;
 		}
 
-		$end    = $this->flow->window(from: null, to: null)[1];
-		$window = $this->flow->window(from: $end->modify('-' . ($days - 1) . ' days')->format('Y-m-d'), to: null);
-		if ($window === null) {
-			return $this->badWindow();
-		}
-
-		if ($this->flow->canRead(objectService: $objectService, schema: 'projectPortfolio', id: $portfolioId) === false) {
+		if ($this->flow->canRead(objectService: $objectService, schema: 'projectPortfolio', id: $target['id']) === false) {
 			return new JSONResponse(['error' => 'Portfolio not found or not accessible.'], Http::STATUS_FORBIDDEN);
 		}
 
-		$body  = $this->portfolioBody(objectService: $objectService, portfolio: ['id' => $portfolioId, 'window' => $window]);
-		$chosen = array_filter(explode(',', (string)$this->request->getParam('projects', '')));
-		$shown  = $body['projects'];
-		if ($chosen !== []) {
-			$shown = array_values(array_filter($shown, static fn (array $project): bool => in_array($project['projectId'] ?? '', $chosen, true)));
+		return new JSONResponse($this->combinedBody(objectService: $objectService, target: $target));
+	}//end combined()
+
+	/**
+	 * The portfolio's flow with the chosen projects added up under `combined`.
+	 *
+	 * @param object                                                                         $objectService The ObjectService.
+	 * @param array{id: string, window: array{0: \DateTimeImmutable, 1: \DateTimeImmutable}} $target        The portfolio and window.
+	 *
+	 * @return array<string,mixed>
+	 */
+	private function combinedBody(object $objectService, array $target): array {
+		$body = $this->portfolioBody(objectService: $objectService, portfolio: $target);
+
+		return $body + ['combined' => $this->combiner->combine(projects: $this->chosenProjects(projects: $body['projects']))];
+	}//end combinedBody()
+
+	/**
+	 * The portfolio and the window a combined-flow request asks for, or null when either is not acceptable.
+	 *
+	 * @return array{id: string, window: array{0: \DateTimeImmutable, 1: \DateTimeImmutable}}|null
+	 */
+	private function combinedTarget(): ?array {
+		$id   = (string)$this->request->getParam('portfolio', '');
+		$days = (int)$this->request->getParam('period', 90);
+		if ($id === '' || $days < 1 || $days > FlowHistoryService::MAX_DAYS) {
+			return null;
 		}
 
-		$body['combined'] = $this->combiner->combine(projects: $shown);
+		$end    = $this->flow->window(from: null, to: null)[1];
+		$window = $this->flow->window(from: $end->modify('-' . ($days - 1) . ' days')->format('Y-m-d'), to: null);
 
-		return new JSONResponse($body);
-	}//end combined()
+		if ($window === null) {
+			return null;
+		}
+
+		return ['id' => $id, 'window' => $window];
+	}//end combinedTarget()
+
+	/**
+	 * The projects the request names in `projects` (comma separated), or all of them when it names none.
+	 *
+	 * @param array<int,array<string,mixed>> $projects The portfolio's project flows.
+	 *
+	 * @return array<int,array<string,mixed>>
+	 */
+	private function chosenProjects(array $projects): array {
+		$chosen = array_filter(explode(',', (string)$this->request->getParam('projects', '')));
+		if ($chosen === []) {
+			return $projects;
+		}
+
+		return array_values(array_filter($projects, static fn (array $project): bool => in_array($project['projectId'] ?? '', $chosen, true)));
+	}//end chosenProjects()
 
 	/**
 	 * The ObjectService and the window of a flow request, once the caller may read its project or portfolio.

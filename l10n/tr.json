@@ -33,6 +33,7 @@
         "Requested": "Talep edildi",
         "Only the reporter, the project owner or an admin can delete this task.": "Bu görevi yalnızca bildiren kişi, proje sahibi veya bir yönetici silebilir.",
         "Copy of {title}": "{title} kopyası",
+        "Unassigned": "Atanmamış",
         "My tasks": "Görevlerim",
         "Project creation is restricted to administrators.": "Proje oluşturma yöneticilerle sınırlıdır.",
         "Log time": "Süre kaydet",
