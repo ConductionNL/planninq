@@ -2,10 +2,10 @@
 
 ## 1. Schema
 - [ ] 1.1 `projectPortfolio.openproject` and `project.goals` in `lib/Settings/planninq_register.json`, mock register rows, register version bump (Enterprise)
-- [ ] 1.2 `OpenProjectLinkGuardListener` keeps both to the server actions
+- [x] 1.2 `OpenProjectLinkGuardListener` keeps both to the server actions
 
 ## 2. Server
-- [ ] 2.1 `OpenProjectLinkService` over integration_openproject (resolved by class name), `GET /api/openproject/status`, `GET /api/openproject/portfolios`, link and unlink endpoints (Enterprise)
+- [x] 2.1 `OpenProjectLinkService` over integration_openproject (resolved by class name), `GET /api/openproject/status`, `GET /api/openproject/portfolios`, link and unlink endpoints (Enterprise)
 - [ ] 2.2 `GET /api/openproject/goals`, `PUT /api/projects/{id}/goals` (Enterprise)
 - [ ] 2.3 `ProjectSummaryListener`, `OpenProjectPushQueue`, `OpenProjectPushJob`, `OpenProjectRefreshJob`, DELETE on move or delete, reconnect and gone states (Enterprise)
 

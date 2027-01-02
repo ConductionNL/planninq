@@ -3,7 +3,7 @@
   "info": {
     "title": "Planninq Register",
     "description": "Register containing all schemas for the Planninq application.",
-    "version": "0.53.0"
+    "version": "0.54.0"
   },
   "x-openregister": {
     "type": "application",
@@ -3892,7 +3892,7 @@
       "projectPortfolio": {
         "slug": "projectPortfolio",
         "icon": "FolderMultipleOutline",
-        "version": "0.1.0",
+        "version": "0.2.0",
         "title": "Portfolio",
         "description": "A group of projects run by the same people, such as a department or a programme. Its managers read every project in it.",
         "x-schema-org": "schema:Collection",
