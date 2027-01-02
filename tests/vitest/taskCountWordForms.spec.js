@@ -66,6 +66,5 @@ describe('task counts in the member warning, delete dialog and portfolio bar', (
 			.toContain("tasks: this.n('planninq', '{count} task', '{count} tasks', count, { count })")
 		expect(read('src/dialogs/ProjectDeleteDialog.vue'))
 			.toContain("n('planninq', '{count} task', '{count} tasks', taskCount, { count: taskCount })")
-		expect(read('src/views/Portfolio.vue')).toContain("t('planninq', 'Open tasks: {count}', { count: row.open })")
 	})
 })

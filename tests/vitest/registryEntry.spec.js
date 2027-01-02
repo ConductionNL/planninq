@@ -22,7 +22,6 @@ vi.mock('../../src/views/Boards.vue', () => ({ default: { name: 'Boards' } }))
 vi.mock('../../src/views/MyCalendar.vue', () => ({ default: { name: 'MyCalendar' } }))
 vi.mock('../../src/views/MyReports.vue', () => ({ default: { name: 'MyReports' } }))
 vi.mock('../../src/views/MyWork.vue', () => ({ default: { name: 'MyWork' } }))
-vi.mock('../../src/views/Portfolio.vue', () => ({ default: { name: 'Portfolio' } }))
 vi.mock('../../src/views/PortfolioFinance.vue', () => ({ default: { name: 'PortfolioFinance' } }))
 vi.mock('../../src/views/PortfolioStatus.vue', () => ({ default: { name: 'PortfolioStatus' } }))
 vi.mock('../../src/views/PortfolioTimeline.vue', () => ({ default: { name: 'PortfolioTimeline' } }))
@@ -90,7 +89,7 @@ describe('component registry', () => {
 			expect(await loaded(entry)).toEqual({ name })
 			expect(entry.kind, name).toBe(SLOTS.includes(name) ? 'section' : 'page')
 		}
-		expect(Object.keys(registry)).toHaveLength(28)
+		expect(Object.keys(registry)).toHaveLength(27)
 	})
 
 	it('uses only kinds the CnAppRoot validator accepts', () => {
