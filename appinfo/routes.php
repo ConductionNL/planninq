@@ -84,6 +84,7 @@ return \OCA\Planninq\Middleware\Support\ApiPathAliases::withVersionedAliases(\OC
     ['name' => 'capacity#index', 'url' => '/api/capacity', 'verb' => 'GET'],
     // Cumulative flow and lead/cycle time, replayed from the audit trail (portfolio-flow-reports).
     ['name' => 'flow#forProject', 'url' => '/api/projects/{projectId}/flow', 'verb' => 'GET', 'requirements' => ['projectId' => '[^/]+']],
+    ['name' => 'flow#combined', 'url' => '/api/portfolio-flow', 'verb' => 'GET'],
     ['name' => 'flow#forPortfolio', 'url' => '/api/portfolios/{portfolioId}/flow', 'verb' => 'GET', 'requirements' => ['portfolioId' => '[^/]+']],
 
     // School timetable (school-timetable-target, decision D10): signed-in users

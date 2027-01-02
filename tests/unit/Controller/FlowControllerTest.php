@@ -33,6 +33,7 @@ use OCA\OpenRegister\Db\AuditTrailMapper;
 use OCA\Planninq\Controller\FlowController;
 use OCA\Planninq\Service\FlowHistoryService;
 use OCA\Planninq\Service\FlowReplay;
+use OCA\Planninq\Service\PortfolioFlowCombiner;
 use OCP\AppFramework\Http;
 use OCP\AppFramework\Utility\ITimeFactory;
 use OCP\ICache;
@@ -116,6 +117,7 @@ class FlowControllerTest extends TestCase {
 			userSession: $session,
 			container: $container,
 			flow: new FlowHistoryService(container: $container, cacheFactory: $factory, timeFactory: $time, replay: new FlowReplay(), logger: $logger),
+			combiner: new PortfolioFlowCombiner(replay: new FlowReplay()),
 			logger: $logger,
 		);
 	}//end controller()
@@ -314,6 +316,56 @@ class FlowControllerTest extends TestCase {
 		self::assertSame(['2026-09-28', '2026-09-29'], array_column($data['projects'][0]['days'], 'date'));
 		self::assertArrayHasKey('cycle', $data['summary']);
 	}//end testAPortfolioCoversItsReadableProjectsUpTo50()
+
+	/**
+	 * The combined flow adds the portfolio's readable projects up.
+	 *
+	 * @return void
+	 */
+	public function testTheCombinedFlowAddsThePortfolioProjectsUp(): void {
+		$this->query = ['portfolio' => 'pf1', 'period' => '7'];
+		$data = $this->controller(objectService: $this->objectService(readable: ['p1', 'p2', 'secret2'], portfolios: ['p1' => 'pf1', 'p2' => 'pf1']))
+			->combined()
+			->getData();
+
+		self::assertSame(['p1', 'p2'], array_column($data['projects'], 'projectId'));
+		self::assertCount(7, $data['combined']['days']);
+		self::assertSame(count($data['projects'][0]['columns']), count($data['combined']['columns']));
+		self::assertArrayHasKey('cycle', $data['combined']['summary']);
+	}//end testTheCombinedFlowAddsThePortfolioProjectsUp()
+
+	/**
+	 * A project filter adds up only the chosen projects.
+	 *
+	 * @return void
+	 */
+	public function testTheProjectFilterLeavesOthersOutOfTheCombinedFlow(): void {
+		$this->query = ['portfolio' => 'pf1', 'period' => '3', 'projects' => 'p2'];
+		$data = $this->controller(objectService: $this->objectService(readable: ['p1', 'p2'], portfolios: ['p1' => 'pf1', 'p2' => 'pf1']))
+			->combined()
+			->getData();
+
+		self::assertCount(2, $data['projects']);
+		self::assertSame($data['projects'][1]['finished'], $data['combined']['finished']);
+		self::assertSame(count($data['projects'][1]['days']), count($data['combined']['days']));
+	}//end testTheProjectFilterLeavesOthersOutOfTheCombinedFlow()
+
+	/**
+	 * A missing portfolio or a period out of range is a 400, an unreadable portfolio a 403.
+	 *
+	 * @return void
+	 */
+	public function testTheCombinedFlowRefusesABadRequest(): void {
+		$service = $this->objectService(readable: ['p1']);
+		$this->query = [];
+		self::assertSame(Http::STATUS_BAD_REQUEST, $this->controller(objectService: $service)->combined()->getStatus());
+
+		$this->query = ['portfolio' => 'pf1', 'period' => '181'];
+		self::assertSame(Http::STATUS_BAD_REQUEST, $this->controller(objectService: $service)->combined()->getStatus());
+
+		$this->query = ['portfolio' => 'nope', 'period' => '30'];
+		self::assertSame(Http::STATUS_FORBIDDEN, $this->controller(objectService: $service)->combined()->getStatus());
+	}//end testTheCombinedFlowRefusesABadRequest()
 
 	/**
 	 * A portfolio the caller cannot read: 403.

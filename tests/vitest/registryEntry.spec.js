@@ -23,7 +23,6 @@ vi.mock('../../src/views/MyCalendar.vue', () => ({ default: { name: 'MyCalendar'
 vi.mock('../../src/views/MyReports.vue', () => ({ default: { name: 'MyReports' } }))
 vi.mock('../../src/views/MyWork.vue', () => ({ default: { name: 'MyWork' } }))
 vi.mock('../../src/views/PortfolioFinance.vue', () => ({ default: { name: 'PortfolioFinance' } }))
-vi.mock('../../src/views/PortfolioFlow.vue', () => ({ default: { name: 'PortfolioFlow' } }))
 vi.mock('../../src/views/PortfolioStatus.vue', () => ({ default: { name: 'PortfolioStatus' } }))
 vi.mock('../../src/views/PortfolioTimeline.vue', () => ({ default: { name: 'PortfolioTimeline' } }))
 vi.mock('../../src/views/ProjectBacklog.vue', () => ({ default: { name: 'ProjectBacklog' } }))

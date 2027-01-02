@@ -1924,7 +1924,11 @@
         "When the iteration opens": "Wanneer de iteratie begint",
         "When this close happened.": "Wanneer deze afsluiting plaatsvond.",
         "Whether the iteration is planned, running or closed": "Of de iteratie gepland, lopend of gesloten is",
-        "Who closed it.": "Wie hem afsloot."
+        "Who closed it.": "Wie hem afsloot.",
+        "Last 14 days": "Laatste 14 dagen",
+        "Last 30 days": "Laatste 30 dagen",
+        "Last 90 days": "Laatste 90 dagen",
+        "Last 180 days": "Laatste 180 dagen"
     },
     "plurals": {},
     "pluralForm": "nplurals=2; plural=(n != 1);"
