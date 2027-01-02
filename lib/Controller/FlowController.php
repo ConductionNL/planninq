@@ -180,11 +180,22 @@ class FlowController extends Controller {
 			return new JSONResponse(['error' => 'Portfolio not found or not accessible.'], Http::STATUS_FORBIDDEN);
 		}
 
-		$body     = $this->portfolioBody(objectService: $objectService, portfolio: $target);
-		$combined = $this->combiner->combine(projects: $this->chosenProjects(projects: $body['projects']));
-
-		return new JSONResponse($body + ['combined' => $combined]);
+		return new JSONResponse($this->combinedBody(objectService: $objectService, target: $target));
 	}//end combined()
+
+	/**
+	 * The portfolio's flow with the chosen projects added up under `combined`.
+	 *
+	 * @param object                                                                         $objectService The ObjectService.
+	 * @param array{id: string, window: array{0: \DateTimeImmutable, 1: \DateTimeImmutable}} $target        The portfolio and window.
+	 *
+	 * @return array<string,mixed>
+	 */
+	private function combinedBody(object $objectService, array $target): array {
+		$body = $this->portfolioBody(objectService: $objectService, portfolio: $target);
+
+		return $body + ['combined' => $this->combiner->combine(projects: $this->chosenProjects(projects: $body['projects']))];
+	}//end combinedBody()
 
 	/**
 	 * The portfolio and the window a combined-flow request asks for, or null when either is not acceptable.
