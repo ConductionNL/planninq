@@ -61,14 +61,7 @@ final class PortfolioFlowCombiner
         $finished       = [];
         $withoutHistory = 0;
         foreach ($projects as $project) {
-            $columns = (array)($project['columns'] ?? []);
-            foreach ($columns as $column) {
-                $title = (string)($column['title'] ?? '');
-                if (in_array($title, $titles, true) === false) {
-                    $titles[] = $title;
-                }
-            }
-
+            $titles         = $this->withTitles(titles: $titles, project: $project);
             $byDate         = $this->addDays(byDate: $byDate, project: $project);
             $withoutHistory += (int)($project['withoutHistory'] ?? 0);
             array_push($finished, ...array_values((array)($project['finished'] ?? [])));
@@ -84,18 +77,51 @@ final class PortfolioFlowCombiner
             'columns'        => array_map(static fn (string $title): array => ['id' => $title, 'title' => $title], $titles),
             'days'           => $days,
             'dates'          => array_column($days, 'date'),
-            'series'         => array_map(
-                static fn (string $title): array => [
-                    'name' => $title,
-                    'data' => array_map(static fn (array $day): int|float => ($day['counts'][$title] ?? 0), $days),
-                ],
-                $titles
-            ),
+            'series'         => $this->chartSeries(titles: $titles, days: $days),
             'finished'       => $finished,
             'summary'        => $this->replay->summarise(finished: $finished),
             'withoutHistory' => $withoutHistory,
         ];
     }//end combine()
+
+    /**
+     * The column titles so far, with those of one more project appended in the order they come.
+     *
+     * @param array<int,string>   $titles  The titles so far.
+     * @param array<string,mixed> $project One project's flow.
+     *
+     * @return array<int,string>
+     */
+    private function withTitles(array $titles, array $project): array
+    {
+        foreach ((array)($project['columns'] ?? []) as $column) {
+            $title = (string)($column['title'] ?? '');
+            if (in_array($title, $titles, true) === false) {
+                $titles[] = $title;
+            }
+        }
+
+        return $titles;
+    }//end withTitles()
+
+    /**
+     * One {name, data} per column title, with the count of each day in order.
+     *
+     * @param array<int,string>                                           $titles The column titles.
+     * @param array<int,array{date: string, counts: array<string,mixed>}> $days   The days, sorted.
+     *
+     * @return array<int,array{name: string, data: array<int,int|float>}>
+     */
+    private function chartSeries(array $titles, array $days): array
+    {
+        return array_map(
+            static fn (string $title): array => [
+                'name' => $title,
+                'data' => array_map(static fn (array $day): int|float => ($day['counts'][$title] ?? 0), $days),
+            ],
+            $titles
+        );
+    }//end chartSeries()
 
     /**
      * Add one project's daily counts to the counts per date, by column title.
