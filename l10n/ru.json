@@ -34,6 +34,7 @@
         "Requested": "Запрошен",
         "Only the reporter, the project owner or an admin can delete this task.": "Удалить эту задачу может только автор, владелец проекта или администратор.",
         "Copy of {title}": "Копия: {title}",
+        "Unassigned": "Не назначены",
         "My tasks": "Мои задачи",
         "Project creation is restricted to administrators.": "Создавать проекты могут только администраторы.",
         "Log time": "Учесть время",

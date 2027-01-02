@@ -32,6 +32,7 @@
         "Requested": "Forespurt",
         "Only the reporter, the project owner or an admin can delete this task.": "Bare den som meldte den, prosjekteieren eller en administrator kan slette denne oppgaven.",
         "Copy of {title}": "Kopi av {title}",
+        "Unassigned": "Ikke tildelt",
         "My tasks": "Mine oppgaver",
         "Project creation is restricted to administrators.": "Bare administratorer kan opprette prosjekter.",
         "Log time": "Før tid",

@@ -1912,7 +1912,12 @@
         "When the iteration opens": "Hvornår iterationen begynder",
         "When this close happened.": "Hvornår denne lukning fandt sted.",
         "Whether the iteration is planned, running or closed": "Om iterationen er planlagt, i gang eller lukket",
-        "Who closed it.": "Hvem der lukkede den."
+        "Who closed it.": "Hvem der lukkede den.",
+        "Last 14 days": "Seneste 14 dage",
+        "Last 30 days": "Seneste 30 dage",
+        "Last 90 days": "Seneste 90 dage",
+        "Last 180 days": "Seneste 180 dage",
+        "No flow in this period": "Intet flow i denne periode"
     },
     "plurals": null
 }

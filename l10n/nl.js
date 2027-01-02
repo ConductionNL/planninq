@@ -6170,7 +6170,8 @@ OC.L10N.register(
         "Last 14 days": "Laatste 14 dagen",
         "Last 30 days": "Laatste 30 dagen",
         "Last 90 days": "Laatste 90 dagen",
-        "Last 180 days": "Laatste 180 dagen"
+        "Last 180 days": "Laatste 180 dagen",
+        "No flow in this period": "Geen flow in deze periode"
     },
     "nplurals=2; plural=(n != 1);"
 )

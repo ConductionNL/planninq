@@ -1912,7 +1912,12 @@
         "When the iteration opens": "Quando a iteração começa",
         "When this close happened.": "Quando ocorreu este fecho.",
         "Whether the iteration is planned, running or closed": "Se a iteração está planeada, em curso ou fechada",
-        "Who closed it.": "Quem a fechou."
+        "Who closed it.": "Quem a fechou.",
+        "Last 14 days": "Últimos 14 dias",
+        "Last 30 days": "Últimos 30 dias",
+        "Last 90 days": "Últimos 90 dias",
+        "Last 180 days": "Últimos 180 dias",
+        "No flow in this period": "Sem fluxo neste período"
     },
     "plurals": {}
 }

@@ -42,6 +42,7 @@
         "Requested": "Angefragt",
         "Only the reporter, the project owner or an admin can delete this task.": "Nur die meldende Person, der Projektinhaber oder ein Admin kann diese Aufgabe löschen.",
         "Copy of {title}": "Kopie von {title}",
+        "Unassigned": "Nicht zugewiesen",
         "My tasks": "Meine Aufgaben",
         "Project creation is restricted to administrators.": "Nur Administratoren können Projekte anlegen.",
         "Log time": "Zeit buchen",

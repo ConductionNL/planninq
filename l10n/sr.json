@@ -34,6 +34,7 @@
         "Requested": "Затражено",
         "Only the reporter, the project owner or an admin can delete this task.": "Овај задатак може обрисати само пријавилац, власник пројекта или администратор.",
         "Copy of {title}": "Копија: {title}",
+        "Unassigned": "Недодељено",
         "My tasks": "Моји задаци",
         "Project creation is restricted to administrators.": "Пројекте могу да праве само администратори.",
         "Log time": "Упиши време",

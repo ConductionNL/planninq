@@ -1881,7 +1881,12 @@ OC.L10N.register(
         "When the iteration opens": "Wéini d'Iteratioun ufänkt",
         "When this close happened.": "Wéini dësen Ofschloss war.",
         "Whether the iteration is planned, running or closed": "Ob d'Iteratioun geplangt, amgaang oder ofgeschloss ass",
-        "Who closed it.": "Wien se ofgeschloss huet."
+        "Who closed it.": "Wien se ofgeschloss huet.",
+        "Last 14 days": "Lescht 14 Deeg",
+        "Last 30 days": "Lescht 30 Deeg",
+        "Last 90 days": "Lescht 90 Deeg",
+        "Last 180 days": "Lescht 180 Deeg",
+        "No flow in this period": "Kee Floss an dëser Period"
     },
     "nplurals=2; plural=(n != 1);"
 )

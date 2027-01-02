@@ -1881,7 +1881,12 @@ OC.L10N.register(
         "When the iteration opens": "Kada iteracija počinje",
         "When this close happened.": "Kada se desilo ovo zatvaranje.",
         "Whether the iteration is planned, running or closed": "Da li je iteracija planirana, u toku ili zatvorena",
-        "Who closed it.": "Ko ju je zatvorio."
+        "Who closed it.": "Ko ju je zatvorio.",
+        "Last 14 days": "Posljednjih 14 dana",
+        "Last 30 days": "Posljednjih 30 dana",
+        "Last 90 days": "Posljednjih 90 dana",
+        "Last 180 days": "Posljednjih 180 dana",
+        "No flow in this period": "Nema toka u ovom periodu"
     },
     "nplurals=2; plural=(n != 1);"
 )

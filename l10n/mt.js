@@ -1881,7 +1881,12 @@ OC.L10N.register(
         "When the iteration opens": "Meta tibda l-iterazzjoni",
         "When this close happened.": "Meta seħħ dan l-għeluq.",
         "Whether the iteration is planned, running or closed": "Jekk l-iterazzjoni hijiex ippjanata, għaddejja jew magħluqa",
-        "Who closed it.": "Min għalaqha."
+        "Who closed it.": "Min għalaqha.",
+        "Last 14 days": "L-aħħar 14-il jum",
+        "Last 30 days": "L-aħħar 30 jum",
+        "Last 90 days": "L-aħħar 90 jum",
+        "Last 180 days": "L-aħħar 180 jum",
+        "No flow in this period": "L-ebda fluss f'dan il-perjodu"
     },
     "nplurals=2; plural=(n != 1);"
 )

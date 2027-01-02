@@ -1912,7 +1912,12 @@
         "When the iteration opens": "Mikor kezdődik az iteráció",
         "When this close happened.": "Mikor történt ez a lezárás.",
         "Whether the iteration is planned, running or closed": "Az iteráció tervezett, folyamatban lévő vagy lezárt",
-        "Who closed it.": "Ki zárta le."
+        "Who closed it.": "Ki zárta le.",
+        "Last 14 days": "Utolsó 14 nap",
+        "Last 30 days": "Utolsó 30 nap",
+        "Last 90 days": "Utolsó 90 nap",
+        "Last 180 days": "Utolsó 180 nap",
+        "No flow in this period": "Ebben az időszakban nincs áramlás"
     },
     "plurals": null
 }
