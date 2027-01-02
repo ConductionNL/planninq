@@ -27,6 +27,9 @@ declare(strict_types=1);
 
 namespace OCA\Planninq\Tests\Unit\Service;
 
+use OCA\OpenRegister\Db\ObjectEntity;
+use OCA\OpenRegister\Service\File\FileTarget;
+use OCA\OpenRegister\Service\File\FileUpload;
 use OCA\Planninq\Exception\CaseHandoverException;
 use OCA\Planninq\Service\CaseHandoverService;
 use OCP\App\IAppManager;
@@ -139,7 +142,7 @@ final class CaseHandoverGoldenTest extends TestCase {
 	 * @return object
 	 */
 	private static function entity(string $uuid, array $data): object {
-		return new class($uuid, $data) {
+		return new class($uuid, $data) extends ObjectEntity {
 			/**
 			 * @param string              $uuid The object id.
 			 * @param array<string,mixed> $data The object data.
@@ -318,8 +321,9 @@ final class CaseHandoverGoldenTest extends TestCase {
 			 *
 			 * @return object
 			 */
-			public function addFile(mixed ...$args): object {
-				$this->calls[] = ['addFile', $args['objectEntity']->uuid, $args['fileName'], $args['content']];
+			public function addFile(FileTarget $target, FileUpload $upload): object {
+				$args          = ['fileName' => $upload->fileName, 'content' => $upload->content];
+				$this->calls[] = ['addFile', $target->object->getUuid(), $args['fileName'], $args['content']];
 				if (in_array($args['fileName'], $this->setup['failWrite'], true) === true) {
 					throw new \RuntimeException('disk full');
 				}

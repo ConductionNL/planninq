@@ -13,6 +13,9 @@ declare(strict_types=1);
 
 namespace Unit\Service;
 
+use OCA\OpenRegister\Db\ObjectEntity;
+use OCA\OpenRegister\Service\File\FileTarget;
+use OCA\OpenRegister\Service\File\FileUpload;
 use OCA\Planninq\Service\CaseHandoverService;
 use OCP\App\IAppManager;
 use OCP\Files\File;
@@ -37,7 +40,7 @@ class CaseHandoverCopyTest extends TestCase {
 	 * @return object The entity.
 	 */
 	private function entity(array $data, string $uuid): object {
-		return new class ($data, $uuid) {
+		return new class ($data, $uuid) extends ObjectEntity {
 
 			public function __construct(private array $data, private string $uuid) {
 			}
@@ -135,7 +138,9 @@ class CaseHandoverCopyTest extends TestCase {
 				return null;
 			}
 
-			public function addFile(object $objectEntity, string $fileName, string $content): object {
+			public function addFile(FileTarget $target, FileUpload $upload): object {
+				$fileName = $upload->fileName;
+				$content  = (string)$upload->content;
 				if (in_array($fileName, $this->failing, true) === true) {
 					throw new RuntimeException('disk full');
 				}

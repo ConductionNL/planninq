@@ -28,6 +28,8 @@ declare(strict_types=1);
 namespace OCA\Planninq\Tests\Unit\Support;
 
 use OCA\OpenRegister\Db\ObjectEntity;
+use OCA\OpenRegister\Service\File\FileTarget;
+use OCA\OpenRegister\Service\File\FileUpload;
 use OCP\Files\File;
 
 /**
@@ -122,18 +124,17 @@ class FileServiceDouble {
 	}//end getFile()
 
 	/**
-	 * Add a file to an object.
+	 * Add a file to an object, in the typed form OpenRegister keeps.
 	 *
-	 * @param ObjectEntity|string $objectEntity The object.
-	 * @param string              $fileName     The name.
-	 * @param mixed               $content      The bytes.
-	 * @param bool                $share        Ignored.
-	 * @param array<int,string>   $tags         Ignored.
+	 * @param FileTarget $target The object.
+	 * @param FileUpload $upload The name and the bytes; the share flag and tags are ignored.
 	 *
 	 * @return File
 	 */
-	public function addFile(ObjectEntity|string $objectEntity, string $fileName, mixed $content, bool $share = false, array $tags = []): File {
-		$uuid = $this->uuid(object: $objectEntity);
+	public function addFile(FileTarget $target, FileUpload $upload): File {
+		$uuid     = $this->uuid(object: $target->object);
+		$fileName = $upload->fileName;
+		$content  = $upload->content;
 		if (isset($this->files[$uuid][$fileName]) === true) {
 			throw new \RuntimeException('File already exists: ' . $fileName);
 		}
