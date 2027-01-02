@@ -1912,7 +1912,15 @@
         "When the iteration opens": "Kur hapet iteracioni",
         "When this close happened.": "Kur ndodhi kjo mbyllje.",
         "Whether the iteration is planned, running or closed": "Nëse iteracioni është i planifikuar, në vazhdim apo i mbyllur",
-        "Who closed it.": "Kush e mbylli."
+        "Who closed it.": "Kush e mbylli.",
+        "OpenProject": "OpenProject",
+        "Link each portfolio to a portfolio or programme in OpenProject, so its projects can be steered there.": "Lidhni çdo portofol me një portofol ose program në OpenProject, që projektet e tij të drejtohen atje.",
+        "Connect your OpenProject account in the OpenProject integration first.": "Lidhni fillimisht llogarinë tuaj OpenProject në integrimin OpenProject.",
+        "Open in OpenProject": "Hape në OpenProject",
+        "Reconnect needed: {name} must connect their OpenProject account again.": "Kërkohet rilidhje: {name} duhet të lidhë sërish llogarinë e vet OpenProject.",
+        "The linked OpenProject portfolio no longer exists.": "Portofoli i lidhur OpenProject nuk ekziston më.",
+        "Link to an OpenProject portfolio": "Lidh me një portofol OpenProject",
+        "Could not save the link. Please try again.": "Lidhja nuk mund të ruhej. Provoni përsëri."
     },
     "plurals": {}
 }

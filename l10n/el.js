@@ -1881,7 +1881,15 @@ OC.L10N.register(
         "When the iteration opens": "Πότε ανοίγει η επανάληψη",
         "When this close happened.": "Πότε έγινε αυτό το κλείσιμο.",
         "Whether the iteration is planned, running or closed": "Αν η επανάληψη είναι προγραμματισμένη, σε εξέλιξη ή κλειστή",
-        "Who closed it.": "Ποιος την έκλεισε."
+        "Who closed it.": "Ποιος την έκλεισε.",
+        "OpenProject": "OpenProject",
+        "Link each portfolio to a portfolio or programme in OpenProject, so its projects can be steered there.": "Συνδέστε κάθε χαρτοφυλάκιο με ένα χαρτοφυλάκιο ή πρόγραμμα στο OpenProject, ώστε τα έργα του να κατευθύνονται εκεί.",
+        "Connect your OpenProject account in the OpenProject integration first.": "Συνδέστε πρώτα τον λογαριασμό σας OpenProject στην ενσωμάτωση OpenProject.",
+        "Open in OpenProject": "Άνοιγμα στο OpenProject",
+        "Reconnect needed: {name} must connect their OpenProject account again.": "Απαιτείται επανασύνδεση: ο/η {name} πρέπει να συνδέσει ξανά τον λογαριασμό OpenProject.",
+        "The linked OpenProject portfolio no longer exists.": "Το συνδεδεμένο χαρτοφυλάκιο OpenProject δεν υπάρχει πλέον.",
+        "Link to an OpenProject portfolio": "Σύνδεση με χαρτοφυλάκιο OpenProject",
+        "Could not save the link. Please try again.": "Δεν ήταν δυνατή η αποθήκευση της σύνδεσης. Δοκιμάστε ξανά."
     },
     "nplurals=2; plural=(n != 1);"
 )

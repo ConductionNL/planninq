@@ -7,6 +7,7 @@
  * SPDX-FileCopyrightText: 2026 Conduction B.V.
  */
 
+import { safeHref } from './openProjectLink.js'
 import { projectRole } from './projectRole.js'
 import { parseRiskScale } from './riskHelpers.js'
 
@@ -64,6 +65,24 @@ export function sortPortfolios(portfolios = []) {
 }
 
 /**
+ * The OpenProject portfolio a portfolio is linked to, for its heading link; null
+ * unless the link is live and carries an http(s) address.
+ *
+ * @param {object} portfolio A portfolio
+ * @return {{name: string, href: string}|null}
+ *
+ * @spec openspec/changes/openproject-portfoliq-link/tasks.md#task-3.1
+ */
+export function openProjectLinkOf(portfolio) {
+	const link = portfolio?.openproject
+	const href = safeHref(link?.href)
+	if (link?.state !== 'linked' || href === '') {
+		return null
+	}
+	return { name: String(link.name ?? ''), href }
+}
+
+/**
  * Projects grouped by portfolio: portfolios by `order` then title, each with
  * its projects in the order given, and the projects outside any known
  * portfolio last. Portfolios without a visible project are left out.
@@ -75,8 +94,8 @@ export function sortPortfolios(portfolios = []) {
  * @spec openspec/changes/projects-grouping-hierarchy-fields/tasks.md#task-1.2
  */
 export function groupByPortfolio(projects = [], portfolios = []) {
-	const groups = new Map(sortPortfolios(portfolios).map((p) => [String(p.id), { id: String(p.id), title: String(p.title ?? ''), color: String(p.color ?? ''), projects: [] }]))
-	const none = { id: NO_PORTFOLIO, title: '', color: '', projects: [] }
+	const groups = new Map(sortPortfolios(portfolios).map((p) => [String(p.id), { id: String(p.id), title: String(p.title ?? ''), color: String(p.color ?? ''), openProject: openProjectLinkOf(p), projects: [] }]))
+	const none = { id: NO_PORTFOLIO, title: '', color: '', openProject: null, projects: [] }
 	for (const project of projects || []) {
 		const group = groups.get(portfolioIdOf(project)) || none
 		group.projects.push(project)

@@ -6039,7 +6039,15 @@ OC.L10N.register(
         "When the iteration opens": "Wanneer de iteratie begint",
         "When this close happened.": "Wanneer deze afsluiting plaatsvond.",
         "Whether the iteration is planned, running or closed": "Of de iteratie gepland, lopend of gesloten is",
-        "Who closed it.": "Wie hem afsloot."
+        "Who closed it.": "Wie hem afsloot.",
+        "OpenProject": "OpenProject",
+        "Link each portfolio to a portfolio or programme in OpenProject, so its projects can be steered there.": "Koppel elk portfolio aan een portfolio of programma in OpenProject, zodat de projecten daar gestuurd kunnen worden.",
+        "Connect your OpenProject account in the OpenProject integration first.": "Verbind eerst uw OpenProject-account in de OpenProject-integratie.",
+        "Open in OpenProject": "Openen in OpenProject",
+        "Reconnect needed: {name} must connect their OpenProject account again.": "Opnieuw verbinden nodig: {name} moet het OpenProject-account opnieuw verbinden.",
+        "The linked OpenProject portfolio no longer exists.": "Het gekoppelde OpenProject-portfolio bestaat niet meer.",
+        "Link to an OpenProject portfolio": "Koppelen aan een OpenProject-portfolio",
+        "Could not save the link. Please try again.": "Kon de koppeling niet opslaan. Probeer het opnieuw."
     },
     "nplurals=2; plural=(n != 1);"
 )

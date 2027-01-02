@@ -34,6 +34,7 @@
         "Requested": "Αιτήθηκε",
         "Only the reporter, the project owner or an admin can delete this task.": "Μόνο ο αναφέρων, ο κάτοχος του έργου ή ένας διαχειριστής μπορεί να διαγράψει αυτή την εργασία.",
         "Copy of {title}": "Αντίγραφο της {title}",
+        "Unassigned": "Χωρίς ανάθεση",
         "My tasks": "Οι εργασίες μου",
         "Project creation is restricted to administrators.": "Μόνο οι διαχειριστές μπορούν να δημιουργούν έργα.",
         "Log time": "Καταγραφή χρόνου",

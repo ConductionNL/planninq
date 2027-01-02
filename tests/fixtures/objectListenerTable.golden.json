@@ -18,6 +18,15 @@
                 "schemas": [
                     "task"
                 ]
+            },
+            {
+                "listener": "OCA\\Planninq\\Listener\\OpenProjectLinkGuardListener",
+                "registers": [
+                    "planninq"
+                ],
+                "schemas": [
+                    "projectPortfolio"
+                ]
             }
         ],
         "OCA\\OpenRegister\\Event\\ObjectDeletingEvent": [
@@ -59,6 +68,15 @@
                 ],
                 "schemas": [
                     "task"
+                ]
+            },
+            {
+                "listener": "OCA\\Planninq\\Listener\\OpenProjectLinkGuardListener",
+                "registers": [
+                    "planninq"
+                ],
+                "schemas": [
+                    "projectPortfolio"
                 ]
             }
         ]
@@ -618,6 +636,15 @@
                 ]
             },
             {
+                "listener": "OCA\\Planninq\\Listener\\OpenProjectLinkGuardListener",
+                "registers": [
+                    "planninq"
+                ],
+                "schemas": [
+                    "projectPortfolio"
+                ]
+            },
+            {
                 "listener": "OCA\\Planninq\\Listener\\ProjectMemberAccessListener",
                 "registers": [
                     "planninq"
@@ -940,6 +967,15 @@
                 ]
             },
             {
+                "listener": "OCA\\Planninq\\Listener\\OpenProjectLinkGuardListener",
+                "registers": [
+                    "planninq"
+                ],
+                "schemas": [
+                    "projectPortfolio"
+                ]
+            },
+            {
                 "listener": "OCA\\Planninq\\Listener\\ProjectMemberAccessListener",
                 "registers": [
                     "planninq"
@@ -1169,6 +1205,15 @@
                 ],
                 "schemas": [
                     "task"
+                ]
+            },
+            {
+                "listener": "OCA\\Planninq\\Listener\\OpenProjectLinkGuardListener",
+                "registers": [
+                    "planninq"
+                ],
+                "schemas": [
+                    "projectPortfolio"
                 ]
             },
             {
@@ -1536,6 +1581,15 @@
                 ],
                 "schemas": [
                     "task"
+                ]
+            },
+            {
+                "listener": "OCA\\Planninq\\Listener\\OpenProjectLinkGuardListener",
+                "registers": [
+                    "planninq"
+                ],
+                "schemas": [
+                    "projectPortfolio"
                 ]
             },
             {

@@ -1881,7 +1881,15 @@ OC.L10N.register(
         "When the iteration opens": "Kiedy iteracja się zaczyna",
         "When this close happened.": "Kiedy nastąpiło to zamknięcie.",
         "Whether the iteration is planned, running or closed": "Czy iteracja jest zaplanowana, trwa czy jest zamknięta",
-        "Who closed it.": "Kto ją zamknął."
+        "Who closed it.": "Kto ją zamknął.",
+        "OpenProject": "OpenProject",
+        "Link each portfolio to a portfolio or programme in OpenProject, so its projects can be steered there.": "Połącz każde portfolio z portfolio lub programem w OpenProject, aby jego projekty mogły być tam sterowane.",
+        "Connect your OpenProject account in the OpenProject integration first.": "Najpierw połącz swoje konto OpenProject w integracji OpenProject.",
+        "Open in OpenProject": "Otwórz w OpenProject",
+        "Reconnect needed: {name} must connect their OpenProject account again.": "Wymagane ponowne połączenie: {name} musi ponownie połączyć swoje konto OpenProject.",
+        "The linked OpenProject portfolio no longer exists.": "Połączone portfolio OpenProject już nie istnieje.",
+        "Link to an OpenProject portfolio": "Połącz z portfolio OpenProject",
+        "Could not save the link. Please try again.": "Nie udało się zapisać połączenia. Spróbuj ponownie."
     },
     "nplurals=2; plural=(n != 1);"
 )

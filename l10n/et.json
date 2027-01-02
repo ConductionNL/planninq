@@ -33,6 +33,7 @@
         "Requested": "Taotletud",
         "Only the reporter, the project owner or an admin can delete this task.": "Seda ülesannet saab kustutada ainult teataja, projekti omanik või administraator.",
         "Copy of {title}": "Koopia: {title}",
+        "Unassigned": "Määramata",
         "My tasks": "Minu ülesanded",
         "Project creation is restricted to administrators.": "Projekte saavad luua ainult administraatorid.",
         "Log time": "Kirjuta aega",

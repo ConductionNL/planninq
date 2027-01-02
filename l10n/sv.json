@@ -30,6 +30,7 @@
         "Requested": "Begärd",
         "Only the reporter, the project owner or an admin can delete this task.": "Endast rapportören, projektägaren eller en administratör kan ta bort den här uppgiften.",
         "Copy of {title}": "Kopia av {title}",
+        "Unassigned": "Ej tilldelade",
         "My tasks": "Mina uppgifter",
         "Project creation is restricted to administrators.": "Endast administratörer kan skapa projekt.",
         "Log time": "Registrera tid",

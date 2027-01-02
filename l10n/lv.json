@@ -34,6 +34,7 @@
         "Requested": "Pieprasīts",
         "Only the reporter, the project owner or an admin can delete this task.": "Šo uzdevumu var dzēst tikai ziņotājs, projekta īpašnieks vai administrators.",
         "Copy of {title}": "Kopija: {title}",
+        "Unassigned": "Nepiešķirti",
         "My tasks": "Mani uzdevumi",
         "Project creation is restricted to administrators.": "Projektus var veidot tikai administratori.",
         "Log time": "Reģistrēt laiku",

@@ -1927,7 +1927,15 @@
         "When the iteration opens": "Када итерација почиње",
         "When this close happened.": "Када се догодило ово затварање.",
         "Whether the iteration is planned, running or closed": "Да ли је итерација планирана, у току или затворена",
-        "Who closed it.": "Ко ју је затворио."
+        "Who closed it.": "Ко ју је затворио.",
+        "OpenProject": "OpenProject",
+        "Link each portfolio to a portfolio or programme in OpenProject, so its projects can be steered there.": "Повежите сваки портфолио са портфолиом или програмом у OpenProject-у, како би се његови пројекти могли тамо водити.",
+        "Connect your OpenProject account in the OpenProject integration first.": "Прво повежите свој OpenProject налог у OpenProject интеграцији.",
+        "Open in OpenProject": "Отвори у OpenProject-у",
+        "Reconnect needed: {name} must connect their OpenProject account again.": "Потребно је поновно повезивање: {name} мора поново да повеже свој OpenProject налог.",
+        "The linked OpenProject portfolio no longer exists.": "Повезани OpenProject портфолио више не постоји.",
+        "Link to an OpenProject portfolio": "Повежи са OpenProject портфолиом",
+        "Could not save the link. Please try again.": "Веза није могла да се сачува. Покушајте поново."
     },
     "plurals": null
 }

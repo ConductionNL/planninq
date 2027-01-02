@@ -138,10 +138,11 @@ namespace OCA\Planninq\Tests\Unit\AppInfo {
 
 			$guard      = 'OCA\\Planninq\\Listener\\TaskReporterGuardListener';
 			$references = 'OCA\\Planninq\\Listener\\TaskReferenceGuardListener';
+			$linkGuard  = 'OCA\\Planninq\\Listener\\OpenProjectLinkGuardListener';
 			self::assertSame(
 				[
-					'ObjectCreatingEvent' => [[$guard, ['task']], [$references, ['task']]],
-					'ObjectUpdatingEvent' => [[$guard, ['task']], [$references, ['task']]],
+					'ObjectCreatingEvent' => [[$guard, ['task']], [$references, ['task']], [$linkGuard, ['projectPortfolio']]],
+					'ObjectUpdatingEvent' => [[$guard, ['task']], [$references, ['task']], [$linkGuard, ['projectPortfolio']]],
 					'ObjectDeletingEvent' => [[$guard, ['task']]],
 					'ObjectLeavingEvent' => [[$guard, ['task']]],
 				],

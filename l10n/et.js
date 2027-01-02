@@ -1881,7 +1881,15 @@ OC.L10N.register(
         "When the iteration opens": "Millal iteratsioon algab",
         "When this close happened.": "Millal see sulgemine toimus.",
         "Whether the iteration is planned, running or closed": "Kas iteratsioon on planeeritud, käimas või suletud",
-        "Who closed it.": "Kes selle sulges."
+        "Who closed it.": "Kes selle sulges.",
+        "OpenProject": "OpenProject",
+        "Link each portfolio to a portfolio or programme in OpenProject, so its projects can be steered there.": "Seo iga portfell OpenProjecti portfelli või programmiga, et selle projekte saaks seal juhtida.",
+        "Connect your OpenProject account in the OpenProject integration first.": "Ühenda esmalt oma OpenProjecti konto OpenProjecti integratsioonis.",
+        "Open in OpenProject": "Ava OpenProjectis",
+        "Reconnect needed: {name} must connect their OpenProject account again.": "Vaja on uuesti ühendada: {name} peab oma OpenProjecti konto uuesti ühendama.",
+        "The linked OpenProject portfolio no longer exists.": "Seotud OpenProjecti portfelli enam ei ole.",
+        "Link to an OpenProject portfolio": "Seo OpenProjecti portfelliga",
+        "Could not save the link. Please try again.": "Seost ei õnnestunud salvestada. Proovi uuesti."
     },
     "nplurals=2; plural=(n != 1);"
 )

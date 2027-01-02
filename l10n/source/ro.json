@@ -1927,7 +1927,15 @@
         "When the iteration opens": "Când începe iterația",
         "When this close happened.": "Când a avut loc această închidere.",
         "Whether the iteration is planned, running or closed": "Dacă iterația este planificată, în desfășurare sau închisă",
-        "Who closed it.": "Cine a închis-o."
+        "Who closed it.": "Cine a închis-o.",
+        "OpenProject": "OpenProject",
+        "Link each portfolio to a portfolio or programme in OpenProject, so its projects can be steered there.": "Legați fiecare portofoliu de un portofoliu sau program din OpenProject, astfel încât proiectele sale să fie coordonate acolo.",
+        "Connect your OpenProject account in the OpenProject integration first.": "Conectați mai întâi contul OpenProject în integrarea OpenProject.",
+        "Open in OpenProject": "Deschide în OpenProject",
+        "Reconnect needed: {name} must connect their OpenProject account again.": "Este necesară reconectarea: {name} trebuie să își conecteze din nou contul OpenProject.",
+        "The linked OpenProject portfolio no longer exists.": "Portofoliul OpenProject legat nu mai există.",
+        "Link to an OpenProject portfolio": "Leagă de un portofoliu OpenProject",
+        "Could not save the link. Please try again.": "Legătura nu a putut fi salvată. Încercați din nou."
     },
     "plurals": {}
 }

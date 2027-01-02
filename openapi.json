@@ -122,6 +122,10 @@
         {
             "name": "iteration",
             "description": "Iteration (sprint) actions done on the server."
+        },
+        {
+            "name": "open-project",
+            "description": "Link planninq portfolios to portfolios and programmes in OpenProject, through integration_openproject."
         }
     ],
     "paths": {
@@ -2804,6 +2808,173 @@
                     },
                     "401": {
                         "$ref": "#/components/responses/Problem401"
+                    }
+                }
+            }
+        },
+        "/openproject/status": {
+            "get": {
+                "operationId": "open-project-status",
+                "summary": "Whether the OpenProject link can work for the caller",
+                "description": "Whether the OpenProject link can work for the caller: `available` (integration_openproject is installed), `connected` (the caller connected their OpenProject account) and `reason`. Needs a signed-in Nextcloud user.",
+                "tags": [
+                    "open-project"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "The request succeeded.",
+                        "headers": {
+                            "API-Version": {
+                                "$ref": "#/components/headers/API-Version"
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Problem401"
+                    }
+                }
+            }
+        },
+        "/openproject/portfolios": {
+            "get": {
+                "operationId": "open-project-portfolios",
+                "summary": "The OpenProject portfolios and programmes the admin sees",
+                "description": "The OpenProject portfolios and programmes the admin sees, for the link picker: `{portfolios: [{projectId, name, type}]}`. Admin only.",
+                "tags": [
+                    "open-project"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "The request succeeded.",
+                        "headers": {
+                            "API-Version": {
+                                "$ref": "#/components/headers/API-Version"
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Problem401"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Problem403"
+                    }
+                }
+            }
+        },
+        "/portfolios/{id}/openproject-link": {
+            "post": {
+                "operationId": "open-project-link",
+                "summary": "Link a planninq portfolio to an OpenProject portfolio",
+                "description": "Link a planninq portfolio to an OpenProject portfolio or programme the admin sees. The name is taken from OpenProject's own list, never from the request. Answers `{openproject}`, the stored link. Admin only.",
+                "tags": [
+                    "open-project"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "description": "The planninq portfolio's UUID.",
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "projectId": {
+                                        "type": "integer",
+                                        "description": "The OpenProject portfolio or programme."
+                                    }
+                                },
+                                "required": [
+                                    "projectId"
+                                ],
+                                "additionalProperties": false
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "The request succeeded.",
+                        "headers": {
+                            "API-Version": {
+                                "$ref": "#/components/headers/API-Version"
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Problem401"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Problem403"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/Problem404"
+                    }
+                }
+            },
+            "delete": {
+                "operationId": "open-project-unlink",
+                "summary": "Remove the OpenProject link of a planninq portfolio",
+                "description": "Remove the OpenProject link of a planninq portfolio. Answers `{openproject: null}`. Admin only.",
+                "tags": [
+                    "open-project"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "description": "The planninq portfolio's UUID.",
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "The request succeeded.",
+                        "headers": {
+                            "API-Version": {
+                                "$ref": "#/components/headers/API-Version"
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Problem401"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Problem403"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/Problem404"
                     }
                 }
             }

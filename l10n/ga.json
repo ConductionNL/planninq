@@ -34,6 +34,7 @@
         "Requested": "Iarrtha",
         "Only the reporter, the project owner or an admin can delete this task.": "Ní féidir ach leis an tuairisceoir, le húinéir an tionscadail nó le riarthóir an tasc seo a scriosadh.",
         "Copy of {title}": "Cóip de {title}",
+        "Unassigned": "Gan sannadh",
         "My tasks": "Mo thascanna",
         "Project creation is restricted to administrators.": "Ní féidir ach le riarthóirí tionscadail a chruthú.",
         "Log time": "Logáil am",

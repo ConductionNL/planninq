@@ -356,6 +356,7 @@
 		<WorkingCalendarSettings v-if="shows('working-days')" />
 
 		<RetentionSettings v-if="shows('general')" />
+		<OpenProjectLinkSettings v-if="shows('general')" />
 
 		<WorkflowSettings v-if="shows('general')" />
 
@@ -448,6 +449,7 @@ import { NcButton, NcCheckboxRadioSwitch, NcLoadingIcon, NcSelect } from '@nextc
 import BoardImportSettings from '../../components/BoardImportSettings.vue'
 import CodeForgeSettings from '../../components/CodeForgeSettings.vue'
 import MailIntakeSettings from '../../components/MailIntakeSettings.vue'
+import OpenProjectLinkSettings from '../../components/OpenProjectLinkSettings.vue'
 import RetentionSettings from '../../components/RetentionSettings.vue'
 import WorkflowSettings from '../../components/WorkflowSettings.vue'
 import WorkingCalendarSettings from '../../components/WorkingCalendarSettings.vue'
@@ -545,6 +547,7 @@ export default {
 		BoardImportSettings,
 		CodeForgeSettings,
 		MailIntakeSettings,
+		OpenProjectLinkSettings,
 		RetentionSettings,
 		WorkingCalendarSettings,
 		WorkflowSettings,

@@ -1881,7 +1881,15 @@ OC.L10N.register(
         "When the iteration opens": "Cathain a osclaíonn an t-atriall",
         "When this close happened.": "Cathain a tharla an dúnadh seo.",
         "Whether the iteration is planned, running or closed": "Cibé an bhfuil an t-atriall pleanáilte, ar siúl nó dúnta",
-        "Who closed it.": "Cé a dhún é."
+        "Who closed it.": "Cé a dhún é.",
+        "OpenProject": "OpenProject",
+        "Link each portfolio to a portfolio or programme in OpenProject, so its projects can be steered there.": "Nasc gach punann le punann nó clár in OpenProject, ionas gur féidir a tionscadail a stiúradh ansin.",
+        "Connect your OpenProject account in the OpenProject integration first.": "Ceangail do chuntas OpenProject sa chomhtháthú OpenProject ar dtús.",
+        "Open in OpenProject": "Oscail in OpenProject",
+        "Reconnect needed: {name} must connect their OpenProject account again.": "Athcheangal ag teastáil: caithfidh {name} a c(h)untas OpenProject a cheangal arís.",
+        "The linked OpenProject portfolio no longer exists.": "Níl an phunann OpenProject nasctha ann a thuilleadh.",
+        "Link to an OpenProject portfolio": "Nasc le punann OpenProject",
+        "Could not save the link. Please try again.": "Níorbh fhéidir an nasc a shábháil. Bain triail eile as."
     },
     "nplurals=2; plural=(n != 1);"
 )

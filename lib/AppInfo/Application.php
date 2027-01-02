@@ -537,6 +537,8 @@ class Application extends App implements IBootstrap {
 		[['ObjectCreatingEvent', 'ObjectUpdatingEvent', 'ObjectDeletingEvent', 'ObjectLeavingEvent'], ['TaskReporterGuardListener' => ['task']]],
 		// A task's epic, parent, column, release, phase and people stay inside its project.
 		[['ObjectCreatingEvent', 'ObjectUpdatingEvent'], ['TaskReferenceGuardListener' => ['task']]],
+		// A portfolio's OpenProject link is written only by the admin's link actions (openproject-portfoliq-link).
+		[['ObjectCreatingEvent', 'ObjectUpdatingEvent'], ['OpenProjectLinkGuardListener' => ['projectPortfolio']]],
 	];
 
 	/**

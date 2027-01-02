@@ -1912,7 +1912,15 @@
         "When the iteration opens": "Cura che l'iteraziun cumenza",
         "When this close happened.": "Cura che questa serrada è stada.",
         "Whether the iteration is planned, running or closed": "Sche l'iteraziun è planisada, en curs u serrada",
-        "Who closed it.": "Tgi che l'ha serrada."
+        "Who closed it.": "Tgi che l'ha serrada.",
+        "OpenProject": "OpenProject",
+        "Link each portfolio to a portfolio or programme in OpenProject, so its projects can be steered there.": "Collian mintga portfolio cun in portfolio u program en OpenProject, uschia ch'ils projects pon vegnir manads là.",
+        "Connect your OpenProject account in the OpenProject integration first.": "Colliai l'emprim voss conto dad OpenProject en l'integraziun dad OpenProject.",
+        "Open in OpenProject": "Avrir en OpenProject",
+        "Reconnect needed: {name} must connect their OpenProject account again.": "Necessari da colliar danovamain: {name} sto colliar danovamain ses conto dad OpenProject.",
+        "The linked OpenProject portfolio no longer exists.": "Il portfolio dad OpenProject collià n'exista betg pli.",
+        "Link to an OpenProject portfolio": "Colliar cun in portfolio dad OpenProject",
+        "Could not save the link. Please try again.": "Impussibel da memorisar la colliaziun. Empruvai anc ina giada."
     },
     "plurals": null
 }

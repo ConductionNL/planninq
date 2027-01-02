@@ -1881,7 +1881,15 @@ OC.L10N.register(
         "When the iteration opens": "Yineleme ne zaman açılır",
         "When this close happened.": "Bu kapanış ne zaman oldu.",
         "Whether the iteration is planned, running or closed": "Yineleme planlanmış, sürmekte veya kapalı mı",
-        "Who closed it.": "Kimin kapattığı."
+        "Who closed it.": "Kimin kapattığı.",
+        "OpenProject": "OpenProject",
+        "Link each portfolio to a portfolio or programme in OpenProject, so its projects can be steered there.": "Her portföyü OpenProject'teki bir portföy veya programa bağlayın, böylece projeleri orada yönetilebilir.",
+        "Connect your OpenProject account in the OpenProject integration first.": "Önce OpenProject hesabınızı OpenProject entegrasyonunda bağlayın.",
+        "Open in OpenProject": "OpenProject'te aç",
+        "Reconnect needed: {name} must connect their OpenProject account again.": "Yeniden bağlantı gerekli: {name} OpenProject hesabını yeniden bağlamalıdır.",
+        "The linked OpenProject portfolio no longer exists.": "Bağlı OpenProject portföyü artık mevcut değil.",
+        "Link to an OpenProject portfolio": "Bir OpenProject portföyüne bağla",
+        "Could not save the link. Please try again.": "Bağlantı kaydedilemedi. Lütfen yeniden deneyin."
     },
     "nplurals=2; plural=(n != 1);"
 )
