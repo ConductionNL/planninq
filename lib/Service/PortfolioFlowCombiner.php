@@ -49,7 +49,7 @@ final class PortfolioFlowCombiner
      *
      * @param array<int,array<string,mixed>> $projects Each project's flow: columns, days, finished, withoutHistory.
      *
-     * @return array<string,mixed> columns (by title), days (date, counts), finished, summary, withoutHistory.
+     * @return array<string,mixed> columns (by title), days (date, counts), dates and series (one {name, data} per column, for a chart), finished, summary, withoutHistory.
      *
      * @spec openspec/changes/declarative-pages-g3-2-portfolio-flow/specs/flow-metrics/spec.md#scenario-the-endpoint-adds-the-projects-flow-up
      */
@@ -82,6 +82,14 @@ final class PortfolioFlowCombiner
         return [
             'columns'        => array_map(static fn (string $title): array => ['id' => $title, 'title' => $title], $titles),
             'days'           => $days,
+            'dates'          => array_column($days, 'date'),
+            'series'         => array_map(
+                static fn (string $title): array => [
+                    'name' => $title,
+                    'data' => array_map(static fn (array $day): int|float => ($day['counts'][$title] ?? 0), $days),
+                ],
+                $titles
+            ),
             'finished'       => $finished,
             'summary'        => $this->replay->summarise(finished: $finished),
             'withoutHistory' => $withoutHistory,

@@ -74,6 +74,21 @@ class PortfolioFlowCombinerTest extends TestCase
         $this->assertSame(['To do' => 6, 'Done' => 1, 'Review' => 1, 'gone' => 2], $flow['days'][1]['counts']);
     }
 
+    public function testTheChartSeriesHaveOneEntryPerColumnAlongTheSortedDates(): void
+    {
+        $flow = $this->combiner()->combine(projects: [$this->projectA(), $this->projectB()]);
+
+        $this->assertSame(['2027-01-01', '2027-01-02'], $flow['dates']);
+        $this->assertSame(
+            [
+                ['name' => 'To do', 'data' => [3, 6]],
+                ['name' => 'Done', 'data' => [0, 1]],
+                ['name' => 'Review', 'data' => [0, 1]],
+            ],
+            $flow['series']
+        );
+    }
+
     public function testFinishedTasksAndTheSummaryCoverEveryProject(): void
     {
         $flow = $this->combiner()->combine(projects: [$this->projectA(), $this->projectB()]);
