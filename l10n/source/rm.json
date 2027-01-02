@@ -1912,7 +1912,12 @@
         "When the iteration opens": "Cura che l'iteraziun cumenza",
         "When this close happened.": "Cura che questa serrada è stada.",
         "Whether the iteration is planned, running or closed": "Sche l'iteraziun è planisada, en curs u serrada",
-        "Who closed it.": "Tgi che l'ha serrada."
+        "Who closed it.": "Tgi che l'ha serrada.",
+        "Last 14 days": "Ultims 14 dis",
+        "Last 30 days": "Ultims 30 dis",
+        "Last 90 days": "Ultims 90 dis",
+        "Last 180 days": "Ultims 180 dis",
+        "No flow in this period": "Nagin flux en questa perioda"
     },
     "plurals": null
 }

@@ -1881,7 +1881,12 @@ OC.L10N.register(
         "When the iteration opens": "Kada iteracija prasideda",
         "When this close happened.": "Kada įvyko šis uždarymas.",
         "Whether the iteration is planned, running or closed": "Ar iteracija suplanuota, vykdoma ar uždaryta",
-        "Who closed it.": "Kas ją uždarė."
+        "Who closed it.": "Kas ją uždarė.",
+        "Last 14 days": "Paskutinės 14 d.",
+        "Last 30 days": "Paskutinės 30 d.",
+        "Last 90 days": "Paskutinės 90 d.",
+        "Last 180 days": "Paskutinės 180 d.",
+        "No flow in this period": "Šiuo laikotarpiu srauto nėra"
     },
     "nplurals=2; plural=(n != 1);"
 )

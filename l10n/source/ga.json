@@ -1927,7 +1927,12 @@
         "When the iteration opens": "Cathain a osclaíonn an t-atriall",
         "When this close happened.": "Cathain a tharla an dúnadh seo.",
         "Whether the iteration is planned, running or closed": "Cibé an bhfuil an t-atriall pleanáilte, ar siúl nó dúnta",
-        "Who closed it.": "Cé a dhún é."
+        "Who closed it.": "Cé a dhún é.",
+        "Last 14 days": "Na 14 lá deiridh",
+        "Last 30 days": "Na 30 lá deiridh",
+        "Last 90 days": "Na 90 lá deiridh",
+        "Last 180 days": "Na 180 lá deiridh",
+        "No flow in this period": "Níl aon sreabhadh sa tréimhse seo"
     },
     "plurals": null
 }

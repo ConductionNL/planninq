@@ -1881,7 +1881,12 @@ OC.L10N.register(
         "When the iteration opens": "Πότε ανοίγει η επανάληψη",
         "When this close happened.": "Πότε έγινε αυτό το κλείσιμο.",
         "Whether the iteration is planned, running or closed": "Αν η επανάληψη είναι προγραμματισμένη, σε εξέλιξη ή κλειστή",
-        "Who closed it.": "Ποιος την έκλεισε."
+        "Who closed it.": "Ποιος την έκλεισε.",
+        "Last 14 days": "Τελευταίες 14 ημέρες",
+        "Last 30 days": "Τελευταίες 30 ημέρες",
+        "Last 90 days": "Τελευταίες 90 ημέρες",
+        "Last 180 days": "Τελευταίες 180 ημέρες",
+        "No flow in this period": "Καμία ροή σε αυτή την περίοδο"
     },
     "nplurals=2; plural=(n != 1);"
 )

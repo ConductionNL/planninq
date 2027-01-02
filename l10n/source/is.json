@@ -1912,7 +1912,12 @@
         "When the iteration opens": "Hvenær ítrunin hefst",
         "When this close happened.": "Hvenær þessi lokun átti sér stað.",
         "Whether the iteration is planned, running or closed": "Hvort ítrunin er áætluð, í gangi eða lokið",
-        "Who closed it.": "Hver lokaði henni."
+        "Who closed it.": "Hver lokaði henni.",
+        "Last 14 days": "Síðustu 14 dagar",
+        "Last 30 days": "Síðustu 30 dagar",
+        "Last 90 days": "Síðustu 90 dagar",
+        "Last 180 days": "Síðustu 180 dagar",
+        "No flow in this period": "Ekkert flæði á þessu tímabili"
     },
     "plurals": {}
 }
