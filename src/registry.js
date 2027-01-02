@@ -41,7 +41,6 @@ const MyReports = lazy(() => import('./views/MyReports.vue'))
 const MyWork = lazy(() => import('./views/MyWork.vue'))
 const Portfolio = lazy(() => import('./views/Portfolio.vue'))
 const PortfolioFinance = lazy(() => import('./views/PortfolioFinance.vue'))
-const PortfolioFlow = lazy(() => import('./views/PortfolioFlow.vue'))
 const PortfolioStatus = lazy(() => import('./views/PortfolioStatus.vue'))
 const PortfolioTimeline = lazy(() => import('./views/PortfolioTimeline.vue'))
 const ProjectBacklog = lazy(() => import('./views/ProjectBacklog.vue'))
@@ -95,7 +94,6 @@ export default {
 	PortfolioFinance: page(PortfolioFinance),
 	PortfolioStatus: page(PortfolioStatus),
 	MyReports: page(MyReports),
-	PortfolioFlow: page(PortfolioFlow),
 	ReportPage: page(ReportPage),
 	PortfolioTimeline: page(PortfolioTimeline),
 	ProjectBacklog: page(ProjectBacklog),
