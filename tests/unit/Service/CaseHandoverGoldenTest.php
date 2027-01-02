@@ -27,6 +27,9 @@ declare(strict_types=1);
 
 namespace OCA\Planninq\Tests\Unit\Service;
 
+use OCA\OpenRegister\Db\ObjectEntity;
+use OCA\OpenRegister\Service\File\FileTarget;
+use OCA\OpenRegister\Service\File\FileUpload;
 use OCA\Planninq\Exception\CaseHandoverException;
 use OCA\Planninq\Service\CaseHandoverService;
 use OCP\App\IAppManager;
@@ -139,26 +142,26 @@ final class CaseHandoverGoldenTest extends TestCase {
 	 * @return object
 	 */
 	private static function entity(string $uuid, array $data): object {
-		return new class($uuid, $data) {
+		return new class($uuid, $data) extends ObjectEntity {
 			/**
-			 * @param string              $uuid The object id.
-			 * @param array<string,mixed> $data The object data.
+			 * @param string              $standInUuid The object id.
+			 * @param array<string,mixed> $standInData The object data.
 			 */
-			public function __construct(public string $uuid, private array $data) {
+			public function __construct(private string $standInUuid, private array $standInData) {
 			}
 
 			/**
 			 * @return string
 			 */
 			public function getUuid(): string {
-				return $this->uuid;
+				return $this->standInUuid;
 			}
 
 			/**
 			 * @return array<string,mixed>
 			 */
 			public function getObject(): array {
-				return $this->data;
+				return $this->standInData;
 			}
 		};
 	}//end entity()
@@ -297,8 +300,8 @@ final class CaseHandoverGoldenTest extends TestCase {
 			 * @return array<mixed>
 			 */
 			public function getFiles(object $entity): array {
-				$this->calls[] = ['getFiles', $entity->uuid];
-				return $this->files[$entity->uuid] ?? [];
+				$this->calls[] = ['getFiles', $entity->getUuid()];
+				return $this->files[$entity->getUuid()] ?? [];
 			}
 
 			/**
@@ -308,7 +311,7 @@ final class CaseHandoverGoldenTest extends TestCase {
 			 * @return object|null
 			 */
 			public function getFile(object $entity, string $name): ?object {
-				$this->calls[] = ['getFile', $entity->uuid, $name];
+				$this->calls[] = ['getFile', $entity->getUuid(), $name];
 				$taken         = array_merge($this->setup['taken'], $this->written);
 				return in_array($name, $taken, true) === true ? new \stdClass() : null;
 			}
@@ -318,8 +321,9 @@ final class CaseHandoverGoldenTest extends TestCase {
 			 *
 			 * @return object
 			 */
-			public function addFile(mixed ...$args): object {
-				$this->calls[] = ['addFile', $args['objectEntity']->uuid, $args['fileName'], $args['content']];
+			public function addFile(FileTarget $target, FileUpload $upload): object {
+				$args          = ['fileName' => $upload->fileName, 'content' => $upload->content];
+				$this->calls[] = ['addFile', $target->object->getUuid(), $args['fileName'], $args['content']];
 				if (in_array($args['fileName'], $this->setup['failWrite'], true) === true) {
 					throw new \RuntimeException('disk full');
 				}

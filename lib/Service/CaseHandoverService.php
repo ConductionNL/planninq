@@ -38,9 +38,12 @@ namespace OCA\Planninq\Service;
 
 use DateTimeImmutable;
 use OCA\OpenRegister\Contract\RegisterSchemaSlugs;
+use OCA\OpenRegister\Db\ObjectEntity;
 use OCA\OpenRegister\Kernel\Contracts\Value\ObjectFindOptions;
 use OCA\OpenRegister\Kernel\Contracts\Value\ObjectFindTarget;
 use OCA\OpenRegister\Kernel\Contracts\Value\ObjectSaveOptions;
+use OCA\OpenRegister\Service\File\FileTarget;
+use OCA\OpenRegister\Service\File\FileUpload;
 use OCA\Planninq\Exception\CaseHandoverException;
 use OCP\App\IAppManager;
 use OCP\Files\File;
@@ -293,19 +296,19 @@ class CaseHandoverService {
 	/**
 	 * Copy one file to the case and check it reads back unchanged.
 	 *
-	 * @param object              $case    The case entity.
+	 * @param ObjectEntity        $case    The case entity.
 	 * @param string              $name    The file name wanted.
 	 * @param string              $content The bytes.
 	 * @param array<string,mixed> $record  The handover record, updated.
 	 *
 	 * @return void
 	 */
-	private function copy(object $case, string $name, string $content, array &$record): void {
+	private function copy(ObjectEntity $case, string $name, string $content, array &$record): void {
 		$before = hash('sha256', $content);
 		$target = $this->freeName(case: $case, name: $name);
 
 		try {
-			$written = $this->fileService()->addFile(objectEntity: $case, fileName: $target, content: $content);
+			$written = $this->fileService()->addFile(target: new FileTarget(object: $case), upload: self::upload(name: $target, content: $content));
 			$after   = hash('sha256', (string)$written->getContent());
 		} catch (\Throwable $e) {
 			$this->logger->warning('Planninq: a file was not handed over', ['name' => $name, 'exception' => $e->getMessage()]);
@@ -320,6 +323,18 @@ class CaseHandoverService {
 
 		$record['files'][] = ['name' => $target, 'sha256' => $before, 'size' => strlen($content)];
 	}//end copy()
+
+	/**
+	 * A handed-over file as OpenRegister writes it: unshared and without tags.
+	 *
+	 * @param string $name    The file name.
+	 * @param string $content The bytes.
+	 *
+	 * @return FileUpload
+	 */
+	private static function upload(string $name, string $content): FileUpload {
+		return new FileUpload(fileName: $name, content: $content, share: false);
+	}//end upload()
 
 	/**
 	 * A name not yet taken on the case: "plan.pdf", else "plan (1).pdf", and so on.
@@ -426,7 +441,7 @@ class CaseHandoverService {
 	 * @param string $id       The UUID.
 	 * @param string $register The register slug.
 	 *
-	 * @return array{entity:object,data:array<string,mixed>}|null
+	 * @return array{entity:ObjectEntity,data:array<string,mixed>}|null
 	 */
 	private function find(string $schema, string $id, string $register): ?array {
 		try {
