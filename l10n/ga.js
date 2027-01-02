@@ -1881,7 +1881,8 @@ OC.L10N.register(
         "When the iteration opens": "Cathain a osclaíonn an t-atriall",
         "When this close happened.": "Cathain a tharla an dúnadh seo.",
         "Whether the iteration is planned, running or closed": "Cibé an bhfuil an t-atriall pleanáilte, ar siúl nó dúnta",
-        "Who closed it.": "Cé a dhún é."
+        "Who closed it.": "Cé a dhún é.",
+        "Projects you cannot see": "Tionscadail nach féidir leat a fheiceáil"
     },
     "nplurals=2; plural=(n != 1);"
 )

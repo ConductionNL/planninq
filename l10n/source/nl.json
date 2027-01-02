@@ -1924,7 +1924,8 @@
         "When the iteration opens": "Wanneer de iteratie begint",
         "When this close happened.": "Wanneer deze afsluiting plaatsvond.",
         "Whether the iteration is planned, running or closed": "Of de iteratie gepland, lopend of gesloten is",
-        "Who closed it.": "Wie hem afsloot."
+        "Who closed it.": "Wie hem afsloot.",
+        "Projects you cannot see": "Projecten die je niet ziet"
     },
     "plurals": {},
     "pluralForm": "nplurals=2; plural=(n != 1);"

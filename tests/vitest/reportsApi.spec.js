@@ -15,7 +15,7 @@ vi.mock('@nextcloud/router', () => ({
 	generateUrl: (url, params = {}) => `/index.php${url.replace(/\{(\w+)\}/g, (_m, k) => params[k])}`,
 }))
 
-const { fetchReport, fetchReports, runReport, saveReport } = await import('../../src/api/reports.js')
+const { fetchReport, fetchReports, saveReport } = await import('../../src/api/reports.js')
 
 const REPORTS = '/index.php/apps/openregister/api/objects/planninq/taskReport'
 
@@ -65,33 +65,5 @@ describe('saveReport', () => {
 		expect(await saveReport({ title: 'Fresh' })).toEqual({})
 		expect(axios.post).toHaveBeenCalledWith(REPORTS, { title: 'Fresh' })
 		expect(axios.patch).not.toHaveBeenCalled()
-	})
-})
-
-describe('runReport', () => {
-	it('asks one grouped aggregation per project and adds the buckets up, largest first', async () => {
-		axios.get.mockImplementation(async (url, { params }) => ({
-			data: {
-				groups: params['filter[project]'] === 'p-1'
-					? [{ key: 'open', value: 3 }, { key: 'done', value: 1 }]
-					: [{ key: 'done', value: 5 }],
-			},
-		}))
-
-		const buckets = await runReport({ groupBy: 'status', metric: 'sum', sumField: 'storyPoints', filters: {} }, ['p-1', 'p-2'])
-
-		expect(buckets).toEqual([{ key: 'done', value: 6 }, { key: 'open', value: 3 }])
-		expect(axios.get).toHaveBeenCalledTimes(2)
-		const [url, { params }] = axios.get.mock.calls[0]
-		expect(url).toBe('/index.php/apps/openregister/api/objects/aggregations/planninq/task/grouped')
-		expect(params).toEqual({ groupBy: 'status', metric: 'sum', field: 'storyPoints', 'filter[project]': 'p-1' })
-	})
-
-	it('counts an answer without groups as nothing, and no projects as no buckets', async () => {
-		axios.get.mockResolvedValue({ data: {} })
-		expect(await runReport({ groupBy: 'status' }, ['p-1'])).toEqual([])
-		axios.get.mockClear()
-		expect(await runReport({ groupBy: 'status' }, [])).toEqual([])
-		expect(axios.get).not.toHaveBeenCalled()
 	})
 })

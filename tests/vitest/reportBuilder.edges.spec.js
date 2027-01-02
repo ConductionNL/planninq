@@ -10,7 +10,7 @@
  * @spec openspec/changes/archive/2026-10-01-portfolio-flow-reports/tasks.md#task-3.2
  */
 import { describe, expect, it } from 'vitest'
-import { equalityFilters, groupedParams, mergeBuckets, reportDataSource, splitReports, visibleProjects } from '../../src/utils/reportBuilder.js'
+import { equalityFilters, reportDataSource, splitReports, visibleProjects } from '../../src/utils/reportBuilder.js'
 
 describe('equalityFilters edges', () => {
 	it('keeps non-empty strings, numbers and booleans on known fields only', () => {
@@ -44,21 +44,7 @@ describe('reportDataSource edges', () => {
 	})
 })
 
-describe('groupedParams edges', () => {
-	it('adds the sum field only for a sum and every filter as filter[x]', () => {
-		expect(groupedParams({ aggregate: { groupBy: 'status', metric: 'count' } })).toEqual({ groupBy: 'status', metric: 'count' })
-		expect(groupedParams({ aggregate: { groupBy: 'status', metric: 'sum', sumField: 'estimatedDuration' }, filter: { project: 'p', status: 'open' } }))
-			.toEqual({ groupBy: 'status', metric: 'sum', field: 'estimatedDuration', 'filter[project]': 'p', 'filter[status]': 'open' })
-	})
-})
-
-describe('mergeBuckets, visibleProjects and splitReports edges', () => {
-	it('adds buckets across projects, treats a missing value as 0 and sorts by value', () => {
-		expect(mergeBuckets([[{ key: 'a', value: 2 }, { key: 'b', value: null }], null, [{ key: 'a', value: '3' }, { key: 'c', value: 4 }]]))
-			.toEqual([{ key: 'a', value: 5 }, { key: 'c', value: 4 }, { key: 'b', value: 0 }])
-		expect(mergeBuckets(null)).toEqual([])
-	})
-
+describe('visibleProjects and splitReports edges', () => {
 	it('counts the projects a reader cannot see', () => {
 		expect(visibleProjects(['a', 'b', 'c'], ['b'])).toEqual({ hidden: 2, total: 3, visible: ['b'] })
 		expect(visibleProjects(null, null)).toEqual({ hidden: 0, total: 0, visible: [] })

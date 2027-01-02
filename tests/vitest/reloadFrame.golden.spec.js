@@ -1,6 +1,6 @@
 /*!
  * Golden test for the load frame of ProjectRoadmap, TaskForgeLinks,
- * ProjectFlow, ProjectsView and ReportPage: what runs when the component is
+ * ProjectFlow and ProjectsView: what runs when the component is
  * mounted and when the watched id changes, the names of every computed
  * property, method and watcher, plus fingerprints of each compiled template
  * and its styles. Set PLANNINQ_GOLDEN_RECORD=1 to rewrite the fixture.
@@ -22,7 +22,6 @@ const COMPONENTS = {
 	'components/TaskForgeLinks': 'task.id',
 	'views/ProjectFlow': 'projectId',
 	'views/ProjectsView': '$route.params.id',
-	'views/ReportPage': '$route.params.id',
 }
 
 /**

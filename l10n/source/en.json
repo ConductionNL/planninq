@@ -1891,7 +1891,8 @@
         "When the iteration opens": "When the iteration opens",
         "When this close happened.": "When this close happened.",
         "Whether the iteration is planned, running or closed": "Whether the iteration is planned, running or closed",
-        "Who closed it.": "Who closed it."
+        "Who closed it.": "Who closed it.",
+        "Projects you cannot see": "Projects you cannot see"
     },
     "plurals": {},
     "pluralForm": "nplurals=2; plural=(n != 1);"

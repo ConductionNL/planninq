@@ -1881,7 +1881,8 @@ OC.L10N.register(
         "When the iteration opens": "Millal iteratsioon algab",
         "When this close happened.": "Millal see sulgemine toimus.",
         "Whether the iteration is planned, running or closed": "Kas iteratsioon on planeeritud, käimas või suletud",
-        "Who closed it.": "Kes selle sulges."
+        "Who closed it.": "Kes selle sulges.",
+        "Projects you cannot see": "Projektid, mida sa ei näe"
     },
     "nplurals=2; plural=(n != 1);"
 )

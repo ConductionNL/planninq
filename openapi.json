@@ -68,6 +68,10 @@
             "description": "Generic per-user preferences controller for AppHost-adopting apps."
         },
         {
+            "name": "report-run",
+            "description": "A saved report, run with the caller's own rights."
+        },
+        {
             "name": "project",
             "description": "Controller for project operations with policy enforcement."
         },
@@ -456,6 +460,48 @@
                     },
                     "403": {
                         "$ref": "#/components/responses/Problem403"
+                    }
+                }
+            }
+        },
+        "/reports/{reportId}/run": {
+            "get": {
+                "operationId": "report-run-run",
+                "summary": "Run one saved report: `GET /api/reports/{reportId}/run`",
+                "description": "Run one saved report: `GET /api/reports/{reportId}/run`. Needs a signed-in Nextcloud user.",
+                "tags": [
+                    "report-run"
+                ],
+                "parameters": [
+                    {
+                        "name": "reportId",
+                        "in": "path",
+                        "required": true,
+                        "description": "The report's UUID.",
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "The request succeeded.",
+                        "headers": {
+                            "API-Version": {
+                                "$ref": "#/components/headers/API-Version"
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Problem401"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/Problem404"
                     }
                 }
             }
