@@ -42,15 +42,15 @@ class CaseHandoverCopyTest extends TestCase {
 	private function entity(array $data, string $uuid): object {
 		return new class ($data, $uuid) extends ObjectEntity {
 
-			public function __construct(private array $data, private string $uuid) {
+			public function __construct(private array $standInData, private string $standInUuid) {
 			}
 
 			public function getObject(): array {
-				return $this->data;
+				return $this->standInData;
 			}
 
 			public function getUuid(): string {
-				return $this->uuid;
+				return $this->standInUuid;
 			}
 		};
 	}//end entity()

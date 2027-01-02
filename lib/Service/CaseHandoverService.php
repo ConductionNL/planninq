@@ -308,10 +308,7 @@ class CaseHandoverService {
 		$target = $this->freeName(case: $case, name: $name);
 
 		try {
-			$written = $this->fileService()->addFile(
-				target: new FileTarget(object: $case),
-				upload: new FileUpload(fileName: $target, content: $content, share: false)
-			);
+			$written = $this->fileService()->addFile(target: new FileTarget(object: $case), upload: self::upload(name: $target, content: $content));
 			$after   = hash('sha256', (string)$written->getContent());
 		} catch (\Throwable $e) {
 			$this->logger->warning('Planninq: a file was not handed over', ['name' => $name, 'exception' => $e->getMessage()]);
@@ -326,6 +323,18 @@ class CaseHandoverService {
 
 		$record['files'][] = ['name' => $target, 'sha256' => $before, 'size' => strlen($content)];
 	}//end copy()
+
+	/**
+	 * A handed-over file as OpenRegister writes it: unshared and without tags.
+	 *
+	 * @param string $name    The file name.
+	 * @param string $content The bytes.
+	 *
+	 * @return FileUpload
+	 */
+	private static function upload(string $name, string $content): FileUpload {
+		return new FileUpload(fileName: $name, content: $content, share: false);
+	}//end upload()
 
 	/**
 	 * A name not yet taken on the case: "plan.pdf", else "plan (1).pdf", and so on.
