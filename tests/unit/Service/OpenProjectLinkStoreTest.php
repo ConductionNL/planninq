@@ -29,6 +29,7 @@ require_once __DIR__ . '/../Support/MembershipFixture.php';
 use OCA\Planninq\Service\OpenProjectLinkService;
 use OCA\Planninq\Tests\Unit\Support\MembershipFixture;
 use OCP\App\IAppManager;
+use OCP\IAppConfig;
 use OCP\IConfig;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\UsesClass;
@@ -82,7 +83,11 @@ class OpenProjectLinkStoreTest extends TestCase {
 		$config->method('getUserValue')->willReturn('token');
 		$apps = $this->createStub(type: IAppManager::class);
 		$apps->method('isInstalled')->willReturn($installed);
-		$service = new OpenProjectLinkService($container, $config, new NullLogger(), appManager: $apps);
+		$appConfig = $this->createStub(type: IAppConfig::class);
+		$appConfig->method('getValueString')->willReturnMap(
+			[['integration_openproject', 'openproject_instance_url', '', false, 'https://op.example/']]
+		);
+		$service = new OpenProjectLinkService($container, $config, new NullLogger(), appManager: $apps, appConfig: $appConfig);
 		$this->objects->seed(schema: 'projectPortfolio', uuid: self::PORTFOLIO, data: ['title' => 'Ruimte', 'managers' => ['anna']]);
 
 		return $service;
@@ -98,7 +103,8 @@ class OpenProjectLinkStoreTest extends TestCase {
 
 		$link = $service->link(portfolioId: self::PORTFOLIO, pick: ['projectId' => 1, 'userId' => 'admin']);
 
-		self::assertSame(expected: ['projectId', 'name', 'linkedBy', 'syncedAt', 'state'], actual: array_keys((array)$link));
+		self::assertSame(expected: ['projectId', 'name', 'href', 'linkedBy', 'syncedAt', 'state'], actual: array_keys((array)$link));
+		self::assertSame(expected: 'https://op.example/projects/1', actual: $link['href'], message: 'the link carries its OpenProject address');
 		self::assertSame(expected: ['Digital services', 'admin', 'linked'], actual: [$link['name'], $link['linkedBy'], $link['state']]);
 		$save = $this->objects->saves[0];
 		self::assertSame(expected: [self::PORTFOLIO, 'projectPortfolio', false, false, true], actual: [$save['uuid'], $save['schema'], $save['_rbac'], $save['_multitenancy'], $save['silent']]);

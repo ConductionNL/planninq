@@ -12,6 +12,7 @@
  */
 import { describe, expect, it, vi } from 'vitest'
 import { linkOf, loadOpenProject, openProjectUrls, openProjectWrites, safeHref, sectionVisible } from '../../src/utils/openProjectLink.js'
+import { openProjectLinkOf } from '../../src/utils/portfolioGrouping.js'
 import { renderScene } from './support/ssr.js'
 
 const SECTION = new URL('../../src/components/OpenProjectLinkSettings.vue', import.meta.url)
@@ -129,5 +130,15 @@ describe('the link of a portfolio', () => {
 
 		expect(await openProjectWrites(http, urls).unlink('ruimte')).toBeNull()
 		expect(http.delete).toHaveBeenCalledWith('/apps/planninq/api/portfolios/ruimte/openproject-link')
+	})
+})
+
+describe('the link the server stores', () => {
+	// The shape OpenProjectLinkService::linkFor() writes (OpenProjectLinkStoreTest pins it).
+	const stored = { projectId: 1, name: 'Digital services', href: 'https://op.example/projects/1', linkedBy: 'admin', syncedAt: '2027-01-02T08:00:00+00:00', state: 'linked' }
+
+	it('gives the settings row and the portfolio heading the OpenProject address', () => {
+		expect(linkOf({ openproject: stored }).href).toBe('https://op.example/projects/1')
+		expect(openProjectLinkOf({ openproject: stored })).toEqual({ name: 'Digital services', href: 'https://op.example/projects/1' })
 	})
 })

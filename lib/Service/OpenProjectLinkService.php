@@ -34,6 +34,7 @@ use OCA\OpenRegister\Kernel\Contracts\Value\ObjectFindTarget;
 use OCA\OpenRegister\Kernel\Contracts\Value\ObjectSaveOptions;
 use OCA\OpenRegister\Kernel\Contracts\Value\SavePolicy;
 use OCP\App\IAppManager;
+use OCP\IAppConfig;
 use OCP\IConfig;
 use Psr\Container\ContainerInterface;
 use Psr\Log\LoggerInterface;
@@ -76,6 +77,7 @@ class OpenProjectLinkService {
 	 * @param LoggerInterface    $logger    The logger.
 	 * @param OpenRegisterSystemScope $systemScope OpenRegister's system-operation scope, which the link actions write under.
 	 * @param IAppManager|null        $appManager  Tells whether OpenRegister is installed before its ObjectService is looked up.
+	 * @param IAppConfig|null         $appConfig   Reads the OpenProject address integration_openproject is configured with.
 	 */
 	public function __construct(
 		private readonly ContainerInterface $container,
@@ -83,6 +85,7 @@ class OpenProjectLinkService {
 		private readonly LoggerInterface $logger,
 		private readonly OpenRegisterSystemScope $systemScope = new OpenRegisterSystemScope(),
 		private readonly ?IAppManager $appManager = null,
+		private readonly ?IAppConfig $appConfig = null,
 	) {
 	}//end __construct()
 
@@ -148,6 +151,8 @@ class OpenProjectLinkService {
 		['projectId' => $projectId, 'userId' => $userId] = $pick;
 		foreach ($this->portfolios(userId: $userId) as $portfolio) {
 			if ($portfolio['projectId'] === $projectId) {
+				$portfolio['href'] = $this->projectHref(projectId: $projectId);
+
 				return $this->store(portfolioId: $portfolioId, link: self::linkFor(portfolio: $portfolio, userId: $userId));
 			}
 		}
@@ -158,8 +163,8 @@ class OpenProjectLinkService {
 	/**
 	 * The link to store for an OpenProject portfolio the admin picked.
 	 *
-	 * @param array{projectId: int, name: string} $portfolio The OpenProject portfolio, from OpenProject's own list.
-	 * @param string                              $userId    The admin.
+	 * @param array{projectId: int, name: string, href: string} $portfolio The OpenProject portfolio, from OpenProject's own list, with its address.
+	 * @param string                                           $userId    The admin.
 	 *
 	 * @return array<string,mixed>
 	 */
@@ -167,11 +172,32 @@ class OpenProjectLinkService {
 		return [
 			'projectId' => $portfolio['projectId'],
 			'name'      => $portfolio['name'],
+			'href'      => $portfolio['href'],
 			'linkedBy'  => $userId,
 			'syncedAt'  => (new DateTimeImmutable())->format(DateTimeInterface::ATOM),
 			'state'     => 'linked',
 		];
 	}//end linkFor()
+
+	/**
+	 * The address of an OpenProject portfolio, on the instance integration_openproject is configured with.
+	 *
+	 * @param int $projectId The OpenProject portfolio or programme.
+	 *
+	 * @return string The address, or an empty string when no instance address is configured.
+	 */
+	private function projectHref(int $projectId): string {
+		$base = '';
+		if ($this->appConfig !== null) {
+			$base = $this->appConfig->getValueString(self::INTEGRATION_APP, 'openproject_instance_url', '');
+		}
+
+		if ($base === '') {
+			return '';
+		}
+
+		return rtrim($base, '/').'/projects/'.$projectId;
+	}//end projectHref()
 
 	/**
 	 * Remove the link of a planninq portfolio.
