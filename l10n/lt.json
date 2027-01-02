@@ -34,6 +34,7 @@
         "Requested": "Paprašyta",
         "Only the reporter, the project owner or an admin can delete this task.": "Šią užduotį gali ištrinti tik pranešėjas, projekto savininkas arba administratorius.",
         "Copy of {title}": "Kopija: {title}",
+        "Unassigned": "Nepriskirtos",
         "My tasks": "Mano užduotys",
         "Project creation is restricted to administrators.": "Projektus gali kurti tik administratoriai.",
         "Log time": "Registruoti laiką",

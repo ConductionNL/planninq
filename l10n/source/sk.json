@@ -1927,7 +1927,15 @@
         "When the iteration opens": "Kedy sa iterácia začína",
         "When this close happened.": "Kedy k tomuto uzavretiu došlo.",
         "Whether the iteration is planned, running or closed": "Či je iterácia plánovaná, prebiehajúca alebo uzavretá",
-        "Who closed it.": "Kto ju uzavrel."
+        "Who closed it.": "Kto ju uzavrel.",
+        "OpenProject": "OpenProject",
+        "Link each portfolio to a portfolio or programme in OpenProject, so its projects can be steered there.": "Prepojte každé portfólio s portfóliom alebo programom v OpenProject, aby tam mohli byť jeho projekty riadené.",
+        "Connect your OpenProject account in the OpenProject integration first.": "Najprv prepojte svoj účet OpenProject v integrácii OpenProject.",
+        "Open in OpenProject": "Otvoriť v OpenProject",
+        "Reconnect needed: {name} must connect their OpenProject account again.": "Je potrebné znova pripojiť: {name} musí znova pripojiť svoj účet OpenProject.",
+        "The linked OpenProject portfolio no longer exists.": "Prepojené portfólio OpenProject už neexistuje.",
+        "Link to an OpenProject portfolio": "Prepojiť s portfóliom OpenProject",
+        "Could not save the link. Please try again.": "Prepojenie sa nepodarilo uložiť. Skúste to znova."
     },
     "plurals": null
 }

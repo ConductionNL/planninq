@@ -1891,7 +1891,15 @@
         "When the iteration opens": "When the iteration opens",
         "When this close happened.": "When this close happened.",
         "Whether the iteration is planned, running or closed": "Whether the iteration is planned, running or closed",
-        "Who closed it.": "Who closed it."
+        "Who closed it.": "Who closed it.",
+        "OpenProject": "OpenProject",
+        "Link each portfolio to a portfolio or programme in OpenProject, so its projects can be steered there.": "Link each portfolio to a portfolio or programme in OpenProject, so its projects can be steered there.",
+        "Connect your OpenProject account in the OpenProject integration first.": "Connect your OpenProject account in the OpenProject integration first.",
+        "Open in OpenProject": "Open in OpenProject",
+        "Reconnect needed: {name} must connect their OpenProject account again.": "Reconnect needed: {name} must connect their OpenProject account again.",
+        "The linked OpenProject portfolio no longer exists.": "The linked OpenProject portfolio no longer exists.",
+        "Link to an OpenProject portfolio": "Link to an OpenProject portfolio",
+        "Could not save the link. Please try again.": "Could not save the link. Please try again."
     },
     "plurals": {},
     "pluralForm": "nplurals=2; plural=(n != 1);"

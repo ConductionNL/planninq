@@ -1881,7 +1881,15 @@ OC.L10N.register(
         "When the iteration opens": "Kada iteracija počinje",
         "When this close happened.": "Kada se dogodilo ovo zatvaranje.",
         "Whether the iteration is planned, running or closed": "Je li iteracija planirana, u tijeku ili zatvorena",
-        "Who closed it.": "Tko ju je zatvorio."
+        "Who closed it.": "Tko ju je zatvorio.",
+        "OpenProject": "OpenProject",
+        "Link each portfolio to a portfolio or programme in OpenProject, so its projects can be steered there.": "Povežite svaki portfelj s portfeljem ili programom u OpenProjectu kako bi se njegovi projekti mogli ondje voditi.",
+        "Connect your OpenProject account in the OpenProject integration first.": "Najprije povežite svoj OpenProject račun u OpenProject integraciji.",
+        "Open in OpenProject": "Otvori u OpenProjectu",
+        "Reconnect needed: {name} must connect their OpenProject account again.": "Potrebno je ponovno povezivanje: {name} mora ponovno povezati svoj OpenProject račun.",
+        "The linked OpenProject portfolio no longer exists.": "Povezani OpenProject portfelj više ne postoji.",
+        "Link to an OpenProject portfolio": "Poveži s OpenProject portfeljem",
+        "Could not save the link. Please try again.": "Poveznicu nije moguće spremiti. Pokušajte ponovno."
     },
     "nplurals=2; plural=(n != 1);"
 )

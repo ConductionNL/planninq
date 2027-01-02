@@ -1912,7 +1912,15 @@
         "When the iteration opens": "Wann die Iteration beginnt",
         "When this close happened.": "Wann dieser Abschluss stattfand.",
         "Whether the iteration is planned, running or closed": "Ob die Iteration geplant, laufend oder abgeschlossen ist",
-        "Who closed it.": "Wer sie abgeschlossen hat."
+        "Who closed it.": "Wer sie abgeschlossen hat.",
+        "OpenProject": "OpenProject",
+        "Link each portfolio to a portfolio or programme in OpenProject, so its projects can be steered there.": "Verknüpfen Sie jedes Portfolio mit einem Portfolio oder Programm in OpenProject, damit seine Projekte dort gesteuert werden können.",
+        "Connect your OpenProject account in the OpenProject integration first.": "Verbinden Sie zuerst Ihr OpenProject-Konto in der OpenProject-Integration.",
+        "Open in OpenProject": "In OpenProject öffnen",
+        "Reconnect needed: {name} must connect their OpenProject account again.": "Neu verbinden erforderlich: {name} muss das OpenProject-Konto erneut verbinden.",
+        "The linked OpenProject portfolio no longer exists.": "Das verknüpfte OpenProject-Portfolio existiert nicht mehr.",
+        "Link to an OpenProject portfolio": "Mit einem OpenProject-Portfolio verknüpfen",
+        "Could not save the link. Please try again.": "Die Verknüpfung konnte nicht gespeichert werden. Bitte versuchen Sie es erneut."
     },
     "plurals": null
 }

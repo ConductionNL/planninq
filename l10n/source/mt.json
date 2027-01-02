@@ -1942,7 +1942,15 @@
         "When the iteration opens": "Meta tibda l-iterazzjoni",
         "When this close happened.": "Meta seħħ dan l-għeluq.",
         "Whether the iteration is planned, running or closed": "Jekk l-iterazzjoni hijiex ippjanata, għaddejja jew magħluqa",
-        "Who closed it.": "Min għalaqha."
+        "Who closed it.": "Min għalaqha.",
+        "OpenProject": "OpenProject",
+        "Link each portfolio to a portfolio or programme in OpenProject, so its projects can be steered there.": "Orbot kull portafoll ma' portafoll jew programm f'OpenProject, sabiex il-proġetti tiegħu jkunu jistgħu jiġu mmexxija hemm.",
+        "Connect your OpenProject account in the OpenProject integration first.": "L-ewwel qabbad il-kont OpenProject tiegħek fl-integrazzjoni OpenProject.",
+        "Open in OpenProject": "Iftaħ f'OpenProject",
+        "Reconnect needed: {name} must connect their OpenProject account again.": "Hemm bżonn terġa' tqabbad: {name} irid iqabbad il-kont OpenProject tiegħu mill-ġdid.",
+        "The linked OpenProject portfolio no longer exists.": "Il-portafoll OpenProject marbut ma għadux jeżisti.",
+        "Link to an OpenProject portfolio": "Orbot ma' portafoll OpenProject",
+        "Could not save the link. Please try again.": "Ma setgħetx tiġi ssejvjata r-rabta. Erġa' pprova."
     },
     "plurals": {}
 }

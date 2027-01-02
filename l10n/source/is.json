@@ -1912,7 +1912,15 @@
         "When the iteration opens": "Hvenær ítrunin hefst",
         "When this close happened.": "Hvenær þessi lokun átti sér stað.",
         "Whether the iteration is planned, running or closed": "Hvort ítrunin er áætluð, í gangi eða lokið",
-        "Who closed it.": "Hver lokaði henni."
+        "Who closed it.": "Hver lokaði henni.",
+        "OpenProject": "OpenProject",
+        "Link each portfolio to a portfolio or programme in OpenProject, so its projects can be steered there.": "Tengdu hvert safn við safn eða verkefnaáætlun í OpenProject, svo hægt sé að stýra verkefnum þess þar.",
+        "Connect your OpenProject account in the OpenProject integration first.": "Tengdu fyrst OpenProject-aðganginn þinn í OpenProject-samþættingunni.",
+        "Open in OpenProject": "Opna í OpenProject",
+        "Reconnect needed: {name} must connect their OpenProject account again.": "Endurtenging nauðsynleg: {name} þarf að tengja OpenProject-aðganginn sinn aftur.",
+        "The linked OpenProject portfolio no longer exists.": "Tengda OpenProject-safnið er ekki lengur til.",
+        "Link to an OpenProject portfolio": "Tengja við OpenProject-safn",
+        "Could not save the link. Please try again.": "Ekki tókst að vista tenginguna. Reyndu aftur."
     },
     "plurals": {}
 }

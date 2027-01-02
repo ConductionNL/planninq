@@ -13,7 +13,7 @@
 - [ ] 2.5 `KeyResultFigureService`, `project.keyResultBindings` guarded to the server action, bind and unbind endpoints over integration_openproject, bound pushes in `OpenProjectPushJob` and the daily refresh, answer handling (409 ended, 403 needsOwner, 404, 401) (Enterprise)
 
 ## 3. Frontend
-- [ ] 3.1 Portfolio settings OpenProject section, portfolio overview heading link (the heading link is done: a linked portfolio's heading in the project lists links to its OpenProject portfolio)
+- [x] 3.1 Portfolio settings OpenProject section (admin settings, one row per portfolio), portfolio overview heading link
 - [ ] 3.2 Project Details "Goals" picker, project overview "Goals" card with key results
 - [ ] 3.3 Update dialog for a key result with the 409 message
 - [ ] 3.4 Follow a figure dialog, Stop following, Unbind and set by hand, binding states on the Goals card

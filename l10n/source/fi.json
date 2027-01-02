@@ -1912,7 +1912,15 @@
         "When the iteration opens": "Milloin iteraatio alkaa",
         "When this close happened.": "Milloin tämä sulkeminen tapahtui.",
         "Whether the iteration is planned, running or closed": "Onko iteraatio suunniteltu, käynnissä vai suljettu",
-        "Who closed it.": "Kuka sen sulki."
+        "Who closed it.": "Kuka sen sulki.",
+        "OpenProject": "OpenProject",
+        "Link each portfolio to a portfolio or programme in OpenProject, so its projects can be steered there.": "Linkitä jokainen salkku OpenProjectin salkkuun tai ohjelmaan, jotta sen projekteja voidaan ohjata siellä.",
+        "Connect your OpenProject account in the OpenProject integration first.": "Yhdistä ensin OpenProject-tilisi OpenProject-integraatiossa.",
+        "Open in OpenProject": "Avaa OpenProjectissa",
+        "Reconnect needed: {name} must connect their OpenProject account again.": "Yhdistäminen uudelleen tarvitaan: käyttäjän {name} on yhdistettävä OpenProject-tilinsä uudelleen.",
+        "The linked OpenProject portfolio no longer exists.": "Linkitettyä OpenProject-salkkua ei ole enää olemassa.",
+        "Link to an OpenProject portfolio": "Linkitä OpenProject-salkkuun",
+        "Could not save the link. Please try again.": "Linkin tallentaminen epäonnistui. Yritä uudelleen."
     },
     "plurals": null
 }

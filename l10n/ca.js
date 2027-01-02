@@ -1881,7 +1881,15 @@ OC.L10N.register(
         "When the iteration opens": "Quan comença la iteració",
         "When this close happened.": "Quan va tenir lloc aquest tancament.",
         "Whether the iteration is planned, running or closed": "Si la iteració està planificada, en curs o tancada",
-        "Who closed it.": "Qui la va tancar."
+        "Who closed it.": "Qui la va tancar.",
+        "OpenProject": "OpenProject",
+        "Link each portfolio to a portfolio or programme in OpenProject, so its projects can be steered there.": "Vincula cada cartera a una cartera o programa d'OpenProject, perquè els seus projectes s'hi puguin dirigir.",
+        "Connect your OpenProject account in the OpenProject integration first.": "Connecta primer el teu compte d'OpenProject a la integració d'OpenProject.",
+        "Open in OpenProject": "Obre a OpenProject",
+        "Reconnect needed: {name} must connect their OpenProject account again.": "Cal tornar a connectar: {name} ha de tornar a connectar el seu compte d'OpenProject.",
+        "The linked OpenProject portfolio no longer exists.": "La cartera d'OpenProject vinculada ja no existeix.",
+        "Link to an OpenProject portfolio": "Vincula a una cartera d'OpenProject",
+        "Could not save the link. Please try again.": "No s'ha pogut desar el vincle. Torna-ho a provar."
     },
     "nplurals=2; plural=(n != 1);"
 )

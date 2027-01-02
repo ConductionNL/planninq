@@ -1912,7 +1912,15 @@
         "When the iteration opens": "Mikor kezdődik az iteráció",
         "When this close happened.": "Mikor történt ez a lezárás.",
         "Whether the iteration is planned, running or closed": "Az iteráció tervezett, folyamatban lévő vagy lezárt",
-        "Who closed it.": "Ki zárta le."
+        "Who closed it.": "Ki zárta le.",
+        "OpenProject": "OpenProject",
+        "Link each portfolio to a portfolio or programme in OpenProject, so its projects can be steered there.": "Kapcsolja össze az egyes portfóliókat egy OpenProject portfólióval vagy programmal, hogy a projektjeit ott lehessen irányítani.",
+        "Connect your OpenProject account in the OpenProject integration first.": "Először kapcsolja össze OpenProject fiókját az OpenProject integrációban.",
+        "Open in OpenProject": "Megnyitás az OpenProjectben",
+        "Reconnect needed: {name} must connect their OpenProject account again.": "Újrakapcsolódás szükséges: {name} felhasználónak újra össze kell kapcsolnia az OpenProject fiókját.",
+        "The linked OpenProject portfolio no longer exists.": "A kapcsolt OpenProject portfólió már nem létezik.",
+        "Link to an OpenProject portfolio": "Kapcsolás OpenProject portfólióhoz",
+        "Could not save the link. Please try again.": "A kapcsolatot nem sikerült menteni. Próbálja újra."
     },
     "plurals": null
 }

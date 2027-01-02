@@ -61,12 +61,13 @@ describe('Settings tabs', () => {
 			'Risk scale',
 			'MailIntakeSettings',
 			'RetentionSettings',
+			'OpenProjectLinkSettings',
 			'WorkflowSettings',
 			'Register setup',
 			'BoardImportSettings',
 			'Configuration',
 		]))
-		expect(general).toHaveLength(12)
+		expect(general).toHaveLength(13)
 	})
 
 	it('draws a tab\'s sections on that tab, and every section without a tab', () => {

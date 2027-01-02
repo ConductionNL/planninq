@@ -1927,7 +1927,15 @@
         "When the iteration opens": "Kad iterācija sākas",
         "When this close happened.": "Kad notika šī aizvēršana.",
         "Whether the iteration is planned, running or closed": "Vai iterācija ir plānota, notiek vai ir aizvērta",
-        "Who closed it.": "Kas to aizvēra."
+        "Who closed it.": "Kas to aizvēra.",
+        "OpenProject": "OpenProject",
+        "Link each portfolio to a portfolio or programme in OpenProject, so its projects can be steered there.": "Sasaistiet katru portfeli ar portfeli vai programmu OpenProject, lai tā projektus varētu vadīt tur.",
+        "Connect your OpenProject account in the OpenProject integration first.": "Vispirms savienojiet savu OpenProject kontu OpenProject integrācijā.",
+        "Open in OpenProject": "Atvērt OpenProject",
+        "Reconnect needed: {name} must connect their OpenProject account again.": "Nepieciešama atkārtota savienošana: {name} ir atkārtoti jāsavieno savs OpenProject konts.",
+        "The linked OpenProject portfolio no longer exists.": "Sasaistītais OpenProject portfelis vairs nepastāv.",
+        "Link to an OpenProject portfolio": "Sasaistīt ar OpenProject portfeli",
+        "Could not save the link. Please try again.": "Neizdevās saglabāt saiti. Mēģiniet vēlreiz."
     },
     "plurals": null
 }

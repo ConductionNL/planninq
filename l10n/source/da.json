@@ -1912,7 +1912,15 @@
         "When the iteration opens": "Hvornår iterationen begynder",
         "When this close happened.": "Hvornår denne lukning fandt sted.",
         "Whether the iteration is planned, running or closed": "Om iterationen er planlagt, i gang eller lukket",
-        "Who closed it.": "Hvem der lukkede den."
+        "Who closed it.": "Hvem der lukkede den.",
+        "OpenProject": "OpenProject",
+        "Link each portfolio to a portfolio or programme in OpenProject, so its projects can be steered there.": "Knyt hver portefølje til en portefølje eller et program i OpenProject, så dens projekter kan styres der.",
+        "Connect your OpenProject account in the OpenProject integration first.": "Forbind først din OpenProject-konto i OpenProject-integrationen.",
+        "Open in OpenProject": "Åbn i OpenProject",
+        "Reconnect needed: {name} must connect their OpenProject account again.": "Genforbindelse nødvendig: {name} skal forbinde sin OpenProject-konto igen.",
+        "The linked OpenProject portfolio no longer exists.": "Den tilknyttede OpenProject-portefølje findes ikke længere.",
+        "Link to an OpenProject portfolio": "Knyt til en OpenProject-portefølje",
+        "Could not save the link. Please try again.": "Kunne ikke gemme tilknytningen. Prøv igen."
     },
     "plurals": null
 }

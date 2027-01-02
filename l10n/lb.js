@@ -1881,7 +1881,15 @@ OC.L10N.register(
         "When the iteration opens": "Wéini d'Iteratioun ufänkt",
         "When this close happened.": "Wéini dësen Ofschloss war.",
         "Whether the iteration is planned, running or closed": "Ob d'Iteratioun geplangt, amgaang oder ofgeschloss ass",
-        "Who closed it.": "Wien se ofgeschloss huet."
+        "Who closed it.": "Wien se ofgeschloss huet.",
+        "OpenProject": "OpenProject",
+        "Link each portfolio to a portfolio or programme in OpenProject, so its projects can be steered there.": "Verlinkt all Portfolio mat engem Portfolio oder Programm an OpenProject, fir datt seng Projeten do gestéiert kënne ginn.",
+        "Connect your OpenProject account in the OpenProject integration first.": "Verbannt fir d'éischt Äre OpenProject-Kont an der OpenProject-Integratioun.",
+        "Open in OpenProject": "An OpenProject opmaachen",
+        "Reconnect needed: {name} must connect their OpenProject account again.": "Nei verbannen néideg: {name} muss säi OpenProject-Kont nach eng Kéier verbannen.",
+        "The linked OpenProject portfolio no longer exists.": "Dat verlinkt OpenProject-Portfolio gëtt et net méi.",
+        "Link to an OpenProject portfolio": "Mat engem OpenProject-Portfolio verlinken",
+        "Could not save the link. Please try again.": "De Link konnt net gespäichert ginn. Probéiert w.e.g. nach eng Kéier."
     },
     "nplurals=2; plural=(n != 1);"
 )
