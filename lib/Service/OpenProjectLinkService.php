@@ -28,6 +28,11 @@ declare(strict_types=1);
 
 namespace OCA\Planninq\Service;
 
+use DateTimeImmutable;
+use DateTimeInterface;
+use OCA\OpenRegister\Kernel\Contracts\Value\ObjectFindTarget;
+use OCA\OpenRegister\Kernel\Contracts\Value\ObjectSaveOptions;
+use OCA\OpenRegister\Kernel\Contracts\Value\SavePolicy;
 use OCP\IConfig;
 use Psr\Container\ContainerInterface;
 use Psr\Log\LoggerInterface;
@@ -67,11 +72,13 @@ class OpenProjectLinkService {
 	 * @param ContainerInterface $container Resolves the integration's API service.
 	 * @param IConfig            $config    Tells whether the person connected their account.
 	 * @param LoggerInterface    $logger    The logger.
+	 * @param OpenRegisterSystemScope $systemScope OpenRegister's system-operation scope, which the link actions write under.
 	 */
 	public function __construct(
 		private readonly ContainerInterface $container,
 		private readonly IConfig $config,
 		private readonly LoggerInterface $logger,
+		private readonly OpenRegisterSystemScope $systemScope = new OpenRegisterSystemScope(),
 	) {
 	}//end __construct()
 
@@ -121,6 +128,104 @@ class OpenProjectLinkService {
 
 		return $this->workspaces(answer: (array)$answer);
 	}//end portfolios()
+
+	/**
+	 * Link a planninq portfolio to one of the portfolios the admin sees in OpenProject. The name comes from
+	 * OpenProject's own list, never from the request.
+	 *
+	 * @param string $portfolioId The planninq portfolio.
+	 * @param int    $projectId   The OpenProject portfolio or programme.
+	 * @param string $userId      The admin.
+	 *
+	 * @return array<string,mixed>|null The stored link, or null when the admin does not see that portfolio or the save failed.
+	 *
+	 * @spec openspec/changes/openproject-portfoliq-link/specs/openproject-portfoliq-link/spec.md#scenario-an-admin-links-ruimte
+	 */
+	public function link(string $portfolioId, int $projectId, string $userId): ?array {
+		foreach ($this->portfolios(userId: $userId) as $portfolio) {
+			if ($portfolio['projectId'] === $projectId) {
+				$link = [
+					'projectId' => $projectId,
+					'name'      => $portfolio['name'],
+					'linkedBy'  => $userId,
+					'syncedAt'  => (new DateTimeImmutable())->format(DateTimeInterface::ATOM),
+					'state'     => 'linked',
+				];
+
+				return $this->store(portfolioId: $portfolioId, link: $link);
+			}
+		}
+
+		return null;
+	}//end link()
+
+	/**
+	 * Remove the link of a planninq portfolio.
+	 *
+	 * @param string $portfolioId The planninq portfolio.
+	 *
+	 * @return bool Whether the portfolio now has no link.
+	 *
+	 * @spec openspec/changes/openproject-portfoliq-link/specs/openproject-portfoliq-link/spec.md#requirement-an-admin-links-a-planninq-portfolio-to-an-openproject-portfolio
+	 */
+	public function unlink(string $portfolioId): bool {
+		return $this->store(portfolioId: $portfolioId, link: []) !== null;
+	}//end unlink()
+
+	/**
+	 * Write the link into the portfolio as the system, so the guard that keeps a person's save off it lets it pass.
+	 *
+	 * @param string              $portfolioId The planninq portfolio.
+	 * @param array<string,mixed> $link        The link, or an empty array to remove it.
+	 *
+	 * @return array<string,mixed>|null The link now stored, or null when the portfolio is not found or the save failed.
+	 */
+	private function store(string $portfolioId, array $link): ?array {
+		if ($this->systemScope->available() === false) {
+			return null;
+		}
+
+		try {
+			$row = (new SystemObjectReader(container: $this->container, logger: $this->logger))->row(schema: 'projectPortfolio', id: $portfolioId);
+			if ($row === null) {
+				return null;
+			}
+
+			$data = $row['data'];
+			unset($data['@self'], $data['id']);
+			$data['openproject'] = $link;
+			if ($link === []) {
+				$data['openproject'] = null;
+			}
+
+			$this->save(uuid: $row['id'], data: $data);
+		} catch (Throwable $error) {
+			$this->logger->warning('Planninq: could not store the OpenProject link', ['portfolio' => $portfolioId, 'exception' => $error]);
+			return null;
+		}
+
+		return $link;
+	}//end store()
+
+	/**
+	 * Save the portfolio under OpenRegister's system scope, without events.
+	 *
+	 * @param string              $uuid The portfolio uuid.
+	 * @param array<string,mixed> $data The whole portfolio data.
+	 *
+	 * @return void
+	 */
+	private function save(string $uuid, array $data): void {
+		$objects = $this->container->get('OCA\\OpenRegister\\Service\\ObjectService');
+		$options = new ObjectSaveOptions(
+			target: new ObjectFindTarget(register: 'planninq', schema: 'projectPortfolio'),
+			uuid: $uuid,
+			policy: new SavePolicy(silent: true)
+		);
+		$this->systemScope->run(
+			static fn () => $objects->saveObject(object: $data, options: $options, _rbac: false, _multitenancy: false)
+		);
+	}//end save()
 
 	/**
 	 * Keep the portfolio and programme workspaces of a core API answer.

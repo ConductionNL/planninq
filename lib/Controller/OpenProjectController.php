@@ -89,4 +89,47 @@ class OpenProjectController extends Controller {
 
 		return new Http\JSONResponse(['portfolios' => $this->link->portfolios(userId: $user->getUID())]);
 	}//end portfolios()
+
+	/**
+	 * Link a planninq portfolio to an OpenProject portfolio the admin sees.
+	 *
+	 * @param string $id        The planninq portfolio.
+	 * @param int    $projectId The OpenProject portfolio or programme.
+	 *
+	 * @return Http\JSONResponse `{openproject}`; 401 without a session, 404 when the admin does not see that portfolio or the portfolio is gone.
+	 *
+	 * @spec openspec/changes/openproject-portfoliq-link/specs/openproject-portfoliq-link/spec.md#scenario-an-admin-links-ruimte
+	 */
+	#[Http\Attribute\AuthorizedAdminSetting(settings: AdminSettings::class)]
+	public function link(string $id, int $projectId): Http\JSONResponse {
+		$user = $this->userSession->getUser();
+		if ($user === null) {
+			return new Http\JSONResponse(['message' => 'Not signed in'], Http::STATUS_UNAUTHORIZED);
+		}
+
+		$stored = $this->link->link(portfolioId: $id, projectId: $projectId, userId: $user->getUID());
+		if ($stored === null) {
+			return new Http\JSONResponse(['message' => 'That portfolio is not available.'], Http::STATUS_NOT_FOUND);
+		}
+
+		return new Http\JSONResponse(['openproject' => $stored]);
+	}//end link()
+
+	/**
+	 * Remove the link of a planninq portfolio.
+	 *
+	 * @param string $id The planninq portfolio.
+	 *
+	 * @return Http\JSONResponse `{openproject: null}`; 404 when the portfolio is gone.
+	 *
+	 * @spec openspec/changes/openproject-portfoliq-link/specs/openproject-portfoliq-link/spec.md#requirement-an-admin-links-a-planninq-portfolio-to-an-openproject-portfolio
+	 */
+	#[Http\Attribute\AuthorizedAdminSetting(settings: AdminSettings::class)]
+	public function unlink(string $id): Http\JSONResponse {
+		if ($this->link->unlink(portfolioId: $id) === false) {
+			return new Http\JSONResponse(['message' => 'That portfolio is not available.'], Http::STATUS_NOT_FOUND);
+		}
+
+		return new Http\JSONResponse(['openproject' => null]);
+	}//end unlink()
 }//end class

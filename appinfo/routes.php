@@ -32,6 +32,8 @@ return \OCA\Planninq\Middleware\Support\ApiPathAliases::withVersionedAliases(\OC
     // Task 2.1 of openproject-portfoliq-link: what the link offers the current person.
     ['name' => 'openProject#status', 'url' => '/api/openproject/status', 'verb' => 'GET'],
     ['name' => 'openProject#portfolios', 'url' => '/api/openproject/portfolios', 'verb' => 'GET'],
+    ['name' => 'openProject#link', 'url' => '/api/portfolios/{id}/openproject-link', 'verb' => 'POST'],
+    ['name' => 'openProject#unlink', 'url' => '/api/portfolios/{id}/openproject-link', 'verb' => 'DELETE'],
 
     // Project creation policy check — enforces allow_project_creation server-side.
     ['name' => 'project#checkCreatePolicy', 'url' => '/api/projects/check-create-policy', 'verb' => 'GET'],

@@ -52,4 +52,36 @@ class OpenProjectControllerTest extends TestCase
             $controller->portfolios()->getData()
         );
     }
+
+    public function testAnAdminLinksAndUnlinksAPortfolio(): void
+    {
+        $user = $this->createStub(IUser::class);
+        $user->method('getUID')->willReturn('admin');
+        $session = $this->createStub(IUserSession::class);
+        $session->method('getUser')->willReturn($user);
+        $link = $this->createMock(OpenProjectLinkService::class);
+        $stored = ['projectId' => 1, 'name' => 'Digital services', 'linkedBy' => 'admin', 'state' => 'linked'];
+        $link->method('link')->willReturnMap([
+            ['ruimte', 1, 'admin', $stored],
+            ['ruimte', 99, 'admin', null],
+        ]);
+        $link->method('unlink')->willReturnMap([['ruimte', true], ['gone', false]]);
+        $controller = new OpenProjectController($this->createStub(IRequest::class), $link, $session);
+
+        $this->assertSame(['openproject' => $stored], $controller->link(id: 'ruimte', projectId: 1)->getData());
+        $this->assertSame(404, $controller->link(id: 'ruimte', projectId: 99)->getStatus());
+        $this->assertSame(['openproject' => null], $controller->unlink(id: 'ruimte')->getData());
+        $this->assertSame(404, $controller->unlink(id: 'gone')->getStatus());
+    }
+
+    public function testAnAnonymousCallerCannotLink(): void
+    {
+        $session = $this->createStub(IUserSession::class);
+        $session->method('getUser')->willReturn(null);
+        $link = $this->createMock(OpenProjectLinkService::class);
+        $link->expects($this->never())->method('link');
+        $controller = new OpenProjectController($this->createStub(IRequest::class), $link, $session);
+
+        $this->assertSame(401, $controller->link(id: 'ruimte', projectId: 1)->getStatus());
+    }
 }
