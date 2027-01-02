@@ -107,7 +107,7 @@ class OpenProjectController extends Controller {
 			return new Http\JSONResponse(['message' => 'Not signed in'], Http::STATUS_UNAUTHORIZED);
 		}
 
-		$stored = $this->link->link(portfolioId: $id, projectId: $projectId, userId: $user->getUID());
+		$stored = $this->link->link(portfolioId: $id, pick: ['projectId' => $projectId, 'userId' => $user->getUID()]);
 		if ($stored === null) {
 			return new Http\JSONResponse(['message' => 'That portfolio is not available.'], Http::STATUS_NOT_FOUND);
 		}

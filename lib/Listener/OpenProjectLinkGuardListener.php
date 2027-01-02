@@ -78,8 +78,8 @@ class OpenProjectLinkGuardListener implements IEventListener {
 			return;
 		}
 
-		if ($event instanceof ObjectCreatingEvent === true && $this->isPortfolio(object: $event->getObject()) === true) {
-			$event->setModifiedData(array_merge($event->getModifiedData(), [self::PROPERTY => null]));
+		if ($event instanceof ObjectCreatingEvent === true) {
+			$this->clearOnCreate(event: $event);
 			return;
 		}
 
@@ -87,6 +87,21 @@ class OpenProjectLinkGuardListener implements IEventListener {
 			$this->keepStored(event: $event);
 		}
 	}//end handle()
+
+	/**
+	 * A new portfolio starts without a link, whatever the person sent.
+	 *
+	 * @param ObjectCreatingEvent $event The event.
+	 *
+	 * @return void
+	 */
+	private function clearOnCreate(ObjectCreatingEvent $event): void {
+		if ($this->isPortfolio(object: $event->getObject()) === false) {
+			return;
+		}
+
+		$event->setModifiedData(array_merge($event->getModifiedData(), [self::PROPERTY => null]));
+	}//end clearOnCreate()
 
 	/**
 	 * Put the stored link back when the new data differs from it.

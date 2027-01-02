@@ -72,8 +72,8 @@ class OpenProjectLinkServiceTest extends TestCase
         $answer = ['_embedded' => ['elements' => [['id' => 1, 'name' => 'Digital services', 'workspaceType' => 'portfolio']]]];
         $service = $this->service(api: $this->fakeApi($answer), token: 'secret');
 
-        $this->assertNull($service->link(portfolioId: 'p1', projectId: 99, userId: 'admin'));
-        $this->assertNull($this->service(api: null, token: '')->link(portfolioId: 'p1', projectId: 1, userId: 'admin'));
+        $this->assertNull($service->link(portfolioId: 'p1', pick: ['projectId' => 99, 'userId' => 'admin']));
+        $this->assertNull($this->service(api: null, token: '')->link(portfolioId: 'p1', pick: ['projectId' => 1, 'userId' => 'admin']));
     }
 
     private function fakeApi(array $answer): object

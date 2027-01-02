@@ -62,8 +62,8 @@ class OpenProjectControllerTest extends TestCase
         $link = $this->createMock(OpenProjectLinkService::class);
         $stored = ['projectId' => 1, 'name' => 'Digital services', 'linkedBy' => 'admin', 'state' => 'linked'];
         $link->method('link')->willReturnMap([
-            ['ruimte', 1, 'admin', $stored],
-            ['ruimte', 99, 'admin', null],
+            ['ruimte', ['projectId' => 1, 'userId' => 'admin'], $stored],
+            ['ruimte', ['projectId' => 99, 'userId' => 'admin'], null],
         ]);
         $link->method('unlink')->willReturnMap([['ruimte', true], ['gone', false]]);
         $controller = new OpenProjectController($this->createStub(IRequest::class), $link, $session);

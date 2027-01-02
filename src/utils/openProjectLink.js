@@ -14,6 +14,8 @@
  *
  * @param {string} base The app's base url.
  * @return {object} The urls.
+ *
+ * @spec openspec/changes/openproject-portfoliq-link/specs/openproject-portfoliq-link/spec.md#requirement-an-admin-links-a-planninq-portfolio-to-an-openproject-portfolio
  */
 export function openProjectUrls(base) {
 	return {
@@ -29,9 +31,25 @@ export function openProjectUrls(base) {
  *
  * @param {object|null} status The `GET /api/openproject/status` answer.
  * @return {boolean}
+ *
+ * @spec openspec/changes/openproject-portfoliq-link/specs/openproject-portfoliq-link/spec.md#scenario-no-integration_openproject
  */
 export function sectionVisible(status) {
 	return Boolean(status && status.available === true)
+}
+
+/**
+ * An address that is safe to link to: http(s) only, else an empty string.
+ *
+ * @param {string|undefined|null} href The stored address.
+ * @return {string}
+ *
+ * @spec openspec/changes/openproject-portfoliq-link/specs/openproject-portfoliq-link/spec.md#scenario-an-admin-links-ruimte
+ */
+export function safeHref(href) {
+	const text = String(href ?? '')
+	const lower = text.toLowerCase()
+	return lower.startsWith('http://') || lower.startsWith('https://') ? text : ''
 }
 
 /**
@@ -40,6 +58,8 @@ export function sectionVisible(status) {
  * @param {object} http axios-like client.
  * @param {object} urls From openProjectUrls().
  * @return {Promise<{status: object, choices: Array}>}
+ *
+ * @spec openspec/changes/openproject-portfoliq-link/specs/openproject-portfoliq-link/spec.md#scenario-an-admin-links-ruimte
  */
 export async function loadOpenProject(http, urls) {
 	const { data: status } = await http.get(urls.status)
@@ -54,49 +74,55 @@ export async function loadOpenProject(http, urls) {
 }
 
 /**
+ * Whether a stored `openproject` value is a link.
+ *
+ * @param {object|null|undefined} link The stored value.
+ * @return {boolean}
+ *
+ * @spec openspec/changes/openproject-portfoliq-link/specs/openproject-portfoliq-link/spec.md#scenario-an-admin-links-ruimte
+ */
+function isLink(link) {
+	return Boolean(link) && typeof link === 'object' && link.projectId !== undefined && link.projectId !== null
+}
+
+/**
  * What a portfolio row shows: its link when it has one, else the picker.
  *
  * @param {object} portfolio A projectPortfolio object.
  * @return {{linked: boolean, name: string, href: string, state: string, linkedBy: string}}
+ *
+ * @spec openspec/changes/openproject-portfoliq-link/specs/openproject-portfoliq-link/spec.md#scenario-an-admin-links-ruimte
  */
 export function linkOf(portfolio) {
 	const link = portfolio?.openproject
-	if (!link || typeof link !== 'object' || link.projectId === undefined || link.projectId === null) {
+	if (!isLink(link)) {
 		return { linked: false, name: '', href: '', state: '', linkedBy: '' }
 	}
-	const href = typeof link.href === 'string' && /^https?:\/\//.test(link.href) ? link.href : ''
 	return {
 		linked: true,
 		name: String(link.name || link.projectId),
-		href,
+		href: safeHref(link.href),
 		state: String(link.state || 'linked'),
 		linkedBy: String(link.linkedBy || ''),
 	}
 }
 
 /**
- * Link a planninq portfolio. The server stores the name from OpenProject's own list.
+ * The writes of the section, bound to one client and one set of urls. The server
+ * stores the name from OpenProject's own list; the section sends only the id.
  *
  * @param {object} http axios-like client.
  * @param {object} urls From openProjectUrls().
- * @param {string} portfolioId The planninq portfolio.
- * @param {number} projectId The OpenProject portfolio or programme.
- * @return {Promise<object>} The stored `openproject` value.
- */
-export async function linkPortfolio(http, urls, portfolioId, projectId) {
-	const { data } = await http.post(urls.link(portfolioId), { projectId })
-	return data?.openproject ?? null
-}
-
-/**
- * Remove the link of a planninq portfolio.
+ * @return {{link: function(string, number): Promise<object|null>, unlink: function(string): Promise<null>}} `link(portfolioId, projectId)` answers the stored value, `unlink(portfolioId)` answers null.
  *
- * @param {object} http axios-like client.
- * @param {object} urls From openProjectUrls().
- * @param {string} portfolioId The planninq portfolio.
- * @return {Promise<null>}
+ * @spec openspec/changes/openproject-portfoliq-link/specs/openproject-portfoliq-link/spec.md#requirement-an-admin-links-a-planninq-portfolio-to-an-openproject-portfolio
  */
-export async function unlinkPortfolio(http, urls, portfolioId) {
-	await http.delete(urls.link(portfolioId))
-	return null
+export function openProjectWrites(http, urls) {
+	return {
+		link: async (portfolioId, projectId) => (await http.post(urls.link(portfolioId), { projectId })).data?.openproject ?? null,
+		unlink: async (portfolioId) => {
+			await http.delete(urls.link(portfolioId))
+			return null
+		},
+	}
 }

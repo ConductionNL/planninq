@@ -11,7 +11,7 @@
  * @spec openspec/changes/openproject-portfoliq-link/specs/openproject-portfoliq-link/spec.md#requirement-an-admin-links-a-planninq-portfolio-to-an-openproject-portfolio
  */
 import { describe, expect, it, vi } from 'vitest'
-import { linkOf, linkPortfolio, loadOpenProject, openProjectUrls, sectionVisible, unlinkPortfolio } from '../../src/utils/openProjectLink.js'
+import { linkOf, loadOpenProject, openProjectUrls, openProjectWrites, safeHref, sectionVisible } from '../../src/utils/openProjectLink.js'
 import { renderScene } from './support/ssr.js'
 
 const SECTION = new URL('../../src/components/OpenProjectLinkSettings.vue', import.meta.url)
@@ -66,7 +66,7 @@ describe('an admin links "Ruimte"', () => {
 		const stored = { projectId: 1, name: 'Digital services', linkedBy: 'admin', state: 'linked' }
 		const http = fakeHttp({ [urls.link('ruimte')]: { openproject: stored } })
 
-		const answer = await linkPortfolio(http, urls, 'ruimte', 1)
+		const answer = await openProjectWrites(http, urls).link('ruimte', 1)
 
 		expect(http.post).toHaveBeenCalledWith('/apps/planninq/api/portfolios/ruimte/openproject-link', { projectId: 1 })
 		expect(answer).toEqual(stored)
@@ -111,6 +111,12 @@ describe('the link of a portfolio', () => {
 		expect(linkOf({ openproject: { projectId: 1, name: 'X', href: 'https://op.example/1' } }).href).toBe('https://op.example/1')
 	})
 
+	it('links only to an http(s) address, in any letter case', () => {
+		expect(safeHref('HTTPS://op.example/1')).toBe('HTTPS://op.example/1')
+		expect(safeHref('ftp://op.example/1')).toBe('')
+		expect(safeHref(undefined)).toBe('')
+	})
+
 	it('carries the reconnect state and who linked it', () => {
 		const link = linkOf({ openproject: { projectId: 1, name: 'X', state: 'reconnect', linkedBy: 'anne' } })
 
@@ -121,7 +127,7 @@ describe('the link of a portfolio', () => {
 	it('removes a link through the server', async () => {
 		const http = fakeHttp({})
 
-		expect(await unlinkPortfolio(http, urls, 'ruimte')).toBeNull()
+		expect(await openProjectWrites(http, urls).unlink('ruimte')).toBeNull()
 		expect(http.delete).toHaveBeenCalledWith('/apps/planninq/api/portfolios/ruimte/openproject-link')
 	})
 })

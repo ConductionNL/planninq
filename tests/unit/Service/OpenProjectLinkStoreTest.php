@@ -28,6 +28,7 @@ require_once __DIR__ . '/../Support/MembershipFixture.php';
 
 use OCA\Planninq\Service\OpenProjectLinkService;
 use OCA\Planninq\Tests\Unit\Support\MembershipFixture;
+use OCP\App\IAppManager;
 use OCP\IConfig;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\UsesClass;
@@ -51,9 +52,11 @@ class OpenProjectLinkStoreTest extends TestCase {
 	/**
 	 * The service over the fixture's OpenRegister and a fake OpenProject that lists one portfolio.
 	 *
+	 * @param bool $installed Whether the app manager reports OpenRegister installed.
+	 *
 	 * @return OpenProjectLinkService
 	 */
-	private function service(): OpenProjectLinkService {
+	private function service(bool $installed = true): OpenProjectLinkService {
 		$inner = $this->container();
 		$api   = new class {
 			/**
@@ -77,7 +80,9 @@ class OpenProjectLinkStoreTest extends TestCase {
 		);
 		$config = $this->createStub(type: IConfig::class);
 		$config->method('getUserValue')->willReturn('token');
-		$service = new OpenProjectLinkService($container, $config, new NullLogger());
+		$apps = $this->createStub(type: IAppManager::class);
+		$apps->method('isInstalled')->willReturn($installed);
+		$service = new OpenProjectLinkService($container, $config, new NullLogger(), appManager: $apps);
 		$this->objects->seed(schema: 'projectPortfolio', uuid: self::PORTFOLIO, data: ['title' => 'Ruimte', 'managers' => ['anna']]);
 
 		return $service;
@@ -91,7 +96,7 @@ class OpenProjectLinkStoreTest extends TestCase {
 	public function testLinkingStoresTheLinkAsTheSystem(): void {
 		$service = $this->service();
 
-		$link = $service->link(portfolioId: self::PORTFOLIO, projectId: 1, userId: 'admin');
+		$link = $service->link(portfolioId: self::PORTFOLIO, pick: ['projectId' => 1, 'userId' => 'admin']);
 
 		self::assertSame(expected: ['projectId', 'name', 'linkedBy', 'syncedAt', 'state'], actual: array_keys((array)$link));
 		self::assertSame(expected: ['Digital services', 'admin', 'linked'], actual: [$link['name'], $link['linkedBy'], $link['state']]);
@@ -114,4 +119,16 @@ class OpenProjectLinkStoreTest extends TestCase {
 		self::assertFalse($service->unlink(portfolioId: '33333333-3333-4333-8333-333333333333'));
 		self::assertCount(expectedCount: 1, haystack: $this->objects->saves);
 	}//end testUnlinkingClearsTheLink()
+
+	/**
+	 * Without OpenRegister installed nothing is looked up or saved, and the link answers null.
+	 *
+	 * @return void
+	 */
+	public function testNoSaveWithoutOpenRegister(): void {
+		$service = $this->service(installed: false);
+
+		self::assertNull($service->link(portfolioId: self::PORTFOLIO, pick: ['projectId' => 1, 'userId' => 'admin']));
+		self::assertSame(expected: [], actual: $this->objects->saves);
+	}//end testNoSaveWithoutOpenRegister()
 }//end class

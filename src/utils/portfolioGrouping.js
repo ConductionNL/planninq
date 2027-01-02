@@ -7,6 +7,7 @@
  * SPDX-FileCopyrightText: 2026 Conduction B.V.
  */
 
+import { safeHref } from './openProjectLink.js'
 import { projectRole } from './projectRole.js'
 import { parseRiskScale } from './riskHelpers.js'
 
@@ -74,10 +75,11 @@ export function sortPortfolios(portfolios = []) {
  */
 export function openProjectLinkOf(portfolio) {
 	const link = portfolio?.openproject
-	if (!link || link.state !== 'linked' || !/^https?:\/\//i.test(String(link.href ?? ''))) {
+	const href = safeHref(link?.href)
+	if (link?.state !== 'linked' || href === '') {
 		return null
 	}
-	return { name: String(link.name ?? ''), href: String(link.href) }
+	return { name: String(link.name ?? ''), href }
 }
 
 /**

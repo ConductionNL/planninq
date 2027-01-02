@@ -57,24 +57,19 @@
 				</template>
 			</li>
 		</ul>
-		<p
-			v-if="failed"
-			class="openproject-settings__message openproject-settings__message--error"
-			role="status"
-			data-testid="openproject-message">
+		<NcNoteCard v-if="failed" type="error" data-testid="openproject-message">
 			{{ t('planninq', 'Could not save the link. Please try again.') }}
-		</p>
+		</NcNoteCard>
 	</CnSettingsSection>
 </template>
 
 <script>
 import { CnSettingsSection } from '@conduction/nextcloud-vue'
-import axios from '@nextcloud/axios'
 import { translate as t } from '@nextcloud/l10n'
-import { generateUrl } from '@nextcloud/router'
-import { NcButton, NcSelect } from '@nextcloud/vue'
+import { NcButton, NcNoteCard, NcSelect } from '@nextcloud/vue'
 import { useProjectsStore } from '../store/projects.js'
-import { linkOf, linkPortfolio, loadOpenProject, openProjectUrls, sectionVisible, unlinkPortfolio } from '../utils/openProjectLink.js'
+import { appClient } from '../utils/openProjectClient.js'
+import { linkOf, loadOpenProject, openProjectWrites, sectionVisible } from '../utils/openProjectLink.js'
 
 /**
  * OpenProjectLinkSettings: the admin section that links each planninq portfolio to a
@@ -89,6 +84,7 @@ export default {
 	components: {
 		CnSettingsSection,
 		NcButton,
+		NcNoteCard,
 		NcSelect,
 	},
 
@@ -142,11 +138,12 @@ export default {
 		t,
 
 		/**
-		 * @return {object} The endpoints.
+		 * @return {object} The link and unlink calls over the app's client.
 		 * @spec openspec/changes/openproject-portfoliq-link/specs/openproject-portfoliq-link/spec.md#requirement-an-admin-links-a-planninq-portfolio-to-an-openproject-portfolio
 		 */
-		urls() {
-			return openProjectUrls(generateUrl('/apps/planninq'))
+		writes() {
+			const { http, urls } = appClient()
+			return openProjectWrites(http, urls)
 		},
 
 		/**
@@ -156,7 +153,8 @@ export default {
 		 */
 		async load() {
 			try {
-				const { status, choices } = await loadOpenProject(axios, this.urls())
+				const { http, urls } = appClient()
+				const { status, choices } = await loadOpenProject(http, urls)
 				this.status = status
 				this.choices = choices
 				if (sectionVisible(status)) {
@@ -176,7 +174,7 @@ export default {
 			if (!choice) {
 				return
 			}
-			await this.write(id, () => linkPortfolio(axios, this.urls(), id, choice.projectId))
+			await this.write(id, () => this.writes().link(id, choice.projectId))
 		},
 
 		/**
@@ -184,7 +182,7 @@ export default {
 		 * @spec openspec/changes/openproject-portfoliq-link/specs/openproject-portfoliq-link/spec.md#requirement-an-admin-links-a-planninq-portfolio-to-an-openproject-portfolio
 		 */
 		async unlink(id) {
-			await this.write(id, () => unlinkPortfolio(axios, this.urls(), id))
+			await this.write(id, () => this.writes().unlink(id))
 		},
 
 		/**
@@ -234,9 +232,5 @@ export default {
 .openproject-settings__note {
 	width: 100%;
 	color: var(--color-text-maxcontrast);
-}
-
-.openproject-settings__message--error {
-	color: var(--color-error-text);
 }
 </style>

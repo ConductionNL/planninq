@@ -33,9 +33,11 @@ use DateTimeInterface;
 use OCA\OpenRegister\Kernel\Contracts\Value\ObjectFindTarget;
 use OCA\OpenRegister\Kernel\Contracts\Value\ObjectSaveOptions;
 use OCA\OpenRegister\Kernel\Contracts\Value\SavePolicy;
+use OCP\App\IAppManager;
 use OCP\IConfig;
 use Psr\Container\ContainerInterface;
 use Psr\Log\LoggerInterface;
+use RuntimeException;
 use Throwable;
 
 /**
@@ -73,12 +75,14 @@ class OpenProjectLinkService {
 	 * @param IConfig            $config    Tells whether the person connected their account.
 	 * @param LoggerInterface    $logger    The logger.
 	 * @param OpenRegisterSystemScope $systemScope OpenRegister's system-operation scope, which the link actions write under.
+	 * @param IAppManager|null        $appManager  Tells whether OpenRegister is installed before its ObjectService is looked up.
 	 */
 	public function __construct(
 		private readonly ContainerInterface $container,
 		private readonly IConfig $config,
 		private readonly LoggerInterface $logger,
 		private readonly OpenRegisterSystemScope $systemScope = new OpenRegisterSystemScope(),
+		private readonly ?IAppManager $appManager = null,
 	) {
 	}//end __construct()
 
@@ -133,31 +137,41 @@ class OpenProjectLinkService {
 	 * Link a planninq portfolio to one of the portfolios the admin sees in OpenProject. The name comes from
 	 * OpenProject's own list, never from the request.
 	 *
-	 * @param string $portfolioId The planninq portfolio.
-	 * @param int    $projectId   The OpenProject portfolio or programme.
-	 * @param string $userId      The admin.
+	 * @param string                             $portfolioId The planninq portfolio.
+	 * @param array{projectId: int, userId: string} $pick        The OpenProject portfolio or programme, and the admin who picks it.
 	 *
 	 * @return array<string,mixed>|null The stored link, or null when the admin does not see that portfolio or the save failed.
 	 *
 	 * @spec openspec/changes/openproject-portfoliq-link/specs/openproject-portfoliq-link/spec.md#scenario-an-admin-links-ruimte
 	 */
-	public function link(string $portfolioId, int $projectId, string $userId): ?array {
+	public function link(string $portfolioId, array $pick): ?array {
+		['projectId' => $projectId, 'userId' => $userId] = $pick;
 		foreach ($this->portfolios(userId: $userId) as $portfolio) {
 			if ($portfolio['projectId'] === $projectId) {
-				$link = [
-					'projectId' => $projectId,
-					'name'      => $portfolio['name'],
-					'linkedBy'  => $userId,
-					'syncedAt'  => (new DateTimeImmutable())->format(DateTimeInterface::ATOM),
-					'state'     => 'linked',
-				];
-
-				return $this->store(portfolioId: $portfolioId, link: $link);
+				return $this->store(portfolioId: $portfolioId, link: self::linkFor(portfolio: $portfolio, userId: $userId));
 			}
 		}
 
 		return null;
 	}//end link()
+
+	/**
+	 * The link to store for an OpenProject portfolio the admin picked.
+	 *
+	 * @param array{projectId: int, name: string} $portfolio The OpenProject portfolio, from OpenProject's own list.
+	 * @param string                              $userId    The admin.
+	 *
+	 * @return array<string,mixed>
+	 */
+	private static function linkFor(array $portfolio, string $userId): array {
+		return [
+			'projectId' => $portfolio['projectId'],
+			'name'      => $portfolio['name'],
+			'linkedBy'  => $userId,
+			'syncedAt'  => (new DateTimeImmutable())->format(DateTimeInterface::ATOM),
+			'state'     => 'linked',
+		];
+	}//end linkFor()
 
 	/**
 	 * Remove the link of a planninq portfolio.
@@ -186,26 +200,49 @@ class OpenProjectLinkService {
 		}
 
 		try {
-			$row = (new SystemObjectReader(container: $this->container, logger: $this->logger))->row(schema: 'projectPortfolio', id: $portfolioId);
-			if ($row === null) {
-				return null;
-			}
-
-			$data = $row['data'];
-			unset($data['@self'], $data['id']);
-			$data['openproject'] = $link;
-			if ($link === []) {
-				$data['openproject'] = null;
-			}
-
-			$this->save(uuid: $row['id'], data: $data);
+			return $this->storeInRow(portfolioId: $portfolioId, link: $link);
 		} catch (Throwable $error) {
 			$this->logger->warning('Planninq: could not store the OpenProject link', ['portfolio' => $portfolioId, 'exception' => $error]);
 			return null;
 		}
+	}//end store()
+
+	/**
+	 * Read the portfolio and save it with the link.
+	 *
+	 * @param string              $portfolioId The planninq portfolio.
+	 * @param array<string,mixed> $link        The link, or an empty array to remove it.
+	 *
+	 * @return array<string,mixed>|null The link now stored, or null when the portfolio is not found.
+	 */
+	private function storeInRow(string $portfolioId, array $link): ?array {
+		$row = (new SystemObjectReader(container: $this->container, logger: $this->logger))->row(schema: 'projectPortfolio', id: $portfolioId);
+		if ($row === null) {
+			return null;
+		}
+
+		$this->save(uuid: $row['id'], data: self::withLink(data: $row['data'], link: $link));
 
 		return $link;
-	}//end store()
+	}//end storeInRow()
+
+	/**
+	 * The portfolio data to save: the read metadata dropped and the link set, or cleared for an empty link.
+	 *
+	 * @param array<string,mixed> $data The portfolio data as read.
+	 * @param array<string,mixed> $link The link, or an empty array to remove it.
+	 *
+	 * @return array<string,mixed>
+	 */
+	private static function withLink(array $data, array $link): array {
+		unset($data['@self'], $data['id']);
+		$data['openproject'] = null;
+		if ($link !== []) {
+			$data['openproject'] = $link;
+		}
+
+		return $data;
+	}//end withLink()
 
 	/**
 	 * Save the portfolio under OpenRegister's system scope, without events.
@@ -216,6 +253,10 @@ class OpenProjectLinkService {
 	 * @return void
 	 */
 	private function save(string $uuid, array $data): void {
+		if ($this->appManager === null || $this->appManager->isInstalled('openregister') === false) {
+			throw new RuntimeException('OpenRegister is not installed.');
+		}
+
 		$objects = $this->container->get('OCA\\OpenRegister\\Service\\ObjectService');
 		$options = new ObjectSaveOptions(
 			target: new ObjectFindTarget(register: 'planninq', schema: 'projectPortfolio'),
